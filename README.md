@@ -146,7 +146,9 @@ which is the one number comparable across positions.
     each week's games are ranked by how much they swing the odds (**Game of the Week**, bubble
     battles, spoiler alerts, byes on the line), and a **tiebreaker watch** turns points-for gaps into a
     chance to hold (division races included). One tap copies a hype-style whole-league **playoff
-    update** — built entirely from the live math — for Sleeper chat.
+    update** for Sleeper chat — short enough to actually read: who's in, the bubble (odds + the one
+    thing each team needs), long shots, who's out, the Game of the Week, and a **Spoiler Watch** showing
+    how eliminated teams can wreck a contender.
   - *Draft Tools* — date poll, confirmation, and reminder messages.
 - **Setup** — account, league config, ranking profiles, weekly rankings, risk tolerance, backup/restore, full data wipe.
 

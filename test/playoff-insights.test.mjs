@@ -101,18 +101,28 @@ test('first-round matchups pair seeds around the byes', () => {
   assert.deepEqual(firstRound(r, 7, 1).map(([, , a, b]) => [a, b]), [[2, 7], [3, 6], [4, 5]]);
 });
 
-test('the league update reads like a hype post and stays accurate', () => {
+test('the league update is short, readable and stable', () => {
   const { model, ranked, analysis, odds } = base();
   const msg = buildLeagueUpdate({ leagueName: 'Rat Dick Dynasty', model, ranked, analysis, odds, tiebreaker: 'pf' });
-  assert.match(msg, /^🏆 PLAYOFF PICTURE · WEEK 11 🏆\nRat Dick Dynasty\n2 weeks left · 4 spots/);
-  assert.match(msg, /📊 STANDINGS \(playoff odds\)/);
-  assert.match(msg, /━━━━ playoff line ━━━━/);
-  assert.match(msg, /🔥 GAME OF THE WEEK\n.+ vs .+\n/);
-  assert.match(msg, /🧮 TIEBREAKER WATCH \(points for\)\n• Playoff line: /);
-  assert.match(msg, /🗓️ Left: /);
+  assert.match(msg, /^🏆 WEEK 11 PLAYOFF PICTURE\nRat Dick Dynasty · 2 weeks left · top 4 in\n/);
+  assert.match(msg, /🔒 IN: /);
+  assert.match(msg, /🫧 BUBBLE\n• /);
+  assert.match(msg, /🔥 GAME OF THE WEEK: .+ vs .+\n.+/);
+  assert.ok(msg.split('\n').length <= 25);
   assert.ok(!/\[[A-Z ]+\]/.test(msg), 'no unfilled placeholders');
-  // Same inputs -> same flavor text (stable when re-copied).
   assert.equal(msg, buildLeagueUpdate({ leagueName: 'Rat Dick Dynasty', model, ranked, analysis, odds, tiebreaker: 'pf' }));
+});
+
+test('spoiler watch: eliminated teams that can wreck a contender this week come first', () => {
+  const { model, ranked, analysis, odds } = league({
+    teams: [[1, 9, 1, 1300], [2, 8, 2, 1250], [3, 6, 4, 1180], [4, 5, 5, 1210], [5, 5, 5, 1100], [6, 4, 6, 1150], [7, 2, 8, 990], [8, 1, 9, 950]],
+    future: { 11: [[1, 2], [3, 8], [4, 7], [5, 6]], 12: [[1, 3], [2, 4], [5, 7], [6, 8]] },
+  });
+  const msg = buildLeagueUpdate({ leagueName: 'L', model, ranked, analysis, odds, tiebreaker: 'pf' });
+  const block = msg.split('😈 SPOILER WATCH\n')[1].split('\n\n')[0].split('\n');
+  assert.ok(block.length >= 2 && block.length <= 4);
+  assert.match(block[0], /^• This week · T[78] can (end T\d’s season 💀|drop T\d to .+|wreck T\d)$/);
+  assert.ok(block.some((l) => /^• Wk 12 · T[78] can wreck T[56] \(.+\)$/.test(l)), block.join('\n'));
 });
 
 test('final standings post shows the field and first-round matchups', () => {
@@ -122,8 +132,11 @@ test('final standings post shows the field and first-round matchups', () => {
   });
   const ranked = currentStandings(model);
   const msg = buildLeagueUpdate({ leagueName: 'L', model, ranked, analysis: analyzeRace(model), odds: null, tiebreaker: 'pf' });
-  assert.match(msg, /🏁 THE REGULAR SEASON IS IN THE BOOKS 🏁/);
-  assert.match(msg, /🎟️ THE PLAYOFF FIELD\n#1 T1 \(bye 😴\)\n#2 T2 \(bye 😴\)/);
-  assert.match(msg, /🥊 FIRST ROUND\n#3 T3 vs #6 T6\n#4 T4 vs #5 T5/);
-  assert.match(msg, /💀 MISSED THE CUT: T7, T8/);
+  assert.equal(msg, [
+    '🏁 FINAL STANDINGS · L',
+    '',
+    '🎟️ IN: #1 T1 😴, #2 T2 😴, #3 T3, #4 T4, #5 T5, #6 T6',
+    '🥊 ROUND 1: #3 T3 vs #6 T6 · #4 T4 vs #5 T5',
+    '💀 OUT: T7, T8',
+  ].join('\n'));
 });

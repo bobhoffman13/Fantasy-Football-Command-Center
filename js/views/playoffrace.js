@@ -11,6 +11,7 @@ import {
 } from '../lib/playoffs.js';
 import { simulatePlayoffs, formatPct, buildScoreModel, winProbability } from '../lib/playoffsim.js';
 import { buildLeagueUpdate, settledOf, teamNeeds } from '../lib/playoffmsg.js';
+import { buildInsights, scheduleText, sosTag, tiebreakPhrase, tieLine, rec } from '../lib/playoffinsights.js';
 import { leagueSelector, asyncRegion, sectionTitle, emptyBlock } from './components.js';
 
 const SIM_ITERATIONS = 10000;
@@ -103,13 +104,18 @@ async function loadRace(leagueId, tiebreaker, divisionMode) {
     leaders: model.divisions && divisionMode !== 'none' ? divisionLeaders(model, tiebreaker) : null,
     unsupported: notStarted ? null : unsupportedReason(model, divisionMode),
   };
+  v.insights = notStarted ? null : buildInsights({ model, ranked, analysis, odds, tiebreaker });
 
   const out = div({});
-  if (me && analysis) out.appendChild(myRaceCard(model, me, analysis.get(me.rosterId), odds, tiebreaker));
+  if (me && analysis) out.appendChild(myRaceCard(model, me, analysis.get(me.rosterId), odds, tiebreaker, v.insights));
   out.appendChild(updateCard(v));
+  if (analysis && !model.complete && v.insights) {
+    const big = bigGamesCard(v);
+    if (big) out.appendChild(big);
+  }
   out.appendChild(standingsCard(v));
   if (analysis && !model.complete) {
-    const needs = needsCard(model, ranked, analysis, odds, me);
+    const needs = needsCard(model, ranked, analysis, odds, me, v.insights);
     if (needs) out.appendChild(needs);
   }
   out.appendChild(assumptionsCard(v));
@@ -123,7 +129,45 @@ function statusPill(a) {
   return span({ class: `pill pill-${s.tone}` }, label + (a.hedged ? '*' : ''));
 }
 
-function myRaceCard(model, me, a, odds, tiebreaker) {
+// This week's games that matter (ranked by how much they swing the odds) + tiebreaker watch.
+function bigGamesCard({ insights: ins, tiebreaker }) {
+  const games = ins.games.filter((g) => g.kind !== 'other' && (g.leverage >= 3 || g.stakes.length)).slice(0, 5);
+  if (!games.length && !ins.tbWatch.length) return null;
+  const stakeText = { 'win-in': 'win = in 🔒', 'win-in-tb': 'win = in (on tiebreaker) 🔒', 'lose-out': 'loss = out 💀' };
+  const tag = { bubble: '🥊 Bubble battle', spoiler: '😈 Spoiler alert', bye: '😴 Bye on the line', contender: '👀 Playoff implications' };
+  const swingOf = (t, o) => (o && o.ifWinPct != null && o.ifLosePct != null && Math.abs(o.ifWinPct - o.ifLosePct) >= 3
+    ? `${t.name}: ${formatPct(o.ifWinPct)} with a W · ${formatPct(o.ifLosePct)} with an L` : null);
+  return div({ class: 'card' },
+    sectionTitle('Games that matter', `Week ${ins.week}`),
+    ...games.map((g, i) => div({ class: 'big-game' + (i === 0 && g === ins.gameOfWeek ? ' gotw' : '') },
+      div({ class: 'big-game-tag' }, i === 0 && g === ins.gameOfWeek ? '🔥 Game of the Week' : tag[g.kind]),
+      div({ class: 'big-game-teams' }, `${g.a.name} (${rec(g.a)}) vs ${g.b.name} (${rec(g.b)})`),
+      ...g.stakes.map((st) => div({ class: 'small' }, `${st.team.name}: ${stakeText[st.kind]}`)),
+      ...[swingOf(g.a, g.swingA), swingOf(g.b, g.swingB)].filter(Boolean).map((t) => div({ class: 'muted small' }, `📈 ${t}`)),
+      div({ class: 'muted small' }, `🔮 ${(g.winProbA >= 0.5 ? g.a : g.b).name} ~${Math.round(100 * Math.max(g.winProbA, 1 - g.winProbA))}% to win`))),
+    ins.tbWatch.length ? div({ class: 'needs-head' }, `🧮 Tiebreaker watch (${TIEBREAKERS[tiebreaker].label.toLowerCase()})`) : null,
+    ...ins.tbWatch.map((w) => div({ class: 'small race-note' },
+      `${w.line === 'bye' ? 'Bye line' : w.line === 'division' ? 'Division 👑' : 'Playoff line'}: ${w.inside.name} (${rec(w.inside)}) vs ${w.outside.name} (${rec(w.outside)}) — ${tieLine(w.inside, w.outside, w.detail)}`)));
+}
+
+function scheduleLines(ins, t, { you = false } = {}) {
+  if (!ins) return [];
+  const out = [];
+  const sched = scheduleText(ins, t.rosterId);
+  if (sched) {
+    const tag = sosTag(ins, t.rosterId);
+    out.push(`🗓️ Left: ${sched}${tag ? ` · ${tag}` : ''}`);
+  }
+  const note = ins.tbNote(t.rosterId);
+  if (note) {
+    let p = tiebreakPhrase(t, note.rival, note.detail);
+    if (you) p = p.replace(/^wins a tie/, 'you win a tie').replace(/^loses a tie/, 'you lose a tie').replace(/^tie with/, 'your tie with');
+    out.push(`🧮 ${note.context === 'division' ? 'Division tiebreaker' : 'Tiebreaker'}: ${p}`);
+  }
+  return out;
+}
+
+function myRaceCard(model, me, a, odds, tiebreaker, ins) {
   const o = odds?.byRoster[me.rosterId];
   const settled = settledOf(a);
   const card = div({ class: 'card race-hero' });
@@ -157,6 +201,7 @@ function myRaceCard(model, me, a, odds, tiebreaker) {
     }
     facts.push(line);
   }
+  facts.push(...scheduleLines(ins, me, { you: true }));
   if (facts.length) card.appendChild(div({ class: 'race-facts' }, ...facts.map((f) => div({}, f))));
   if (a.hedged) card.appendChild(div({ class: 'muted small' }, `* Depends on a tiebreaker (assumed: ${TIEBREAKERS[tiebreaker].label.toLowerCase()}).`));
   return card;
@@ -179,7 +224,7 @@ function needsLists(n, { you = false } = {}) {
 }
 
 // Every team still alive, in seed order, with exactly what it takes this week.
-function needsCard(model, ranked, analysis, odds, me) {
+function needsCard(model, ranked, analysis, odds, me, ins) {
   const alive = ranked.filter((t) => ['control', 'bubble', 'hunt'].includes(analysis.get(t.rosterId)?.status));
   if (!alive.length) return null;
   const settled = (keys) => ranked.filter((t) => keys.includes(analysis.get(t.rosterId)?.status))
@@ -199,13 +244,14 @@ function needsCard(model, ranked, analysis, odds, me) {
             div({ class: 'sr-owner' }, t.name),
             div({ class: 'muted small' }, `#${a.seed} · ${t.wins}-${t.losses}${t.ties ? '-' + t.ties : ''}${o ? ' · ' + formatPct(o.playoffPct) + ' odds' : ''}`)),
           statusPill(a)),
-        needsLists(teamNeeds(a)));
+        needsLists(teamNeeds(a)),
+        ...scheduleLines(ins, t).map((l) => div({ class: 'muted small needs-path' }, l)));
     }),
     div({ class: 'muted small race-note' }, 'Scenarios cover every combination of this week’s results and hold no matter what happens after this week.'));
 }
 
-function updateCard({ league, model, ranked, analysis, odds, tiebreaker, divisionMode, leaders, unsupported, notStarted }) {
-  const text = buildLeagueUpdate({ leagueName: league?.name, model, ranked, analysis, odds, tiebreaker, divisionMode, leaders, unsupported });
+function updateCard({ league, model, ranked, analysis, odds, tiebreaker, divisionMode, leaders, unsupported, notStarted, insights }) {
+  const text = buildLeagueUpdate({ leagueName: league?.name, model, ranked, analysis, odds, tiebreaker, divisionMode, leaders, unsupported, insights });
   const preview = el('pre', { class: 'msg-preview race-preview' }, text);
   const details = el('details', { class: 'race-details' }, el('summary', {}, 'Preview message'), preview);
   return div({ class: 'card' },

@@ -167,13 +167,13 @@ test('league update covers every team, the line, and the status groups', () => {
   const analysis = analyzeRace(m);
   const odds = simulatePlayoffs(m, { iterations: 1000 });
   const msg = buildLeagueUpdate({ leagueName: 'Dynasty Bros', model: m, ranked: currentStandings(m), analysis, odds, tiebreaker: 'pf' });
-  assert.match(msg, /PLAYOFF PICTURE — Week 13/);
+  assert.match(msg, /PLAYOFF PICTURE · WEEK 13/);
   assert.match(msg, /Dynasty Bros/);
   for (const n of ['T1', 'T2', 'T3', 'T4']) assert.ok(msg.includes(n));
   assert.match(msg, /playoff line/);
-  assert.match(msg, /✅ CLINCHED: T1\n/);
-  assert.match(msg, /❌ ELIMINATED: T4\n/);
-  assert.match(msg, /🎯 T2 \(#2/);
+  assert.match(msg, /🔒 LOCKED IN: T1\n/);
+  assert.match(msg, /💀 ELIMINATED: T4 — /);
+  assert.match(msg, /🎯 T2 — #2/);
   assert.match(msg, /Tiebreaker: points for · odds from 1,000 sims/);
   assert.ok(!/\[[A-Z ]+\]/.test(msg), 'no template placeholders');
   console.log('\n' + msg);
@@ -200,9 +200,9 @@ test('this-week scenarios read like NFL clinching scenarios', () => {
 test('league update lists what every live team needs', () => {
   const m = race();
   const msg = buildLeagueUpdate({ leagueName: 'L', model: m, ranked: currentStandings(m), analysis: analyzeRace(m), odds: null, tiebreaker: 'pf' });
-  assert.match(msg, /WHAT EACH TEAM NEEDS — WEEK 13/);
-  assert.match(msg, /T2 \(#2 · 8-4\)\nClinches this week with:\n• Win \+ T4 beats T3\n• Win \(if tiebreakers hold\)\n• T4 beats T3 \(if tiebreakers hold\)\nOtherwise: win out and they're in\./);
-  assert.match(msg, /T3 \(#3 · 7-5\)\nCan’t clinch this week\.\n.*\nEliminated this week with:\n• Loss \+ T2 beats T1/);
+  assert.match(msg, /🎯 WHAT EVERYONE NEEDS/);
+  assert.match(msg, /T2 — #2 · 8-4\n✅ Clinches this week with:\n• Win \+ T4 beats T3\n• Win \(if tiebreakers hold\)\n• T4 beats T3 \(if tiebreakers hold\)\nOtherwise: win out and they're in\.\n🗓️ Left: T1 \(10-2\), T4 \(3-9\)/);
+  assert.match(msg, /T3 — #3 · 7-5\nCan’t clinch this week\.\n.*\n💀 Eliminated this week with:\n• Loss \+ T2 beats T1/);
 });
 
 // Brute force: play out EVERY remaining result and confirm each listed scenario truly

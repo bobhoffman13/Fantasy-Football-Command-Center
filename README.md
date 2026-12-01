@@ -142,7 +142,11 @@ which is the one number comparable across positions.
     **median** game — get the full breakdown at any point in the season. A **What each team needs** breakdown lists, for every team still alive, the exact
     combinations of this week's results that clinch or eliminate it (NFL "clinches with: Win + X beats Y"
     style, checked against every possible outcome), plus the path if it can't clinch this week.
-    One tap copies a whole-league **playoff update**, including that breakdown, for Sleeper chat.
+    The **remaining schedule** is spelled out per team (opponents, records, toughest/easiest paths),
+    each week's games are ranked by how much they swing the odds (**Game of the Week**, bubble
+    battles, spoiler alerts, byes on the line), and a **tiebreaker watch** turns points-for gaps into a
+    chance to hold (division races included). One tap copies a hype-style whole-league **playoff
+    update** — built entirely from the live math — for Sleeper chat.
   - *Draft Tools* — date poll, confirmation, and reminder messages.
 - **Setup** — account, league config, ranking profiles, weekly rankings, risk tolerance, backup/restore, full data wipe.
 

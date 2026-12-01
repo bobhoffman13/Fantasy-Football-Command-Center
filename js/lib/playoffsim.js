@@ -59,6 +59,10 @@ export function sampleScore(p, rng) {
 }
 
 // Head-to-head game win probability implied by the score model (for display only).
+export function normalCdf(z) {
+  return 0.5 * (1 + erf(z / Math.SQRT2));
+}
+
 export function winProbability(pa, pb) {
   const z = (pa.mean - pb.mean) / Math.sqrt(pa.sd ** 2 + pb.sd ** 2);
   return 0.5 * (1 + erf(z / Math.SQRT2));

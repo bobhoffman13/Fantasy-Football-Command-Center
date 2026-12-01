@@ -521,3 +521,10 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .pickup-row .swap-in { flex-wrap: wrap; }
 .pickup-drop { margin-top: 2px; padding-left: 50px; }
 .pickup-note { margin: 6px 0; line-height: 1.4; }
+
+/* Playoff race: games that matter */
+.big-game { padding: 10px 0; border-bottom: 1px solid var(--border); display: grid; gap: 3px; }
+.big-game:last-of-type { border-bottom: none; }
+.big-game.gotw { background: rgba(255,182,72,.08); border-radius: 10px; padding: 10px; border-bottom: none; margin-bottom: 6px; }
+.big-game-tag { font-size: 12px; font-weight: 800; color: var(--warn); letter-spacing: .3px; }
+.big-game-teams { font-weight: 700; }

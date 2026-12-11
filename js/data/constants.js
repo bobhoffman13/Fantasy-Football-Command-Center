@@ -75,6 +75,7 @@ export const LEAGUE_VIEWS = [
   { id: 'lineup', label: 'Lineup' },
   { id: 'matchup', label: 'Matchup', hideInOffseason: true },
   { id: 'freeagents', label: 'Free Agents' },
+  { id: 'rosterrank', label: 'Roster Rank' },
   { id: 'tradefinder', label: 'Trade Finder' },
   { id: 'draft', label: 'Draft' },
   { id: 'targets', label: 'Targets' },

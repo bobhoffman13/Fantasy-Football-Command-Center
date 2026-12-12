@@ -6,7 +6,7 @@
 import { div, span, el, btn, mount } from '../lib/dom.js';
 import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
 import { enrichPlayer, enrichRoster } from '../lib/players.js';
-import { buildCutBoard, primaryPos, rankKey } from '../lib/rosterrank.js';
+import { buildCutBoard, sideBySide, primaryPos, rankKey } from '../lib/rosterrank.js';
 import { getState, getActiveLeagueId } from '../store.js';
 import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, emptyBlock, sectionTitle } from './components.js';
 
@@ -50,6 +50,7 @@ async function load(leagueId) {
 
   const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds });
 
+  out.appendChild(sideBySideCard(board));
   out.appendChild(movesCard(board));
 
   const listHost = div({});
@@ -66,6 +67,35 @@ function sourceNote(ctx, leagueId) {
   return div({ class: mismatch ? 'diag diag-warn' : 'note muted small' },
     `Ranked by ${r.name}${r.type && !r.name.toLowerCase().includes(r.type) ? ` (${r.type})` : ''}.`,
     mismatch ? ' This is a dynasty league — assign a dynasty profile in Setup → Leagues for long-term cut decisions.' : '');
+}
+
+// --- side by side: your weakest vs the best available ---
+
+const SIDE_BY_SIDE = 10;
+
+function sideBySideCard(board) {
+  const rows = sideBySide(board, SIDE_BY_SIDE);
+  const upgrades = rows.filter((r) => r.upgrade).length;
+  const card = div({ class: 'card' },
+    sectionTitle('Weakest vs best available', upgrades ? `${upgrades} upgrade${upgrades === 1 ? '' : 's'}` : 'no upgrades'));
+  if (!rows.length) { card.appendChild(emptyBlock('Nothing to compare yet.')); return card; }
+  card.appendChild(div({ class: 'sbs' },
+    div({ class: 'sbs-head' }, 'Your roster', span({ class: 'muted small' }, 'lowest first')),
+    div({ class: 'sbs-head' }, 'Free agents', span({ class: 'muted small' }, 'highest first')),
+    ...rows.flatMap(({ mine, fa, upgrade }) => [sbsCell(mine, upgrade ? 'sbs-out' : ''), sbsCell(fa, upgrade ? 'sbs-in' : '')]),
+  ));
+  card.appendChild(div({ class: 'muted small pickup-note' },
+    'Each row pairs your next-weakest player with the next-best free agent; highlighted rows are upgrades. Taxi, IR and unranked K/DEF are left out of your side.'));
+  return card;
+}
+
+function sbsCell(p, cls) {
+  if (!p) return div({ class: 'sbs-cell sbs-empty muted small' }, '—');
+  return div({ class: `sbs-cell ${cls}` },
+    div({ class: 'sbs-top' }, rankBadge(p.rank), span({ class: 'sbs-name' }, p.name)),
+    div({ class: 'muted small sbs-meta' }, [p.positions.join('/'), p.team, p.age != null ? `age ${p.age}` : null].filter(Boolean).join(' · '),
+      p.injuryStatus ? ' ' : null, injuryBadge(p.injuryStatus)),
+  );
 }
 
 // --- recommended add / drop pairs ---

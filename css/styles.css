@@ -531,6 +531,15 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .player-row.rr-row-fa { background: linear-gradient(90deg, rgba(58,122,254,.10), transparent); margin: 0 -6px; padding-left: 6px; padding-right: 6px; border-radius: 8px; }
 .player-row.rr-row-cut .pr-name { color: var(--bad); }
 .badge.rr-cut { background: rgba(255,93,93,.2); color: var(--bad); }
+.sbs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sbs-head { font-weight: 700; font-size: 13px; display: flex; flex-direction: column; padding-bottom: 2px; }
+.sbs-cell { min-width: 0; padding: 7px 8px; border-radius: 8px; background: var(--surface-2); border: 1px solid transparent; }
+.sbs-cell.sbs-out { border-color: rgba(255,93,93,.45); }
+.sbs-cell.sbs-in { border-color: rgba(46,204,113,.5); background: rgba(46,204,113,.08); }
+.sbs-empty { display: flex; align-items: center; justify-content: center; }
+.sbs-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.sbs-name { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sbs-meta { margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .badge.rr-bubble { background: rgba(255,182,72,.18); color: var(--warn); }
 
 /* Playoff race: games that matter */

@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { buildCutBoard, requiredByPosition } from '../js/lib/rosterrank.js';
+import { buildCutBoard, requiredByPosition, sideBySide } from '../js/lib/rosterrank.js';
 
 const P = (id, pos, rank) => ({ playerId: id, name: id, positions: [pos], rank });
 const SLOTS = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'SUPER_FLEX', 'BN', 'BN']; // 10 spots
@@ -63,4 +63,12 @@ test('bubble lists the weakest cuttable players not already on the cut list', ()
 
 test('requiredByPosition ignores flex and bench slots', () => {
   assert.deepEqual(requiredByPosition(SLOTS), { QB: 1, RB: 2, WR: 2, TE: 1 });
+});
+
+test('side by side: your weakest cuttable players worst-first vs the best free agents', () => {
+  const r = [...roster, P('taxi1', 'WR', 500)];
+  const board = buildCutBoard({ roster: r, freeAgents: [P('fa2', 'RB', 230), P('fa1', 'WR', 100), P('fa3', 'TE', 300)], rosterPositions: SLOTS, keepIds: new Set(['taxi1']) });
+  const rows = sideBySide(board, 2);
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows.map((x) => [x.mine.playerId, x.fa.playerId, x.upgrade]), [['te1', 'fa1', true], ['rb3', 'fa2', false]]);
 });

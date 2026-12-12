@@ -111,3 +111,19 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
 
   return { ranked, swaps, cutIds, bubbleIds, openSpots, freeAgents: fas };
 }
+
+// Side-by-side comparison: your N weakest cuttable players (worst first) next to the
+// N best free agents (best first). Row i pairs your i-th weakest with the i-th best
+// available, which is exactly the order the swaps above are planned in, so a row where
+// the free agent outranks your player is an upgrade at a glance.
+export function sideBySide(board, n = 10) {
+  const weakest = board.ranked.filter((p) => !p.protected).reverse().slice(0, n);
+  const best = board.freeAgents.slice(0, n);
+  const rows = [];
+  for (let i = 0; i < Math.max(weakest.length, best.length); i++) {
+    const mine = weakest[i] || null;
+    const fa = best[i] || null;
+    rows.push({ mine, fa, upgrade: !!(mine && fa && fa.rank < rankKey(mine)) });
+  }
+  return rows;
+}

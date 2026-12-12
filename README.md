@@ -120,6 +120,15 @@ which is the one number comparable across positions.
   - *My Roster* — grouped by position, ranking tiers, injury/bye badges, watch list.
   - *Matchup* — your score vs opponent (works in regular **and** playoffs), pick any week.
   - *Free Agents* — ranked, position filter, debounced search, FAAB/waiver indicator, alert toggle.
+  - *Roster Rank* — your whole roster stack-ranked by the league's rankings (your dynasty profile
+    in a dynasty league), with your positional depth (`WR3`), age and Lifetime Value. **Weakest vs best available**
+    puts your 10 lowest-ranked cuttable players (lowest first) beside the 10 highest-ranked free agents, row
+    by row, highlighting each row where the free agent outranks your player. **Add / drop moves**
+    pairs the best available free agents with the weakest players they outrank (open roster spots are
+    filled first), tagging those players **CUT** and the next-weakest **BUBBLE**. Taxi and IR players are
+    never suggested (cutting them frees no active spot), unranked K/DEF are left alone, and a drop never
+    leaves a starting position unfillable. *Roster + free agents* interleaves the top available players
+    into your stack rank, each showing where they'd land ("would be your #4").
   - *Lineup* — optimal lineup with full flex eligibility (incl. SUPER_FLEX) + injury/bye risk modes.
     With weekly rankings loaded, it's ordered by this week's projections and leads with the
     **changes to make** versus the lineup you currently have set in Sleeper. **Pickup upgrades** lists

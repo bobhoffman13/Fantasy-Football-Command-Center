@@ -7,6 +7,8 @@ and lineup decision.
 No backend, no database, no login. It's a pure client-side app that makes live calls to the
 public Sleeper API straight from the browser.
 
+Idea, scope and decisions: [docs/PROJECT.md](docs/PROJECT.md). Where it stands: [docs/STATUS.md](docs/STATUS.md).
+
 ---
 
 ## Run it locally (one command)

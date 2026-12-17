@@ -1,6 +1,21 @@
 # CLAUDE.md
 
-Project-level guidance for Claude Code working in this repository.
+Fantasy Football Command Center: a static, single-user PWA for the owner's Sleeper leagues with their own rankings. No backend, no build.
+
+## Start here
+Purpose, what exists and open questions: `docs/PROJECT.md`. Current state and next steps: `docs/STATUS.md`. Read both before the first answer;
+do not ask the owner to repeat them, and keep both up to date. Approved scope is only what STATUS.md records under "Approved scope".
+
+## Run and check
+```bash
+python3 -m http.server 8080            # then open port 8080 on localhost; calls the live public Sleeper API (read-only)
+node --test "test/**/*.test.mjs"       # all checks; must pass before pushing
+node --test test/rosterrank.test.mjs   # one file
+```
+
+## Branches and release
+Work on branches; **a push to `main` publishes the site** (GitHub Pages). Merging to main is a release and needs the owner's yes.
+Pushover keys live only in `companion/ffcc-alert-config.json` (git-ignored) and the `FFCC_ALERT_CONFIG` Actions secret; never commit or print them.
 
 ## Planning vs Implementation Workflow
 

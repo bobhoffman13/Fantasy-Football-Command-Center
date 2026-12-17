@@ -9,3 +9,12 @@ companion/node_modules/
 .DS_Store
 *.swp
 .vercel
+
+# secrets and local settings
+.env*
+!.env.example
+*.pem
+*.key
+# Claude Code: other sessions working copies and personal settings
+.claude/worktrees/
+.claude/settings.local.json

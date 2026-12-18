@@ -12,6 +12,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **A. Housekeeping:** merge PR #3 (TE premium) to main (a release; approved), delete the five fully merged `claude/` branches. Not included: switching the Waiver Alerts schedule back on (owner has not answered).
 - **B. Safe pushes:** Playwright smoke test of every tab at phone size against recorded API responses; unit tests for `actionplan`, `match`, `tradevalue`, `playoffsim`, `csv`.
 - **C. Offseason:** season rollover to 2027. The dynasty/rookie-draft part needs the owner's input on offseason use before anything is built.
+- **D. Rankings downloader** (owner's request 2026-12-17, after being told of the PlayerProfiler terms; personal use with their own paid login): a daily job on the PC logs in with a hidden browser and saves half-PPR weekly QB/Flex/DST/K files Wednesday–Sunday every day, and checks dynasty rankings (half PPR, Superflex, TE premium) once a week, keeping them only when they changed. Files to a local folder, never to the public repo. Not included until the owner answers: getting the files onto the phone automatically.
 - Progress 2026-12-17: A done except the release (5 merged branches deleted; PR #3 merged into `lead/roadmap`). B built: 97 new unit tests (196/196 pass), browser smoke test `test/smoke/` running in CI (GitHub runners) on pushes to `main` and `lead/**`. C built: season rollover (`js/lib/rollover.js`, Home card). Fixed on the way: Home action plan ignored weekly projections.
 - Smoke test green in CI on `8d3e99d` (run 50197431206, 22 screens, screenshots checked).
 - Next: then one release of `lead/roadmap` to main (needs the owner's yes). Dynasty/rookie-draft part of C waits for the owner's input.
@@ -28,10 +29,12 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
+- D: fill in `~/.config/ffcc-rankings/credentials.env` (PP_USER, PP_PASS).
 - Release `lead/roadmap` to main (TE premium, weekly-projection fix in Home plan, season rollover card, tests). Asked 2026-12-17.
 - Dynasty/rookie draft (rest of C): what do you use in the offseason?
 - Waiver Alerts schedule back on? (currently disabled_manually)
-- D (owner wants it, not approved as designed): daily automatic PlayerProfiler download. Checked 2026-12-17: weekly rankings are paid (Player Rankings $15/season), no API or CSV export found, and the Terms of Use (playerprofiler.com/terms-of-use, 2023-09-18) forbid scraping and copying content, clauses (ii) and (iv). Options for the owner: ask PlayerProfiler for permission or a feed; make the manual upload one quick step plus a stale reminder; or automate from a source that allows it (Sleeper's own projections).
+- D design question: folder only, or also to the phone through a private GitHub repo (recommended)? Download time of day?
+- D (background): daily automatic PlayerProfiler download. Checked 2026-12-17: weekly rankings are paid (Player Rankings $15/season), no API or CSV export found, and the Terms of Use (playerprofiler.com/terms-of-use, 2023-09-18) forbid scraping and copying content, clauses (ii) and (iv). Options for the owner: ask PlayerProfiler for permission or a feed; make the manual upload one quick step plus a stale reminder; or automate from a source that allows it (Sleeper's own projections).
 - The open questions in `docs/PROJECT.md`.
 
 ## Findings (not approved, proposals)
@@ -39,6 +42,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Home plan: a position may be flagged as a need when no opponent has a Lifetime Value there (`genPositionalWeakness`, reported by the test agent, unverified).
 
 ## Waiting for AI Mode
+- [ ] D: `node tools/rankings-fetch/fetch.mjs --discover` (after credentials), set selectors in `targets.json`, `--force`, then install the timer (README step 4).
 - [ ] `npm ci && npm run test:smoke` locally (same test CI runs on GitHub; local run only needed to debug a CI failure).
 
 ## How it fits together

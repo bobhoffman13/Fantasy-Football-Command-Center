@@ -1,0 +1,12 @@
+{
+  "_comment": "What to download. 'steps' run on the page before the export (e.g. choosing Half PPR / Superflex / TE premium); 'export' names the control that downloads the CSV. Fill both in after the first --discover run.",
+  "weekly": [
+    { "name": "qb",   "url": "https://www.playerprofiler.com/fantasy-football-rankings/weekly/qb/",   "parser": "weekly", "minRows": 20, "steps": [], "export": "csv|export|download" },
+    { "name": "flex", "url": "https://www.playerprofiler.com/fantasy-football-rankings/weekly/flex/",      "parser": "weekly", "minRows": 60, "steps": [], "export": "csv|export|download" },
+    { "name": "dst",  "url": "https://www.playerprofiler.com/fantasy-football-rankings/weekly/dst/",  "parser": "weekly", "minRows": 16, "steps": [], "export": "csv|export|download" },
+    { "name": "k",    "url": "https://www.playerprofiler.com/fantasy-football-rankings/weekly/k/",    "parser": "weekly", "minRows": 16, "steps": [], "export": "csv|export|download" }
+  ],
+  "dynasty": [
+    { "name": "superflex-tep", "url": "https://www.playerprofiler.com/fantasy-football-rankings/dynasty/", "parser": "season", "minRows": 150, "steps": [], "export": "csv|export|download" }
+  ]
+}

@@ -66,10 +66,20 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
   const problems = [];
+  let page = null;
+  if (SHOTS) await mkdir(SHOTS, { recursive: true });
   try {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1,
       serviceWorkers: 'block', // let page.route see every request
+    });
+
+    // Registered FIRST: Playwright tries the most recently added route first, so the
+    // specific API routes below take precedence and this only catches the rest.
+    // Anything else off-site: block and report, so the test never depends on the internet.
+    await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, async (route) => {
+      problems.push(`unexpected external request: ${route.request().url()}`);
+      return route.abort();
     });
 
     await context.route('https://api.sleeper.app/**', async (route) => {
@@ -90,13 +100,8 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
     });
     await context.route('https://api.fantasycalc.com/**', async (route) =>
       fulfillJson(route, await readFile(join(FIX, 'fantasycalc.json'), 'utf8')));
-    // Anything else off-site: block and report, so the test never depends on the internet.
-    await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, async (route) => {
-      problems.push(`unexpected external request: ${route.request().url()}`);
-      return route.abort();
-    });
 
-    const page = await context.newPage();
+    page = await context.newPage();
     let screen = 'startup';
     page.on('pageerror', (e) => problems.push(`[${screen}] page error: ${e.message}`));
     page.on('console', (msg) => { if (msg.type() === 'error') problems.push(`[${screen}] console error: ${msg.text()}`); });
@@ -138,7 +143,6 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
     const routes = [...OTHER_ROUTES.map((r) => ({ r, league: LEAGUE_IDS[0] }))];
     for (const league of LEAGUE_IDS) for (const v of LEAGUE_VIEWS) routes.push({ r: `leagues/${v}`, league });
     for (const league of LEAGUE_IDS) routes.push({ r: 'tools/playoff', league });
-    if (SHOTS) await mkdir(SHOTS, { recursive: true });
 
     for (const { r, league } of routes) {
       screen = `${r} (${league.slice(-1)})`;
@@ -153,6 +157,9 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
       }
       if (SHOTS) await page.screenshot({ path: join(SHOTS, `${screen.replace(/[^\w-]+/g, '_')}.png`), fullPage: true });
     }
+  } catch (err) {
+    if (SHOTS && page) await page.screenshot({ path: join(SHOTS, 'FAILURE.png'), fullPage: true }).catch(() => {});
+    throw new Error(`${err.message}\nproblems so far:\n${problems.join('\n') || '(none)'}`);
   } finally {
     await browser.close();
     server.close();

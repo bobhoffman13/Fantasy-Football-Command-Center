@@ -1,6 +1,6 @@
 // HOME / Dashboard
 import { div, span, btn, mount, toast } from '../lib/dom.js';
-import { getState, getProfiles, setGlobalLeague, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount } from '../store.js';
+import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount } from '../store.js';
 import { navigate } from '../router.js';
 import { seasonTypeLabel, daysSince, relativeTime } from '../lib/format.js';
 import { STALE_DAYS, SNOOZE_LIMIT } from '../data/constants.js';
@@ -10,6 +10,7 @@ import { enrichPlayer } from '../lib/players.js';
 import { describeWithValue } from '../lib/tradevalue.js';
 import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { recommendActions } from '../lib/actionplan.js';
+import { carryOverSettings } from '../lib/rollover.js';
 import { sectionTitle, loadingBlock, emptyBlock, errorBlock } from './components.js';
 
 // Same TE-premium approximation the Trade Finder uses, so both value TEs identically.
@@ -67,9 +68,13 @@ export function render(container) {
   const redraft = leagues.length - dynasty;
   const commish = leagues.filter((l) => settings.commishFlags[l.league_id]).length;
 
+  // New season ready on Sleeper (offseason renewal): offer the switch.
+  const ro = session.rollover;
+  if (ro && ro.season !== settings.season) root.appendChild(rolloverCard(ro, leagues.length));
+
   // Season / week banner
   root.appendChild(div({ class: 'card season-banner' },
-    div({}, span({ class: 'season-year' }, `${session.nflState?.season || settings.season} Season`),
+    div({}, span({ class: 'season-year' }, `${settings.season || session.nflState?.season} Season`),
       session.nflState?._fallback ? span({ class: 'muted-tag' }, ' (estimated)') : null),
     div({ class: 'season-week' }, seasonTypeLabel(session.nflState)),
   ));
@@ -422,4 +427,27 @@ function statCard(n, label) {
 
 function quick(label, onclick) {
   return btn({ class: 'quicknav-btn', onclick }, label);
+}
+
+function rolloverCard(ro, currentCount) {
+  const carried = Object.keys(ro.idMap).length;
+  const fresh = ro.leagues.length - carried;
+  const detail = [
+    carried ? `${carried} of your ${currentCount} leagues renewed — their settings (dynasty/redraft, rankings, alerts, playoff options) come along.` : null,
+    fresh > 0 ? `${fresh} new league${fresh === 1 ? '' : 's'} to set up.` : null,
+  ].filter(Boolean).join(' ');
+  return div({ class: 'card cta rollover-card' },
+    div({ class: 'cta-title' }, `Your ${ro.season} leagues are on Sleeper`),
+    div({ class: 'cta-text' }, detail || `${ro.leagues.length} leagues found.`),
+    btn({ class: 'btn btn-primary', onclick: () => {
+      const { settings } = getState();
+      planInputs.clear();
+      expanded.clear();
+      setSettings(carryOverSettings(settings, ro.idMap, ro.season));
+      setSession({ leagues: ro.leagues, rollover: null });
+      toast(`Switched to ${ro.season}. You can go back under Setup → Season.`);
+      navigate('home');
+      render(document.querySelector('.app-content'));
+    } }, `Switch to ${ro.season}`),
+  );
 }

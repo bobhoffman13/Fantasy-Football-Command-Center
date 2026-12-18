@@ -79,7 +79,7 @@ export function recommendActions(input) {
   const {
     league, isDynasty = false, standings = [], myOwnerId = null, myRoster = null,
     myPlayers = [], opponentPlayers = [], freeAgents = [], nflState = null,
-    consensus = null, isSnoozed = () => false, planSize = PLAN_SIZE,
+    consensus = null, isSnoozed = () => false, planSize = PLAN_SIZE, weekly = null,
   } = input || {};
 
   const seasonType = nflState?.season_type || '';
@@ -97,7 +97,7 @@ export function recommendActions(input) {
 
   const ctx = {
     league, isDynasty, posture, myRoster, myPlayers, opponentPlayers, freeAgents,
-    standings, myOwnerId, consensus, arbThreshold, inSeason, week, nflState,
+    standings, myOwnerId, consensus, arbThreshold, inSeason, week, nflState, weekly,
   };
 
   const candidates = [

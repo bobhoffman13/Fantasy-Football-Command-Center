@@ -4,6 +4,7 @@ import { NAV_AREAS } from './data/constants.js';
 import { parseHash, navigate, onRoute } from './router.js';
 import { loadPersisted, getState, setSession, subscribe } from './store.js';
 import { getNflState, getLeagues, getPlayers } from './api/sleeper.js';
+import { newerSeason, mapRenewedLeagues } from './lib/rollover.js';
 import { ensureActivityPolling } from './activity.js';
 import { seasonTypeLabel } from './lib/format.js';
 import { requestPersistentStorage } from './store.js';
@@ -44,6 +45,7 @@ async function boot() {
       getPlayers().catch(() => {});
       ensureActivityPolling();
     } catch { /* show whatever we can; views handle errors */ }
+    checkNewSeason(); // fire and forget: Home offers the switch when it's ready
   }
 
   // Routing.
@@ -148,3 +150,18 @@ if ('serviceWorker' in navigator) {
 }
 
 boot();
+
+// Once Sleeper has leagues for a newer season (renewed in the offseason under new
+// league ids), Home offers to switch and carry each league's settings across.
+async function checkNewSeason() {
+  const { settings, session } = getState();
+  const season = newerSeason(session.nflState, settings.season);
+  if (!season) return;
+  try {
+    const next = await getLeagues(settings.userId, season);
+    if (!next || !next.length) return;
+    const idMap = mapRenewedLeagues(getState().session.leagues, next);
+    setSession({ rollover: { season, leagues: next, idMap } });
+    if (parseHash().area === 'home') renderRoute();
+  } catch { /* not ready yet; try again next launch */ }
+}

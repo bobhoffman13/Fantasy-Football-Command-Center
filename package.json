@@ -1,0 +1,13 @@
+{
+  "name": "fantasy-football-command-center",
+  "private": true,
+  "description": "Dev tooling only. The app itself has no dependencies and no build step.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "test:smoke": "node --test test/smoke/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
+}

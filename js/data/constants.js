@@ -1,6 +1,6 @@
 // Reference enumerations and tunable thresholds for the app.
 
-export const SEASON_FALLBACK = '2025';
+export const SEASON_FALLBACK = '2026';
 
 // Canonical display order for positions on rosters.
 export const POSITION_ORDER = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF', 'DL', 'LB', 'DB', 'IDP', 'FLEX', 'SUPER_FLEX', 'REC_FLEX', 'WRRB_FLEX', 'BN', 'IR'];

@@ -31,10 +31,10 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
-- Release `lead/roadmap` to main (TE premium, weekly-projection fix in Home plan, season rollover card, tests). Asked 2026-12-17.
+- Phone: create the fine-grained read-only GitHub token for `ffcc-rankings-data`, then Setup → Automatic rankings: choose the existing dynasty profile first, paste the token, Save & check.
+- Fix the Lineup START/SIT pairing quirk (see Findings)? Offered 2026-12-17.
 - Dynasty/rookie draft (rest of C): what do you use in the offseason?
 - Waiver Alerts schedule back on? (currently disabled_manually)
-- D (background): daily automatic PlayerProfiler download. Checked 2026-12-17: weekly rankings are paid (Player Rankings $15/season), no API or CSV export found, and the Terms of Use (playerprofiler.com/terms-of-use, 2023-09-18) forbid scraping and copying content, clauses (ii) and (iv). Options for the owner: ask PlayerProfiler for permission or a feed; make the manual upload one quick step plus a stale reminder; or automate from a source that allows it (Sleeper's own projections).
 - The open questions in `docs/PROJECT.md`.
 
 ## Findings (not approved, proposals)

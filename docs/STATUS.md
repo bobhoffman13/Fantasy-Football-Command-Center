@@ -18,7 +18,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Next: then one release of `lead/roadmap` to main (needs the owner's yes). Dynasty/rookie-draft part of C waits for the owner's input.
 
 ## Delivered
-- 2026-12-18 release `7356383`: Setup → Automatic rankings; the app picks up the PC's daily PlayerProfiler files. Verified: CI green, Pages built, live files identical to the release, card opens on the live site in a fresh browser without errors. Not yet verified: a sync on the owner's phone with the real token.
+- 2026-12-18 release `7356383`: Setup → Automatic rankings; the app picks up the PC's daily PlayerProfiler files. Verified: CI green, Pages built, live files identical to the release, card opens on the live site in a fresh browser without errors. Owner confirmed on 2026-12-18 that the sync works on their phone with the real token (the token expires; GitHub then refuses it and Setup shows the error).
 - 2026-12-17 release `8ae1df1`: TE premium on weekly projections in TE-premium leagues; Home plan uses this week's projections; 2027 season switch with settings carried over; 196 tests and a browser check in CI. Owner needed: twice (roadmap yes, release yes).
 - Up to 2026-12-12, before the import: everything listed in `docs/PROJECT.md` under "What it does today".
 
@@ -31,7 +31,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
-- Phone: create the fine-grained read-only GitHub token for `ffcc-rankings-data`, then Setup → Automatic rankings: choose the existing dynasty profile first, paste the token, Save & check.
+- Phone, once: set each dynasty league's Ranking profile to "PlayerProfiler Dynasty (automatic)" if it still says "Default (legacy dynasty)" (owner's dynasty rankings were in the legacy slot, 64 days old).
 - Fix the Lineup START/SIT pairing quirk (see Findings)? Offered 2026-12-17.
 - Dynasty/rookie draft (rest of C): what do you use in the offseason?
 - Waiver Alerts schedule back on? (currently disabled_manually)

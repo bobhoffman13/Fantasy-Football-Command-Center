@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17T12:00:00.000Z",
+  "files": {
+    "weekly/k.csv": {
+      "kind": "weekly",
+      "sha256": "8ec5416167645320bb47270778c5c0368b744c746d96c73b459b0f91cbee8af0",
+      "rows": 32,
+      "savedAt": "2026-12-17T12:00:00.000Z"
+    },
+    "weekly/qb.csv": {
+      "kind": "weekly",
+      "sha256": "c277ec5d94b26cac420f1fce31cc69d0b9026abc85b10f9d1915af6b1df0d21c",
+      "rows": 40,
+      "savedAt": "2026-12-17T12:00:00.000Z"
+    },
+    "dynasty/superflex-tep.csv": {
+      "kind": "dynasty",
+      "sha256": "afa0396e9ff655cc8cef2c3f4cdf151def3abb6a85727e0fff7c6e695e16d5b2",
+      "rows": 334,
+      "savedAt": "2026-12-17T12:00:00.000Z"
+    }
+  }
+}

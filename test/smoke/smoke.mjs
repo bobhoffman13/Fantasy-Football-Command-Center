@@ -100,6 +100,18 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
     });
     await context.route('https://api.fantasycalc.com/**', async (route) =>
       fulfillJson(route, await readFile(join(FIX, 'fantasycalc.json'), 'utf8')));
+    // The owner's private rankings repo (GitHub contents API, raw media type).
+    await context.route('https://api.github.com/**', async (route) => {
+      const req = route.request();
+      const m = new URL(req.url()).pathname.match(/^\/repos\/bobhoffman13\/ffcc-rankings-data\/contents\/(.+)$/);
+      if (req.headers().authorization !== 'Bearer smoke-token') return route.fulfill({ status: 401, body: '' });
+      const file = m && join(FIX, 'datarepo', m[1]);
+      if (file && file.startsWith(join(FIX, 'datarepo')) && existsSync(file)) {
+        return route.fulfill({ status: 200, contentType: 'text/plain', body: await readFile(file, 'utf8') });
+      }
+      problems.push(`unmapped GitHub call: ${req.url()}`);
+      return route.fulfill({ status: 404, body: '' });
+    });
 
     page = await context.newPage();
     let screen = 'startup';
@@ -138,6 +150,30 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
       const set = await store.addWeeklySet({ name: 'Smoke week', file: { label: 'RB/TE/WR', rows: flex.rows, week: 15 } });
       await store.addWeeklyFile(set.id, { label: 'QB', rows: qb.rows, week: 15 });
     }, { ids: LEAGUE_IDS, weeklyFlex, weeklyQb });
+
+    // Automatic rankings: paste the token in Setup, files arrive from the private repo.
+    screen = 'setup/auto-rankings';
+    await page.evaluate(() => { location.hash = '#/home'; });
+    await page.evaluate(() => { location.hash = '#/setup'; });
+    await page.getByPlaceholder(/GitHub token/).fill('smoke-token');
+    await page.getByRole('button', { name: 'Save & check' }).click();
+    await page.getByText(/Rankings updated: weekly K, QB \+ new dynasty rankings/).first().waitFor({ timeout: 15_000 });
+    const synced = await page.evaluate(async () => {
+      const store = await import('/js/store.js');
+      const set = store.getWeeklySets().find((s) => s.name === 'Smoke week');
+      const dyn = store.getProfiles().find((p) => p.name === 'PlayerProfiler Dynasty (automatic)');
+      const s = store.getState().settings;
+      return {
+        labels: (set?.files || []).map((f) => f.label).sort(),
+        dynastyRows: dyn?.rows.length || 0,
+        tokenInSettings: JSON.stringify(s).includes('smoke-token'),
+      };
+    });
+    assert.deepEqual(synced.labels, ['K', 'QB', 'RB/TE/WR'], 'K added, QB replaced in place, flex kept');
+    assert.ok(synced.dynastyRows > 300, 'dynasty profile created');
+    assert.equal(synced.tokenInSettings, false, 'token never stored in settings (backups)');
+    await page.getByRole('button', { name: 'Check now' }).click();
+    await page.getByText('Rankings already up to date').first().waitFor({ timeout: 15_000 });
 
     // --- Visit every screen ---
     const routes = [...OTHER_ROUTES.map((r) => ({ r, league: LEAGUE_IDS[0] }))];

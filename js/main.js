@@ -1,10 +1,11 @@
 // App bootstrap, shell, router, and error boundary.
-import { div, span, btn, mount, el } from './lib/dom.js';
+import { div, span, btn, mount, el, toast } from './lib/dom.js';
 import { NAV_AREAS } from './data/constants.js';
 import { parseHash, navigate, onRoute } from './router.js';
 import { loadPersisted, getState, setSession, subscribe } from './store.js';
 import { getNflState, getLeagues, getPlayers } from './api/sleeper.js';
 import { newerSeason, mapRenewedLeagues } from './lib/rollover.js';
+import { syncRankings, syncConfigured } from './rankingsync.js';
 import { ensureActivityPolling } from './activity.js';
 import { seasonTypeLabel } from './lib/format.js';
 import { requestPersistentStorage } from './store.js';
@@ -47,6 +48,10 @@ async function boot() {
     } catch { /* show whatever we can; views handle errors */ }
     checkNewSeason(); // fire and forget: Home offers the switch when it's ready
   }
+
+  // Automatic rankings from the owner's private repo: on launch and when returning to the app.
+  autoSync();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') autoSync(); });
 
   // Routing.
   onRoute(renderRoute);
@@ -164,4 +169,10 @@ async function checkNewSeason() {
     setSession({ rollover: { season, leagues: next, idMap } });
     if (parseHash().area === 'home') renderRoute();
   } catch { /* not ready yet; try again next launch */ }
+}
+
+async function autoSync() {
+  if (!syncConfigured()) return;
+  const r = await syncRankings();
+  if (r.applied?.length) toast(r.message, 'success');
 }

@@ -1,12 +1,78 @@
 {
-  "_comment": "What to download. 'steps' run on the page before the export (e.g. choosing Half PPR / Superflex / TE premium); 'export' names the control that downloads the CSV. Fill both in after the first --discover run.",
+  "_comment": "What to download. 'steps' are the scoring buttons to press; 'expect' is what the page's Download link must then contain, or the file is refused (the site defaults to full PPR, 1QB).",
   "weekly": [
-    { "name": "qb",   "url": "https://www.playerprofiler.com/fantasy-football-rankings/weekly/qb/",   "parser": "weekly", "minRows": 20, "steps": [], "export": "csv|export|download" },
-    { "name": "flex", "url": "https://www.playerprofiler.com/fantasy-football-rankings/weekly/flex/",      "parser": "weekly", "minRows": 60, "steps": [], "export": "csv|export|download" },
-    { "name": "dst",  "url": "https://www.playerprofiler.com/fantasy-football-rankings/weekly/dst/",  "parser": "weekly", "minRows": 16, "steps": [], "export": "csv|export|download" },
-    { "name": "k",    "url": "https://www.playerprofiler.com/fantasy-football-rankings/weekly/k/",    "parser": "weekly", "minRows": 16, "steps": [], "export": "csv|export|download" }
+    {
+      "name": "qb",
+      "url": "https://www.playerprofiler.com/player-rankings/?rankType=weekly&position=QB",
+      "parser": "weekly",
+      "minRows": 20,
+      "steps": [
+        "Half"
+      ],
+      "expect": {
+        "ranking": "weekly",
+        "position": "QB",
+        "scoringType": "half"
+      }
+    },
+    {
+      "name": "flex",
+      "url": "https://www.playerprofiler.com/player-rankings/?rankType=weekly&position=Flex",
+      "parser": "weekly",
+      "minRows": 60,
+      "steps": [
+        "Half"
+      ],
+      "expect": {
+        "ranking": "weekly",
+        "position": "Flex",
+        "scoringType": "half"
+      }
+    },
+    {
+      "name": "dst",
+      "url": "https://www.playerprofiler.com/player-rankings/?rankType=weekly&position=DST",
+      "parser": "weekly",
+      "minRows": 16,
+      "steps": [
+        "Half"
+      ],
+      "expect": {
+        "ranking": "weekly",
+        "position": "DST",
+        "scoringType": "half"
+      }
+    },
+    {
+      "name": "k",
+      "url": "https://www.playerprofiler.com/player-rankings/?rankType=weekly&position=K",
+      "parser": "weekly",
+      "minRows": 16,
+      "steps": [
+        "Half"
+      ],
+      "expect": {
+        "ranking": "weekly",
+        "position": "K",
+        "scoringType": "half"
+      }
+    }
   ],
   "dynasty": [
-    { "name": "superflex-tep", "url": "https://www.playerprofiler.com/fantasy-football-rankings/dynasty/", "parser": "season", "minRows": 150, "steps": [], "export": "csv|export|download" }
+    {
+      "name": "superflex-tep",
+      "url": "https://www.playerprofiler.com/player-rankings/?rankType=dynasty&position=All",
+      "parser": "season",
+      "minRows": 150,
+      "steps": [
+        "SuperFlex",
+        "TE Premium"
+      ],
+      "expect": {
+        "ranking": "dynasty",
+        "position": "All",
+        "scoringOption": "superflex,tep"
+      }
+    }
   ]
 }

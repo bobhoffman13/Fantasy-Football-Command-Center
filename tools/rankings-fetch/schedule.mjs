@@ -49,3 +49,41 @@ export function checkCsv(text, parse, minRows) {
   if (parsed.rows.length < minRows) return { ok: false, why: `only ${parsed.rows.length} rows (expected at least ${minRows})` };
   return { ok: true, rows: parsed.rows.length };
 }
+
+// --- sync to the private data repository (read by the app on the phone) ---
+
+// What goes in the data repo, from the local folder. Paths are the app's contract.
+export function syncFiles(root, targets) {
+  const out = [];
+  for (const t of targets.weekly || []) out.push({ from: `${root}/weekly/latest/${t.name}.csv`, to: `weekly/${t.name}.csv`, kind: 'weekly' });
+  for (const t of targets.dynasty || []) out.push({ from: `${root}/dynasty/latest-${t.name}.csv`, to: `dynasty/${t.name}.csv`, kind: 'dynasty' });
+  return out;
+}
+
+// manifest.json: one entry per file with its content hash, so the app fetches only what
+// changed. An entry keeps its savedAt while its hash is unchanged.
+// entries: [{ path, kind, sha256, rows }]
+export function buildManifest(entries, prev, now) {
+  const files = {};
+  for (const e of entries) {
+    const old = prev?.files?.[e.path];
+    files[e.path] = {
+      kind: e.kind, sha256: e.sha256, rows: e.rows,
+      savedAt: old && old.sha256 === e.sha256 ? old.savedAt : now.toISOString(),
+    };
+  }
+  const changed = !prev || JSON.stringify(prev.files) !== JSON.stringify(files);
+  return { changed, manifest: { version: 1, updatedAt: changed ? now.toISOString() : prev.updatedAt, files } };
+}
+
+// Which expected query parameters ({ name: value }) the download link does not have.
+export function missingParams(href, expect = {}) {
+  const q = new URL(href || '', 'https://x.invalid').searchParams;
+  return Object.entries(expect).filter(([k, v]) => q.get(k) !== v).map(([k, v]) => `${k}=${v}`);
+}
+
+// A failing day must not mean a sign-in every hour (that could get the account locked).
+export const MAX_TRIES_PER_DAY = 3;
+export function triesToday(state, today) {
+  return state?.tries?.date === today ? state.tries.n : 0;
+}

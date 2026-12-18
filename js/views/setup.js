@@ -12,7 +12,8 @@ import { mergeWeeklySet, weeklySetUpdatedAt } from '../lib/weekly.js';
 import { clearLookupCache } from '../lib/players.js';
 import { ensureActivityPolling } from '../activity.js';
 import { RISK_MODES, STALE_DAYS, SEASON_FALLBACK } from '../data/constants.js';
-import { daysSince } from '../lib/format.js';
+import { daysSince, relativeTime } from '../lib/format.js';
+import { getToken, setToken, syncRankings } from '../rankingsync.js';
 import { sectionTitle, notifCredsCard } from './components.js';
 
 // Local UI state for the new-profile form (persists across re-renders).
@@ -33,6 +34,7 @@ export function render(container) {
 
   root.appendChild(profilesSection(rerender));
   root.appendChild(weeklySection(rerender));
+  root.appendChild(autoRankingsSection(rerender));
   root.appendChild(legacySection(rerender));
   root.appendChild(riskSection(settings, rerender));
   root.appendChild(notifCredsCard());
@@ -331,6 +333,76 @@ function weeklySetRow(set, settings, rerender) {
 function labelFor(filename, parsed) {
   if (parsed.positions?.length) return parsed.positions.join('/');
   return (filename || 'file').replace(/\.[^.]+$/, '').slice(0, 30);
+}
+
+// --- Automatic rankings (from the owner's PC via a private GitHub repo) ---
+
+const DEFAULT_DATA_REPO = 'bobhoffman13/ffcc-rankings-data';
+
+function autoRankingsSection(rerender) {
+  const { settings } = getState();
+  const cfg = settings.autoRankings || {};
+  const save = (patch) => setSettings({ autoRankings: { ...getState().settings.autoRankings, ...patch } });
+  const card = div({ class: 'card' },
+    sectionTitle('Automatic rankings', 'Your PC downloads PlayerProfiler files daily; the app picks them up'));
+
+  const repoInput = el('input', { type: 'text', class: 'input', placeholder: 'owner/repository',
+    value: cfg.repo || DEFAULT_DATA_REPO, autocapitalize: 'none', autocorrect: 'off', spellcheck: false });
+  const hasToken = !!getToken();
+  const tokenInput = el('input', { type: 'password', class: 'input', autocomplete: 'off',
+    placeholder: hasToken ? 'Token saved — paste a new one to replace' : 'GitHub token (read-only, this repo only)' });
+
+  const sets = getWeeklySets();
+  const weeklySel = el('select', { class: 'select', onchange: (e) => save({ weeklySetId: e.target.value }) },
+    el('option', { value: '', selected: !cfg.weeklySetId }, 'Default weekly set (or a new one)'),
+    ...sets.map((s) => el('option', { value: s.id, selected: cfg.weeklySetId === s.id }, s.name)));
+  const dynProfiles = getProfiles().filter((p) => p.type === 'dynasty');
+  const dynSel = el('select', { class: 'select', onchange: (e) => save({ dynastyProfileId: e.target.value }) },
+    el('option', { value: '', selected: !cfg.dynastyProfileId }, 'New profile "PlayerProfiler Dynasty (automatic)"'),
+    ...dynProfiles.map((p) => el('option', { value: p.id, selected: cfg.dynastyProfileId === p.id }, p.name)));
+
+  const status = div({ class: 'muted small' });
+  const r = cfg.lastResult;
+  if (r) mount(status, span({ class: r.error ? 'err-text' : '' }, `${r.error ? '⚠ ' : ''}${r.message} · checked ${relativeTime(r.at)}`));
+  else mount(status, span({}, hasToken ? 'Not checked yet.' : 'Not set up.'));
+
+  const checkBtn = btn({ class: 'btn btn-sm', onclick: async () => {
+    checkBtn.disabled = true;
+    mount(status, span({}, 'Checking…'));
+    const res = await syncRankings({ force: true });
+    toast(res.message, res.error ? 'error' : 'success');
+    rerender();
+  } }, 'Check now');
+
+  card.append(
+    div({ class: 'muted small' },
+      'Weekly files replace the same positions in the chosen weekly set (like uploading them yourself); '
+      + 'new dynasty rankings replace the chosen profile\'s players, so league assignments stay. '
+      + 'Checked when the app opens and when you come back to it (at most every 30 minutes).'),
+    div({ class: 'field' }, span({ class: 'field-label' }, 'Repository'), repoInput),
+    div({ class: 'field' }, span({ class: 'field-label' }, 'Token'), tokenInput),
+    div({ class: 'field' }, span({ class: 'field-label' }, 'Weekly files go to'), weeklySel),
+    div({ class: 'field' }, span({ class: 'field-label' }, 'Dynasty file updates'), dynSel),
+    div({ class: 'btn-row' },
+      btn({ class: 'btn btn-primary btn-sm', onclick: async () => {
+        const repo = repoInput.value.trim();
+        if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(repo)) { toast('Repository must look like owner/name.', 'error'); return; }
+        if (tokenInput.value.trim()) setToken(tokenInput.value);
+        if (!getToken()) { toast('Paste the token first.', 'error'); return; }
+        save({ repo, lastCheck: 0 });
+        const res = await syncRankings({ force: true });
+        toast(res.message, res.error ? 'error' : 'success');
+        rerender();
+      } }, 'Save & check'),
+      hasToken ? checkBtn : null,
+      hasToken ? btn({ class: 'btn btn-sm', onclick: () => {
+        if (!confirm('Remove the saved token? Automatic rankings stop until you add one again.')) return;
+        setToken(''); rerender();
+      } }, 'Remove token') : null,
+    ),
+    status,
+  );
+  return card;
 }
 
 // --- Legacy single-CSV path ---

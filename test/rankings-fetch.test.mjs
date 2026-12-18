@@ -44,3 +44,48 @@ test('a login page or a short file never counts as rankings', () => {
   assert.deepEqual(checkCsv([head, ...rows(25)].join('\n'), parseWeeklyRankingsCsv, 20), { ok: true, rows: 25 });
   assert.equal(checkCsv('foo,bar\n1,2', parseRankingsCsv, 1).ok, false, 'no name column');
 });
+
+import { syncFiles, buildManifest } from '../tools/rankings-fetch/schedule.mjs';
+
+test('sync maps local latest files to the data repo paths the app reads', () => {
+  const t = { weekly: [{ name: 'qb' }], dynasty: [{ name: 'sf' }] };
+  assert.deepEqual(syncFiles('/r', t), [
+    { from: '/r/weekly/latest/qb.csv', to: 'weekly/qb.csv', kind: 'weekly' },
+    { from: '/r/dynasty/latest-sf.csv', to: 'dynasty/sf.csv', kind: 'dynasty' },
+  ]);
+});
+
+test('manifest changes only when a file changed, and keeps savedAt for unchanged files', () => {
+  const t1 = new Date('2026-12-16T09:00:00Z'), t2 = new Date('2026-12-17T09:00:00Z');
+  const a = buildManifest([{ path: 'weekly/qb.csv', kind: 'weekly', sha256: 'h1', rows: 40 }], null, t1);
+  assert.equal(a.changed, true);
+  const same = buildManifest([{ path: 'weekly/qb.csv', kind: 'weekly', sha256: 'h1', rows: 40 }], a.manifest, t2);
+  assert.equal(same.changed, false);
+  assert.equal(same.manifest.updatedAt, t1.toISOString());
+  const next = buildManifest([
+    { path: 'weekly/qb.csv', kind: 'weekly', sha256: 'h1', rows: 40 },
+    { path: 'weekly/k.csv', kind: 'weekly', sha256: 'h2', rows: 30 },
+  ], a.manifest, t2);
+  assert.equal(next.changed, true);
+  assert.equal(next.manifest.files['weekly/qb.csv'].savedAt, t1.toISOString());
+  assert.equal(next.manifest.files['weekly/k.csv'].savedAt, t2.toISOString());
+});
+
+import { missingParams } from '../tools/rankings-fetch/schedule.mjs';
+
+test('a download link with the wrong scoring is refused', () => {
+  const link = (type, opt) => `/x/download.php?ranking=weekly&position=QB&scoringType=${type}&scoringOption=${opt}&week=15`;
+  assert.deepEqual(missingParams(link('half', ''), { scoringType: 'half', position: 'QB' }), []);
+  assert.deepEqual(missingParams(link('ppr', ''), { scoringType: 'half' }), ['scoringType=half']);
+  assert.deepEqual(missingParams(link('ppr', 'superflex,tep'), { scoringOption: 'superflex,tep' }), []);
+  assert.deepEqual(missingParams(link('ppr', 'superflex'), { scoringOption: 'superflex,tep' }), ['scoringOption=superflex,tep']);
+  assert.deepEqual(missingParams(null, { scoringType: 'half' }), ['scoringType=half']);
+});
+
+import { triesToday } from '../tools/rankings-fetch/schedule.mjs';
+
+test('tries are counted per day', () => {
+  assert.equal(triesToday({}, '2026-12-18'), 0);
+  assert.equal(triesToday({ tries: { date: '2026-12-18', n: 3 } }, '2026-12-18'), 3);
+  assert.equal(triesToday({ tries: { date: '2026-12-17', n: 3 } }, '2026-12-18'), 0);
+});

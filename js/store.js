@@ -41,6 +41,7 @@ function defaultSettings() {
     weeklyAssignments: {}, // leagueId -> setId, or WEEKLY_NONE to opt one league out
     tiebreakers: {},      // leagueId -> 'h2h' | 'pa' (absent = points-for default)
     divisionModes: {},    // leagueId -> 'in' | 'none' (absent = division winners take top seeds)
+    autoRankings: { repo: '', applied: {}, weeklySetId: '', dynastyProfileId: '', lastCheck: 0, lastResult: null }, // see js/rankingsync.js (token stored separately)
   };
 }
 

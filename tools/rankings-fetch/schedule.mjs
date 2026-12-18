@@ -49,3 +49,29 @@ export function checkCsv(text, parse, minRows) {
   if (parsed.rows.length < minRows) return { ok: false, why: `only ${parsed.rows.length} rows (expected at least ${minRows})` };
   return { ok: true, rows: parsed.rows.length };
 }
+
+// --- sync to the private data repository (read by the app on the phone) ---
+
+// What goes in the data repo, from the local folder. Paths are the app's contract.
+export function syncFiles(root, targets) {
+  const out = [];
+  for (const t of targets.weekly || []) out.push({ from: `${root}/weekly/latest/${t.name}.csv`, to: `weekly/${t.name}.csv`, kind: 'weekly' });
+  for (const t of targets.dynasty || []) out.push({ from: `${root}/dynasty/latest-${t.name}.csv`, to: `dynasty/${t.name}.csv`, kind: 'dynasty' });
+  return out;
+}
+
+// manifest.json: one entry per file with its content hash, so the app fetches only what
+// changed. An entry keeps its savedAt while its hash is unchanged.
+// entries: [{ path, kind, sha256, rows }]
+export function buildManifest(entries, prev, now) {
+  const files = {};
+  for (const e of entries) {
+    const old = prev?.files?.[e.path];
+    files[e.path] = {
+      kind: e.kind, sha256: e.sha256, rows: e.rows,
+      savedAt: old && old.sha256 === e.sha256 ? old.savedAt : now.toISOString(),
+    };
+  }
+  const changed = !prev || JSON.stringify(prev.files) !== JSON.stringify(files);
+  return { changed, manifest: { version: 1, updatedAt: changed ? now.toISOString() : prev.updatedAt, files } };
+}

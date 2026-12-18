@@ -252,11 +252,24 @@ const csv = {
   'weekly-qb.csv': weeklyFor((p) => p.position === 'QB').join('\n') + '\n',
 };
 
+// --- the private data repo as the PC's downloader leaves it (manifest + files) ---
+const { createHash } = await import('node:crypto');
+const sha = (t) => createHash('sha256').update(t).digest('hex');
+const repoFiles = {
+  'weekly/k.csv': weeklyFor((p) => p.position === 'K').join('\n') + '\n',
+  'weekly/qb.csv': csv['weekly-qb.csv'],
+  'dynasty/superflex-tep.csv': csv['rankings-season.csv'],
+};
+const manifest = { version: 1, updatedAt: '2026-12-17T12:00:00.000Z', files: Object.fromEntries(Object.entries(repoFiles).map(([path, text]) =>
+  [path, { kind: path.split('/')[0], sha256: sha(text), rows: text.trim().split('\n').length - 1, savedAt: '2026-12-17T12:00:00.000Z' }])) };
+for (const [path, text] of Object.entries(repoFiles)) csv[`datarepo/${path}`] = text;
+csv['datarepo/manifest.json'] = JSON.stringify(manifest, null, 2) + '\n';
+
 mkdirSync(OUT, { recursive: true });
 for (const [name, data] of Object.entries(files)) {
   const path = join(OUT, name);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, JSON.stringify(data) + '\n');
 }
-for (const [name, text] of Object.entries(csv)) writeFileSync(join(OUT, name), text);
+for (const [name, text] of Object.entries(csv)) { mkdirSync(dirname(join(OUT, name)), { recursive: true }); writeFileSync(join(OUT, name), text); }
 console.log(`wrote ${Object.keys(files).length + Object.keys(csv).length} fixture files, ${Object.keys(players).length} players`);

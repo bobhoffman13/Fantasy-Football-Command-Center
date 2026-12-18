@@ -10,6 +10,9 @@
 // Settings (outside the repo):
 //   ~/.config/ffcc-rankings/credentials.env   PP_USER=... and PP_PASS=...   (the owner fills it in)
 //   FFCC_RANKINGS_DIR                         output folder, default ~/rankings
+//   FFCC_DATA_REPO_DIR                        clone of the PRIVATE repo bobhoffman13/ffcc-rankings-data,
+//                                             default ~/.local/share/ffcc-rankings/data-repo; the app on the
+//                                             phone reads the newest files from there. Skipped if absent.
 // Heavy (starts Chromium): runs only when `ai-mode mode` says ai; otherwise it logs
 // "deferred" and the next hourly run tries again.
 
@@ -19,7 +22,7 @@ import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dueGroups, localDate, weeklyPaths, dynastyPaths, weeklyFoldersToPrune, checkCsv } from './schedule.mjs';
+import { dueGroups, localDate, weeklyPaths, dynastyPaths, weeklyFoldersToPrune, checkCsv, syncFiles, buildManifest } from './schedule.mjs';
 import { parseWeeklyRankingsCsv, parseRankingsCsv } from '../../js/lib/csv.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -28,6 +31,7 @@ const CRED_FILE = join(homedir(), '.config', 'ffcc-rankings', 'credentials.env')
 const PROFILE = join(homedir(), '.local', 'share', 'ffcc-rankings', 'browser-profile'); // keeps the login between runs
 const STATE_FILE = join(ROOT, 'state.json');
 const LOG_FILE = join(ROOT, 'fetch.log');
+const DATA_REPO = process.env.FFCC_DATA_REPO_DIR || join(homedir(), '.local', 'share', 'ffcc-rankings', 'data-repo'); // private repo the app reads
 const LOGIN_URL = 'https://www.playerprofiler.com/login/';
 const PARSERS = { weekly: parseWeeklyRankingsCsv, season: parseRankingsCsv };
 
@@ -182,7 +186,34 @@ async function main() {
   } finally {
     await ctx.close();
   }
+  try { syncToDataRepo(); } catch (e) { failed++; log(`sync FAILED ${e.message}`); }
   if (failed) process.exitCode = 1;
+}
+
+// Copy the newest files into the private data repo with a manifest, and push if anything
+// changed. Only files that passed checkCsv ever reach latest/, so only those are synced.
+function syncToDataRepo() {
+  if (!existsSync(join(DATA_REPO, '.git'))) return;
+  const git = (...a) => execFileSync('git', ['-C', DATA_REPO, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  git('pull', '-q', '--ff-only');
+  const targets = readJson(join(HERE, 'targets.json'), {});
+  const entries = [];
+  for (const f of syncFiles(ROOT, targets)) {
+    if (!existsSync(f.from)) continue;
+    const text = readFileSync(f.from, 'utf8');
+    const parse = f.kind === 'weekly' ? PARSERS.weekly : PARSERS.season;
+    writeFile(join(DATA_REPO, f.to), text);
+    entries.push({ path: f.to, kind: f.kind, sha256: createHash('sha256').update(text).digest('hex'), rows: parse(text).rows.length });
+  }
+  if (!entries.length) return;
+  const prev = readJson(join(DATA_REPO, 'manifest.json'), null);
+  const { changed, manifest } = buildManifest(entries, prev, new Date());
+  if (!changed) return;
+  writeFile(join(DATA_REPO, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  git('add', '-A');
+  git('commit', '-q', '-m', `Rankings ${manifest.updatedAt}`);
+  git('push', '-q');
+  log(`synced to data repo: ${entries.map((e) => e.path).join(', ')}`);
 }
 
 main().catch((e) => { log(`FAILED ${e.message}`); process.exitCode = 1; });

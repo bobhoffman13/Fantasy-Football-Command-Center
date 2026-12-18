@@ -52,3 +52,16 @@ export function describeApplied(items) {
   if (dyn) parts.push('new dynasty rankings');
   return parts.length ? `Rankings updated: ${parts.join(' + ')}` : 'Rankings already up to date';
 }
+
+// PlayerProfiler's kicker file has no position column, so a kicker file uploaded by hand is
+// labelled by its filename and would not be replaced by label. Finds files without any
+// position whose players are mostly the same as the new position-less file's.
+export function supersededFiles(files, newRows, newLabel) {
+  const names = new Set(newRows.map((r) => r.name.toLowerCase()));
+  if (newRows.some((r) => r.pos)) return [];
+  return (files || []).filter((f) => {
+    const rows = f.rows || [];
+    if (f.label === newLabel || !rows.length || rows.some((r) => r.pos)) return false;
+    return rows.filter((r) => names.has(r.name.toLowerCase())).length >= rows.length / 2;
+  }).map((f) => f.id);
+}

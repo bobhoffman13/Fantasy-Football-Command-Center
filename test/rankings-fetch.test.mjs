@@ -70,3 +70,22 @@ test('manifest changes only when a file changed, and keeps savedAt for unchanged
   assert.equal(next.manifest.files['weekly/qb.csv'].savedAt, t1.toISOString());
   assert.equal(next.manifest.files['weekly/k.csv'].savedAt, t2.toISOString());
 });
+
+import { missingParams } from '../tools/rankings-fetch/schedule.mjs';
+
+test('a download link with the wrong scoring is refused', () => {
+  const link = (type, opt) => `/x/download.php?ranking=weekly&position=QB&scoringType=${type}&scoringOption=${opt}&week=15`;
+  assert.deepEqual(missingParams(link('half', ''), { scoringType: 'half', position: 'QB' }), []);
+  assert.deepEqual(missingParams(link('ppr', ''), { scoringType: 'half' }), ['scoringType=half']);
+  assert.deepEqual(missingParams(link('ppr', 'superflex,tep'), { scoringOption: 'superflex,tep' }), []);
+  assert.deepEqual(missingParams(link('ppr', 'superflex'), { scoringOption: 'superflex,tep' }), ['scoringOption=superflex,tep']);
+  assert.deepEqual(missingParams(null, { scoringType: 'half' }), ['scoringType=half']);
+});
+
+import { triesToday } from '../tools/rankings-fetch/schedule.mjs';
+
+test('tries are counted per day', () => {
+  assert.equal(triesToday({}, '2026-12-18'), 0);
+  assert.equal(triesToday({ tries: { date: '2026-12-18', n: 3 } }, '2026-12-18'), 3);
+  assert.equal(triesToday({ tries: { date: '2026-12-17', n: 3 } }, '2026-12-18'), 0);
+});

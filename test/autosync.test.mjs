@@ -50,3 +50,18 @@ test('summary text', () => {
   assert.equal(describeApplied([{ kind: 'weekly', label: 'QB' }, { kind: 'weekly', label: 'K' }, { kind: 'dynasty', label: 'dynasty' }]),
     'Rankings updated: weekly QB, K + new dynasty rankings');
 });
+
+import { supersededFiles } from '../js/lib/autosync.js';
+
+test('a hand-uploaded kicker file without positions is replaced, other files are not', () => {
+  const k = (...names) => names.map((name) => ({ name, pos: '' }));
+  const files = [
+    { id: 'old-k', label: 'weekly-kickers', rows: k('Will Reichard', 'Jake Bates', 'Old Kicker') },
+    { id: 'qb', label: 'QB', rows: [{ name: 'Will Reichard', pos: 'QB' }] },
+    { id: 'other', label: 'misc', rows: k('Somebody Else', 'Another One') },
+    { id: 'k', label: 'K', rows: k('Will Reichard') },
+  ];
+  assert.deepEqual(supersededFiles(files, k('Will Reichard', 'Jake Bates'), 'K'), ['old-k']);
+  assert.deepEqual(supersededFiles(files, [{ name: 'Will Reichard', pos: 'QB' }], 'QB'), [], 'files with positions replace by label');
+  assert.deepEqual(supersededFiles(undefined, k('A'), 'K'), []);
+});

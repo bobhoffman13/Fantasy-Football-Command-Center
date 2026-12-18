@@ -5,7 +5,7 @@ folder for their own use. Nothing it downloads, and no login, ever goes into thi
 (it is public). Runs on the owner's PC only — never in GitHub Actions.
 
 **What and when** (`targets.json`, `schedule.mjs`): half-PPR weekly QB, Flex, DST and K every day
-Wednesday–Sunday; dynasty (half PPR, Superflex, TE premium) checked weekly and kept only when it
+Wednesday–Sunday; dynasty (Superflex, TE premium) checked weekly and kept only when it
 changed. The timer runs hourly 07:13–22:13; a run with nothing due exits without starting a
 browser, and in gaming mode it logs `deferred` and the next hour tries again.
 
@@ -16,10 +16,15 @@ a half-empty download never overwrites good rankings.
 
 ## Setup
 1. Owner: put the login in `~/.config/ffcc-rankings/credentials.env` (`PP_USER=`, `PP_PASS=`; file mode 600).
-2. In AI mode: `node tools/rankings-fetch/fetch.mjs --discover` → `~/rankings/_discover/` has each page's
-   controls and a screenshot. Set `steps` (scoring choices) and `export` in `targets.json` from it.
+2. Only if the site changes: `node tools/rankings-fetch/fetch.mjs --discover` (AI mode) records each page's controls and a
+   screenshot in `~/rankings/_discover/`. In `targets.json`, `steps` are the scoring buttons to press and `expect` is what the
+   Download link must then contain; a file with other scoring is refused.
 3. `node tools/rankings-fetch/fetch.mjs --force`, check `~/rankings`.
-4. Install the timer:
-   `cp tools/rankings-fetch/systemd/ffcc-rankings.* ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now ffcc-rankings.timer`
+4. Install: the job runs from its own clone, not from the working folder.
+   `git clone ~/code/Fantasy-Football-Command-Center ~/.local/share/ffcc-rankings/app && cd ~/.local/share/ffcc-rankings/app && npm ci --ignore-scripts`
+   then `cp tools/rankings-fetch/systemd/ffcc-rankings.* ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now ffcc-rankings.timer`
+   Update after a change to the tool or the CSV parser: `git -C ~/.local/share/ffcc-rankings/app pull`.
    Remove: `systemctl --user disable --now ffcc-rankings.timer` and delete the two files.
    The service pins Node's path (nvm); after a Node upgrade, update it.
+
+A failing download is tried at most 3 times a day. Look in `~/rankings/fetch.log`.

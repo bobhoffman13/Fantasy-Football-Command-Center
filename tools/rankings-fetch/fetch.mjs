@@ -22,13 +22,13 @@ import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dueGroups, localDate, weeklyPaths, dynastyPaths, weeklyFoldersToPrune, checkCsv, syncFiles, buildManifest } from './schedule.mjs';
+import { dueGroups, localDate, weeklyPaths, dynastyPaths, weeklyFoldersToPrune, checkCsv, syncFiles, buildManifest, missingParams, triesToday, MAX_TRIES_PER_DAY } from './schedule.mjs';
 import { parseWeeklyRankingsCsv, parseRankingsCsv } from '../../js/lib/csv.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.FFCC_RANKINGS_DIR || join(homedir(), 'rankings');
 const CRED_FILE = join(homedir(), '.config', 'ffcc-rankings', 'credentials.env');
-const PROFILE = join(homedir(), '.local', 'share', 'ffcc-rankings', 'browser-profile'); // keeps the login between runs
+const PROFILE = join(homedir(), '.local', 'share', 'ffcc-rankings', 'browser-profile'); // the site's login ends with the browser, so each run signs in
 const STATE_FILE = join(ROOT, 'state.json');
 const LOG_FILE = join(ROOT, 'fetch.log');
 const DATA_REPO = process.env.FFCC_DATA_REPO_DIR || join(homedir(), '.local', 'share', 'ffcc-rankings', 'data-repo'); // private repo the app reads
@@ -83,24 +83,35 @@ async function ensureLoggedIn(page) {
   if (await page.locator('#user_pass').count()) throw new Error('login failed (still on the login form): check the credentials file');
 }
 
+const LINK = 'a[href*="download.php"]';
+
+// The page's Download link, which carries the chosen scoring in its address.
+async function downloadHref(page) {
+  return page.locator(LINK).first().getAttribute('href');
+}
+
+// Click each scoring choice and wait until the Download link reflects it. A choice that
+// changes nothing is an error: the site defaults to full PPR / 1QB, and a file with the
+// wrong scoring would look perfectly normal.
 async function runSteps(page, steps) {
-  for (const s of steps || []) {
-    if (s.click) await page.getByText(new RegExp(s.click, 'i')).first().click();
-    if (s.select) await page.locator(s.select.selector).selectOption({ label: s.select.label });
-    await page.waitForTimeout(800);
+  for (const name of steps || []) {
+    const before = await downloadHref(page);
+    await page.getByRole('button', { name, exact: true }).click();
+    await page.waitForFunction(([sel, old]) => document.querySelector(sel)?.getAttribute('href') !== old, [LINK, before], { timeout: 15_000 })
+      .catch(() => { throw new Error(`choosing "${name}" did not change the download link`); });
   }
 }
 
 async function download(page, target) {
-  await page.goto(target.url, { waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(2000);
+  await page.goto(target.url, { waitUntil: 'load' });
+  await page.locator(LINK).first().waitFor({ timeout: 20_000 })
+    .catch(() => { throw new Error('no Download button (logged out, or the page changed; run --discover)'); });
   await runSteps(page, target.steps);
-  const re = new RegExp(target.export, 'i');
-  const control = page.getByRole('button', { name: re }).or(page.getByRole('link', { name: re })).first();
-  if (!(await control.count())) throw new Error(`no export control matching /${target.export}/ on ${target.url} (run --discover)`);
-  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30_000 }), control.click()]);
-  const path = await dl.path();
-  return readFileSync(path, 'utf8');
+  const href = await downloadHref(page);
+  const missing = missingParams(href, target.expect);
+  if (missing.length) throw new Error(`wrong download link, missing ${missing.join(', ')}: ${href}`);
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30_000 }), page.locator(LINK).first().click()]);
+  return readFileSync(await dl.path(), 'utf8');
 }
 
 async function discover(page) {
@@ -136,8 +147,14 @@ async function main() {
   const state = readJson(STATE_FILE, {});
   const due = DISCOVER ? [] : dueGroups(now, state, { force: FORCE });
   if (!DISCOVER && !due.length) return; // nothing due: quiet exit, no browser
+  const tries = triesToday(state, localDate(now));
+  if (!DISCOVER && !FORCE && tries >= MAX_TRIES_PER_DAY) return; // failed enough today; tomorrow again
   if (!aiMode()) { log(`deferred (${due.join('+') || 'discover'}): computer not in AI mode`); return; }
 
+  if (!DISCOVER) { // counted before the sign-in, so a crash counts too
+    state.tries = { date: localDate(now), n: tries + 1 };
+    writeFile(STATE_FILE, JSON.stringify(state, null, 2));
+  }
   const { chromium } = await import('playwright');
   const ctx = await chromium.launchPersistentContext(PROFILE, { headless: true, acceptDownloads: true });
   let failed = 0;

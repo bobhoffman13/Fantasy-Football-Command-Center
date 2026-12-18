@@ -256,7 +256,9 @@ const csv = {
 const { createHash } = await import('node:crypto');
 const sha = (t) => createHash('sha256').update(t).digest('hex');
 const repoFiles = {
-  'weekly/k.csv': weeklyFor((p) => p.position === 'K').join('\n') + '\n',
+  // Like the real kicker file: no Position column and an empty Week.
+  'weekly/k.csv': ['Rank,"Full Name","Team Abbrev",Week,Opponent,"Projected Points"'].concat(overall.filter((p) => p.position === 'K')
+    .map((p, i) => [i + 1, q(nameOf(p)), p.team, '', 'OPP', proj(p, i)].join(','))).join('\n') + '\n',
   'weekly/qb.csv': csv['weekly-qb.csv'],
   'dynasty/superflex-tep.csv': csv['rankings-season.csv'],
 };

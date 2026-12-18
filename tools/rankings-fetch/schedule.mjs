@@ -75,3 +75,15 @@ export function buildManifest(entries, prev, now) {
   const changed = !prev || JSON.stringify(prev.files) !== JSON.stringify(files);
   return { changed, manifest: { version: 1, updatedAt: changed ? now.toISOString() : prev.updatedAt, files } };
 }
+
+// Which expected query parameters ({ name: value }) the download link does not have.
+export function missingParams(href, expect = {}) {
+  const q = new URL(href || '', 'https://x.invalid').searchParams;
+  return Object.entries(expect).filter(([k, v]) => q.get(k) !== v).map(([k, v]) => `${k}=${v}`);
+}
+
+// A failing day must not mean a sign-in every hour (that could get the account locked).
+export const MAX_TRIES_PER_DAY = 3;
+export function triesToday(state, today) {
+  return state?.tries?.date === today ? state.tries.n : 0;
+}

@@ -4,7 +4,7 @@
   "files": {
     "weekly/k.csv": {
       "kind": "weekly",
-      "sha256": "4ee00b3fe0bc409844d380801f6dea463e3fec22d1bc0234f3ea4a872ab77303",
+      "sha256": "8ec5416167645320bb47270778c5c0368b744c746d96c73b459b0f91cbee8af0",
       "rows": 32,
       "savedAt": "2026-12-17T12:00:00.000Z"
     },

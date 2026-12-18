@@ -5,10 +5,10 @@
 // The token is a fine-grained, read-only token for that one repo. It is stored under its
 // own localStorage key, NOT in settings, so backups and the alert config never contain it.
 
-import { getState, setSettings, getWeeklySets, addWeeklySet, addWeeklyFile, getProfiles, addProfile, updateProfile } from './store.js';
+import { getState, setSettings, getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, getProfiles, addProfile, updateProfile } from './store.js';
 import { parseWeeklyRankingsCsv, parseRankingsCsv } from './lib/csv.js';
 import { clearLookupCache } from './lib/players.js';
-import { changedFiles, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied } from './lib/autosync.js';
+import { changedFiles, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied, supersededFiles } from './lib/autosync.js';
 
 const TOKEN_KEY = 'ffcc:rankingsToken';
 let running = null;
@@ -66,6 +66,8 @@ export function syncRankings({ force = false } = {}) {
             setId = set.id;
             setSettings({ autoRankings: { ...getState().settings.autoRankings, weeklySetId: setId } });
           }
+          const current = getWeeklySets().find((x) => x.id === setId);
+          for (const id of supersededFiles(current?.files, parsed.rows, label)) await removeWeeklyFile(setId, id);
           await addWeeklyFile(setId, { label, rows: parsed.rows, week: parsed.week ?? null });
           applied.push({ kind: 'weekly', label });
         } else {

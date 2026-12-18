@@ -1,0 +1,46 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { dueGroups, localDate, weeklyPaths, dynastyPaths, weeklyFoldersToPrune, checkCsv } from '../tools/rankings-fetch/schedule.mjs';
+import { parseWeeklyRankingsCsv, parseRankingsCsv } from '../js/lib/csv.js';
+
+const at = (iso) => new Date(iso); // local time (no Z)
+// 2026-12-14 is a Monday.
+const MON = at('2026-12-14T09:00:00'), TUE = at('2026-12-15T09:00:00'), WED = at('2026-12-16T09:00:00'), SUN = at('2026-12-20T09:00:00');
+
+test('weekly files are due Wednesday through Sunday, once a day', () => {
+  const dyn = { dynastyCheckedAt: MON.getTime() };
+  assert.deepEqual(dueGroups(MON, dyn), []);
+  assert.deepEqual(dueGroups(TUE, dyn), []);
+  assert.deepEqual(dueGroups(WED, dyn), ['weekly']);
+  assert.deepEqual(dueGroups(SUN, dyn), ['weekly']);
+  assert.deepEqual(dueGroups(WED, { ...dyn, weeklyDone: '2026-12-16' }), [], 'already done today');
+  assert.deepEqual(dueGroups(at('2026-12-17T07:00:00'), { ...dyn, weeklyDone: '2026-12-16' }), ['weekly'], 'next day again');
+});
+
+test('dynasty is checked once a week and on the first run', () => {
+  assert.deepEqual(dueGroups(MON, {}), ['dynasty']);
+  assert.deepEqual(dueGroups(at('2026-12-20T20:00:00'), { weeklyDone: '2026-12-20', dynastyCheckedAt: MON.getTime() }), []);
+  assert.deepEqual(dueGroups(at('2026-12-21T09:00:00'), { dynastyCheckedAt: MON.getTime() }), ['dynasty']);
+  assert.deepEqual(dueGroups(TUE, { weeklyDone: 'x', dynastyCheckedAt: TUE.getTime() }, { force: true }), ['weekly', 'dynasty']);
+});
+
+test('paths: dated history plus latest', () => {
+  assert.equal(localDate(WED), '2026-12-16');
+  assert.deepEqual(weeklyPaths('/r', '2026-12-16', 'qb'), ['/r/weekly/2026-12-16/qb.csv', '/r/weekly/latest/qb.csv']);
+  assert.deepEqual(dynastyPaths('/r', '2026-12-16', 'sf'), ['/r/dynasty/2026-12-16-sf.csv', '/r/dynasty/latest-sf.csv']);
+});
+
+test('old dated weekly folders are pruned, latest never', () => {
+  const names = ['latest', '2026-09-01', '2026-12-16', 'junk'];
+  assert.deepEqual(weeklyFoldersToPrune(names, WED, 60), ['2026-09-01']);
+});
+
+test('a login page or a short file never counts as rankings', () => {
+  const head = 'Rank,"Full Name","Team Abbrev",Position,Week,Opponent,"Projected Points"';
+  const rows = (n) => Array.from({ length: n }, (_, i) => `${i + 1},"Player ${i}",KC,QB,15,DEN,${20 - i * 0.1}`);
+  assert.equal(checkCsv('<!DOCTYPE html><html>Log In</html>', parseWeeklyRankingsCsv, 1).ok, false);
+  assert.equal(checkCsv('', parseWeeklyRankingsCsv, 1).ok, false);
+  assert.equal(checkCsv([head, ...rows(5)].join('\n'), parseWeeklyRankingsCsv, 20).ok, false);
+  assert.deepEqual(checkCsv([head, ...rows(25)].join('\n'), parseWeeklyRankingsCsv, 20), { ok: true, rows: 25 });
+  assert.equal(checkCsv('foo,bar\n1,2', parseRankingsCsv, 1).ok, false, 'no name column');
+});

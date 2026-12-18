@@ -9,7 +9,7 @@ rankings (CSV) laid over every roster, free agent and lineup decision.
 
 ## What it does today
 - Connects to a Sleeper account (public Sleeper API, no login) and lists the leagues; each league marked dynasty/redraft and commish.
-- Ranking profiles from uploaded CSVs, assigned per league; weekly projection files with TE premium.
+- Ranking profiles from uploaded CSVs, assigned per league; weekly projection files (TE premium is built in open PR #3, not yet merged).
 - Views: home action plan, overview, matchup, lineup optimizer, free agents, waivers, targets, trade finder (FantasyCalc values),
   roster rank (weakest 10 vs best 10 free agents), playoff race and simulation, commish tools, draft.
 - Installable on the iPhone as a PWA (service worker, manifest).
@@ -30,4 +30,4 @@ Costs or accounts: none known (GitHub Pages free; a Pushover account only for th
 - What should come next? The lead proposes a roadmap after reading the code; nothing is approved yet.
 - The repository is public. GitHub Pages on a free account needs that; private would need a paid plan or another host. Recommendation: keep it public, no secrets in it.
 - The scheduled Waiver Alerts workflow is switched off (disabled manually). Wanted again?
-- Open pull request #3 (TE premium, October) and five old `claude/` branches: already merged, or to close? Recommendation: the lead checks and proposes.
+- Open pull request #3 (TE premium, October): not merged, merges cleanly, tests pass. The five other `claude/` branches are fully merged. See roadmap phase A in STATUS.md.

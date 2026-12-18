@@ -1,0 +1,10 @@
+[Unit]
+Description=FFCC: rankings download, hourly 07:13-22:13 (does nothing when nothing is due)
+
+[Timer]
+OnCalendar=*-*-* 07..22:13
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

@@ -3,7 +3,8 @@ name: check
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'lead/**']
+  workflow_dispatch: {}
 permissions:
   contents: read
 concurrency:
@@ -18,3 +19,23 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --test "test/**/*.test.mjs"
+  smoke:
+    # Every screen at phone size in Chromium, against test/smoke/fixtures (no live API).
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke
+        env:
+          SMOKE_SHOTS: smoke-shots
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots
+          path: smoke-shots
+          if-no-files-found: ignore
+          retention-days: 7

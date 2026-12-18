@@ -18,3 +18,6 @@ companion/node_modules/
 # Claude Code: other sessions working copies and personal settings
 .claude/worktrees/
 .claude/settings.local.json
+
+# Dev tooling (Playwright for the smoke test)
+node_modules/

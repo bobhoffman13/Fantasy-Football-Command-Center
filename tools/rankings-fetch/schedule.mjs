@@ -1,0 +1,51 @@
+// Pure decisions for the rankings downloader: what is due now, where files go, whether a
+// downloaded file is real rankings. No I/O here, so it is unit-tested (test/rankings-fetch.test.mjs).
+
+// Local calendar date YYYY-MM-DD (the PC's time zone: "every day" means the owner's day).
+export function localDate(now) {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+// Weekly rankings: every day Wednesday through Sunday (the owner's routine), once a day.
+export const WEEKLY_DAYS = new Set([3, 4, 5, 6, 0]); // Wed Thu Fri Sat Sun (getDay)
+// Dynasty rankings: checked once a week.
+export const DYNASTY_EVERY_MS = 6.5 * 24 * 60 * 60 * 1000;
+
+// state: { weeklyDone: 'YYYY-MM-DD' | null, dynastyCheckedAt: ms | null }
+export function dueGroups(now, state = {}, { force = false } = {}) {
+  const due = [];
+  const today = localDate(now);
+  if (force || (WEEKLY_DAYS.has(now.getDay()) && state.weeklyDone !== today)) due.push('weekly');
+  if (force || !state.dynastyCheckedAt || now.getTime() - state.dynastyCheckedAt >= DYNASTY_EVERY_MS) due.push('dynasty');
+  return due;
+}
+
+// Where a weekly file goes: a dated copy (history) and latest/ (what you upload or sync).
+export function weeklyPaths(root, date, name) {
+  return [`${root}/weekly/${date}/${name}.csv`, `${root}/weekly/latest/${name}.csv`];
+}
+
+// Dynasty is kept only when it changed since the last kept copy.
+export function dynastyPaths(root, date, name) {
+  return [`${root}/dynasty/${date}-${name}.csv`, `${root}/dynasty/latest-${name}.csv`];
+}
+
+// Dated weekly folders older than keepDays are pruned (latest/ is never touched).
+export function weeklyFoldersToPrune(folderNames, now, keepDays = 60) {
+  const cutoff = now.getTime() - keepDays * 24 * 60 * 60 * 1000;
+  return folderNames.filter((n) => /^\d{4}-\d{2}-\d{2}$/.test(n) && new Date(`${n}T12:00:00`).getTime() < cutoff);
+}
+
+// A login wall or error page saved as .csv must never replace good rankings.
+// parse: the app's own parser for that kind of file (js/lib/csv.js), so "valid" means
+// "the app will accept it".
+export function checkCsv(text, parse, minRows) {
+  if (!text || /^\s*</.test(text)) return { ok: false, why: 'not a CSV (looks like a web page — logged out?)' };
+  const parsed = parse(text);
+  if (parsed.error) return { ok: false, why: parsed.error };
+  if (parsed.rows.length < minRows) return { ok: false, why: `only ${parsed.rows.length} rows (expected at least ${minRows})` };
+  return { ok: true, rows: parsed.rows.length };
+}

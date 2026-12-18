@@ -30,7 +30,6 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
-- D: fill in `~/.config/ffcc-rankings/credentials.env` (PP_USER, PP_PASS).
 - Release `lead/roadmap` to main (TE premium, weekly-projection fix in Home plan, season rollover card, tests). Asked 2026-12-17.
 - Dynasty/rookie draft (rest of C): what do you use in the offseason?
 - Waiver Alerts schedule back on? (currently disabled_manually)
@@ -39,11 +38,11 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 
 ## Findings (not approved, proposals)
 - Lineup "Changes to make" pairs START/SIT oddly when several slots shift (smoke screenshot: "START Kayshon Boutte (6.6) / SIT Rhamondre Stevenson (19.0), -12.4 points"); the suggested lineup itself is right. `pairLineupChanges` in `js/lib/lineup.js`.
+- Dynasty ranking "Audric Estimé" does not match Sleeper (accent in the name).
 - Home plan: a position may be flagged as a need when no opponent has a Lifetime Value there (`genPositionalWeakness`, reported by the test agent, unverified).
 
 ## Waiting for AI Mode
-- [ ] D: `node tools/rankings-fetch/fetch.mjs --discover` (after credentials), set selectors in `targets.json`, `--force`, then install the timer (README step 4).
-- [ ] `npm ci && npm run test:smoke` locally (same test CI runs on GitHub; local run only needed to debug a CI failure).
+Nothing.
 
 ## How it fits together
 `index.html` loads `js/main.js`; `js/router.js` switches the views in `js/views/`; logic in `js/lib/` (tested in `test/`); Sleeper and FantasyCalc

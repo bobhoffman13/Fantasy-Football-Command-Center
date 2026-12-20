@@ -5,7 +5,7 @@ folder for their own use. Nothing it downloads, and no login, ever goes into thi
 (it is public). Runs on the owner's PC only — never in GitHub Actions.
 
 **What and when** (`targets.json`, `schedule.mjs`): half-PPR weekly QB, Flex, DST and K every day
-Wednesday–Sunday; dynasty (Superflex, TE premium) checked weekly and kept only when it
+Wednesday–Sunday (about 7:15; on Sunday also 8:15 and 9:15, before the 10 am kickoffs); dynasty (Superflex, TE premium) checked weekly and kept only when it
 changed. The timer runs hourly 07:13–22:13; a run with nothing due exits without starting a
 browser, and in gaming mode it logs `deferred` and the next hour tries again.
 
@@ -27,4 +27,4 @@ a half-empty download never overwrites good rankings.
    Remove: `systemctl --user disable --now ffcc-rankings.timer` and delete the two files.
    The service pins Node's path (nvm); after a Node upgrade, update it.
 
-A failing download is tried at most 3 times a day. Look in `~/rankings/fetch.log`.
+After 3 failed runs in a day it stops until the next day. Look in `~/rankings/fetch.log`.

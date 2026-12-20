@@ -191,9 +191,10 @@ async function main() {
         }
       }
       // A failed group stays due, so the next hourly run tries it again.
-      if (groupOk && group === 'weekly') state.weeklyDone = date;
+      if (groupOk && group === 'weekly') state.weeklyDoneAt = now.getTime();
       if (groupOk && group === 'dynasty') state.dynastyCheckedAt = now.getTime();
     }
+    if (!failed) state.tries = { date, n: 0 };
     writeFile(STATE_FILE, JSON.stringify(state, null, 2));
 
     const weeklyDir = join(ROOT, 'weekly');

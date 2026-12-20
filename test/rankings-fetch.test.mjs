@@ -5,23 +5,35 @@ import { parseWeeklyRankingsCsv, parseRankingsCsv } from '../js/lib/csv.js';
 
 const at = (iso) => new Date(iso); // local time (no Z)
 // 2026-12-14 is a Monday.
-const MON = at('2026-12-14T09:00:00'), TUE = at('2026-12-15T09:00:00'), WED = at('2026-12-16T09:00:00'), SUN = at('2026-12-20T09:00:00');
+const MON = at('2026-12-14T09:00:00'), TUE = at('2026-12-15T09:00:00'), WED = at('2026-12-16T09:00:00');
 
-test('weekly files are due Wednesday through Sunday, once a day', () => {
+const done = (iso) => ({ dynastyCheckedAt: MON.getTime(), weeklyDoneAt: at(iso).getTime() });
+
+test('weekly files are due Wednesday through Saturday, once a day from 7 am', () => {
   const dyn = { dynastyCheckedAt: MON.getTime() };
   assert.deepEqual(dueGroups(MON, dyn), []);
   assert.deepEqual(dueGroups(TUE, dyn), []);
   assert.deepEqual(dueGroups(WED, dyn), ['weekly']);
-  assert.deepEqual(dueGroups(SUN, dyn), ['weekly']);
-  assert.deepEqual(dueGroups(WED, { ...dyn, weeklyDone: '2026-12-16' }), [], 'already done today');
-  assert.deepEqual(dueGroups(at('2026-12-17T07:00:00'), { ...dyn, weeklyDone: '2026-12-16' }), ['weekly'], 'next day again');
+  assert.deepEqual(dueGroups(at('2026-12-16T06:30:00'), dyn), [], 'not before 7');
+  assert.deepEqual(dueGroups(at('2026-12-16T21:13:00'), done('2026-12-16T07:14:00')), [], 'already done today');
+  assert.deepEqual(dueGroups(at('2026-12-17T07:13:00'), done('2026-12-16T20:00:00')), ['weekly'], 'next day again');
+});
+
+test('Sunday: three morning downloads, missed ones are caught up once', () => {
+  assert.deepEqual(dueGroups(at('2026-12-20T07:13:00'), done('2026-12-19T07:14:00')), ['weekly']);
+  assert.deepEqual(dueGroups(at('2026-12-20T07:50:00'), done('2026-12-20T07:14:00')), []);
+  assert.deepEqual(dueGroups(at('2026-12-20T08:13:00'), done('2026-12-20T07:14:00')), ['weekly']);
+  assert.deepEqual(dueGroups(at('2026-12-20T09:13:00'), done('2026-12-20T08:14:00')), ['weekly']);
+  assert.deepEqual(dueGroups(at('2026-12-20T10:13:00'), done('2026-12-20T09:14:00')), [], 'no more after the third');
+  assert.deepEqual(dueGroups(at('2026-12-20T12:13:00'), done('2026-12-19T07:14:00')), ['weekly'], 'PC was busy all morning');
+  assert.deepEqual(dueGroups(at('2026-12-20T13:13:00'), done('2026-12-20T12:14:00')), []);
 });
 
 test('dynasty is checked once a week and on the first run', () => {
   assert.deepEqual(dueGroups(MON, {}), ['dynasty']);
-  assert.deepEqual(dueGroups(at('2026-12-20T20:00:00'), { weeklyDone: '2026-12-20', dynastyCheckedAt: MON.getTime() }), []);
+  assert.deepEqual(dueGroups(at('2026-12-20T20:00:00'), done('2026-12-20T09:14:00')), []);
   assert.deepEqual(dueGroups(at('2026-12-21T09:00:00'), { dynastyCheckedAt: MON.getTime() }), ['dynasty']);
-  assert.deepEqual(dueGroups(TUE, { weeklyDone: 'x', dynastyCheckedAt: TUE.getTime() }, { force: true }), ['weekly', 'dynasty']);
+  assert.deepEqual(dueGroups(TUE, { dynastyCheckedAt: TUE.getTime() }, { force: true }), ['weekly', 'dynasty']);
 });
 
 test('paths: dated history plus latest', () => {

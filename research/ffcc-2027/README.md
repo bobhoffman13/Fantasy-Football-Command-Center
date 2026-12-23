@@ -46,7 +46,7 @@ Square brackets are 95% intervals. The rules every workstream followed: [CONTRAC
 
 ## Run it
 ```bash
-bash research/ffcc-2027/review/verify.sh            # safety scan, every test, app untouched (about 5 minutes)
+bash research/ffcc-2027/review/verify.sh            # safety scan, every test, app untouched (about a minute)
 node research/ffcc-2027/a-audit/combined/prove.mjs  # the merged repairs on a copy of the app
 bash research/ffcc-2027/a-audit/combined/browser.sh # the same in a real browser, before and after
 ```

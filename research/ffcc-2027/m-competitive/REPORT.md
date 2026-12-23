@@ -95,8 +95,8 @@ Every idea costs $0 a month. Hours are for a supervised session, after the bridg
 
 | Rank | Idea nobody offers in this form | Expected value | Evidence | Complexity | Hours |
 |---|---|---|---|---|---|
-| 1 | **One Sunday list for five leagues:** who is out, which slot is empty, which free player would start, what to type into Sleeper | up to +0.64 wins per redraft league and season [0.40, 0.88], +0.10 per dynasty league | REAL points, SYNTHETIC rosters (I, R2) | medium: needs kickoff times and one fresh list | 6 |
-| 2 | **A trade page that does not believe its best idea:** own opinion at its earned weight, both sides, picks and cuts | +4.7 points a week [3.7, 5.8] per dynasty trade that is accepted, about two thirds of a win | SYNTHETIC league, REAL error sizes (D) | high | 14 |
+| 1 | **One Sunday list for five leagues:** who is out, which slot is empty, which free player would start, what to type into Sleeper | +0.20 wins per redraft league and season [0.15, 0.26] on top of a weekly claim (+0.64 [0.40, 0.88] if nobody touches the roster), +0.10 per dynasty league | REAL points, SYNTHETIC rosters (I, R2) | medium: needs kickoff times and one fresh list | 6 |
+| 2 | **A trade page that does not believe its best idea:** own opinion at its earned weight, both sides, picks and cuts | 4.7 points a week [4.5, 5.0] arrived per win-now proposal, about two thirds of a win, if the partner says yes; one in five made the line-up worse | REAL rosters, players and points of 2020, 520 leagues (D) | high | 14 |
 | 3 | **Pick calendar with the original owner** | a first costs 0.56 and is worth about 0.8 right after the draft; offered ones a tenth less | REAL, three classes (R1, C) | low | 2 |
 | 4 | **One line per dynasty team: which seasons count** | up to +28 to +44 title points over three or five seasons against sitting still; two thirds of it if any fitting trade is taken | SYNTHETIC, checked for one year (F) | low: two lines of rules | 2 |
 | 5 | **Dated forecasts: does my list beat the market?** | nothing in 2027; afterwards the right weight for the own opinion | method tested, no own data yet (N) | low, but only if saved from now on | 5 |

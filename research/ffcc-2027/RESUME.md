@@ -11,19 +11,18 @@ Updated by the PI after every phase. If a session stops, start with this file.
 - Raw data: recreate outside the repository with `FFCC_DATA=<dir> bash research/ffcc-2027/shared/py/fetch_data.sh` (about 2 minutes, includes the
   dated git history), then `shared/py/extract_dp_history.py`, `e-models/weekly/extract_weekly_history.py` and `e-models/season/extract_archive_2019.py`.
 
-## State (2026-12-23 11:35 UTC)
+## State (2026-12-23 16:30 UTC)
 | Workstream | State | Where |
 |---|---|---|
 | Foundation, data rebuild, real-league loader | done | `shared/`, `CONTRACTS.md`, `BRIEFS.md` |
 | A audit | **done**. One merged repair set, corrected in three rounds, tried step by step on `main` and `lead/next` (every test passes after each step) | `a-audit/combined/README.md`, `DEFECTS.md` |
-| B valuation, C picks, D trades | **done**, corrected after the statistics and the software review; D's experiments repeated with the corrected engines | `b-valuation/`, `c-picks/`, `d-trades/` |
-| Bridge from the app's data to the engines | **done**, 60 tests; never saw a real answer from Sleeper | `adapter/` |
+| B valuation, C picks, D trades | **done**, corrected after the statistics, software and football reviews (two looks). All tests of the trade engine repeated on the last version; `d-trades/run_all.sh replay` rebuilds the ones with real players | `b-valuation/`, `c-picks/`, `d-trades/` |
+| Bridge from the app's data to the engines | **done**; never saw a real answer from Sleeper | `adapter/` |
 | E models, R real leagues, N accountability, G draft, H opponents, J data, L architecture, M competitors | **done** | their directories |
 | F several seasons, I weekly decisions | **done** | `f-seasons/`, `i-weekly/` |
-| K three designs and gallery | Sample league rebuilt (`k-ux/shared/make-demo.mjs`, ten tests). **Next: revision by the three authors** (`k-ux/REVISION.md`). Until then `index.html` of each design still shows the old sample data and the tests of the three designs fail with the new one. Then pictures and videos (`node k-ux/gallery/shoot.mjs`), `gallery/build.mjs`, `check.mjs`, publish | `k-ux/` |
-| Reviews | 1, 3, 4, 5 done and built in, see `review/DISAGREEMENTS.md`. **Open: 2 football, 6 cost and complexity, 7 does it win** | `review/` |
-| Roadmap, handoff | written; adapt after reviews 2, 6, 7 | `ROADMAP.md`, `HANDOFF.md` |
-| Summary | **next** | `SUMMARY.md` |
+| K three designs and gallery | **done**: revised after the critique, 48 pictures, three videos. After a change of a design: `node k-ux/shared/inline.mjs <design>`, `node k-ux/gallery/shoot.mjs --only=<design>`, `node k-ux/gallery/build.mjs`, `node k-ux/gallery/check.mjs` | `k-ux/` |
+| Reviews | 1 to 5 done and built in, see `review/DISAGREEMENTS.md`. **6 cost and complexity and 7 does it win: running** | `review/` |
+| Summary, roadmap, handoff | written; adapt after reviews 6 and 7 | `SUMMARY.md`, `ROADMAP.md`, `HANDOFF.md` |
 
 Known and open:
 - Nothing has run on a real iPhone or against the real Sleeper (its address is blocked in this environment).

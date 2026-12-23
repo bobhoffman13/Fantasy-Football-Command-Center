@@ -10,7 +10,7 @@
    "withThreeTeamTrade": 0.94,
    "threeTeamBeatsTwo": 0.38,
    "bestTwo": 6.95,
-   "bestThreeSameTeams": 6.04,
+   "bestThreeSameTeams": 5.94,
    "withSequence": 0.88,
    "sequenceTotal": 9.98,
    "onlyThreeTeam": 0
@@ -22,8 +22,8 @@
    "threeTeamBeatsTwo": 0.38,
    "bestTwo": 1273.34,
    "bestThreeSameTeams": 1306.47,
-   "withSequence": 0.75,
-   "sequenceTotal": 1879.8,
+   "withSequence": 0.69,
+   "sequenceTotal": 1871.21,
    "onlyThreeTeam": 0
   },
   "redraft now": {
@@ -45,7 +45,7 @@
   "medianRatioForPartner": {
    "opening": 0.83,
    "target": 0.97,
-   "walkAway": 1.19
+   "walkAway": 1.18
   },
   "medianExpertSpreadOfPackage": 0.22
  }

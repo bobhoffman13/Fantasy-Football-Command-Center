@@ -1,0 +1,291 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "Does the next-year promise of a trade come true? Which formula is honest, what do the owner's limits mean, and how wide is the band on a pure rank curve.\n-> results/lasting_check.json\n\nREAL: accepted trades of 12-team dynasty leagues, 2019 to 2021 (workstream R1; same sample, orientation and intervals as its shrinkage table), consensus value of\neverything that changed hands on the day of the trade and 12 months later. Everything is divided by the value traded on day 0.\n  gap      = value received - value given on day 0 (one side of each trade, chosen by a hash)\n  opinion  = what we know about age and picks: price x trust x (one-year multiplier - average multiplier), trust 0.65 for age and 0.5 for picks as in desk.mjs",
+  "intervals": "95%, stars of both sides and calendar quarters resampled"
+ },
+ "averageMultiplier": {
+  "consensus scale": 0.83,
+  "curve": 0.786
+ },
+ "growthOfPicks": {
+  "round 1": {
+   "consensus scale": 1.26,
+   "curve": 1.33,
+   "really, on the curve": 1.41,
+   "n": 7897
+  },
+  "round 2": {
+   "consensus scale": 1.96,
+   "curve": 1.44,
+   "really, on the curve": 1.13,
+   "n": 9916
+  },
+  "round 3": {
+   "consensus scale": 2.43,
+   "curve": 1.38,
+   "really, on the curve": 1.14,
+   "n": 8106
+  },
+  "round 4": {
+   "consensus scale": 2.98,
+   "curve": 1.34,
+   "really, on the curve": 1.09,
+   "n": 5166
+  }
+ },
+ "groups": {
+  "all": {
+   "trades": 15698,
+   "gap left after a year": [
+    0.524,
+    0.394,
+    0.622
+   ],
+   "formulas": {
+    "gap only": {
+     "shareOfPromiseThatArrives": [
+      1.135,
+      0.788,
+      1.392
+     ],
+     "correlation": 0.238
+    },
+    "before": {
+     "shareOfPromiseThatArrives": [
+      0.902,
+      0.756,
+      1.073
+     ],
+     "correlation": 0.314
+    },
+    "now": {
+     "shareOfPromiseThatArrives": [
+      1.174,
+      0.979,
+      1.328
+     ],
+     "correlation": 0.343
+    },
+    "players as well": {
+     "shareOfPromiseThatArrives": [
+      1.254,
+      1.071,
+      1.452
+     ],
+     "correlation": 0.337
+    }
+   }
+  },
+  "players only": {
+   "trades": 3899,
+   "gap left after a year": [
+    0.426,
+    0.248,
+    0.571
+   ],
+   "formulas": {
+    "gap only": {
+     "shareOfPromiseThatArrives": [
+      0.898,
+      0.331,
+      1.41
+     ],
+     "correlation": 0.215
+    },
+    "before": {
+     "shareOfPromiseThatArrives": [
+      1.17,
+      0.766,
+      1.64
+     ],
+     "correlation": 0.282
+    },
+    "now": {
+     "shareOfPromiseThatArrives": [
+      1.17,
+      0.766,
+      1.64
+     ],
+     "correlation": 0.282
+    },
+    "players as well": {
+     "shareOfPromiseThatArrives": [
+      1.264,
+      0.827,
+      1.73
+     ],
+     "correlation": 0.274
+    }
+   }
+  },
+  "with picks": {
+   "trades": 11799,
+   "gap left after a year": [
+    0.568,
+    0.441,
+    0.711
+   ],
+   "formulas": {
+    "gap only": {
+     "shareOfPromiseThatArrives": [
+      1.23,
+      0.847,
+      1.562
+     ],
+     "correlation": 0.248
+    },
+    "before": {
+     "shareOfPromiseThatArrives": [
+      0.842,
+      0.675,
+      1.057
+     ],
+     "correlation": 0.327
+    },
+    "now": {
+     "shareOfPromiseThatArrives": [
+      1.175,
+      0.986,
+      1.388
+     ],
+     "correlation": 0.362
+    },
+    "players as well": {
+     "shareOfPromiseThatArrives": [
+      1.252,
+      1.043,
+      1.495
+     ],
+     "correlation": 0.357
+    }
+   }
+  },
+  "more late picks (round 3 and later) on one side": {
+   "trades": 5013,
+   "gap left after a year": [
+    0.526,
+    0.358,
+    0.684
+   ],
+   "formulas": {
+    "gap only": {
+     "shareOfPromiseThatArrives": [
+      1.117,
+      0.653,
+      1.509
+     ],
+     "correlation": 0.246
+    },
+    "before": {
+     "shareOfPromiseThatArrives": [
+      0.734,
+      0.515,
+      0.957
+     ],
+     "correlation": 0.324
+    },
+    "now": {
+     "shareOfPromiseThatArrives": [
+      1.125,
+      0.828,
+      1.389
+     ],
+     "correlation": 0.352
+    },
+    "players as well": {
+     "shareOfPromiseThatArrives": [
+      1.201,
+      0.884,
+      1.528
+     ],
+     "correlation": 0.349
+    }
+   }
+  },
+  "Superflex": {
+   "trades": 11409,
+   "gap left after a year": [
+    0.528,
+    0.419,
+    0.646
+   ],
+   "formulas": {
+    "gap only": {
+     "shareOfPromiseThatArrives": [
+      1.168,
+      0.833,
+      1.473
+     ],
+     "correlation": 0.241
+    },
+    "before": {
+     "shareOfPromiseThatArrives": [
+      0.921,
+      0.73,
+      1.126
+     ],
+     "correlation": 0.328
+    },
+    "now": {
+     "shareOfPromiseThatArrives": [
+      1.201,
+      1.025,
+      1.402
+     ],
+     "correlation": 0.358
+    },
+    "players as well": {
+     "shareOfPromiseThatArrives": [
+      1.296,
+      1.094,
+      1.5
+     ],
+     "correlation": 0.354
+    }
+   }
+  },
+  "1QB": {
+   "trades": 4289,
+   "gap left after a year": [
+    0.512,
+    0.329,
+    0.719
+   ],
+   "formulas": {
+    "gap only": {
+     "shareOfPromiseThatArrives": [
+      1.05,
+      0.497,
+      1.659
+     ],
+     "correlation": 0.23
+    },
+    "before": {
+     "shareOfPromiseThatArrives": [
+      0.85,
+      0.553,
+      1.183
+     ],
+     "correlation": 0.282
+    },
+    "now": {
+     "shareOfPromiseThatArrives": [
+      1.104,
+      0.729,
+      1.544
+     ],
+     "correlation": 0.307
+    },
+    "players as well": {
+     "shareOfPromiseThatArrives": [
+      1.147,
+      0.801,
+      1.577
+     ],
+     "correlation": 0.297
+    }
+   }
+  }
+ }
+}

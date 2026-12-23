@@ -52,7 +52,7 @@ node ../ffcc-lab/research/ffcc-2027/a-audit/combined/move-tests.mjs .     # agai
 | Own opinions | Never use a projection at full weight in a search. 24% for a position as a whole, 15% inside a position, until the owner's ranking has a record |
 | Future value | About half of a paper gain is gone after a year. The desk already takes it off; do not take it off twice |
 | A rival offers a first | Such picks land about one slot later than the record of their owner says (REAL). Take a tenth off; the engine does not do it yet |
-| Small trades | Under two points a week a trade is a coin flip. Say "about the same" |
+| Small trades | Under two points a week a trade is a coin flip. The finder leaves them out; elsewhere say "about the same" |
 | Redraft | The trade engine is not convincing there. Dynasty first |
 | Missing data | Missing is not zero. Use `adapter/check()` and show its sentence instead of a number |
 | Numbers with a tenth | Title odds move by about a point between two simulations. Whole numbers and "about" |

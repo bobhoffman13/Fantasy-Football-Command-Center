@@ -41,7 +41,7 @@ Hours are an estimate of the software reviewer for a supervised session; they ca
 | Own weekly projections, boosted trees, breakout lists, touchdown luck, contract years | All lost to the experts or added nothing (E) |
 | One trade score, grades, "fairness %" | Points the wrong way for title odds in 24% of trade sides (B, SYNTHETIC) |
 | "72% chance of a yes" | No declined offers exist in public data; a manager's habits explain 6% (D, R) |
-| Trade gains under two points a week | Right in 53 to 57% of trades (adapter) |
+| Trade gains under two points a week | Right in 53 to 57% of trades (adapter); on real rosters 44 to 50% of them made the line-up worse (review 2). The finder no longer shows them |
 | Trade advice for redraft leagues | A third of the proposals hurt (D, SYNTHETIC) |
 | A simulator for several seasons in the app | A two-line rule did as well; nobody can check more than one year (F) |
 | A new draft engine | Not better than today's assistant (G) |

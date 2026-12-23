@@ -202,7 +202,9 @@ what it is worth. Picks more than 14 months ahead were never traded in the data,
 | January, February | 5,170 / 4,414 | 3,990 / 3,023 (dear) | 2,924 / 1,951 (dear) |
 
 - In summer managers hardly care whose pick it is: the best team's first costs only 10% less than the worst team's, although it is worth less than half. **Buy firsts of weak rosters from June to early October.**
-- In January the same picks cost more than they are worth to us. **That is the time to sell.** It rests on 25 trades in two winters, so check FantasyCalc's prices in January and in July first.
+- In January the same picks cost more than they are worth to us, but the price goes on rising. **Sell a first in May, when it is on the clock, not in January.** (An earlier version said January; the football review
+  corrected it.) From January to March a first with a known slot brings 1,502 on R1's price curve in Superflex, after the NFL Draft 1,863: 1.20 times as much slot by slot [1.16, 1.26] (REAL, 2019 to 2021). May also has four times as many trades as January.
+  In 2026 expert values did not rise at the NFL Draft, and the January price rests on 25 trades in two winters. So look at FantasyCalc in January, in April and in May.
 - **Offered firsts come later than they look:** about one slot later than their owner's record says, and in season worth 0.73 of an average first (REAL, [R1](../r-real-leagues/markets/REPORT.md), section 4). The engine does not take that off yet.
 - "Weakest" means the weakest roster. Last year's record says much less (R2: 14% against 28% of next season).
 
@@ -230,17 +232,18 @@ Chance that a player is still there some picks after his rank:
 
 ## 8. Trading up and down
 
-| Move (Superflex) | Costs about | Same as slot | He lasts anyway | Moving up is worth at most | If you value him 50% higher |
-|---|---|---|---|---|---|
-| 1.03 to 1.01 | 2,820 | 1.06 | 5% | 2,670 | 6,050 |
-| 1.08 to 1.04 | 1,610 | 1.10 | 10% | 1,020 | 2,160 |
-| 1.12 to 1.06 | 1,440 | 1.11 | 9% | 870 | 1,670 |
-| 1.12 to 1.08 | 800 | 2.03 | 23% | 350 | 790 |
-| 2.06 to 1.12 | 610 | 2.06 | 22% | 260 | 520 |
-| 2.12 to 2.06 | 290 | 2.12 | 32% | 90 | 180 |
+| Move (Superflex) | Costs about | Same as slot | He lasts anyway | Moving up is worth at most |
+|---|---|---|---|---|
+| 1.03 to 1.01 | 2,820 | 1.06 | 5% | 2,670 |
+| 1.08 to 1.04 | 1,610 | 1.10 | 10% | 1,020 |
+| 1.12 to 1.06 | 1,440 | 1.11 | 9% | 870 |
+| 1.12 to 1.08 | 800 | 2.03 | 23% | 350 |
+| 2.06 to 1.12 | 610 | 2.06 | 22% | 260 |
+| 2.12 to 2.06 | 290 | 2.12 | 32% | 90 |
 
 - **At consensus value moving up never pays.** You pay the full difference, but he might have lasted, and if not you still get somebody.
-- It pays when **you** rate a player far above the crowd, and only near the top of round 1. In round 2, wait.
+- **An own opinion does not change that.** Of the distance between own dynasty values and the market 0% came true (REAL, [D](../d-trades/REPORT.md)), so a player you value 50% higher is not worth 50% more.
+  An earlier version said moving up then pays. The football review found that contradiction, and the measured number wins.
 - Trading down is fair at these prices, since no slot is systematically cheaper. It costs a roster spot for every extra pick.
 - Prices are my value differences (REAL history, forecast edge), not observed trades.
 

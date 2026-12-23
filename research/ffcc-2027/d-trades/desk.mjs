@@ -264,7 +264,7 @@ export function createTradeDesk(L, opts = {}) {
 
   // opts.untouchable: players and picks nobody should be asked for or offered, the owner's own and those of partners who never sell.
   const fixed = new Set((opts.untouchable ?? []).map(keyOf)), offerable = (t) => (fixed.size ? assetsOf(t).filter((a) => !fixed.has(keyOf(a))) : assetsOf(t));
-  return { L, me, offerable, params: P, engine: mine, consensus: engine, worth, profile, problems, evaluate, rivals, plausibility, priceEdge, starCost: (pieces) => (pieces > 1 ? -Math.log(SP[Math.min(3, pieces)] ?? 1) : 0), starShare: SP, pace, direction, ownerGain, judge, levelOf, pointsOf, WORDS, assetsOf, playable, team, who, owner, slots, limit, dynasty, week, inSeason, draftDone, opts, holes, ranks: LIST, view: (id) => adapted.byId.get(id) }; // view: a player as the owner sees him after shrinking
+  return { L, me, offerable, passers, passersNow: playable(team.get(me)).filter((id) => passers.has(id)).length, params: P, engine: mine, consensus: engine, worth, profile, problems, evaluate, rivals, plausibility, priceEdge, starCost: (pieces) => (pieces > 1 ? -Math.log(SP[Math.min(3, pieces)] ?? 1) : 0), starShare: SP, pace, direction, ownerGain, judge, levelOf, pointsOf, WORDS, assetsOf, playable, team, who, owner, slots, limit, dynasty, week, inSeason, draftDone, opts, holes, ranks: LIST, view: (id) => adapted.byId.get(id) }; // view: a player as the owner sees him after shrinking
 }
 
 // Prices as managers of real dynasty leagues paid them (workstream R1, REAL: m = r-real-leagues/markets/results/market_params.json). On this curve packages add up,

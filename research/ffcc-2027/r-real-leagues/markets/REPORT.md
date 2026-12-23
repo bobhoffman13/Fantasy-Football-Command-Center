@@ -11,6 +11,7 @@ single trades, because one star sits in dozens of trades. "Consensus value" is t
 2. **Do not pay extra for the star.** When two players bought one, they added up to only 78% [71, 85] of his consensus value (Superflex).
 3. **Buy next year's first-round picks between June and early October, not in January.** The same pick cost 50% and 85% more in January and February
    (the two yearly cycles in the data). In summer it costs about as much as the 70th player of the consensus, or a pick just after this year's 1.12.
+   January is not the top: known slots cost another 1.20 times as much after the NFL Draft [1.16, 1.26]. Whoever wants to sell a first sells it in May.
 4. **Ask whose pick it is, because the seller hardly does.** From March to August the best team's first cost only 10% less than the worst team's [21% less, 2% more].
    In January the gap is 43% [34, 50].
 5. **If you do not need points now, sell players from age 27 on.** Two years later they had 37 to 39 of 100 points left, running backs from 27 on had 12.

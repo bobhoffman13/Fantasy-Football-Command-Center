@@ -141,7 +141,7 @@ test('only the order of FantasyCalc counts: another scale gives the same league 
     };
   const [x, y] = [app, other].map(lab),
     found = [x, y].map((l) =>
-      findTrades(deskFor(l, { ...l.desk, sims: 60 }), { show: 3, partners: [2, 3] }).map((p) => p.key),
+      findTrades(deskFor(l, { ...l.desk, sims: 60 }), { show: 3 }).map((p) => p.key),
     );
   assert.deepEqual(
     y.universe.players.map((p) => p.market),
@@ -172,7 +172,7 @@ test("a premium raises tight ends by 1.3 before the order is taken, and FantasyC
 });
 
 test('a row the app could not match keeps its place in the ranks', () => {
-  const app = week9(),
+  const app = week9((a) => (a.crowd = null)),
     rows = app.season.rows,
     at = rows.findIndex((r) => r.pos === 'RB10'),
     before = lab(app),
@@ -187,13 +187,14 @@ test('a row the app could not match keeps its place in the ranks', () => {
 });
 
 const sleeperOnly = () => ({ ...week9(() => {}, 'dynastySfTep', { past: false }), season: null, crowd: null });
-test('which list tells the points: season list, then FantasyCalc for this season, then the dynasty list with the age', () => {
-  const redraft = week9(() => {}, 'redraftHalf');
+test('which list tells the points: the order of FantasyCalc for this season, then the season list, then the dynasty list with the age', () => {
+  const redraft = week9((a) => (a.crowd = null), 'redraftHalf');
   const other = { name: 'Another list', rows: redraft.ranking.rows.slice(0, 5), byPlayerId: new Map() };
   assert.equal(lab({ ...redraft, season: other }).facts.list.name, redraft.ranking.name, 'the assigned list wins');
   const app = week9(),
     source = (a) => lab(a).facts.list.source;
-  assert.equal(source(app), 'season');
+  assert.equal(source(app), 'crowd');
+  assert.equal(source({ ...app, crowd: null }), 'season');
   assert.equal(source({ ...app, season: null }), 'crowd');
   const only = lab(sleeperOnly()),
     gate = check(only);
@@ -418,6 +419,7 @@ const GATE = [
   [
     'a season list without quarterbacks',
     (a) => {
+      a.crowd = null;
       a.season.rows = drop(a.season.rows, 'QB');
     },
     'trades',
@@ -426,6 +428,7 @@ const GATE = [
   [
     'names that do not match',
     (a) => {
+      a.crowd = null;
       a.season.byPlayerId = new Map([...a.season.byPlayerId].slice(120));
     },
     'points',
@@ -748,4 +751,27 @@ test('the numbers in the code come from results/ranks.json', () => {
     real.rules.pass_td.QB,
     0.05,
   );
+});
+
+// Football review, finding 2 (review/2-football.md): the owner's list used to be everybody's truth.
+test("the owner's list is an opinion: the market's order makes everybody's points, the owner moves 15% towards his own", () => {
+  const app = week9((a) => {
+      const [x, y] = ['WR5', 'WR45'].map((pos) => a.season.rows.find((r) => r.pos === pos));
+      [x.rank, y.rank] = [y.rank, x.rank]; // the owner likes one receiver much more and one much less
+    }),
+    without = lab({ ...app, season: null }),
+    x = lab(app),
+    truth = toLab(app, { ...params, ownListIs: 'truth' });
+  for (const p of without.universe.players) assert.equal(x.universe.byId.get(p.id).ppg, p.ppg);
+  assert.equal(without.desk.views, undefined);
+  assert.equal(truth.facts.list.source, 'season');
+  assert.equal(truth.desk.views, undefined);
+  const [id, gap] = Object.entries(x.desk.views.points)
+    .map(([i, v]) => [i, v - x.universe.byId.get(i).ppg])
+    .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
+  assert.ok(Math.abs(gap) > 0.5, 'the two lists differ');
+  const D = deskFor(x, { ...x.desk, sims: 60 }),
+    moved = (D.view(id).ppg - x.universe.byId.get(id).ppg) / gap;
+  assert.ok(moved > 0.05 && moved < 0.3, `moved by ${moved.toFixed(2)} of the difference`);
+  assert.match(check(x).derived.join(' '), /counts as an opinion/);
 });

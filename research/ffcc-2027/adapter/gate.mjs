@@ -188,6 +188,8 @@ function derived(f) {
   return [
     from &&
       `Points per game: ${from}, through what players at these ranks scored in 2020 to 2025${f.scored ? ', mixed with what they have scored this season' : ''}.`,
+    f.own &&
+      `Your list${f.own.name ? ` "${f.own.name}"` : ''} counts as an opinion: 15% of the way from the market's order to yours, in trades only and only for you.`,
     from && 'Catches, weekly spread, season risk and games played: averages for position and rank.',
     f.startable.some((p) => p === 'K' || p === 'DEF') &&
       'Kickers and defences: all the same, the average of 2020 to 2026.',
@@ -213,7 +215,10 @@ function careful(f, answers, w) {
       !f.scored &&
       'You have no list for this season. A dynasty list was right a little less often, even corrected for age.',
     f.list.source === 'crowd' &&
-      "FantasyCalc's order stands in for a season list of yours. How good it is has not been tested.",
+      (f.own
+        ? 'If your list is itself an average of many experts, let it count fully (ownListIs: "truth").'
+        : "FantasyCalc's order stands in for a season list of yours. How good it is has not been tested."),
+    f.own?.days > 28 && !f.scored && `Your list is ${Math.round(f.own.days / 7)} weeks old.`,
     f.cal.inSeason &&
       !f.scored &&
       f.list.days > 28 &&

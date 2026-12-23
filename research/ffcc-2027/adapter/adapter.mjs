@@ -623,6 +623,7 @@ function factsOf({
   teams,
   universe,
   pickSource,
+  own,
   now,
 }) {
   const owner = new Map(),
@@ -673,6 +674,8 @@ function factsOf({
       lost: lost.map(([id]) => universe.byId.get(id).name),
       mine: mine.map((p) => p.name),
     },
+    // The owner's list when it is an opinion beside the market's order.
+    own: own ? { name: own.list.name || null, players: own.ranks.size, days: own.list.uploadedAt ? (now - own.list.uploadedAt) / 864e5 : null } : null,
     prices: prices ? { players: prices.rank.size, raised: prices.raised } : null,
     pickSource: pickSource?.source || null,
     draft: { next: draft.next, running: draft.running, used: draft.used },

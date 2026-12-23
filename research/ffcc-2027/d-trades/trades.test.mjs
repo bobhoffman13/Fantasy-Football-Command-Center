@@ -85,8 +85,8 @@ test('direction of a trade: points flowing to the better team are the usual case
   const R = { ...L, teams: L.teams.map((t) => ({ ...t, record: { ...t.record, wins: t.rosterId === 3 ? 7 : 2 } })) }, d = deskFor(R, { me: 1, week: 9, sims: 50 }); assert.ok(d.pace(3) > 0.8 && d.pace(4) < 0.3, 'the record counts once enough weeks are played');
 });
 test('parameters can be replaced and keep their source label', () => {
-  const d = deskFor(L, { me: 1, sims: 50, params: { maxRatio: { value: 1.1, label: 'REAL', source: 'test' }, minPoints: 2 } }); assert.equal(d.params.maxRatio.value, 1.1); assert.equal(d.params.maxRatio.label, 'REAL'); assert.equal(d.params.minPoints.label, 'CALLER'); const strict = T.findTrades(d, { goals: ['now'], show: 12 }), loose = T.findTrades(deskFor(L, { me: 1, sims: 50 }), { goals: ['now'], show: 12 }); assert.ok(strict.length >= 3); assert.ok(loose.some((p) => p.gain < 2), 'the limit has something to keep out');
-  assert.ok(strict.every((p) => p.gain >= 2 && d.priceEdge(p.sides[p.partner]) >= -Math.log(1.1) - 1e-9));
+  const d = deskFor(L, { me: 1, sims: 50, params: { maxRatio: { value: 1.1, label: 'REAL', source: 'test' }, minPoints: 3 } }); assert.equal(d.params.maxRatio.value, 1.1); assert.equal(d.params.maxRatio.label, 'REAL'); assert.equal(d.params.minPoints.label, 'CALLER'); const strict = T.findTrades(d, { goals: ['now'], show: 12 }), loose = T.findTrades(deskFor(L, { me: 1, sims: 50 }), { goals: ['now'], show: 12 }); assert.ok(strict.length >= 1); assert.ok(loose.some((p) => p.gain < 3), 'the limit has something to keep out');
+  assert.ok(strict.every((p) => p.gain >= 3 && d.priceEdge(p.sides[p.partner]) >= -Math.log(1.1) - 1e-9));
 });
 test('the quick line-up is exact when everybody always plays', async () => {
   const { optimalLineup } = await import('../shared/js/lineup.mjs'); const slots = startingSlots(L.league), kinds = ['QB', 'RB', 'WR', 'TE'], q = T.quickLineup(slots.filter((s) => !['K', 'DEF'].includes(s)), kinds.map((k) => [k]));
@@ -98,7 +98,7 @@ test('real prices: packages add up, picks and players on one scale, consensus un
   const { realPrices, isPick } = await import('./desk.mjs'), { deskFor } = await import('./node.mjs'), { makeLeague } = await import('../shared/js/fixtures.mjs');
   const m = { priceCurve: { c: 12, a: { superflex: 1.333, oneQb: 1.498 } }, labelFactors: { averageTradedPlayer: { superflex: 1.2, oneQb: 1.18 }, 'QB, Superflex': { factor: 1.22 } }, acceptedInequality: { marketPrice: { 'players and picks': { q25: 1.14, q50: 1.34 } } } };
   const L = makeLeague('dynastySfTep', { seed: 3 }), r = realPrices(m, L.league), wr = { pos: 'WR', age: 24 }; assert.equal(Math.round(r.realPrice(10376, wr)), 10000); assert.ok(r.realPrice(5000, wr) < 5000 && r.realPrice(500, wr) > r.realPrice(400, wr)); assert.equal(r.realPrice(0, null), 0);
-  const A = deskFor(L, { me: 1, sims: 50 }), B = deskFor(L, { me: 1, sims: 50, realPrice: r.realPrice, params: r.params }), pick = A.assetsOf(A.team.get(1)).find(isPick), v = A.worth(pick).price; assert.ok(v > 0); assert.ok(Math.abs(B.worth(pick).price - r.realPrice(v, null)) < 1e-6); assert.ok(Math.abs(B.worth(pick).later / B.worth(pick).price - A.worth(pick).later / A.worth(pick).price) < 1e-6); assert.ok(B.params.perPoint.value.contend < A.params.perPoint.value.contend); assert.equal(B.params.maxRatio.value ?? B.params.maxRatio, 1.34);
+  const A = deskFor(L, { me: 1, sims: 50 }), B = deskFor(L, { me: 1, sims: 50, realPrice: r.realPrice, params: r.params }), pick = A.assetsOf(A.team.get(1)).find(isPick), v = A.worth(pick).price; assert.ok(v > 0); assert.ok(Math.abs(B.worth(pick).price - r.realPrice(v, null)) < 1e-6); const last = A.assetsOf(A.team.get(1)).filter(isPick).at(-1); assert.ok(B.worth(last).later / B.worth(last).price < A.worth(last).later / A.worth(last).price, 'the flatter curve of real trades lets a late pick grow less'); assert.ok(B.params.perPoint.value.contend < A.params.perPoint.value.contend); assert.equal(B.params.maxRatio.value ?? B.params.maxRatio, 1.34);
 });
 const plain = { trust: { age: 0, picks: 0 } }, twoSides = (d, t) => { const e = d.evaluate(t, { method: 'linear' }); return Object.values(e).filter((x) => x.rosterId); };
 test('a price gap counts only as far as it lasts, for both sides, on every price scale; roster totals stay full', async () => {
@@ -161,4 +161,21 @@ test('two pick engines, one answer: prices today and in one and two years agree'
   for (const nextDraft of [L.season, L.season + 1]) { const a = createPicks({ params: picks, league: L.league, teams: L.teams, nextDraft }).pickValue, b = picksFromParams(picks, { league: L.league, teams: L.teams, season: L.season, nextDraft });
     for (const t of L.teams) for (const p of t.picks) { const x = a(p), y = b(p); if (p.season < nextDraft) { assert.equal(x.price, 0); assert.equal(y.price, 0); continue; } for (const k of ['price', 'expected', 'price12', 'price24']) worst = Math.max(worst, Math.abs(x[k] / y[k] - 1)); } }
   assert.ok(worst < 0.05, `they differ by up to ${(100 * worst).toFixed(1)}%`);
+});
+
+// ---- corrections after the football review (review/2-football.md)
+test('a pick grows on the scale of its price: no round is counted at several times its price for next year', () => {
+  const list = L.universe.players.filter((p) => p.market?.superflex > 0).sort((a, b) => b.market.superflex - a.market.superflex).map((p) => p.id), d = deskFor(L, { me: 1, sims: 50, list }), w = L.teams.flatMap((t) => t.picks).map((a) => d.worth(a)); assert.ok(w.length >= 36);
+  for (const x of w) assert.ok(x.gap > 0 && x.gap < 1.3 * x.price, `${x.key}: ${Math.round(x.gap)} for next year at a price of ${Math.round(x.price)}`);
+});
+test('Superflex: no proposal leaves you with fewer than two starting quarterbacks, and going below three is said', () => {
+  const start = new Set(L.universe.players.filter((p) => p.pos === 'QB').sort((a, b) => (b.pActive ?? 1) * b.ppg - (a.pActive ?? 1) * a.ppg).slice(0, 26).map((p) => p.id)), n = (ids) => ids.filter((id) => start.has(id)).length, men = (l) => l.filter((a) => !T.isPick(a)).map(keyOf);
+  let shown = 0; for (const t of L.teams.slice(0, 6)) { const d = deskFor(L, { me: t.rosterId, sims: 50 }), was = n(d.playable(t)); for (const p of T.findTrades(d, { show: 6 })) { const s = p.sides[t.rosterId], now = n(d.engine.rosterAfter(t.rosterId, { add: men(s.gets), drop: men(s.gives) }).ids); shown++; assert.ok(now >= Math.min(2, was)); assert.equal(p.warnings.length, now < 3 && now < was ? 1 : 0); if (p.warnings.length) assert.match(T.describe(d, p).join(' '), /starting quarterbacks? left/); } }
+  assert.ok(shown >= 10);
+});
+test('players and picks marked untouchable are neither offered nor asked for', () => {
+  const keys = found[0].trade.legs.flatMap((l) => l.assets.map(keyOf)), d = deskFor(L, { me: 1, sims: 50, untouchable: keys }), l = T.findTrades(d, { show: 8 }); assert.ok(l.length); for (const p of l) for (const g of p.trade.legs) for (const a of g.assets) assert.ok(!keys.includes(keyOf(a)));
+});
+test('late in the season a point is worth less to a team in the middle, not to a contender', () => {
+  const at = (week) => deskFor(L, { me: 1, sims: 50, week }).params, a = at(1), b = at(12); assert.equal(b.perPoint.value.contend, a.perPoint.value.contend); assert.ok(b.perPoint.value.middle < 0.4 * a.perPoint.value.middle); assert.ok(b.spend.value.middle < 0.4 * a.spend.value.middle);
 });

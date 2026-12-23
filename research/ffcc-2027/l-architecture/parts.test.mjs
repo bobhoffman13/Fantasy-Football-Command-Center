@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { openStore, openDiary, githubFiles } from './vault.mjs';
 import { memoryKv, makeWorld, REPO, OWNER } from './world.mjs';
-import { snapshot, valueQuery } from './snapshot.mjs';
+import { snapshot, valueQuery, historyLine } from './snapshot.mjs';
 import { openBudget, cost, PRICES } from './budget.mjs';
 import { createSwitches, report, pickParams } from './switches.mjs';
 import { build, problems, check, asText, readProposals } from './briefing.mjs';
@@ -100,6 +100,23 @@ test('history job: runs with only its two files next to each other, as in the pr
     const { runJob } = await import(`file://${dir}/history-job.mjs`), w = makeWorld(), r = await runJob(dir, OWNER, { fetch: (u, x) => w.fetch(String(u).replace('api.fantasycalc.com', 'api.fantasycalc.example'), x), pause: 0 });
     assert.deepEqual(r.failed, []); assert.ok(existsSync(`${dir}/history/L1/rosters.json`));
   } finally { rmSync(dir, { recursive: true }); }
+});
+// Found by the review of cost and complexity: in the new season the job saved only the renewed leagues and ended green.
+test('history job, change of season: a league is saved under its old number until it is renewed; a league that disappears is a failure for three days', async () => {
+  const { runJob } = await import('./examples/history-job.mjs'), { mkdtempSync, existsSync, rmSync } = await import('node:fs'), dir = mkdtempSync(`${(await import('node:os')).tmpdir()}/job-`), ok = (x) => ({ ok: true, status: 200, json: async () => x });
+  const league = (i, y) => ({ league_id: `${y}-${i}`, previous_league_id: `${y - 1}-${i}`, season: `${y}`, total_rosters: 2, roster_positions: ['QB'], scoring_settings: { rec: 1 }, settings: { type: 2 } }), prices = Array.from({ length: 120 }, (_, i) => ({ player: { sleeperId: `${i}` }, value: 500 - i }));
+  let state = { season: '2026', league_season: '2026', league_create_season: '2027' }, lists = { 2026: [1, 2, 3].map((i) => league(i, 2026)), 2027: [] };
+  const go = async (u) => { const m = /leagues\/nfl\/(\d+)/.exec(u); return ok(String(u).includes('/state/') ? state : m ? lists[m[1]] : u.includes('/rosters') ? [1, 2].map((r) => ({ roster_id: r, players: ['1'] })) : u.includes('/traded_picks') ? [] : prices); }, run = () => runJob(dir, 'me', { fetch: go, pause: 0 }), ids = (r) => r.leagues.filter((l) => !l.gone).map((l) => l.id).sort().join();
+  try {
+    assert.equal(ids(await run()), '2026-1,2026-2,2026-3', 'December: Sleeper already opens the next season, nobody has renewed yet');
+    state = { season: '2027', league_season: '2027', league_create_season: '2027' }; lists[2027] = [league(2, 2027)];
+    let r = await run(); assert.deepEqual([ids(r), r.failed], ['2026-1,2026-3,2027-2', []]); assert.ok(existsSync(`${dir}/history/2027-2/rosters.json`)); assert.match(historyLine(r).text, /^History: 3 leagues, last copy today/);
+    lists[2027] = [1, 2].map((i) => league(i, 2027)); lists[2026] = [1, 2].map((i) => league(i, 2026)); // the third one is not there at all
+    for (const day of [1, 2, 3]) { r = await run(); assert.match(r.failed.join(), /league 2026-3: in no list/, `day ${day}`); assert.equal(historyLine(r).ok, false); }
+    r = await run(); assert.deepEqual([ids(r), r.failed], ['2027-1,2027-2', []], 'then it counts as left');
+    lists[2027] = null; r = await run(); assert.match(r.failed.join('; '), /leagues: empty answer.*league 2027-1/, 'half an answer is no answer'); assert.ok(existsSync(`${dir}/history/2027-1/rosters.json`), 'the good files stay');
+  } finally { rmSync(dir, { recursive: true }); }
+  assert.match(historyLine({ ranAt: '2027-03-01T12:00:00Z', failed: [], leagues: [] }, Date.parse('2027-03-05T13:00:00Z')).text, /stopped: last copy 4 days ago/); assert.equal(historyLine(null).ok, false); assert.equal(historyLine({ ranAt: 'soon' }).ok, false);
 });
 // The PC script (tools/rankings-fetch/fetch.mjs, syncToDataRepo) pulls with --ff-only. That is safe only as long as nobody else writes.
 test('two writers, real git: after one failed push the PC is stuck for good with --ff-only and recovers with --rebase', async () => {

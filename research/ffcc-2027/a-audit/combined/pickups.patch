@@ -1,0 +1,159 @@
+diff --git a/js/lib/actionplan.js b/js/lib/actionplan.js
+index 6708680..f6f7921 100644
+--- a/js/lib/actionplan.js
++++ b/js/lib/actionplan.js
+@@ -15,7 +15,7 @@
+ //
+ // Pure + deterministic so it can be unit-tested. home.js gathers the live inputs.
+ 
+-import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, pairLineupChanges } from './lineup.js';
++import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, pairLineupChanges, findPickupUpgrades, dropCandidate } from './lineup.js';
+ import { starterTargets } from './draftstrategy.js';
+ import { computeArbitrage } from './tradevalue.js';
+ 
+@@ -330,9 +330,43 @@ function genLineupSwaps(ctx) {
+   return out;
+ }
+ 
++// 3a. Redraft, with this week's file: the free player who lifts this week's lineup most. The rule of the
++// Lineup tab, one player a week. In replayed seasons (2021 to 2026) it was the most useful weekly job. Below
++// one point it only costs moves; a limit of two points costs a sixth to a third of the wins.
++export const PICKUP_MIN_GAIN = 1;
++function genWeeklyPickup(ctx) {
++  const proj = (p) => p?.weekly?.proj ?? 0;
++  const free = ctx.freeAgents.map((p) => ({ ...p, weekly: ctx.weekly.byPlayerId?.get(p.playerId) ?? null })).filter((p) => proj(p) >= PICKUP_MIN_GAIN);
++  const slots = ctx.league?.roster_positions || [];
++  const rankOf = weeklyOrder(ctx.weekly, [...ctx.myPlayers, ...free], ctx.myRoster.starters);
++  const [best] = findPickupUpgrades(ctx.myPlayers, free, slots, { rankOf, gainOf: (fa, out) => proj(fa) - proj(out), limit: 1 });
++  if (!best || best.gain < PICKUP_MIN_GAIN) return [];
++  const { player, displaced, gain, lineup } = best;
++  const parked = new Set([...(ctx.myRoster.taxi || []), ...(ctx.myRoster.reserve || [])]); // they use no bench spot
++  const full = ctx.myPlayers.filter((p) => !parked.has(p.playerId)).length >= slots.length;
++  const drop = full ? dropCandidate(lineup, parked) : null;
++  const points = Math.max(1, Math.round(gain));
++  const why = ['He is free in this league. Only before his game starts, and Sleeper may ask for a claim.'];
++  const rw = realWorldNote(player);
++  if (rw) why.push(`${player.name} is ${rw}.`);
++  return [{
++    key: `fa:${player.playerId}`,
++    category: 'freeagent',
++    horizon: 'now',
++    title: `Add ${player.name} (${primaryPos(player)})`,
++    detail: `Would start for you this week${displaced ? ` instead of ${displaced.name}` : ''}: about ${points} point${points === 1 ? '' : 's'} more.${drop ? ` Drop: ${drop.name}.` : full ? '' : ' You have a free spot.'}`,
++    why,
++    must: gain >= 3,
++    nowImpact: clamp(0.55 + gain / 12),
++    futureImpact: 0,
++    cta: { label: 'Open lineup', view: 'lineup' },
++  }];
++}
++
+ // 3. A free agent clearly better than someone you're currently starting.
+ function genFreeAgents(ctx) {
+   if (!ctx.freeAgents.length) return [];
++  if (ctx.inSeason && !ctx.isDynasty && ctx.weekly && weeklyIsCurrent(ctx)) return genWeeklyPickup(ctx);
+   const starters = new Set(ctx.myRoster?.starters || []);
+   const startingPlayers = ctx.myPlayers.filter((p) => starters.has(p.playerId));
+   const pool = startingPlayers.length ? startingPlayers : ctx.myPlayers;
+diff --git a/js/views/home.js b/js/views/home.js
+index 1219ee4..c2342d9 100644
+--- a/js/views/home.js
++++ b/js/views/home.js
+@@ -252,16 +252,18 @@ async function buildPlanInput(league, isDynasty) {
+   const rostered = rosteredPlayerIds(ctx.rosters);
+   const freeAgents = [];
+   const noRookies = rookiesLocked(ctx.league, isDynasty);
++  // Redraft: whoever is in this week's file counts too, wherever the season list ranks him.
++  const thisWeek = (pid) => !isDynasty && ctx.weekly?.byPlayerId?.get(pid)?.proj != null;
+   for (const pid of Object.keys(ctx.players)) {
+     if (rostered.has(pid)) continue;
+     const raw = ctx.players[pid];
+     if (!raw || raw.active === false) continue;
+     if (noRookies && raw.years_exp === 0) continue;
+     const row = ctx.rankingLookup.get(pid);
+-    if (!row || row.rank == null || row.rank > FA_RANK_CAP) continue;
++    if (!thisWeek(pid) && (!row || row.rank == null || row.rank > FA_RANK_CAP)) continue;
+     freeAgents.push(enrichPlayer(pid, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
+   }
+-  freeAgents.sort((a, b) => a.rank - b.rank);
++  freeAgents.sort((a, b) => (a.rank ?? 1e5) - (b.rank ?? 1e5));
+ 
+   return {
+     league: ctx.league,
+@@ -273,7 +275,7 @@ async function buildPlanInput(league, isDynasty) {
+     usersById: ctx.usersById,
+     myPlayers,
+     opponentPlayers,
+-    freeAgents: freeAgents.slice(0, FA_POOL_MAX),
++    freeAgents: freeAgents.filter((p, i) => i < FA_POOL_MAX || thisWeek(p.playerId)),
+     nflState: ctx.nflState,
+     consensus,
+     hasRankings: !!ctx.ranking,
+diff --git a/test/home-pickup.test.mjs b/test/home-pickup.test.mjs
+new file mode 100644
+index 0000000..cc05db0
+--- /dev/null
++++ b/test/home-pickup.test.mjs
+@@ -0,0 +1,62 @@
++// Home, redraft leagues: the free player who would start for you this week. Invented players only.
++
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++
++import { recommendActions, PICKUP_MIN_GAIN } from '../js/lib/actionplan.js';
++
++const SLOTS = ['QB', 'RB', 'RB', 'WR', 'WR', 'FLEX', 'BN', 'BN'];
++const P = (id, pos, rank, extra = {}) => ({
++  playerId: id, name: id, positions: [pos], rank, startable: true, questionable: false, ...extra,
++});
++const MINE = { qb1: ['QB', 10, 20], rb1: ['RB', 5, 16], rb2: ['RB', 40, 11], wr1: ['WR', 8, 15], wr2: ['WR', 30, 12], wr3: ['WR', 60, 8], te1: ['TE', 90, 6], rb3: ['RB', 150, 4] };
++
++// free: { id: [position, season rank, points this week] }
++function plan(free, { mine = MINE, isDynasty = false, week = 8, slots = SLOTS, roster = {}, extra = {} } = {}) {
++  const rows = new Map([...Object.entries(mine), ...Object.entries(free)].filter(([, r]) => r[2] != null).map(([id, r]) => [id, { proj: r[2] }]));
++  const list = (o, withWeek) => Object.entries(o).map(([id, [pos, rank]]) => P(id, pos, rank, { ...(withWeek ? { weekly: rows.get(id) ?? null } : {}), ...(extra[id] || {}) }));
++  const res = recommendActions({
++    league: { roster_positions: slots, settings: {} }, isDynasty,
++    myRoster: { starters: ['qb1', 'rb1', 'rb2', 'wr1', 'wr2', 'wr3'], ...roster },
++    myPlayers: list(mine, true), freeAgents: list(free, false),
++    nflState: { season_type: 'regular', week: 8, display_week: 8 },
++    weekly: { week, byPlayerId: rows },
++  });
++  return res.actions.filter((a) => a.category === 'freeagent');
++}
++
++test('names him, whom he replaces, how much it brings and whom to drop', () => {
++  const [a, ...more] = plan({ fa1: ['RB', 200, 14], fa2: ['WR', 35, 9] });
++  assert.equal(more.length, 0, 'one player a week');
++  assert.equal(a.title, 'Add fa1 (RB)');
++  assert.equal(a.detail, 'Would start for you this week instead of wr3: about 6 points more. Drop: rb3.');
++  assert.equal(a.must, true);
++});
++
++test('the season rank does not decide, and a player without one counts too', () => {
++  assert.equal(plan({ fa1: ['WR', 12, 5], fa2: ['WR', null, 13] })[0].title, 'Add fa2 (WR)');
++});
++
++test('less than a point is not worth a move', () => {
++  assert.equal(PICKUP_MIN_GAIN, 1);
++  assert.deepEqual(plan({ fa1: ['WR', 12, 8.9] }), []);
++  assert.match(plan({ fa1: ['WR', 12, 9] })[0].detail, /about 1 point more/);
++});
++
++test('an empty slot, a free roster spot, a player who is out', () => {
++  const { qb1, ...rest } = MINE; void qb1;
++  const [a] = plan({ fa1: ['QB', 120, 15] }, { mine: rest, roster: { starters: ['0', 'rb1', 'rb2', 'wr1', 'wr2', 'wr3'] } });
++  assert.equal(a.detail, 'Would start for you this week: about 15 points more. You have a free spot.');
++  assert.deepEqual(plan({ fa1: ['RB', 20, 14] }, { extra: { fa1: { startable: false, injuryStatus: 'Out' } } }), []);
++});
++
++test('injured reserve needs no bench spot and is never dropped', () => {
++  const [a] = plan({ fa1: ['RB', 200, 14] }, { mine: { ...MINE, ir1: ['RB', 300, null] }, roster: { reserve: ['ir1'] }, extra: { ir1: { startable: false } } });
++  assert.match(a.detail, /Drop: rb3\./);
++});
++
++test('dynasty and an old weekly file keep the rule by season rank', () => {
++  const free = { fa1: ['RB', 20, 14] };
++  assert.match(plan(free, { isDynasty: true })[0].detail, /spots better than your weakest starting RB/);
++  assert.match(plan(free, { week: 7 })[0].detail, /spots better than your weakest starting RB/);
++});

@@ -12,7 +12,10 @@ const POL = { 'simple rule, wins half': { f: 'simple', win: .5 }, 'like the app 
   'this roster, wins half': { f: 'engine', win: .5 }, 'this roster and this week, wins no fight': { f: 'engine', win: 0, soon: 1 }, 'this roster and this week, wins half': { f: 'engine', win: .5, soon: 1 },
   'this roster and this week, wins all': { f: 'engine', win: 1, soon: 1 }, 'the same, three claims a week, wins half': { f: 'engine', win: .5, soon: 1, claims: 3 }, 'only holes: a free player if a slot would stay empty': { f: 'holes', win: 0 },
   'engine picks the player, simple rule the drop, wins half': { f: 'mixed', win: .5, soon: 1 }, 'same position only: better free player for the worst one, wins half': { f: 'swap', win: .5 },
-  'placebo: a random free player with an expert rank, wins half': { f: 'random', win: .5 } };
+  'placebo: a random free player with an expert rank, wins half': { f: 'random', win: .5 },
+  // the line on Home (a-audit/combined/pickups.patch): one player a week, only from so many points on
+  'list of the week, wins no fight, from 1 point': { f: 'app', win: 0, soon: 1, min: 1 }, 'list of the week, wins no fight, from 2 points': { f: 'app', win: 0, soon: 1, min: 2 }, 'list of the week, wins no fight, from 3 points': { f: 'app', win: 0, soon: 1, min: 3 },
+  'list of the week, wins no fight, from 2 points, two a week': { f: 'app', win: 0, soon: 1, min: 2, claims: 2 } };
 const ONLY = (process.argv[3] || '').split(',').filter(Boolean).map(Number); if (ONLY.length) Object.keys(POL).forEach((k, i) => { if (!ONLY.includes(i)) delete POL[k]; });
 const rows = {}, moves = {}; for (const k in POL) { rows[k] = []; moves[k] = 0; }
 let n0 = 0; const plain = [], holes = [];
@@ -45,7 +48,7 @@ for (const S of D) {
             if (P.f === 'simple') list = free.sort((a, b) => v0(b, w) - v0(a, w)).slice(0, 5).filter((i) => v0(i, w) > v0(drop1, w)).map((i) => [i, drop1]);
             else if (P.f === 'app' || (P.f === 'both' && c === 1)) {                          // add whoever lifts the season line-up most, drop the bench player with the worst overall value
               const lv = (j) => (P.soon || c === 1 ? S.proj : S.ros)[j][w - 1] ?? 0, sum = (l) => l.reduce((a, j) => a + lv(j), 0), now = sum(lineup(R, lv));
-              list = free.map((i) => { const l = lineup([...R, i], lv); return [i, R.filter((j) => !l.includes(j)).sort((a, b) => v0(a, w) - v0(b, w))[0], sum(l) - now]; }).filter((x) => x[2] > 1e-9 && x[1] != null).sort((a, b) => b[2] - a[2]).slice(0, 5);
+              list = free.map((i) => { const l = lineup([...R, i], lv); return [i, R.filter((j) => !l.includes(j)).sort((a, b) => v0(a, w) - v0(b, w))[0], sum(l) - now]; }).filter((x) => x[2] > 1e-9 && x[2] >= (P.min || 0) && x[1] != null).sort((a, b) => b[2] - a[2]).slice(0, 5);
             }
             else if (P.f === 'swap') list = free.map((i) => { const d = R.filter((j) => S.pos[j] === S.pos[i]).sort((a, b) => v0(a, w) - v0(b, w))[0]; return [i, d, v0(i, w) - v0(d, w)]; }).filter((x) => x[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 5);
             else if (P.f === 'random') list = free.filter((i) => S.ros[i][w - 1] > 5).sort((a, b) => coin[a * 18 + (w % 5)] - coin[b * 18 + (w % 5)]).slice(0, 5).map((i) => [i, drop1]);
@@ -74,7 +77,7 @@ const META = { label: 'REAL players, ranks, points and public roster shares; SYN
 const DIFF = [['both: claim by season worth (wins half), then Sunday pickup by the list of the week (no fight)', 'this roster, wins half'], ['this roster and this week, wins no fight', 'like the app now, list of the week, wins no fight'], ['both: claim by season worth (wins half), then Sunday pickup by the list of the week (no fight)', 'like the app now, list of the week, wins no fight'], ['this roster and this week, wins half', 'like the app now, season list, wins half'], ['this roster and this week, wins half', 'like the app now, list of the week, wins half'], ['this roster and this week, wins half', 'same position only: better free player for the worst one, wins half'], ['this roster and this week, wins half', 'simple rule, wins half'], ['this roster and this week, wins all', 'this roster and this week, wins no fight'],
   ['the same, three claims a week, wins half', 'this roster and this week, wins half'], ['this roster and this week, wins half', 'this roster, wins half'], ['this roster and this week, wins half', 'engine picks the player, simple rule the drop, wins half']];
 out.differences = DIFF.filter(([a, b]) => rows[a] && rows[b]).map(([a, b]) => { const d = rows[a].map((r, i) => ({ ...r, s: r.s - rows[b][i].s, W: r.W - rows[b][i].W })); return { a, minus: b, pointsPerWeek: ratioCi(d, 1), winsPer14Games: ratioCi(d.map((r) => ({ ...r, s: r.W })), 14) }; });
-if (!ONLY.length || STRICT) save(STRICT ? 'season_claims_strict' : SPOTS === 168 ? 'season_claims' : `season_claims_${SPOTS}`, { _meta: META, ...out });
+const AS = process.env.SAVE_AS; if (AS || !ONLY.length || STRICT) save(AS || (STRICT ? 'season_claims_strict' : SPOTS === 168 ? 'season_claims' : `season_claims_${SPOTS}`), { _meta: META, ...out });
 const f = (c, d = 2) => `${c.mean.toFixed(d)} [${c.lo.toFixed(d)}, ${c.hi.toFixed(d)}] ${c.positiveSeasons}/${c.seasons}`;
 console.log('team-seasons', n0, 'base', f(out.startingPoints, 1), 'holes', f(out.emptySlotsPerWeek));
 for (const k in POL) console.log(k.padEnd(60), f(out.rules[k].pointsPerWeek), 'wins', f(out.rules[k].winsPer14Games), 'late', f(out.rules[k].lateSeason), 'moves', out.rules[k].movesPerSeason.toFixed(1));

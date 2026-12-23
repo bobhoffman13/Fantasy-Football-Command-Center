@@ -13,9 +13,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: node history-job.mjs . "$SLEEPER_USER"
+      - id: job
+        run: node history-job.mjs . "$SLEEPER_USER"
         env: { SLEEPER_USER: "${{ vars.SLEEPER_USER }}" }
+        continue-on-error: true # first save what there is
       - run: |
           git config user.name history && git config user.email history@localhost
           git add history status.json && git commit -m "history"
-          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 20; done; exit 1 # the PC may have written in the meantime
+          for i in 1 2 3; do git pull --rebase && git push && break; [ $i = 3 ] && exit 1; sleep 20; done # the PC may have written in the meantime
+      - if: steps.job.outcome == 'failure'
+        run: exit 1 # red when a league, a roster or a price list is missing: GitHub then writes an e-mail

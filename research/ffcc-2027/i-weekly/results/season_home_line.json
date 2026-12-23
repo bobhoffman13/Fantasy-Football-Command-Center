@@ -1,0 +1,232 @@
+{
+ "_meta": {
+  "label": "REAL players, ranks, points and public roster shares; SYNTHETIC leagues",
+  "units": "points per week above the drafted roster with the same Sunday line-up rule",
+  "wins": "counted against the other eleven rosters of the league every week, times 14",
+  "playersHeldPerLeague": 168,
+  "seasons": "2021 to 2026 (2026 to week 15)"
+ },
+ "teamSeasons": 288,
+ "startingPoints": {
+  "mean": 83.9605,
+  "lo": 80.9096,
+  "hi": 87.0113,
+  "seasons": 6,
+  "positiveSeasons": 6,
+  "pooled": 83.9069,
+  "weekLo": 81.0017,
+  "weekHi": 86.1859,
+  "n": 4800,
+  "weeks": 100
+ },
+ "emptySlotsPerWeek": {
+  "mean": 0.2304,
+  "lo": 0.008,
+  "hi": 0.4529,
+  "seasons": 6,
+  "positiveSeasons": 6,
+  "pooled": 0.2329,
+  "weekLo": 0.0877,
+  "weekHi": 0.4435,
+  "n": 4800,
+  "weeks": 100
+ },
+ "rules": {
+  "like the app now, list of the week, wins no fight": {
+   "pointsPerWeek": {
+    "mean": 3.3838,
+    "lo": 2.3285,
+    "hi": 4.4391,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 3.3752,
+    "weekLo": 2.6277,
+    "weekHi": 4.205,
+    "n": 4800,
+    "weeks": 100
+   },
+   "winsPer14Games": {
+    "mean": 0.6603,
+    "lo": 0.4468,
+    "hi": 0.8738,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 0.6592,
+    "weekLo": 0.517,
+    "weekHi": 0.814,
+    "n": 4800,
+    "weeks": 100
+   },
+   "movesPerSeason": 8.4132,
+   "lateSeason": {
+    "mean": 5.0869,
+    "lo": 3.2046,
+    "hi": 6.9692,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 5.0096,
+    "weekLo": 3.7996,
+    "weekHi": 6.3786,
+    "n": 2496,
+    "weeks": 52
+   }
+  },
+  "list of the week, wins no fight, from 1 point": {
+   "pointsPerWeek": {
+    "mean": 3.3069,
+    "lo": 2.3318,
+    "hi": 4.2819,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 3.2933,
+    "weekLo": 2.6387,
+    "weekHi": 4.0515,
+    "n": 4800,
+    "weeks": 100
+   },
+   "winsPer14Games": {
+    "mean": 0.6403,
+    "lo": 0.4495,
+    "hi": 0.8311,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 0.6386,
+    "weekLo": 0.5112,
+    "weekHi": 0.7834,
+    "n": 4800,
+    "weeks": 100
+   },
+   "movesPerSeason": 5.9931,
+   "lateSeason": {
+    "mean": 4.9773,
+    "lo": 3.107,
+    "hi": 6.8476,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 4.891,
+    "weekLo": 3.8232,
+    "weekHi": 6.07,
+    "n": 2496,
+    "weeks": 52
+   }
+  },
+  "list of the week, wins no fight, from 2 points": {
+   "pointsPerWeek": {
+    "mean": 2.8696,
+    "lo": 2.0812,
+    "hi": 3.658,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 2.8552,
+    "weekLo": 2.2979,
+    "weekHi": 3.4913,
+    "n": 4800,
+    "weeks": 100
+   },
+   "winsPer14Games": {
+    "mean": 0.546,
+    "lo": 0.4019,
+    "hi": 0.6902,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 0.5444,
+    "weekLo": 0.44,
+    "weekHi": 0.667,
+    "n": 4800,
+    "weeks": 100
+   },
+   "movesPerSeason": 4.1007,
+   "lateSeason": {
+    "mean": 4.4143,
+    "lo": 2.7195,
+    "hi": 6.109,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 4.3296,
+    "weekLo": 3.4721,
+    "weekHi": 5.275,
+    "n": 2496,
+    "weeks": 52
+   }
+  },
+  "list of the week, wins no fight, from 3 points": {
+   "pointsPerWeek": {
+    "mean": 2.4905,
+    "lo": 1.7606,
+    "hi": 3.2204,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 2.4846,
+    "weekLo": 2.0163,
+    "weekHi": 3.0039,
+    "n": 4800,
+    "weeks": 100
+   },
+   "winsPer14Games": {
+    "mean": 0.4698,
+    "lo": 0.3051,
+    "hi": 0.6345,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 0.4692,
+    "weekLo": 0.3806,
+    "weekHi": 0.571,
+    "n": 4800,
+    "weeks": 100
+   },
+   "movesPerSeason": 2.8264,
+   "lateSeason": {
+    "mean": 3.673,
+    "lo": 2.4535,
+    "hi": 4.8925,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 3.6282,
+    "weekLo": 2.9278,
+    "weekHi": 4.3914,
+    "n": 2496,
+    "weeks": 52
+   }
+  },
+  "list of the week, wins no fight, from 2 points, two a week": {
+   "pointsPerWeek": {
+    "mean": 3.0382,
+    "lo": 2.2424,
+    "hi": 3.8341,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 3.0186,
+    "weekLo": 2.4221,
+    "weekHi": 3.7055,
+    "n": 4800,
+    "weeks": 100
+   },
+   "winsPer14Games": {
+    "mean": 0.5786,
+    "lo": 0.4375,
+    "hi": 0.7198,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 0.5758,
+    "weekLo": 0.4632,
+    "weekHi": 0.7068,
+    "n": 4800,
+    "weeks": 100
+   },
+   "movesPerSeason": 4.4931,
+   "lateSeason": {
+    "mean": 4.704,
+    "lo": 2.9203,
+    "hi": 6.4877,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 4.5998,
+    "weekLo": 3.6746,
+    "weekHi": 5.6463,
+    "n": 2496,
+    "weeks": 52
+   }
+  }
+ },
+ "differences": []
+}

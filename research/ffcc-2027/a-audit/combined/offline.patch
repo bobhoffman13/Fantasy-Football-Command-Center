@@ -19,7 +19,7 @@ index edaf976..5c9f37f 100644
 +// closed (no skipWaiting: that would change files under a running app).
 +// VERSION is the fingerprint of the files; test/sw.test.mjs tells the new value. A server that still hands out an old
 +// file while a release goes live gives another fingerprint: nothing is saved then, and the next launch tries again.
-+const VERSION = 'bca7ca75f5e0';
++const VERSION = 'eb444bcd4e1a';
 +const FILES = [
 +  './',
 +  './index.html',

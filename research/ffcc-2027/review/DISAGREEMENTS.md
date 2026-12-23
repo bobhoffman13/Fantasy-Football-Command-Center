@@ -37,7 +37,7 @@ Seven fresh reviewers who wrote none of the work. Their reports stay as they wer
 | Finding | What happened | Checked by |
 |---|---|---|
 | 14 faults in the first merged app repairs, 4 more in the second version | Repaired in two rounds. One stays open because code cannot decide it: a league whose lost settings the owner already repaired by hand | `prove.mjs`: 215 tests of the app and 200 of the audits, 89 defects shown repaired |
-| 24 of 27 repaired files could be put back and the app's own tests still passed | The audits' tests were moved into the app's form: 415 tests, and each of the 30 changed files is noticed when it is put back | Guard run over all 30 files |
+| 24 of 27 repaired files could be put back and the app's own tests still passed | The audits' tests were moved into the app's form: 419 tests, and each of the 30 changed files is noticed when it is put back | Guard run over all 30 files |
 | A dynasty league as Sleeper describes it ran as redraft | The engines read Sleeper's own number and refuse a league whose kind nobody states | `engines-check.mjs` |
 | Two pick engines, a used pick worth 3,234 in one and 0 in the other | One rule. Both engines agree within 5%, a used pick is worth nothing | New test |
 | Players with two positions: 0.6 seconds became 15.3 | Cause removed, not only the order sorted. Six such players: 103 seconds, now 1.4 | `engines-check.mjs`, still exact in 250 rosters |
@@ -115,6 +115,10 @@ Now every move is compared with the roster after the cuts that are due. Only add
 
 **A rehearsal of the first real run found three more.** Eighteen untidy states that happen in real life went through the finished script. When a league shrinks its taxi squad or switches off injured reserve, it said "0 proposals" without a reason;
 now the surplus players stand on the active roster, with a note. Two leagues with the same name overwrote each other's file. With nothing to propose, the text still asked for ten marks. The rehearsal is now a test (`adapter/try.test.mjs`).
+
+**The same rehearsal for the repaired app** (`a-audit/combined/states.sh`): twenty league states, all 15 screens, in a real browser. My first run reported nothing wrong and was worthless: the app waits for a tap on "Switch to 2027", so ten states had never reached the screens.
+With the tap there was still no crash. Reading the advice found three false sentences on Home between two seasons and one repair that was only half done: "0-0, 1st of 12, In playoff spot" before any game, "your lineup is optimal" for an empty roster, "no results yet" next to a full record,
+and a co-owner who read "No team found" above their own plan. All four are in `repairs.patch` now, with tests (A2-57 to A2-59). **A check that finds nothing must first show that it can find something.**
 
 **What follows.** Tests with tidy leagues are not enough. The first run against the real Sleeper will find more of this kind, which is why it comes before any page.
 

@@ -88,6 +88,31 @@ defect('A2-47', 'a co-owner of a team is told that no roster exists for his acco
   want: (r) => { for (const x of r) assert.doesNotMatch(x, /No (team|roster) found/); },
 });
 
+// Found by the rehearsal with untidy leagues (combined/states.mjs), after the reviews.
+const between = async (over, nfl = { season_type: 'off', week: 0, display_week: 1 }) => {
+  const t = table(), w = world(t), plain = { ...w, nfl, ...over(w) };
+  await setWorld(plain);
+  const p = await homeCard(), out = { line: p.host.querySelector('.lc-stats')?.textContent ?? '', plan: p.planText };
+  await closeHome(p);
+  return out;
+};
+const played = (w) => w.rosters.map((r, i) => ({ ...r, wins: 9 - (i % 9), losses: 5 + (i % 9), fpts: 1700 - 20 * i }));
+defect('A2-57', 'before the first game Home shows a rank and a play-off place for a 0-0 record', {
+  run: () => between(() => ({})),
+  now: (r) => assert.match(r.line, /^0-0.*(In playoff spot|Outside)$/),
+  want: (r) => assert.equal(r.line, 'No games yet'),
+});
+defect('A2-58', 'for an empty roster Home says that the lineup is optimal', {
+  run: () => between((w) => ({ isDynasty: false, rosters: w.rosters.map(() => ({ players: [], starters: [] })) })),
+  now: (r) => assert.match(r.plan, /your lineup is optimal/),
+  want: (r) => { assert.doesNotMatch(r.plan, /optimal/); assert.match(r.plan, /Your roster is still empty/); },
+});
+defect('A2-59', 'after the season Home still shows a play-off place, and the plan says "no results yet" next to a full record', {
+  run: () => between((w) => ({ rosters: played(w), league: { status: 'complete' } })),
+  now: (r) => { assert.match(r.line, /^9-5.*In playoff spot$/); assert.match(r.plan, /no results yet/); },
+  want: (r) => { assert.match(r.line, /^9-5.*Season over$/); assert.match(r.plan, /between two seasons/); },
+});
+
 defect('A2-18', '"Win now" pickups are judged by long-term rank: Home wants a free agent projected for 1 point instead of a starter projected for 18', {
   run: async () => {
     const t = table({ extra: [{ pos: 'RB', rank: 8, age: 26 }] }), rb = t.squads[0][2]; const rows = t.rows.map((r) => (r.id === rb ? { ...r, rank: 118.5 } : r)).sort((a, b) => a.rank - b.rank).map((r, i) => ({ ...r, rank: i + 1 }));

@@ -44,11 +44,11 @@ bash $LAB/a-audit/combined/steps.sh lead/next          # or do all of it once on
 ```
 | Tests of the app | today | a | b | c | later with `offline.patch` |
 |---|---|---|---|---|---|
-| on `lead/next` | 213 | 213 | 415 | 421 | 423 |
-| on `main` | 212 | 212 | 414 | 420 | 422 |
+| on `lead/next` | 213 | 213 | 419 | 425 | 427 |
+| on `main` | 212 | 212 | 418 | 424 | 426 |
 
 All pass (tried on 2026-12-23). From b on 26 of them are marked "todo": known defects that stay open. They do not make a run fail.
-1. Read [a-audit/combined/README.md](a-audit/combined/README.md): what changed, which six tests of the app change on purpose and why, what three rounds of review found. `prove.mjs --repairs` shows 83 repaired defects (87 numbers, four were found twice), `prove.mjs --pickups` the same with c.
+1. Read [a-audit/combined/README.md](a-audit/combined/README.md): what changed, which six tests of the app change on purpose and why, what three rounds of review found. `prove.mjs --repairs` shows 86 repaired defects (90 numbers, four were found twice), `prove.mjs --pickups` the same with c.
 2. The repairs are large. Each of the 30 changed files is noticed when it is put back. Look at every screen once on the owner's phone: buttons and links grow to 44 points.
 3. **Before the first league renews.** Today a renewal loses the league's settings; repairing that afterwards does not bring them back.
 4. On the PC: `tools/rankings-fetch/fetch.mjs` pulls with `--ff-only` and stops for good after one conflict; `--rebase` repairs that.

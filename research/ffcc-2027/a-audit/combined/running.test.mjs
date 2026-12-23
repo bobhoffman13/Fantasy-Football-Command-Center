@@ -49,6 +49,15 @@ test('a late answer for the season before does not replace the season chosen mea
 test('kickers are listed only in a league that starts one', { skip }, async () => {
   for (const [slots, want] of [[['QB', 'RB', 'WR', 'BN'], false], [['QB', 'RB', 'WR', 'K', 'BN'], true]]) { await sunday({ league: { roster_positions: slots } }); assert.equal(/Kickerone/.test((await renderView('freeagents')).text()), want, slots.join()); }
 });
+test('between two seasons Home says only what is so: no rank before the first game, no advice for an empty roster, and a co-owner sees the team', { skip }, async () => {
+  const mine = { players: Object.keys(points), starters: [] }, other = { players: ['20'], starters: ['20'] }, off = { season_type: 'off', week: 0, display_week: 1 }, played = [{ ...mine, wins: 8, losses: 6, fpts: 1500 }, { ...other, wins: 6, losses: 8, fpts: 1400 }];
+  const home = async (more, change = () => {}) => { change(await sunday(more)); const { host, posture } = await homePlan(); return { line: host.querySelector('.lc-stats')?.textContent, posture, all: host.textContent }; };
+  const fresh = await home({ rosters: [mine, other], nfl: off }); assert.equal(fresh.line, 'No games yet'); assert.match(fresh.posture, /no results yet/);
+  const done = await home({ rosters: played, league: { status: 'complete' }, nfl: off }); assert.equal(done.line, '8-61st of 2Season over'); assert.match(done.posture, /between two seasons/);
+  assert.equal((await home({ rosters: played, league: { status: 'in_season' } })).line, '8-61st of 2In playoff spot');
+  const empty = await home({ rosters: [{ players: [] }, { players: [] }], isDynasty: false, nfl: off }); assert.match(empty.all, /Your roster is still empty/); assert.doesNotMatch(empty.all, /optimal/);
+  const shared = await home({ rosters: played }, (w) => Object.assign(w.rosters[0], { owner_id: 'u9', co_owners: [ME] })); assert.match(shared.line, /^8-61st of 2/); assert.doesNotMatch(shared.all, /No team found/);
+});
 test('an empty list of leagues after there were some is "could not be loaded", not "0 leagues"', { skip }, async () => {
   const league = { league_id: '900000000000000912', name: 'Known league', season: '2026', settings: {}, roster_positions: [], scoring_settings: {} }, store = await app('store.js');
   await store.clearAllData(); store.setSettings({ userId: ME, username: 'tester', season: '2026' }); extraRoutes.length = 0;

@@ -10,13 +10,16 @@ node research/ffcc-2027/a-audit/combined/prove.mjs --pickups   # the repairs and
 bash research/ffcc-2027/a-audit/combined/steps.sh lead/next    # all release steps in order on a throwaway clone, with the test counts after each (or: main)
 ```
 
-Last proof (2026-12-23, `results/proof.json`): app tests 215 of 215, core audit 38 of 38, decisions audit 60 of 60, platform audit 78 of 78, reviews 24 of 24.
-With the free player on Home (`results/proof-pickups.json`): 219, 38, 60, 77 and 26, none failed.
+Last proof (2026-12-23, `results/proof.json`): app tests 215 of 215, core audit 38 of 38, decisions audit 63 of 63, platform audit 78 of 78, reviews 25 of 25.
+With the free player on Home (`results/proof-pickups.json`): 219, 38, 63, 77 and 27, none failed.
 For a repaired defect the check demands the right behaviour. For a defect that is left open it demands that the defect is still there.
 
 In a real browser (`bash research/ffcc-2027/a-audit/combined/browser.sh`, synthetic leagues, Sunday morning, a starting back has just been ruled out):
 today Home lists "Upgrade at QB" first and never names him. With the repairs the first four lines name the four starters who cannot play, and who
 replaces them. All 15 screens open without an error and without sideways scrolling, before and after. Picture: `results/before-after.jpg`.
+
+**Untidy leagues** (`bash research/ffcc-2027/a-audit/combined/states.sh`, about a minute): twenty states of real life, from a renewed league without a draft to a team without an owner, through all 15 screens, before and after. No crash and no odd word.
+What every screen said is written to `/tmp/ffcc-states`; read it, the sentences are the test. That is how A2-57 to A2-59 were found.
 
 ## The three patches, in this order
 | Patch | What it does | Before release |
@@ -29,7 +32,7 @@ Apply on a branch with `git apply --3way research/ffcc-2027/a-audit/combined/rep
 `offline.patch` comes last. After it one test asks for a new `VERSION` in `sw.js` and names it, and again at every later change of a file.
 
 **In the same commit, move the tests that prove the repairs into the app:** `node research/ffcc-2027/a-audit/combined/move-tests.mjs .` writes `test/audit` and
-`test/shared` (0.3 MB, invented players only). The app then runs 415 tests in about 13 seconds instead of 213, with `pickups.patch` 421, with `offline.patch` 423.
+`test/shared` (0.3 MB, invented players only). The app then runs 419 tests in about 13 seconds instead of 213, with `pickups.patch` 425, with `offline.patch` 427.
 26 of them are marked "todo": known defects that are not repaired (23 after `offline.patch`). They do not make a run fail. Without this step 24 of 27 repaired files could be put back
 to today's version without any test failing; with it none of 30 can (`guard.mjs`). Known defects that stay open are listed at the top of `test/audit/defect.mjs`.
 

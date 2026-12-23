@@ -10,7 +10,7 @@ The app calculates better than it advises. Pick ownership on the Draft tab, the 
 4. **In redraft leagues two false alarms stand at the top of every plan** when the season list has no Lifetime Value.
 5. **The trade pages know nothing about draft picks, roster spots, line-ups or the other side.** 81% of real accepted dynasty trades contain picks. The Trade Finder could have shown 4% of all accepted trades.
 
-The register has 50 verified defects (1 critical, 23 high), 2 suspected risks and 4 missing functions: `findings.json`. Every verified defect has a test that shows it today and becomes the regression test after the repair.
+The register has 53 verified defects (1 critical, 23 high; A2-57 to A2-59 were added later, by the rehearsal with untidy leagues in `combined/states.sh`), 2 suspected risks and 4 missing functions: `findings.json`. Every verified defect has a test that shows it today and becomes the regression test after the repair.
 
 **43 of the 50 are repaired in `fixes.patch`**, proven on a throwaway copy of the app. In the same synthetic weeks, following Home then leaves 1.0 point a week on the bench instead of 21.8. The other seven need a design or your decision.
 

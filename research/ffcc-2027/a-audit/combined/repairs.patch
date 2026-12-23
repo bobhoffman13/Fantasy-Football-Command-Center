@@ -430,7 +430,7 @@ index 58d7ad7..ad07075 100644
    return playersMem?.data || null;
  }
 diff --git a/js/lib/actionplan.js b/js/lib/actionplan.js
-index 2718411..6708680 100644
+index 2718411..9de4be6 100644
 --- a/js/lib/actionplan.js
 +++ b/js/lib/actionplan.js
 @@ -15,7 +15,7 @@
@@ -451,8 +451,17 @@ index 2718411..6708680 100644
    if (!isDynasty) {
      return { key: 'redraft', label: 'Win now', detail: 'Redraft league — every move is judged on this season only.', wNow: 1, wFuture: 0 };
    }
-@@ -46,15 +46,17 @@ export function leaguePosture({ isDynasty, standings = [], myOwnerId, playoffSpo
-     return { key: 'bubble', label: 'Balanced', detail: 'Dynasty — no results yet, so this weighs winning now and building for later about evenly.', wNow: 0.55, wFuture: 0.45 };
+@@ -41,20 +41,23 @@ export function leaguePosture({ isDynasty, standings = [], myOwnerId, playoffSpo
+   const me = idx >= 0 ? standings[idx] : null;
+   const seed = idx >= 0 ? idx + 1 : null;
+ 
+-  // Before the season starts nobody has a record to judge, so sit on the fence.
+-  if (!inSeason || !me || (me.wins + me.losses + me.ties) === 0) {
+-    return { key: 'bubble', label: 'Balanced', detail: 'Dynasty — no results yet, so this weighs winning now and building for later about evenly.', wNow: 0.55, wFuture: 0.45 };
++  // Before the season starts nobody has a record to judge, and after it the record is history, so sit on the fence.
++  const played = me ? me.wins + me.losses + me.ties : 0;
++  if (!inSeason || !played) {
++    return { key: 'bubble', label: 'Balanced', detail: `Dynasty — ${played ? 'between two seasons' : 'no results yet'}, so this weighs winning now and building for later about evenly.`, wNow: 0.55, wFuture: 0.45 };
    }
  
 -  const leader = standings[0];
@@ -473,7 +482,7 @@ index 2718411..6708680 100644
    }
    return { key: 'bubble', label: 'On the bubble', detail: `Dynasty — ${ordinal(seed)} of ${standings.length}. Still alive, so keep both eyes open.`, wNow: 0.55, wFuture: 0.45 };
  }
-@@ -83,11 +85,13 @@ export function recommendActions(input) {
+@@ -83,11 +86,13 @@ export function recommendActions(input) {
    } = input || {};
  
    const seasonType = nflState?.season_type || '';
@@ -489,7 +498,7 @@ index 2718411..6708680 100644
  
    if (!myRoster || !myPlayers.length) return { posture, actions: [], candidates: 0 };
  
-@@ -98,21 +102,28 @@ export function recommendActions(input) {
+@@ -98,21 +103,28 @@ export function recommendActions(input) {
    const ctx = {
      league, isDynasty, posture, myRoster, myPlayers, opponentPlayers, freeAgents,
      standings, myOwnerId, consensus, arbThreshold, inSeason, week, nflState, weekly,
@@ -523,7 +532,7 @@ index 2718411..6708680 100644
      c.guardrail = c.guardrail || guardrailFor(c, posture);
    }
  
-@@ -122,9 +133,12 @@ export function recommendActions(input) {
+@@ -122,9 +134,12 @@ export function recommendActions(input) {
    // Cap per category so the plan stays varied.
    const perCategory = new Map();
    const picked = [];
@@ -537,7 +546,7 @@ index 2718411..6708680 100644
      perCategory.set(c.category, n + 1);
      picked.push(c);
      if (picked.length >= planSize) break;
-@@ -153,7 +167,7 @@ function guardrailFor(c, posture) {
+@@ -153,7 +168,7 @@ function guardrailFor(c, posture) {
    }
    if (c.category === 'buy' || c.category === 'need') {
      return posture.key === 'contending'
@@ -546,7 +555,7 @@ index 2718411..6708680 100644
        : 'Cap the cost: no future 1sts for win-now pieces while you’re not a favorite.';
    }
    return null;
-@@ -188,20 +202,33 @@ function lineupOf(ctx) {
+@@ -188,20 +203,33 @@ function lineupOf(ctx) {
    const slots = ctx.league?.roster_positions || [];
    if (!slots.length) return null;
    // Match the Lineup tab: when a weekly set applies, order by this week's projections.
@@ -584,7 +593,7 @@ index 2718411..6708680 100644
      why: ['An unfilled starting slot is the single most expensive thing on a roster.'],
      nowImpact: 1,
      futureImpact: 0,
-@@ -220,34 +247,69 @@ function genLineupSwaps(ctx) {
+@@ -220,34 +248,69 @@ function genLineupSwaps(ctx) {
    const optimalIds = new Set(opt.starters.filter((s) => s.player).map((s) => s.player.playerId));
    const shouldStart = opt.starters.map((s) => s.player).filter((p) => p && !current.has(p.playerId));
    const shouldSit = ctx.myPlayers.filter((p) => current.has(p.playerId) && !optimalIds.has(p.playerId));
@@ -668,7 +677,7 @@ index 2718411..6708680 100644
        why = [`Your rankings have ${inP.name} at #${inP.rank ?? '—'} and ${outP.name} at #${outP.rank ?? '—'}.`];
      }
      const rw = realWorldNote(outP);
-@@ -259,7 +321,8 @@ function genLineupSwaps(ctx) {
+@@ -259,7 +322,8 @@ function genLineupSwaps(ctx) {
        title: `Start ${inP.name} over ${outP.name}`,
        detail,
        why,
@@ -678,7 +687,7 @@ index 2718411..6708680 100644
        futureImpact: 0,
        cta: { label: 'Open lineup', view: 'lineup' },
      });
-@@ -277,7 +340,7 @@ function genFreeAgents(ctx) {
+@@ -277,7 +341,7 @@ function genFreeAgents(ctx) {
    const worstByPos = new Map();
    for (const p of pool) {
      const pos = primaryPos(p);
@@ -687,7 +696,7 @@ index 2718411..6708680 100644
      const cur = worstByPos.get(pos);
      if (!cur || (p.rank ?? 99999) > (cur.rank ?? 99999)) worstByPos.set(pos, p);
    }
-@@ -288,9 +351,13 @@ function genFreeAgents(ctx) {
+@@ -288,9 +352,13 @@ function genFreeAgents(ctx) {
      const pos = primaryPos(fa);
      if (!CORE_POSITIONS.includes(pos) || seenPos.has(pos)) continue;
      const incumbent = worstByPos.get(pos);
@@ -702,7 +711,7 @@ index 2718411..6708680 100644
      seenPos.add(pos);
  
      const why = [`Free agent at #${fa.rank} in your rankings vs ${incumbent.name} at #${incumbent.rank ?? '—'}.`];
-@@ -303,11 +370,11 @@ function genFreeAgents(ctx) {
+@@ -303,11 +371,11 @@ function genFreeAgents(ctx) {
      out.push({
        key: `fa:${fa.playerId}`,
        category: 'freeagent',
@@ -716,7 +725,7 @@ index 2718411..6708680 100644
        futureImpact: ctx.isDynasty && young ? 0.55 : 0.1,
        cta: { label: 'Open free agents', view: 'freeagents' },
      });
-@@ -325,6 +392,7 @@ function genPositionalWeakness(ctx) {
+@@ -325,6 +393,7 @@ function genPositionalWeakness(ctx) {
      byRosterId.get(p.rosterId).push(p);
    }
    if (!byRosterId.size) return [];
@@ -724,7 +733,7 @@ index 2718411..6708680 100644
  
    const groupValue = (players, pos, need) => players
      .filter((p) => primaryPos(p) === pos && p.lifetimeValue != null)
-@@ -339,7 +407,7 @@ function genPositionalWeakness(ctx) {
+@@ -339,7 +408,7 @@ function genPositionalWeakness(ctx) {
      const mine = groupValue(ctx.myPlayers, pos, need);
      const others = [...byRosterId.values()].map((list) => groupValue(list, pos, need));
      if (others.length < 3) continue;
@@ -733,7 +742,7 @@ index 2718411..6708680 100644
      const place = others.length + 1 - worseThanMe; // 1 = best in league
      const total = others.length + 1;
      if (place <= Math.ceil(total * 0.65)) continue; // only flag genuine bottom-third holes
-@@ -381,6 +449,8 @@ function genSellHigh(ctx) {
+@@ -381,6 +450,8 @@ function genSellHigh(ctx) {
      const rising = (p.consensus?.trend || 0) > 0;
      return {
        key: `sell:${p.playerId}`,
@@ -742,7 +751,7 @@ index 2718411..6708680 100644
        category: 'sell',
        horizon: ctx.isDynasty ? 'both' : 'now',
        title: `Sell ${p.name} while the market is high`,
-@@ -413,6 +483,8 @@ function genBuyLow(ctx) {
+@@ -413,6 +484,8 @@ function genBuyLow(ctx) {
      const cooling = (p.consensus?.trend || 0) < 0;
      return {
        key: `buy:${p.playerId}`,
@@ -751,7 +760,7 @@ index 2718411..6708680 100644
        category: 'buy',
        horizon: ctx.isDynasty && young ? 'future' : 'both',
        title: `Buy low on ${p.name}${p.owner ? ` from ${p.owner}` : ''}`,
-@@ -448,6 +520,8 @@ function genAgingAssets(ctx) {
+@@ -448,6 +521,8 @@ function genAgingAssets(ctx) {
      if (mk) why.push(`Market: ${mk}.`);
      return {
        key: `age:${p.playerId}`,
@@ -760,7 +769,7 @@ index 2718411..6708680 100644
        category: 'age',
        horizon: 'future',
        title: `Move ${p.name} before the age cliff`,
-@@ -462,14 +536,16 @@ function genAgingAssets(ctx) {
+@@ -462,14 +537,16 @@ function genAgingAssets(ctx) {
  
  // 8. Roster hygiene: a long-term injury eating a bench spot when IR is open.
  function genRosterHygiene(ctx) {
@@ -1850,7 +1859,7 @@ index 0cbece4..f44a080 100644
    const faabNode = faabTotal > 0
      ? span({ class: 'pill' }, `FAAB: $${faabTotal - used} of $${faabTotal} left`)
 diff --git a/js/views/home.js b/js/views/home.js
-index 97841d1..1219ee4 100644
+index 97841d1..42e5559 100644
 --- a/js/views/home.js
 +++ b/js/views/home.js
 @@ -1,16 +1,16 @@
@@ -1997,7 +2006,16 @@ index 97841d1..1219ee4 100644
  }
  
  function paintPlan(host, league) {
-@@ -363,14 +380,18 @@ function planFooter(input, league, host, repaint) {
+@@ -300,6 +317,8 @@ function paintPlan(host, league) {
+ 
+   if (!input.myRoster) {
+     nodes.push(emptyBlock('No team found here for your account.'));
++  } else if (!input.myPlayers.length) {
++    nodes.push(emptyBlock('Your roster is still empty. Advice starts after the draft.'));
+   } else if (!actions.length) {
+     nodes.push(emptyBlock(snoozedCount(id)
+       ? 'Nothing left to suggest — everything current is snoozed.'
+@@ -363,14 +382,18 @@ function planFooter(input, league, host, repaint) {
    const sources = [
      input.hasRankings ? `your “${input.rankingName}” rankings` : null,
      input.consensus ? 'public market values (FantasyCalc)' : null,
@@ -2019,8 +2037,14 @@ index 97841d1..1219ee4 100644
      ),
      div({ class: 'muted small' }, `Based on ${sources.join(', ')}.`),
      !input.hasRankings
-@@ -399,7 +420,12 @@ async function loadCard(body, league, userId) {
-     const myIdx = standings.findIndex((s) => s.ownerId === userId);
+@@ -396,17 +419,28 @@ async function loadCard(body, league, userId) {
+     const usersById = {};
+     for (const u of users) usersById[u.user_id] = u;
+     const standings = computeStandings(rosters, usersById);
+-    const myIdx = standings.findIndex((s) => s.ownerId === userId);
++    const mine = rosters.find((r) => r.owner_id === userId || (r.co_owners || []).includes(userId)); // a co-owner too, as in lib/league.js
++    const myIdx = mine ? standings.findIndex((s) => s.rosterId === mine.roster_id) : -1;
++    const begun = standings.some((s) => s.wins + s.losses + s.ties > 0); // before the first game everybody would be "1st" or "12th" by accident
      const me = myIdx >= 0 ? standings[myIdx] : null;
      const playoffSpots = league.settings?.playoff_teams || 6;
 -    const inPlayoffs = myIdx >= 0 && myIdx < playoffSpots;
@@ -2033,16 +2057,34 @@ index 97841d1..1219ee4 100644
  
      mount(body,
        me
-@@ -434,6 +460,8 @@ function rolloverCard(ro, currentCount) {
+         ? div({ class: 'lc-stats' },
+-            span({}, `${me.wins}-${me.losses}${me.ties ? '-' + me.ties : ''}`),
+-            span({ class: 'muted' }, `${ordinalRank(myIdx + 1)} of ${standings.length}`),
+-            span({ class: inPlayoffs ? 'pill pill-good' : 'pill pill-bad' }, inPlayoffs ? 'In playoff spot' : 'Outside'),
++            ...(!begun ? [span({ class: 'muted' }, 'No games yet')] : [
++              span({}, `${me.wins}-${me.losses}${me.ties ? '-' + me.ties : ''}`),
++              span({ class: 'muted' }, `${ordinalRank(myIdx + 1)} of ${standings.length}`),
++              league.status === 'complete'
++                ? span({ class: 'muted' }, 'Season over')
++                : span({ class: inPlayoffs ? 'pill pill-good' : 'pill pill-bad' }, inPlayoffs ? 'In playoff spot' : 'Outside'),
++            ]),
+           )
+         : emptyBlock('No team found here for your account.'),
+     );
+@@ -434,6 +468,12 @@ function rolloverCard(ro, currentCount) {
    const fresh = ro.leagues.length - carried;
    const detail = [
      carried ? `${carried} of your ${currentCount} leagues renewed — their settings (dynasty/redraft, rankings, alerts, playoff options) come along.` : null,
-+    carried && carried < currentCount ? `The other ${currentCount - carried} stay under the old season until they are renewed, and then get theirs too.` : null,
++    carried && carried < currentCount
++      ? currentCount - carried === 1
++        ? 'The other one stays under the old season until it is renewed, and then gets its settings too.'
++        : `The other ${currentCount - carried} stay under the old season until they are renewed, and then get theirs too.`
++      : null,
 +    Object.keys(getState().settings.thresholds || {}).length ? 'Push alerts: export the alert file again after the switch.' : null,
      fresh > 0 ? `${fresh} new league${fresh === 1 ? '' : 's'} to set up.` : null,
    ].filter(Boolean).join(' ');
    return div({ class: 'card cta rollover-card' },
-@@ -443,7 +471,7 @@ function rolloverCard(ro, currentCount) {
+@@ -443,7 +483,7 @@ function rolloverCard(ro, currentCount) {
        const { settings } = getState();
        planInputs.clear();
        expanded.clear();

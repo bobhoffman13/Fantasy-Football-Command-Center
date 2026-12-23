@@ -670,5 +670,41 @@
   "expected": "A bid range with the reason.",
   "correction": "See workstream H (waivers).",
   "confidence": "high"
+ },
+ {
+  "id": "A2-57",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "Before the first game Home shows a rank and \"In playoff spot\" or \"Outside\" for a 0-0 record",
+  "consequence": "From February to September every league card on Home claims something that means nothing: the order is the order of the rosters.",
+  "evidence": "js/views/home.js, loadCard: the standing is shown without asking whether anybody has played.",
+  "reproduction": "node --test research/ffcc-2027/a-audit/decisions/rosters.test.mjs (test A2-57)",
+  "expected": "\"No games yet\".",
+  "correction": "Show the standing only when somebody has a result. In combined/repairs.patch.",
+  "confidence": "high"
+ },
+ {
+  "id": "A2-58",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "For an empty roster Home says \"your lineup is optimal and no obvious value gaps exist\"",
+  "consequence": "A renewed redraft league is praised before its draft.",
+  "evidence": "js/views/home.js, paintPlan: no moves and no players look the same.",
+  "reproduction": "node --test research/ffcc-2027/a-audit/decisions/rosters.test.mjs (test A2-58)",
+  "expected": "The roster is empty, advice starts after the draft.",
+  "correction": "Ask for the players first. In combined/repairs.patch.",
+  "confidence": "high"
+ },
+ {
+  "id": "A2-59",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "After the season Home still says \"In playoff spot\", and the plan says \"no results yet\" next to a full record",
+  "consequence": "In January and February the two lines contradict each other.",
+  "evidence": "js/views/home.js, loadCard; js/lib/actionplan.js, leaguePosture.",
+  "reproduction": "node --test research/ffcc-2027/a-audit/decisions/rosters.test.mjs (test A2-59)",
+  "expected": "\"Season over\", \"between two seasons\".",
+  "correction": "Read Sleeper's `status: 'complete'` and the games played. In combined/repairs.patch.",
+  "confidence": "high"
  }
 ]

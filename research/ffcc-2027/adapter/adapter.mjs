@@ -26,7 +26,7 @@
 import { SLOT_ELIGIBILITY, startingSlots, leaguePpg, isSuperflex } from '../shared/js/league.mjs';
 import { optimalLineup } from '../shared/js/lineup.mjs';
 import { pricesFromNames, pricesFromTrades } from '../c-picks/picks.mjs';
-import { ignoredRules } from './scoring.mjs';
+import { houseRules } from './scoring.mjs';
 export { check, howSure, QUESTIONS } from './gate.mjs';
 
 // ---------------------------------------------------------------- measured numbers
@@ -269,11 +269,14 @@ function scoredSoFar({ app, cal }) {
 }
 
 // The list speaks half-PPR without a premium, Sleeper's points speak this league's scoring.
-function mixed(ppg, pos, seen, curve, scoring) {
+function mixed(ppg, pos, seen, curve, scoring, rules) {
   if (!seen) return ppg;
   const extra = number(scoring.rec) - 0.5 + (pos === 'TE' ? number(scoring.bonus_rec_te) : 0),
     k = GAMES_LIKE_THE_LIST[pos];
-  const own = seen.points / seen.games / (1 + extra * curve.recPerPoint);
+  const got = seen.points / seen.games,
+    catches = 1 + extra * curve.recPerPoint;
+  let own = got / catches;
+  for (let i = 0; i < 4 && rules.odd.length; i++) own = Math.max(0, (got - rules.add(pos, own)) / catches); // take the house rules out again
   return (k * ppg + seen.games * own) / (k + seen.games);
 }
 
@@ -385,7 +388,8 @@ function slotsOf(draft, next) {
 // ---------------------------------------------------------------- players and teams
 
 function playerMaker({ app, base, league, cal, list, ranks, count, prices, fmt, startable, scored, positionsOf }) {
-  const left = Math.max(1, cal.last + 3 - cal.week); // weeks to the final
+  const left = Math.max(1, cal.last + 3 - cal.week), // weeks to the final
+    rules = houseRules(league.scoring_settings);
   // Somebody who can never start here gets a position nobody starts: the trade search skips kickers and
   // defences, and one more position would double its time.
   const nobody = ['K', 'DEF'].find((p) => !startable.includes(p)) || 'NA';
@@ -426,8 +430,9 @@ function playerMaker({ app, base, league, cal, list, ranks, count, prices, fmt, 
     const shift = x.from === 'dynasty' && pos !== 'QB' ? ageShift(x.age) : 0;
     const listed = Math.max(0.8, pointsAtRank(base, pos, rank) - shift);
     x.games = scored.get(id)?.games || 0;
-    x.ppg = Math.max(0, mixed(listed, pos, scored.get(id), curve, league.scoring_settings));
+    x.ppg = Math.max(0, mixed(listed, pos, scored.get(id), curve, league.scoring_settings, rules));
     x.recPerGame = curve.recPerPoint * x.ppg;
+    x.ppg = Math.max(0, x.ppg + rules.add(pos, x.ppg)); // the league's own rules; the engines add catches and the tight-end bonus themselves
     x.sdWeek = curve.weeklySd.intercept + curve.weeklySd.slope * x.ppg;
     x.seasonSd = curve.seasonPpgSd * WIDER[x.from];
     x.pActive = curve.gamesPlayedRate[ageGroup(rank)] * there;
@@ -729,7 +734,7 @@ function factsOf({
     slots: slots.filter((s) => !SLOT_ELIGIBILITY[s]),
     deadline: number(league.settings.trade_deadline) % 99,
     tradesOff: number(league.settings.disable_trades) === 1,
-    rules: ignoredRules(league.scoring_settings),
+    rules: houseRules(league.scoring_settings),
     cal,
     me: !!me,
     twice,

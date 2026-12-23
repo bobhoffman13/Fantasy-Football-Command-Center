@@ -60,7 +60,7 @@ node $LAB/adapter/try.mjs <Sleeper name> --list my-dynasty.csv                  
 node $LAB/adapter/try.mjs <Sleeper name> --offer "Jon Doe + 2028 1st for Max Roe"    # answers an offer that came in: what they send for what they want
 node $LAB/adapter/try.mjs <Sleeper name> --want "Max Roe"                            # what would he cost? also: --sell "Jon Doe", --with "team", --keep "never, offer, these"
 ```
-It only reads, needs no key and works after the season too: a finished league is taken as it goes into next year. The research could not reach Sleeper, so **this is the first time the engines see a real answer.** Untidy leagues were rehearsed (`adapter/try.test.mjs`), but expect one or two surprises. First compare "Look here first" with
+It only reads, needs no key and works after the season too: a finished league is taken as it goes into next year. The research could not reach Sleeper, so **this is the first time the engines see a real answer.** Untidy leagues (`adapter/try.test.mjs`) and 41 real dynasty leagues from public files were rehearsed, but expect one or two surprises. First compare "Look here first" with
 Sleeper: slots, scoring, own picks, points of the twelve dearest players, all teams. If something is wrong there, repair that and forget the proposals. The files name rivals and stay outside every repository; the script refuses a folder inside one.
 
 **Then use it.** Proposals whenever the owner asks, an answer whenever an offer comes in, both in the chat. Keep a short list outside the repository: sent, accepted, countered, refused. It is the first honest number about acceptance anybody will have,

@@ -2,11 +2,14 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { sleeperApp } from './sleeper.mjs';
 import { run } from './try.mjs';
+import { toLab, comingSeason } from './adapter.mjs';
+import { params } from './run.mjs';
+import { deskFor } from '../d-trades/node.mjs';
 
 const asked = [],
   json = (x) => JSON.parse(JSON.stringify(x));
@@ -191,6 +194,21 @@ const league = (change = () => {}, { seed = 1, week = 9, id = '951', name = 'Old
   change(app);
   return app;
 };
+const HOUSE = { pass_td: 6, pass_int: -2, fum: -1, bonus_rush_yd_100: 2, rec_fd: 0.5 };
+function withKickers(a) {
+  a.league.roster_positions.splice(-2, 2, 'K', 'DEF');
+  const clubs = [...new Set(Object.values(a.players).map((p) => p.team).filter(Boolean))].sort();
+  a.rosters.forEach((r, i) => {
+    const kicker = `90${i}`,
+      club = clubs[i];
+    a.players[kicker] = { player_id: kicker, full_name: `Kicker ${i + 1}`, first_name: 'Kicker', last_name: String(i + 1), position: 'K', fantasy_positions: ['K'], team: club, active: true };
+    a.players[club] = { player_id: club, first_name: club, last_name: 'Defense', position: 'DEF', fantasy_positions: ['DEF'], team: club, active: true };
+    const off = new Set([...(r.taxi || []), ...(r.reserve || [])]),
+      cheap = r.players.filter((id) => !off.has(id)).sort((x, y) => (a.consensus.get(x)?.value ?? 0) - (a.consensus.get(y)?.value ?? 0));
+    let over = cheap.length + 2 - a.league.roster_positions.length; // full to the last spot
+    r.players = [...r.players.filter((id) => !cheap.includes(id) || cheap.indexOf(id) >= over), kicker, club];
+  });
+}
 const STATES = {
   'January, the season is over': [league(), JANUARY],
   'March, the league has not been renewed yet': [league(), MARCH],
@@ -222,7 +240,28 @@ const STATES = {
   'nobody has traded a pick': [league((a) => (a.tradedPicks = [])), JANUARY],
   'team names with stars, pipes and line breaks': [league((a) => a.users.forEach((u, i) => (u.metadata = { team_name: ['**Win\nNow**', 'A | B', '# 1 _Team_', '`code`'][i % 4] }))), JANUARY],
   'a kicker and a defence in the line-up': [league((a) => a.league.roster_positions.splice(-2, 2, 'K', 'DEF')), JANUARY],
+  // The case above has the slots but nobody owns a kicker, so it missed that the engine cut him to make room. Real leagues found it.
+  'a kicker and a defence on every full roster': [league(withKickers), JANUARY],
+  // 12 of 19 real dynasty scorings take two points for an interception; the script used to refuse all of them
+  'ordinary house rules': [league((a) => Object.assign(a.league.scoring_settings, HOUSE)), JANUARY, /own scoring rules \(pass_td = 6, pass_int = -2, fum = -1, bonus_rush_yd_100 = 2, rec_fd = 0.5\).*QB \+/],
 };
+test('full rosters with a kicker: deals of different size stay possible and nobody loses his only kicker', () => {
+  const app = league(withKickers),
+    l = toLab(comingSeason(app), params),
+    D = deskFor(l, { ...l.desk, sims: 60 }),
+    kick = (ids) => ids.filter((id) => ['K', 'DEF'].includes(D.who(id).pos)).length;
+  let uneven = 0;
+  for (const t of l.teams.slice(1)) {
+    const bench = (x) => D.playable(x).filter((id) => kick([id]) === 0).sort((a, b) => D.worth(b).price - D.worth(a).price),
+      [a, b] = [bench(l.teams[0]), bench(t)],
+      after = D.engine.rosterAfter(l.teams[0].rosterId, { add: [b[4], b[6]], drop: [a[2]] });
+    assert.equal(kick(after.ids), 2, 'both stay');
+    assert.ok(after.ids.length <= D.limit && !after.cuts.some((id) => kick([id])));
+    if (after.cuts.length) uneven++;
+  }
+  assert.ok(uneven > 5, 'the rosters are full, somebody had to go');
+});
+
 test('league states of real life: always proposals, never an odd word', async (t) => {
   for (const [name, [app, state, says]] of Object.entries(STATES))
     await t.test(name, async () => {
@@ -248,6 +287,18 @@ test('nothing to propose: the text says why and does not ask for ten marks', asy
   const sell = await one(usual, JANUARY, '--sell', usual.players[worst].full_name);
   assert.match(sell, /Who pays for .*\? (Nothing worth sending\. A deal has to bring you 2 points|\d+ ideas?\.)/);
   assert.doesNotMatch(sell, /Mark each one/);
+});
+
+test('a saved player list from this morning misses a player signed at noon: it is loaded again, once', async () => {
+  const app = league(),
+    home_ = mkdtempSync(join(home, 'state-')),
+    { [app.rosters[2].players[5]]: signed, ...morning } = app.players;
+  world = { leagues: new Map([[app.league.league_id, app]]), state: JANUARY, app };
+  mkdirSync(join(home_, 'ffcc-try'));
+  writeFileSync(join(home_, 'ffcc-try', 'players.json'), JSON.stringify(morning));
+  const [f] = await quiet(['me'], { home: home_ });
+  assert.ok(signed && f.proposals >= 5, f.text.slice(0, 200));
+  assert.ok(JSON.parse(readFileSync(join(home_, 'ffcc-try', 'players.json'), 'utf8'))[signed.player_id]);
 });
 
 test('two leagues with the same name get two files', async () => {

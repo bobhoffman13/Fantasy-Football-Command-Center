@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { toLab, check, comingSeason, results, howSure, valueAtRank, pointsAtRank, WIDER } from './adapter.mjs';
 import { CLEAR } from './gate.mjs';
-import { ignoredRules } from './scoring.mjs';
+import { houseRules } from './scoring.mjs';
 import { sleeperApp } from './sleeper.mjs';
 import { CASES, answer, params } from './run.mjs';
 import { validateLeague } from '../shared/js/fixtures.mjs';
@@ -355,28 +355,12 @@ const GATE = [
     /keeper/,
   ],
   [
-    'six points per passing touchdown',
+    'a rule nobody has measured',
     (a) => {
-      a.league.scoring_settings.pass_td = 6;
-    },
-    'points',
-    /pass_td = 6.*3\.6 points/,
-  ],
-  [
-    'a bonus for catches of running backs',
-    (a) => {
-      a.league.scoring_settings.bonus_rec_rb = 0.5;
+      a.league.scoring_settings.rec_td_40p = 2;
     },
     'trades',
-    /bonus_rec_rb/,
-  ],
-  [
-    'a bonus for long plays',
-    (a) => {
-      a.league.scoring_settings.rec_40p = 2;
-    },
-    'season',
-    /rec_40p/,
+    /cannot turn into points: rec_td_40p = 2/,
   ],
   [
     'a weekly file for other scoring',
@@ -583,8 +567,8 @@ test('refuses only what is touched, and says so', () => {
           a.league.scoring_settings.pass_int = -2;
         }),
       ),
-    ).answers.trades.ok === false,
-  ); // 0.65 points: too much
+    ).answers.trades.ok, // 12 of 19 real dynasty scorings take two points for an interception. This test once demanded a refusal.
+  );
   const small = check(
     lab(
       week9((a) => {
@@ -593,7 +577,7 @@ test('refuses only what is touched, and says so', () => {
     ),
   );
   assert.ok(small.answers.trades.ok);
-  assert.match(small.careful.join(' '), /fum = -1/);
+  assert.match(small.derived.join(' '), /fum = -1.*QB -0\.5, RB -0\.1/, 'counted, and said how much');
   assert.equal(
     check(
       lab(
@@ -605,7 +589,7 @@ test('refuses only what is touched, and says so', () => {
     true,
   );
   assert.equal(
-    ignoredRules({ ...week9().league.scoring_settings, rec: 1, bonus_rec_te: 1 }).spread,
+    houseRules({ ...week9().league.scoring_settings, rec: 1, bonus_rec_te: 1 }).spread,
     0,
     'points per catch and the premium are read by the engines',
   );
@@ -759,7 +743,7 @@ test('the numbers in the code come from results/ranks.json', () => {
   const fair = real.points['during the season, fair test']; // weights fitted on earlier seasons only
   assert.ok(fair['mixed minus August alone'][2] < 0 && fair['mixed minus fresh list'][0] <= 0);
   close(
-    ignoredRules({
+    houseRules({
       pass_yd: 0.04,
       pass_td: 5,
       pass_int: -1,
@@ -768,10 +752,55 @@ test('the numbers in the code come from results/ranks.json', () => {
       rec_yd: 0.1,
       rec_td: 6,
       fum_lost: -2,
-    }).spread,
+    }).add('QB', 20), // the best twelve of a season score about 20
     real.rules.pass_td.QB,
     0.05,
   );
+  // rules_real.py writes the table into scoring.mjs; on seasons it had not seen it takes away at least four fifths of the error
+  const { table, rules, realLeagues } = JSON.parse(readFileSync(new URL('./results/rules.json', import.meta.url), 'utf8')),
+    plain = { pass_yd: 0.04, pass_td: 4, pass_int: -1, rush_yd: 0.1, rush_td: 6, rec_yd: 0.1, rec_td: 6, fum_lost: -2 };
+  for (const [key, times] of Object.entries(table)) {
+    if (key === 'rec' || key === 'bonus_rec_te' || key.endsWith('_2pt')) continue;
+    for (const [pos, [x, y]] of Object.entries(times)) close(houseRules({ ...plain, [key]: (plain[key] || 0) + 1 }).add(pos, 14), Math.max(0, x + 14 * y), 1e-9);
+  }
+  for (const [what, r] of Object.entries(rules)) assert.ok(r.counted.positions <= 0.35 * r.ignored.positions && r.counted.player < 0.6 * r.ignored.player, what);
+  assert.ok(realLeagues.counted.positions[0] < 0.1 && realLeagues.ignored.positions[0] > 0.7);
+});
+
+test("a league's own scoring rules are counted: before the season, and taken out of the points scored since", () => {
+  const with_ = (rules, change = () => {}) =>
+      lab(
+        week9((a) => {
+          Object.assign(a.league.scoring_settings, rules);
+          change(a);
+        }),
+      ),
+    normal = lab(week9()),
+    pos = (l, p) => l.universe.players.filter((x) => x.pos === p && x.from !== 'none' && x.ppg > 8);
+  // The same games in a league where a passing touchdown counts six: Sleeper's points are higher, the estimate must rise by exactly that.
+  const six = { pass_td: 6 },
+    rules = houseRules({ ...week9().league.scoring_settings, ...six }),
+    game = with_(six, (a) => {
+      const games = {}; // of quarterbacks, before week 9
+      for (const [week, l] of Object.entries(a.matchups))
+        for (const m of l)
+          for (const [id, x] of Object.entries(m.players_points || {})) if (Number(week) < 9 && x && a.players[id]?.position === 'QB') (games[id] ??= []).push([m.players_points, x]);
+      for (const [id, l] of Object.entries(games)) {
+        const more = rules.add('QB', l.reduce((sum, [, x]) => sum + x, 0) / l.length);
+        for (const [points, x] of l) points[id] = x + more;
+      }
+    });
+  for (const p of pos(normal, 'QB')) {
+    const now = game.universe.byId.get(p.id).ppg;
+    assert.ok(near(now - p.ppg, rules.add('QB', p.ppg), 0.02), `${p.ppg.toFixed(2)} became ${now.toFixed(2)}`);
+    assert.ok(now > p.ppg + 1);
+  }
+  // Before the season nothing has been scored: the rule is simply added. Nobody else moves.
+  const fresh = (rules_) => toLab(comingSeason(week9((a) => { a.league.status = 'complete'; Object.assign(a.league.scoring_settings, rules_); Object.assign(a.nflState, { season_type: 'post', week: 18, display_week: 18 }); })) ?? week9(), params),
+    [x, y] = [fresh({}), fresh({ pass_int: -2 })];
+  for (const p of pos(x, 'QB')) assert.ok(near(y.universe.byId.get(p.id).ppg - p.ppg, -0.67, 0.03), p.name);
+  for (const p of pos(x, 'WR')) assert.ok(near(y.universe.byId.get(p.id).ppg, p.ppg, 0.01));
+  assert.match(check(y).derived.join(' '), /own scoring rules \(pass_int = -2\).*QB -0\.7, RB \+0\.0/);
 });
 
 // Football review, finding 2 (review/2-football.md): the owner's list used to be everybody's truth.

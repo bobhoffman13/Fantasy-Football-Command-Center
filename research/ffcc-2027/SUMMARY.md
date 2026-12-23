@@ -69,9 +69,9 @@ The full list has 111 verified defects. 86 are repaired by one patch, two more b
 
 ## How sure is this?
 Seven independent reviewers checked the work, several with their own code. All seven headline results of the statistics review held, some became smaller. About 1,100 things were tried, so about 55 would look like discoveries by luck alone; four results were withdrawn for that reason.
-The trade engine was wrong five times on the way: it bought worthless late picks, it believed your list completely, it made veterans too cheap, it said "take it" to offers without telling you that you overpay, and between the rookie draft and the August cuts it found hardly any trade.
-Reviewers, our own replays and a rehearsal with untidy leagues found these. No reviewer saw the last one, so expect more of the kind in the first real run. The numbers above are those of the corrected engine.
-No engine has seen your real leagues. Nobody knows how many of its offers a manager would accept. Nothing has run on a real iPhone yet.
+The trade engine was wrong six times on the way: it bought worthless late picks, it believed your list completely, it made veterans too cheap, it said "take it" to offers without telling you that you overpay, between the rookie draft and the August cuts it found hardly any trade, and it cut your only kicker to make room and then called the deal impossible.
+Reviewers, our own replays and rehearsals found these. The last rehearsal used 41 real dynasty leagues from public files. The first try refused 38 of them, most because of ordinary house rules such as minus 2 for an interception. Now 29 get proposals; the rest have defensive players, a passed deadline or rules nobody measured.
+No reviewer saw the last two faults, so expect one or two more in the first real run. The numbers above are those of the corrected engine. No engine has seen your real leagues. Nobody knows how many of its offers a manager would accept. Nothing has run on a real iPhone yet.
 
 ## What failed
 - An own weekly forecast: worse than the experts of Sunday morning in six of six seasons.

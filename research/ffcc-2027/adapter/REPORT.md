@@ -39,7 +39,8 @@ node research/ffcc-2027/adapter/try.mjs <Sleeper name> --want "Max Roe"         
 Also `--sell "Jon Doe"` (who pays for him?), `--with "part of a team name"` (only this partner), `--keep "Jon Doe, 2028 1st"` (never offered). A question that fits only one of the leagues is answered there.
 It reads Sleeper and FantasyCalc (no key, nothing is sent but the name) and writes one text file per league into `ffcc-try` in the home folder: up to ten proposals in two lines each with "Would you send it? yes / no", and
 below them what must be compared with Sleeper first: slots, scoring, own picks, points of the twelve dearest players, every team. It refuses a folder inside a git repository, because the files name rivals.
-**If fewer than five of ten get a yes, do not build the page.** Tried against an invented Sleeper only (`try.test.mjs`), because this lab may not reach the real one. The test includes a rehearsal with untidy leagues: no owner, no draft order, a smaller taxi squad, two new teams, odd names, a passed deadline.
+**If fewer than five of ten get a yes, do not build the page.** This lab may not reach Sleeper. It was tried against an invented one (`try.test.mjs`), with a rehearsal of untidy leagues: no owner, no draft order, a smaller taxi squad, two new teams, odd names, a passed deadline.
+Then against 41 whole real dynasty leagues that other people had put into public test files (REAL rosters and settings of 2021 to 2026, prices of that January, nothing of them is stored here). The first try answered 3 of 41, see "House rules" below. Now 29 get five to ten proposals and every question gets an answer. Refused: 7 with defensive players, 2 after the deadline, 1 with points for long plays, 2 with a player too new for our own list.
 When rosters stand above the limit after the rookie draft, it says who has to cut how many. Two of theirs for one of yours saves them a player then. It is also the shortest complete example of how the engines are called.
 
 ## What it derives, and how good that is
@@ -73,11 +74,27 @@ REAL, right in % at a predicted gap of under 1 / 1 to 2 / 2 to 4 / over 4 points
 - **Needs projections:** this week's line-up across positions. The app has them.
 - **Do not show:** trade gains under 2 points a game as better or worse, title chances that move only because of them, differences between kickers or defences. The points forecast was right just as rarely: 53 / 57 / 68 / 86.
 
+## House rules in the scoring
+The curves know one scoring: 4 points a passing touchdown, minus 1 an interception. 12 of 19 real dynasty scorings take 2 points for an interception, and the gate refused them all. Now every rule with a number is counted: how often it happens to a player of this position at this level, times the difference in points (`rules_real.py`, table in `scoring.mjs`).
+REAL, fitted on 2016 to 2020, tested on 2021 to 2025, good starters, error in points a game:
+| Rule | One player: ignored, counted | Between positions: ignored, counted |
+|---|---|---|
+| Minus 2 for an interception | 0.30, 0.10 | 0.67, 0.04 |
+| Six for a passing touchdown | 1.35, 0.28 | 3.02, 0.11 |
+| Minus 1 for every fumble | 0.24, 0.11 | 0.43, 0.02 |
+| Half a point off for a sack | 0.49, 0.14 | 1.09, 0.02 |
+| Two for a 100-yard game | 0.37, 0.18 | 0.26, 0.09 |
+| A quarter point a carry | 1.83, 0.43 | 3.20, 0.22 |
+| A point for a first down | 3.01, 0.54 | 2.38, 0.43 |
+| 12 real scorings, median (largest) | 0.41, 0.17 (4.41, 0.87) | 0.81, 0.06 (6.41, 0.61) |
+
+It is an average. A quarterback who throws many interceptions looks like any other in August; from week to week his own points correct that. Points for a carry or a first down leave half a point of error for one player.
+
 ## What it refuses
-Unknown league type, keeper and best-ball leagues, slots or scoring rules without numbers, rules worth 0.5 points a game between positions (six points per passing touchdown: 3.6 for a quarterback, REAL), a finished regular season, a week without schedule, unknown players, a player on two rosters, a list with too few players at a position, a weekly file for another week, trades after the deadline. Used picks are left out. It refuses only the questions that are touched.
+Unknown league type, keeper and best-ball leagues, slots without numbers (defensive players), scoring rules nobody measured (points for long plays of a certain length), a finished regular season, a week without schedule, unknown players, a player on two rosters, a list with too few players at a position, a weekly file for another week, trades after the deadline. Used picks are left out. It refuses only the questions that are touched.
 
 ## For the engines: found here, corrected since
-Points 1 to 9 are corrected in the engines or here, each with a test (`b-valuation/engine.test.mjs`, `c-picks/picks.test.mjs`, `d-trades/trades.test.mjs`); only 10 is open, because it is a change of the app.
+Points 1 to 10 are corrected in the engines or here, each with a test (`b-valuation/engine.test.mjs`, `c-picks/picks.test.mjs`, `d-trades/trades.test.mjs`, `try.test.mjs`); only 11 is open, because it is a change of the app.
 1. A dynasty league known only by `settings.type: 2` silently ran as redraft. The engines now read Sleeper's own number and refuse a league whose kind nobody states (`leagueKind`).
 2. A season written as text let a used pick through. Seasons are compared as numbers.
 3. The desk ignored the real schedule. It is passed on.
@@ -87,12 +104,13 @@ Points 1 to 9 are corrected in the engines or here, each with a test (`b-valuati
 7. RB/WR and WR/RB were two kinds of player. Kinds are sorted and hold only positions the league starts. Eight such players now cost 1.3 seconds a search; six cost 103 before.
 8. In the play-off weeks beaten teams played again. The season simulation refuses to run after the first play-off week; ties count half a win.
 9. Rosters above the limit, as after a rookie draft: cuts that are due anyway were charged to every trade, so the search found three proposals or none. Only additional cuts count now. Players who no longer fit on taxi or injured reserve count as active.
-10. **Open.** App, `js/api/fantasycalc.js:71`: `if (!sid) continue;` drops the pick rows. Collect `{ name: entry.player.name, value: entry.value }` and return them as `map.picks`. Until then picks cost what they did in real trades.
+10. The only kicker was cut to make room, because on paper the next one is free on waivers. Then the deal counted as impossible: "could not fill K". 26 of 41 real dynasty leagues start a kicker or a defence; 12 of 29 offers were called impossible there, now none. Whoever alone fills a slot of their position is never cut.
+11. **Open.** App, `js/api/fantasycalc.js:71`: `if (!sid) continue;` drops the pick rows. Collect `{ name: entry.player.name, value: entry.value }` and return them as `map.picks`. Until then picks cost what they did in real trades.
 
 ## Limits
 - No archive of projections exists. The forecast is a stand-in and contains the ranks, so it agrees too easily. One without ranks disagrees on 41 / 31 / 18 / 4% of trades, but is right less often (49 / 54 / 64 / 85).
 - Six seasons. Trades were tested from August only. Pairs in mid-season were right in 53 / 61 / 70 / 85%.
-- The invented leagues follow the app's code, not a real answer from Sleeper. Compare the first real league by eye.
+- The real leagues came from files, not from Sleeper itself, without weekly results and drafts. Many are test leagues or the same league in several seasons (22 groups of managers). Compare the first real league by eye.
 - The app has no bye weeks and no kickoff times.
 
 | Capability | Class |

@@ -58,9 +58,9 @@ function client(env) {
 }
 
 // The big player file changes little: one download a day, as in the app.
-async function playersOf(get, out) {
+async function playersOf(get, out, fresh = false) {
   const file = join(out, 'players.json');
-  if (existsSync(file) && Date.now() - statSync(file).mtimeMs < DAY) return JSON.parse(readFileSync(file, 'utf8'));
+  if (!fresh && existsSync(file) && Date.now() - statSync(file).mtimeMs < DAY) return JSON.parse(readFileSync(file, 'utf8'));
   const players = await get('sleeper', '/players/nfl');
   if (!players || !Object.keys(players).length) throw new Error('Sleeper sent no players.');
   writeFileSync(file, JSON.stringify(players));
@@ -401,16 +401,23 @@ export async function run(argv, { env = process.env, log = console.log, home = h
   const found = await leaguesOf(get, user.user_id, state),
     wanted = found.filter((l) => (o.league ? plain(l.name).includes(plain(o.league)) : Number(l.settings?.type) === 2));
   if (!wanted.length) throw new Error(`No league fits. You have: ${found.map((l) => l.name).join(', ') || 'none'}.`);
-  const players = await playersOf(get, out),
-    lists = {
-      list: o.list && ownList(o.list, 'dynasty', players),
-      seasonList: o['season-list'] && ownList(o['season-list'], 'redraft', players),
-    };
+  let players = await playersOf(get, out),
+    saved = true; // the list may be up to a day old: a player signed since would stop the whole league
+  const listsOf = () => ({
+    list: o.list && ownList(o.list, 'dynasty', players),
+    seasonList: o['season-list'] && ownList(o['season-list'], 'redraft', players),
+  });
   const files = [],
     asked = ['offer', 'want', 'sell', 'with'].find((k) => o[k]),
     not = [];
   for (const league of wanted) {
-    const app = await load(get, league, { userId: user.user_id, state, players, ...lists });
+    const read = () => load(get, league, { userId: user.user_id, state, players, ...listsOf() });
+    let app = await read();
+    if (saved && app.rosters.some((r) => (r.players || []).some((id) => !players[id]))) {
+      players = await playersOf(get, out, true);
+      saved = false;
+      app = await read();
+    }
     let r;
     try {
       r = report(app, o);

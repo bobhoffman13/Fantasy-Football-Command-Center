@@ -78,13 +78,6 @@ const REASONS = [
     say: ({ f }) => `Scoring rules we cannot turn into points: ${names(f.rules.unknown)}.`,
   },
   {
-    stops: NOW,
-    when: ({ f }) => f.rules.spread >= BIG_RULE,
-    say: ({ f }) =>
-      `Scoring rules our curves do not know (${names(f.rules.odd)}) move positions by up to ` +
-      `${f.rules.spread.toFixed(1)} points a game against each other.`,
-  },
-  {
     stops: ['lineup', 'pickups'],
     when: ({ f, w }) => f.rules.spread >= BIG_RULE && w.any && !w.own,
     say: () => 'Your weekly file was not made for the scoring of this league. Assign one that was.',
@@ -193,6 +186,9 @@ function derived(f) {
     f.own &&
       `Your list${f.own.name ? ` "${f.own.name}"` : ''} counts as an opinion: 15% of the way from the market's order to yours, in trades only and only for you.`,
     from && 'Catches, weekly spread, season risk and games played: averages for position and rank.',
+    f.rules.odd.length > 0 &&
+      `Your league's own scoring rules (${names(f.rules.odd, 12)}): averages for position and level, for a good starter ` +
+        `${Object.entries(f.rules.effect).map(([pos, x]) => `${pos} ${x < 0 ? '-' : '+'}${Math.abs(x).toFixed(1)}`).join(', ')} a game.`,
     f.startable.some((p) => p === 'K' || p === 'DEF') &&
       'Kickers and defences: all the same, the average of 2020 to 2026.',
     f.hurt &&
@@ -235,7 +231,6 @@ function careful(f, answers, w) {
       f.list.lost.length <= 8 &&
       `Expensive but not on your ranking: ${names(f.list.lost, 8)}. They count as bench players.`,
     f.list.mine.length > 0 && `Your own players without a rank count as bench players: ${names(f.list.mine, 6)}.`,
-    f.rules.odd.length && f.rules.spread < BIG_RULE && `Small scoring differences are ignored: ${names(f.rules.odd)}.`,
     f.moved.length > 0 && `More players on taxi or injured reserve than this league has spots for, the rest counts as active: ${names(f.moved, 12)}.`,
     f.noAge && `Without an age, counted as 26: ${count(f.noAge, 'player')}.`,
     f.draft.used && `Already used and left out: ${count(f.draft.used, 'traded pick')}.`,

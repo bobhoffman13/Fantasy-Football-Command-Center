@@ -216,10 +216,13 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
   // Legal roster after a move: over the limit -> cut, spots opened by the move -> best free agent.
   // POINT: market points per weekly lineup point, only used to choose cuts (real consensus history: 48 to 64 per season point, about 800 to 1,100 per weekly point).
   const keepScore = (p) => (dynasty ? price(p) : points(p) * 100), quick = (ids) => model.moments(sorted(ids)).mean, POINT = 1000;
+  // Whoever is needed to fill a slot of his own position is never cut. On paper a kicker is free on waivers, but the next one takes this very roster spot.
+  const ownSlots = Object.fromEntries(kinds.map((pos) => [pos, slots.filter((s) => s === pos).length]));
+  const cuttable = (ids) => { const all = ids.map((id) => byId.get(id)), n = {}; for (const p of all) n[p.pos] = (n[p.pos] ?? 0) + 1; const l = all.filter((p) => n[p.pos] > (ownSlots[p.pos] ?? 0)); return l.length ? l : all; };
   function rosterAfter(rosterId, { add = [], drop = [] }, taken = new Set()) { // taken: free agents another team picked up in the same move
     const t = teams[index.get(rosterId)], gone = new Set(drop), before = playable(t).length, cuts = [], pickups = []; let ids = playable(t).filter((id) => !gone.has(id)).concat(add);
     while (ids.length > limit) { // among the five least valuable players drop the one whose price plus lineup loss is smallest
-      const full = quick(ids), low = ids.map((id) => byId.get(id)).sort((a, b) => keepScore(a) - keepScore(b)).slice(0, 5).map((p) => { const rest = ids.filter((id) => id !== p.id); return { id: p.id, rest, cost: keepScore(p) + POINT * (full - quick(rest)) }; });
+      const full = quick(ids), low = cuttable(ids).sort((a, b) => keepScore(a) - keepScore(b)).slice(0, 5).map((p) => { const rest = ids.filter((id) => id !== p.id); return { id: p.id, rest, cost: keepScore(p) + POINT * (full - quick(rest)) }; });
       const c = low.reduce((x, y) => (y.cost < x.cost ? y : x)); cuts.push(c.id); ids = c.rest;
     }
     while (ids.length < Math.min(limit, before)) { // the best free agent at each position competes for the open spot

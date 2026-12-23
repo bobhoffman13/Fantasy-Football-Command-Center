@@ -11,13 +11,13 @@ Updated by the PI after every phase. If a session stops, start with this file.
 - Raw data: recreate outside the repository with `FFCC_DATA=<dir> bash research/ffcc-2027/shared/py/fetch_data.sh` (about 2 minutes, includes the
   dated git history), then `shared/py/extract_dp_history.py`, `e-models/weekly/extract_weekly_history.py` and `e-models/season/extract_archive_2019.py`.
 
-## State (2026-12-23 17:22 UTC)
+## State (2026-12-23 17:55 UTC, checked with `review/verify.sh` at commit `9a7f5de`: all green)
 | Workstream | State | Where |
 |---|---|---|
 | Foundation, data rebuild, real-league loader | done | `shared/`, `CONTRACTS.md`, `BRIEFS.md` |
 | A audit | **done**. Three patches in this order: repairs, pickups, offline. All release steps tried on `main` and `lead/next` (`a-audit/combined/steps.sh`) | `a-audit/combined/README.md`, `DEFECTS.md` |
 | B valuation, C picks, D trades | **done**, corrected after the statistics, software and football reviews (three looks). `d-trades/run_all.sh replay` rebuilds the results with real players | `b-valuation/`, `c-picks/`, `d-trades/` |
-| Bridge from the app's data to the engines, try-out script | **done**; never saw a real answer from Sleeper | `adapter/` |
+| Bridge from the app's data to the engines, try-out script | **done**, rehearsed with 18 untidy league states; never saw a real answer from Sleeper | `adapter/` |
 | E models, R real leagues, N accountability, G draft, H opponents, J data, L architecture, M competitors | **done** | their directories |
 | F several seasons, I weekly decisions | **done** | `f-seasons/`, `i-weekly/` |
 | K three designs and gallery | **done**: revised after the critique, 48 pictures, three videos. After a change of a design: `node k-ux/shared/inline.mjs <design>`, `node k-ux/gallery/shoot.mjs --only=<design>`, `node k-ux/gallery/build.mjs`, `node k-ux/gallery/check.mjs` | `k-ux/` |

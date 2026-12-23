@@ -1,0 +1,212 @@
+{
+ "name": "before",
+ "states": 20,
+ "visits": 300,
+ "differ": {
+  "two new teams without players": [
+   "home",
+   "tools/playoff",
+   "leagues/tradefinder"
+  ],
+  "January, the season is over": [
+   "home",
+   "leagues/lineup",
+   "leagues/matchup"
+  ],
+  "February, nothing renewed yet": [
+   "home",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/freeagents",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets",
+   "leagues/transactions",
+   "leagues/waivers"
+  ],
+  "dynasty renewed, rookie draft to come": [
+   "home",
+   "commish/messages",
+   "commish/dues",
+   "tools/playoff",
+   "setup",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/freeagents",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets",
+   "leagues/transactions",
+   "leagues/waivers"
+  ],
+  "dynasty renewed, no draft created": [
+   "home",
+   "commish/messages",
+   "commish/dues",
+   "tools/playoff",
+   "setup",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/freeagents",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets",
+   "leagues/transactions",
+   "leagues/waivers"
+  ],
+  "dynasty renewed, draft without an order": [
+   "home",
+   "commish/messages",
+   "commish/dues",
+   "tools/playoff",
+   "setup",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/freeagents",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets",
+   "leagues/transactions",
+   "leagues/waivers"
+  ],
+  "dynasty renewed, rookie draft running": [
+   "home",
+   "commish/messages",
+   "commish/dues",
+   "tools/playoff",
+   "setup",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/freeagents",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets",
+   "leagues/transactions",
+   "leagues/waivers"
+  ],
+  "dynasty after the rookie draft, six players too many": [
+   "home",
+   "commish/messages",
+   "commish/dues",
+   "tools/playoff",
+   "setup",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/freeagents",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets",
+   "leagues/transactions",
+   "leagues/waivers"
+  ],
+  "redraft renewed, rosters empty": [
+   "home",
+   "tools/playoff",
+   "setup",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/freeagents",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets",
+   "leagues/transactions",
+   "leagues/waivers"
+  ],
+  "preseason, no schedule yet": [
+   "home",
+   "commish/messages",
+   "commish/dues",
+   "tools/playoff",
+   "setup",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/freeagents",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets",
+   "leagues/transactions",
+   "leagues/waivers"
+  ],
+  "taxi squad and injured reserve switched off": [
+   "leagues/lineup",
+   "leagues/rosterrank"
+  ],
+  "the owner is only a co-owner": [
+   "home",
+   "tools/playoff",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets"
+  ],
+  "the owner has left the league": [
+   "home",
+   "tools/playoff",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets"
+  ],
+  "players that are not in the player file": [
+   "home",
+   "leagues/lineup",
+   "leagues/freeagents",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft"
+  ],
+  "odd team names, users without details": [
+   "tools/playoff",
+   "leagues/matchup"
+  ],
+  "settings that are missing": [
+   "leagues/lineup",
+   "leagues/freeagents"
+  ],
+  "no league at all": [
+   "home",
+   "commish/messages",
+   "commish/dues",
+   "tools/playoff",
+   "setup",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/freeagents",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets",
+   "leagues/transactions",
+   "leagues/waivers"
+  ],
+  "two leagues with the same name": [
+   "home",
+   "commish/messages",
+   "commish/dues",
+   "tools/playoff",
+   "setup",
+   "leagues/lineup",
+   "leagues/matchup",
+   "leagues/freeagents",
+   "leagues/rosterrank",
+   "leagues/tradefinder",
+   "leagues/draft",
+   "leagues/targets",
+   "leagues/transactions",
+   "leagues/waivers"
+  ]
+ },
+ "findings": []
+}

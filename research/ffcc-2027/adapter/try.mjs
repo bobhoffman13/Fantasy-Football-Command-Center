@@ -216,22 +216,25 @@ function report(app, o = {}) {
   };
   const unsure = 'Nobody knows whether they say yes.',
     intro = !chosen.length
-      ? [`${ask ? `${ask.title} ` : ''}No idea. A proposal has to reach a goal of yours, give them a reason and keep both rosters legal, and nothing does.`]
+      ? [
+          `${ask ? `${ask.title} ` : ''}Nothing worth sending. A deal has to bring you ${D.params.minPoints.value} points a week or clearly more value for next year, give them a reason, and keep both rosters legal.`,
+        ]
       : ask
-        ? [`${ask.title} ${many(chosen.length, 'idea')}.`, `Every one reaches a goal of yours and gives them a reason. ${unsure}`]
+        ? [`${ask.title} ${many(chosen.length, 'idea')}${o.want ? ', cheapest first' : ''}.`, `Every one reaches a goal of yours and gives them a reason. ${unsure}`]
         : [
             `${many(chosen.length, 'proposal')}. Mark each one: would you send it? If fewer than five of ten get a yes, do not build the page.`,
             `${unsure} The gain is what the engine expects if they do.`,
           ];
   if (!ask) intro.push(...cutsDue(D));
+  if (ask?.wanted) intro.push('', ...onPriceAlone(D, ask.wanted, ask.search.partners[0]));
   return {
     proposals: chosen.length,
     text: [
       ...head,
       ...intro,
       '',
-      ...part('To win now', 'now', 1),
-      ...(dynasty ? part('For next year', 'later', now.length + 1) : []),
+      ...(chosen.length ? part('To win now', 'now', 1) : []),
+      ...(chosen.length && dynasty ? part('For next year', 'later', now.length + 1) : []),
       ...(ask ? [] : ['## Look here first', '', 'Compare this with Sleeper. If something is wrong, forget the proposals and say what.', '', ...lookFirst(lab, D), '']),
       ...about,
     ].join('\n'),
@@ -254,7 +257,8 @@ function cutsDue(D) {
 function question(D, { want, sell, with: team }) {
   const { player, pick, isPick, holderOf } = names(D);
   const search = { must: [], variants: 1, repeat: 3 };
-  let title = '';
+  let title = '',
+    wanted = null;
   if (team) {
     const l = D.L.teams.filter((t) => t.rosterId !== D.me && plain(t.name).includes(plain(team)));
     if (l.length !== 1) throw new Unclear(l.length ? `"${team}" fits several teams: ${l.map((t) => t.name).join(', ')}.` : `No team is called "${team}".`);
@@ -276,22 +280,31 @@ function question(D, { want, sell, with: team }) {
       search.partners = [holderOf(x)];
     }
     Object.assign(search, { variants: 2 * EACH, repeat: 2 }); // several ways to pay for the same player
-    title = `What would ${want} cost you? ${onPriceAlone(D, search.must.at(-1))} Cheapest first:`;
+    wanted = search.must.at(-1);
+    title = `What would ${want} cost you?`;
   }
-  return title ? { title, search } : null;
+  // One partner instead of eleven leaves time for a longer list of pieces: ideas for 59 instead of 50 of 88 wanted players, a tenth of a second more (SYNTHETIC).
+  if (search.partners) Object.assign(search, { size: 22, total: 6, tries: 100, keep: 24 });
+  return title ? { title, search, wanted } : null;
 }
 
-/** What else of yours has the same price: one piece and one pair, whether or not the deal helps you. */
-function onPriceAlone(D, wanted) {
+/** What else of yours has the same price, one piece and one pair, and what such a deal does. Often that is the whole answer: no deal helps both. */
+function onPriceAlone(D, wanted, holder) {
   const price = (a) => D.worth(a).price,
     mine = D.offerable(D.team.get(D.me)).filter((a) => price(a) > 0),
     off = (l) => Math.abs(Math.log(sum(l, price) / price(wanted))),
     close = (sets) => sets.sort((a, b) => off(a) - off(b)).filter((l) => off(l) < 0.15)[0];
   const one = close(mine.map((a) => [a])),
     two = close(mine.flatMap((a, i) => mine.slice(i + 1).map((b) => [a, b])).filter((l) => !one || !l.includes(one[0])));
-  const l = [one, two].filter(Boolean).map((x) => x.map((a) => T.label(D, a)).join(' + '));
-  return l.length ? `On price alone about ${l.join(', or ')}.` : 'Nothing of yours has that price, not even two pieces together.';
+  const points = (e) => `${signed(e.utility.lineupPerWeek * (e.utility.lineupPerWeek >= 0.5 ? D.params.arrives.value : 1))} points a week`,
+    effect = (l) => {
+      const e = D.evaluate(T.twoTeam(D.me, holder, l, [wanted]));
+      return [[D.me, 'you'], [holder, 'them']].map(([id, whom]) => `${points(e[id])}${D.dynasty ? ` and ${signed(e[id].longTerm.price12, 0)} next year` : ''} for ${whom}`).join(', ');
+    },
+    l = [one, two].filter(Boolean).map((x) => `- ${x.map((a) => T.label(D, a)).join(' + ')}: ${effect(x)}.`);
+  return l.length ? ['On price alone about:', ...l] : ['Nothing of yours has that price, not even two pieces together.'];
 }
+const signed = (x, digits = 1) => `${Number(x.toFixed(digits)) < 0 ? '-' : '+'}${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 
 // ---------------------------------------------------------------- players, picks and offers in words
 

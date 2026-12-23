@@ -69,7 +69,8 @@ The full list has 108 verified defects. 83 are repaired by one patch, two more b
 
 ## How sure is this?
 Seven independent reviewers checked the work, several with their own code. All seven headline results of the statistics review held, some became smaller. About 1,100 things were tried, so about 55 would look like discoveries by luck alone; four results were withdrawn for that reason.
-The trade engine was wrong four times on the way, and reviewers or our own replays found it: it bought worthless late picks, it believed your list completely, it made veterans too cheap, and it said "take it" to offers without telling you that you overpay. The numbers above are those of the corrected engine.
+The trade engine was wrong five times on the way: it bought worthless late picks, it believed your list completely, it made veterans too cheap, it said "take it" to offers without telling you that you overpay, and between the rookie draft and the August cuts it found hardly any trade.
+Reviewers, our own replays and a rehearsal with untidy leagues found these. No reviewer saw the last one, so expect more of the kind in the first real run. The numbers above are those of the corrected engine.
 No engine has seen your real leagues. Nobody knows how many of its offers a manager would accept. Nothing has run on a real iPhone yet.
 
 ## What failed

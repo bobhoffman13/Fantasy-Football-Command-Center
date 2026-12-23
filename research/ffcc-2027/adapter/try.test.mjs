@@ -127,7 +127,8 @@ test('one player wanted, one for sale, one partner, one never offered', async ()
   const him = name(dear(app.rosters[1])[2]),
     want = await ask('--want', him);
   assert.match(want.file, /oldoaks-want\.md$/);
-  assert.match(want.text, new RegExp(`What would ${him} cost you\\? (On price alone about|Nothing of yours)`));
+  assert.match(want.text, new RegExp(`What would ${him} cost you\\? (\\d+ ideas?, cheapest first|Nothing worth sending)\\.`));
+  assert.match(want.text, /On price alone about:\n- .+: [+-]\d+\.\d points a week and [+-][\d,]+ next year for you, [+-]\d+\.\d points a week and [+-][\d,]+ next year for them\.|Nothing of yours has that price/);
   assert.ok(deals(want).every((d) => d.get.includes(him)));
   for (const part of want.text.split(/^## /m).slice(1, 3)) {
     const price = [...part.matchAll(/You (get|give) ([\d.]+) times the price/g)].map((m) => (m[1] === 'get' ? Number(m[2]) : 1 / Number(m[2])));
@@ -245,7 +246,7 @@ test('nothing to propose: the text says why and does not ask for ten marks', asy
   assert.match(await one(late, NOVEMBER), /The trade deadline was week 8/);
   assert.match(await one(closed, NOVEMBER), /Trading is switched off in this league/);
   const sell = await one(usual, JANUARY, '--sell', usual.players[worst].full_name);
-  assert.match(sell, /Who pays for .*\? (No idea\. A proposal has to|\d+ ideas?\.)/);
+  assert.match(sell, /Who pays for .*\? (Nothing worth sending\. A deal has to bring you 2 points|\d+ ideas?\.)/);
   assert.doesNotMatch(sell, /Mark each one/);
 });
 

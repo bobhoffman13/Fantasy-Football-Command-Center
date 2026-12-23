@@ -13,7 +13,7 @@ You are the development lead of my Fantasy Football Command Center. A research b
    For each, tell me in plain words what changes on my phone, with screenshots before and after. Do not release anything. I decide each release.
 5. Then step 2. Ask me for my Sleeper name and my dynasty list and run adapter/try.mjs for my dynasty leagues. Compare the part "Look here first" with Sleeper and tell me what does not match.
    Show me the proposals here in the chat, two lines each. I answer yes or no. Fewer than five yes out of ten: tell me what was wrong with them, and do not build the trade check.
-   I send the ones I like. When I write that an offer came in, answer it with the same script. Build the page of step 3 only after somebody has accepted one of these trades, or two came back with a serious counter-offer.
+   I send the ones I like. When I write that an offer came in, answer it with the same script. It also answers "what would this player cost me?" and "who would pay for mine?". Build the page of step 3 only after somebody has accepted one of these trades, or two came back with a serious counter-offer.
 6. Do not redesign what the research settled, and build nothing from its list of wishes unless I ask for it. If you find that something in it is wrong, show me the evidence first.
 Rules that stay: the app prepares and I decide; it never sends a trade, a claim or a line-up. $0 more a month. No private rankings, provider files, keys, league, team or manager names
 in the public repository. What try.mjs writes stays outside of it.
@@ -60,7 +60,7 @@ node $LAB/adapter/try.mjs <Sleeper name> --list my-dynasty.csv                  
 node $LAB/adapter/try.mjs <Sleeper name> --offer "Jon Doe + 2028 1st for Max Roe"    # answers an offer that came in: what they send for what they want
 node $LAB/adapter/try.mjs <Sleeper name> --want "Max Roe"                            # what would he cost? also: --sell "Jon Doe", --with "team", --keep "never, offer, these"
 ```
-It only reads, needs no key and works after the season too: a finished league is taken as it goes into next year. The research could not reach Sleeper, so **this is the first time the engines see a real answer.** First compare "Look here first" with
+It only reads, needs no key and works after the season too: a finished league is taken as it goes into next year. The research could not reach Sleeper, so **this is the first time the engines see a real answer.** Untidy leagues were rehearsed (`adapter/try.test.mjs`), but expect one or two surprises. First compare "Look here first" with
 Sleeper: slots, scoring, own picks, points of the twelve dearest players, all teams. If something is wrong there, repair that and forget the proposals. The files name rivals and stay outside every repository; the script refuses a folder inside one.
 
 **Then use it.** Proposals whenever the owner asks, an answer whenever an offer comes in, both in the chat. Keep a short list outside the repository: sent, accepted, countered, refused. It is the first honest number about acceptance anybody will have,
@@ -84,7 +84,8 @@ and it decides step 3. An extra accepted trade in August is worth +0.65 wins [0.
 | Untouchable players | The search cannot know them. Pass their keys as `untouchable`: they are never offered and never asked for. The app needs one switch per player |
 | What the numbers of a trade leave out | Show every sentence in `warnings`: the third quarterback, "open at the full price", a player who counts as out until the end, paying with the own early first. The two-line version always says the price and missing quarterbacks and counts the rest as notes |
 | An offer is not a proposal | They send what suits them. `answer.mjs` counts only 60% of the next-year value an offer promises. Do not feed offers into the finder's `evaluate` and call the result an answer |
-| Long deals | Three of four proposals have five pieces, real trades seldom. For one in five there is a version with 3.6 pieces instead of 4.9 (`simpler(D, proposal)`). It costs 0.4 points a week in a trade for now, or 250 of value in a trade for later. Show it as a second choice |
+| Rosters above the limit | After a rookie draft most teams hold too many players. `utility.cuts` are only the additional cuts, `utility.saved` whom the trade saves; `engine.due(rosterId)` names who has to go anyway. Say who has too many: two of theirs for one of the owner's saves them a cut |
+| Long deals | Three of four proposals have five pieces, real trades seldom. For one in five there is a version with 3.6 pieces instead of 4.9 (`simpler(D, proposal)`). It costs 0.4 points a week in a trade for now, or 230 of value in a trade for later. Show it as a second choice |
 | Future value | About half of a paper gain is gone after a year. The desk already takes it off; do not take it off twice. The price of a pick and its growth must come from the same scale, or late picks look like gold (that was a fault, found by the football review) |
 | A rival offers a first | Such picks land about one slot later than the record of their owner says (REAL). Take a tenth off; the engine does not do it yet |
 | Small trades | Under two points a week a trade is a coin flip. The finder leaves them out; elsewhere say "about the same" |

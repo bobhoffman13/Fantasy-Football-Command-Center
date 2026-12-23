@@ -117,3 +117,21 @@ Causes, counted in all 3,021 proposals. **A.** A young star leaves far under his
 | Notes per manager | Not here. A small task on the roadmap | |
 
 All tests of the trade engine were run again on this version (`d-trades/REPORT.md`, sections 4a and 8).
+
+## Answers to offers
+
+EXECUTED with `answer.mjs` of 16:36 UTC. REAL players, points and prices, SYNTHETIC rosters: 20 new leagues (2021 to 2025, August and week 9) and 3,775 offers, 2,399 from the rivals' own desks, the rest made up by me, mostly lowballs. I read 45 answers. "Came" as in the tables above. Scripts: `2/offers.mjs`, `2/offers_report.mjs`.
+
+**What holds.** "No" is right on average: 2,564 refused offers would have cost 2.2 points a week and 894 next year. A counter improves the offer: to win now 4.1 points instead of 1.6 (ASSUMED: the rival agrees). The three worst answers:
+
+1. "Take it: +5.2 points a week, -1,625." Week 9, 7-1, title 29%. I give WR, 24, overall 12 (4,416) + a first (608) for QB, 26, overall 29, injured reserve (1,969) + RB, 28 (1,706) + WR, 33 (250). That is 1.28 times what I get, and the answer does not say so. Came -7.1, -2,127.
+2. A lowball puts my best player on the table. Week 9, 4-4, middle: a second + a third (539) for my first (1,039). Answer: send RB, 22, overall 5 (6,994) instead and get QB, 24, overall 6 (6,480) as well. 123 of 564 counters offer something dearer than the rival asked for.
+3. "Say no. It costs you 17.0 points a week." Week 9, 3-5, title 0%, rebuilding: RB, 21, overall 17, injured reserve (3,280) for three backs of 24 to 27 (2,615). A rebuilding team says yes at once. Came -2.2, +2,091. 50 such offers (rebuilding, 1.1 times the price or more, refused only for points) would have brought 468 next year [269, 679].
+
+**Is "take it" safe?** **Weaker than claimed.** 69% of the win-now takes give at least 15% more than they get. The page calls that "the last step of a negotiation, not the first offer". The answer says "take it" and drops this sentence on purpose (`w.code !== 'price'`). For 71% the own page has a trade with the same main piece, at least as many points and no worse a price.
+
+**More doubt than for our own proposals?** Yes, in next-year value. REAL 2020 (the lab's files): of 100 promised 63 arrived in takes for later, 118 in own proposals. In my leagues 62 and 105, although no rival there knew more than I did: he sends what suits him. In points a week no clear difference (4.5 promised, 3.9 [2.4, 5.2] arrived).
+
+**The one change: under `openAt` (0.87) never "take it".** Name the price, ask for the full price first, keep the offer as the last word. That concerns 337 of 647 takes. For 79% of them a version exists that still gives the rival a reason, mostly one piece away: +488 next-year value [374, 605] and +0.4 points [0.0, 0.7] against the offer (ASSUMED: he agrees; if not, the offer is still there). Tested by asking `answer` again with `maxRatio` at 1/0.87.
+
+**Second, cheap:** a counter keeps the piece he asked for and adds nothing dearer. 187 of 564 counters become a "no", the others bring as much as before.

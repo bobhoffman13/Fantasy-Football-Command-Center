@@ -7,7 +7,7 @@ import { played } from './arrived.mjs';
 import { leagueOf, deskOf } from './second.mjs';
 import { sidesOf } from '../../d-trades/desk.mjs';
 import { rng, hashSeed } from '../../shared/js/prng.mjs';
-// ANSWER=/path/to/a/changed/copy.mjs tests another version of answer.mjs. `first`: for a "take" under the price at which the page itself says "open at the full price", what the answer would ask for first.
+// ANSWER=/path/to/a/changed/copy.mjs tests another version of answer.mjs. Tested: the condition `S has mineTop || T has theirTop` replaced by `S has mineTop && every piece of S costs at most as much as mineTop` (a counter stays with the piece the rival asked for). `first`: for a "take" under the price at which the page itself says "open at the full price", what the answer would ask for first.
 const { answer, describeAnswer } = await import(process.env.ANSWER || '../../d-trades/answer.mjs');
 const [stage = 'week9', seasons = '2021', seeds = '31', out = ''] = process.argv.slice(2), rows = [], own = [], sum = (l, f) => l.reduce((a, q) => a + f(q), 0), top = (l) => l.reduce((x, z) => (z.price > x.price ? z : x));
 for (const y of seasons.split(',').map(Number)) for (const seed of seeds.split(',').map(Number)) {

@@ -774,4 +774,9 @@ test("the owner's list is an opinion: the market's order makes everybody's point
     moved = (D.view(id).ppg - x.universe.byId.get(id).ppg) / gap;
   assert.ok(moved > 0.05 && moved < 0.3, `moved by ${moved.toFixed(2)} of the difference`);
   assert.match(check(x).derived.join(' '), /counts as an opinion/);
+  // Without the market's order of this season the list counts fully, and the page has to say so.
+  const says = (l) => check(l).careful.some((t) => /counts fully/.test(t));
+  assert.equal(says(x), false);
+  assert.equal(says(truth), false, 'the owner chose it');
+  assert.equal(says(lab({ ...app, crowd: null })), true);
 });

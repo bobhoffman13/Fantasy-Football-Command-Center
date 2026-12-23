@@ -48,10 +48,10 @@ export function shortlist(D, g, r, goalG, goalR, size) {
 }
 
 function packages(D, list, g, r, most) { // every set of 1 to `most` listed assets, cheapest first, with everything the inner loop needs
-  const F = fastState(D), at = F.teams.get(g).at, passes = (x) => D.passers.has(x.key) && (g !== D.me || at.get(x.asset) !== undefined), out = [], go = (i, set) => {
+  const F = fastState(D), at = F.teams.get(g).at, passes = (x) => D.passers.has(x.key), out = [], go = (i, set) => {
     if (set.length) {
       const w = set.map((x) => x.w), head = w.reduce((a, b) => (b.price > a.price ? b : a));
-      out.push({ n: set.length, men: w.reduce((c, x) => c + (x.pick ? 0 : 1), 0), set, assets: w.map((x) => x.asset), price: sum(w, (x) => x.price), later: sum(w, (x) => x.gap), laterMine: sum(w, (x) => x.gapMine), qb: sum(w, (x) => +passes(x)), gain: sum(set, (x) => x.gain), top: head.price, head: head.key, out: w.map((x) => at.get(x.asset)).filter((x) => x !== undefined), add: w.map((x) => F.entry(x.asset, r)).filter(Boolean).sort(by((e) => e.v)) });
+      out.push({ n: set.length, men: w.reduce((c, x) => c + (x.pick ? 0 : 1), 0), set, assets: w.map((x) => x.asset), price: sum(w, (x) => x.price), later: sum(w, (x) => x.gap), laterMine: sum(w, (x) => x.gapMine), qb: sum(w, (x) => +passes(x)), qbOut: sum(w, (x) => +(passes(x) && at.get(x.asset) !== undefined)), gain: sum(set, (x) => x.gain), top: head.price, head: head.key, out: w.map((x) => at.get(x.asset)).filter((x) => x !== undefined), add: w.map((x) => F.entry(x.asset, r)).filter(Boolean).sort(by((e) => e.v)) });
     }
     if (set.length < most) for (let q = i; q < list.length; q++) go(q + 1, [...set, list[q]]);
   };
@@ -60,16 +60,16 @@ function packages(D, list, g, r, most) { // every set of 1 to `most` listed asse
 const firstAt = (l, price) => { let a = 0, b = l.length; while (a < b) { const m = (a + b) >> 1; if (l[m].price < price) a = m + 1; else b = m; } return a; };
 
 const plainAim = (goal, now, later) => (goal === 'now' ? now : later);
-// Would the owner be left with too few starting quarterbacks? Asked early, or such trades would use up the places of others (desk.mjs, `quarterbacks`).
-const tooFew = (D, gives, gets) => gets < gives && D.passersNow - gives + gets < D.params.quarterbacks.value.never;
+// Would a team be left with too few starting quarterbacks? Asked early, or such trades would use up the places of others (desk.mjs, `quarterbacks`).
+const tooFew = (D, id, gives, gets) => gets.qb < gives.qbOut && D.passersOf(id) - gives.qbOut + gets.qb < D.params.quarterbacks.value.never;
 // All quick candidates between the owner and one partner for one goal. visit(gain, level, give, get, now, later, his price edge)
 function scan(D, j, goal, A, B, { total, minLevel, slack = 0, aim = plainAim }, visit, stats) {
-  const F = fastState(D), me = F.teams.get(D.me), he = F.teams.get(j), V = (k) => D.params[k].value, pm = D.profile(D.me), pj = D.profile(j), max = V('maxRatio'), lnMax = Math.log(max), wide = max * Math.max(1, ...Object.values(D.starShare).map((x) => 1 / x)), minP = V('minPoints') - slack, spend = V('spend')[pm.mode] * pm.later, rate = V('perPoint')[pm.mode], minL = V('minLater'), giveUp = V('giveUp')[pm.mode] + slack;
+  const F = fastState(D), me = F.teams.get(D.me), he = F.teams.get(j), V = (k) => D.params[k].value, pm = D.profile(D.me), pj = D.profile(j), max = V('maxRatio'), lnMax = Math.log(max), wide = max * Math.max(1, ...Object.values(D.starShare).map((x) => 1 / x)), minP = V('minPoints') - slack, spend = V('spend')[pm.mode] * pm.later, rate = V('perPoint')[pm.mode], minL = V('minLater'), least = V('leastLater'), giveUp = V('giveUp')[pm.mode] + slack;
   for (const a of A) {
     for (const i of a.out) me.marks[i] = 1;
     for (let q = firstAt(B, a.price / wide); q < B.length && B[q].price <= a.price * wide; q++) {
-      const b = B[q]; if (a.n + b.n > total || tooFew(D, a.qb, b.qb)) continue; stats.pairs++;
-      const later = b.laterMine - a.laterMine - cutOf(me, b.men - a.men)[1], size = Math.max(a.price, b.price); if (goal === 'now' ? b.gain < minP || later < -spend : later < minL * size) continue;
+      const b = B[q]; if (a.n + b.n > total || tooFew(D, D.me, a, b) || tooFew(D, j, b, a)) continue; stats.pairs++;
+      const later = b.laterMine - a.laterMine - cutOf(me, b.men - a.men)[1], size = Math.max(a.price, b.price); if (goal === 'now' ? b.gain < minP || later < -spend : later < Math.max(minL * size, least)) continue;
       const star = a.top > b.top ? (b.n > 1 ? -1 : 0) : a.n > 1 ? 1 : 0, his = hisEdge(D, a, b, star); if (his < -lnMax || his > lnMax) continue; stats.quick++;
       const now = F.quick(me.base, me.marks, b.add) - me.lineup; if (goal === 'now' ? now < minP || later < -rate * (now + slack) : now < -giveUp || later < -rate * (now + slack)) continue;
       for (const i of b.out) he.marks[i] = 1; const hisNow = F.quick(he.base, he.marks, a.add) - he.lineup; for (const i of b.out) he.marks[i] = 0;
@@ -83,9 +83,9 @@ const hisEdge = (D, a, b, star) => Math.log(a.price / b.price) + (star > 0 ? D.s
 
 // Same estimate for any two lists of assets; -Infinity when a rule of the goal or of the partner is broken. Used to improve a found trade piece by piece.
 function quickGain(D, j, goal, S, T, minLevel, aim = plainAim) {
-  const F = fastState(D), me = F.teams.get(D.me), he = F.teams.get(j), V = (k) => D.params[k].value, pm = D.profile(D.me), pj = D.profile(j), a = S.map((x) => D.worth(x)), b = T.map((x) => D.worth(x)); if (tooFew(D, sum(a, (w) => +(D.passers.has(w.key) && me.at.get(w.asset) !== undefined)), sum(b, (w) => +D.passers.has(w.key)))) return -Infinity;
+  const F = fastState(D), me = F.teams.get(D.me), he = F.teams.get(j), V = (k) => D.params[k].value, pm = D.profile(D.me), pj = D.profile(j), a = S.map((x) => D.worth(x)), b = T.map((x) => D.worth(x)); const qb = (l, t) => ({ qb: sum(l, (w) => +D.passers.has(w.key)), qbOut: sum(l, (w) => +(D.passers.has(w.key) && t.at.get(w.asset) !== undefined)) }), qa = qb(a, me), qh = qb(b, he); if (tooFew(D, D.me, qa, qh) || tooFew(D, j, qh, qa)) return -Infinity;
   const pa = sum(a, (w) => w.price), pb = sum(b, (w) => w.price), men = (l) => l.reduce((c, w) => c + (w.pick ? 0 : 1), 0), size = Math.max(pa, pb);
-  const later = sum(b, (w) => w.gapMine) - sum(a, (w) => w.gapMine) - cutOf(me, men(b) - men(a))[1]; if (goal === 'now' ? later < -V('spend')[pm.mode] * pm.later : later < V('minLater') * size) return -Infinity;
+  const later = sum(b, (w) => w.gapMine) - sum(a, (w) => w.gapMine) - cutOf(me, men(b) - men(a))[1]; if (goal === 'now' ? later < -V('spend')[pm.mode] * pm.later : later < Math.max(V('minLater') * size, V('leastLater'))) return -Infinity;
   const ta = Math.max(...a.map((w) => w.price)), tb = Math.max(...b.map((w) => w.price)), star = ta > tb ? (b.length > 1 ? -1 : 0) : a.length > 1 ? 1 : 0, his = Math.log(pa / pb) + (star > 0 ? D.starCost(a.length) : star < 0 ? -D.starCost(b.length) : 0); if (Math.abs(his) > Math.log(V('maxRatio'))) return -Infinity;
   const now = F.line(D.me, S.map(keyOf), T.map((x) => (isPick(x) ? x : keyOf(x)))); if ((goal === 'now' ? now < V('minPoints') : now < -V('giveUp')[pm.mode]) || later < -V('perPoint')[pm.mode] * now) return -Infinity;
   const c = cutOf(he, men(a) - men(b)), level = D.levelOf(his, F.line(j, T.map(keyOf), S.map((x) => (isPick(x) ? x : keyOf(x)))), sum(a, (w) => w.gap) - sum(b, (w) => w.gap) - c[1], size, pj.mode, star > 0 ? -1 : star < 0 ? 1 : 0, c[0], pj.later) & 3; return level < minLevel ? -Infinity : aim(goal, now, later);
@@ -127,6 +127,19 @@ export function findTrades(D, { goals = D.dynasty ? ['now', 'later'] : ['now'], 
   return out;
 }
 
+// The same deal with fewer pieces: both main pieces stay, the reason to say yes stays as good, and at least `keep` of the owner's gain is left. null: every piece is needed.
+// Real trades have five or more pieces in 30% of the cases, proposals in 76% (review/2-football.md, second look).
+export function simpler(D, p, { keep = 0.75 } = {}) {
+  if (p.trade.legs.length !== 2) return null; const [x, y] = p.trade.legs[0].from === D.me ? p.trade.legs : [...p.trade.legs].reverse(), pieces = (l) => l.assets.length;
+  const sets = (l) => { const top = l.assets.reduce((a, b) => (D.worth(b).price > D.worth(a).price ? b : a)), rest = l.assets.filter((a) => a !== top); return Array.from({ length: 1 << rest.length }, (_, m) => [top, ...rest.filter((_, i) => m >> i & 1)]); };
+  const all = sets(x).flatMap((S) => sets(y).map((T) => ({ S, T, n: S.length + T.length }))).filter((c) => c.n < pieces(x) + pieces(y)).sort((a, b) => a.n - b.n);
+  for (let i = 0; i < all.length;) {
+    const n = all[i].n, same = []; for (; i < all.length && all[i].n === n; i++) { const trade = twoTeam(D.me, p.partner, all[i].S, all[i].T), v = D.judge(trade, p.goal); if (v && v.level >= p.level && v.gain >= keep * p.gain && !D.problems(trade).length) same.push({ trade, key: tradeKey(trade), partner: p.partner, head: p.head, mine: p.mine, ...v }); }
+    if (same.length) return same.sort(by((v) => v.gain))[0];
+  }
+  return null;
+}
+
 // Season simulation, rival effect and conflicts for the few trades that are shown.
 export function refine(D, list) {
   return list.map((p) => {
@@ -146,9 +159,9 @@ export function findCycles(D, { goals = D.dynasty ? ['now', 'later'] : ['now'], 
     for (const j of ids) for (const k of ids) if (j !== k) {
       const X = leg(me, j, goal), Y = leg(j, k, goal), Z = leg(k, me, goal);
       for (const x of X) for (let a = firstAt(Y, x.price / fair); a < Y.length && Y[a].price <= x.price * fair; a++) {
-        const y = Y[a]; stats.quick++; const jNow = move(j, y, x); if (okFor(j, y, x, jNow) < minLevel) continue;
+        const y = Y[a]; if (tooFew(D, j, y, x)) continue; stats.quick++; const jNow = move(j, y, x); if (okFor(j, y, x, jNow) < minLevel) continue;
         for (let b = firstAt(Z, x.price / fair); b < Z.length && Z[b].price <= x.price * fair; b++) {
-          const z = Z[b], later = z.laterMine - x.laterMine; if (tooFew(D, x.qb, z.qb) || z.price > y.price * fair || z.price < y.price / fair || (goal === 'now' ? z.gain < V('minPoints') || later < -spend : later < V('minLater') * Math.max(z.price, x.price))) continue; stats.quick++;
+          const z = Z[b], later = z.laterMine - x.laterMine; if (tooFew(D, me, x, z) || tooFew(D, k, z, y) || z.price > y.price * fair || z.price < y.price / fair || (goal === 'now' ? z.gain < V('minPoints') || later < -spend : later < Math.max(V('minLater') * Math.max(z.price, x.price), V('leastLater')))) continue; stats.quick++;
           const now = move(me, x, z); if ((goal === 'now' ? now < V('minPoints') : now < -V('giveUp')[pm.mode]) || later < -V('perPoint')[pm.mode] * now) continue; if (okFor(k, z, y, move(k, z, y)) < minLevel) continue; cand.push({ gain: goal === 'now' ? now : later, j, k, x, y, z });
         }
       }
@@ -207,7 +220,7 @@ export function negotiate(D, p, { others = [], size = 13, spreadShare = 1 } = {}
 // ---------------------------------------------------------------- words
 const signed = (x, d = 1) => `${x >= 0 ? '+' : '-'}${Math.abs(x).toFixed(d)}`, whole = (x) => Math.round(x).toLocaleString('en-US'), pct = (x) => `${Math.round(100 * x)}%`, ord = (n) => `${n}${['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] ?? 'th'}`;
 // Whose pick it is, always: both sides can send a 2027 1st.
-export function label(D, a) { if (isPick(a)) return `${a.origRosterId === D.me ? 'your' : `${D.team.get(a.origRosterId)?.name ?? a.origRosterId}'s`} ${a.season} ${ord(a.round)}-round pick`; const p = D.who(keyOf(a)); return `${p.name} (${p.pos}, ${p.age ? Math.floor(p.age) : '?'}${p.outWeeks > 0 ? `, out ${p.outWeeks} weeks` : ''})`; }
+export function label(D, a) { if (isPick(a)) return `${a.origRosterId === D.me ? 'your' : `${D.team.get(a.origRosterId)?.name ?? a.origRosterId}'s`} ${a.season} ${ord(a.round)}-round pick`; const p = D.who(keyOf(a)); return `${p.name} (${p.pos}, ${p.age ? Math.floor(p.age) : '?'}${p.outWeeks || p.weeksOut ? `, out ${p.outWeeks || p.weeksOut} weeks` : ''})`; }
 const names = (D, l) => l.map((a) => label(D, a)).join(' + ');
 export function describe(D, p) {
   const m = p.sides[D.me], u = m.utility, lines = [], later = D.dynasty ? m.longTerm.price12 : 0, share = D.dynasty ? later / D.profile(D.me).later : 0;

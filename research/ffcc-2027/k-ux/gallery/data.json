@@ -1,17 +1,115 @@
 {
-  "designs": [
-    { "id": "war-room", "name": "War Room", "idea": "The board in a front office. Every player and every team is a tag on a wall, and a red grease pencil marks what the app suggests.", "best": "Best at rosters and the draft: you see tiers, holes and who is left at once.", "weak": "Weakest at first glance: more on each screen, so it takes a moment to read." },
-    { "id": "broadcast", "name": "Broadcast", "idea": "Sunday television. Each league has its own color, white is where you stand, yellow is what the app suggests.", "best": "Best at speed: one thought per screen, huge type, one button.", "weak": "Weakest at comparing many players, and it is loud." },
-    { "id": "desk", "name": "Desk", "idea": "A trading desk. One sentence with the answer, one picture that proves it, one button. A chance is always twenty dots you can count.", "best": "Best at honesty: a close call looks close.", "weak": "Weakest at excitement, and it has more words." }
-  ],
-  "moments": [
-    { "id": "home", "name": "Home", "short": "Home", "ask": "Where do I stand in all five leagues?", "how": { "war-room": "Five tags on a 50% line, then a numbered to-do list.", "broadcast": "Five colors, five lines. The gap to the yellow line is what your swaps are worth.", "desk": "Twenty possible Sundays per league. Dots past the line are wins." } },
-    { "id": "hurt", "name": "Player out", "short": "this", "ask": "A starter is ruled out 29 minutes before kickoff.", "how": { "war-room": "His name takes the headline, the tags drop, and the fixes move to the top.", "broadcast": "His name fills the top, three colors go dark, one button fixes all three.", "desk": "The headline counts how often you start him. One button replaces him everywhere." } },
-    { "id": "next", "name": "Next", "short": "Next", "ask": "What should I do next?", "how": { "war-room": "One swap at a time, with 100 replays of the game.", "broadcast": "The instruction itself is the screen. The yellow line shows the gain.", "desk": "The swap in both leagues at once, and what happens if you do nothing." } },
-    { "id": "lineup", "name": "Lineup", "short": "Lineup", "ask": "Is this lineup right?", "how": { "war-room": "The full card in kickoff order, changes circled on top.", "broadcast": "Your matchup as a field: the arrow is the gain.", "desk": "Only the changes that matter, each with a switch." } },
-    { "id": "team", "name": "Team", "short": "Team", "ask": "What does this roster need?", "how": { "war-room": "The roster as a board of tiers. An empty spot is a hole.", "broadcast": "Four ranks and a tier grid. The missing receiver is circled.", "desk": "Every player as his age on a line. Right of the line beats an average starter." } },
-    { "id": "trade", "name": "Trade", "short": "Trade", "ask": "Should I make this offer?", "how": { "war-room": "Both sides on one scale, and a slider for how much later years count.", "broadcast": "A ladder from opening offer to too much, with four ranges.", "desk": "Out of twenty futures, how many are better for you." } },
-    { "id": "draft", "name": "Draft", "short": "Draft", "ask": "Whom do I take, with the clock running?", "how": { "war-room": "The whole board with the chance each player lasts until your next pick.", "broadcast": "One name, four reasons, two alternatives.", "desk": "Twenty simulated drafts: when each player goes." } },
-    { "id": "player", "name": "Player", "short": "Player", "ask": "What do I do with this player?", "how": { "war-room": "His tag, where you own him, and usage against points.", "broadcast": "One verdict across your leagues, and his range this week.", "desk": "A sentence, ten weeks of work against points, and two years of value." } }
-  ]
+ "designs": [
+  {
+   "id": "war-room",
+   "name": "War Room",
+   "idea": "The board in a front office. Every player and every team is a tag on a wall, and a red grease pencil marks what the app suggests.",
+   "best": "Best at rosters and the draft: you see tiers, holes and who is left at once.",
+   "weak": "Weakest at first glance: more on each screen, so it takes a moment to read."
+  },
+  {
+   "id": "broadcast",
+   "name": "Broadcast",
+   "idea": "Sunday television. Each league has its own color, white is where you stand, yellow is what the app suggests.",
+   "best": "Best at speed: one thought per screen, huge type, one button.",
+   "weak": "Weakest at comparing many players, and it is loud."
+  },
+  {
+   "id": "desk",
+   "name": "Desk",
+   "idea": "A trading desk. One sentence with the answer, one picture that proves it, one button. A chance is always twenty dots you can count.",
+   "best": "Best at honesty: a close call looks close.",
+   "weak": "Weakest at excitement, and it has more words."
+  }
+ ],
+ "moments": [
+  {
+   "id": "home",
+   "name": "Home",
+   "short": "Home",
+   "ask": "Where do I stand in all five leagues?",
+   "how": {
+    "war-room": "Five tags on a 50% line. Under them the swaps worth making, best first.",
+    "broadcast": "Five colors, five lines. The gap to the yellow line is what your swaps are worth.",
+    "desk": "Twenty possible Sundays per league. Dots past the line are wins."
+   }
+  },
+  {
+   "id": "hurt",
+   "name": "Player out",
+   "short": "this",
+   "ask": "A starter is ruled out 29 minutes before kickoff.",
+   "how": {
+    "war-room": "His name is the headline. The three fixes stand above the chart, best first.",
+    "broadcast": "His name fills the top, three colors go dark. One button writes the list for Sleeper.",
+    "desk": "The headline counts how often you start him. One button puts all replacements on the list for Sleeper."
+   }
+  },
+  {
+   "id": "next",
+   "name": "Next",
+   "short": "Next",
+   "ask": "What should I do next?",
+   "how": {
+    "war-room": "One swap at a time, with 100 replays of the game.",
+    "broadcast": "The instruction itself is the screen. The yellow line shows the gain.",
+    "desk": "One change, one picture, and what happens if you do nothing."
+   }
+  },
+  {
+   "id": "lineup",
+   "name": "Lineup",
+   "short": "Lineup",
+   "ask": "Is this lineup right?",
+   "how": {
+    "war-room": "The full card in kickoff order, changes circled on top.",
+    "broadcast": "Your chance as a rising line. Tick the swaps you want.",
+    "desk": "Only the changes that matter, each with a switch."
+   }
+  },
+  {
+   "id": "team",
+   "name": "Team",
+   "short": "Team",
+   "ask": "What does this roster need?",
+   "how": {
+    "war-room": "The answer first, then the roster as a board of tiers. An empty spot is a hole.",
+    "broadcast": "Four ranks and a tier grid. The missing receiver is circled.",
+    "desk": "Every starter by name. Right of the line beats an average starter."
+   }
+  },
+  {
+   "id": "trade",
+   "name": "Trade",
+   "short": "Trade",
+   "ask": "Should I make this offer?",
+   "how": {
+    "war-room": "The verdict is the title. Both sides on one scale, then what would flip it.",
+    "broadcast": "Where to open, where to settle, where to stop.",
+    "desk": "Out of twenty futures, how many are better for you."
+   }
+  },
+  {
+   "id": "draft",
+   "name": "Draft",
+   "short": "Draft",
+   "ask": "Whom do I take, with the clock running?",
+   "how": {
+    "war-room": "The whole board with the chance each player lasts until your next pick.",
+    "broadcast": "One name, four reasons, two alternatives.",
+    "desk": "Twenty simulated drafts: when each player goes."
+   }
+  },
+  {
+   "id": "player",
+   "name": "Player",
+   "short": "Player",
+   "ask": "What do I do with this player?",
+   "how": {
+    "war-room": "His tag, where you own him, and usage against points.",
+    "broadcast": "One verdict across your leagues, and his range this week.",
+    "desk": "A sentence, ten weeks of work against points, and two years of value."
+   }
+  }
+ ]
 }

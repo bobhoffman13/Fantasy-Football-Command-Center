@@ -1,184 +1,184 @@
 {
  "_meta": {"label":"REAL","script":"d-trades/real-rosters.mjs","what":"dynasty leagues of 2020 as they stood before their first accepted trade of weeks 2 to 9; points a week until week 16; next-year value on the price curve of the desk, Superflex leagues only","interval":"95%, leagues resampled; it is one NFL season","failed":0},
  "teams": {
-  "all": {"n":2080,"with a proposal for now":[0.73,0.71,0.76],"with a proposal for later":[0.93,0.92,0.94]},
-  "traded that day": {"n":1040,"with a proposal for now":[0.72,0.69,0.75],"with a proposal for later":[0.94,0.93,0.96]},
-  "others": {"n":1040,"with a proposal for now":[0.74,0.72,0.77],"with a proposal for later":[0.91,0.9,0.93]},
-  "contender": {"n":541,"with a proposal for now":[1,1,1],"with a proposal for later":[0.78,0.74,0.81]},
-  "middle": {"n":500,"with a proposal for now":[0.99,0.98,1],"with a proposal for later":[0.94,0.92,0.96]},
-  "rebuilder": {"n":1039,"with a proposal for now":[0.47,0.43,0.51],"with a proposal for later":[1,1,1]}
+  "all": {"n":2080,"with a proposal for now":[0.72,0.7,0.74],"with a proposal for later":[0.92,0.91,0.94]},
+  "traded that day": {"n":1040,"with a proposal for now":[0.71,0.68,0.73],"with a proposal for later":[0.94,0.93,0.95]},
+  "others": {"n":1040,"with a proposal for now":[0.73,0.7,0.76],"with a proposal for later":[0.91,0.89,0.92]},
+  "contender": {"n":541,"with a proposal for now":[1,1,1],"with a proposal for later":[0.77,0.73,0.8]},
+  "middle": {"n":501,"with a proposal for now":[0.99,0.98,1],"with a proposal for later":[0.94,0.92,0.96]},
+  "rebuilder": {"n":1038,"with a proposal for now":[0.44,0.41,0.47],"with a proposal for later":[1,1,1]}
  },
  "goal now": {
   "all": {
-   "n": 4204,
-   "leagues": 517,
-   "points": {"promised":[5.8,5.7,5.9],"arrived":[4.7,4.4,4.9],"worseOff":[0.23,0.21,0.24]},
-   "nextYear": {"promised":[-470,-505,-435],"arrived":[-125,-215,-31],"belowZero":[0.56,0.54,0.58]}
+   "n": 4094,
+   "leagues": 516,
+   "points": {"promised":[5.7,5.6,5.8],"arrived":[4.6,4.4,4.9],"worseOff":[0.23,0.21,0.25]},
+   "nextYear": {"promised":[-505,-535,-479],"arrived":[-148,-235,-61],"belowZero":[0.56,0.54,0.58]}
   },
   "best proposal of each team": {
-   "n": 1526,
-   "leagues": 517,
-   "points": {"promised":[6.2,6,6.3],"arrived":[4.7,4.4,5.1],"worseOff":[0.23,0.21,0.25]},
-   "nextYear": {"promised":[-449,-484,-414],"arrived":[-121,-250,20],"belowZero":[0.55,0.52,0.58]}
+   "n": 1495,
+   "leagues": 516,
+   "points": {"promised":[6,5.9,6.2],"arrived":[4.7,4.3,5],"worseOff":[0.23,0.21,0.25]},
+   "nextYear": {"promised":[-479,-510,-452],"arrived":[-145,-271,-15],"belowZero":[0.55,0.52,0.58]}
   },
   "contender": {
    "n": 1623,
    "leagues": 385,
-   "points": {"promised":[7.8,7.7,8],"arrived":[6.9,6.5,7.3],"worseOff":[0.13,0.12,0.15]},
-   "nextYear": {"promised":[-1047,-1076,-1018],"arrived":[-542,-690,-391],"belowZero":[0.64,0.61,0.67]}
+   "points": {"promised":[7.8,7.7,8],"arrived":[6.9,6.5,7.3],"worseOff":[0.14,0.12,0.16]},
+   "nextYear": {"promised":[-1060,-1084,-1037],"arrived":[-548,-706,-394],"belowZero":[0.64,0.61,0.67]}
   },
   "middle": {
    "n": 1481,
-   "leagues": 346,
-   "points": {"promised":[4.6,4.4,4.7],"arrived":[3.6,3.3,3.9],"worseOff":[0.24,0.22,0.26]},
-   "nextYear": {"promised":[-281,-319,-222],"arrived":[-96,-238,37],"belowZero":[0.59,0.56,0.62]}
+   "leagues": 347,
+   "points": {"promised":[4.5,4.4,4.6],"arrived":[3.6,3.3,3.9],"worseOff":[0.24,0.22,0.27]},
+   "nextYear": {"promised":[-320,-333,-308],"arrived":[-74,-209,59],"belowZero":[0.58,0.55,0.61]}
   },
   "rebuilder": {
-   "n": 1100,
-   "leagues": 324,
-   "points": {"promised":[4.4,4.2,4.6],"arrived":[2.8,2.3,3.3],"worseOff":[0.35,0.31,0.38]},
-   "nextYear": {"promised":[122,109,137],"arrived":[448,267,641],"belowZero":[0.42,0.39,0.46]}
+   "n": 990,
+   "leagues": 314,
+   "points": {"promised":[4,3.8,4.1],"arrived":[2.5,2,3.1],"worseOff":[0.36,0.32,0.4]},
+   "nextYear": {"promised":[109,102,117],"arrived":[383,206,559],"belowZero":[0.42,0.38,0.45]}
   },
   "weeks 2 to 4": {
-   "n": 2804,
+   "n": 2757,
    "leagues": 347,
-   "points": {"promised":[5.7,5.5,5.8],"arrived":[4.6,4.3,4.9],"worseOff":[0.22,0.21,0.24]},
-   "nextYear": {"promised":[-504,-537,-470],"arrived":[-165,-269,-48],"belowZero":[0.58,0.56,0.6]}
+   "points": {"promised":[5.6,5.5,5.8],"arrived":[4.6,4.3,4.9],"worseOff":[0.22,0.21,0.24]},
+   "nextYear": {"promised":[-520,-558,-488],"arrived":[-153,-267,-35],"belowZero":[0.57,0.55,0.6]}
   },
   "weeks 5 to 9": {
-   "n": 1400,
-   "leagues": 170,
-   "points": {"promised":[6,5.8,6.2],"arrived":[4.9,4.4,5.4],"worseOff":[0.23,0.21,0.26]},
-   "nextYear": {"promised":[-409,-475,-331],"arrived":[-52,-206,106],"belowZero":[0.54,0.5,0.57]}
+   "n": 1337,
+   "leagues": 169,
+   "points": {"promised":[5.8,5.6,6],"arrived":[4.8,4.3,5.3],"worseOff":[0.24,0.22,0.27]},
+   "nextYear": {"promised":[-478,-523,-430],"arrived":[-138,-277,7],"belowZero":[0.54,0.51,0.57]}
   },
   "Superflex": {
-   "n": 3405,
-   "leagues": 420,
-   "points": {"promised":[5.7,5.6,5.9],"arrived":[4.7,4.5,5],"worseOff":[0.22,0.21,0.24]},
-   "nextYear": {"promised":[-470,-504,-433],"arrived":[-125,-213,-28],"belowZero":[0.56,0.55,0.58]}
+   "n": 3333,
+   "leagues": 419,
+   "points": {"promised":[5.7,5.5,5.8],"arrived":[4.7,4.4,5],"worseOff":[0.23,0.21,0.24]},
+   "nextYear": {"promised":[-505,-535,-475],"arrived":[-148,-235,-61],"belowZero":[0.56,0.54,0.58]}
   },
   "1QB": {
-   "n": 799,
+   "n": 761,
    "leagues": 97,
-   "points": {"promised":[6,5.7,6.3],"arrived":[4.4,3.8,5],"worseOff":[0.24,0.2,0.28]},
+   "points": {"promised":[5.8,5.5,6.1],"arrived":[4.4,3.8,5.1],"worseOff":[0.24,0.2,0.29]},
    "nextYear": null
   },
   "the partner": {
-   "n": 4204,
-   "leagues": 517,
-   "points": {"promised":[-4.4,-4.6,-4.2],"arrived":[-3.6,-3.9,-3.3],"worseOff":[0.69,0.67,0.7]},
-   "nextYear": {"promised":[794,677,924],"arrived":[90,-5,183],"belowZero":[0.44,0.42,0.46]}
+   "n": 4094,
+   "leagues": 516,
+   "points": {"promised":[-4.3,-4.5,-4.1],"arrived":[-3.6,-4,-3.3],"worseOff":[0.68,0.66,0.7]},
+   "nextYear": {"promised":[592,565,619],"arrived":[267,179,359],"belowZero":[0.4,0.39,0.43]}
   },
   "promised 2 to 4": {
-   "n": 1212,
-   "leagues": 395,
-   "points": {"promised":[3.1,3.1,3.1],"arrived":[2.2,1.9,2.6],"worseOff":[0.33,0.3,0.36]},
-   "nextYear": {"promised":[-113,-135,-90],"arrived":[136,-10,274],"belowZero":[0.52,0.48,0.55]}
+   "n": 1241,
+   "leagues": 399,
+   "points": {"promised":[3.1,3.1,3.1],"arrived":[2.3,1.9,2.6],"worseOff":[0.33,0.3,0.36]},
+   "nextYear": {"promised":[-114,-135,-89],"arrived":[172,27,309],"belowZero":[0.5,0.47,0.54]}
   },
   "promised 4 or more": {
-   "n": 2992,
-   "leagues": 492,
-   "points": {"promised":[6.9,6.7,7],"arrived":[5.7,5.4,5.9],"worseOff":[0.18,0.17,0.2]},
-   "nextYear": {"promised":[-617,-662,-568],"arrived":[-232,-344,-115],"belowZero":[0.58,0.56,0.61]}
+   "n": 2853,
+   "leagues": 490,
+   "points": {"promised":[6.8,6.7,7],"arrived":[5.7,5.4,6],"worseOff":[0.19,0.17,0.2]},
+   "nextYear": {"promised":[-677,-712,-644],"arrived":[-288,-409,-178],"belowZero":[0.59,0.57,0.61]}
   }
  },
  "goal later": {
   "all": {
-   "n": 5478,
+   "n": 5442,
    "leagues": 520,
-   "points": {"promised":[-3.4,-3.6,-3.3],"arrived":[-3,-3.3,-2.8],"worseOff":[0.66,0.64,0.68]},
-   "nextYear": {"promised":[1070,972,1176],"arrived":[932,839,1027],"belowZero":[0.3,0.29,0.31]}
+   "points": {"promised":[-3.5,-3.7,-3.4],"arrived":[-3.1,-3.4,-2.8],"worseOff":[0.66,0.65,0.68]},
+   "nextYear": {"promised":[897,874,920],"arrived":[1061,976,1144],"belowZero":[0.27,0.26,0.28]}
   },
   "best proposal of each team": {
-   "n": 1931,
+   "n": 1921,
    "leagues": 520,
-   "points": {"promised":[-3.6,-3.8,-3.4],"arrived":[-2.9,-3.3,-2.6],"worseOff":[0.65,0.63,0.67]},
-   "nextYear": {"promised":[1156,1052,1264],"arrived":[1082,955,1214],"belowZero":[0.3,0.28,0.33]}
+   "points": {"promised":[-3.7,-3.9,-3.5],"arrived":[-3,-3.4,-2.7],"worseOff":[0.65,0.63,0.67]},
+   "nextYear": {"promised":[977,952,1002],"arrived":[1238,1108,1392],"belowZero":[0.28,0.26,0.3]}
   },
   "contender": {
-   "n": 1063,
-   "leagues": 307,
-   "points": {"promised":[0.4,0.3,0.4],"arrived":[-0.2,-0.6,0.2],"worseOff":[0.5,0.45,0.54]},
-   "nextYear": {"promised":[559,447,695],"arrived":[593,459,734],"belowZero":[0.34,0.3,0.38]}
+   "n": 1040,
+   "leagues": 303,
+   "points": {"promised":[0.3,0.3,0.4],"arrived":[-0.2,-0.6,0.3],"worseOff":[0.49,0.45,0.53]},
+   "nextYear": {"promised":[438,406,472],"arrived":[638,499,783],"belowZero":[0.31,0.28,0.35]}
   },
   "middle": {
-   "n": 1311,
-   "leagues": 334,
-   "points": {"promised":[0,0,0.1],"arrived":[-0.2,-0.6,0.2],"worseOff":[0.49,0.46,0.53]},
-   "nextYear": {"promised":[596,524,685],"arrived":[566,415,725],"belowZero":[0.34,0.31,0.37]}
+   "n": 1299,
+   "leagues": 333,
+   "points": {"promised":[0,-0.1,0.1],"arrived":[-0.2,-0.6,0.1],"worseOff":[0.49,0.46,0.52]},
+   "nextYear": {"promised":[505,478,530],"arrived":[593,454,736],"belowZero":[0.32,0.29,0.36]}
   },
   "rebuilder": {
-   "n": 3104,
+   "n": 3103,
    "leagues": 499,
-   "points": {"promised":[-6.2,-6.4,-6.1],"arrived":[-5.2,-5.5,-4.8],"worseOff":[0.78,0.77,0.8]},
-   "nextYear": {"promised":[1446,1323,1595],"arrived":[1204,1080,1324],"belowZero":[0.27,0.25,0.29]}
+   "points": {"promised":[-6.3,-6.5,-6.1],"arrived":[-5.3,-5.6,-5],"worseOff":[0.79,0.77,0.81]},
+   "nextYear": {"promised":[1218,1191,1244],"arrived":[1401,1277,1531],"belowZero":[0.23,0.21,0.25]}
   },
   "weeks 2 to 4": {
-   "n": 3684,
+   "n": 3668,
    "leagues": 350,
-   "points": {"promised":[-3.4,-3.7,-3.2],"arrived":[-3.1,-3.4,-2.7],"worseOff":[0.66,0.64,0.68]},
-   "nextYear": {"promised":[962,890,1049],"arrived":[962,865,1062],"belowZero":[0.29,0.27,0.31]}
+   "points": {"promised":[-3.5,-3.7,-3.2],"arrived":[-3.1,-3.4,-2.8],"worseOff":[0.67,0.64,0.69]},
+   "nextYear": {"promised":[905,876,935],"arrived":[1110,1008,1216],"belowZero":[0.26,0.24,0.28]}
   },
   "weeks 5 to 9": {
-   "n": 1794,
+   "n": 1774,
    "leagues": 170,
-   "points": {"promised":[-3.5,-3.8,-3.2],"arrived":[-3,-3.4,-2.5],"worseOff":[0.65,0.62,0.68]},
-   "nextYear": {"promised":[1273,1047,1532],"arrived":[877,726,1031],"belowZero":[0.32,0.29,0.34]}
+   "points": {"promised":[-3.7,-4,-3.4],"arrived":[-3.2,-3.6,-2.7],"worseOff":[0.66,0.63,0.69]},
+   "nextYear": {"promised":[882,838,921],"arrived":[968,819,1126],"belowZero":[0.29,0.26,0.31]}
   },
   "Superflex": {
-   "n": 4455,
+   "n": 4434,
    "leagues": 421,
-   "points": {"promised":[-3.5,-3.6,-3.3],"arrived":[-3.2,-3.4,-2.9],"worseOff":[0.67,0.65,0.68]},
-   "nextYear": {"promised":[1070,977,1180],"arrived":[932,854,1020],"belowZero":[0.3,0.28,0.31]}
+   "points": {"promised":[-3.5,-3.7,-3.3],"arrived":[-3.2,-3.5,-2.9],"worseOff":[0.67,0.65,0.69]},
+   "nextYear": {"promised":[897,873,922],"arrived":[1061,975,1150],"belowZero":[0.27,0.26,0.29]}
   },
   "1QB": {
-   "n": 1023,
+   "n": 1008,
    "leagues": 99,
-   "points": {"promised":[-3.4,-3.8,-3],"arrived":[-2.4,-3.1,-1.8],"worseOff":[0.62,0.58,0.66]},
+   "points": {"promised":[-3.6,-4,-3.2],"arrived":[-2.7,-3.4,-2.1],"worseOff":[0.64,0.6,0.69]},
    "nextYear": null
   },
   "the partner": {
-   "n": 5478,
+   "n": 5442,
    "leagues": 520,
-   "points": {"promised":[3.6,3.5,3.7],"arrived":[3.3,3.1,3.5],"worseOff":[0.28,0.27,0.3]},
-   "nextYear": {"promised":[-761,-797,-716],"arrived":[-958,-1047,-871],"belowZero":[0.7,0.69,0.72]}
+   "points": {"promised":[3.7,3.6,3.8],"arrived":[3.3,3.1,3.5],"worseOff":[0.28,0.26,0.3]},
+   "nextYear": {"promised":[-803,-828,-780],"arrived":[-926,-1016,-842],"belowZero":[0.69,0.68,0.71]}
   }
  },
  "trades the managers made": {
   "side that was promised 2 points or more": {
-   "n": 304,
-   "leagues": 302,
-   "points": {"promised":[5,4.7,5.3],"arrived":[3.8,3.3,4.4],"worseOff":[0.25,0.2,0.29]},
-   "nextYear": {"promised":[-508,-648,-363],"arrived":[-616,-877,-346],"belowZero":[0.66,0.6,0.71]}
+   "n": 303,
+   "leagues": 301,
+   "points": {"promised":[5,4.7,5.3],"arrived":[3.8,3.2,4.4],"worseOff":[0.25,0.2,0.3]},
+   "nextYear": {"promised":[-543,-672,-412],"arrived":[-605,-852,-361],"belowZero":[0.65,0.59,0.7]}
   },
   "side that was promised 0.5 to 2 points": {
-   "n": 157,
-   "leagues": 150,
-   "points": {"promised":[1.2,1.1,1.2],"arrived":[1.1,0.5,1.8],"worseOff":[0.34,0.27,0.41]},
-   "nextYear": {"promised":[2,-89,98],"arrived":[-159,-418,107],"belowZero":[0.58,0.5,0.67]}
+   "n": 158,
+   "leagues": 151,
+   "points": {"promised":[1.2,1.1,1.2],"arrived":[1.1,0.4,1.7],"worseOff":[0.34,0.27,0.42]},
+   "nextYear": {"promised":[-1,-88,93],"arrived":[-138,-395,137],"belowZero":[0.54,0.45,0.61]}
   },
   "side that was promised more next-year value (100 or more)": {
-   "n": 448,
-   "leagues": 448,
-   "points": {"promised":[-1.9,-2.3,-1.6],"arrived":[-1.8,-2.3,-1.3],"worseOff":[0.6,0.55,0.64]},
-   "nextYear": {"promised":[752,668,852],"arrived":[514,333,707],"belowZero":[0.32,0.27,0.37]}
+   "n": 447,
+   "leagues": 447,
+   "points": {"promised":[-2,-2.3,-1.6],"arrived":[-1.8,-2.4,-1.3],"worseOff":[0.6,0.56,0.65]},
+   "nextYear": {"promised":[704,626,780],"arrived":[552,336,751],"belowZero":[0.29,0.24,0.33]}
   }
  },
  "same team, same day": {
-  "n": 244,
+  "n": 241,
   "their own trade": {
-   "n": 244,
-   "leagues": 243,
-   "points": {"promised":[5,4.6,5.3],"arrived":[4,3.3,4.6],"worseOff":[0.24,0.19,0.3]},
-   "nextYear": {"promised":[-481,-656,-303],"arrived":[-463,-744,-183],"belowZero":[0.64,0.57,0.71]}
+   "n": 241,
+   "leagues": 240,
+   "points": {"promised":[4.9,4.6,5.3],"arrived":[3.9,3.2,4.6],"worseOff":[0.24,0.18,0.29]},
+   "nextYear": {"promised":[-523,-681,-365],"arrived":[-435,-770,-191],"belowZero":[0.63,0.56,0.7]}
   },
   "best proposal of the desk": {
-   "n": 244,
-   "leagues": 243,
-   "points": {"promised":[6.6,6.2,7],"arrived":[4.9,4,5.7],"worseOff":[0.24,0.19,0.29]},
-   "nextYear": {"promised":[-440,-527,-359],"arrived":[-72,-441,289],"belowZero":[0.56,0.49,0.63]}
+   "n": 241,
+   "leagues": 240,
+   "points": {"promised":[6.5,6.1,6.9],"arrived":[4.6,3.9,5.4],"worseOff":[0.23,0.17,0.28]},
+   "nextYear": {"promised":[-461,-540,-382],"arrived":[-193,-499,169],"belowZero":[0.56,0.49,0.63]}
   },
-  "desk minus own, points a week": [0.9,-0.1,1.9],
-  "desk minus own, next-year value": [315,-40,685]
+  "desk minus own, points a week": [0.7,-0.4,1.6],
+  "desk minus own, next-year value": [196,-153,561]
  }
 }

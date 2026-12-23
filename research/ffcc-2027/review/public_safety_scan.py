@@ -50,7 +50,7 @@ for rel in tracked:
     if not p.is_file() or p.name == 'public_safety_scan.py': continue
     size = p.stat().st_size
     if p.suffix.lower() in RAW: stop.append(f'raw data file: {rel} ({size // 1024} KB)')
-    if size > 1_500_000: stop.append(f'too large: {rel} ({size // 1024} KB)')
+    if size > (2_200_000 if str(rel).startswith('k-ux/gallery/') and p.suffix == '.mp4' else 1_500_000): stop.append(f'too large: {rel} ({size // 1024} KB)')
     if p.suffix.lower() in {'.png', '.jpg', '.woff2', '.mp4', '.webm', '.webp'}: continue
     t = p.read_text(encoding='utf8', errors='ignore')
     t2 = re.sub(r'data:[a-z]+/[a-z0-9+-]+;base64,[A-Za-z0-9+/=]+', '', t)

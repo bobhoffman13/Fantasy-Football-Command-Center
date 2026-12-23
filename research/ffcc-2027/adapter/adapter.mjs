@@ -496,6 +496,7 @@ export function toLab(app, { base, pickPrices = null, ownListIs = 'opinion' }) {
     dynasty,
     cal: calendar(app, league),
     now: app.now ?? Date.now(),
+    ownListIs,
   };
   c.fmt = isSuperflex(league) ? 'superflex' : 'oneQb';
   c.positionsOf = positionReader(app.players, startable);
@@ -624,6 +625,7 @@ function factsOf({
   universe,
   pickSource,
   own,
+  ownListIs,
   now,
 }) {
   const owner = new Map(),
@@ -675,6 +677,7 @@ function factsOf({
       mine: mine.map((p) => p.name),
     },
     // The owner's list when it is an opinion beside the market's order.
+    listIsTruth: ownListIs === 'truth',
     own: own ? { name: own.list.name || null, players: own.ranks.size, days: own.list.uploadedAt ? (now - own.list.uploadedAt) / 864e5 : null } : null,
     prices: prices ? { players: prices.rank.size, raised: prices.raised } : null,
     pickSource: pickSource?.source || null,

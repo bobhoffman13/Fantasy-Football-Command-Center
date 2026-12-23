@@ -21,7 +21,8 @@ for (const name of only) {
     await pg.goto(pathToFileURL(join(ux, name, 'index.html')).href); await pg.waitForFunction('typeof window.__go === "function"'); await pg.waitForTimeout(900);
     const shot = async (key) => { const png = join(tmp, 'x.png'); await pg.screenshot({ path: png }); execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-c:v', 'libwebp', '-quality', '82', join(img, `${name}-${key}-${theme}.webp`)]); };
     for (const s of SCREENS) { await pg.evaluate((n) => window.__go(n), s); await pg.waitForTimeout(500); await shot(s); }
-    await pg.reload(); await pg.waitForFunction('typeof window.__go === "function"'); await pg.waitForTimeout(700); // a fresh start: visiting the draft can move the sample's clock
+    // A fresh start, as on the first visit: the designs remember the screen, the decisions and the moment shown.
+    await pg.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch { /* none */ } }); await pg.goto('about:blank'); await pg.goto(pathToFileURL(join(ux, name, 'index.html')).href); await pg.waitForFunction('typeof window.__go === "function"'); await pg.waitForTimeout(900);
     await pg.locator(HURT[name]).first().click(); await pg.waitForTimeout(700); await pg.evaluate(() => { for (const e of [document.scrollingElement, ...document.querySelectorAll('*')]) if (e.scrollTop) e.scrollTop = 0; }); await pg.waitForTimeout(200); await shot('hurt');
     await c.close();
   }

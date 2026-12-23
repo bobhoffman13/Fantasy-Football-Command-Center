@@ -218,6 +218,11 @@ function careful(f, answers, w) {
       (f.own
         ? 'If your list is itself an average of many experts, let it count fully (ownListIs: "truth").'
         : "FantasyCalc's order stands in for a season list of yours. How good it is has not been tested."),
+    f.list.source === 'season' &&
+      !f.own &&
+      !f.listIsTruth &&
+      answers.trades.ok &&
+      "FantasyCalc's order for this season is missing, so your own list counts fully, for you and for the partner. Expect less than a trade promises.",
     f.own?.days > 28 && !f.scored && `Your list is ${Math.round(f.own.days / 7)} weeks old.`,
     f.cal.inSeason &&
       !f.scored &&

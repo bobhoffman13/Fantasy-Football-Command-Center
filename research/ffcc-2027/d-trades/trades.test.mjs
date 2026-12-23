@@ -168,14 +168,29 @@ test('a pick grows on the scale of its price: no round is counted at several tim
   const list = L.universe.players.filter((p) => p.market?.superflex > 0).sort((a, b) => b.market.superflex - a.market.superflex).map((p) => p.id), d = deskFor(L, { me: 1, sims: 50, list }), w = L.teams.flatMap((t) => t.picks).map((a) => d.worth(a)); assert.ok(w.length >= 36);
   for (const x of w) assert.ok(x.gap > 0 && x.gap < 1.3 * x.price, `${x.key}: ${Math.round(x.gap)} for next year at a price of ${Math.round(x.price)}`);
 });
-test('Superflex: no proposal leaves you with fewer than two starting quarterbacks, and going below three is said', () => {
+test('Superflex: no proposal leaves you or a partner with fewer than two starting quarterbacks, and going below three is said', () => {
   const start = new Set(L.universe.players.filter((p) => p.pos === 'QB').sort((a, b) => (b.pActive ?? 1) * b.ppg - (a.pActive ?? 1) * a.ppg).slice(0, 26).map((p) => p.id)), n = (ids) => ids.filter((id) => start.has(id)).length, men = (l) => l.filter((a) => !T.isPick(a)).map(keyOf);
-  let shown = 0; for (const t of L.teams.slice(0, 6)) { const d = deskFor(L, { me: t.rosterId, sims: 50 }), was = n(d.playable(t)); for (const p of T.findTrades(d, { show: 6 })) { const s = p.sides[t.rosterId], now = n(d.engine.rosterAfter(t.rosterId, { add: men(s.gets), drop: men(s.gives) }).ids); shown++; assert.ok(now >= Math.min(2, was)); assert.equal(p.warnings.length, now < 3 && now < was ? 1 : 0); if (p.warnings.length) assert.match(T.describe(d, p).join(' '), /starting quarterbacks? left/); } }
-  assert.ok(shown >= 10);
+  let shown = 0, sent = 0; for (const t of L.teams.slice(0, 6)) { const d = deskFor(L, { me: t.rosterId, sims: 50 }); for (const p of [...T.findTrades(d, { show: 6 }), ...T.findCycles(d, { show: 2 })]) { shown++;
+    for (const [id, s] of Object.entries(p.sides)) { const was = n(d.playable(d.team.get(+id))), now = n(d.engine.rosterAfter(+id, { add: men(s.gets), drop: men(s.gives) }).ids); assert.ok(now >= Math.min(2, was), `${id}: ${was} to ${now}`); if (now < was) sent++;
+      if (+id !== t.rosterId) continue; const w = p.warnings.filter((x) => x.code === 'quarterbacks'); assert.equal(w.length, now < 3 && now < was ? 1 : 0); if (w.length) assert.match(T.describe(d, p).join(' '), /starting quarterbacks? left/); } } }
+  assert.ok(shown >= 10 && sent >= 3, `${shown} shown, ${sent} sides with fewer quarterbacks`);
 });
 test('players and picks marked untouchable are neither offered nor asked for', () => {
   const keys = found[0].trade.legs.flatMap((l) => l.assets.map(keyOf)), d = deskFor(L, { me: 1, sims: 50, untouchable: keys }), l = T.findTrades(d, { show: 8 }); assert.ok(l.length); for (const p of l) for (const g of p.trade.legs) for (const a of g.assets) assert.ok(!keys.includes(keyOf(a)));
 });
-test('late in the season a point is worth less to a team in the middle, not to a contender', () => {
-  const at = (week) => deskFor(L, { me: 1, sims: 50, week }).params, a = at(1), b = at(12); assert.equal(b.perPoint.value.contend, a.perPoint.value.contend); assert.ok(b.perPoint.value.middle < 0.4 * a.perPoint.value.middle); assert.ok(b.spend.value.middle < 0.4 * a.spend.value.middle);
+test('what a point may cost stays the same all season: paying less late cost the middle 1.3 points a week on real players', () => {
+  const at = (week) => deskFor(L, { me: 1, sims: 50, week }).params; for (const k of ['perPoint', 'spend']) assert.deepEqual(at(12)[k].value, at(1)[k].value);
+});
+test('a proposal says what its numbers leave out: last step of a negotiation, out until the end, paying with the own first in a lost year', () => {
+  const out = L.teams[1].players.map((id) => L.universe.byId.get(id)).sort((a, b) => b.market.superflex - a.market.superflex)[0].id, hurt = L.universe.players.map((p) => (p.id === out ? { ...p, outWeeks: 9 } : p)), M = { ...L, universe: { ...L.universe, players: hurt, byId: new Map(hurt.map((p) => [p.id, p])) } }, d = deskFor(M, { me: 1, sims: 50, week: 9, inSeason: true, modes: { 1: 'build' } });
+  const own = L.teams[0].picks.find((p) => p.round === 1 && p.origRosterId === 1), say = (S, X) => d.warn(T.twoTeam(1, 2, S, X), 'now', d.evaluate(T.twoTeam(1, 2, S, X), { method: 'linear' })[1], null).map((w) => w.code), top = L.teams[0].players.map((id) => L.universe.byId.get(id)).sort((a, b) => b.market.superflex - a.market.superflex)[0].id, last = L.teams[1].players.at(-1);
+  assert.ok(say([own], [out]).includes('away')); assert.ok(say([own], [last]).includes('window')); assert.ok(say([top], [last]).includes('price')); assert.ok(!say([L.teams[0].players.at(-1)], [last]).includes('window'));
+  assert.ok(!deskFor(M, { me: 1, sims: 50, week: 1, inSeason: false }).warn(T.twoTeam(1, 2, [own], [out]), 'now', d.evaluate(T.twoTeam(1, 2, [own], [out]), { method: 'linear' })[1], null).some((w) => w.code === 'away'));
+});
+test('a gain in next-year value too small to matter is not shown', () => {
+  for (const t of L.teams.slice(0, 5)) { const d = deskFor(L, { me: t.rosterId, sims: 50 }); for (const p of T.findTrades(d, { goals: ['later'], show: 8 })) assert.ok(p.gain >= 150 - 1e-9, `${p.gain}`); }
+});
+test('the simpler version of a deal has fewer pieces, keeps both main pieces, the reason to say yes and three quarters of the gain', () => {
+  let n = 0; for (const t of L.teams.slice(0, 6)) { const d = deskFor(L, { me: t.rosterId, sims: 50 }), men = (p) => p.trade.legs.flatMap((l) => l.assets).length; for (const p of T.findTrades(d, { show: 5 })) { const q = T.simpler(d, p); if (!q) continue; n++; assert.ok(men(q) < men(p)); assert.ok(q.gain >= 0.75 * p.gain - 1e-9); assert.ok(q.level >= p.level); assert.ok(!d.problems(q.trade).length); const keys = q.trade.legs.flatMap((l) => l.assets.map(keyOf)); assert.ok(keys.includes(p.head) && keys.includes(p.mine)); } }
+  assert.ok(n >= 5, `${n}`);
 });

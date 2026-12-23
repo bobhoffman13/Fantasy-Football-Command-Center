@@ -58,3 +58,49 @@ With the correction of finding 1 numbers 1 to 4 no longer appear. The 2-6 team i
 - At equal price the producer for a contender, the top of the rookie list, the two-line rule, half of a paper gain.
 
 **Limits.** Three or four seasons, overlapping teams, expert order instead of FantasyCalc, accepted trades assumed. Not looked at: redraft trades, live drafts, the screens.
+
+## Second look, after the corrections
+
+EXECUTED with the engine as it stood from 15:31 to 16:08 UTC (only row 8 looks at the one before). `desk.mjs` and `trades.mjs` changed again at 16:08, after my last run: that version is not measured here. REAL points and prices, SYNTHETIC rosters. Leagues new to me: 24 in August, 24 in week 9, seasons 2021 to 2026, all teams, the first three proposals per goal, 3,021 in all. Picks count at the place their first owner really reached. Next-year prices end with season 2025. Points are points a week, brackets 95% ranges over seasons. Scripts: `2/second.mjs`, `2/pooled.mjs`.
+
+| The page today | Promised | Arrived | Went wrong |
+|---|---|---|---|
+| August, win now | 5.0 points, -488 next year | 5.6 [4.7, 6.2], -356 [-621, -93] | 15% |
+| August, more value | +721 next year | +805 [546, 1,059] | 30% |
+| Week 9, win now | 5.9 points, -373 next year | 5.6 [5.2, 6.1], -43 [-153, 66] | 21% |
+| Week 9, more value | +947 next year | +1,019 [829, 1,206] | 21% |
+
+| | Claim | Verdict | Evidence | Smallest correction |
+|---|---|---|---|---|
+| 1 | A pick grows on the scale of its price | **confirmed** | Rounds 1 to 4 really grew 1.58, 1.38, 1.53, 1.50 times in a year, the page says 1.30, 1.44, 1.45, 1.38. Thirds and fourths come in in 62 of 1,580 value proposals, before in 80%. Whose pick it is counts too little: in week 9 firsts of the four strongest line-ups count 1,071 and became 716. | None. Counted in full (`FIX=3`) it helped neither goal. |
+| 2 | The own list is an opinion | **confirmed** with the market's list | A receiver, 45th for the market, about 5th for the owner: 9.1 points for the owner, 8.6 for the partner. Without `app.crowd` 12.0 for both. | `gate.careful` should warn when `crowd` is missing. |
+| 3 | At least 2 promised points | **confirmed**, by a little | Promises under 2 brought 2.1 and 2.4 points, but 30% and 36% went wrong, from 4 on 12% and 20%. | None |
+| 4 | Never fewer than two starting quarterbacks | **confirmed** for the owner, missing for the partner | Owner: 0 of 3,021, also none in three-team trades and counter-offers. Partner: 92 proposals leave him fewer than two, 27 with "good reason to say yes", 13 leave none. | The same limit for him. Cost: 0.2 points in August [0.0, 0.4], none in week 9. |
+| 5 | Middle teams pay less for a point late in the season | **wrong**, and it was my idea | Week 9, their win-now trades: with full limits 4.4 points instead of 3.1 (+1.3 [0.2, 2.4]), for 217 next year instead of 165. | Take the factor out (`desk.mjs:132`). |
+| 6 | Untouchable players | **confirmed** | 0 of 486 proposals of all kinds | None |
+| 7 | Sorting by surplus, wider search: no gain | **confirmed** | Surplus takes 0.3 and 0.4 points from the win-now list. In the value list only rebuilding teams change: fewer points lost, which they do not need, in August for 17% less value. Size 18: 0.0 points [-1.5, 1.6]. | None |
+| 8 | Ageing trusted in full (15:31) | **confirmed**, on the same seasons | The reasoning is sound: 1 takes the age table at its word, the best fit would be 1.20. My own slope of real on promised price change is 1.13 and 0.94, with 0.65 it was 1.73 and 1.43. But the table, the lab's test and mine share the same seasons: no new season has tested it. The stated reason did not show in my leagues (with 0.65 August promised -475 and -512 arrived). | None |
+| 9 | Texts: no sale of firsts in January | **confirmed** | `SUMMARY.md` was the last one and was corrected while I worked. | None |
+| 10 | Bye weeks and third quarterback (my ideas) | byes **wrong**, third quarterback **confirmed** | Good against bad byes: 0.03 wins a season. The third quarterback is worth 2.2 and 2.3 points, the page counts 0.7 and 0.6. Win-now trades from three to two promised 5.5 and brought 4.2 (n 156). | Drop the byes. Warning: "worth about 2 points a week, mostly not in this number". |
+| 11 | "The moment" (my idea) | **weaker than claimed** | REAL 2019 and 2020. The lab's test has two holes: such teams traded less before the injury too (the change is +1.1 percentage points [0.5, 1.8], not +0.2), and it sees no offers. But a bigger gap made no difference, 91% buy nobody and they pay no more. | No feature |
+
+**The one change: row 5.** The only switch with more points at no clear price (next year -48, over leagues [-305, 231]). It held in four of six seasons and I tried about a dozen switches: likely, not proved. A price floor, fewer pieces, injured reserve as 30% of the weeks, a number for the third quarterback and whose first it is brought nothing. After rows 5 and 4 nothing in the engine is worth changing.
+
+**The ten worst today**, taken from 288 pages as a player would, before the games. All ten say "good reason to say yes". Only one is a value trade: that list has lost its old fault.
+
+| | Team | Gives | Gets | The page says | Came | Cause |
+|---|---|---|---|---|---|---|
+| 1 | Week 9, 7-1, title 18% | WR, 24, overall 7, injured reserve (6,030) + RB, 22 (511) | WR, 29, overall 26 (2,235) + RB, 28, overall 36 (1,706) + a late first (1,099) | +12.4, -1,794 next year | +6.0, -1,641 | A, B |
+| 2 | Week 9, 5-3, title 16% | QB, 23, overall 3 (8,263) | WR, 23 (1,969) + WR, 23, questionable (2,312) + TE, 24 (2,163) | +12.0, -1,519 | +16.2, -2,237 | A, D |
+| 3 | Week 9, 5-3, title 15% | QB, 23, overall 6 (6,480) + RB, 27 (315) | WR, 23, overall 15 (3,775) + RB, 25 (758) + TE, 22 (770) | +9.9, -1,188 | +0.9, -1,805 | A, D |
+| 4 | Week 9, 6-2, title 26% | RB, 23, overall 12 (4,416) + WR, 22 (535) | RB, 26, overall 22 (2,776) + QB, 28, overall 59 (1,002) | +9.0, -987 | -1.2, -2,564 | A, C |
+| 5 | August, title 22% | QB, 23, overall 42 (1,462) + QB, 24, overall 58 (1,060) | WR, 30 (793) + QB, 45 (668) + RB, 27 (967) | +8.1, -1,312 | -2.3, -3,592 | D |
+| 6 | August, title 24% | RB, 22, overall 14 (3,775) | RB, 28 (1,362) + the partner's only starting QB, 34 (1,536) | +5.8, -1,573 | +8.1, +91 | A, C |
+| 7 | Week 9, 4-4, title 15% | QB, 22, overall 17 (3,432) | RB, 28, overall 76 (747) + QB, 24, overall 30, doubtful (1,911) | +8.5, -1,201 | -4.0, -7,239 | A |
+| 8 | August, title 22%, more value | own first of 2025 (598) | backup QB, 25 (267) + a late second (302) | +100, first on the list | -265 | E |
+| 9 | Week 9, 5-3, title 8% | WR, 25, overall 10 (4,959) + a first (1,020) | RB, 22, overall 13 (4,182) + the partner's only starting QB, 30 (1,498) + WR, 25 (136) | +6.5, -189 | +13.1, +510 | C |
+| 10 | Week 9, 2-6, title 0% | own firsts of 2027 and 2028 (1,191, 772) | RB, 22, overall 193 (239) + another first of 2027 (1,143) + TE, 25 (265) | +5.3, +3 | -0.9 | F |
+
+Causes, counted in all 3,021 proposals. **A.** A young star leaves far under his price (67 of 1,441 win-now proposals under 87%): right as the last step of a negotiation, wrong as the first offer. One sentence is enough: "Open at the full price." **B.** From week 9 on injured reserve counts as out for the year. REAL: 42% of 83 such players in the top 200 played again in weeks 14 to 17 (`2/reserve.mjs`). Say so beside the trade. **C.** The partner keeps one quarterback or none (row 4). **D.** The third quarterback leaves, mostly uncounted (row 10). **E.** A first for crumbs: do not show a gain under 150 (22 proposals). **F.** A team without a chance pays with its own early first (7 proposals). Style: 76% have five pieces, of real trades only 30% have five or more. At most three would cost 1.5 points: show the smallest version that still works beside it.
+
+**Would I follow it now?** JUDGEMENT: yes, both lists. Last time I refused the value list, now its promise arrived in each of five seasons. I would take the top three, strike out by hand what the table above shows, and open at the full price. No single proposal is a sure thing: in week 9 one win-now trade in five left the team worse off. Not checked: whether real managers say yes, FantasyCalc's own order (mine are expert lists), redraft, the screens, any season after these six.

@@ -54,7 +54,7 @@ export function build(W, { seed = 1, stage = 'august', me = 1, distort = null, c
     ranking: { id: 'x', name: 'my dynasty list', type: 'dynasty', rows: [...dyn].map(([i, k]) => ({ rank: k, name: P[i].name, pos: P[i].pos, team: P[i].team })) }, rankingLookup: new Map([...dyn].map(([i, k]) => [i, { rank: k }])), diagnostic: null, season: { name: 'my season list', type: 'redraft', uploadedAt: now, diagnostic: null, ...own }, weekly: null, consensus: market(dyn), crowd };
   app.draft = app.drafts[0]; app.myRoster = rosters.find((x) => x.roster_id === me);
   const posNow = posRank({ QB: list.QB, RB: list.RB, WR: list.WR, TE: list.TE }), value = (k) => { const m = at(k); return (i) => 10000 * (((m.get(i) ?? 400) + 12) / 13) ** -1.333; };
-  return { W, app, P, slots, scored, posNow, posRank: posNow, dyn, value, line, me, stage, week: week || 1, age: (i) => age(P[i], W.dates[today]), rows, rec, ppg };
+  return { W, app, P, slots, scored, posNow, posRank: posNow, dyn, value, line, me, stage, week: week || 1, age: (i) => age(P[i], W.dates[today]), rows, rec, ppg, taste };
 }
 export function desk(B, { me = B.me, sims = 300, ...over } = {}) {
   B.app.myRoster = B.app.rosters.find((x) => x.roster_id === me); const lab = toLab(B.app, params), gate = check(lab), board = createPicks({ params: picks, ...lab.board }), rank = (v) => Math.max(1, Math.min(400, Math.log(10376 / v) / 0.02343)), curve = (v) => (rank(v) + 12) ** -1.333;

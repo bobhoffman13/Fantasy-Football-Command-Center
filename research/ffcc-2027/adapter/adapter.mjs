@@ -477,7 +477,11 @@ function weeklyOf({ app, league, cal, slots, me, universe, owned, positionsOf, n
 
 // ---------------------------------------------------------------- all together
 
-export function toLab(app, { base, pickPrices = null }) {
+// ownListIs: 'opinion' (default) or 'truth'. An own order of players was right for 15% of its distance from the
+// market (d-trades/REPORT.md), so everybody's points come from the market's order for this season, partners are
+// judged by it, and the owner's list goes to the trade desk as an opinion (desk.views). 'truth' is for a list that
+// is itself an average of many experts. Without the market's list the owner's list is all there is.
+export function toLab(app, { base, pickPrices = null, ownListIs = 'opinion' }) {
   const league = labLeague(app),
     slots = startingSlots(league),
     dynasty = league.type === 'dynasty';
@@ -497,6 +501,12 @@ export function toLab(app, { base, pickPrices = null }) {
   c.positionsOf = positionReader(app.players, startable);
   c.list = pickList(app, dynasty);
   Object.assign(c, positionRanks(c));
+  // The owner's list and its ranks stay as an opinion; the market's order takes their place.
+  const own = c.list.source === 'season' && app.crowd?.size && ownListIs === 'opinion' ? { list: c.list, ranks: c.ranks, count: c.count } : null;
+  if (own) {
+    c.list = { source: 'crowd', name: 'FantasyCalc, this season', crowd: app.crowd };
+    Object.assign(c, positionRanks(c));
+  }
   c.scored = scoredSoFar(c);
   c.prices = pricesOf(c);
   c.teams = teamsOf(c);
@@ -515,12 +525,16 @@ export function toLab(app, { base, pickPrices = null }) {
     );
   };
   const ids = new Set(c.owned),
-    known = [c.ranks, c.prices?.rank, app.weekly?.byPlayerId].flatMap((m) => [...(m?.keys() || [])]);
+    known = [c.ranks, own?.ranks, c.prices?.rank, app.weekly?.byPlayerId].flatMap((m) => [...(m?.keys() || [])]);
   const streamed = Object.keys(app.players || {}).filter((id) =>
     c.positionsOf(id).some((p) => p === 'K' || p === 'DEF'),
   );
   for (const id of [...known, ...streamed]) if (isFree(String(id))) ids.add(String(id));
   const players = [...ids].map(playerMaker(c));
+  c.own = own;
+  c.opinion = own
+    ? Object.fromEntries([...ids].map(playerMaker({ ...c, ...own })).filter((p) => p.posRank).map((p) => [p.id, p.ppg]))
+    : null;
   c.universe = { season: league.season, players, byId: new Map(players.map((p) => [p.id, p])) };
 
   const byRoster = new Map(c.teams.map((t) => [t.rosterId, t])),
@@ -581,12 +595,13 @@ function boardTeams({ teams, cal, list }) {
   }));
 }
 
-const deskOptions = ({ me, cal, draft, prices, dynasty }) => ({
+const deskOptions = ({ me, cal, draft, prices, dynasty, opinion }) => ({
   me: me?.rosterId,
   week: cal.week,
   inSeason: cal.inSeason,
   draftDone: draft.done,
   ...(prices && dynasty ? { list: prices.list } : {}),
+  ...(opinion ? { views: { points: opinion } } : {}),
 });
 
 // ---------------------------------------------------------------- facts: what is there and what is not. gate.mjs judges

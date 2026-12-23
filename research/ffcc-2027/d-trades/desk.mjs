@@ -19,7 +19,9 @@ export const PARAMS = {
   arrives: { value: 0.87, label: 'REAL', source: 'share of a corrected weekly line-up gain that arrived on real players, best of 1,000 and more trades (curse_real_points.json)' },
   lasting: { value: MARKET.lasting?.[0] ?? 0.47, label: 'REAL', interval: [0.29, 0.61], source: 'share of a price gap between two sides that is left 12 months later, the drift of the whole market included: 15,698 accepted trades (r-real-leagues/markets/results/shrinkage.json; one source with b-valuation MARKET.lasting). 0.34 [0.11, 0.52] after 24 months, 0.36 to 0.46 when only players change hands. Checked with the age and pick part in place: results/lasting_check.json' },
   direction: { value: { cuts: [-0.2, 0.2, 1], often: [0.6, 0.85, 1.35, 1.8] }, label: 'REAL', source: 'line-up points flowing to the team with the better record: how often real trades fall into each band compared with value-matched fakes (real_accept_auc.json)' },
-  minPoints: { value: 0.5, label: 'ASSUMED', source: 'smallest weekly line-up gain worth a message' },
+  minPoints: { value: 2, label: 'REAL', source: 'smallest promised weekly line-up gain that is shown. On real players 44 to 50% of the trades that promised less made the line-up worse, 35 to 39% of those that promised 2 to 4, 14 to 22% above 4 (review/2-football.md, finding 5)' },
+  partnerPoints: { value: 0.5, label: 'ASSUMED', source: 'weekly line-up gain that counts as a reason for the partner to say yes' },
+  quarterbacks: { value: { never: 2, warn: 3, starting: 26 }, label: 'REAL', source: 'Superflex: no proposal leaves you with fewer starting quarterbacks (the 26 best) than `never`, and one that leaves fewer than `warn` says so. 40 proposals on real players that left fewer than two promised 4.3 points a week, 1.4 arrived and 42% went wrong (review/2-football.md, finding 6). never: 0 switches the rule off' },
   minLater: { value: 0.1, label: 'ASSUMED', source: 'smallest gain in next-year value worth a message, as a share of the bigger side. In 80% of accepted real trades one side gains that much' },
   spend: { value: { contend: 0.06, middle: 0.02, build: 0 }, label: 'ASSUMED', source: 'owner decision: share of the roster\'s next-year value one trade may cost to win now, counted in value that is really gone a year later' },
   perPoint: { value: { contend: 560, middle: 320, build: 170 }, label: 'ASSUMED', source: 'owner decision: what a weekly point is worth in next-year value (best player about 10,400), counted in value that is really gone a year later. It is the most a team pays for a point and the least it takes for one, for you and for the partner. The numbers are the quartiles of what buyers of points gave up in accepted trades, REAL: 167, 316, 556 (lasting_check.json): a contender pays no more than three of four buyers did, a rebuilder takes no less than three of four sellers got. Until December 22: 1500, 750, 250 in paper value' },
@@ -126,6 +128,8 @@ export function createTradeDesk(L, opts = {}) {
   // Prices on another scale: the limit per point keeps its share of all the value in the league.
   if (dynasty && (LIST || opts.realPrice)) { let a = 0, b = 0; if (LIST) for (const r of LIST.values()) { if (r <= 400) { a += atRank(r); b += rankToValue(r); } } else for (const p of L.universe.players) { const v = p.market?.[fmt]; if (v > 0) { a += opts.realPrice(v, p); b += v; } } if (b > 0) P.perPoint = { ...P.perPoint, value: Object.fromEntries(Object.entries(P.perPoint.value).map(([k, x]) => [k, x * a / b])), source: `${P.perPoint.source}; times ${(a / b).toFixed(2)} for the scale of these prices` }; }
   const swap = (u, f) => { const players = u.players.map(f); return { ...u, players, byId: new Map(players.map((p) => [p.id, p])) }; }, own = views?.points, left = Math.max(1, (Number(league.settings?.playoff_week_start) || 15) + 2 - week);
+  // A point counts only in the weeks that are left, so late in the season a team in the middle pays less for one. A contender keeps the limit: the play-offs are still ahead.
+  const season = left / ((Number(league.settings?.playoff_week_start) || 15) + 1); if (dynasty && inSeason && season < 1) for (const k of ['perPoint', 'spend']) P[k] = { ...P[k], value: { ...P[k].value, middle: P[k].value.middle * season }, source: `${P[k].source}; middle: times ${season.toFixed(2)}, the share of the season that is left` };
   const listed = LIST ? swap(L.universe, (p) => ({ ...p, market: { ...p.market, [fmt]: rankToValue(LIST.get(p.id) ?? unlisted) } })) : L.universe;
   // Everybody knows who is injured: he misses the weeks he is out. Private projections change only the owner's view, and only by the trusted share:
   // one share for how high he sees a whole position, a smaller one for how he orders the players inside it.
@@ -152,11 +156,14 @@ export function createTradeDesk(L, opts = {}) {
     const rp = opts.realPrice ?? opts.market?.curve, v = opts.realPrice ? e.market.value : p ? p.market?.[fmt] : pickValue?.(asset)?.price, bend = rp && v > 0 ? Math.log(rp(v * 1.05, p) / rp(v, p)) / Math.log(1.05) : 1; // a flatter price curve also makes experts' differences smaller
     store.set(k, w = { asset, key: k, pick: isPick(a), player: p, price, spread: rp && v > 0 ? price * bend * priceSpread(v) / v : priceSpread(price), engine: e }); return w;
   }
+  // The growth of a pick is measured on the scale its price is on. The curve of real trades is far flatter at the end than the consensus scale: there a fourth that moves up
+  // some places gains a little, not five times its price (review/2-football.md, finding 1).
+  const onScale = LIST ? (v) => atRank(valueToRank(v)) : opts.realPrice ? (v) => opts.realPrice(v) : (v) => v;
   function worth(a) {
     const w = raw(a); if (w.later !== undefined) return w;
     if (dynasty && !keep) { const q = teams.flatMap((t) => t.players).map(raw); keep = sum(q, (x) => x.engine.longTerm.price12) / Math.max(1, sum(q, (x) => x.engine.market.value)) || 1; }
     // Next-year value of what a team OWNS: the average drift of the whole market, tilted by the engine's opinion (age curve, pick history) only as far as it is trusted.
-    const T = V('trust'), own = views?.value?.[w.key], m = w.engine.market.value, tilt = m > 0 && dynasty ? Math.max(-1, (w.pick ? T.picks : T.age) * (w.engine.longTerm.price12 / m / keep - 1)) : 0, mineToo = own > 0 && w.price > 0 ? (own / w.price) ** T.value - 1 : 0;
+    const T = V('trust'), own = views?.value?.[w.key], m = w.engine.market.value, tilt = m > 0 && dynasty ? Math.max(-1, w.pick ? T.picks * (onScale(w.engine.longTerm.price12) / onScale(m) / keep - 1) : T.age * (w.engine.longTerm.price12 / m / keep - 1)) : 0, mineToo = own > 0 && w.price > 0 ? (own / w.price) ** T.value - 1 : 0;
     w.later = dynasty ? w.price * keep * (1 + tilt) : 0; w.laterMine = w.later * (1 + mineToo);
     // gap: what an asset adds to the DIFFERENCE between two sides of a trade. The price part shrinks to `lasting` (measured with the drift in it), the opinions stay whole.
     w.gap = dynasty ? w.price * (V('lasting') + keep * tilt) : 0; w.gapMine = w.gap + w.later * mineToo; return w;
@@ -229,7 +236,7 @@ export function createTradeDesk(L, opts = {}) {
   // levelOf is the arithmetic (bits: which reasons apply), used for every quick candidate; plausibility adds the words. A partner has to pass the same
   // test as the owner: more points now without spending too much of his future, or more future without losing more points than his season allows.
   // star: 1 = he gets the best piece for several of his, -1 = he gives the best piece for several others. cut: price of whom he has to drop.
-  const LIM = { fair: Math.log(V('fairRatio')), max: Math.log(V('maxRatio')), need: V('minPoints'), later: V('minLater') / 2, spend: V('spend'), give: V('giveUp'), rate: V('perPoint') }, count = (m) => { let c = 0; for (; m; m &= m - 1) c++; return c; };
+  const LIM = { fair: Math.log(V('fairRatio')), max: Math.log(V('maxRatio')), need: V('partnerPoints'), later: V('minLater') / 2, spend: V('spend'), give: V('giveUp'), rate: V('perPoint') }, count = (m) => { let c = 0; for (; m; m &= m - 1) c++; return c; };
   function levelOf(edge, now, later, size, mode, star, cut, total) {
     let p = 0, m = 0;
     if (edge >= 0.02) p |= 1; else if (edge >= -LIM.fair) p |= 2; else m |= 1;
@@ -245,13 +252,19 @@ export function createTradeDesk(L, opts = {}) {
     const minus = pick([['price', `give ${times} times what they get at market price${pack}`], ['need', `their line-up loses ${(-now).toFixed(1)} points a week`], ['star', 'they give up the best player in the deal for several smaller pieces'], ['cut', 'they have to cut somebody useful']], bits >> 8);
     return { level: bits & 3, words: WORDS[bits & 3], plus, minus };
   }
+  // Superflex: starting quarterbacks of the owner before and after a trade.
+  const QB = V('quarterbacks'), passers = new Set(slots.filter((s) => (SLOT_ELIGIBILITY[s] || [s]).includes('QB')).length < 2 ? [] : base.players.filter((p) => p.pos === 'QB').sort((x, y) => (y.pActive ?? 1) * y.ppg - (x.pActive ?? 1) * x.ppg).slice(0, QB.starting).map((p) => p.id));
+  function passersLeft(trade) { const s = passers.size ? sidesOf(trade).get(me) : null; if (!s) return null; const n = (ids) => ids.reduce((c, id) => c + (passers.has(id) ? 1 : 0), 0), was = n(playable(team.get(me))), now = n(mine.rosterAfter(me, { add: onlyPlayers(s.gets), drop: onlyPlayers(s.gives) }).ids); return now < was ? now : null; } // null: not fewer than before
   function judge(trade, goal, opt = { method: 'linear' }) { // exact evaluation plus verdict; null when it is not worth showing
+    const qb = passersLeft(trade); if (qb !== null && qb < QB.never) return null;
     const e = evaluate(trade, opt), gain = ownerGain(e[me], goal); if (gain === null || priceEdge(e[me]) < -Math.log(V('maxRatio'))) return null;
     const others = Object.values(e).filter((x) => x.rosterId !== me).map((x) => ({ rosterId: x.rosterId, ...plausibility(x) })), level = Math.min(...others.map((x) => x.level));
-    return level > 0 ? { goal, gain, level, sides: e, others, direction: direction(e) } : null;
+    return level > 0 ? { goal, gain, level, sides: e, others, direction: direction(e), warnings: qb !== null && qb < QB.warn ? [{ code: 'quarterbacks', text: `You would have only ${qb} starting quarterback${qb === 1 ? '' : 's'} left.` }] : [] } : null;
   }
 
-  return { L, me, params: P, engine: mine, consensus: engine, worth, profile, problems, evaluate, rivals, plausibility, priceEdge, starCost: (pieces) => (pieces > 1 ? -Math.log(SP[Math.min(3, pieces)] ?? 1) : 0), starShare: SP, pace, direction, ownerGain, judge, levelOf, pointsOf, WORDS, assetsOf, playable, team, who, owner, slots, limit, dynasty, week, inSeason, draftDone, opts, holes, ranks: LIST, view: (id) => adapted.byId.get(id) }; // view: a player as the owner sees him after shrinking
+  // opts.untouchable: players and picks nobody should be asked for or offered, the owner's own and those of partners who never sell.
+  const fixed = new Set((opts.untouchable ?? []).map(keyOf)), offerable = (t) => (fixed.size ? assetsOf(t).filter((a) => !fixed.has(keyOf(a))) : assetsOf(t));
+  return { L, me, offerable, params: P, engine: mine, consensus: engine, worth, profile, problems, evaluate, rivals, plausibility, priceEdge, starCost: (pieces) => (pieces > 1 ? -Math.log(SP[Math.min(3, pieces)] ?? 1) : 0), starShare: SP, pace, direction, ownerGain, judge, levelOf, pointsOf, WORDS, assetsOf, playable, team, who, owner, slots, limit, dynasty, week, inSeason, draftDone, opts, holes, ranks: LIST, view: (id) => adapted.byId.get(id) }; // view: a player as the owner sees him after shrinking
 }
 
 // Prices as managers of real dynasty leagues paid them (workstream R1, REAL: m = r-real-leagues/markets/results/market_params.json). On this curve packages add up,

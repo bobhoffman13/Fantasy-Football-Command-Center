@@ -127,13 +127,13 @@ Time in a real browser (Chromium; the lab machine was busy, so these are upper v
 
 | Milliseconds | Superflex dynasty, desktop speed | Superflex dynasty, 4 times slower | Redraft, desktop speed | Redraft, 4 times slower |
 |---|---|---|---|---|
-| Set up the league | 257 | 931 | 126 | 423 |
-| Find trades with all partners | 815 | 3,180 | 69 | 235 |
-| ... the slowest single partner | 102 | 659 | 25 | 67 |
-| Full check of five proposals (title odds) | 107 | 434 | 0 | 1 |
-| One negotiation sheet | 7 | 17 | - | - |
-| Answer to an offer, slowest of 20 | - | - | - | - |
-| Three-team trades | 68 | 188 | 42 | 215 |
+| Set up the league | 223 | 1,012 | 88 | 318 |
+| Find trades with all partners | 705 | 3,023 | 57 | 237 |
+| ... the slowest single partner | 96 | 387 | 18 | 76 |
+| Full check of five proposals (title odds) | 101 | 456 | 0 | 0 |
+| One negotiation sheet | 8 | 33 | - | - |
+| Answer to an offer, slowest of 20 | 13 | 61 | - | - |
+| Three-team trades | 52 | 199 | 34 | 130 |
 
 Memory: 15 MB in the browser. Searching sequences takes a few seconds in Node, so run it only when asked. Search one partner at a time in the app, so the screen never freezes for the whole search.
 
@@ -314,6 +314,7 @@ The remedy is not a cleverer score. Do not send redraft proposals without your o
   The fair target is about even at market price and still gives both sides a reason. The walk-away point is the last package that still keeps your goal, your spending limit and beats your next best deal. No fixed percentages.
   SYNTHETIC: 91% of 68 proposals had room to negotiate. In the typical one they get 17% less than they give at market price in the opening offer, 3% less at the target, and 18% more at the walk-away point. Single experts differ by about 22% on such a package, so the opening is low but not absurd.
 - **Two lines for the phone** (`describeShort`): what you give and get, the gain that usually arrives, the price, what the other side gets, and how many notes wait behind a tap. 46 words instead of 176 (median of 206 proposals, SYNTHETIC leagues).
+- **One player in mind** (`findTrades(D, { must: [key] })`): "what would he cost me?" and "who pays for him?". Same rules, same checks; the ordinary search gives exactly the same proposals as before.
 - **An offer comes in** (`answer.mjs`). Four answers. *Take it*: it reaches your goal at about the full price. *Worth it, but not yet*: it reaches your goal, but you would give clearly more than you get, so ask for a better version first and keep the offer as your last word.
   *Not like this*: a version one or two pieces away reaches your goal and still gives them a reason. *Say no*: there is no such version.
   They send what suits them, so only 60 of 100 promised next-year points count. A rebuilding team that is paid 1.1 times the price or more does not count this season's points.

@@ -144,7 +144,7 @@ Wins are per league and season of 14 games.
 ## From the app to the engines (`adapter/`)
 | Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
 |---|---|---|---|---|---|---|
-| The engines can work on what the app already knows | Rankings, rosters and prices of the app turned into the engines' input; 72 tests | EXECUTED on invented leagues in Sleeper's form | Yes, with a gate that names what is missing and refuses. Eight faults of the engines found this way, all corrected | No real answer from Sleeper was tried here | Medium | `adapter/try.mjs`: ten proposals and the numbers to compare, as a text file |
+| The engines can work on what the app already knows | Rankings, rosters and prices of the app turned into the engines' input; 73 tests | EXECUTED on invented leagues in Sleeper's form | Yes, with a gate that names what is missing and refuses. Eight faults of the engines found this way, all corrected | No real answer from Sleeper was tried here | Medium | `adapter/try.mjs`: ten proposals and the numbers to compare, as a text file |
 | Ranks are good enough to judge a trade | Dated August ranks against points scored, six seasons | REAL, tested | Right side in 53/57/68/86% of trades at a gap under 1, 1 to 2, 2 to 4, over 4 points a week. A points forecast is no better | August trades | High | **Do not call gains under 2 points a week better or worse** |
 | The title chance shown is honest | Chance in August against the season's result | REAL points | Correlation 0.39 | | Medium | Words, no decimals |
 

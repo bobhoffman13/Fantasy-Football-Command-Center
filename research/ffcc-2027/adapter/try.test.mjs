@@ -114,6 +114,37 @@ test('an offer in words gets an answer', async () => {
   await assert.rejects(ask(`2029 1st for ${name(mine)}`), /Name at least one player they send/);
 });
 
+test('one player wanted, one for sale, one partner, one never offered', async () => {
+  const app = world.app,
+    file = JSON.parse(readFileSync(join(home, 'ffcc-try', 'players.json'), 'utf8')),
+    name = (id) => file[id].full_name,
+    seen = Object.values(app.rosters.flatMap((r) => r.players).reduce((m, id) => ({ ...m, [name(id)]: [...(m[name(id)] || []), id] }), {})).filter((l) => l.length === 1).flat(),
+    dear = (r) => r.players.filter((id) => app.consensus.has(id) && seen.includes(id)).sort((a, b) => app.consensus.get(b).value - app.consensus.get(a).value),
+    ask = async (...argv) => (await quiet(['me', '--league', 'old oaks', ...argv]))[0],
+    deals = (f) => [...f.text.matchAll(/^### \d+\. Give (.*), get (.*) \((.*)\)\.$/gm)].map((m) => ({ give: m[1], get: m[2], team: m[3] }));
+  const him = name(dear(app.rosters[1])[2]),
+    want = await ask('--want', him);
+  assert.match(want.file, /oldoaks-want\.md$/);
+  assert.match(want.text, new RegExp(`What would ${him} cost you\\? (On price alone about|Nothing of yours)`));
+  assert.ok(deals(want).every((d) => d.get.includes(him)));
+  for (const part of want.text.split(/^## /m).slice(1, 3)) {
+    const price = [...part.matchAll(/You (get|give) ([\d.]+) times the price/g)].map((m) => (m[1] === 'get' ? Number(m[2]) : 1 / Number(m[2])));
+    assert.ok(price.every((x, i) => !i || x <= price[i - 1] + 0.02), `cheapest first: ${price}`);
+  }
+  const plainRun = await ask(),
+    mine = deals(plainRun)[0].give.split(' + ')[0].replace(/ \([A-Z/]+\)$/, ''), team = deals(plainRun)[0].team,
+    sell = await ask('--sell', mine.replace(/^your /, ''));
+  assert.ok(deals(sell).length, 'he was in a proposal, so somebody pays for him');
+  assert.ok(deals(sell).every((d) => d.give.includes(mine)));
+  const with_ = await ask('--with', team);
+  assert.ok(deals(with_).length && deals(with_).every((d) => d.team === team));
+  const keep = await ask('--keep', mine.replace(/^your /, ''));
+  assert.ok(deals(keep).length && deals(keep).every((d) => !d.give.includes(mine)));
+  assert.match(keep.text, /Look here first/, 'still the full list');
+  await assert.rejects(ask('--want', mine.replace(/^your /, '')), /Nobody called|Say from whom/);
+  await assert.rejects(ask('--with', 'no such team'), /No team is called/);
+});
+
 test('nothing is written into a git repository, and mistakes are named', async () => {
   const here = new URL('.', import.meta.url).pathname,
     before_ = readdirSync(here).length;

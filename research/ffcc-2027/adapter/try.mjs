@@ -5,6 +5,10 @@
 //     --list my-dynasty.csv         your own order; it counts as an opinion (15%), the market's order for the rest
 //     --season-list my-2027.csv     your order for this season, once there is one
 //     --offer "Jon Doe + 2028 1st for Max Roe"   answers an offer: what they send for what they want from you
+//     --want "Max Roe"              what would he cost me? Up to five offers for him
+//     --sell "Jon Doe"              who pays for him? Up to five offers with him
+//     --with "part of a team name"  only ideas with this team
+//     --keep "Jon Doe, 2028 1st"    never offer these
 //     --out folder                  where the files go, otherwise ffcc-try in your home folder
 //
 // Read-only: it asks Sleeper's public API and FantasyCalc, needs no key and tells them nothing but your Sleeper name.
@@ -179,25 +183,30 @@ function proposalText(D, p, i) {
 }
 
 /** One league as text, and how many proposals it holds. */
-function report(app, { offer } = {}) {
+function report(app, o = {}) {
   const lab = toLab(app, params),
     gate = check(lab),
     head = [`# ${app.league.name}, ${app.league.season}`, ''];
   if (!gate.answers.trades.ok) return { proposals: 0, text: [...head, ...gate.answers.trades.why, ''].join('\n') };
   const dynasty = lab.league.type === 'dynasty',
     board = createPicks({ params: picks, ...lab.board }),
-    D = deskFor(lab, { ...lab.desk, sims: 1000, ...(dynasty ? { pickValue: board.pickValue } : {}) });
+    desk = (more) => deskFor(lab, { ...lab.desk, ...more, sims: 1000, ...(dynasty ? { pickValue: board.pickValue } : {}) });
+  const D = o.keep ? desk({ untouchable: mineOf(desk(), o.keep) }) : desk();
   const list = (title, l) => (l.length ? [title, ...l.map((x) => `- ${x}`), ''] : []),
     about = [...list('What it had to work out itself:', gate.derived), ...list('Be careful:', gate.careful)];
-  if (offer) {
-    const trade = readOffer(D, offer),
+  if (o.offer) {
+    const trade = readOffer(D, o.offer),
       a = answer(D, trade),
       s = T.sidesOf(trade).get(D.me),
       say = (l) => l.map((x) => T.label(D, x)).join(' + ');
     const text = [`They send ${say(s.gets)} for ${say(s.gives)}.`, '', ...describeAnswer(D, a), ''];
     return { proposals: 0, answer: a.say, text: [...head, ...text, ...about].join('\n') };
   }
-  const all = T.findTrades(D, { show: 2 * EACH }),
+
+  const ask = question(D, o),
+    price = (p) => D.priceEdge(p.sides[D.me]),
+    found = T.findTrades(D, { show: (o.want ? 4 : 2) * EACH, ...ask?.search }),
+    all = o.want ? found.sort((a, b) => price(b) - price(a)) : found, // "what would he cost me": the cheapest first
     now = all.filter((x) => x.goal === 'now').slice(0, EACH),
     later = all.filter((x) => x.goal === 'later').slice(0, EACH),
     chosen = T.refine(D, [...now, ...later]);
@@ -205,27 +214,72 @@ function report(app, { offer } = {}) {
     const l = chosen.filter((x) => x.goal === goal);
     return [`## ${title}`, '', ...(l.length ? l.flatMap((p, i) => proposalText(D, p, from + i)) : ['Nothing that is worth sending.', ''])];
   };
+  const intro = ask
+    ? [`${ask.title} ${many(chosen.length, 'idea')}.`, 'Every one reaches a goal of yours and gives them a reason. Nobody knows whether they say yes.']
+    : [
+        `${many(chosen.length, 'proposal')}. Mark each one: would you send it? If fewer than five of ten get a yes, do not build the page.`,
+        'Nobody knows whether they say yes. The gain is what the engine expects if they do.',
+      ];
   return {
     proposals: chosen.length,
     text: [
       ...head,
-      `${many(chosen.length, 'proposal')}. Mark each one: would you send it? If fewer than five of ten get a yes, do not build the page.`,
-      'Nobody knows whether they say yes. The gain is what the engine expects if they do.',
+      ...intro,
       '',
       ...part('To win now', 'now', 1),
       ...(dynasty ? part('For next year', 'later', now.length + 1) : []),
-      '## Look here first',
-      '',
-      'Compare this with Sleeper. If something is wrong, forget the proposals and say what.',
-      '',
-      ...lookFirst(lab, D),
-      '',
+      ...(ask ? [] : ['## Look here first', '', 'Compare this with Sleeper. If something is wrong, forget the proposals and say what.', '', ...lookFirst(lab, D), '']),
       ...about,
     ].join('\n'),
   };
 }
 
-// ---------------------------------------------------------------- an offer in words
+/** "What would he cost me?", "Who pays for him?", "What could I do with them?" */
+function question(D, { want, sell, with: team }) {
+  const { player, pick, isPick, holderOf } = names(D);
+  const search = { must: [], variants: 1, repeat: 3 };
+  let title = '';
+  if (team) {
+    const l = D.L.teams.filter((t) => t.rosterId !== D.me && plain(t.name).includes(plain(team)));
+    if (l.length !== 1) throw new Unclear(l.length ? `"${team}" fits several teams: ${l.map((t) => t.name).join(', ')}.` : `No team is called "${team}".`);
+    search.partners = [l[0].rosterId];
+    title = `With ${l[0].name}:`;
+  }
+  if (sell) {
+    search.must.push(...mineOf(D, sell));
+    search.repeat = 2 * EACH;
+    title = `Who pays for ${sell}?`;
+  }
+  if (want) {
+    if (isPick(want)) {
+      if (!search.partners) throw new Unclear('Say from whom you want the pick: --with "team".');
+      search.must.push(pick(want, search.partners[0]));
+    } else {
+      const x = player(want, D.L.teams.filter((t) => t.rosterId !== D.me).map((t) => t.rosterId));
+      search.must.push(x);
+      search.partners = [holderOf(x)];
+    }
+    Object.assign(search, { variants: 2 * EACH, repeat: 2 }); // several ways to pay for the same player
+    title = `What would ${want} cost you? ${onPriceAlone(D, search.must.at(-1))} Cheapest first:`;
+  }
+  return title ? { title, search } : null;
+}
+
+/** What else of yours has the same price: one piece and one pair, whether or not the deal helps you. */
+function onPriceAlone(D, wanted) {
+  const price = (a) => D.worth(a).price,
+    mine = D.offerable(D.team.get(D.me)).filter((a) => price(a) > 0),
+    off = (l) => Math.abs(Math.log(sum(l, price) / price(wanted))),
+    close = (sets) => sets.sort((a, b) => off(a) - off(b)).filter((l) => off(l) < 0.15)[0];
+  const one = close(mine.map((a) => [a])),
+    two = close(mine.flatMap((a, i) => mine.slice(i + 1).map((b) => [a, b])).filter((l) => !one || !l.includes(one[0])));
+  const l = [one, two].filter(Boolean).map((x) => x.map((a) => T.label(D, a)).join(' + '));
+  return l.length ? `On price alone about ${l.join(', or ')}.` : 'Nothing of yours has that price, not even two pieces together.';
+}
+
+// ---------------------------------------------------------------- players, picks and offers in words
+
+class Unclear extends Error {}
 
 const plain = (s) =>
   String(s)
@@ -234,39 +288,55 @@ const plain = (s) =>
     .replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '')
     .replace(/[^a-z0-9]/g, '');
 
-/** "Jon Doe + 2028 1st for Max Roe": first what they send, then what they want from you. */
-export function readOffer(D, text) {
-  const [theirs, mine, ...rest] = String(text).split(/\s+for\s+/i);
-  if (!mine || rest.length) throw new Error('Write an offer like this: "Jon Doe + 2028 1st for Max Roe".');
-  const parts = (s) => s.split(/\s*\+\s*/).filter(Boolean),
-    all = D.L.teams.flatMap((t) => t.players.map((id) => ({ id, team: t.rosterId, name: D.who(id).name })));
-  const player = (word, among) => {
-    const full = among.filter((x) => plain(x.name) === plain(word)),
+/** Finds players and picks by the words somebody types. */
+function names(D) {
+  const teamOf = new Map(D.L.teams.flatMap((t) => t.players.map((id) => [id, t.rosterId]))),
+    pickIn = (word) => word.match(/(20\d\d)\D+([1-9])(?:st|nd|rd|th)?/i);
+  const player = (word, teams) => {
+    const among = [...teamOf].filter(([, team]) => teams.includes(team)).map(([id]) => ({ id, name: D.who(id).name })),
+      full = among.filter((x) => plain(x.name) === plain(word)),
       last = among.filter((x) => plain(x.name.split(' ').slice(1).join(' ')) === plain(word)),
       l = full.length ? full : last;
-    if (l.length !== 1) throw new Error(l.length ? `"${word}" is not clear: ${l.map((x) => x.name).join(', ')}.` : `Nobody called "${word}" is on that roster.`);
-    return l[0];
+    const where = teams.length > 1 ? 'any of these rosters' : 'that roster';
+    if (l.length !== 1) throw new Unclear(l.length ? `"${word}" is not clear: ${l.map((x) => x.name).join(', ')}.` : `Nobody called "${word}" is on ${where}.`);
+    return l[0].id;
   };
-  const pickOf = (word) => word.match(/(20\d\d)\D+([1-9])(?:st|nd|rd|th)?/i);
   const pick = (word, holder) => {
-    const [, season, round] = pickOf(word),
+    const [, season, round] = pickIn(word),
       l = D.team.get(holder).picks.filter((p) => p.season === Number(season) && p.round === Number(round)),
       named = l.filter((p) => plain(word).includes(plain(D.team.get(p.origRosterId).name))),
       own = l.filter((p) => p.origRosterId === holder);
     const [hit] = named.length ? named : own.length ? own : l;
-    if (!hit) throw new Error(`${D.team.get(holder).name} has no ${season} pick of round ${round}.`);
+    if (!hit) throw new Unclear(`${D.team.get(holder).name} has no ${season} pick of round ${round}.`);
     return hit;
   };
-  const men = parts(theirs).filter((w) => !pickOf(w)),
-    partner = men.length ? player(men[0], all.filter((x) => x.team !== D.me)).team : null;
-  if (!partner) throw new Error('Name at least one player they send, or it is not clear who sends the offer.');
-  const side = (s, holder) => parts(s).map((w) => (pickOf(w) ? pick(w, holder) : player(w, all.filter((x) => x.team === holder)).id));
+  const isPick = (word) => Boolean(pickIn(word));
+  return { player, pick, isPick, holderOf: (id) => teamOf.get(id), any: (word, holder) => (isPick(word) ? pick(word, holder) : player(word, [holder])) };
+}
+
+/** "Jon Doe, 2028 1st" from the owner's own roster. */
+const mineOf = (D, text) =>
+  String(text)
+    .split(/\s*[,+]\s*/)
+    .filter(Boolean)
+    .map((w) => names(D).any(w, D.me));
+
+/** "Jon Doe + 2028 1st for Max Roe": first what they send, then what they want from you. */
+export function readOffer(D, text) {
+  const [theirs, mine, ...rest] = String(text).split(/\s+for\s+/i);
+  if (!mine || rest.length) throw new Unclear('Write an offer like this: "Jon Doe + 2028 1st for Max Roe".');
+  const { player, isPick, holderOf, any } = names(D),
+    parts = (s) => s.split(/\s*\+\s*/).filter(Boolean),
+    man = parts(theirs).find((w) => !isPick(w));
+  if (!man) throw new Unclear('Name at least one player they send, or it is not clear who sends the offer.');
+  const partner = holderOf(player(man, D.L.teams.filter((t) => t.rosterId !== D.me).map((t) => t.rosterId)));
+  const side = (s, holder) => parts(s).map((w) => any(w, holder));
   return T.twoTeam(D.me, partner, side(mine, D.me), side(theirs, partner));
 }
 
 // ---------------------------------------------------------------- from the command line
 
-const KNOWN = ['league', 'list', 'season-list', 'offer', 'out'];
+const KNOWN = ['league', 'list', 'season-list', 'offer', 'want', 'sell', 'with', 'keep', 'out'];
 function options(argv) {
   const o = {};
   for (let i = 0; i < argv.length; i++) {
@@ -303,15 +373,25 @@ export async function run(argv, { env = process.env, log = console.log, home = h
       list: o.list && ownList(o.list, 'dynasty', players),
       seasonList: o['season-list'] && ownList(o['season-list'], 'redraft', players),
     };
-  const files = [];
+  const files = [],
+    asked = ['offer', 'want', 'sell', 'with'].find((k) => o[k]),
+    not = [];
   for (const league of wanted) {
-    const app = await load(get, league, { userId: user.user_id, state, players, ...lists }),
-      r = report(app, o),
-      file = join(out, `${plain(league.name) || league.league_id}${o.offer ? '-offer' : ''}.md`);
+    const app = await load(get, league, { userId: user.user_id, state, players, ...lists });
+    let r;
+    try {
+      r = report(app, o);
+    } catch (e) {
+      if (!(e instanceof Unclear)) throw e;
+      not.push(`${league.name}: ${e.message}`); // a question often fits only one of the leagues
+      continue;
+    }
+    const file = join(out, `${plain(league.name) || league.league_id}${asked ? `-${asked}` : ''}.md`);
     writeFileSync(file, r.text);
     files.push({ file, league: league.name, ...r });
-    log(`${league.name}: ${o.offer ? 'answered' : many(r.proposals, 'proposal')}, ${file}`);
+    log(`${league.name}: ${o.offer ? 'answered' : many(r.proposals, asked ? 'idea' : 'proposal')}, ${file}`);
   }
+  if (!files.length) throw new Error(not.join('\n'));
   return files;
 }
 

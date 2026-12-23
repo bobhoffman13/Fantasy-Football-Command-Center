@@ -5,7 +5,7 @@ The app now has a tested way into every engine. Ranks are enough for most answer
 REAL = measured on real data. SYNTHETIC = invented leagues. ASSUMED = my guess.
 
 ## What it does, and how to call it
-`toLab()` takes the app's objects as they are and returns the input of all engines. `check()` says which of eight questions may be answered, and why not. Nine invented leagues in Sleeper's shape run through everything (SYNTHETIC): Superflex with tight-end premium, 1QB, redraft, median games, 8 to 14 teams, preseason to week 9, empty slots, injured reserve, taxi. 72 tests pass, also with the file readers of the repaired app.
+`toLab()` takes the app's objects as they are and returns the input of all engines. `check()` says which of eight questions may be answered, and why not. Nine invented leagues in Sleeper's shape run through everything (SYNTHETIC): Superflex with tight-end premium, 1QB, redraft, median games, 8 to 14 teams, preseason to week 9, empty slots, injured reserve, taxi. 73 tests pass, also with the file readers of the repaired app.
 
 ```js
 const ctx = await loadLeagueContext(id), own = getProfiles().find((p) => p.type === 'redraft'); // a list for THIS season
@@ -34,7 +34,9 @@ Checked on REAL players of 2026 (rosters SYNTHETIC): eight noisy own lists now p
 ```bash
 node research/ffcc-2027/adapter/try.mjs <Sleeper name> --list my-dynasty.csv              # every dynasty league
 node research/ffcc-2027/adapter/try.mjs <Sleeper name> --offer "Jon Doe + 2028 1st for Max Roe"
+node research/ffcc-2027/adapter/try.mjs <Sleeper name> --want "Max Roe"                  # what would he cost me? cheapest first
 ```
+Also `--sell "Jon Doe"` (who pays for him?), `--with "part of a team name"` (only this partner), `--keep "Jon Doe, 2028 1st"` (never offered). A question that fits only one of the leagues is answered there.
 It reads Sleeper and FantasyCalc (no key, nothing is sent but the name) and writes one text file per league into `ffcc-try` in the home folder: up to ten proposals in two lines each with "Would you send it? yes / no", and
 below them what must be compared with Sleeper first: slots, scoring, own picks, points of the twelve dearest players, every team. It refuses a folder inside a git repository, because the files name rivals.
 **If fewer than five of ten get a yes, do not build the page.** Tried against an invented Sleeper only (`try.test.mjs`), because this lab may not reach the real one. It is also the shortest complete example of how the engines are called.

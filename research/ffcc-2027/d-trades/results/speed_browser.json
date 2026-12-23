@@ -4,40 +4,42 @@
  },
  "out": {
   "dynastySfTep, 1 times slower": {
-   "set up the league": 257,
-   "find trades, all partners": 815,
-   "longest single partner": 102,
-   "full check of five": 107,
-   "one negotiation sheet": 7,
-   "three-team trades": 68,
+   "set up the league": 223,
+   "find trades, all partners": 705,
+   "longest single partner": 96,
+   "full check of five": 101,
+   "one negotiation sheet": 8,
+   "three-team trades": 52,
+   "answer to an offer, slowest of 20": 13,
    "found": 30,
-   "heapMB": 14
+   "heapMB": 12
   },
   "redraftHalf, 1 times slower": {
-   "set up the league": 126,
-   "find trades, all partners": 69,
-   "longest single partner": 25,
+   "set up the league": 88,
+   "find trades, all partners": 57,
+   "longest single partner": 18,
    "full check of five": 0,
-   "three-team trades": 42,
+   "three-team trades": 34,
    "found": 0,
-   "heapMB": 6
+   "heapMB": 8
   },
   "dynastySfTep, 4 times slower": {
-   "set up the league": 931,
-   "find trades, all partners": 3180,
-   "longest single partner": 659,
-   "full check of five": 434,
-   "one negotiation sheet": 17,
-   "three-team trades": 188,
+   "set up the league": 1012,
+   "find trades, all partners": 3023,
+   "longest single partner": 387,
+   "full check of five": 456,
+   "one negotiation sheet": 33,
+   "three-team trades": 199,
+   "answer to an offer, slowest of 20": 61,
    "found": 30,
    "heapMB": 11
   },
   "redraftHalf, 4 times slower": {
-   "set up the league": 423,
-   "find trades, all partners": 235,
-   "longest single partner": 67,
-   "full check of five": 1,
-   "three-team trades": 215,
+   "set up the league": 318,
+   "find trades, all partners": 237,
+   "longest single partner": 76,
+   "full check of five": 0,
+   "three-team trades": 130,
    "found": 0,
    "heapMB": 6
   }

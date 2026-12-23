@@ -12,7 +12,7 @@ R1, R2, E1 and H are other reports of this lab: `r-real-leagues/markets`, `r-rea
    touched it adds +0.64 wins [0.40, 0.88] (six seasons, SYNTHETIC leagues), and still +0.32 [0.14, 0.50] in a league where nobody good is ever left over.
    On top of one good claim every week it adds +0.20 [0.15, 0.26], in the hardest league +0.13 [-0.01, 0.28].
    **If you already make a claim every week, +0.20 is your number.** +0.64 is only for leagues you leave alone.
-2. **Deep dynasty leagues: what is left over is worth nothing.** (REAL, 2020, 912 teams in 76 leagues) One pickup a week among players on none of the twelve rosters: -0.01 wins [-0.08, 0.06];
+2. **Deep dynasty leagues: what is left over is worth little.** Review 7 found +0.08 wins [0.06, 0.11] in six invented seasons without free quarterbacks; the one real season says nothing. (REAL, 2020, 912 teams in 76 leagues) One pickup a week among players on none of the twelve rosters: -0.01 wins [-0.08, 0.06];
    on top of what the managers really did: +0.01 [-0.03, 0.04]. Only players that others also want have value. Winning every claim instead of none would
    add +0.25 [0.06, 0.49]. That is the most that all bidding skill can bring.
 3. **Bids: no clever plan beat one line.** In a week in which a free player would start for you, bid a third of what you have left on the best one, less on two backups. Without such a player bid nothing: after four such bids a fifth of the money is left. An exact plan by dynamic
@@ -238,7 +238,7 @@ leftovers (one season, 76 leagues). Medium: the size of the redraft pickup, bids
 | Legal line-up with locked games and reasons (`bestLineup`, `changes`) | Ready for production integration review | Equal to brute force in 250 random cases with mixed flex slots; names every starter who cannot play |
 | Plan for scratched starters by kickoff (`scratchPlan`) | Ready for production integration review | Looking before every window is worth 0.10 (superflex) and 0.06 wins (1QB) per league and season |
 | Seat for late games (`assignSlots`) | Ready for production integration review | Never worse, worth almost nothing, needs no attention from the owner |
-| Sunday pickup with drop (`pickups`) | Ready for production integration review | Largest gain in redraft leagues (SYNTHETIC leagues, real players); show it quietly in dynasty leagues, where it is worth nothing |
+| Sunday pickup with drop (`pickups`) | Ready for production integration review | Largest gain in redraft leagues (SYNTHETIC leagues, real players), built for Home as `a-audit/combined/pickups.patch`; worth little in dynasty leagues |
 | Bid rule and claim order (`weeklyBids`, `processClaims`) | Promising but requires further validation | As good as any plan on real 2020 bids; shared drops on Sleeper are not documented; save the owner's claims to check it |
 | Defence by betting line, also one week early | Promising but requires further validation | 17 seasons, REAL; the app has no source for betting lines yet |
 | True chance to win a bid | Blocked by data availability | Needs failed claims from the owner's own Sleeper leagues, saved every week |

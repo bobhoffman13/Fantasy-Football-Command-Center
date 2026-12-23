@@ -42,7 +42,7 @@ Seven fresh reviewers who wrote none of the work. Their reports stay as they wer
 | Two pick engines, a used pick worth 3,234 in one and 0 in the other | One rule. Both engines agree within 5%, a used pick is worth nothing | New test |
 | Players with two positions: 0.6 seconds became 15.3 | Cause removed, not only the order sorted. Six such players: 103 seconds, now 1.4 | `engines-check.mjs`, still exact in 250 rosters |
 | In week 17 six teams "can still win" | The simulation refuses to run after the first play-off week | New test |
-| Missing fields change answers without a word | `adapter/check()` names what is missing and refuses, question by question | 72 tests |
+| Missing fields change answers without a word | `adapter/check()` names what is missing and refuses, question by question | 73 tests |
 | Yearly refresh: commands spread over three reports | One page and one command that works on a copy (`shared/params/`) | Run once completely |
 | Dense code, 109 characters a line | **Not changed.** It gets formatted once, when a file is copied into the app | - |
 | 77 hours to build everything in, against "6.5 hours a year" in the architecture report | Overtaken by reviews 6 and 7: 8 hours that are certain, 22 more only after a trade was accepted; care 12.5 hours a year with the PC | Roadmap |
@@ -72,7 +72,7 @@ Seven fresh reviewers who wrote none of the work. Their reports stay as they wer
 | Finding | What happened | Checked by |
 |---|---|---|
 | The summary said 77 hours, the roadmap added up to 92. Five parts with about 30 hours carry every win the lab measured | New roadmap: these five parts first. Everything else is a wish and says so | The reviewer's table of hours and wins |
-| A trade page for 22 hours before anybody has seen whether its proposals are any good | A script writes ten proposals per league as text. No page unless the owner would send five of them | `adapter/try.mjs`, 5 tests, one run against an invented Sleeper |
+| A trade page for 22 hours before anybody has seen whether its proposals are any good | A script writes ten proposals per league as text. No page unless the owner would send five of them | `adapter/try.mjs`, 6 tests, runs against an invented Sleeper |
 | The free player who would start: planned as a new page in September | A line on Home in January, one player a week, from one point on | `review/6/home-pickup.mjs`: the best one named in 100% instead of 1% of the weeks |
 | One proposal has 148 words, one team's list takes 11 minutes to read | Two lines, 46 words; the rest behind a tap; three proposals, not ten | 206 proposals counted |
 | The history job drops every league that is not renewed on the first day, and nobody would notice | Repaired, and one sentence for Home when it stops | 14 tests |

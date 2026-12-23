@@ -58,6 +58,7 @@ All pass (tried on 2026-12-23). From b on 26 of them are marked "todo": known de
 ```bash
 node $LAB/adapter/try.mjs <Sleeper name> --list my-dynasty.csv                       # one file per dynasty league, in ffcc-try in the home folder
 node $LAB/adapter/try.mjs <Sleeper name> --offer "Jon Doe + 2028 1st for Max Roe"    # answers an offer that came in: what they send for what they want
+node $LAB/adapter/try.mjs <Sleeper name> --want "Max Roe"                            # what would he cost? also: --sell "Jon Doe", --with "team", --keep "never, offer, these"
 ```
 It only reads, needs no key and works after the season too: a finished league is taken as it goes into next year. The research could not reach Sleeper, so **this is the first time the engines see a real answer.** First compare "Look here first" with
 Sleeper: slots, scoring, own picks, points of the twelve dearest players, all teams. If something is wrong there, repair that and forget the proposals. The files name rivals and stay outside every repository; the script refuses a folder inside one.

@@ -32,7 +32,8 @@ that show it. **Nothing here is part of the app and nothing here is approved.** 
 | 20 | Instructions for the desktop session | [HANDOFF.md](HANDOFF.md) |
 
 Every capability with its class: [CAPABILITIES.md](CAPABILITIES.md). Every tested idea, including the failures: [LEDGER.md](LEDGER.md).
-Can your own results prove a method works? [n-accountability](n-accountability/REPORT.md). Renewing the measured numbers once a year: [shared/params](shared/params/README.md).
+Can your own results prove a method works? [n-accountability](n-accountability/REPORT.md). The four files with measured numbers: [shared/params](shared/params/README.md).
+**Try it on your own leagues:** `node research/ffcc-2027/adapter/try.mjs <your Sleeper name>` writes trade ideas as text, or answers an offer ([adapter](adapter/REPORT.md)).
 
 ## How to read the numbers
 | Label | Meaning |
@@ -56,8 +57,8 @@ and numba, plus public data that is not stored here: `FFCC_DATA=<dir> bash resea
 ## Asked for, and not or only partly done
 - **Nothing ran against the real Sleeper or on a real iPhone.** Sleeper's address is blocked in this environment. Every league here is invented, or real and years old.
 - **PlayerProfiler's own numbers were never tested.** No dated files exist. The test is ready for the desktop: `j-data/pp_test.py`.
-- **The owner's own rankings were never tested.** It takes dated copies from now on ([n-accountability](n-accountability/REPORT.md)).
-- **No chance that a rival says yes.** Refused offers are not public anywhere. Reasons and levels instead.
+- **The owner's own rankings were never tested.** It would take dated copies from now on and more than four seasons ([n-accountability](n-accountability/REPORT.md)).
+- **No chance that a rival says yes.** Refused offers are not public anywhere. Reasons and levels instead. The whole gain depends on it ([review 7](review/7-does-it-win.md)).
 - **Trades in redraft leagues** were tested in invented leagues only; public data hold none.
 - **Conversation with an AI:** only the check of its sentences was built and tested, and it let 20 of 22 false ones through. For a talk about a decision there is a briefing to copy ([l-architecture](l-architecture/REPORT.md)).
 

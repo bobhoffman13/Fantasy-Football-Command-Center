@@ -32,7 +32,7 @@ const goalOf = (D, rid) => (!D.dynasty || D.profile(rid).mode === 'contend' ? 'n
 const LEAST = 0.004; // assets below this share of the most expensive one are ignored (they cannot move a deal)
 
 // Assets team g could send to team r: a few from each of five points of view, so that one criterion cannot crowd out the rest.
-export function shortlist(D, g, r, goalG, goalR, size) {
+export function shortlist(D, g, r, goalG, goalR, size, must = null) { // must: keys that have to be on the list, see findTrades
   const F = fastState(D), top = (D.topPrice ??= Math.max(...D.L.teams.flatMap((t) => D.assetsOf(t)).map((a) => D.worth(a).price))), mine = r === D.me ? 'gapMine' : 'gap', hold = g === D.me ? 'gapMine' : 'gap';
   const all = D.offerable(D.team.get(g)).map((a) => D.worth(a)).filter((w) => w.price >= LEAST * top && !(w.player && SKIP.has(w.player.pos))).map((w) => ({ w, gain: F.gain(r, w.asset), loss: F.loss(g, w.asset) }));
   const drift = D.dynasty ? sum(all, (x) => x.w.gap) / Math.max(1, sum(all, (x) => x.w.price)) : 0;
@@ -42,14 +42,14 @@ export function shortlist(D, g, r, goalG, goalR, size) {
     goalG === 'now' ? by((x) => x.w.price / (x.loss + 0.3)) : by((x) => drift * x.w.price - x.w[hold]),    // what the giver can spare
     by((x) => x.w.price),
     by((x) => (x.w.pick ? 1e6 : 0) + x.w.price / (x.loss + 0.3)),                                          // picks and spare depth, to balance a deal
-  ].map((f) => [...all].sort(f)), out = new Map();
+  ].map((f) => [...all].sort(f)), out = new Map(must ? all.filter((x) => must.has(x.w.key)).map((x) => [x.w.key, x]) : []);
   for (let i = 0; out.size < size && i < all.length; i++) for (const v of views) if (out.size < size) out.set(v[i].w.key, v[i]);
   return [...out.values()];
 }
 
-function packages(D, list, g, r, most) { // every set of 1 to `most` listed assets, cheapest first, with everything the inner loop needs
-  const F = fastState(D), at = F.teams.get(g).at, passes = (x) => D.passers.has(x.key), out = [], go = (i, set) => {
-    if (set.length) {
+function packages(D, list, g, r, most, must = null) { // every set of 1 to `most` listed assets, cheapest first, with everything the inner loop needs
+  const F = fastState(D), at = F.teams.get(g).at, passes = (x) => D.passers.has(x.key), need = must ? list.filter((x) => must.has(x.w.key)) : [], out = [], go = (i, set) => {
+    if (set.length && need.every((x) => set.includes(x))) {
       const w = set.map((x) => x.w), head = w.reduce((a, b) => (b.price > a.price ? b : a));
       out.push({ n: set.length, men: w.reduce((c, x) => c + (x.pick ? 0 : 1), 0), set, assets: w.map((x) => x.asset), price: sum(w, (x) => x.price), later: sum(w, (x) => x.gap), laterMine: sum(w, (x) => x.gapMine), qb: sum(w, (x) => +passes(x)), qbOut: sum(w, (x) => +(passes(x) && at.get(x.asset) !== undefined)), gain: sum(set, (x) => x.gain), top: head.price, head: head.key, out: w.map((x) => at.get(x.asset)).filter((x) => x !== undefined), add: w.map((x) => F.entry(x.asset, r)).filter(Boolean).sort(by((e) => e.v)) });
     }
@@ -92,34 +92,36 @@ function quickGain(D, j, goal, S, T, minLevel, aim = plainAim) {
 }
 const poolOf = (D, id) => D.pools?.get(id) ?? (D.pools ??= new Map()).set(id, D.offerable(D.team.get(id)).filter((a) => D.worth(a).price >= LEAST * D.topPrice && !(D.worth(a).player && SKIP.has(D.worth(a).player.pos)))).get(id);
 // Local search: change, add or remove one piece at a time, over ALL assets of both teams, as long as the owner's gain grows.
-function polish(D, j, goal, S, T, { most, total, minLevel, aim = plainAim }, rounds = 3) {
+function polish(D, j, goal, S, T, { most, total, minLevel, aim = plainAim, must = null }, rounds = 3) {
   const mine = poolOf(D, D.me), his = poolOf(D, j), head = keyOf(T.reduce((x, y) => (D.worth(y).price > D.worth(x).price ? y : x))); let best = quickGain(D, j, goal, S, T, minLevel, aim);
   for (let r = 0; r < rounds; r++) {
     let next = null; const look = (s, t) => { if (!s.length || !t.length || s.length > most || t.length > most || s.length + t.length > total) return; const g = quickGain(D, j, goal, s, t, minLevel, aim); if (g > best + 1e-9) { best = g; next = [s, t]; } };
-    const hasS = new Set(S.map(keyOf)), hasT = new Set(T.map(keyOf)), S0 = S, T0 = T;
-    for (const x of [null, ...mine]) if (x === null || !hasS.has(keyOf(x))) { for (let i = 0; i < S0.length; i++) look([...S0.slice(0, i), ...S0.slice(i + 1), ...(x === null ? [] : [x])], T0); if (x !== null) look([...S0, x], T0); }
-    for (const x of [null, ...his]) if (x === null || !hasT.has(keyOf(x))) { for (let i = 0; i < T0.length; i++) if (keyOf(T0[i]) !== head) look(S0, [...T0.slice(0, i), ...T0.slice(i + 1), ...(x === null ? [] : [x])]); if (x !== null) look(S0, [...T0, x]); }
+    const hasS = new Set(S.map(keyOf)), hasT = new Set(T.map(keyOf)), S0 = S, T0 = T, free = (a) => !must?.has(keyOf(a));
+    for (const x of [null, ...mine]) if (x === null || !hasS.has(keyOf(x))) { for (let i = 0; i < S0.length; i++) if (free(S0[i])) look([...S0.slice(0, i), ...S0.slice(i + 1), ...(x === null ? [] : [x])], T0); if (x !== null) look([...S0, x], T0); }
+    for (const x of [null, ...his]) if (x === null || !hasT.has(keyOf(x))) { for (let i = 0; i < T0.length; i++) if (keyOf(T0[i]) !== head && free(T0[i])) look(S0, [...T0.slice(0, i), ...T0.slice(i + 1), ...(x === null ? [] : [x])]); if (x !== null) look(S0, [...T0, x]); }
     if (!next) break; [S, T] = next;
   }
   return { S, T, gain: best };
 }
 
 // ---------------------------------------------------------------- two-team trades
+// must: players or picks that have to be part of the deal, on either side ("what would he cost me?", "who pays for him?"). Raise `variants` for several offers for the same player.
 // rankBy 'usual': the owner's gain times how often accepted trades go in that direction (REAL, 0.6 to 1.8). 'gain': the owner's gain alone. An order, not a chance.
-export function findTrades(D, { goals = D.dynasty ? ['now', 'later'] : ['now'], partners = null, size = 11, most = 3, total = 5, keep = 8, tries = 24, improve = 24, minLevel = 2, show = 10, variants = 1, repeat = 3, rankBy = 'usual', stats = {} } = {}) {
+export function findTrades(D, { goals = D.dynasty ? ['now', 'later'] : ['now'], partners = null, size = 11, most = 3, total = 5, keep = 8, tries = 24, improve = 24, minLevel = 2, show = 10, variants = 1, repeat = 3, rankBy = 'usual', must = [], stats = {} } = {}) {
+  const need = must.length ? new Set(must.map(keyOf)) : null, has = (id) => D.assetsOf(D.team.get(id)).filter((a) => need.has(keyOf(a))).length, mine = need ? has(D.me) : 0;
   // What the search climbs on. 'surplus': the points that are left after paying for the lost next-year value at the owner's own limit per point, and the other way round.
   const rate = D.params.perPoint.value[D.profile(D.me).mode], aim = rankBy === 'surplus' && D.dynasty ? (goal, now, later) => (goal === 'now' ? now + Math.min(0, later) / rate : later + Math.min(0, now) * rate) : plainAim, net = (x) => aim(x.goal, x.sides[D.me].utility.lineupPerWeek, x.sides[D.me].longTerm.price12);
   Object.assign(stats, { pairs: 0, quick: 0, exact: 0, improved: 0 }); const found = [], check = (S, T, j, goal, quick) => { const trade = twoTeam(D.me, j, S, T), v = D.judge(trade, goal), heavy = (l) => l.reduce((a, b) => (D.worth(b).price > D.worth(a).price ? b : a)); stats.exact++; return v && v.level >= minLevel && !D.problems(trade).length ? { trade, key: tradeKey(trade), partner: j, head: keyOf(heavy(T)), mine: keyOf(heavy(S)), quick, ...v } : null; };
-  for (const j of partners ?? D.L.teams.map((t) => t.rosterId).filter((x) => x !== D.me)) for (const goal of goals) {
-    const A = packages(D, shortlist(D, D.me, j, goal, goalOf(D, j), size), D.me, j, most), B = packages(D, shortlist(D, j, D.me, goalOf(D, j), goal, size), j, D.me, most), best = new Map();
+  for (const j of (partners ?? D.L.teams.map((t) => t.rosterId).filter((x) => x !== D.me)).filter((j) => !need || mine + has(j) === need.size)) for (const goal of goals) {
+    const A = packages(D, shortlist(D, D.me, j, goal, goalOf(D, j), size, need), D.me, j, most, need), B = packages(D, shortlist(D, j, D.me, goalOf(D, j), goal, size, need), j, D.me, most, need), best = new Map();
     // the three best quick variants per pair of main pieces; the next one is only checked when the one before fails the exact check
     scan(D, j, goal, A, B, { total, minLevel: Math.max(1, minLevel - 1), slack: goal === 'now' ? 0.2 : 0.1, aim }, (gain, level, a, b) => { const k = `${b.head}|${a.head}|${level >= minLevel}`; let l = best.get(k); if (!l) best.set(k, l = []); if (l.length < 3 || gain > l.at(-1).gain) { l.push({ gain, sure: level >= minLevel, k: `${b.head}|${a.head}`, a, b }); l.sort((x, y) => y.gain - x.gain); if (l.length > 3) l.pop(); } }, stats);
     const done = new Set(); let ok = 0, n = 0; for (const c of [...best.values()].flat().sort((x, y) => y.sure - x.sure || y.gain - x.gain)) { if (done.has(c.k)) continue; if (ok >= keep || n++ >= tries) break; const p = check(c.a.assets, c.b.assets, j, goal, c.gain); if (p) { ok++; done.add(c.k); found.push(p); } }
   }
   const out = [], score = (x) => net(x) * (rankBy === 'gain' ? 1 : x.direction.often);
   for (const goal of goals) {
-    const l = found.filter((x) => x.goal === goal).sort(by(score)), heads = new Map(); for (const p of l) if (heads.size < improve && !heads.has(p.head)) heads.set(p.head, p); // the best version of each target, improved piece by piece
-    for (const p of heads.values()) { const [x, y] = p.trade.legs[0].from === D.me ? p.trade.legs : [...p.trade.legs].reverse(), q = polish(D, p.partner, goal, x.assets, y.assets, { most, total, minLevel, aim }); if (q.gain > p.quick + 1e-6) { const r = check(q.S, q.T, p.partner, goal, q.gain); if (r && net(r) > net(p)) { stats.improved++; l.push(r); } } }
+    const l = found.filter((x) => x.goal === goal).sort(by(score)), heads = new Map(); for (const p of l) { const k = need ? `${p.head}|${p.mine}` : p.head; if (heads.size < improve && !heads.has(k)) heads.set(k, p); } // the best version of each target, improved piece by piece
+    for (const p of heads.values()) { const [x, y] = p.trade.legs[0].from === D.me ? p.trade.legs : [...p.trade.legs].reverse(), q = polish(D, p.partner, goal, x.assets, y.assets, { most, total, minLevel, aim, must: need }); if (q.gain > p.quick + 1e-6) { const r = check(q.S, q.T, p.partner, goal, q.gain); if (r && net(r) > net(p)) { stats.improved++; l.push(r); } } }
     // the same target once, the same main piece of the owner at most `repeat` times
     const seen = new Map(), add = (k) => seen.set(k, (seen.get(k) ?? 0) + 1), n = (k) => seen.get(k) ?? 0; let c = 0;
     for (const p of l.sort(by(score))) if (n(`>${p.head}`) < variants && n(`<${p.mine}`) < repeat) { add(`>${p.head}`); add(`<${p.mine}`); out.push(p); if (++c >= show) break; }

@@ -61,8 +61,8 @@ reads the experts' list on Sunday, makes a claim every week, starts nobody who i
 The full list has 108 verified defects. 83 are repaired by one patch, two more by another. Each has a test.
 
 ## What could really give you an edge
-1. **More accepted trades.** The script gives you ideas in two lines each and answers offers that others send you: take it, ask for more first, change it, or no. Start with those; there the partner has already said yes.
-   Dynasty only: in redraft 29% of its deals were bad.
+1. **More accepted trades.** The script gives you ideas in two lines each, says what a player would cost you and who would pay for one of yours, and answers offers that others send you: take it, ask for more first,
+   change it, or no. Start with those offers; there the partner has already said yes. Dynasty only: in redraft 29% of its deals were bad.
 2. **Two prices for every player:** what he costs in trades, and what he does for this team. The gap is where trades come from. It is the same lever as 1, not a second one.
 3. **The free player on Sunday**, now a line on Home for your redraft leagues.
 4. **The pick calendar** from point 9. Free, and three sentences long.

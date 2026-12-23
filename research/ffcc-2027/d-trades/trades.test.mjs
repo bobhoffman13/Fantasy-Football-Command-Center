@@ -175,6 +175,16 @@ test('Superflex: no proposal leaves you or a partner with fewer than two startin
       if (+id !== t.rosterId) continue; const w = p.warnings.filter((x) => x.code === 'quarterbacks'); assert.equal(w.length, now < 3 && now < was ? 1 : 0); if (w.length) assert.match(T.describe(d, p).join(' '), /starting quarterbacks? left/); } } }
   assert.ok(shown >= 10 && sent >= 3, `${shown} shown, ${sent} sides with fewer quarterbacks`);
 });
+test('must: every proposal contains the wanted player, or the one to sell, also after the improvement', () => {
+  const d = deskFor(L, { me: 1, sims: 50 }), of = (p, id) => new Set(p.trade.legs.find((l) => l.from === id)?.assets.map(keyOf)), all = T.findTrades(d, { show: 30 });
+  const his = all[0].head, partner = all[0].partner, mine = all[0].mine;
+  const want = T.findTrades(d, { must: [his], show: 5, variants: 5 }); assert.ok(want.length, 'he was in a proposal before, so there is at least one'); assert.ok(want.every((p) => p.partner === partner && of(p, partner).has(his)));
+  assert.ok(want[0].gain >= all[0].gain - 1e-9 || want.some((p) => p.key === all[0].key) || want[0].goal !== all[0].goal, 'nothing better was lost'); assert.equal(new Set(want.map((p) => p.key)).size, want.length, 'different offers');
+  const sell = T.findTrades(d, { must: [mine], show: 8, repeat: 8 }); assert.ok(sell.length); assert.ok(sell.every((p) => of(p, 1).has(mine)));
+  const both = T.findTrades(d, { must: [his, mine], show: 5, variants: 5 }); assert.ok(both.every((p) => of(p, partner).has(his) && of(p, 1).has(mine)));
+  const other = L.teams.find((t) => t.rosterId !== 1 && t.rosterId !== partner).players[0]; assert.equal(T.findTrades(d, { must: [his, other] }).length, 0, 'two players of two different partners fit in no trade between two');
+});
+
 test('players and picks marked untouchable are neither offered nor asked for', () => {
   const keys = found[0].trade.legs.flatMap((l) => l.assets.map(keyOf)), d = deskFor(L, { me: 1, sims: 50, untouchable: keys }), l = T.findTrades(d, { show: 8 }); assert.ok(l.length); for (const p of l) for (const g of p.trade.legs) for (const a of g.assets) assert.ok(!keys.includes(keyOf(a)));
 });

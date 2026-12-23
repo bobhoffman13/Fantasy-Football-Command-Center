@@ -1,0 +1,870 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "fool": "the partner loses true weekly points and next-year value",
+  "ownerWorseOff": "the owner loses true weekly points and gains no next-year value",
+  "opinions": {
+   "reliability": 0.15,
+   "sd": 1.7
+  },
+  "interval": "95%, leagues resampled"
+ },
+ "dynasty, goal now": {
+  "trade desk": {
+   "trades": 437,
+   "legal": 1,
+   "promisedPoints": [
+    5.2,
+    4.85,
+    5.54
+   ],
+   "realPoints": [
+    5.31,
+    4.82,
+    5.78
+   ],
+   "ownerWorseOff": [
+    0.05,
+    0.03,
+    0.08
+   ],
+   "ownerLosesPoints": [
+    0.05,
+    0.03,
+    0.08
+   ],
+   "nextYearValue": [
+    -476,
+    -527,
+    -428
+   ],
+   "partnerPoints": [
+    -2.48,
+    -2.99,
+    -1.94
+   ],
+   "partnerNextYearValue": [
+    485,
+    434,
+    544
+   ],
+   "partnerWouldBeAFool": [
+    0.05,
+    0.02,
+    0.08
+   ],
+   "partnerShouldRefuse": [
+    0,
+    0,
+    0
+   ],
+   "partnerHasAReason": [
+    1,
+    1,
+    1
+   ]
+  },
+  "trade desk without shrinking own opinions": {
+   "trades": 480,
+   "legal": 1,
+   "promisedPoints": [
+    7.56,
+    7.16,
+    7.97
+   ],
+   "realPoints": [
+    3.62,
+    3.08,
+    4.22
+   ],
+   "ownerWorseOff": [
+    0.13,
+    0.1,
+    0.17
+   ],
+   "ownerLosesPoints": [
+    0.19,
+    0.14,
+    0.24
+   ],
+   "nextYearValue": [
+    -359,
+    -405,
+    -317
+   ],
+   "partnerPoints": [
+    -1.47,
+    -1.94,
+    -0.95
+   ],
+   "partnerNextYearValue": [
+    399,
+    347,
+    449
+   ],
+   "partnerWouldBeAFool": [
+    0.07,
+    0.05,
+    0.1
+   ],
+   "partnerShouldRefuse": [
+    0,
+    0,
+    0
+   ],
+   "partnerHasAReason": [
+    1,
+    1,
+    1
+   ]
+  },
+  "trade desk on consensus only": {
+   "trades": 434,
+   "legal": 1,
+   "promisedPoints": [
+    5.13,
+    4.74,
+    5.5
+   ],
+   "realPoints": [
+    5.08,
+    4.59,
+    5.57
+   ],
+   "ownerWorseOff": [
+    0.08,
+    0.05,
+    0.11
+   ],
+   "ownerLosesPoints": [
+    0.08,
+    0.06,
+    0.11
+   ],
+   "nextYearValue": [
+    -481,
+    -527,
+    -436
+   ],
+   "partnerPoints": [
+    -2.32,
+    -2.87,
+    -1.81
+   ],
+   "partnerNextYearValue": [
+    486,
+    434,
+    544
+   ],
+   "partnerWouldBeAFool": [
+    0.05,
+    0.02,
+    0.08
+   ],
+   "partnerShouldRefuse": [
+    0,
+    0,
+    0
+   ],
+   "partnerHasAReason": [
+    1,
+    1,
+    1
+   ]
+  },
+  "equal price, sorted by own line-up gain": {
+   "trades": 480,
+   "legal": 1,
+   "promisedPoints": [
+    6.49,
+    6.1,
+    6.94
+   ],
+   "realPoints": [
+    6.04,
+    5.48,
+    6.62
+   ],
+   "ownerWorseOff": [
+    0.05,
+    0.04,
+    0.07
+   ],
+   "ownerLosesPoints": [
+    0.07,
+    0.05,
+    0.1
+   ],
+   "nextYearValue": [
+    -580,
+    -644,
+    -522
+   ],
+   "partnerPoints": [
+    -6.3,
+    -6.93,
+    -5.74
+   ],
+   "partnerNextYearValue": [
+    648,
+    597,
+    704
+   ],
+   "partnerWouldBeAFool": [
+    0.05,
+    0.03,
+    0.07
+   ],
+   "partnerShouldRefuse": [
+    0.69,
+    0.65,
+    0.73
+   ],
+   "partnerHasAReason": [
+    0.01,
+    0,
+    0.02
+   ]
+  },
+  "equal price, sorted by the smaller of both line-up gains": {
+   "trades": 480,
+   "legal": 1,
+   "promisedPoints": [
+    1.29,
+    1.15,
+    1.43
+   ],
+   "realPoints": [
+    1.17,
+    0.78,
+    1.54
+   ],
+   "ownerWorseOff": [
+    0.17,
+    0.13,
+    0.21
+   ],
+   "ownerLosesPoints": [
+    0.35,
+    0.3,
+    0.4
+   ],
+   "nextYearValue": [
+    13,
+    -31,
+    56
+   ],
+   "partnerPoints": [
+    1.42,
+    1.07,
+    1.77
+   ],
+   "partnerNextYearValue": [
+    69,
+    15,
+    119
+   ],
+   "partnerWouldBeAFool": [
+    0.14,
+    0.11,
+    0.18
+   ],
+   "partnerShouldRefuse": [
+    0.19,
+    0.16,
+    0.23
+   ],
+   "partnerHasAReason": [
+    0.59,
+    0.55,
+    0.64
+   ]
+  },
+  "the app today (first rows)": {
+   "trades": 480,
+   "legal": 1,
+   "promisedPoints": [
+    -0.35,
+    -0.55,
+    -0.15
+   ],
+   "realPoints": [
+    -0.43,
+    -0.72,
+    -0.1
+   ],
+   "ownerWorseOff": [
+    0.31,
+    0.27,
+    0.35
+   ],
+   "ownerLosesPoints": [
+    0.56,
+    0.5,
+    0.6
+   ],
+   "nextYearValue": [
+    102,
+    32,
+    189
+   ],
+   "partnerPoints": [
+    0.13,
+    -0.21,
+    0.49
+   ],
+   "partnerNextYearValue": [
+    -102,
+    -178,
+    -37
+   ],
+   "partnerWouldBeAFool": [
+    0.15,
+    0.12,
+    0.18
+   ],
+   "partnerShouldRefuse": [
+    0.23,
+    0.19,
+    0.27
+   ],
+   "partnerHasAReason": [
+    0.49,
+    0.43,
+    0.54
+   ]
+  }
+ },
+ "dynasty, goal later": {
+  "trade desk": {
+   "trades": 417,
+   "legal": 1,
+   "promisedPoints": [
+    -0.74,
+    -1.1,
+    -0.45
+   ],
+   "realPoints": [
+    -0.59,
+    -1.03,
+    -0.17
+   ],
+   "ownerWorseOff": [
+    0,
+    0,
+    0
+   ],
+   "ownerLosesPoints": [
+    0.56,
+    0.5,
+    0.61
+   ],
+   "nextYearValue": [
+    597,
+    548,
+    647
+   ],
+   "partnerPoints": [
+    2.36,
+    2.01,
+    2.73
+   ],
+   "partnerNextYearValue": [
+    -559,
+    -603,
+    -515
+   ],
+   "partnerWouldBeAFool": [
+    0.19,
+    0.15,
+    0.23
+   ],
+   "partnerShouldRefuse": [
+    0,
+    0,
+    0
+   ],
+   "partnerHasAReason": [
+    1,
+    1,
+    1
+   ]
+  },
+  "trade desk without shrinking own opinions": {
+   "trades": 480,
+   "legal": 1,
+   "promisedPoints": [
+    -0.24,
+    -0.53,
+    0.03
+   ],
+   "realPoints": [
+    -2.4,
+    -2.84,
+    -1.91
+   ],
+   "ownerWorseOff": [
+    0,
+    0,
+    0
+   ],
+   "ownerLosesPoints": [
+    0.74,
+    0.69,
+    0.79
+   ],
+   "nextYearValue": [
+    837,
+    786,
+    887
+   ],
+   "partnerPoints": [
+    3.13,
+    2.65,
+    3.6
+   ],
+   "partnerNextYearValue": [
+    -774,
+    -822,
+    -724
+   ],
+   "partnerWouldBeAFool": [
+    0.18,
+    0.15,
+    0.22
+   ],
+   "partnerShouldRefuse": [
+    0,
+    0,
+    0
+   ],
+   "partnerHasAReason": [
+    1,
+    1,
+    1
+   ]
+  },
+  "trade desk on consensus only": {
+   "trades": 388,
+   "legal": 1,
+   "promisedPoints": [
+    -0.79,
+    -1.15,
+    -0.51
+   ],
+   "realPoints": [
+    -0.78,
+    -1.23,
+    -0.33
+   ],
+   "ownerWorseOff": [
+    0,
+    0,
+    0
+   ],
+   "ownerLosesPoints": [
+    0.6,
+    0.54,
+    0.66
+   ],
+   "nextYearValue": [
+    598,
+    544,
+    652
+   ],
+   "partnerPoints": [
+    2.62,
+    2.18,
+    3.07
+   ],
+   "partnerNextYearValue": [
+    -565,
+    -613,
+    -513
+   ],
+   "partnerWouldBeAFool": [
+    0.16,
+    0.12,
+    0.21
+   ],
+   "partnerShouldRefuse": [
+    0,
+    0,
+    0
+   ],
+   "partnerHasAReason": [
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "redraft, goal now": {
+  "trade desk": {
+   "trades": 87,
+   "legal": 0.99,
+   "promisedPoints": [
+    3.44,
+    3.01,
+    3.8
+   ],
+   "realPoints": [
+    2.61,
+    1.68,
+    3.54
+   ],
+   "ownerWorseOff": [
+    0.29,
+    0.18,
+    0.41
+   ],
+   "ownerLosesPoints": [
+    0.29,
+    0.19,
+    0.42
+   ],
+   "nextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerPoints": [
+    1.56,
+    0.64,
+    2.42
+   ],
+   "partnerNextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerWouldBeAFool": [
+    0.31,
+    0.21,
+    0.43
+   ],
+   "partnerShouldRefuse": [
+    0,
+    0,
+    0
+   ],
+   "partnerHasAReason": [
+    1,
+    1,
+    1
+   ]
+  },
+  "trade desk without shrinking own opinions": {
+   "trades": 240,
+   "legal": 0.99,
+   "promisedPoints": [
+    6.1,
+    5.76,
+    6.38
+   ],
+   "realPoints": [
+    1.36,
+    0.54,
+    2.25
+   ],
+   "ownerWorseOff": [
+    0.37,
+    0.29,
+    0.43
+   ],
+   "ownerLosesPoints": [
+    0.37,
+    0.31,
+    0.44
+   ],
+   "nextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerPoints": [
+    1.69,
+    0.97,
+    2.46
+   ],
+   "partnerNextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerWouldBeAFool": [
+    0.36,
+    0.29,
+    0.44
+   ],
+   "partnerShouldRefuse": [
+    0,
+    0,
+    0
+   ],
+   "partnerHasAReason": [
+    1,
+    1,
+    1
+   ]
+  },
+  "trade desk on consensus only": {
+   "trades": 66,
+   "legal": 1,
+   "promisedPoints": [
+    3.59,
+    3.22,
+    3.97
+   ],
+   "realPoints": [
+    3.24,
+    1.73,
+    4.7
+   ],
+   "ownerWorseOff": [
+    0.26,
+    0.14,
+    0.39
+   ],
+   "ownerLosesPoints": [
+    0.26,
+    0.14,
+    0.39
+   ],
+   "nextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerPoints": [
+    1.39,
+    0.04,
+    2.96
+   ],
+   "partnerNextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerWouldBeAFool": [
+    0.36,
+    0.24,
+    0.49
+   ],
+   "partnerShouldRefuse": [
+    0,
+    0,
+    0
+   ],
+   "partnerHasAReason": [
+    1,
+    1,
+    1
+   ]
+  },
+  "equal price, sorted by own line-up gain": {
+   "trades": 240,
+   "legal": 1,
+   "promisedPoints": [
+    1.72,
+    1.47,
+    1.98
+   ],
+   "realPoints": [
+    3.86,
+    3.17,
+    4.57
+   ],
+   "ownerWorseOff": [
+    0.18,
+    0.13,
+    0.23
+   ],
+   "ownerLosesPoints": [
+    0.18,
+    0.13,
+    0.23
+   ],
+   "nextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerPoints": [
+    -0.85,
+    -1.29,
+    -0.36
+   ],
+   "partnerNextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerWouldBeAFool": [
+    0.62,
+    0.55,
+    0.68
+   ],
+   "partnerShouldRefuse": [
+    0.88,
+    0.83,
+    0.93
+   ],
+   "partnerHasAReason": [
+    0.1,
+    0.05,
+    0.15
+   ]
+  },
+  "equal price, sorted by the smaller of both line-up gains": {
+   "trades": 240,
+   "legal": 1,
+   "promisedPoints": [
+    1.04,
+    0.85,
+    1.24
+   ],
+   "realPoints": [
+    1.4,
+    0.87,
+    1.92
+   ],
+   "ownerWorseOff": [
+    0.31,
+    0.26,
+    0.38
+   ],
+   "ownerLosesPoints": [
+    0.31,
+    0.25,
+    0.37
+   ],
+   "nextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerPoints": [
+    1.67,
+    1.18,
+    2.14
+   ],
+   "partnerNextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerWouldBeAFool": [
+    0.31,
+    0.24,
+    0.38
+   ],
+   "partnerShouldRefuse": [
+    0.13,
+    0.08,
+    0.18
+   ],
+   "partnerHasAReason": [
+    0.81,
+    0.74,
+    0.88
+   ]
+  },
+  "the app today (first rows)": {
+   "trades": 240,
+   "legal": 0.89,
+   "promisedPoints": [
+    0.25,
+    0.05,
+    0.49
+   ],
+   "realPoints": [
+    0.13,
+    -0.33,
+    0.56
+   ],
+   "ownerWorseOff": [
+    0.46,
+    0.4,
+    0.52
+   ],
+   "ownerLosesPoints": [
+    0.46,
+    0.4,
+    0.52
+   ],
+   "nextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerPoints": [
+    -0.31,
+    -0.74,
+    0.15
+   ],
+   "partnerNextYearValue": [
+    0,
+    0,
+    0
+   ],
+   "partnerWouldBeAFool": [
+    0.53,
+    0.46,
+    0.6
+   ],
+   "partnerShouldRefuse": [
+    0.59,
+    0.52,
+    0.67
+   ],
+   "partnerHasAReason": [
+    0.2,
+    0.14,
+    0.26
+   ]
+  }
+ },
+ "tradeDeskByPromisedPoints": {
+  "dynasty": {
+   "0 to 1": {
+    "trades": 0
+   },
+   "1 to 2": {
+    "trades": 0
+   },
+   "2 to 4": {
+    "trades": 156,
+    "promised": 3.26,
+    "real": 3.57,
+    "losesPoints": 0.12
+   },
+   "4 or more": {
+    "trades": 281,
+    "promised": 6.28,
+    "real": 6.28,
+    "losesPoints": 0.02
+   }
+  },
+  "redraft": {
+   "0 to 1": {
+    "trades": 0
+   },
+   "1 to 2": {
+    "trades": 0
+   },
+   "2 to 4": {
+    "trades": 60,
+    "promised": 2.78,
+    "real": 2,
+    "losesPoints": 0.33
+   },
+   "4 or more": {
+    "trades": 26,
+    "promised": 4.99,
+    "real": 4.03,
+    "losesPoints": 0.19
+   }
+  }
+ }
+}

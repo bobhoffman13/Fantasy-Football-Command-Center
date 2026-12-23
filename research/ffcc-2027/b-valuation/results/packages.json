@@ -1,0 +1,462 @@
+{
+ "atEqualPrice": {
+  "2for1_years1to1": {
+   "packageGainAsShareOfElite": 1.28,
+   "ci": [
+    1.158,
+    1.497
+   ],
+   "packageBetterShare": 0.587,
+   "eliteGainPoints": 88.5,
+   "packageGainPoints": 113.3,
+   "vorSumShare": 1.367,
+   "n": 2112,
+   "seasons": 6
+  },
+  "2for1_years1to2": {
+   "packageGainAsShareOfElite": 1.199,
+   "ci": [
+    1.11,
+    1.309
+   ],
+   "packageBetterShare": 0.578,
+   "eliteGainPoints": 193.7,
+   "packageGainPoints": 232.3,
+   "vorSumShare": 1.272,
+   "n": 1728,
+   "seasons": 5
+  },
+  "2for1_years1to3": {
+   "packageGainAsShareOfElite": 1.165,
+   "ci": [
+    1.07,
+    1.273
+   ],
+   "packageBetterShare": 0.567,
+   "eliteGainPoints": 299.6,
+   "packageGainPoints": 348.9,
+   "vorSumShare": 1.214,
+   "n": 1344,
+   "seasons": 4
+  },
+  "3for1_years1to1": {
+   "packageGainAsShareOfElite": 1.319,
+   "ci": [
+    1.183,
+    1.499
+   ],
+   "packageBetterShare": 0.587,
+   "eliteGainPoints": 88.0,
+   "packageGainPoints": 116.1,
+   "vorSumShare": 1.523,
+   "n": 2112,
+   "seasons": 6
+  },
+  "3for1_years1to2": {
+   "packageGainAsShareOfElite": 1.281,
+   "ci": [
+    1.177,
+    1.401
+   ],
+   "packageBetterShare": 0.595,
+   "eliteGainPoints": 190.4,
+   "packageGainPoints": 243.9,
+   "vorSumShare": 1.433,
+   "n": 1728,
+   "seasons": 5
+  },
+  "3for1_years1to3": {
+   "packageGainAsShareOfElite": 1.249,
+   "ci": [
+    1.135,
+    1.374
+   ],
+   "packageBetterShare": 0.583,
+   "eliteGainPoints": 299.7,
+   "packageGainPoints": 374.3,
+   "vorSumShare": 1.353,
+   "n": 1344,
+   "seasons": 4
+  }
+ },
+ "breakEven": {
+  "2for1_years1to1": {
+   "priceRatio": 0.74,
+   "ci": [
+    0.552,
+    0.854
+   ],
+   "vorSumPriceRatio": 0.59,
+   "n": 15503
+  },
+  "2for1_years1to2": {
+   "priceRatio": 0.8,
+   "ci": [
+    0.687,
+    0.892
+   ],
+   "vorSumPriceRatio": 0.7,
+   "n": 12666
+  },
+  "2for1_years1to3": {
+   "priceRatio": 0.83,
+   "ci": [
+    0.716,
+    0.94
+   ],
+   "vorSumPriceRatio": 0.77,
+   "n": 9827
+  },
+  "3for1_years1to1": {
+   "priceRatio": 0.67,
+   "ci": [
+    0.497,
+    0.83
+   ],
+   "vorSumPriceRatio": 0.44,
+   "n": 23825
+  },
+  "3for1_years1to2": {
+   "priceRatio": 0.69,
+   "ci": [
+    0.553,
+    0.812
+   ],
+   "vorSumPriceRatio": 0.51,
+   "n": 19377
+  },
+  "3for1_years1to3": {
+   "priceRatio": 0.7,
+   "ci": [
+    0.55,
+    0.83
+   ],
+   "vorSumPriceRatio": 0.59,
+   "n": 15076
+  }
+ },
+ "byElitePosition": {
+  "2for1_years1to1": {
+   "QB": {
+    "priceRatio": 0.58,
+    "n": 5790
+   },
+   "RB": {
+    "priceRatio": 0.87,
+    "n": 4174
+   },
+   "WR": {
+    "priceRatio": 0.79,
+    "n": 5242
+   }
+  },
+  "2for1_years1to2": {
+   "QB": {
+    "priceRatio": 0.67,
+    "n": 4438
+   },
+   "RB": {
+    "priceRatio": 0.88,
+    "n": 3814
+   },
+   "WR": {
+    "priceRatio": 0.87,
+    "n": 4117
+   }
+  },
+  "2for1_years1to3": {
+   "QB": {
+    "priceRatio": 0.79,
+    "n": 3118
+   },
+   "RB": {
+    "priceRatio": 0.82,
+    "n": 3288
+   },
+   "WR": {
+    "priceRatio": 0.93,
+    "n": 3124
+   }
+  },
+  "3for1_years1to1": {
+   "QB": {
+    "priceRatio": 0.56,
+    "n": 8858
+   },
+   "RB": {
+    "priceRatio": 0.79,
+    "n": 6436
+   },
+   "WR": {
+    "priceRatio": 0.73,
+    "n": 8068
+   },
+   "TE": {
+    "priceRatio": 0.09,
+    "n": 463
+   }
+  },
+  "3for1_years1to2": {
+   "QB": {
+    "priceRatio": 0.59,
+    "n": 6749
+   },
+   "RB": {
+    "priceRatio": 0.75,
+    "n": 5874
+   },
+   "WR": {
+    "priceRatio": 0.78,
+    "n": 6291
+   },
+   "TE": {
+    "priceRatio": 0.17,
+    "n": 463
+   }
+  },
+  "3for1_years1to3": {
+   "QB": {
+    "priceRatio": 0.68,
+    "n": 4807
+   },
+   "RB": {
+    "priceRatio": 0.67,
+    "n": 5044
+   },
+   "WR": {
+    "priceRatio": 0.8,
+    "n": 4762
+   },
+   "TE": {
+    "priceRatio": 0.16,
+    "n": 463
+   }
+  }
+ },
+ "byEliteRank": {
+  "2for1_years1to1": {
+   "1-6": {
+    "priceRatio": 0.74,
+    "ci": [
+     0.444,
+     0.901
+    ]
+   },
+   "7-12": {
+    "priceRatio": 0.76,
+    "ci": [
+     0.326,
+     1.118
+    ]
+   },
+   "13-24": {
+    "priceRatio": 0.74,
+    "ci": [
+     0.586,
+     0.904
+    ]
+   }
+  },
+  "2for1_years1to2": {
+   "1-6": {
+    "priceRatio": 0.77,
+    "ci": [
+     0.611,
+     0.927
+    ]
+   },
+   "7-12": {
+    "priceRatio": 0.81,
+    "ci": [
+     0.726,
+     0.915
+    ]
+   },
+   "13-24": {
+    "priceRatio": 0.82,
+    "ci": [
+     0.696,
+     0.945
+    ]
+   }
+  },
+  "2for1_years1to3": {
+   "1-6": {
+    "priceRatio": 0.83,
+    "ci": [
+     0.673,
+     0.941
+    ]
+   },
+   "7-12": {
+    "priceRatio": 0.88,
+    "ci": [
+     0.809,
+     0.947
+    ]
+   },
+   "13-24": {
+    "priceRatio": 0.82,
+    "ci": [
+     0.678,
+     0.966
+    ]
+   }
+  },
+  "3for1_years1to1": {
+   "1-6": {
+    "priceRatio": 0.7,
+    "ci": [
+     0.483,
+     0.84
+    ]
+   },
+   "7-12": {
+    "priceRatio": 0.72,
+    "ci": [
+     0.334,
+     1.082
+    ]
+   },
+   "13-24": {
+    "priceRatio": 0.65,
+    "ci": [
+     0.498,
+     0.878
+    ]
+   }
+  },
+  "3for1_years1to2": {
+   "1-6": {
+    "priceRatio": 0.71,
+    "ci": [
+     0.479,
+     0.903
+    ]
+   },
+   "7-12": {
+    "priceRatio": 0.72,
+    "ci": [
+     0.573,
+     0.836
+    ]
+   },
+   "13-24": {
+    "priceRatio": 0.68,
+    "ci": [
+     0.534,
+     0.783
+    ]
+   }
+  },
+  "3for1_years1to3": {
+   "1-6": {
+    "priceRatio": 0.75,
+    "ci": [
+     0.506,
+     0.901
+    ]
+   },
+   "7-12": {
+    "priceRatio": 0.74,
+    "ci": [
+     0.635,
+     0.853
+    ]
+   },
+   "13-24": {
+    "priceRatio": 0.66,
+    "ci": [
+     0.52,
+     0.793
+    ]
+   }
+  }
+ },
+ "packageOfDepthOnly": {
+  "2for1_years1to1": {
+   "priceRatio": 0.67,
+   "n": 2192,
+   "note": "every piece at most 60% of the elite price"
+  },
+  "2for1_years1to2": {
+   "priceRatio": 0.77,
+   "n": 1767,
+   "note": "every piece at most 60% of the elite price"
+  },
+  "2for1_years1to3": {
+   "priceRatio": 0.82,
+   "n": 1365,
+   "note": "every piece at most 60% of the elite price"
+  },
+  "3for1_years1to1": {
+   "priceRatio": 0.62,
+   "n": 366,
+   "note": "every piece at most 42% of the elite price"
+  },
+  "3for1_years1to2": {
+   "priceRatio": 0.46,
+   "n": 294,
+   "note": "every piece at most 42% of the elite price"
+  },
+  "3for1_years1to3": {
+   "priceRatio": -0.03,
+   "n": 227,
+   "note": "every piece at most 42% of the elite price"
+  }
+ },
+ "resale": {
+  "2for1_12m": {
+   "packageKept": 0.824,
+   "eliteKept": 0.854,
+   "difference": -0.03,
+   "ci": [
+    -0.107,
+    0.038
+   ],
+   "n": 2112
+  },
+  "2for1_24m": {
+   "packageKept": 0.637,
+   "eliteKept": 0.727,
+   "difference": -0.09,
+   "ci": [
+    -0.19,
+    0.028
+   ],
+   "n": 1728
+  },
+  "3for1_12m": {
+   "packageKept": 0.837,
+   "eliteKept": 0.854,
+   "difference": -0.017,
+   "ci": [
+    -0.097,
+    0.061
+   ],
+   "n": 2112
+  },
+  "3for1_24m": {
+   "packageKept": 0.654,
+   "eliteKept": 0.727,
+   "difference": -0.073,
+   "ci": [
+    -0.169,
+    0.044
+   ],
+   "n": 1728
+  }
+ },
+ "_meta": {
+  "label": "REAL",
+  "design": "top-24 players by Superflex value on 11 decision dates; random packages of 2 or 3 from the top 220, each piece at most 80% of the elite price; same real team, 29 roster spots, elite side fills the empty spots with the best free agents",
+  "breakEven": "summed package price / elite price at which realised starting-lineup gains are equal; linear summing assumes 1.0",
+  "interval": "bootstrap over outcome seasons (6, 5 and 4 seasons for 1, 2 and 3 years)",
+  "waiverLevel": {
+   "QB": 6.0,
+   "RB": 4.7,
+   "WR": 4.8,
+   "TE": 5.9
+  }
+ }
+}

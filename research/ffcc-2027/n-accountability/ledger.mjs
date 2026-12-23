@@ -25,9 +25,9 @@ const mean = (x) => x.reduce((a, b) => a + b, 0) / x.length;
 const cdf = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)); const p = 0.3989423 * Math.exp(-z * z / 2) * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
 
 // Edge per decision, shrunk toward "no edge". priorSd = how big a real edge could plausibly be
-// (0.75 points for start/sit; expert favourites within three spots are worth 0.63, REAL data).
+// (0.75 points for start/sit; expert favourites within three spots are worth 0.61, REAL data).
 // clusterOf groups decisions that share luck (same week, same player) so evidence is not overcounted.
-export function verdict(records, { priorSd = 0.75, defaultSd = 9.85, clusterOf = (r) => r.at.slice(0, 10) } = {}) {
+export function verdict(records, { priorSd = 0.75, defaultSd = 9.78, clusterOf = (r) => r.at.slice(0, 10) } = {}) {
   const s = records.filter((r) => r.settled);
   const edges = s.map((r) => r.settled.pick - r.settled.alt);
   const n = edges.length;

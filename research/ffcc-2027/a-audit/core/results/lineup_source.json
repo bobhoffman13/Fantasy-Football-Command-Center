@@ -1,0 +1,179 @@
+{
+ "_meta": {
+  "label": "REAL points and dated consensus ranks (FantasyPros via DynastyProcess, nflverse); SYNTHETIC rosters",
+  "scoring": "half-PPR",
+  "leaguesPerSeason": 20,
+  "weeks": "2020 wk 6 to 2026 wk 15, weeks 1 to 17",
+  "caveats": "Players whose game was over before the ranks were scraped are left out for every rule. Injury knowledge = Out/Doubtful reports and reserve lists. Consensus ranks stand in for the owner's own files. 7 seasons only."
+ },
+ "rows": [
+  {
+   "format": "dynasty Superflex, dynasty rank",
+   "seasons": 7,
+   "teamWeeks": 24960,
+   "pointsPerWeek": {
+    "today": 101.4,
+    "byeFixed": 106.3,
+    "weekly": 111.3,
+    "stale": 99.6,
+    "best": 125
+   },
+   "weeklyMinusToday": {
+    "mean": 9.86,
+    "ci95": [
+     9.58,
+     10.12
+    ]
+   },
+   "byeFixedMinusToday": {
+    "mean": 4.87,
+    "ci95": [
+     4.57,
+     5.18
+    ]
+   },
+   "weeklyMinusByeFixed": {
+    "mean": 4.99,
+    "ci95": [
+     4.67,
+     5.29
+    ]
+   },
+   "weeklyMinusStale": {
+    "mean": 11.14,
+    "ci95": [
+     10.53,
+     11.62
+    ]
+   },
+   "pctTeamWeeksStartingAByePlayer": {
+    "allWeeks": 42.8,
+    "weeksWithByes": 76.8,
+    "freshWeeklyFile": 4,
+    "staleWeeklyFile": 45.8
+   },
+   "weeklyBetterPct": 80.7,
+   "perSeasonWeeklyMinusToday": {
+    "2020": 9.26,
+    "2021": 9.96,
+    "2022": 9.85,
+    "2023": 9.32,
+    "2024": 10.3,
+    "2025": 10.09,
+    "2026": 10.21
+   }
+  },
+  {
+   "format": "dynasty 1QB, dynasty rank",
+   "seasons": 7,
+   "teamWeeks": 24960,
+   "pointsPerWeek": {
+    "today": 83.2,
+    "byeFixed": 87.8,
+    "weekly": 91.6,
+    "stale": 82.1,
+    "best": 107.7
+   },
+   "weeklyMinusToday": {
+    "mean": 8.37,
+    "ci95": [
+     8,
+     8.77
+    ]
+   },
+   "byeFixedMinusToday": {
+    "mean": 4.56,
+    "ci95": [
+     4.22,
+     4.95
+    ]
+   },
+   "weeklyMinusByeFixed": {
+    "mean": 3.81,
+    "ci95": [
+     3.57,
+     4.04
+    ]
+   },
+   "weeklyMinusStale": {
+    "mean": 9.17,
+    "ci95": [
+     8.47,
+     9.9
+    ]
+   },
+   "pctTeamWeeksStartingAByePlayer": {
+    "allWeeks": 38.7,
+    "weeksWithByes": 69.3,
+    "freshWeeklyFile": 3.5,
+    "staleWeeklyFile": 41.3
+   },
+   "weeklyBetterPct": 76.3,
+   "perSeasonWeeklyMinusToday": {
+    "2020": 9.11,
+    "2021": 8.21,
+    "2022": 7.71,
+    "2023": 8.3,
+    "2024": 9.17,
+    "2025": 7.84,
+    "2026": 8.24
+   }
+  },
+  {
+   "format": "redraft 1QB, preseason rank",
+   "seasons": 7,
+   "teamWeeks": 24960,
+   "pointsPerWeek": {
+    "today": 75.2,
+    "byeFixed": 79,
+    "weekly": 81.5,
+    "stale": 74.6,
+    "best": 91.5
+   },
+   "weeklyMinusToday": {
+    "mean": 6.28,
+    "ci95": [
+     5.76,
+     6.84
+    ]
+   },
+   "byeFixedMinusToday": {
+    "mean": 3.84,
+    "ci95": [
+     3.54,
+     4.17
+    ]
+   },
+   "weeklyMinusByeFixed": {
+    "mean": 2.43,
+    "ci95": [
+     2.08,
+     2.82
+    ]
+   },
+   "weeklyMinusStale": {
+    "mean": 6.53,
+    "ci95": [
+     5.89,
+     7.3
+    ]
+   },
+   "pctTeamWeeksStartingAByePlayer": {
+    "allWeeks": 35.7,
+    "weeksWithByes": 64,
+    "freshWeeklyFile": 11.1,
+    "staleWeeklyFile": 37.6
+   },
+   "weeklyBetterPct": 74.4,
+   "perSeasonWeeklyMinusToday": {
+    "2020": 6.52,
+    "2021": 5.3,
+    "2022": 5.62,
+    "2023": 6.28,
+    "2024": 7.76,
+    "2025": 5.8,
+    "2026": 6.64
+   }
+  }
+ ]
+}

@@ -41,6 +41,13 @@ for season in range(2020, 2027):
     pool = sorted(set(list(pre['dynasty-op'])[:340]) | set(list(pre['redraft-overall'])[:240]))
     pool = [p for p in pool if pos.get(p) in ('QB', 'RB', 'WR', 'TE', 'FB')]
     team_wk = rw[['gsis_id', 'week', 'team', 'status']].dropna(subset=['gsis_id']).drop_duplicates(['gsis_id', 'week'], keep='last').set_index(['gsis_id', 'week'])
+    # nflverse has no roster rows for a team's bye week: take the player's team from the nearest week before (else after).
+    seen = {k: sorted(zip(d.week, d.team)) for k, d in team_wk.reset_index().groupby('gsis_id')}
+
+    def team_at(p, wk):
+        h = seen.get(p, []); before = [t for w, t in h if w <= wk]
+        return before[-1] if before else (h[0][1] if h else None)
+
     weeks = []
     for wk, c in cal.iterrows():
         sunday = c['max'] - pd.Timedelta(days=1) if c['max'].dayofweek == 0 else c['max']
@@ -56,11 +63,12 @@ for season in range(2020, 2027):
         out_ids = set(inj[inj.week == wk].gsis_id)
         rows = []
         for p in pool:
-            t, st = (team_wk.loc[(p, wk)][['team', 'status']] if (p, wk) in team_wk.index else (None, None))
+            has = (p, wk) in team_wk.index
+            t, st = team_at(p, wk), (team_wk.loc[(p, wk)].status if has else None)
             rows.append([pool.index(p), dyn.get(p), dyn1.get(p), red.get(p), weekly.get(p), round(float(pts.get((season, wk, p), 0.0)), 2),
                          int(p in out_ids or (st in ('RES', 'SUS', 'PUP', 'NFI', 'NON', 'EXE', 'RSN', 'RSR'))),  # what an injury tag would show
-                         int(t is not None and t not in playing), int(t in done if t is not None else 0), int(t is None or st in ('CUT', 'RET', 'DEV'))])
-        weeks.append({'week': int(wk), 'scrape': str(d)[:10], 'rows': rows})
+                         int(t is not None and t not in playing and (not has or st not in ('CUT', 'RET'))), int(t in done if t is not None else 0), int(t is None or st in ('CUT', 'RET', 'DEV'))])
+        weeks.append({'week': int(wk), 'scrape': str(d)[:10], 'rows': rows, 'byeTeams': 32 - len(playing)})
     json.dump({'season': season, 'pos': [('RB' if pos[p] == 'FB' else pos[p]) for p in pool],
                'pre': {k: [v.get(p) for p in pool] for k, v in pre.items()}, 'weeks': weeks}, open(f'{OUT}/{season}.json', 'w'))
-    print(season, 'players', len(pool), 'weeks', len(weeks), [w['week'] for w in weeks])
+    print(season, 'players', len(pool), 'weeks', len(weeks), 'bye flags', sum(r[7] for w in weeks for r in w['rows']), 'expected about', round(sum(w['byeTeams'] for w in weeks) / 32 * len(pool)))

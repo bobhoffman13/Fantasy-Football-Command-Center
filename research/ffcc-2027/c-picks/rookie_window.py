@@ -48,11 +48,9 @@ def store():
                       e.page_type.eq('dynasty-overall') | (e.page_type.eq('dynasty-offense') & e.ecr_type.eq('do'))], ['rk', 'sf', 'one'], '')
     e = e.assign(page=page)[page != ''].rename(columns={'scrape_date': 'date'})
     e = e[e.pos.isin(L.POS)][['page', 'date', 'fp_id', 'player', 'pos', 'team', 'ecr', 'sd']]
-    # DynastyProcess converted 2QB ranks fill Superflex before the Superflex page exists (Apr to Oct 2020)
-    v = f.dp_values(); first = e[e.page == 'sf'].date.min()
-    v = v[(v.commit_date < first) & v.ecr_2qb.notna()]
-    v = pd.DataFrame(dict(page='sf', date=v.commit_date, fp_id=v.fp_id, player=v.player, pos=v.pos, team=v.team, ecr=v.ecr_2qb, sd=np.nan))
-    parts = [e, v]
+    # Superflex comes ONLY from the raw Superflex page (from 2020-10-16). dp_values() must not be used to fill earlier dates:
+    # until May 2021 its 2QB rank was modelled from the 1QB page and put quarterbacks 10 to 19 ranks too high.
+    parts = [e]
     p = L.CACHE / 'fp_archive_2018_2020.parquet'
     if p.exists():
         a = pd.read_parquet(p); a = a[a.date < e[e.page == 'one'].date.min()]

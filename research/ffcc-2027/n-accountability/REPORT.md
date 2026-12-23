@@ -3,14 +3,15 @@
 Added by the PI because the brief asks for recommendation accountability and no other workstream tests it. All numbers REAL unless marked.
 
 ## Findings
-1. **Close start/sit calls are almost coin flips.** When two active players sit within 3 spots of each other in weekly expert consensus,
-   the higher-ranked one wins 52.5% of the time (95% interval 52.2 to 52.7) and gains 0.63 points on average, against a spread of 9.9 points
-   (33,981 pairs, 7 seasons). At 4 to 8 spots it is 56.6%, at 9 to 15 spots 62.1%, at 16+ spots 70.5%.
-2. **Your record cannot prove a normal edge.** Showing a real 1-point edge needs about 760 decisions; a half-point edge about 3,000.
-   Five leagues with two close calls a week give 170 a season, so 4.5 and 18 seasons.
-3. **A "fair" dynasty trade is far wider than any trade score suggests.** Two players priced within 5% of each other differ by a typical 10% after
-   one month, 50% after six months, a factor of 2 after a year and 3.3 after two years (4,471 pairs, 22 start dates, 2020 to 2025).
-4. **Trades cannot be judged early.** The side that is ahead after one month is the side ahead after 24 months only 55% of the time; after 6 months 68%, after 12 months 78%.
+1. **Close start/sit calls are almost coin flips.** When two active players sit within 3 spots of each other in Sunday-morning expert
+   consensus, the higher-ranked one wins 52.7% of the time (95% interval 52.5 to 52.9) and gains 0.61 points on average, against a spread of
+   9.8 points (34,720 pairs, 2021 to 2026 week 15). At 4 to 8 spots it is 56.7%, at 9 to 15 spots 61.6%, at 16+ spots 69.8%.
+   Thursday-evening ranks (52.5%) and full-PPR scoring (52.9%) give the same picture.
+2. **Your record cannot prove a normal edge.** Showing a real 1-point edge needs about 750 decisions; a half-point edge about 3,000.
+   Five leagues with two close calls a week give 170 a season, so 4.4 and 18 seasons.
+3. **A "fair" dynasty trade is far wider than any trade score suggests.** Two players priced within 5% of each other differ by a typical 12% after
+   one month, 51% after six months, a factor of 2.1 after a year and 3.4 after two years (4,415 pairs, 21 start dates, Nov 2020 to Nov 2025).
+4. **Trades cannot be judged early.** The side that is ahead after one month is the side ahead after 24 months only 57% of the time; after 6 months 69%, after 12 months 78%.
 
 ## What to build
 - **Ledger** (`ledger.mjs`, tested): append-only record of the advice, the alternative, the inputs version and the later result. It answers
@@ -25,8 +26,9 @@ Added by the PI because the brief asks for recommendation accountability and no 
 - Any "trade won/lost" grade before 12 months.
 
 ## Limits
-Pairs in a week overlap, so intervals resample whole seasons (only 7). Pairs where one player was inactive are excluded, so this measures ranking skill
-between active players. Dynasty values are expert consensus, not trade prices. Thursday games are removed because the archive is scraped on Fridays.
+Pairs in a week overlap, so intervals resample whole seasons (only 6 or 7). The expert ranks are for full PPR. Pairs where one player was inactive are excluded, so this measures ranking skill
+between active players. Dynasty values are expert consensus, not trade prices. The first version used a series that changes method in May 2021 and lost
+players whose ids changed at their draft; both were fixed and the conclusions did not move. Games already played when the ranks were captured are removed.
 
 | Capability | Class |
 |---|---|
@@ -37,7 +39,8 @@ between active players. Dynasty values are expert consensus, not trade prices. T
 
 ## Reproduce
 ```bash
-python3 -W ignore research/ffcc-2027/n-accountability/power.py
+python3 -W ignore research/ffcc-2027/e-models/weekly/extract_weekly_history.py   # once, writes to /tmp/weekly
+python3 -W ignore research/ffcc-2027/n-accountability/power.py --sunday          # also: no flag (Thursday ranks), --ppr
 python3 -W ignore research/ffcc-2027/n-accountability/trades_power.py
 node --test research/ffcc-2027/n-accountability/ledger.test.mjs
 ```

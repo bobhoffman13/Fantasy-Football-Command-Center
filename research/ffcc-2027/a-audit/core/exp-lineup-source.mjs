@@ -3,6 +3,7 @@
 //   today    = dynasty (or season) rank, no bye knowledge      -> the app when no weekly file applies
 //   byeFixed = the same rank, but players on bye are benched   -> what the app claims to do
 //   weekly   = this week's consensus rank                      -> the app with a weekly file
+//   stale    = LAST week's consensus rank                      -> the app before the new file arrives
 // Run exp_lineup_source.py first.   node research/ffcc-2027/a-audit/core/exp-lineup-source.mjs
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { optimizeLineup, weeklyRankOf } from '../../../../js/lib/lineup.js';
@@ -32,7 +33,7 @@ function draft(S, F, r) {
   return teams;
 }
 
-const RULES = ['today', 'byeFixed', 'weekly'];
+const KEYS = ['today', 'byeFixed', 'weekly', 'stale', 'best'];
 const out = [];
 for (const [name, F] of Object.entries(FORMATS)) {
   const bySeason = [];
@@ -40,30 +41,37 @@ for (const [name, F] of Object.entries(FORMATS)) {
     const file = `/tmp/a-core/lineups/${season}.json`;
     if (!existsSync(file)) continue;
     const S = JSON.parse(readFileSync(file));
-    const a = { season, n: 0, today: 0, byeFixed: 0, weekly: 0, best: 0, byeStarters: 0, byeWeeks: 0, weeklyWins: 0, ties: 0 };
+    const a = { season, n: 0, ns: 0, weeklyS: 0, today: 0, byeFixed: 0, weekly: 0, stale: 0, best: 0, byeTeamWeeks: 0, byeWeeks: 0, byeWeeksInByeWeeks: 0, weeklyByeWeeks: 0, staleByeWeeks: 0, weeklyWins: 0, ties: 0 };
     for (let L = 0; L < LEAGUES; L++) {
       const teams = draft(S, F, rng(hashSeed(name, season, L)));
-      for (const W of S.weeks) for (const t of teams) {
+      for (const [wi, W] of S.weeks.entries()) for (const t of teams) {
+        const prev = S.weeks[wi - 1]?.week === W.week - 1 ? S.weeks[wi - 1] : null;
         const P = t.map((p) => { const x = W.rows[p.i]; return { x, p }; }).filter(({ x }) => !x[8]) // drop players who already played on Thursday
-          .map(({ x, p }) => ({ playerId: p.i, positions: [p.pos], rank: F.live === 'pre' ? p.rank : x[F.live], weekly: x[4] != null ? { rank: x[4] } : null, pts: x[5], bye: !!x[7], startable: !x[6] }));
+          .map(({ x, p }) => ({ playerId: p.i, positions: [p.pos], rank: F.live === 'pre' ? p.rank : x[F.live], weekly: x[4] != null ? { rank: x[4] } : null, last: prev?.rows[p.i][4] ?? null, pts: x[5], bye: !!x[7], startable: !x[6] }));
         const score = (l) => l.starters.reduce((s, q) => s + (q.player?.pts || 0), 0);
-        const today = optimizeLineup(P, F.slots);
-        const res = { today: score(today), byeFixed: score(optimizeLineup(P.map((q) => ({ ...q, startable: q.startable && !q.bye })), F.slots)), weekly: score(optimizeLineup(P, F.slots, { rankOf: weeklyRankOf })), best: optimalLineup(P, F.slots, (q) => q.pts).total };
-        const onBye = today.starters.filter((q) => q.player?.bye).length;
-        a.n++; a.byeStarters += onBye; if (onBye) a.byeWeeks++;
+        const starts = (l) => l.starters.some((q) => q.player?.bye);
+        const today = optimizeLineup(P, F.slots), weekly = optimizeLineup(P, F.slots, { rankOf: weeklyRankOf });
+        const stale = prev ? optimizeLineup(P.map((q) => ({ ...q, weekly: q.last != null ? { rank: q.last } : null })), F.slots, { rankOf: weeklyRankOf }) : null;
+        const res = { today: score(today), byeFixed: score(optimizeLineup(P.map((q) => ({ ...q, startable: q.startable && !q.bye })), F.slots)), weekly: score(weekly), best: optimalLineup(P, F.slots, (q) => q.pts).total };
+        a.n++; a.byeWeeks += starts(today); a.weeklyByeWeeks += starts(weekly);
+        if (W.byeTeams) { a.byeTeamWeeks++; a.byeWeeksInByeWeeks += starts(today); }
+        if (stale) { a.ns++; a.stale += score(stale); a.weeklyS += res.weekly; a.staleByeWeeks += starts(stale); }
         for (const k of ['today', 'byeFixed', 'weekly', 'best']) a[k] += res[k];
         if (Math.abs(res.weekly - res.today) < 1e-9) a.ties++; else if (res.weekly > res.today) a.weeklyWins++;
       }
     }
     for (const k of ['today', 'byeFixed', 'weekly', 'best']) a[k] /= a.n;
+    a.stale /= a.ns; a.weeklyS /= a.ns;
     bySeason.push(a);
   }
   const mean = (k, rows = bySeason) => rows.reduce((s, x) => s + x[k], 0) / rows.length;
   const r = rng(5); const boot = (fn) => { const v = []; for (let b = 0; b < 4000; b++) v.push(fn(Array.from(bySeason, () => bySeason[Math.floor(r() * bySeason.length)]))); v.sort((x, y) => x - y); return [v[100], v[3899]].map((x) => +x.toFixed(2)); };
+  const pct = (k, d) => +(100 * bySeason.reduce((s, x) => s + x[k], 0) / bySeason.reduce((s, x) => s + x[d], 0)).toFixed(1);
   const diff = (p, q) => ({ mean: +(mean(p) - mean(q)).toFixed(2), ci95: boot((rows) => mean(p, rows) - mean(q, rows)) });
-  out.push({ format: name, seasons: bySeason.length, teamWeeks: bySeason.reduce((s, x) => s + x.n, 0), pointsPerWeek: Object.fromEntries(['today', 'byeFixed', 'weekly', 'best'].map((k) => [k, +mean(k).toFixed(1)])),
+  out.push({ format: name, seasons: bySeason.length, teamWeeks: bySeason.reduce((s, x) => s + x.n, 0), pointsPerWeek: Object.fromEntries(KEYS.map((k) => [k, +mean(k).toFixed(1)])),
     weeklyMinusToday: diff('weekly', 'today'), byeFixedMinusToday: diff('byeFixed', 'today'), weeklyMinusByeFixed: diff('weekly', 'byeFixed'),
-    pctTeamWeeksStartingABye: +(100 * bySeason.reduce((s, x) => s + x.byeWeeks, 0) / bySeason.reduce((s, x) => s + x.n, 0)).toFixed(1),
+    weeklyMinusStale: { mean: +(mean('weeklyS') - mean('stale')).toFixed(2), ci95: boot((rows) => mean('weeklyS', rows) - mean('stale', rows)) },
+    pctTeamWeeksStartingAByePlayer: { allWeeks: pct('byeWeeks', 'n'), weeksWithByes: pct('byeWeeksInByeWeeks', 'byeTeamWeeks'), freshWeeklyFile: pct('weeklyByeWeeks', 'n'), staleWeeklyFile: pct('staleByeWeeks', 'ns') },
     weeklyBetterPct: +(100 * bySeason.reduce((s, x) => s + x.weeklyWins, 0) / bySeason.reduce((s, x) => s + x.n - x.ties, 0)).toFixed(1),
     perSeasonWeeklyMinusToday: Object.fromEntries(bySeason.map((x) => [x.season, +(x.weekly - x.today).toFixed(2)])) });
   console.log(JSON.stringify(out.at(-1), null, 1));

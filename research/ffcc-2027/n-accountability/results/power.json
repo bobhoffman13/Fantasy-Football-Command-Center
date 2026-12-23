@@ -1,11 +1,13 @@
 {
  "_meta": {
   "evidence": "REAL",
-  "source": "nflverse results; FantasyPros weekly consensus via DynastyProcess archive (Thursday games removed)",
+  "source": "nflverse results; FantasyPros weekly consensus via the DynastyProcess archive (games already played are removed)",
   "seasons": "2020 to 2026 week 15",
   "pairs": 209330,
   "scoring": "half-PPR",
-  "limit": "Both players active. Pairs within a week overlap, so intervals resample whole seasons (7)."
+  "rankTime": "Thursday evening",
+  "weeks": 104,
+  "limit": "Both players active. Pairs within a week overlap, so intervals resample whole seasons. Expert ranks are for full PPR."
  },
  "pairs": [
   {

@@ -144,52 +144,42 @@ def evaluate(q, h, name, tw, frac=0.1):
     """Out-of-sample accuracy and the decile trade for one model."""
     y, p = q[f'y_{h}'].to_numpy(), q['p_' + name].to_numpy()
     v0, v1 = q.v.to_numpy(), q[f'v_{h}'].to_numpy()
-    zero, drift, core = np.zeros(len(q)), q.p_drift.to_numpy(), q.p_core.to_numpy()
+    drift, core = q.p_drift.to_numpy(), q.p_core.to_numpy()
     g = q.month.to_numpy()
-    top, bot = deciles(p, g, frac)
+    demean = lambda x: x - pd.Series(x).groupby(g).transform('mean').to_numpy()
+    yc, pc = demean(y), demean(p)                                      # movement relative to the same month's average
     ry, rp = group_ranks(y, g), group_ranks(p, g)
-    med = pd.Series(y).groupby(g).transform('median').to_numpy()
-
     ve = q.v_entry.to_numpy()
-    seen = np.isfinite(ve).astype(float)
-    ve = np.nan_to_num(ve)
-    yc = y - pd.Series(y).groupby(g).transform('mean').to_numpy()       # movement relative to the same month's average
-    pc = p - pd.Series(p).groupby(g).transform('mean').to_numpy()
+    seen, ve = np.isfinite(ve).astype(float), np.nan_to_num(ve)
 
-    def ret(sel, w):
-        den = (w * sel * v0).sum()
-        return (w * sel * v1).sum() / den - 1 if den > 0 else np.nan
-
-    def late(sel, w):
-        den = (w * sel * seen * ve).sum()
-        return (w * sel * seen * v1).sum() / den - 1 if den > 0 else np.nan
-
-    def stat(w):
-        rt, rb, ra = ret(top, w), ret(bot, w), ret(np.ones(len(q)), w)
-        return np.array([r2(y, p, zero, w), r2(y, p, drift, w), r2(y, p, core, w), r2(yc, pc, zero, w), wcorr(rp, ry, w), rt, rb, ra,
-                         rt - rb, rt - ra, (1 - COST) * (1 + rt) - (1 + rb), 1 - (1 + rb) / (1 + rt), late(top, w) - late(bot, w)])
-    ctop, cbot = deciles(q.p_core.to_numpy(), g, frac)
-    dsp = lambda w: (ret(top, w) - ret(bot, w)) - (ret(ctop, w) - ret(cbot, w))
-    dci = tw.ci(lambda w: np.array([dsp(w)]))
-    names = ['r2_vs_no_change', 'r2_vs_drift', 'r2_vs_core', 'r2_relative_to_month', 'rank_corr', 'top_decile_return', 'bottom_decile_return',
-             'all_return', 'spread', 'top_minus_all', 'net_swap_gain_after_10pct', 'break_even_cost',
-             'spread_if_traded_two_weeks_later']
-    est, ci = stat(np.ones(len(q))), tw.ci(stat)
-    res = {n: {'est': est[i], 'ci95': [ci[0][i], ci[1][i]]} for i, n in enumerate(names)}
+    def side(p_):
+        return deciles(p_, g, frac)
+    top, bot = side(p)
+    ctop, cbot = side(core)
+    ret = lambda sel: tw.ratio(sel * v1, sel * v0) - 1
+    late = lambda sel: tw.ratio(sel * seen * v1, sel * seen * ve) - 1
+    rt, rb, ra = ret(top), ret(bot), ret(np.ones(len(q)))
+    st = {'r2_vs_no_change': tw.r2(y, p), 'r2_vs_drift': tw.r2(y, p, drift), 'r2_vs_core': tw.r2(y, p, core), 'r2_relative_to_month': tw.r2(yc, pc),
+          'rank_corr': tw.corr(rp, ry), 'top_decile_return': rt, 'bottom_decile_return': rb, 'all_return': ra, 'spread': rt - rb, 'top_minus_all': rt - ra,
+          'net_swap_gain_after_10pct': (1 - COST) * (1 + rt) - (1 + rb), 'break_even_cost': 1 - (1 + rb) / (1 + rt),
+          'spread_if_traded_two_weeks_later': late(top) - late(bot), 'spread_minus_core_spread': (rt - rb) - (ret(ctop) - ret(cbot))}
+    res = {k: {'est': e[0], 'ci95': e[1:]} for k, e in ((k, tw.est(v)) for k, v in st.items())}
+    med = pd.Series(y).groupby(g).transform('median').to_numpy()
     t, b = top > 0, bot > 0
-    res['spread_minus_core_spread'] = {'est': dsp(np.ones(len(q))), 'ci95': [dci[0][0], dci[1][0]]}
     res['wrong'] = {'top_decile_below_median_player': float(np.mean(y[t] < med[t])), 'top_decile_lost_value': float(np.mean(v1[t] < v0[t])),
                     'bottom_decile_above_median_player': float(np.mean(y[b] > med[b])), 'bottom_decile_gained_value': float(np.mean(v1[b] > v0[b]))}
-    pair = q.assign(t=top, b=bot).groupby('month').apply(
-        lambda x: np.mean((x.v[x.t > 0].to_numpy() * 0 + x[f'v_{h}'][x.t > 0].to_numpy() / x.v[x.t > 0].to_numpy())[:, None]
-                          < (x[f'v_{h}'][x.b > 0].to_numpy() / x.v[x.b > 0].to_numpy())[None, :]))
-    res['wrong']['single_swap_ends_worse'] = float(pair.mean())
+    rel = v1 / v0
+    pair = [np.mean(rel[t & (g == m)][:, None] < rel[b & (g == m)][None, :]) for m in np.unique(g)]
+    res['wrong']['single_swap_ends_worse'] = float(np.mean(pair))
     res['mean_start_value'] = {'top': float(v0[t].mean()), 'bottom': float(v0[b].mean())}
-    res['points_above_replacement_per_1000_value'] = {k: float(1000 * q[f'prod_{h}'][x].sum() / v0[x].sum()) for k, x in (('top', t), ('bottom', b))}
-    res['points_above_replacement_per_player'] = {k: float(q[f'prod_{h}'][x].mean()) for k, x in (('top', t), ('bottom', b))}
+    par = q[f'prod_{h}'].to_numpy()
+    res['points_above_replacement_per_1000_value'] = {k: float(1000 * par[x].sum() / v0[x].sum()) for k, x in (('top', t), ('bottom', b))}
+    res['points_above_replacement_per_player'] = {k: float(par[x].mean()) for k, x in (('top', t), ('bottom', b))}
     res['mix'] = {'top': q.grp[t].value_counts(normalize=True).head(5).round(2).to_dict(), 'bottom': q.grp[b].value_counts(normalize=True).head(5).round(2).to_dict()}
     res['points_per_player'] = {'top': float((v1 - v0)[t].mean()), 'bottom': float((v1 - v0)[b].mean())}
-    res['spread_by_league_year'] = {int(l): ret(top * (q.ly == l), 1.0) - ret(bot * (q.ly == l), 1.0) for l in sorted(q.ly.unique())}
+    ly = q.ly.to_numpy()
+    one = lambda sel: (sel * v1).sum() / (sel * v0).sum()
+    res['spread_by_league_year'] = {int(l): one(top * (ly == l)) - one(bot * (ly == l)) for l in np.unique(ly)}
     return res
 
 
@@ -229,13 +219,11 @@ def main(kind):
             o['models'][n] = evaluate(q, h, n, tw)
         y = q[f'y_{h}'].to_numpy()
         o['ablation_r2_gain_over_core'] = {}
+        b, ry = q.p_core.to_numpy(), group_ranks(y, q.month)
+        rb = tw.corr(group_ranks(b, q.month), ry)
         for s in list(SIGNALS) + ['ridge lam .03', 'ridge lam 3', 'gbm bigger', 'gbm smaller']:
-            c = ('p_core+' + s) if s in SIGNALS else 'p_' + s
-            p, b = q[c].to_numpy(), q.p_core.to_numpy()
-            rp, rb, ry = group_ranks(p, q.month), group_ranks(b, q.month), group_ranks(y, q.month)
-            st = lambda w: np.array([r2(y, p, b, w), wcorr(rp, ry, w) - wcorr(rb, ry, w)])
-            e, ci = st(np.ones(len(q))), tw.ci(st)
-            o['ablation_r2_gain_over_core'][s] = {'r2_gain': [e[0], ci[0][0], ci[1][0]], 'rank_corr_gain': [e[1], ci[0][1], ci[1][1]]}
+            p = q[('p_core+' + s) if s in SIGNALS else 'p_' + s].to_numpy()
+            o['ablation_r2_gain_over_core'][s] = {'r2_gain': tw.est(tw.r2(y, p, b)), 'rank_corr_gain': tw.est(tw.corr(group_ranks(p, q.month), ry) - rb)}
         out[f'h{h}'] = o
         q[['month', 'date', 'key', 'pos', 'grp', 'ly', 'v', f'v_{h}', f'y_{h}'] + [c for c in q if c.startswith('p_') and c[2:] in ('drift', 'core', 'ridge', 'gbm')]
           ].to_parquet(f'{TMP}/s1_oos_{kind}_{h}.parquet')

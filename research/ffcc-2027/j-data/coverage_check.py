@@ -173,7 +173,20 @@ if any(col.values()):
     OUT['college_production'] = {'link_by_draft_year': link, 'receptions_per_target_by_season': rate,
                                  'reading': 'A true catch rate is about 0.65. Values far above it mean incomplete passes were not attributed to a target.'}
 
-# 9. Freshness stamps published with each nflverse release -------------------------------------------------
+# 9. A news feed we can make ourselves: day-to-day depth chart changes at fantasy positions, 2026 season -----
+d = pd.read_parquet(f'{DATA}/nflverse/depth_charts_2026.parquet', columns=['dt', 'team', 'gsis_id', 'pos_abb', 'pos_rank'])
+d = d[d.pos_abb.isin(SKILL) & d.gsis_id.notna() & (d.dt >= '2026-09-08')]
+d = d[d.dt.isin(d.groupby(d.dt.str[:10]).dt.max())]                          # last chart of each day
+S = {k: dict(zip(zip(x.team, x.pos_abb, x.gsis_id), x.pos_rank.astype(int))) for k, x in d.groupby('dt')}
+ch = []
+for a, b in zip(sorted(S), sorted(S)[1:]):
+    A, B = S[a], S[b]
+    ch.append({'moved': sum(1 for q, v in B.items() if q in A and v != A[q]), 'new_first_string': sum(1 for q, v in B.items() if v == 1 and A.get(q, 99) > 1), 'players': len(B)})
+ch = pd.DataFrame(ch)
+OUT['own_wire_depth_chart_changes_2026_season'] = {'days': len(ch), 'players_listed_per_day': int(ch.players.median()), 'median_players_moving_per_day': float(ch.moved.median()),
+                                                  'median_new_first_string_per_day': float(ch.new_first_string.median()), 'mean_new_first_string_per_day': r(ch.new_first_string.mean(), 2)}
+
+# 10. Freshness stamps published with each nflverse release -------------------------------------------------
 if '--fetch' in sys.argv:
     OUT['release_last_updated'] = {}
     for t in ('stats_player', 'snap_counts', 'injuries', 'depth_charts', 'rosters', 'pbp_participation', 'nextgen_stats', 'ftn_charting', 'schedules', 'draft_picks', 'combine', 'contracts', 'trades'):

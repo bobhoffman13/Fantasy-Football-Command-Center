@@ -1,9 +1,9 @@
 {
  "_meta": {
   "evidence": "REAL",
-  "source": "DynastyProcess dated Superflex values (expert consensus, not trades)",
-  "pairs": 4471,
-  "startDates": 22,
+  "source": "FantasyPros superflex dynasty consensus via the DynastyProcess archive, mapped to values (expert consensus, not trades)",
+  "pairs": 4415,
+  "startDates": 21,
   "startYears": [
    2020,
    2021,
@@ -18,84 +18,84 @@
  "spread": [
   {
    "months": 1,
-   "pairs": 4471,
-   "typicalGap": "10%",
-   "sdLogRatio": 0.37,
-   "swapsToProve10pctEdge": 118,
-   "swapsToProve25pctEdge": 22
+   "pairs": 4415,
+   "typicalGap": "12%",
+   "sdLogRatio": 0.454,
+   "swapsToProve10pctEdge": 178,
+   "swapsToProve25pctEdge": 32
   },
   {
    "months": 3,
-   "pairs": 4471,
-   "typicalGap": "24%",
-   "sdLogRatio": 0.656,
-   "swapsToProve10pctEdge": 371,
-   "swapsToProve25pctEdge": 68
+   "pairs": 4415,
+   "typicalGap": "26%",
+   "sdLogRatio": 0.606,
+   "swapsToProve10pctEdge": 317,
+   "swapsToProve25pctEdge": 58
   },
   {
    "months": 6,
-   "pairs": 4471,
-   "typicalGap": "50%",
-   "sdLogRatio": 0.89,
-   "swapsToProve10pctEdge": 684,
-   "swapsToProve25pctEdge": 125
+   "pairs": 4415,
+   "typicalGap": "51%",
+   "sdLogRatio": 0.896,
+   "swapsToProve10pctEdge": 694,
+   "swapsToProve25pctEdge": 127
   },
   {
    "months": 12,
-   "pairs": 4471,
-   "typicalGap": "100%",
-   "sdLogRatio": 1.357,
-   "swapsToProve10pctEdge": 1590,
-   "swapsToProve25pctEdge": 290
+   "pairs": 4415,
+   "typicalGap": "106%",
+   "sdLogRatio": 1.361,
+   "swapsToProve10pctEdge": 1598,
+   "swapsToProve25pctEdge": 292
   },
   {
    "months": 24,
-   "pairs": 3594,
-   "typicalGap": "230%",
-   "sdLogRatio": 2.05,
-   "swapsToProve10pctEdge": 3626,
-   "swapsToProve25pctEdge": 662
+   "pairs": 3589,
+   "typicalGap": "239%",
+   "sdLogRatio": 2.036,
+   "swapsToProve10pctEdge": 3576,
+   "swapsToProve25pctEdge": 652
   }
  ],
  "earlyVsLate": [
   {
    "monthsAfterTrade": 1,
-   "pairs": 3560,
-   "corrWith24Months": 0.17,
-   "sameWinnerAt24Months": 0.553,
+   "pairs": 3572,
+   "corrWith24Months": 0.25,
+   "sameWinnerAt24Months": 0.572,
    "ci": [
-    0.529,
-    0.577
+    0.553,
+    0.596
    ]
   },
   {
    "monthsAfterTrade": 3,
-   "pairs": 3577,
-   "corrWith24Months": 0.38,
-   "sameWinnerAt24Months": 0.624,
+   "pairs": 3580,
+   "corrWith24Months": 0.42,
+   "sameWinnerAt24Months": 0.628,
    "ci": [
-    0.615,
-    0.634
+    0.617,
+    0.65
    ]
   },
   {
    "monthsAfterTrade": 6,
-   "pairs": 3588,
-   "corrWith24Months": 0.55,
-   "sameWinnerAt24Months": 0.683,
+   "pairs": 3583,
+   "corrWith24Months": 0.56,
+   "sameWinnerAt24Months": 0.687,
    "ci": [
-    0.672,
-    0.694
+    0.673,
+    0.7
    ]
   },
   {
    "monthsAfterTrade": 12,
-   "pairs": 3589,
+   "pairs": 3581,
    "corrWith24Months": 0.73,
-   "sameWinnerAt24Months": 0.776,
+   "sameWinnerAt24Months": 0.777,
    "ci": [
-    0.764,
-    0.788
+    0.759,
+    0.795
    ]
   }
  ]

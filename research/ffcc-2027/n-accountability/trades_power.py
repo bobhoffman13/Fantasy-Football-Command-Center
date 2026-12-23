@@ -1,4 +1,4 @@
-"""How long until a dynasty trade can be judged? REAL dated Superflex consensus values, 2020 to 2026.
+"""How long until a dynasty trade can be judged? REAL dated Superflex consensus values, Nov 2020 to Dec 2026.
 
 For pairs of players the consensus priced within 5% of each other on a date, how far apart are they 1 to 24
 months later, how many such swaps would prove a real edge, and does early movement predict the later result?
@@ -11,7 +11,7 @@ import ffdata as f
 OUT = pathlib.Path(__file__).parent / 'results'; FLOOR = 25.0
 # About 28 players were renamed or changed fp_id around their NFL Draft; link them by id first, then by name and position,
 # otherwise the old id looks worthless later and exaggerates the spread.
-v = f.dp_values(); v = v[v.pos.isin(f.SKILL)].dropna(subset=['fp_id']).copy()
+v = f.sf_values(); v = v[v.pos.isin(f.SKILL)].dropna(subset=['fp_id']).copy()
 ALIAS = {'cam ward': 'cameron ward', 'gabe davis': 'gabriel davis', 'tank dell': 'nathaniel dell', 'hollywood brown': 'marquise brown'}
 v['nm'] = v.player.str.lower().str.replace(r"[.'’]", '', regex=True).str.replace(r'\s+(jr|sr|ii|iii|iv|v)$', '', regex=True).str.strip().replace(ALIAS)
 byname = v.dropna(subset=['gsis_id']).drop_duplicates(['nm', 'pos'], keep='last').set_index(['nm', 'pos']).gsis_id
@@ -42,7 +42,7 @@ for t in starts:
         a, b = (ids[i], ids[j]) if rng.random() < .5 else (ids[j], ids[i])
         rows.append({'start': t, 'year': t.year, 'v0': (x[i] + x[j]) / 2, **{f'd{h}': float(np.log(s[a] / s[b])) for h, s in fut.items()}, **{f'raw{h}': float(s[a] - s[b]) for h, s in fut.items()}})
 d = pd.DataFrame(rows)
-res = {'_meta': {'evidence': 'REAL', 'source': 'DynastyProcess dated Superflex values (expert consensus, not trades)', 'pairs': int(len(d)), 'startDates': len(d.start.unique()), 'startYears': sorted(int(y) for y in d.year.unique()), 'floor': FLOOR, 'minValue': 800}, 'spread': [], 'earlyVsLate': []}
+res = {'_meta': {'evidence': 'REAL', 'source': 'FantasyPros superflex dynasty consensus via the DynastyProcess archive, mapped to values (expert consensus, not trades)', 'pairs': int(len(d)), 'startDates': len(d.start.unique()), 'startYears': sorted(int(y) for y in d.year.unique()), 'floor': FLOOR, 'minValue': 800}, 'spread': [], 'earlyVsLate': []}
 for h in (1, 3, 6, 12, 24):
     c = d.dropna(subset=[f'd{h}']); s = c[f'd{h}'].std(); mad = c[f'd{h}'].abs().median()
     n = lambda e: int(round((2.8 * s / np.log(1 + e)) ** 2))

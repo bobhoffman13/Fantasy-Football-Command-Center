@@ -1,0 +1,511 @@
+{
+ "_meta": {
+  "label": "REAL weekly points and dated consensus ranks; SYNTHETIC rosters and schedules",
+  "seasons": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "leaguesPerSeason": 40,
+  "caveat": "Static drafted rosters set by consensus. Real leagues add trades, waivers and absent managers, so true team strength may spread more than here."
+ },
+ "teamWeekSd": 23.6,
+ "trueTeamSd": 9.7,
+ "impliedPriorWeeks": 5.9,
+ "gameWin": {
+  "n": 14400,
+  "brierApp": 0.2366,
+  "brierCoinFlip": 0.25,
+  "ciAppMinusCoin": [
+   -0.0165,
+   -0.0109
+  ],
+  "byPriorWeeks": {
+   "0": 0.2434,
+   "3": 0.2366,
+   "6": 0.2357,
+   "10": 0.2365,
+   "15": 0.238,
+   "25": 0.2405
+  },
+  "ciPrior10MinusPrior3": [
+   -0.001,
+   0.0007
+  ],
+  "bins": [
+   {
+    "range": "0-0.1",
+    "n": 12,
+    "said": 0.081,
+    "happened": 0.5
+   },
+   {
+    "range": "0.1-0.2",
+    "n": 236,
+    "said": 0.166,
+    "happened": 0.246
+   },
+   {
+    "range": "0.2-0.3",
+    "n": 1063,
+    "said": 0.26,
+    "happened": 0.294
+   },
+   {
+    "range": "0.3-0.4",
+    "n": 2337,
+    "said": 0.355,
+    "happened": 0.382
+   },
+   {
+    "range": "0.4-0.5",
+    "n": 3458,
+    "said": 0.452,
+    "happened": 0.457
+   },
+   {
+    "range": "0.5-0.6",
+    "n": 3490,
+    "said": 0.548,
+    "happened": 0.542
+   },
+   {
+    "range": "0.6-0.7",
+    "n": 2418,
+    "said": 0.645,
+    "happened": 0.617
+   },
+   {
+    "range": "0.7-0.8",
+    "n": 1116,
+    "said": 0.741,
+    "happened": 0.684
+   },
+   {
+    "range": "0.8-0.9",
+    "n": 255,
+    "said": 0.832,
+    "happened": 0.761
+   },
+   {
+    "range": "0.9-1",
+    "n": 15,
+    "said": 0.914,
+    "happened": 0.933
+   }
+  ]
+ },
+ "playoff": {
+  "after 4 of 13 weeks": {
+   "n": 2880,
+   "brier": 0.1803,
+   "brierBaseRate": 0.25,
+   "bins": [
+    {
+     "range": "0-0.1",
+     "n": 495,
+     "said": 0.037,
+     "happened": 0.115
+    },
+    {
+     "range": "0.1-0.2",
+     "n": 291,
+     "said": 0.147,
+     "happened": 0.247
+    },
+    {
+     "range": "0.2-0.3",
+     "n": 244,
+     "said": 0.252,
+     "happened": 0.336
+    },
+    {
+     "range": "0.3-0.4",
+     "n": 222,
+     "said": 0.349,
+     "happened": 0.365
+    },
+    {
+     "range": "0.4-0.5",
+     "n": 191,
+     "said": 0.448,
+     "happened": 0.476
+    },
+    {
+     "range": "0.5-0.6",
+     "n": 217,
+     "said": 0.549,
+     "happened": 0.47
+    },
+    {
+     "range": "0.6-0.7",
+     "n": 214,
+     "said": 0.65,
+     "happened": 0.626
+    },
+    {
+     "range": "0.7-0.8",
+     "n": 208,
+     "said": 0.752,
+     "happened": 0.745
+    },
+    {
+     "range": "0.8-0.9",
+     "n": 263,
+     "said": 0.852,
+     "happened": 0.722
+    },
+    {
+     "range": "0.9-1",
+     "n": 535,
+     "said": 0.964,
+     "happened": 0.89
+    }
+   ],
+   "withUnknownStrength": {
+    "brier": 0.1746,
+    "ciMinusApp": [
+     -0.008,
+     -0.0036
+    ],
+    "bins": [
+     {
+      "range": "0-0.1",
+      "n": 289,
+      "said": 0.051,
+      "happened": 0.066
+     },
+     {
+      "range": "0.1-0.2",
+      "n": 286,
+      "said": 0.153,
+      "happened": 0.175
+     },
+     {
+      "range": "0.2-0.3",
+      "n": 310,
+      "said": 0.251,
+      "happened": 0.287
+     },
+     {
+      "range": "0.3-0.4",
+      "n": 296,
+      "said": 0.35,
+      "happened": 0.358
+     },
+     {
+      "range": "0.4-0.5",
+      "n": 275,
+      "said": 0.451,
+      "happened": 0.425
+     },
+     {
+      "range": "0.5-0.6",
+      "n": 288,
+      "said": 0.55,
+      "happened": 0.531
+     },
+     {
+      "range": "0.6-0.7",
+      "n": 260,
+      "said": 0.65,
+      "happened": 0.688
+     },
+     {
+      "range": "0.7-0.8",
+      "n": 269,
+      "said": 0.75,
+      "happened": 0.729
+     },
+     {
+      "range": "0.8-0.9",
+      "n": 285,
+      "said": 0.85,
+      "happened": 0.814
+     },
+     {
+      "range": "0.9-1",
+      "n": 322,
+      "said": 0.946,
+      "happened": 0.929
+     }
+    ]
+   }
+  },
+  "after 7 of 13 weeks": {
+   "n": 2880,
+   "brier": 0.1447,
+   "brierBaseRate": 0.25,
+   "bins": [
+    {
+     "range": "0-0.1",
+     "n": 694,
+     "said": 0.028,
+     "happened": 0.085
+    },
+    {
+     "range": "0.1-0.2",
+     "n": 231,
+     "said": 0.146,
+     "happened": 0.173
+    },
+    {
+     "range": "0.2-0.3",
+     "n": 170,
+     "said": 0.242,
+     "happened": 0.306
+    },
+    {
+     "range": "0.3-0.4",
+     "n": 164,
+     "said": 0.35,
+     "happened": 0.415
+    },
+    {
+     "range": "0.4-0.5",
+     "n": 160,
+     "said": 0.449,
+     "happened": 0.419
+    },
+    {
+     "range": "0.5-0.6",
+     "n": 163,
+     "said": 0.55,
+     "happened": 0.583
+    },
+    {
+     "range": "0.6-0.7",
+     "n": 190,
+     "said": 0.65,
+     "happened": 0.574
+    },
+    {
+     "range": "0.7-0.8",
+     "n": 192,
+     "said": 0.751,
+     "happened": 0.693
+    },
+    {
+     "range": "0.8-0.9",
+     "n": 250,
+     "said": 0.851,
+     "happened": 0.812
+    },
+    {
+     "range": "0.9-1",
+     "n": 666,
+     "said": 0.971,
+     "happened": 0.922
+    }
+   ],
+   "withUnknownStrength": {
+    "brier": 0.1425,
+    "ciMinusApp": [
+     -0.0045,
+     0.0002
+    ],
+    "bins": [
+     {
+      "range": "0-0.1",
+      "n": 585,
+      "said": 0.032,
+      "happened": 0.062
+     },
+     {
+      "range": "0.1-0.2",
+      "n": 255,
+      "said": 0.146,
+      "happened": 0.2
+     },
+     {
+      "range": "0.2-0.3",
+      "n": 211,
+      "said": 0.248,
+      "happened": 0.237
+     },
+     {
+      "range": "0.3-0.4",
+      "n": 182,
+      "said": 0.353,
+      "happened": 0.385
+     },
+     {
+      "range": "0.4-0.5",
+      "n": 184,
+      "said": 0.45,
+      "happened": 0.418
+     },
+     {
+      "range": "0.5-0.6",
+      "n": 208,
+      "said": 0.552,
+      "happened": 0.538
+     },
+     {
+      "range": "0.6-0.7",
+      "n": 197,
+      "said": 0.65,
+      "happened": 0.635
+     },
+     {
+      "range": "0.7-0.8",
+      "n": 230,
+      "said": 0.751,
+      "happened": 0.726
+     },
+     {
+      "range": "0.8-0.9",
+      "n": 270,
+      "said": 0.851,
+      "happened": 0.841
+     },
+     {
+      "range": "0.9-1",
+      "n": 558,
+      "said": 0.966,
+      "happened": 0.941
+     }
+    ]
+   }
+  },
+  "after 10 of 13 weeks": {
+   "n": 2880,
+   "brier": 0.0956,
+   "brierBaseRate": 0.25,
+   "bins": [
+    {
+     "range": "0-0.1",
+     "n": 874,
+     "said": 0.018,
+     "happened": 0.029
+    },
+    {
+     "range": "0.1-0.2",
+     "n": 187,
+     "said": 0.144,
+     "happened": 0.193
+    },
+    {
+     "range": "0.2-0.3",
+     "n": 131,
+     "said": 0.249,
+     "happened": 0.282
+    },
+    {
+     "range": "0.3-0.4",
+     "n": 118,
+     "said": 0.349,
+     "happened": 0.398
+    },
+    {
+     "range": "0.4-0.5",
+     "n": 121,
+     "said": 0.45,
+     "happened": 0.421
+    },
+    {
+     "range": "0.5-0.6",
+     "n": 104,
+     "said": 0.547,
+     "happened": 0.51
+    },
+    {
+     "range": "0.6-0.7",
+     "n": 134,
+     "said": 0.648,
+     "happened": 0.597
+    },
+    {
+     "range": "0.7-0.8",
+     "n": 178,
+     "said": 0.751,
+     "happened": 0.713
+    },
+    {
+     "range": "0.8-0.9",
+     "n": 168,
+     "said": 0.853,
+     "happened": 0.833
+    },
+    {
+     "range": "0.9-1",
+     "n": 865,
+     "said": 0.981,
+     "happened": 0.976
+    }
+   ],
+   "withUnknownStrength": {
+    "brier": 0.0952,
+    "ciMinusApp": [
+     -0.0012,
+     0.0003
+    ],
+    "bins": [
+     {
+      "range": "0-0.1",
+      "n": 839,
+      "said": 0.019,
+      "happened": 0.017
+     },
+     {
+      "range": "0.1-0.2",
+      "n": 202,
+      "said": 0.145,
+      "happened": 0.228
+     },
+     {
+      "range": "0.2-0.3",
+      "n": 129,
+      "said": 0.251,
+      "happened": 0.248
+     },
+     {
+      "range": "0.3-0.4",
+      "n": 134,
+      "said": 0.348,
+      "happened": 0.373
+     },
+     {
+      "range": "0.4-0.5",
+      "n": 120,
+      "said": 0.45,
+      "happened": 0.425
+     },
+     {
+      "range": "0.5-0.6",
+      "n": 136,
+      "said": 0.554,
+      "happened": 0.522
+     },
+     {
+      "range": "0.6-0.7",
+      "n": 130,
+      "said": 0.653,
+      "happened": 0.615
+     },
+     {
+      "range": "0.7-0.8",
+      "n": 176,
+      "said": 0.747,
+      "happened": 0.733
+     },
+     {
+      "range": "0.8-0.9",
+      "n": 195,
+      "said": 0.855,
+      "happened": 0.836
+     },
+     {
+      "range": "0.9-1",
+      "n": 819,
+      "said": 0.981,
+      "happened": 0.982
+     }
+    ]
+   }
+  }
+ }
+}

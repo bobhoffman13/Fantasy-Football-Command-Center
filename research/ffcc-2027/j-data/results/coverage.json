@@ -1,7 +1,7 @@
 {
  "_meta": {
   "label": "REAL, descriptive",
-  "run_at_utc": "2026-12-23T00:43:18+00:00"
+  "run_at_utc": "2026-12-23T00:59:24+00:00"
  },
  "nflverse_weekly": {
   "stats_player_week": {
@@ -491,6 +491,13 @@
   },
   "reading": "A true catch rate is about 0.65. Values far above it mean incomplete passes were not attributed to a target."
  },
+ "own_wire_depth_chart_changes_2026_season": {
+  "days": 105,
+  "players_listed_per_day": 587,
+  "median_players_moving_per_day": 15.0,
+  "median_new_first_string_per_day": 1.0,
+  "mean_new_first_string_per_day": 0.76
+ },
  "release_last_updated": {
   "stats_player": "2026-12-22 05:02:41 EST",
   "snap_counts": "2026-12-22 07:06:38 EST",
@@ -500,7 +507,7 @@
   "pbp_participation": "2026-02-10 13:54:06 EST",
   "nextgen_stats": "2026-12-22 02:01:17 EST",
   "ftn_charting": "2026-12-22 12:25:42 EST",
-  "schedules": "2026-12-22 19:35:58 EST",
+  "schedules": "2026-12-22 19:45:56 EST",
   "draft_picks": "2026-12-16 00:03:02 EST",
   "combine": "2026-03-12 13:51:54 EDT",
   "contracts": "2026-12-22 02:01:42 EST",

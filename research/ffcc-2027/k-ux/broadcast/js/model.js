@@ -6,6 +6,10 @@ const COLOR = { 'syn-d1': 'granite', 'syn-d2': 'harbor', 'syn-d3': 'summit', 'sy
 const shortName = (l) => l.name.split(' ')[0];
 const full = (id) => PL[id]?.name || 'Empty slot';
 const last = (id) => { const n = full(id); return PL[id]?.pos === 'DEF' ? n : n.slice(n.indexOf(' ') + 1); };
+/* Compact label. 39 of the 48 surnames in the sample are shared, so a bare surname would be ambiguous. */
+const surnames = {}; for (const id in PL) (surnames[last(id)] ||= []).push(id);
+const tag = (id) => (!PL[id] ? 'Empty slot' : PL[id].pos === 'DEF' ? full(id) : `${full(id)[0]}. ${last(id)}`);
+const said = (id) => (PL[id] && surnames[last(id)].length === 1 ? last(id) : tag(id));
 const POS_WORD = { QB: 'quarterback', RB: 'running back', WR: 'receiver', TE: 'tight end', K: 'kicker', DEF: 'defense' };
 const POS_PLURAL = { QB: 'Quarterbacks', RB: 'Running backs', WR: 'Receivers', TE: 'Tight ends' };
 const SLOT = { QB: 'QB', RB: 'RB', WR: 'WR', TE: 'TE', FLEX: 'Flex', SUPER_FLEX: 'Superflex', K: 'K', DEF: 'DEF' };
@@ -54,11 +58,11 @@ function keepLateFlex(S) {
 
 /* One league's week: what is set, what can still be done now, and what a locked game already took off the table. */
 const weekCache = {};
-function week(l) {
-  if (weekCache[l.id]) return weekCache[l.id];
+function week(l, off = '') { // off: ids of incoming players the owner chose to leave out
+  const key = `${l.id}|${off}`; if (weekCache[key]) return weekCache[key];
   const m = l.matchup, R = Object.fromEntries(l.roster.map((r) => [r.id, r]));
   const open = (id) => R[id].order > 0;
-  const legal = m.changes.filter((c) => open(c.start) && open(c.sit)).sort((a, b) => b.points - a.points);
+  const all = m.changes.filter((c) => open(c.start) && open(c.sit)).sort((a, b) => b.points - a.points), legal = all.filter((c) => !off.includes(c.start));
   const gone = m.changes.filter((c) => !open(c.start) || !open(c.sit));
   const cur = m.current.starters;
   const swapped = cur.map((s) => { const c = legal.find((x) => x.sit === s.id); return c ? { slot: s.slot, ...R[c.start] } : { ...s }; });
@@ -73,44 +77,45 @@ function week(l) {
     return { ...s, cover, safe, tooEarly: can.filter((b) => b.order < s.order && (!cover || b.proj > cover.proj)), news: w.news, newsOut: w.newsAt <= NOW, breakEven };
   });
   const win0 = winOf(cur, l), win1 = winOf(flex.S, l);
-  return (weekCache[l.id] = { l, m, R, legal, gone, cur, best: flex.S, moves: flex.moves, bench, doubts, now: { total: points(cur), win: win0 }, top: { total: points(flex.S), win: win1 },
+  return (weekCache[key] = { l, m, R, all, legal, gone, cur, best: flex.S, moves: flex.moves, bench, doubts, now: { total: points(cur), win: win0 }, top: { total: points(flex.S), win: win1 },
     swing: Math.hypot(spread(flex.S), m.oppSd) });
 }
 /* Which of two in three, one in five ... is nearest. Avoids percentages we cannot support. */
 const oddsWords = (p) => [[0.1, 'one in ten'], [0.2, 'one in five'], [0.25, 'one in four'], [1 / 3, 'one in three'], [0.5, 'even'], [2 / 3, 'two in three'], [0.75, 'three in four'], [0.8, 'four in five'], [0.9, 'nine in ten']].sort((a, b) => Math.abs(a[0] - p) - Math.abs(b[0] - p))[0][1];
 
 /* Running order for game day. Everything locks at the same minute, so the tie break is how much the week matters:
-   closest to the playoff line first, then the bigger gain. */
-const ORDER_RULE = 'Teams nearest the playoff line come first, then the bigger gain.';
-const byStakes = (a, b) => Math.abs(a.playoffPct - 50) - Math.abs(b.playoffPct - 50) || (week(b).top.win - week(b).now.win) - (week(a).top.win - week(a).now.win);
+   leagues where the playoffs are still open (10% to 90%) first, then the bigger gain. */
+const ORDER_RULE = 'Leagues where your playoff spot is still open come first, then the bigger gain.';
+const inRace = (l) => l.playoffPct > 10 && l.playoffPct < 90;
+const byStakes = (a, b) => inRace(b) - inRace(a) || (week(b).top.win - week(b).now.win) - (week(a).top.win - week(a).now.win);
 const RUN = { gameday: [...FFCC.leagues].sort(byStakes).map((l) => l.id), offseason: ['syn-d2', 'syn-d1', 'syn-d3', 'syn-r1', 'syn-r2'] };
 
 const typicalMiss = 6; // from the sample: projections miss by about 6 points a week for a typical starter
 function lineupStory(id) {
-  const l = LG[id], w = week(l), names = w.legal.map((c) => last(c.start)), out = w.legal.map((c) => last(c.sit));
+  const l = LG[id], w = week(l), names = w.legal.map((c) => full(c.start)), out = w.legal.map((c) => full(c.sit));
   const doubt = w.doubts.find((d) => w.legal.some((c) => c.start === d.id));
   const stake = l.playoffPct > 90 ? `You are ${l.record} and all but in the playoffs, so this is about seeding.` : l.playoffPct < 10 ? `You are ${l.record} with a ${pct(l.playoffPct)} shot at the playoffs. It is still one minute of work.` : `You are ${l.record} with a ${pct(l.playoffPct)} shot at the playoffs, so this week counts.`;
   const small = Math.min(...w.legal.map((c) => c.points));
   return {
     id: `lineup-${id}`, league: id, kind: 'lineup', title: `Start ${listOf(names)}`, short: `${words[w.legal.length][0].toUpperCase() + words[w.legal.length].slice(1)} lineup ${w.legal.length > 1 ? 'swaps' : 'swap'}`,
     sit: `Sit ${listOf(out)}.`, minutes: w.legal.length, due: 600, dueText: '10:00 AM', from: w.now.win, to: w.top.win,
-    why: [...w.legal.map((c) => `${last(c.start)} is projected ${c.points.toFixed(1)} points above ${last(c.sit)} in this league's scoring.`), stake],
-    unknown: doubt ? `${last(doubt.id)} is listed Questionable. ${doubt.newsOut ? 'The inactive list for his game came out at 8:30 and this sample does not include it, so check his name first.' : `His status is public at ${doubt.news}.`}` : `A typical starter lands about ${typicalMiss} points away from his projection.`,
+    why: [...w.legal.map((c) => `${said(c.start)} projects ${c.points.toFixed(1)} points above ${said(c.sit)} in this league's scoring.`), stake],
+    unknown: doubt ? `${said(doubt.id)} is listed Questionable. ${doubt.newsOut ? 'The inactive list for his game came out at 8:30 and this sample does not include it, so check his name first.' : `His status is public at ${doubt.news}.`}` : `A typical starter lands about ${typicalMiss} points away from his projection.`,
     confidence: doubt || small <= 3 ? 'Medium' : 'High', view: 'lineup',
   };
 }
 function checkStory() {
   const who = RUN.gameday.flatMap((id) => week(LG[id]).doubts.filter((d) => !d.newsOut).map((d) => ({ ...d, league: id })));
   if (!who.length) return null;
-  return { id: 'check', league: who[0].league, also: who.slice(1).map((d) => d.league), kind: 'check', title: `Check ${listOf(who.map((d) => last(d.id)))} at 11:55`, short: 'Two names to check',
+  return { id: 'check', league: who[0].league, also: who.slice(1).map((d) => d.league), kind: 'check', title: `Check ${listOf(who.map((d) => said(d.id)))} at 11:55`, short: 'Two names to check',
     sit: 'Inactive lists for the 1:25 games come out then.', minutes: who.length, due: 715, dueText: '11:55 AM', who,
-    why: who.map((d) => (d.cover ? `${shortName(LG[d.league])}: if ${last(d.id)} is out, start ${last(d.cover.id)}. He plays in the same window.` : `${shortName(LG[d.league])}: if ${last(d.id)} is out, nobody on your bench plays late enough to replace him.`)),
+    why: who.map((d) => (d.cover ? `${shortName(LG[d.league])}: if ${said(d.id)} is out, start ${said(d.cover.id)}. He plays in the same window.` : `${shortName(LG[d.league])}: if ${said(d.id)} is out, nobody on your bench plays late enough to replace him.`)),
     unknown: 'Whether either one plays. A Questionable tag says little on its own.', confidence: 'High', view: 'lineup' };
 }
 const T = FFCC.trade, giveP = T.give[0].id, getP = T.get[0].id, PICK = T.give[1];
 function tradeStory(season) {
   const g = LG[T.league];
-  return { id: 'trade', league: T.league, kind: 'trade', title: `Ask ${T.partner.manager} about ${last(getP)}`, short: `Offer ${T.partner.manager} a trade`, sit: `${last(giveP)} and your ${PICK.pick}.`, minutes: 5,
+  return { id: 'trade', league: T.league, kind: 'trade', title: `Ask ${T.partner.manager} about ${full(getP)}`, short: `Offer ${T.partner.manager} a trade`, sit: `Offer ${full(giveP)} and your ${PICK.pick}.`, minutes: 5,
     due: season === 'gameday' ? 9 * 1440 : 1440, dueText: season === 'gameday' ? 'Deadline in 9 days' : 'Before the rookie draft', why: [`Your running backs rank ${g.depth.RB.rank} of ${g.of}. Your receivers rank ${g.depth.WR.rank} of ${g.of}.`, `${T.partner.manager} gains about ${T.them.points.delta} points a week now, so there is a reason to say yes.`], unknown: T.unknown[0], confidence: T.confidence, view: 'trade' };
 }
 function draftStory() {
@@ -137,7 +142,7 @@ function watchList(lineupFor) {
    (850 today, 90% of that in two years). */
 const PICK_LATER = PICK.value * 0.9;
 const STEPS = [
-  { key: 'open', name: 'Open with', text: `${last(giveP)} straight up`, pick: false },
+  { key: 'open', name: 'Open with', text: `${full(giveP)} straight up`, pick: false },
   { key: 'target', name: 'Settle at', text: `Add your ${PICK.pick}`, pick: true },
 ];
 function tradeAt(step) {

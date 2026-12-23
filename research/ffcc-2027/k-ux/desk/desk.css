@@ -1,0 +1,99 @@
+/* The Desk. Pale green stock, dark green ink, a two-ended pencil, one highlighter.
+   Ink = the facts as they stand. Blue pencil = for you. Red pencil = against you. Highlighter = just changed. */
+@font-face { font-family: "Asap"; src: url(asap-latin-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 75% 125%; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#e3eedf, #17291f);
+  --desk: light-dark(#d2e2cf, #0f1e16);
+  --sheet: light-dark(#f1f7ee, #21372b);
+  --line: light-dark(#bccdb9, #344b3e);
+  --tick: light-dark(#8da38f, #5f7868);
+  --ink: light-dark(#10271b, #e6f0e4);
+  --ink2: light-dark(#43574a, #b1c2b3);
+  --blue: light-dark(#264ac9, #7ea3f7);
+  --red: light-dark(#bb2a22, #f4817a);
+  --hl: light-dark(#f4ee72, #5d5a1c);
+  --wash: light-dark(rgb(16 39 27 / .07), rgb(230 240 228 / .08));
+  --blue-wash: light-dark(rgb(38 74 201 / .12), rgb(126 163 247 / .18));
+  --red-wash: light-dark(rgb(187 42 34 / .10), rgb(244 129 122 / .16));
+  --spring: cubic-bezier(.3, 1.25, .5, 1);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --gut: 20px;
+  --nav: 52px;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: var(--paper); color: var(--ink); font: 400 16px/1.44 "Asap", system-ui, sans-serif; font-stretch: 96%; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+body { min-height: 100dvh; background: var(--paper); }
+button, input { font: inherit; font-stretch: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2.5px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+svg { display: block; overflow: visible; }
+svg text { font: inherit; font-size: 12px; fill: var(--ink2); }
+b, strong { font-weight: 650; }
+ul, ol { list-style: none; padding: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.blue { color: var(--blue); } .red { color: var(--red); } .soft { color: var(--ink2); }
+.small { font-size: 14px; line-height: 1.4; } .tiny { font-size: 13px; line-height: 1.38; }
+.r { text-align: right; } .nw { white-space: nowrap; }
+
+/* ---------- page ---------- */
+.page { padding: calc(env(safe-area-inset-top) + 14px) var(--gut) calc(env(safe-area-inset-bottom) + var(--nav) + 40px); max-width: 720px; margin: 0 auto; }
+.has-act .page { padding-bottom: calc(env(safe-area-inset-bottom) + var(--nav) + 104px); }
+.page > section + section, .col > section + section { margin-top: 44px; }
+.say { font-size: 30px; line-height: 1.13; font-weight: 600; font-stretch: 94%; letter-spacing: -.014em; font-variant-numeric: proportional-nums; text-wrap: pretty; }
+h2 { font-size: 20px; line-height: 1.2; font-weight: 650; letter-spacing: -.006em; text-wrap: balance; }
+h2 + p { margin-top: 6px; } .lede { font-size: 16px; line-height: 1.42; text-wrap: pretty; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: 14px; font-size: 14px; color: var(--ink2); }
+.hl { background: linear-gradient(var(--hl), var(--hl)) 0 0 / 100% 100% no-repeat; padding: 0 .16em; margin: 0 -.16em; border-radius: 2px; }
+.hl.new { animation: mark .45s var(--ease) both; }
+@keyframes mark { from { background-size: 0 100%; } }
+
+/* ---------- controls ---------- */
+.btn { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px; border-radius: 13px; background: var(--ink); color: var(--paper); font-weight: 620; font-size: 16.5px; text-align: center; transition: transform .12s, opacity .12s; }
+.btn:active { transform: scale(.982); opacity: .86; }
+.btn.quiet { background: var(--wash); color: var(--ink); }
+.btn.wide { width: 100%; }
+.txt { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--tick); }
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--wash); border-radius: 11px; padding: 2px; }
+.seg button { min-height: 40px; padding: 0 12px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--ink2); text-align: center; white-space: nowrap; }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--sheet); color: var(--ink); font-weight: 650; box-shadow: 0 1px 2px rgb(0 0 0 / .13); }
+
+/* ---------- thumb index ---------- */
+.index { position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 8px env(safe-area-inset-bottom); background: var(--desk); border-top: 1px solid var(--line); touch-action: none; user-select: none; -webkit-user-select: none; }
+.index button { position: relative; height: var(--nav); text-align: center; font-size: 14px; font-stretch: 90%; font-weight: 450; color: var(--ink2); }
+.index button[aria-current] { color: var(--ink); font-weight: 720; }
+.index button[aria-current]::before { content: ""; position: absolute; left: 50%; top: -1px; width: 26px; height: 3px; margin-left: -13px; background: var(--ink); border-radius: 0 0 3px 3px; }
+.index i { font-style: normal; font-size: 12px; font-weight: 700; position: absolute; top: 8px; margin-left: 1px; color: var(--blue); }
+.peek { position: fixed; z-index: 21; left: 0; bottom: calc(env(safe-area-inset-bottom) + var(--nav) + 12px); max-width: 240px; padding: 9px 14px 10px; border-radius: 12px; background: var(--ink); color: var(--paper); pointer-events: none; opacity: 0; transform: translate(var(--px, 0), 8px); transition: opacity .14s, transform .18s var(--ease); }
+.peek.on { opacity: 1; transform: translate(var(--px, 0), 0); }
+.peek b { display: block; font-size: 17px; } .peek span { font-size: 14px; opacity: .86; }
+
+/* ---------- action bar: always in the same thumb spot ---------- */
+.act { position: fixed; z-index: 19; inset: auto 0 calc(env(safe-area-inset-bottom) + var(--nav)); display: flex; gap: 10px; align-items: center; padding: 9px var(--gut) 9px; background: var(--paper); border-top: 1px solid var(--line); }
+.act .btn { min-height: 48px; } .act .btn.main { flex: 1; }
+.pickl { gap: 7px; padding: 0 14px; } .pickl svg { width: 11px; height: 11px; }
+
+/* ---------- the twenty: one bead, one equally likely Sunday ---------- */
+.strip { position: relative; display: block; height: 20px; container-type: inline-size; }
+.strip i { --d: 7.6px; position: absolute; left: 0; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; background: var(--tick); transform: translateX(calc(var(--x) * 1cqw)); transition: transform .75s var(--spring), background-color .25s .3s, box-shadow .25s .3s; }
+.strip i.w { background: var(--blue); }
+.strip i.p { background: var(--paper); box-shadow: inset 0 0 0 2px var(--blue); }
+.strip i.x { background: var(--red); }
+.strip i.n { background: var(--ink); }
+
+/* ---------- home: five games on one field ---------- */
+.field { position: relative; margin-top: 26px; }
+.field .yard { position: absolute; inset: 26px 0 24px; pointer-events: none; }
+.field .yard i { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -.5px; background: var(--line); }
+.field .yard i.goal { width: 2px; margin-left: -1px; background: var(--ink); }
+.game { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 40px 44px; align-items: baseline; width: 100%; padding: 9px 0 7px; }
+.game .strip { grid-column: 1 / -1; margin-top: 3px; }
+.game .who { justify-self: start; background: var(--paper); padding-right: 8px; white-space: nowrap; }
+.game .who b { font-size: 17px; } .game .who span { font-size: 14px; color: var(--ink2); margin-left: 5px; }
+.game .n { text-align: right; background: var(--paper); } .game .n b { font-size: 17px; }
+.field .head { display: grid; grid-template-columns: minmax(0, 1fr) 40px 44px; font-size: 13px; line-height: 1.2; color: var(--ink2); height: 26px; }
+.axis { position: relative; height: 24px; }

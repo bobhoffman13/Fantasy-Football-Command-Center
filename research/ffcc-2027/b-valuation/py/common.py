@@ -54,3 +54,55 @@ def season_table(first=1999, last=LAST_FULL, scoring=f.HALF):
 def save(name, obj):
     (RESULTS / name).write_text(json.dumps(obj, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
     print('wrote', RESULTS / name)
+
+
+# ---- identities and the consistent Superflex series -------------------------------------------------------------
+def name_key(s):
+    return (s.fillna('').str.normalize('NFKD').str.encode('ascii', 'ignore').str.decode('ascii').str.lower().str.replace(r"[.'\-]", '', regex=True)
+            .str.replace(r'\s+(jr|sr|ii|iii|iv|v)$', '', regex=True).str.replace(r'\s+', ' ', regex=True).str.strip())
+
+
+@functools.lru_cache(maxsize=1)
+def identity():
+    """fp_id or name+position -> one player id. FantasyPros renames players and changes ids around the NFL Draft, so either key alone
+    makes a player 'vanish' later (trap found by workstream C, same union-find idea). Returns (map fp_id -> pid, map name|pos -> pid, map pid -> gsis)."""
+    a = f.dp_values()[['fp_id', 'player', 'pos']]; b = f.ecr(['dynasty-op', 'dynasty-overall', 'dynasty-offense'])[['fp_id', 'player', 'pos']]
+    x = pd.concat([a, b]).drop_duplicates(); x = x[x.pos.isin(POS) & (x.player != 'Player Name')]; x['nk'] = 'n:' + name_key(x.player) + '|' + x.pos; parent = {}
+
+    def find(u):
+        while parent.setdefault(u, u) != u: parent[u] = parent[parent[u]]; u = parent[u]
+        return u
+    x['fp_id'] = x.fp_id.where(x.fp_id.notna(), x.nk)                       # rows without an id are known by name only
+    for u, v in set(zip(x.fp_id, x.nk)):
+        u, v = find(u), find(v)
+        if u != v: parent[max(u, v)] = min(u, v)
+    fp = {u: find(u) for u in x.fp_id.unique()}; nk = {u: find(u) for u in x.nk.unique()}; g = f.fp_to_gsis(); gs = {}
+    for u, r in fp.items():
+        if u in g: gs.setdefault(r, g[u])
+    p = pd.read_parquet(f.DATA + '/nflverse/players.parquet')[['gsis_id', 'display_name', 'position', 'last_season']].dropna(subset=['gsis_id'])   # last resort: unique name+position match
+    p = p[p.position.isin(POS) & (p.last_season >= 2020)]; p['nk'] = 'n:' + name_key(p.display_name) + '|' + p.position; one = p.drop_duplicates('nk', keep=False).set_index('nk').gsis_id
+    for u, r in nk.items():
+        if r not in gs and u in one.index: gs[r] = one[u]
+    return fp, nk, gs
+
+
+def add_pid(d):
+    fp, nk, gs = identity(); d = d.copy(); d['pid'] = d.fp_id.map(fp).fillna(('n:' + name_key(d.player) + '|' + d.pos).map(nk)); d['gsis_id'] = d.pid.map(gs); return d
+
+
+@functools.lru_cache(maxsize=1)
+def sf_page():
+    """Raw FantasyPros Superflex page (16 Oct 2020 on) on DynastyProcess's value scale: one method for the whole period. dp_values() switches
+    method between 23 April and 12 May 2021 (before that its 2QB value is modelled from the 1QB page)."""
+    e = f.ecr(['dynasty-op']); e = e[e.pos.isin(POS) & (e.player != 'Player Name')]; e = add_pid(e); e['value'] = f.dp_value_from_ecr(e.ecr)
+    return e.sort_values('ecr').drop_duplicates(['scrape_date', 'pid'])[['scrape_date', 'pid', 'gsis_id', 'player', 'pos', 'ecr', 'value']].rename(columns={'scrape_date': 'date'})
+
+
+def sf_asof(date, scrapes=3, days=28):
+    """Superflex consensus as of a date: mean rank over the last few scrapes (single scrapes can rest on a handful of experts:
+    7 February 2025 correlates only 0.88 with its neighbours). None before the page exists."""
+    r = sf_page(); r = r[(r.date <= date) & (r.date > pd.Timestamp(date) - pd.Timedelta(days=days))]
+    if r.empty: return None
+    r = r[r.date.isin(sorted(r.date.unique())[-scrapes:])]; last = r[r.date == r.date.max()]
+    g = r.groupby('pid').agg(gsis_id=('gsis_id', 'first'), player=('player', 'last'), pos=('pos', 'last'), ecr=('ecr', 'mean'), k=('ecr', 'size')).reset_index()
+    g = g[g.pid.isin(last.pid) | (g.k >= 2)].sort_values('ecr').reset_index(drop=True); g['value'] = f.dp_value_from_ecr(np.arange(1, len(g) + 1) * .5 + g.ecr * .5); return g

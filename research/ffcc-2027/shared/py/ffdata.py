@@ -178,6 +178,17 @@ def dp_values() -> pd.DataFrame:
               'fp_id', 'gsis_id', 'commit_date']].reset_index(drop=True)
 
 
+@functools.lru_cache(maxsize=1)
+def sf_values() -> pd.DataFrame:
+    """PREFERRED Superflex dynasty value series: the raw superflex consensus page, 2020-10-16 to 2026-12-18, mapped to
+    values. dp_values() changes method between 2021-04-23 and 2021-05-12 (its earlier 2QB column is modelled from the
+    1QB page, quarterbacks 10 to 25 ranks too high), so changes that straddle May 2021 are partly an artefact there."""
+    d = ecr(['dynasty-op'])
+    d = d[d.pos.isin(SKILL)].rename(columns={'scrape_date': 'commit_date', 'ecr': 'ecr_2qb'})
+    d['value_2qb'] = dp_value_from_ecr(d.ecr_2qb)
+    return d[['player', 'pos', 'team', 'ecr_2qb', 'sd', 'value_2qb', 'fp_id', 'gsis_id', 'commit_date']].reset_index(drop=True)
+
+
 def dp_value_from_ecr(e):
     """DynastyProcess's published exponential: value ~ 10500*exp(-0.0235*ecr) (refit on the 2026-12-18 file)."""
     return 10376.0 * np.exp(-0.02343 * np.asarray(e, dtype=float))

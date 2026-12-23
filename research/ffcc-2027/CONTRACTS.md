@@ -33,6 +33,13 @@ Data traps found so far:
 - About 28 players were renamed or changed `fp_id` around their NFL Draft. Join dated consensus by id and name
   (`c-picks/rookie_window.py link()`), or they look worthless afterwards.
 
+- `dp_values()` changes method between the 2021-04-23 and 2021-05-12 snapshots (its earlier 2QB column is modelled from the
+  1QB page). For Superflex value CHANGES use `sf_values()`, the raw superflex page, 2020-10-16 to 2026-12-18.
+
+- `weekly_ecr()` dates are UTC: the snapshot is really Thursday evening New York time, before Friday's injury designations.
+  Sunday-morning snapshots (2021 on) come from `e-models/weekly/extract_weekly_history.py` (output stays outside the repository).
+  The weekly RB/WR/TE pages rank for FULL PPR, not half-PPR.
+
 ## Shared JavaScript (plain ES modules, no dependencies, runs in the browser and in Node 22)
 - `shared/js/league.mjs`: `PRESETS` (3 dynasty + 2 redraft, Sleeper-shaped), `startingSlots`, `activeRosterLimit`,
   `leaguePpg(player, league)` (adds PPR difference and TE premium exactly once), `isSuperflex`, `tePremiumOf`.

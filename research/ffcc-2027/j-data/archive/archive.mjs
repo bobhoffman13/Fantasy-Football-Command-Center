@@ -117,10 +117,11 @@ export async function openArchive(backend, { writer, now = () => new Date() } = 
     return { ok: !problems.length, problems, entries: entries.length };
   }
 
-  // Hashes every decision relied on, for thin({ pinned }).
+  // Hashes every decision relied on, for thin({ pinned }). `inputs` may be one hash or a list
+  // (the records of ../../n-accountability/ledger.mjs use one).
   async function pinnedInputs(stream = 'decision') {
     const out = new Set();
-    for (const h of new Set(entries.filter((e) => e.stream === stream).map((e) => e.hash))) for (const x of (await read(h))?.inputs || []) out.add(x);
+    for (const h of new Set(entries.filter((e) => e.stream === stream).map((e) => e.hash))) for (const x of [(await read(h))?.inputs ?? []].flat()) out.add(x);
     return out;
   }
   // Only what the licence allows to leave the private store.

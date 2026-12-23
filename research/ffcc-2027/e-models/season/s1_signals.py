@@ -26,10 +26,8 @@ def residual(d, col, controls=None):
 def slope_row(d, xcol, ycol, n=2000):
     ex, ey = residual(d, xcol), residual(d, ycol)
     tw = TwoWay(d.ly, d.key, n=n)
-    st = lambda w: np.array([(w * ex * ey).sum() / (w * ex * ex).sum(), wcorr(ex, ey, w)])
-    e, c = st(np.ones(len(d))), tw.ci(st)
     by = {int(l): float((ex * ey)[d.ly == l].sum() / (ex * ex)[d.ly == l].sum()) for l in sorted(d.ly.unique())}
-    return {'slope': [e[0], c[0][0], c[1][0]], 'partial_corr': [e[1], c[0][1], c[1][1]], 'n': len(d), 'players': int(d.key.nunique()),
+    return {'slope': tw.est(tw.ratio(ex * ey, ex * ex)), 'partial_corr': tw.est(tw.corr(ex, ey)), 'n': len(d), 'players': int(d.key.nunique()),
             'league_years': len(by), 'years_positive': int(sum(v > 0 for v in by.values()))}
 
 
@@ -93,12 +91,9 @@ def rules():
                 e = residual(x, f'y_{h}')
                 med = pd.Series(e).groupby(x.month.to_numpy()).transform('median').to_numpy()
                 tw = TwoWay(x.ly, x.key, n=2000)
-                st = lambda w: np.array([wmean(e[fl > 0], w[fl > 0]) - wmean(e[fl == 0], w[fl == 0])])
-                draws = np.array([st(w)[0] for w in tw.weights()])
-                est = st(np.ones(len(x)))[0]
-                p = 2 * min(np.mean(draws <= 0), np.mean(draws >= 0))
+                v = tw.mean(e, fl) - tw.mean(e, 1 - fl)
                 by = [np.mean(e[(fl > 0) & (x.ly == l)]) for l in sorted(x.ly.unique()) if ((fl > 0) & (x.ly == l)).sum() >= 10]
-                o[f'{n} | next {h}m'] = {'effect': [est, *np.nanpercentile(draws, [2.5, 97.5])], 'p': max(p, 1 / 2000), 'n_flags': int(fl.sum()),
+                o[f'{n} | next {h}m'] = {'effect': tw.est(v), 'p': tw.p(v), 'n_flags': int(fl.sum()),
                                          'players': int(x.key[fl > 0].nunique()), 'wrong': float(np.mean((e[fl > 0] - med[fl > 0]) * sign < 0)),
                                          'years_in_rule_direction': f'{int(np.sum(np.array(by) * sign > 0))}/{len(by)}',
                                          'raw_basket_return': float(x[f'v_{h}'][fl > 0].sum() / x.v[fl > 0].sum() - 1), 'raw_all': float(x[f'v_{h}'].sum() / x.v.sum() - 1)}
@@ -122,15 +117,11 @@ def calendar():
         for h in (1, 3, 6, 12):
             x = d[d[f'y_{h}'].notna()].copy()
             x['rel'] = x[f'y_{h}'] - x.groupby('month')[f'y_{h}'].transform('mean')
-            tw = TwoWay(x.ly, x.key, n=1000)
+            tw = TwoWay(x.ly, x.key)
             for side in ('old', 'young'):
                 s = (x.side == side).to_numpy()
                 rel, cal = x.rel.to_numpy(), x.cal.to_numpy()
-                masks = [(s & (cal == c)).astype(float) for c in range(1, 13)]
-                allm = s.astype(float)
-                st = lambda w: np.array([wmean(rel, w * k) for k in masks] + [wmean(rel, w * allm)])
-                e, ci = st(np.ones(len(x))), tw.ci(st)
-                o['by_month'][f'{side}, next {h}m'] = {**{c: [e[c - 1], ci[0][c - 1], ci[1][c - 1]] for c in range(1, 13)}, 'all months': [e[12], ci[0][12], ci[1][12]]}
+                o['by_month'][f'{side}, next {h}m'] = {**{c: tw.est(tw.mean(rel, s & (cal == c))) for c in range(1, 13)}, 'all months': tw.est(tw.mean(rel, s))}
             # out of sample: does last years' month pattern of a group predict this year's better than the group average?
             x['g'] = x.side + '_' + x.pos
             rows = []
@@ -149,10 +140,9 @@ def calendar():
                 rows.append(q)
             q = pd.concat(rows)
             tw2 = TwoWay(q.ly, q.key, n=2000)
-            st = lambda w: np.array([r2(q.rel.to_numpy(), q.cal_p.to_numpy(), q.base.to_numpy(), w), r2(q.rel.to_numpy(), q.base.to_numpy(), np.zeros(len(q)), w)])
-            e, ci = st(np.ones(len(q))), tw2.ci(st)
-            o[f'out_of_sample_next_{h}m'] = {'r2_gain_of_month_pattern_over_group_mean': [e[0], ci[0][0], ci[1][0]],
-                                             'r2_of_group_mean_over_nothing': [e[1], ci[0][1], ci[1][1]], 'n': len(q), 'league_years': int(q.ly.nunique())}
+            rel, cp, bs = q.rel.to_numpy(), q.cal_p.to_numpy(), q.base.to_numpy()
+            o[f'out_of_sample_next_{h}m'] = {'r2_gain_of_month_pattern_over_group_mean': tw2.est(tw2.r2(rel, cp, bs)),
+                                             'r2_of_group_mean_over_nothing': tw2.est(tw2.r2(rel, bs)), 'n': len(q), 'league_years': int(q.ly.nunique())}
         # spring dilution: how much value do all held players lose when the rookie class enters the list?
         x = d[d.y_1.notna()]
         o['all_players_basket_change_by_month'] = {int(c): float(g.v_1.sum() / g.v.sum() - 1) for c, g in x.groupby('cal')}

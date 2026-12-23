@@ -1,8 +1,9 @@
 """Rookie slot table shared by parts 4, 5 and the parameter file: who went k-th in each class and what became of him.
 
 Slot order   consensus overall rank within the class at the 'post' snapshot (about two weeks after the NFL Draft),
-             1QB for classes 2019-2025 and Superflex for 2020-2025. Classes 2016-2018 (and 2019 Superflex) use rookie draft
-             position from the DynastyProcess archive (see 02_fetch_archive.py).
+             1QB for classes 2019-2026 and Superflex for 2021-2026. Classes 2016-2018 (and 2019 Superflex) use rookie draft
+             position from the DynastyProcess archive (see 02_fetch_archive.py). Superflex 2020 has an order (modelled 2QB rank)
+             but no price, because the Superflex page did not exist yet.
 Later worth  consensus value (1QB or Superflex) about 12, 24 and 36 months later; unranked = 0.
 Production   points above a replacement starter in seasons 1, 2, 3.
 Total return value after h years + lambda_h * points above replacement in those h years, where lambda_h is the exchange
@@ -70,12 +71,15 @@ def slot_table():
     kp = x.assign(k=x.key + '|' + x.pos).drop_duplicates('k').set_index('k').pid
     rows = []
     for fmt, page in PAGE.items():
-        for c in range(2019, 2026):
-            m = w[(w.cls == c) & w[f'{page}_post'].notna()].copy()
+        for c in range(2019, 2027):
+            m = w[(w.cls == c) & w[f'{page}_post'].notna()].copy(); src, v0 = 'consensus', f'v_{page}_post'
+            if fmt == 'sf' and c == 2020:                  # no Superflex page existed in May 2020: borrow the ORDER only, never a price
+                v = L.f.dp_values(); v = v[v.commit_date == pd.Timestamp('2020-05-08')].drop_duplicates('fp_id').set_index('fp_id').ecr_2qb
+                m = w[w.cls == c].copy(); m['_o'] = m.fp_id.map(v); m = m[m._o.notna()]; src, v0 = 'modelled order', None
             if m.empty:
                 continue
-            m = m.sort_values(f'{page}_post'); m['slot'] = np.arange(1, len(m) + 1); m = m[m.slot <= 60]
-            t = pd.DataFrame(dict(fmt=fmt, cls=c, slot=m.slot, key=m.key, pos=m.pos, gsis_id=m.gsis_id, pick=m['pick'], v0=m[f'v_{page}_post'], src='consensus'))
+            m = m.sort_values('_o' if v0 is None else f'{page}_post'); m['slot'] = np.arange(1, len(m) + 1); m = m[m.slot <= 60]
+            t = pd.DataFrame(dict(fmt=fmt, cls=c, slot=m.slot, key=m.key, pos=m.pos, gsis_id=m.gsis_id, pick=m['pick'], v0=np.nan if v0 is None else m[v0], src=src))
             for h in (1, 2, 3):
                 ok = c + h - 1 <= LAST
                 t[f'v{h}'] = m[f'v_{page}_y{h}'] if ok else np.nan

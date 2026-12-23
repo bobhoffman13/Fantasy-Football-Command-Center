@@ -37,16 +37,25 @@ def production_history():
     s = season_table(2015, LAST_FULL, f.HALF_TEP); return s.set_index(['gsis_id', 'season'])[['ppg', 'gp', 'pts', 'pos']]
 
 
-def build(value_floor=0):
-    """One row per (cohort, player on the consensus list): market values, age, history features, targets by year ahead."""
-    v = f.dp_values(); v = v[(v.player != 'Player Name') & v.pos.isin(POS)]; days = pd.Series(sorted(v.commit_date.unique()))
+def build(series='page'):
+    """One row per (cohort, player on the consensus list): market values, age, history features, targets by year ahead.
+    series 'page': raw Superflex page, one method throughout (starts Oct 2020, so August 2020 falls back to the DynastyProcess formula and is
+    marked modelled=True). series 'dp': values-players.csv as published, whose 2QB method changed in May 2021. 1QB values are the same in both."""
+    v = f.dp_values(); v = add_pid(v[(v.player != 'Player Name') & v.pos.isin(POS)]); days = pd.Series(sorted(v.commit_date.unique()))
     hist = production_history(); Y = realised(); pr = preseason_ranks(asof={s: d for n, d, s in decision_dates() if n.startswith('pre')}).set_index(['season', 'gsis_id']).prank; rows = []
     near = lambda d: (lambda c: c.iloc[(c - d).abs().argmin()] if len(c) and (c - d).abs().min() <= pd.Timedelta(days=21) else None)(days)
+    file = lambda d, col: v[v.commit_date == d].sort_values(col, ascending=False).drop_duplicates('pid').set_index('pid')[col]
+    sf = lambda d: (lambda q: q.set_index('pid').value if q is not None else None)(sf_asof(d)) if series == 'page' else file(d, 'value_2qb')
     for name, d, s in decision_dates():
-        x = v[(v.commit_date == d) & (v.value_2qb > value_floor)].sort_values('value_2qb', ascending=False).drop_duplicates('fp_id').copy()
+        a = v[v.commit_date == d].sort_values('value_2qb', ascending=False).drop_duplicates('pid'); price = sf(d); modelled = price is None or (series == 'dp' and d < pd.Timestamp('2021-05-12'))
+        if price is None: price = file(d, 'value_2qb')
+        info0 = a.set_index('pid')[['player', 'pos', 'draft_year', 'age']]
+        if series == 'page' and not modelled: q = sf_asof(d).set_index('pid')[['player', 'pos']]; info0 = info0.combine_first(q)
+        x = info0.reset_index(); x['m_sf'] = x.pid.map(price).fillna(1.0).astype(float); x['m_oneqb'] = x.pid.map(file(d, 'value_1qb')).fillna(1.0).astype(float); x['gsis_id'] = x.pid.map(identity()[2])
+        x = x[(x.m_sf > 1) | (x.m_oneqb > 1)].sort_values('m_sf', ascending=False).reset_index(drop=True); x['modelled'] = modelled
         x['cohort'], x['date'], x['first'] = name, d, s; x['kind'] = name[:3]
         x['age_exact'] = age_on(x.gsis_id, d); x['age_exact'] = x.age_exact.fillna(x.age); x['age'] = x.age_exact.fillna(x.groupby('pos').age_exact.transform('median'))
-        info = births().reindex(x.gsis_id); x['draft_pick'] = info.draft_pick.to_numpy(); x['exp'] = (s - info.rookie_season.to_numpy()); x['exp'] = x.exp.fillna(s - x.draft_year).fillna(0).clip(lower=0)
+        info = births().reindex(x.gsis_id); x['draft_pick'] = info.draft_pick.to_numpy(); x['exp'] = (s - info.rookie_season.to_numpy()); x['exp'] = x.exp.fillna(s - x.draft_year).fillna(0).clip(lower=0); x['rookie'] = (x.exp == 0).astype(float)
         for j in (1, 2, 3):
             q = hist.reindex(pd.MultiIndex.from_arrays([x.gsis_id, np.full(len(x), s - j)])); x[f'ppg_{j}'], x[f'gp_{j}'] = q.ppg.to_numpy(), q.gp.fillna(0).to_numpy()
         x['prank'] = pr.reindex(pd.MultiIndex.from_arrays([np.full(len(x), s), x.gsis_id])).to_numpy() if name.startswith('pre') else np.nan
@@ -54,16 +63,17 @@ def build(value_floor=0):
             for h in range(1, 6):
                 yr = s + h - 1
                 for c in ('started', 'bestball', 'seasonfloor', 'waiverlevel'):
-                    t = Y[fm][c].reindex(pd.MultiIndex.from_arrays([x.gsis_id, np.full(len(x), yr)])).fillna(0).to_numpy()
-                    x[f'y_{fm}_{c}_{h}'] = t if yr <= LAST_FULL else np.nan
+                    t = Y[fm][c].reindex(pd.MultiIndex.from_arrays([x.gsis_id, np.full(len(x), yr)])).fillna(0).to_numpy(); x[f'y_{fm}_{c}_{h}'] = t if yr <= LAST_FULL else np.nan
         for m in (12, 24):
-            e = near(d + pd.DateOffset(months=m)); b = v[v.commit_date == e].drop_duplicates('fp_id').set_index('fp_id') if e is not None else None
-            for fm, c in (('sf', 'value_2qb'), ('oneqb', 'value_1qb')): x[f'v{m}_{fm}'] = x.fp_id.map(b[c]).fillna(0).to_numpy() if b is not None else np.nan
+            t = d + pd.DateOffset(months=m); e = near(t); x[f'v{m}_sf'] = np.nan; x[f'v{m}_oneqb'] = np.nan
+            if e is not None:
+                later = sf(e); x[f'v{m}_oneqb'] = x.pid.map(file(e, 'value_1qb')).fillna(0)
+                if later is not None and not modelled: x[f'v{m}_sf'] = x.pid.map(later).fillna(0)       # never compare two different methods
         rows.append(x)
-    c = pd.concat(rows, ignore_index=True); c['m_sf'], c['m_oneqb'] = c.value_2qb.astype(float), c.value_1qb.astype(float); return c
+    return pd.concat(rows, ignore_index=True)
 
 
 if __name__ == '__main__':
-    print(repl()); c = build(); print(c.groupby('cohort', sort=False).agg(date=('date', 'first'), n=('player', 'size'), vets=('gp_1', lambda x: (x > 0).sum()), y1=('y_sf_started_1', 'sum'), y3=('y_sf_started_3', 'sum'), v12=('v12_sf', 'sum'), v24=('v24_sf', 'sum')).to_string())
-    print(c[[f'y_sf_{k}_1' for k in ('started', 'bestball', 'seasonfloor', 'waiverlevel')]].corr('spearman').round(3))
-    c.to_parquet('/tmp/b-valuation/cohorts.parquet')
+    for series, name in (('page', 'cohorts'), ('dp', 'cohorts_dp')):
+        c = build(series); c.to_parquet(f'/tmp/b-valuation/{name}.parquet')
+        print(series); print(c.groupby('cohort', sort=False).agg(date=('date', 'first'), n=('player', 'size'), modelled=('modelled', 'first'), noresults=('gsis_id', lambda x: x.isna().sum()), rookies=('rookie', 'sum'), y1=('y_sf_started_1', 'sum'), v12=('v12_sf', 'mean')).round(0).to_string())

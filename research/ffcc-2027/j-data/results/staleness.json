@@ -637,6 +637,109 @@
    }
   }
  },
+ "inactive_check_points_per_team_week": {
+  "deep_roster_22": {
+   "what": "Friday expert file with every inactive player removed, minus the same file as it is (upper bound: perfect knowledge)",
+   "mean": 2.795,
+   "lo": 2.412,
+   "hi": 3.259,
+   "seasons": 6
+  },
+  "sensitivity_deep_roster_dealt_by_past_points": {
+   "what": "Friday expert file with every inactive player removed, minus the same file as it is (upper bound: perfect knowledge)",
+   "mean": 3.195,
+   "lo": 2.629,
+   "hi": 3.742,
+   "seasons": 6
+  },
+  "short_roster_15": {
+   "what": "Friday expert file with every inactive player removed, minus the same file as it is (upper bound: perfect knowledge)",
+   "mean": 2.701,
+   "lo": 2.368,
+   "hi": 3.041,
+   "seasons": 6
+  }
+ },
+ "weekly_file_claims_over_season_list": {
+  "deep_roster_22": {
+   "share_of_team_weeks_gain_under_1_point": {
+    "mean": 0.773,
+    "lo": 0.74,
+    "hi": 0.8,
+    "seasons": 6
+   },
+   "share_gain_3_points_or_more": {
+    "mean": 0.036,
+    "lo": 0.03,
+    "hi": 0.043,
+    "seasons": 6
+   },
+   "mean_claimed_gain": {
+    "mean": 0.646,
+    "lo": 0.595,
+    "hi": 0.709,
+    "seasons": 6
+   },
+   "mean_real_gain": {
+    "mean": 0.573,
+    "lo": 0.419,
+    "hi": 0.759,
+    "seasons": 6
+   }
+  },
+  "sensitivity_deep_roster_dealt_by_past_points": {
+   "share_of_team_weeks_gain_under_1_point": {
+    "mean": 0.745,
+    "lo": 0.72,
+    "hi": 0.766,
+    "seasons": 6
+   },
+   "share_gain_3_points_or_more": {
+    "mean": 0.059,
+    "lo": 0.049,
+    "hi": 0.067,
+    "seasons": 6
+   },
+   "mean_claimed_gain": {
+    "mean": 0.903,
+    "lo": 0.835,
+    "hi": 0.968,
+    "seasons": 6
+   },
+   "mean_real_gain": {
+    "mean": 0.498,
+    "lo": 0.358,
+    "hi": 0.633,
+    "seasons": 6
+   }
+  },
+  "short_roster_15": {
+   "share_of_team_weeks_gain_under_1_point": {
+    "mean": 0.806,
+    "lo": 0.785,
+    "hi": 0.825,
+    "seasons": 6
+   },
+   "share_gain_3_points_or_more": {
+    "mean": 0.023,
+    "lo": 0.017,
+    "hi": 0.031,
+    "seasons": 6
+   },
+   "mean_claimed_gain": {
+    "mean": 0.527,
+    "lo": 0.477,
+    "hi": 0.578,
+    "seasons": 6
+   },
+   "mean_real_gain": {
+    "mean": 0.135,
+    "lo": 0.056,
+    "hi": 0.217,
+    "seasons": 6
+   }
+  }
+ },
  "weekly_moves_top300": {
   "weeks": 294,
   "median_players_moving": 21.5,

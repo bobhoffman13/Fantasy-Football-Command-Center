@@ -182,15 +182,15 @@ def fit_blend(before, status_known):
     return out
 
 
-def lineup_points(pos, proj, actual):
-    """Exact for nested slots: QB, 2 RB, 3 WR, TE, FLEX (RB/WR/TE), SUPERFLEX (any)."""
-    order = np.argsort(-proj, kind='stable'); need = {'QB': 1, 'RB': 2, 'WR': 3, 'TE': 1}; total = 0.0; rest = []
-    for i in order:
-        if need[pos[i]] > 0: need[pos[i]] -= 1; total += actual[i]
+def lineup(pos, proj):
+    """Indices of the best lineup. Exact for nested slots: QB, 2 RB, 3 WR, TE, FLEX (RB/WR/TE), SUPERFLEX (any)."""
+    need = {'QB': 1, 'RB': 2, 'WR': 3, 'TE': 1}; pick, rest = [], []
+    for i in np.argsort(-proj, kind='stable'):
+        if need[pos[i]] > 0: need[pos[i]] -= 1; pick.append(i)
         else: rest.append(i)
     fx = next((i for i in rest if pos[i] != 'QB'), None)
-    if fx is not None: total += actual[fx]; rest.remove(fx)
-    return total + (actual[rest[0]] if rest else 0.0)
+    if fx is not None: pick.append(fx); rest.remove(fx)
+    return pick + rest[:1]
 
 
 res = []
@@ -230,8 +230,11 @@ for season in range(2021, 2027):
                             rd, k = divmod(j, 12); teams[order[k] if rd % 2 == 0 else order[11 - k]].append(i)
                     for t in teams:
                         t = np.array(t)
-                        row = {'season': s, 'week': w, 'status': status_known, 'depth': depth, 'best': lineup_points(pp[t], act[t], act[t])}
-                        for m in METHODS: row[m] = lineup_points(pp[t], proj[m][t], act[t])
+                        row = {'season': s, 'week': w, 'status': status_known, 'depth': depth, 'best': act[t][lineup(pp[t], act[t])].sum()}
+                        L = {m: lineup(pp[t], proj[m][t]) for m in METHODS}
+                        for m in METHODS: row[m] = act[t][L[m]].sum()
+                        now = proj['fresh_weekly'][t]              # what this week's file says it would gain over the season list
+                        row['claimed_gain'] = now[L['fresh_weekly']].sum() - now[L['rest_of_season']].sum()
                         res.append(row)
 res = pd.DataFrame(res)
 OUT['weekly_file_missing'] = {}
@@ -243,6 +246,19 @@ for (depth, st), x in res.groupby(['depth', 'status']):
         z['points_lost_vs_fresh_file'][m] = {'what': METHODS[m], **season_ci((x.fresh_weekly - x[m]).groupby(x.season).mean().to_dict())}
     z['blend_minus_rest_of_season_points'] = season_ci((x.blend - x.rest_of_season).groupby(x.season).mean().to_dict())
     OUT['weekly_file_missing'].setdefault(depth, {})['inactives_removed' if st else 'file_used_as_is'] = z
+
+# What is an inactive check worth, and how often does this week's file change the lineup by a meaningful amount?
+OUT['inactive_check_points_per_team_week'] = {}
+OUT['weekly_file_claims_over_season_list'] = {}
+for depth, x in res.groupby('depth'):
+    a, b = (x[x.status == k].groupby('season').fresh_weekly.mean() for k in (True, False))
+    OUT['inactive_check_points_per_team_week'][depth] = {'what': 'Friday expert file with every inactive player removed, minus the same file as it is (upper bound: perfect knowledge)', **season_ci((a - b).to_dict())}
+    y = x[x.status]
+    OUT['weekly_file_claims_over_season_list'][depth] = {
+        'share_of_team_weeks_gain_under_1_point': season_ci((y.claimed_gain < 1).groupby(y.season).mean().to_dict()),
+        'share_gain_3_points_or_more': season_ci((y.claimed_gain >= 3).groupby(y.season).mean().to_dict()),
+        'mean_claimed_gain': season_ci(y.groupby('season').claimed_gain.mean().to_dict()),
+        'mean_real_gain': season_ci((y.fresh_weekly - y.rest_of_season).groupby(y.season).mean().to_dict())}
 
 # ---------------------------------------------------------------- Part 3: how much weekly news concerns this owner?
 x = []

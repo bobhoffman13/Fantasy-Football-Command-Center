@@ -406,7 +406,7 @@ def build(raw: dict, cutoff: int | None = None, first=FIRST) -> pd.DataFrame:
     d['age'] = (pd.to_datetime(d.season.astype(str) + '-09-05') - bd).dt.days / 365.25 + d.week / 52
     d['exp'] = (d.season - pd.to_numeric(d.gsis_id.map(p.rookie_season), errors='coerce')).clip(0, 20)
     d['draft_pick'] = pd.to_numeric(d.gsis_id.map(p.draft_pick), errors='coerce').fillna(260)
-    drop = [c for c in d.columns if c.endswith(('_h', '_r', '_i')) and c not in ('team_h',)] + ['pos_t', 'pos_s', 'team_t', 'team_s']
+    drop = [c for c in d.columns if c.endswith(('_h', '_r', '_i')) and c != 'team_h'] + ['pos_t', 'pos_s', 'team_t', 'team_s']
     return d.drop(columns=[c for c in drop if c in d]).sort_values(['season', 'week', 'pos', 'gsis_id']).reset_index(drop=True)
 
 

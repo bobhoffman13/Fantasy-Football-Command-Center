@@ -180,14 +180,14 @@ def main():
         if v is not None and d <= d0 + pd.Timedelta(days=30):
             t.loc[g.index, 'dp'] = v.reindex(g.slot.astype(int)).values
     res = {'_meta': {'evidence': 'REAL', 'scoring': 'half-PPR, 4-pt pass TD, +0.5 per TE reception', 'tiers': L.TIERS, 'min_games': L.MIN_GAMES,
-                     'slot_order': 'consensus rank about two weeks after the NFL Draft (2019/2020-2025); rookie draft position for 2016-2018 and 2019 Superflex',
+                     'slot_order': 'consensus rank about two weeks after the NFL Draft (1QB 2019-2026, Superflex 2021-2026); rookie draft position for 2016-2018 and 2019 Superflex; Superflex 2020 uses a modelled order for outcomes only and has no price',
                      'value_scale': '10376*exp(-0.02343*overall consensus rank); unranked = 0',
                      'total_return': 'value h years later + lambda * points above replacement; lambda makes veterans break even',
                      'lambda': {f'{k[0]}_{k[1]}y': v for k, v in lam.items()}, 'dp_price_note': 'DynastyProcess pick values are a formula, not trades'}}
     params = {}
     for fmt in L.FORMATS:
         d = t[t.fmt == fmt]
-        r = {'classes_outcomes': sorted(int(c) for c in d[d.best3.notna()].cls.unique()), 'classes_value': sorted(int(c) for c in d[d.r1.notna() & d.v0.notna()].cls.unique())}
+        r = {'classes_outcomes': sorted(int(c) for c in d[d.best3.notna()].cls.unique()), 'classes_value': sorted(int(c) for c in d[d.r1.notna() & d.v0.notna()].cls.unique()), 'classes_price': sorted(int(c) for c in d[d.v0.notna()].cls.unique())}
         # raw group table
         r['groups'] = {}
         for lo, hi in GROUPS:
@@ -204,11 +204,11 @@ def main():
         r['priced_vs_dp_formula'] = {h: {lab(*g): group_ratio(d, h, 'dp', *g) for g in [(1, 3), (4, 8), (9, 12), (13, 24), (1, 12), (1, 24)]} for h in ('v0', 'v1', 'r1')}
         # does the finding survive other choices?  (slots 1-24, first-year total return)
         sens = {'all classes': group_ratio(d, 'r1', 'v0', 1, 24), 'without 2019': group_ratio(d[d.cls != 2019], 'r1', 'v0', 1, 24),
-                'without 2020': group_ratio(d[d.cls != 2020], 'r1', 'v0', 1, 24), 'without 2021': group_ratio(d[d.cls != 2021], 'r1', 'v0', 1, 24),
+                'without 2021': group_ratio(d[d.cls != 2021], 'r1', 'v0', 1, 24),
                 'value only, no production': group_ratio(d, 'v1', 'v0', 1, 24)}
         for snap_ in ('june', 'camp'):                      # price taken later in the summer instead of mid-May, slots re-ranked
             ww = pd.read_parquet(L.CACHE / 'windows.parquet'); col = f'v_{S.PAGE[fmt]}_{snap_}'
-            q = ww[ww[col].notna() & (ww[col] > 0) & (ww.cls <= 2025)].copy(); q['slot'] = q.groupby('cls')[col].rank(ascending=False, method='first')
+            q = ww[ww[col].notna() & (ww[col] > 0) & (ww.cls <= 2025) & ww[f'v_{S.PAGE[fmt]}_y1'].notna()].copy(); q['slot'] = q.groupby('cls')[col].rank(ascending=False, method='first')
             q['v0'] = q[col]; q['r1'] = q[f'v_{S.PAGE[fmt]}_y1'] + lam[(fmt, 1)] * q[f'p1_{fmt}']; q['v1'] = q[f'v_{S.PAGE[fmt]}_y1']
             sens[f'price from the {snap_} snapshot'] = group_ratio(q, 'r1', 'v0', 1, 24)
         r['sensitivity_slots1_24_r1_over_price'] = sens
@@ -250,6 +250,8 @@ def main():
             i = te.best3.astype(int).values
             ll.append(-np.log(np.clip(pr[np.arange(len(te)), i], 1e-9, 1)).mean()); ll0.append(-np.log(f0[i]).mean())
         r['tier_model'] = dict(loco_log_loss=float(np.mean(ll)), loco_log_loss_constant=float(np.mean(ll0)), gain=L.boot_mean_ci(np.array(ll0) - np.array(ll)))
+        q20 = q[q.cls != 2020]; P20 = tier_probs(fit_tiers(q20.slot, q20.best3)[0], cum)
+        r['tier_model']['max_change_in_any_probability_without_2020'] = float(np.abs(P20 - P).max())
         r['breaks_in_outcomes'] = {k: breaks(d, k) for k in ('r1', 'par3')}
         r['breaks_in_price'] = price_gaps(d)
         # which curve predicts an unseen class best? (mean squared error of total return, slots 1-24)

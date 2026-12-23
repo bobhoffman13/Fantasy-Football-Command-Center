@@ -74,6 +74,14 @@
       1.452
      ],
      "correlation": 0.337
+    },
+    "ageing trusted in full": {
+     "shareOfPromiseThatArrives": [
+      1.072,
+      0.889,
+      1.243
+     ],
+     "correlation": 0.342
     }
    }
   },
@@ -116,6 +124,14 @@
       1.73
      ],
      "correlation": 0.274
+    },
+    "ageing trusted in full": {
+     "shareOfPromiseThatArrives": [
+      1.007,
+      0.619,
+      1.461
+     ],
+     "correlation": 0.288
     }
    }
   },
@@ -158,6 +174,14 @@
       1.495
      ],
      "correlation": 0.357
+    },
+    "ageing trusted in full": {
+     "shareOfPromiseThatArrives": [
+      1.092,
+      0.902,
+      1.274
+     ],
+     "correlation": 0.359
     }
    }
   },
@@ -200,6 +224,14 @@
       1.528
      ],
      "correlation": 0.349
+    },
+    "ageing trusted in full": {
+     "shareOfPromiseThatArrives": [
+      1.04,
+      0.786,
+      1.336
+     ],
+     "correlation": 0.35
     }
    }
   },
@@ -242,6 +274,14 @@
       1.5
      ],
      "correlation": 0.354
+    },
+    "ageing trusted in full": {
+     "shareOfPromiseThatArrives": [
+      1.087,
+      0.935,
+      1.274
+     ],
+     "correlation": 0.355
     }
    }
   },
@@ -284,6 +324,14 @@
       1.577
      ],
      "correlation": 0.297
+    },
+    "ageing trusted in full": {
+     "shareOfPromiseThatArrives": [
+      1.032,
+      0.666,
+      1.436
+     ],
+     "correlation": 0.31
     }
    }
   }

@@ -24,7 +24,7 @@
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
   --desk-h: calc(var(--bug-h) + var(--tabs-h) + var(--safe-b));
-  --pad: 14px;
+  --pad: max(14px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --l3-room: 94px; /* the lower third floats over the end of every page */
   --split: 57%;
   --wipe: cubic-bezier(.22, .8, .2, 1);
@@ -50,7 +50,7 @@ body, [data-l] {
 
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 180px; }
-body { font: 500 16px/1.38 Georama, system-ui, sans-serif; background: var(--deep); color: var(--text); min-height: 100dvh; padding-bottom: var(--desk-h); -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+body { font: 500 16px/1.38 Georama, system-ui, sans-serif; background: var(--deep); color: var(--text); min-height: 100dvh; padding-bottom: var(--desk-h); -webkit-tap-highlight-color: transparent; overflow-x: clip; scroll-padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); /* read by ui.js */ }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; touch-action: manipulation; }
 h1, h2, h3 { font-weight: 800; line-height: 1.04; text-wrap: balance; }
 ul, ol { list-style: none; padding: 0; }
@@ -86,7 +86,9 @@ b, strong { font-weight: 750; }
 .note { color: var(--soft); font-size: 14px; max-width: 62ch; }
 .strip { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; line-height: 1.2; }
 .who { display: flex; align-items: center; gap: 7px; min-width: 0; }
-.strip > span:last-child { white-space: nowrap; }
+.who b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who > span { font-size: 14px; font-weight: 550; font-stretch: 90%; white-space: nowrap; }
+.smp { font-size: 13px; font-weight: 600; font-stretch: 88%; white-space: nowrap; }
 .mk-s { width: 18px; height: 18px; }
 .mk-l { width: 26px; height: 26px; }
 .r-name { display: grid; min-width: 0; line-height: 1.2; }
@@ -95,7 +97,7 @@ b, strong { font-weight: 750; }
 .r-name em { font-style: normal; font-weight: 750; color: var(--text); }
 
 /* ---------- The lower third: every screen's decision sits here, right above the thumb ---------- */
-.l3 { position: fixed; z-index: 20; left: 10px; right: 10px; bottom: calc(var(--desk-h) + 10px); display: flex; align-items: stretch; min-height: 62px; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .32)); }
+.l3 { position: fixed; z-index: 20; left: 10px; right: 10px; bottom: var(--desk-h); display: flex; align-items: stretch; min-height: 62px; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .32)); }
 .l3-text { flex: 1 1 0; min-width: 0; background: var(--plate); color: var(--plate-text); padding: 9px 12px 10px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
 .l3-text b { font-size: 17px; font-stretch: 92%; line-height: 1.12; font-weight: 800; }
 .l3-text span { font-size: 14px; font-stretch: 94%; line-height: 1.22; }
@@ -109,7 +111,7 @@ b, strong { font-weight: 750; }
 @keyframes strap { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 /* ---------- Desk: score bug on top, destinations below. No header anywhere; the thumb has everything ---------- */
-.desk { position: fixed; z-index: 30; inset: auto 0 0 0; height: var(--desk-h); background: var(--desk-bg); color: var(--desk-text); padding-bottom: var(--safe-b); display: grid; grid-template-rows: var(--bug-h) var(--tabs-h); view-transition-name: desk; }
+.desk { position: fixed; z-index: 30; inset: auto 0 0 0; height: var(--desk-h); background: var(--desk-bg); color: var(--desk-text); padding-bottom: var(--safe-b); display: grid; grid-template-rows: var(--bug-h) var(--tabs-h); }
 .bug { display: flex; }
 .cell { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--l); color: #fff; display: grid; justify-items: center; align-content: center; gap: 2px; transition: flex-grow .3s var(--wipe); }
 .cell + .cell { border-left: 2px solid var(--desk-bg); }
@@ -137,9 +139,6 @@ b, strong { font-weight: 750; }
 .tab[aria-current]::before { content: ''; position: absolute; left: 9px; right: 9px; top: 0; height: 4px; background: currentColor; }
 .tab sup { font-size: 13px; font-weight: 800; background: var(--gain); color: var(--ink); min-width: 17px; height: 17px; line-height: 17px; text-align: center; margin-left: 4px; font-stretch: 80%; }
 
-.toast { position: fixed; z-index: 40; left: 10px; right: 10px; bottom: calc(var(--desk-h) + 82px); background: var(--plate); color: var(--plate-text); font-size: 15px; line-height: 1.3; padding: 11px 13px; box-shadow: 0 8px 24px rgb(0 0 0 / .35); }
-.toast[hidden] { display: none; }
-
 /* ---------- The telestrator: at most one pen mark per screen, on the thing to look at ---------- */
 .pen { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 6; }
 .pen path { fill: none; stroke: var(--gain); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -147,13 +146,9 @@ b, strong { font-weight: 750; }
 .pen.draw path + path { animation-delay: .22s; animation-duration: .14s; }
 @keyframes pen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-/* ---------- The wipe: what you tapped opens to fill the screen ---------- */
+/* ---------- The wipe: the new screen is there at once, a cloth in the old colours draws away from the place that was tapped ---------- */
 #view:focus { outline: none; box-shadow: none; }
-::view-transition { pointer-events: none; }
-::view-transition-group(desk) { animation-duration: .2s; }
-::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: open .32s var(--wipe) both; mix-blend-mode: normal; }
-@keyframes open { from { clip-path: inset(var(--from-t, 0px) var(--from-r, 0px) var(--from-b, 0px) var(--from-l, 0px)); } to { clip-path: inset(0); } }
+#veil { position: fixed; inset: 0; z-index: 15; pointer-events: none; visibility: hidden; }
 
 /* ---------- On a desk screen: the picture stays, the detail scrolls beside it ---------- */
 @media (min-width: 1000px) {
@@ -168,7 +163,6 @@ b, strong { font-weight: 750; }
 @media (prefers-reduced-motion: reduce) {
   .l3.in .l3-text, .l3.in .quiet, .pen.draw path { animation: none; }
   .cell { transition: none; }
-  ::view-transition-group(*), ::view-transition-new(*), ::view-transition-old(*) { animation: none !important; }
 }
 
 .warm { position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; contain: strict; }

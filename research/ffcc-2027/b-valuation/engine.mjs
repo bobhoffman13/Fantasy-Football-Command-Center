@@ -145,10 +145,11 @@ export function picksFromParams(params, { league, teams, season, nextDraft = nex
 // curve: consensus price -> market points. rule: how several assets on one side are added up. medianGap: in half of all accepted trades the
 // larger side was worth at least this many times the smaller one, so a price is a range. Replace the whole object when better evidence exists.
 // lasting: share of a paper gain that is left after 12 and 24 months (r-real-leagues/markets/results/shrinkage.json, REAL: 0.47 [0.29, 0.61] and 0.34 [0.11, 0.52]).
-// trust: share of what the age curve and the pick table say about next year that comes true (d-trades/results/lasting_check.json, REAL, 15,698 accepted
-// trades, 12 months; for 24 months ASSUMED the same). Both shrink the gap between the two sides of a trade in longTerm. With ageing and picks in
-// full only 65 [48, 77] of 100 points promised arrived, like this 98 [79, 114].
-export const MARKET = { label: 'consensus-based, plain sum (ASSUMED rule)', source: 'expert consensus on the DynastyProcess scale; gap from 32,000 accepted trades (r-real-leagues)', curve: (v) => v, rule: { kind: 'sum' }, medianGap: 1.58, lasting: [0.47, 0.34], trust: { age: 0.65, picks: 0.5 } };
+// trust: share of what the age table and the pick table say about next year that comes true (REAL, 12 months; for 24 months ASSUMED the same). Both shrink the gap
+// between the two sides of a trade in longTerm. age: 1.20 [0.97, 1.45] when the judged season is left out of the table (d-trades/results/age_trust.json), so it
+// counts in full; on 15,698 accepted trades 107 [89, 124] of 100 points promised arrive (lasting_check_curve.json). Until December 23 it was 0.65, a number that
+// had been measured on another, coarser table. picks: 0.5 (lasting_check.json).
+export const MARKET = { label: 'consensus-based, plain sum (ASSUMED rule)', source: 'expert consensus on the DynastyProcess scale; gap from 32,000 accepted trades (r-real-leagues)', curve: (v) => v, rule: { kind: 'sum' }, medianGap: 1.58, lasting: [0.47, 0.34], trust: { age: 1, picks: 0.5 } };
 export function sideValue(prices, others, rule = MARKET.rule) { // prices of one side, prices of the other side
   const s = sum(prices), extra = Math.max(0, prices.length - others.length), t = rule.value ?? 0, top = Math.max(0, ...prices);
   switch (rule.kind) {

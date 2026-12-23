@@ -55,6 +55,7 @@ h1 { font-size: min(34px, 8.4vw); line-height: 1; font-weight: 700; font-stretch
 h2 { font-size: 21px; line-height: 1.1; font-weight: 700; font-stretch: 78%; }
 h3 { font-size: 17px; line-height: 1.15; font-weight: 700; font-stretch: 78%; }
 .lede { margin-top: 5px; max-width: 58ch; text-wrap: pretty; }
+header.stage .lede { margin-top: 9px; }
 .fine { font-size: 13px; line-height: 1.4; color: var(--ink-2); max-width: 66ch; text-wrap: pretty; }
 .num { font-variant-numeric: tabular-nums; }
 
@@ -168,7 +169,7 @@ section + section { margin-top: 26px; }
 .feet th { text-align: left; font-size: 13px; font-weight: 440; font-stretch: 88%; color: var(--ink-2); }
 .wall + .fine, .wall .fine { margin-top: 8px; }
 
-.list { margin-top: 14px; } .list .fine { margin-top: 7px; } .list + section { margin-top: 20px; }
+.list { margin-top: 14px; } .tail { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 3px; } .tail .link { flex: none; justify-content: flex-end; } .list + section { margin-top: 20px; }
 .group { margin-top: 18px; } .group > .btn { width: 100%; margin-top: 4px; }
 .group:first-of-type { margin-top: 0; }
 .group > h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-top: 2px solid var(--tape); padding-top: 7px; margin-bottom: 8px; }
@@ -341,7 +342,7 @@ p.open.pick { min-height: 34px; height: 34px; }
 .rng { position: absolute; top: 50%; height: 6px; margin-top: -3px; background: var(--ink-2); border-radius: 1px; transition: left .32s var(--snap), right .32s var(--snap); }
 .g .pin { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--strip); box-shadow: 0 0 0 1.5px var(--on-strip), 0 0 0 3px var(--board); transition: left .32s var(--snap); } .g.us .pin { background: var(--ours); box-shadow: 0 0 0 2.5px var(--board); }
 .limit p + .zones { margin-top: 12px; } .limit h2 { margin-bottom: 5px; } #limit-now { font: 400 20px/1 'Strip', sans-serif; font-variant-numeric: tabular-nums; }
-.limit .zones, .limit input { width: calc(100% - 44px); margin-inline: 22px; } /* clear of the edge where a phone reads the drag as "back" */
+.limit .zones, .limit #limit { width: calc(100% - 44px); margin-inline: 22px; } /* clear of the edge where a phone reads the drag as "back" */
 .zones { display: flex; gap: 2px; } .zones span { flex: 1 1 0; min-width: 0; padding: 0 0 3px; border-bottom: 4px solid var(--hair); font-size: 13px; line-height: 16px; font-stretch: 88%; color: var(--ink-2); white-space: nowrap; overflow: hidden; } .zones .on { border-color: var(--pencil); color: var(--ink); font-weight: 600; }
 input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
 input[type='range']::-webkit-slider-runnable-track { height: 8px; border-radius: 2px; background: linear-gradient(90deg, var(--ink) var(--at, 50%), var(--hair) var(--at, 50%)); }
@@ -377,7 +378,7 @@ input[type='range']::-moz-range-thumb { width: 34px; height: 38px; border: 0; bo
   #lamp-desk { display: inline-flex; order: 3; margin: 0 0 0 auto; font-size: 15px; }
   .top .lamp { display: none; }
   #board { max-width: 1336px; margin: 16px auto 32px; padding: 26px 28px 32px; background: var(--board); border-radius: 4px; min-height: calc(100dvh - 116px); box-shadow: 0 0 0 1px var(--hair), 0 0 0 8px var(--tray), 0 0 0 9px var(--hair), 0 18px 40px var(--shadow); }
-  h1 { font-size: 46px; }
+  h1 { font-size: 46px; } header.stage .lede { margin-top: 15px; }
   h2 { font-size: 24px; }
   .scr { display: grid; grid-template-columns: minmax(0, 1fr) 384px; grid-template-rows: repeat(5, auto) 1fr auto; gap: 0 36px; align-items: start; }
   .scr > * { grid-column: 1; } .scr > aside { grid-column: 2; grid-row: 2 / span 5; padding-left: 32px; border-left: 2px solid var(--tape); margin-top: 14px; }
@@ -417,15 +418,22 @@ input[type='range']::-moz-range-thumb { width: 34px; height: 38px; border: 0; bo
   #board, .warm { --rail: 76px; --col: calc(100vw - var(--side) - var(--rail)); padding-top: calc(env(safe-area-inset-top) + 10px); padding-left: calc(var(--rail) + var(--pad) + env(safe-area-inset-left)); }
   #board, #board[data-view] { --bars: 0px; } #board[data-view='team'], #board[data-view='lineup'], .warm[data-view='team'], .warm[data-view='lineup'] { --rail: 152px; }
   .dock { left: calc(var(--rail) + env(safe-area-inset-left)); padding: 6px calc(var(--pad) + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) var(--pad); } .dock .btn { min-height: 44px; }
-  #toast { left: calc(90px + env(safe-area-inset-left)); }
+  #toast { left: auto; max-width: 60vw; }
   .list .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
   .plate.big h1 { font-size: min(60px, calc((var(--col) - 28px) / var(--e, 5))); }
 }
+@media (max-width: 340px) { .gauge-head .ways span { visibility: hidden; } .gauge-head .ways b { white-space: nowrap; } }
 /* ---------- text at twice the size on a phone: the wall becomes a list ---------- */
 @media (max-width: 300px) {
   .plot { height: auto; } .lines, .feet, .aim .rise { display: none; } .plot .five { position: static; display: grid; grid-template-columns: 1fr; gap: 6px; }
   .tag { position: static; margin: 0; width: 100%; flex-direction: row; justify-content: space-between; align-items: center; padding: 0 10px; } .aim { inset: 14px 60px auto auto; width: 30px; }
-  .five.over { display: none; } .five.roles, .men .five { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dock .row { flex-wrap: wrap; }
+  .five.over { display: none; } .five.roles, .men .five { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dock .row { flex-wrap: wrap; } .tail { display: block; }
+  .four, .drawer .four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px var(--gap); --w: calc((var(--col) - var(--gap)) / 2); } .drawer .four { --w: calc((var(--col) - 26px) / 2); }
+  .stack:empty { display: none; } .stack::before { content: attr(data-pos); font: 400 16px/1 'Strip', sans-serif; color: var(--ink-2); } .draft > .heads { position: static; }
+  .job { grid-template-columns: minmax(0, 1fr) auto; } .job b { grid-column: 1 / -1; } .strip .n { --fs: 16px; }
+  #tray { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(58px, 1fr); overflow-x: auto; }
+  h1 { font-size: 23px; } .pair, .deal { grid-template-columns: minmax(0, 1fr); gap: 14px; } .pair, .side { --w: calc(var(--col) - 14px); } .deal::before { display: none; }
+  .spot { grid-template-columns: 34px minmax(0, 1fr); --w: calc(var(--col) - 48px); } .spot .reach, .spot.axis, .duo .reach, .duo.axis, .gauges .track, .gauge-head .ways { display: none; } .duo { grid-template-columns: minmax(0, 1fr) auto; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
@@ -890,7 +898,7 @@ window.FFCC = {"synthetic":true,"notice":"Sample data. Every player, team and nu
   const openRows = (S) => M.todo(S).filter((m) => !m.done);
   function sheetList(rows) {
     if (!rows.length) return ''; const n = rows.filter((m) => !m.done).length, body = `<ul class="jobs flat">${rows.map(entry).join('')}</ul>`;
-    return n ? `<section class="list" aria-label="To enter in Sleeper">${body}<p class="fine">${rows.length - n} of ${rows.length} ticked. Saved on this device until you have entered them all.</p></section>` : `<section class="list">${more(`${cap(many(rows.length, 'change'))} entered`, body)}</section>`;
+    return n ? `<section class="list" aria-label="To enter in Sleeper">${body}<div class="tail"><p class="fine">${rows.length - n} of ${rows.length} ticked. ${S0.kept === false ? 'This browser cannot save the list: it lasts for this visit.' : 'Saved on this device until you have entered them all.'}</p>${link('Take back', 'takeback')}</div></section>` : `<section class="list">${more(`${cap(many(rows.length, 'change'))} entered`, body)}</section>`;
   }
   const toSleeper = () => `${btn('Copy the list', 'copylist')}<a class="btn quiet" href="sleeper://">Open Sleeper</a>`;
 
@@ -1068,8 +1076,8 @@ window.FFCC = {"synthetic":true,"notice":"Sample data. Every player, team and nu
     const val = { tiers: (r) => P[r.id].posRank || '?', age: (r) => n1(P[r.id].age), value: (r) => (Number.isFinite(r.value) ? k(r.value) : '?'), byes: (r) => `wk ${P[r.id].bye}` }[lens];
     const man = (r) => `<div class="col"${up.has(r.id) ? ' data-loop=".strip" data-pad="4"' : down.has(r.id) ? ' data-strike' : ''}>${magnet(r.id, { cls: on.has(r.id) ? '' : 'back', val: val(r), st: r.status, tell: on.has(r.id) ? 'starting' : r.taxi ? 'taxi squad' : 'bench' })}</div>`;
     const ask = `<button type="button" class="open want" data-act="go" data-id="trade" aria-label="We would trade for ${last(M.GET)}, who would go here."><b class="red">${last(M.GET)}?</b></button>`;
-    const bands = b.bands.map((x, i) => { const n = Math.max(...x.cols.map((c) => c.men.length + (c.hole ? 1 : 0))); return `<div${i > 2 ? ` class="lazy" style="--h:${36 + 49 * n}px"` : ''}><p class="tape"><b>${x.say}</b></p><div class="four">${x.cols.map((c) => `<div class="stack">${i === want && c.pos === P[M.GET].pos ? ask : ''}${c.men.map(man).join('')}${c.hole ? `<p class="open">No ${c.pos}</p>` : ''}</div>`).join('')}</div></div>`; }).join('');
-    const taxi = b.taxi ? `<section><p class="tape dashed"><b>Taxi squad</b></p><div class="four">${b.taxi.map((c) => `<div class="stack">${c.men.map(man).join('')}</div>`).join('')}</div></section>` : '', extra = b.extra.length ? `<section><p class="tape"><b>Kicker and defense</b></p><div class="four">${b.extra.map(man).join('')}</div></section>` : '';
+    const bands = b.bands.map((x, i) => { const n = Math.max(...x.cols.map((c) => c.men.length + (c.hole ? 1 : 0))); return `<div${i > 2 ? ` class="lazy" style="--h:${36 + 49 * n}px"` : ''}><p class="tape"><b>${x.say}</b></p><div class="four">${x.cols.map((c) => `<div class="stack" data-pos="${c.pos}">${i === want && c.pos === P[M.GET].pos ? ask : ''}${c.men.map(man).join('')}${c.hole ? `<p class="open">No ${c.pos}</p>` : ''}</div>`).join('')}</div></div>`; }).join('');
+    const taxi = b.taxi ? `<section><p class="tape dashed"><b>Taxi squad</b></p><div class="four">${b.taxi.map((c) => `<div class="stack" data-pos="${c.pos || ''}">${c.men.map(man).join('')}</div>`).join('')}</div></section>` : '', extra = b.extra.length ? `<section><p class="tape"><b>Kicker and defense</b></p><div class="four">${b.extra.map(man).join('')}</div></section>` : '';
     const h1 = needs[weak] === 'Set' ? `${short(l)} has no weak spot` : `${short(l)} is ${needs[weak] === 'Weak' ? 'short' : 'thin'} at ${POS_ONE[weak]}`;
     const say = `${cap(POS_MANY[weak])} rank ${ord(l.depth[weak].rank)} of ${l.of}. ${dyn ? `The starters as a whole rank ${ord(l.strengthRank)}, everything you own ${ord(l.valueRank)}.` : `Playoffs ${chanceSay(l.playoffPct / 100)}.`}`;
     return `<div class="scr team">${head(h1, say, { over: `${short(l)}, ${l.record}, ${ord(l.place)} of ${l.of}` })}${l.id === T.league ? dock(btn(`Open the trade for ${last(M.GET)}`, 'go', { id: 'trade' })) : job ? dock(btn(`${cap(many(job.p.swaps.length, 'swap'))} worth making`, 'job', { id: job.id })) : ''}
@@ -1104,7 +1112,7 @@ window.FFCC = {"synthetic":true,"notice":"Sample data. Every player, team and nu
   // What the offer changes for both. The scale stays the same from step to step, so a longer bar is a bigger change.
   X.gauges = (step, mine) => {
     const s = T.steps[step], top = (f) => 1.15 * Math.max(...M.STEPS.flatMap((x) => [Math.abs(f(T.steps[x].you)), Math.abs(f(T.steps[x].them))])), t = T.you.title;
-    const rows = [['Points a week', `${n1(s.you.arrives)} of them arrive`, s.you.points, s.them.points, top((v) => v.points), 1, ''], ...(step === 'target' ? [['Title chance', `${r0(t.before)}% to ${r0(t.after)}%`, r0(t.after) - r0(t.before), r0(T.them.title.after) - r0(T.them.title.before), 1.3 * Math.abs(t.delta), 0, '%']] : []), ['Value next year', 'what it costs', s.you.later, s.them.later, top((v) => v.later), 0, ''], ['Market price', 'today', s.you.price, s.them.price, top((v) => v.price), 0, '']];
+    const rows = [['Points a week', `${n1(s.you.arrives)} of them arrive`, s.you.points, s.them.points, top((v) => v.points), 1, ''], ...(step === 'target' ? [['Title chance', `about ${r0(t.before)}% to ${r0(t.after)}%`, r0(t.after) - r0(t.before), r0(T.them.title.after) - r0(T.them.title.before), 1.3 * Math.abs(t.delta), 0, '%']] : []), ['Value next year', 'what it costs', s.you.later, s.them.later, top((v) => v.later), 0, ''], ['Market price', 'today', s.you.price, s.them.price, top((v) => v.price), 0, '']];
     return rows.map(([what, small, a, b, span, dec, unit]) => { const x = (v) => Math.max(0, Math.min(100, 50 + (50 * v) / span)), g = (who, v, cls) => `<div class="g ${cls}" role="img" aria-label="${who}: ${signed(v, dec)}${unit}"><span class="track"><i class="rng" style="left:${Math.min(50, x(v)).toFixed(1)}%;right:${(100 - Math.max(50, x(v))).toFixed(1)}%"></i><i class="pin" style="left:${x(v).toFixed(1)}%"></i></span><span class="val">${signed(v, dec)}${unit}</span></div>`; return `<li${mine ? ' class="one"' : ''}><p><b>${what}</b><span>${small}</span></p>${g('You', a, 'us')}${mine ? '' : g(T.partner.manager, b, '')}</li>`; }).join('');
   };
   X.steps = (S) => M.STEPS.map((x) => `<button type="button" data-act="step" data-id="${x}" aria-pressed="${x === S.step}">${STEP[x]}</button>`).join('');
@@ -1140,11 +1148,11 @@ window.FFCC = {"synthetic":true,"notice":"Sample data. Every player, team and nu
   X.draft = (S) => {
     const d = S.draft, a = X.advice(d), o = D.order[d.made], l = M.byId[D.league], needs = D.needs, top = a.list[0], asked = a.up && d.asked && M.pros[d.asked], man = a.up && d.sel && !d.taken.has(d.sel) ? M.pros[d.sel] : top, till = a.up ? a.next : a.pick, odds = (p) => (a.up ? a.then(p) : a.here(p)), lower = a.list.indexOf(man);
     const h1 = a.done ? 'Your draft is done' : asked ? `Now pick ${sur(asked)} in Sleeper` : !a.up ? `Your pick: ${lab(a.pick)}` : man === top ? `Take ${top.name}` : `${sur(man)} instead?`;
-    const lede = a.done ? `On your roster: ${list(d.got.map((id) => `${M.pros[id].name} (${M.pros[id].pos})`))}.` : asked ? 'His name is copied. Nothing is picked until Sleeper shows it, and then this board moves on.'
+    const lede = a.done ? `On your roster: ${list(d.got.map((id) => `${M.pros[id].name} (${M.pros[id].pos})`))}.` : asked ? `Copied: ${asked.name}. Nothing is picked until Sleeper shows it, and then this board moves on.`
       : !a.up ? `${o.team} is up at ${o.label}. Top of your list and the chance to last: ${list(a.list.slice(0, 3).map((p) => `${sur(p)} ${chance(a.here(p))}`))}.`
       : man === top ? `Top of your list, tier ${top.tier}. In real drafts, need and position never beat that.${a.next ? ` ${cap(chanceSay(a.then(top)))} to last until ${lab(a.next)}.` : ''}` : `${cap(many(lower, 'place'))} lower on your list than ${sur(top)}. In real drafts, need and position never made up for that.`;
     const heads = POS.map((p) => `<div><h2>${p}</h2><p>${d.got.some((id) => M.pros[id].pos === p) ? 'Added' : needs[p]}, ${a.list.filter((x) => x.pos === p).length} left</p></div>`).join('');
-    const wall = [...new Set(a.list.map((p) => p.tier))].sort((x, y) => x - y).map((t) => { const here = a.list.filter((p) => p.tier === t), deep = Math.max(...POS.map((p) => here.filter((x) => x.pos === p).length)); return `<div${t > 4 ? ` class="lazy" style="--h:${36 + 49 * deep}px"` : ''}><p class="tape"><b>Tier ${t}</b><span>${here.length} left</span></p><div class="four">${POS.map((pos) => `<div class="stack">${here.filter((p) => p.pos === pos).map((p) => `<div class="col"${a.up && !asked && p === top ? ' data-loop=".strip"' : ''}>${X.pro(p, { s: a.done ? null : odds(p), sel: a.up && p === man })}</div>`).join('')}</div>`).join('')}</div></div>`; }).join('');
+    const wall = [...new Set(a.list.map((p) => p.tier))].sort((x, y) => x - y).map((t) => { const here = a.list.filter((p) => p.tier === t), deep = Math.max(...POS.map((p) => here.filter((x) => x.pos === p).length)); return `<div${t > 4 ? ` class="lazy" style="--h:${36 + 49 * deep}px"` : ''}><p class="tape"><b>Tier ${t}</b><span>${here.length} left</span></p><div class="four">${POS.map((pos) => `<div class="stack" data-pos="${pos}">${here.filter((p) => p.pos === pos).map((p) => `<div class="col"${a.up && !asked && p === top ? ' data-loop=".strip"' : ''}>${X.pro(p, { s: a.done ? null : odds(p), sel: a.up && p === man })}</div>`).join('')}</div>`).join('')}</div></div>`; }).join('');
     const clock = o ? `<time id="count">${UI.mmss(d.t)}</time>` : '';
     const row = a.done ? btn('Start again', 'again') + btn(`${short(l)} roster`, 'team', { id: l.id, quiet: true }) : asked ? clock + btn('Sample: go on', 'landed', { id: asked.id }) + btn('Copy again', 'copypick', { id: asked.id, quiet: true }) : a.up ? clock + btn('Copy his name', 'copypick', { id: man.id }) : clock + btn(d.playing ? 'Pause' : 'Go on', 'play', { quiet: true }) + btn('Skip to my pick', 'skip');
     return `<div class="scr draft">${head(h1, lede, { over: `${short(l)} rookie draft${o ? `, ${o.label}` : ''}`, mark: a.up && !asked && man === top })}${dock(row)}
@@ -1208,7 +1216,7 @@ window.FFCC = {"synthetic":true,"notice":"Sample data. Every player, team and nu
   // The list for Sleeper, your limit per league and how many seasons you count. Without storage (private mode) they last for this visit.
   const kept = (() => { try { return JSON.parse(localStorage.getItem(SAVE)) || {}; } catch { return {}; } })(), list = M.unpack(kept.list);
   const S = { view: null, back: null, scene: list ? list.scene : 'sunday', league: M.byId['syn-d2'] ? 'syn-d2' : L[0].id, player: 'p001', ...asIs(), ...(list && { base: list.base, lines: list.lines, done: list.done }), jobs: [], all: [], job: null, late: new Set(), sel: null, lens: 'tiers', noted: new Set(), step: 'target', limits: kept.limits || {}, seasons: kept.seasons || 3, draft: fresh(), scale: null, scroll: {} };
-  function save() { try { localStorage.setItem(SAVE, JSON.stringify({ list: M.todo(S).length ? M.pack(S) : null, limits: S.limits, seasons: S.seasons })); } catch { /* no storage */ } }
+  function save() { try { localStorage.setItem(SAVE, JSON.stringify({ list: M.todo(S).length ? M.pack(S) : null, limits: S.limits, seasons: S.seasons })); S.kept = true; } catch { S.kept = false; /* the list says so */ } }
 
   // ---------- what needs doing ----------
   function refresh() {
@@ -1225,16 +1233,16 @@ window.FFCC = {"synthetic":true,"notice":"Sample data. Every player, team and nu
     const rows = M.todo(S).filter((m) => !m.done);
     for (const [id, t, n, say] of [['home', 'Home', rows.length, 'to enter in Sleeper'], ['next', 'Next', S.jobs.filter((j) => j.when === 'now').length, 'to decide']]) { const b = $(`[data-id="${id}"]`, tray); $('sup', b).textContent = n || ''; if (n) b.setAttribute('aria-label', `${t}, ${n} ${say}`); else b.removeAttribute('aria-label'); }
     const was = $('[aria-current]', tray), to = $(`[data-id="${S.view}"]`, tray);
-    if (was !== to) { if (was) was.removeAttribute('aria-current'); if (to) to.setAttribute('aria-current', 'page'); UI.slide(tray, was, to); }
+    if (was !== to) { if (was) was.removeAttribute('aria-current'); if (to) to.setAttribute('aria-current', 'page'); if (to && wide < 300) to.scrollIntoView({ block: 'nearest', inline: 'center' }); else UI.slide(tray, was, to); }
     const show = S.view === 'lineup' || S.view === 'team'; ledge.hidden = !show;
     if (show) for (const b of $$('button', ledge)) { const l = M.byId[b.dataset.id], n = M.plan(l, S.lines[l.id]).swaps.length, e = rows.filter((m) => m.l === l).length; b.setAttribute('aria-pressed', b.dataset.id === S.league); $('small', b).textContent = S.view === 'team' ? l.record : n ? `${n} swap${n > 1 ? 's' : ''}` : e ? `${e} to enter` : 'Set'; }
   }
   const named = () => { $('#lamp-desk').textContent = UI.dark() ? 'Lights up' : 'Lights down'; document.title = `${S.view === 'player' ? last(S.player) : (TABS.find((t) => t[0] === S.view) || [, 'War Room'])[1]}, War Room`; };
-  // Room for the fixed bars. Set on the few elements that need it: a changed variable on the root would restyle the whole page.
-  let barH = -1; const tall = () => { const d = desk.matches ? null : $('.dock', board); return d ? d.offsetHeight : 0; };
+  // Room for the fixed bars and a note above them. Set on the few elements that need it: a changed variable on the root would restyle the whole page.
+  let wide = innerWidth, barH = -1; const tall = () => { const d = desk.matches ? null : $('.dock', board); return d ? d.offsetHeight : 0; };
   function measure(h = tall()) {
     const b = desk.matches || side.matches ? 0 : ledge.hidden ? 53 : 106;
-    if (barH !== b + h) { barH = b + h; board.style.paddingBottom = desk.matches ? '' : `calc(${b + h + 28}px + env(safe-area-inset-bottom))`; toastBox.style.setProperty('--up', `${b + h}px`); }
+    if (barH !== b + h) { barH = b + h; board.style.paddingBottom = desk.matches ? '' : `calc(${b + h + 84}px + env(safe-area-inset-bottom))`; toastBox.style.setProperty('--up', `${b + h}px`); }
   }
   // Width of the main column: the one number all magnet widths follow from. Phones have it in the stylesheet.
   const size = () => { const m = $('.main, .scr > section', board); if (m && desk.matches) board.style.setProperty('--col', `${m.clientWidth || board.clientWidth - 28}px`); else board.style.removeProperty('--col'); };
@@ -1282,7 +1290,8 @@ window.FFCC = {"synthetic":true,"notice":"Sample data. Every player, team and nu
   function take(news, { say = '' } = {}) {
     if (!news.length || news.some(([, line]) => !line)) return; const next = S.view === 'next', job = S.job, home = S.view === 'home', back = decide(news);
     if (next) S.job = S.jobs[0] ? S.jobs[0].id : null; S.sel = null; paint(UI.snapshot(board), { scroll: next || home ? 0 : null, focus: next || home });
-    const n = M.todo(S).filter((m) => !m.done).length; toast(say || `Decided. ${n} to enter in Sleeper.`, () => { back(); if (next) S.job = job; stay({ scroll: next || home ? 0 : null }); });
+    if (home) return toastBox.replaceChildren(); // the list stands right there, with its own way back
+    const n = open(M.todo(S)).length; toast(say || `Decided. ${n} to enter in Sleeper.`, () => { back(); if (next) S.job = job; stay({ scroll: next ? 0 : null }); });
   }
   const jobOf = (id) => S.jobs.find((j) => j.id === id), only = (j, pairs) => [j.l, M.swapIn(j.l, j.p.from, pairs)];
   function put(id) { const l = M.byId[S.league], out = S.sel; if (out) take([[l, M.swapIn(l, S.lines[l.id], [{ start: id, sit: out }])]], { say: `${name(l, id)} for ${name(l, out)}. Enter it in Sleeper too.` }); }
@@ -1350,9 +1359,11 @@ window.FFCC = {"synthetic":true,"notice":"Sample data. Every player, team and nu
     spot: (id) => { S.sel = S.sel === id ? null : id; stay({ draw: false }); }, put,
     // the way to Sleeper
     entered: (id) => { const done = new Set(S.done); if (!done.delete(id)) done.add(id); S.done = done; save(); refresh(); stay({ draw: false }); if (!open(M.todo(S)).length) toast('All ticked. We count them as entered.', () => { done.delete(id); S.done = done; save(); refresh(); stay({ draw: false }); }); },
+    // Drops what is not ticked. What is ticked stands in Sleeper and stays.
+    takeback: () => { const was = { base: S.base, lines: S.lines, done: S.done }, real = Object.fromEntries(L.map((l) => [l.id, M.real(S, l)])); Object.assign(S, { base: real, lines: { ...real }, done: new Set() }); refresh(); save(); paint(UI.snapshot(board), { scroll: 0, focus: true }); toast('Taken back.', () => { Object.assign(S, was); refresh(); save(); stay({ scroll: 0 }); }); },
     copylist: async () => toast((await copy(M.listText(open(M.todo(S))))) ? 'Copied. Set it in Sleeper, then tick it here.' : 'Copying is blocked here. The list stays on this page.'),
     copy: async () => { if (await copy(X.note(S))) toast(`Copied. Send it to ${T.partner.manager} in Sleeper and make the offer there.`); else { const n = $('#note'); n.closest('details').open = true; getSelection().selectAllChildren(n); n.scrollIntoView({ block: 'center' }); toast('Copying is blocked here. Take the message below.'); } },
-    copypick: async (id) => { const ok = await copy(M.pros[id].name); S.draft.asked = id; redraft(null, false); window.scrollTo(0, 0); toast(ok ? `${M.pros[id].name} is copied. Pick him in Sleeper.` : `Copying is blocked here. Pick ${M.pros[id].name} in Sleeper.`, () => { S.draft.asked = null; redraft(null, false); }); },
+    copypick: async (id) => { const ok = await copy(M.pros[id].name); S.draft.asked = id; redraft(null, false); window.scrollTo(0, 0); if (ok) $('#news').textContent = `${M.pros[id].name} is copied. Pick him in Sleeper.`; else toast(`Copying is blocked here. Search for ${M.pros[id].name} in Sleeper.`); },
     landed: (id) => { toastBox.replaceChildren(); undo = null; S.draft.playing = true; pick(id); },
     // looking around
     lens: (id) => { S.lens = id; stay({ draw: false }); }, step,
@@ -1370,7 +1381,7 @@ window.FFCC = {"synthetic":true,"notice":"Sample data. Every player, team and nu
   document.addEventListener('visibilitychange', run);
   const visit = () => { const v = here() || 'home'; if (v !== S.view) go(v, { silent: true, scroll: S.scroll[v] || 0 }); }; addEventListener('popstate', visit); addEventListener('hashchange', () => { if (here()) visit(); });
   UI.night.addEventListener('change', () => { for (const b of $$('.lamp')) b.textContent = UI.dark() ? 'Lights up' : 'Lights down'; });
-  let wide = innerWidth; addEventListener('resize', () => { if (!innerWidth || innerWidth === wide) return; wide = innerWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { size(); barH = -1; measure(); marks(false); }); });
+  addEventListener('resize', () => { if (!innerWidth || innerWidth === wide) return; wide = innerWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { size(); barH = -1; measure(); marks(false); }); });
 
   // Every screen is laid out once out of sight while nothing else happens. A letter shape is slow the first time and free after that.
   const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 1500 }) : (f) => setTimeout(f, 80);

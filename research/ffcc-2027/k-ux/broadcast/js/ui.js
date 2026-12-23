@@ -5,6 +5,7 @@ const vw = () => document.documentElement.clientWidth, vh = () => window.innerHe
 let IN = [0, 0], DESK = 96;
 function measure() { const s = getComputedStyle(document.body); IN = [parseFloat(s.scrollPaddingLeft) || 0, parseFloat(s.scrollPaddingRight) || 0]; DESK = document.getElementById('desk').offsetHeight || 96; }
 const pad = () => Math.max(14, ...IN);
+const edge = () => (wide() ? 28 : land() ? 14 : pad()); // the padding a stage really has
 const col = (id) => COLOR[id];
 /** Width the big type may fill. On a desk screen the picture takes the left part; in landscape both halves are as wide as a phone. */
 const SPLIT = 0.57;

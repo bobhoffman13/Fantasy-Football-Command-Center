@@ -6,8 +6,9 @@
 .d-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .d-top h1 { font-size: 22px; font-stretch: 96%; }
 .d-top p { font-size: 15px; line-height: 1.3; }
-.d-top .d-clock { font-size: 62px; font-weight: 850; font-stretch: 74%; line-height: .8; font-variant-numeric: tabular-nums; }
-.d-top.wait { display: block; }
+.d-top .d-clock { padding-top: 4px; font-size: 62px; font-weight: 850; font-stretch: 74%; line-height: .8; font-variant-numeric: tabular-nums; }
+.d-top.wait { display: block; position: relative; }
+.d-smp { float: right; }
 .d-top.wait h1 { margin-bottom: 8px; }
 .d-top.wait h1:not([aria-label]) { font-size: 46px; font-stretch: 110%; }
 .d-first { font-size: 30px; font-weight: 700; font-stretch: 92%; line-height: 1; margin-bottom: 2px; }
@@ -28,7 +29,8 @@
 .opt-n b { font-size: 18px; font-weight: 800; font-stretch: 92%; line-height: 1.2; }
 .opt-n span { font-size: 14px; font-stretch: 90%; line-height: 1.2; }
 .opt-t { padding-right: 12px; font-size: 15px; font-weight: 700; font-stretch: 84%; white-space: nowrap; }
-.d-just { margin-top: clamp(14px, 2.6vh, 28px); font-size: 14px; line-height: 1.35; }
+.d-just + .d-just { margin-top: 8px; }
+.d-just { margin-top: clamp(12px, 2vh, 22px); font-size: 14px; line-height: 1.35; }
 
 /* The drive: rows from your last pick to your next one */
 .drive { --big: 128px; --head: 116px; --row: clamp(24px, (100dvh - var(--desk-h) - var(--l3-room) - var(--safe-t) - var(--head) - var(--big) - 12px) / var(--rows), 46px); margin: 12px calc(-1 * var(--pad)) 0; }
@@ -101,6 +103,7 @@
   .pk-sub { margin-top: 5px; font-size: 14px; }
   .d-top.wait h1 { margin-bottom: 0; }
   #run { display: none; }
+  .d-smp { position: absolute; right: 0; top: -2px; }
 }
 @media (min-width: 1000px) {
   .draft { padding-top: 20px; }

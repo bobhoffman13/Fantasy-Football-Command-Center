@@ -1,0 +1,58 @@
+/* ---------- A phone on its side ----------
+   Two halves, each as wide as an upright phone: the picture left, what stands behind it right. One row of controls, the decision under
+   the right thumb, and the notch covers colour but never words. ui.js knows the same three limits (land). */
+@media (max-height: 479px) and (min-width: 560px) and (max-width: 999px) {
+  :root { --pad: 14px; --in-l: env(safe-area-inset-left, 0px); --in-r: env(safe-area-inset-right, 0px); --room: calc(100vw - var(--in-l) - var(--in-r)); --desk-h: calc(48px + var(--safe-b)); --l3-room: 16px; }
+  .desk { grid-template: 48px / 1fr 1fr; padding-left: var(--in-l); padding-right: var(--in-r); }
+  .cell.on { flex-grow: 2.2; }
+  .split { display: grid; grid-template-columns: calc(var(--room) / 2) calc(var(--room) / 2); padding-left: var(--in-l); min-height: calc(100dvh - var(--desk-h)); background: linear-gradient(90deg, var(--l) 50%, var(--deep) 50%); }
+  .detail { min-width: 0; padding-bottom: 80px; }
+  .l3 { left: calc(var(--in-l) + var(--room) / 2 + 10px); right: calc(var(--in-r) + 10px); bottom: var(--desk-h); min-height: 56px; }
+  .split:has(.setv), .split:has(.set-d) { background: var(--desk-bg); }
+  .dock { bottom: 8px; }
+  .lu-side { background: var(--l); color: #fff; padding: 12px 14px; }
+  .wall { --pt: 34px; --pb: 104px; height: calc(100dvh - var(--desk-h)); min-height: 300px; background: var(--ink); }
+  .wall.off { --pt: 48px; --pb: 62px; }
+  .lanes, .wall > .grid { left: calc(var(--in-l) + var(--room) * .4); right: var(--in-r); }
+  .util { left: var(--in-l); right: auto; width: calc(var(--room) * .4); }
+  .cold { left: calc(var(--in-l) + 14px); right: auto; width: calc(var(--room) * .4 - 24px); top: 44px; }
+  .cold h1 { margin-bottom: 7px; }
+  .cold p { font-size: 14px; line-height: 1.2; }
+  [data-view=home] .l3 { left: calc(var(--in-l) + 10px); right: auto; width: calc(var(--room) * .4 - 20px); }
+  [data-view=home] .l3-text span { display: none; }
+  .watch-head, .w-name, .close { padding-left: calc(var(--in-l) + 14px); padding-right: calc(var(--in-r) + 14px); }
+  .drive { --row: 30px; --big: 100px; }
+  .r-name span { white-space: normal; }
+}
+
+/* ---------- Large letters: a phone set to bigger text is 320 points wide, one zoomed to 200% only 195 ---------- */
+@media (max-width: 340px) {
+  .tab { font-size: 14px; font-stretch: 78%; }
+  .who > span { display: none; }
+  .cell.on small, .wall .even { display: none; }
+  .sw-who > span > span { white-space: normal; }
+}
+@media (max-width: 279px) {
+  :root { --tabs-h: 84px; --bug-h: 40px; }
+  .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cell.on .cell-name, .cell.on .cell-sub, .cell small, .desk.home .cell .cell-name { display: none; }
+  .cell.on { flex-grow: 1.6; padding: 0 4px; column-gap: 4px; }
+  .cell.on .mk { width: 15px; height: 15px; }
+  .cell.on b { font-size: 20px; }
+  .l3 { flex-wrap: wrap; left: 0; right: 0; }
+  .l3-text { flex: 1 0 100%; padding: 5px 8px 6px; }
+  .l3-text b { font-size: 15px; }
+  .l3-text span { font-size: 13px; }
+  .l3 .cap, .l3 .quiet { flex: 1; min-height: 44px; font-size: 15px; padding: 0 6px; }
+  .util button { font-size: 13px; padding: 0 6px 0 10px; white-space: nowrap; }
+  .util button svg, .util [data-k=theme] { display: none; } /* the same two switches are at the end of the page */
+  .wall, .wall.low { --pt: 300px; --pb: 170px; min-height: 680px; }
+  .wall.off { --pt: 320px; }
+  .wall .under span, .wall .over span, .wall .reach { display: none; }
+  .wall .under b { font-size: 22px; }
+  .wall .topn { font-size: 16px; }
+  .stage.story > .strip, .strip { flex-wrap: wrap; }
+  .plates, .ladder { grid-template-columns: 1fr; }
+  .ladder button + button { border-left: 0; border-top: 1px solid rgb(255 255 255 / .3); }
+  .d-top { flex-wrap: wrap; }
+}

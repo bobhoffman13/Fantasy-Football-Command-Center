@@ -1,0 +1,23 @@
+/* ---------- The Sleeper list: yellow is what to do, white is what Sleeper has ---------- */
+.stage.setv { background: var(--desk-bg); color: var(--desk-text); padding: calc(14px + var(--safe-t)) var(--pad) 18px; }
+.setv h1 { margin-top: 12px; }
+.set-say { font-size: 16px; font-weight: 550; line-height: 1.34; margin-top: 10px; max-width: 46ch; }
+.detail.set-d { background: var(--desk-bg); padding-bottom: var(--l3-room); }
+.set-l { background: var(--l); color: #fff; padding: 8px var(--pad) 14px; }
+.set-l header { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 54px; }
+.set-l h2 { font-size: 21px; font-stretch: 98%; }
+.set-l h2 span { display: block; font-size: 15px; font-weight: 600; font-stretch: 92%; margin-top: 2px; }
+.off-b { min-height: 44px; padding: 0 0 0 12px; font-size: 15px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.todo-l, .set-l ul { display: grid; gap: 6px; }
+.todo-row { display: grid; grid-template-columns: 70px minmax(0, 1fr) 52px; width: 100%; min-height: 58px; background: rgb(0 0 0 / .34); color: #fff; }
+.todo-row:active { background: rgb(0 0 0 / .5); }
+.tr-slot { background: var(--gain); color: var(--ink); display: grid; place-items: center; text-align: center; font-size: 16px; font-weight: 850; font-stretch: 78%; }
+.tr-who { padding: 7px 8px 8px 11px; display: grid; align-content: center; line-height: 1.2; }
+.tr-who b { font-size: 18px; font-weight: 800; font-stretch: 92%; }
+.tr-who span { font-size: 15px; font-weight: 550; }
+.tr-box { display: grid; place-items: center; border-left: 1px solid rgb(255 255 255 / .3); }
+.tr-box:empty::before { content: ''; width: 28px; height: 28px; box-shadow: inset 0 0 0 3px var(--gain); }
+.tr-box svg { background: #fff; color: var(--ink); padding: 3px; width: 28px; height: 28px; }
+.todo-row[aria-checked=true] .tr-slot { background: #fff; }
+.todo-row[aria-checked=true] .tr-who b { font-weight: 600; }
+@media (min-width: 1000px) { .set-d { min-height: calc(100dvh - var(--desk-h)); } .set-l { padding: 14px var(--pad) 20px; } }

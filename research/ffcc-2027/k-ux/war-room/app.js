@@ -10,7 +10,7 @@
   // The list for Sleeper, your limit per league and how many seasons you count. Without storage (private mode) they last for this visit.
   const kept = (() => { try { return JSON.parse(localStorage.getItem(SAVE)) || {}; } catch { return {}; } })(), list = M.unpack(kept.list);
   const S = { view: null, back: null, scene: list ? list.scene : 'sunday', league: M.byId['syn-d2'] ? 'syn-d2' : L[0].id, player: 'p001', ...asIs(), ...(list && { base: list.base, lines: list.lines, done: list.done }), jobs: [], all: [], job: null, late: new Set(), sel: null, lens: 'tiers', noted: new Set(), step: 'target', limits: kept.limits || {}, seasons: kept.seasons || 3, draft: fresh(), scale: null, scroll: {} };
-  function save() { try { localStorage.setItem(SAVE, JSON.stringify({ list: M.todo(S).length ? M.pack(S) : null, limits: S.limits, seasons: S.seasons })); } catch { /* no storage */ } }
+  function save() { try { localStorage.setItem(SAVE, JSON.stringify({ list: M.todo(S).length ? M.pack(S) : null, limits: S.limits, seasons: S.seasons })); S.kept = true; } catch { S.kept = false; /* the list says so */ } }
 
   // ---------- what needs doing ----------
   function refresh() {
@@ -27,16 +27,16 @@
     const rows = M.todo(S).filter((m) => !m.done);
     for (const [id, t, n, say] of [['home', 'Home', rows.length, 'to enter in Sleeper'], ['next', 'Next', S.jobs.filter((j) => j.when === 'now').length, 'to decide']]) { const b = $(`[data-id="${id}"]`, tray); $('sup', b).textContent = n || ''; if (n) b.setAttribute('aria-label', `${t}, ${n} ${say}`); else b.removeAttribute('aria-label'); }
     const was = $('[aria-current]', tray), to = $(`[data-id="${S.view}"]`, tray);
-    if (was !== to) { if (was) was.removeAttribute('aria-current'); if (to) to.setAttribute('aria-current', 'page'); UI.slide(tray, was, to); }
+    if (was !== to) { if (was) was.removeAttribute('aria-current'); if (to) to.setAttribute('aria-current', 'page'); if (to && wide < 300) to.scrollIntoView({ block: 'nearest', inline: 'center' }); else UI.slide(tray, was, to); }
     const show = S.view === 'lineup' || S.view === 'team'; ledge.hidden = !show;
     if (show) for (const b of $$('button', ledge)) { const l = M.byId[b.dataset.id], n = M.plan(l, S.lines[l.id]).swaps.length, e = rows.filter((m) => m.l === l).length; b.setAttribute('aria-pressed', b.dataset.id === S.league); $('small', b).textContent = S.view === 'team' ? l.record : n ? `${n} swap${n > 1 ? 's' : ''}` : e ? `${e} to enter` : 'Set'; }
   }
   const named = () => { $('#lamp-desk').textContent = UI.dark() ? 'Lights up' : 'Lights down'; document.title = `${S.view === 'player' ? last(S.player) : (TABS.find((t) => t[0] === S.view) || [, 'War Room'])[1]}, War Room`; };
-  // Room for the fixed bars. Set on the few elements that need it: a changed variable on the root would restyle the whole page.
-  let barH = -1; const tall = () => { const d = desk.matches ? null : $('.dock', board); return d ? d.offsetHeight : 0; };
+  // Room for the fixed bars and a note above them. Set on the few elements that need it: a changed variable on the root would restyle the whole page.
+  let wide = innerWidth, barH = -1; const tall = () => { const d = desk.matches ? null : $('.dock', board); return d ? d.offsetHeight : 0; };
   function measure(h = tall()) {
     const b = desk.matches || side.matches ? 0 : ledge.hidden ? 53 : 106;
-    if (barH !== b + h) { barH = b + h; board.style.paddingBottom = desk.matches ? '' : `calc(${b + h + 28}px + env(safe-area-inset-bottom))`; toastBox.style.setProperty('--up', `${b + h}px`); }
+    if (barH !== b + h) { barH = b + h; board.style.paddingBottom = desk.matches ? '' : `calc(${b + h + 84}px + env(safe-area-inset-bottom))`; toastBox.style.setProperty('--up', `${b + h}px`); }
   }
   // Width of the main column: the one number all magnet widths follow from. Phones have it in the stylesheet.
   const size = () => { const m = $('.main, .scr > section', board); if (m && desk.matches) board.style.setProperty('--col', `${m.clientWidth || board.clientWidth - 28}px`); else board.style.removeProperty('--col'); };
@@ -84,7 +84,8 @@
   function take(news, { say = '' } = {}) {
     if (!news.length || news.some(([, line]) => !line)) return; const next = S.view === 'next', job = S.job, home = S.view === 'home', back = decide(news);
     if (next) S.job = S.jobs[0] ? S.jobs[0].id : null; S.sel = null; paint(UI.snapshot(board), { scroll: next || home ? 0 : null, focus: next || home });
-    const n = M.todo(S).filter((m) => !m.done).length; toast(say || `Decided. ${n} to enter in Sleeper.`, () => { back(); if (next) S.job = job; stay({ scroll: next || home ? 0 : null }); });
+    if (home) return toastBox.replaceChildren(); // the list stands right there, with its own way back
+    const n = open(M.todo(S)).length; toast(say || `Decided. ${n} to enter in Sleeper.`, () => { back(); if (next) S.job = job; stay({ scroll: next ? 0 : null }); });
   }
   const jobOf = (id) => S.jobs.find((j) => j.id === id), only = (j, pairs) => [j.l, M.swapIn(j.l, j.p.from, pairs)];
   function put(id) { const l = M.byId[S.league], out = S.sel; if (out) take([[l, M.swapIn(l, S.lines[l.id], [{ start: id, sit: out }])]], { say: `${name(l, id)} for ${name(l, out)}. Enter it in Sleeper too.` }); }
@@ -152,9 +153,11 @@
     spot: (id) => { S.sel = S.sel === id ? null : id; stay({ draw: false }); }, put,
     // the way to Sleeper
     entered: (id) => { const done = new Set(S.done); if (!done.delete(id)) done.add(id); S.done = done; save(); refresh(); stay({ draw: false }); if (!open(M.todo(S)).length) toast('All ticked. We count them as entered.', () => { done.delete(id); S.done = done; save(); refresh(); stay({ draw: false }); }); },
+    // Drops what is not ticked. What is ticked stands in Sleeper and stays.
+    takeback: () => { const was = { base: S.base, lines: S.lines, done: S.done }, real = Object.fromEntries(L.map((l) => [l.id, M.real(S, l)])); Object.assign(S, { base: real, lines: { ...real }, done: new Set() }); refresh(); save(); paint(UI.snapshot(board), { scroll: 0, focus: true }); toast('Taken back.', () => { Object.assign(S, was); refresh(); save(); stay({ scroll: 0 }); }); },
     copylist: async () => toast((await copy(M.listText(open(M.todo(S))))) ? 'Copied. Set it in Sleeper, then tick it here.' : 'Copying is blocked here. The list stays on this page.'),
     copy: async () => { if (await copy(X.note(S))) toast(`Copied. Send it to ${T.partner.manager} in Sleeper and make the offer there.`); else { const n = $('#note'); n.closest('details').open = true; getSelection().selectAllChildren(n); n.scrollIntoView({ block: 'center' }); toast('Copying is blocked here. Take the message below.'); } },
-    copypick: async (id) => { const ok = await copy(M.pros[id].name); S.draft.asked = id; redraft(null, false); window.scrollTo(0, 0); toast(ok ? `${M.pros[id].name} is copied. Pick him in Sleeper.` : `Copying is blocked here. Pick ${M.pros[id].name} in Sleeper.`, () => { S.draft.asked = null; redraft(null, false); }); },
+    copypick: async (id) => { const ok = await copy(M.pros[id].name); S.draft.asked = id; redraft(null, false); window.scrollTo(0, 0); if (ok) $('#news').textContent = `${M.pros[id].name} is copied. Pick him in Sleeper.`; else toast(`Copying is blocked here. Search for ${M.pros[id].name} in Sleeper.`); },
     landed: (id) => { toastBox.replaceChildren(); undo = null; S.draft.playing = true; pick(id); },
     // looking around
     lens: (id) => { S.lens = id; stay({ draw: false }); }, step,
@@ -172,7 +175,7 @@
   document.addEventListener('visibilitychange', run);
   const visit = () => { const v = here() || 'home'; if (v !== S.view) go(v, { silent: true, scroll: S.scroll[v] || 0 }); }; addEventListener('popstate', visit); addEventListener('hashchange', () => { if (here()) visit(); });
   UI.night.addEventListener('change', () => { for (const b of $$('.lamp')) b.textContent = UI.dark() ? 'Lights up' : 'Lights down'; });
-  let wide = innerWidth; addEventListener('resize', () => { if (!innerWidth || innerWidth === wide) return; wide = innerWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { size(); barH = -1; measure(); marks(false); }); });
+  addEventListener('resize', () => { if (!innerWidth || innerWidth === wide) return; wide = innerWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { size(); barH = -1; measure(); marks(false); }); });
 
   // Every screen is laid out once out of sight while nothing else happens. A letter shape is slow the first time and free after that.
   const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 1500 }) : (f) => setTimeout(f, 80);

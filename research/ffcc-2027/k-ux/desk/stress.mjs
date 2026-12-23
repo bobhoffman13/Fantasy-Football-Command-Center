@@ -1,52 +1,32 @@
-// Random taps and speed for the Desk concept. Run: node k-ux/desk/stress.mjs k-ux/desk/index.html [seed]
-// 1. 330 random taps each at 375, 390, 1024 and 1280: no script error, no sideways overflow, no empty headline, no "undefined" on the page.
-// 2. First visit of every screen at 4x CPU throttling, 8 loads: median and worst main-thread time to finished layout. Same for the slider and the
-//    pick chips. Main-thread time, not the clock on the wall, so that other work on the machine does not count; the cost of asking (an empty call,
-//    about 20 ms) is taken off.
-import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
+// The Desk under load, in a real browser. Run: node k-ux/desk/stress.mjs [folder for pictures]     Under a minute, no network.
+// 1. The way to Sleeper with real taps: ruled out, replace in all three, tick, reload.  2. Phone on its side (shared/check.mjs has no such size).
+// 3. Hundreds of random taps, looking for errors, sideways scroll, empty screens.       4. Cost of a screen change with the processor slowed four times.
+import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { mkdirSync } from 'node:fs'; import assert from 'node:assert/strict';
+let pw; const req = createRequire(import.meta.url); try { pw = req('playwright'); } catch { pw = createRequire('/opt/')('playwright'); }
+const page = pathToFileURL(fileURLToPath(new URL('./index.html', import.meta.url))).href, out = process.argv[2], SCREENS = ['home', 'next', 'lineup', 'team', 'trade', 'draft', 'player', 'list'], faults = []; if (out) mkdirSync(out, { recursive: true });
+const b = await pw.chromium.launch(), open = async (o = {}, hash = '') => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, colorScheme: 'dark', ...o }), p = await c.newPage(); p.on('pageerror', (e) => faults.push(String(e).slice(0, 160))); p.on('request', (r) => /^https?:/.test(r.url()) && faults.push(`outside: ${r.url()}`)); await p.goto(page + hash); await p.waitForFunction('typeof window.__go === "function"'); await p.waitForTimeout(350); return p; };
+const said = (p) => p.evaluate(() => document.querySelector('#say').innerText.replace(/\s+/g, ' ')), tap = async (p, q) => { await p.locator(q).first().tap(); await p.waitForTimeout(520); };
 
-let pw; const req = createRequire(import.meta.url);
-try { pw = req('playwright'); } catch { pw = createRequire('/opt/')('playwright'); }
-const url = pathToFileURL(process.argv[2]).href, SCREENS = ['home', 'next', 'team', 'trade', 'draft', 'player', 'lineup'];
-let seed = +(process.argv[3] || 7); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const browser = await pw.chromium.launch(), result = { taps: {}, problems: [], ms4x: {} };
-const stat = (v) => { const s = v.slice().sort((a, b) => a - b); return { median: +s[s.length >> 1].toFixed(1), worst: +s.at(-1).toFixed(1) }; };
-
-for (const [width, height] of [[375, 667], [390, 844], [1024, 768], [1280, 900]]) {
-  const page = await (await browser.newContext({ viewport: { width, height }, hasTouch: width < 900 })).newPage();
-  page.on('pageerror', (e) => result.problems.push(`${width}: ${String(e).slice(0, 160)}`));
-  await page.goto(url); await page.waitForTimeout(300);
-  for (let i = 0; i < 330; i++) {
-    const bad = await page.evaluate((x) => {
-      const all = [...document.querySelectorAll('#app [data-do], #app [data-go], #app summary, #app .man, #w')].filter((e) => e.getClientRects().length), e = all[Math.floor(x * all.length)];
-      if (e.id === 'w') { e.value = Math.floor(x * 1000) % 101; e.dispatchEvent(new Event('input', { bubbles: true })); }
-      else if (e.classList.contains('man')) { const q = e.getBoundingClientRect(); e.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: q.x + 12, clientY: q.y + 12 })); }
-      else e.click();
-      const text = document.querySelector('#app').textContent, wide = document.documentElement.scrollWidth > innerWidth + 1, junk = /undefined|NaN|null|\[object/.test(text), blank = !document.querySelector('.say').textContent.trim();
-      return wide || junk || blank ? `${document.documentElement.dataset.screen}${wide ? ' too wide' : ''}${junk ? ' junk text' : ''}${blank ? ' no headline' : ''}` : '';
-    }, rnd());
-    if (bad) result.problems.push(`${width} tap ${i}: ${bad}`);
-    if (i % 25 === 0) await page.waitForTimeout(80);
-  }
-  result.taps[width] = 330; await page.close();
+{ const p = await open({ permissions: ['clipboard-read', 'clipboard-write'] }), saw = [];
+  await tap(p, "[data-do='news']"); saw.push(await said(p)); await tap(p, "[data-do='cover']"); saw.push(await said(p)); assert.match(saw[1], /to set in Sleeper/); assert.equal(await p.evaluate(() => location.hash), '#list'); const n = await p.locator('.tick').count(); assert.ok(n >= 3);
+  await tap(p, "[data-do='copy:list']"); assert.match(await p.evaluate(() => navigator.clipboard.readText()), /Dynasty: .* in/);
+  await p.reload(); await p.waitForTimeout(500); assert.equal(await p.locator('.tick[aria-checked=false]').count(), n, 'after a reload the list is still open'); await p.evaluate(() => window.__go('home')); await p.waitForTimeout(500); assert.match(await said(p), /Sleeper still starts him/); assert.equal(await p.locator('.bdg').innerText(), String(n));
+  await p.evaluate(() => window.__go('list')); await p.waitForTimeout(500); for (let i = 0; i < n; i++) await tap(p, '.tick[aria-checked=false]'); assert.equal(await p.locator('.tick[aria-checked=false]').count(), 0); await p.evaluate(() => window.__go('home')); await p.waitForTimeout(500); saw.push(await said(p)); assert.doesNotMatch(saw[2], /still starts/); assert.equal(await p.locator('.bdg').innerText(), '');
+  await p.evaluate(() => window.__go('draft')); await p.waitForTimeout(500); await tap(p, "[data-do='take']"); saw.push(await said(p)); assert.match(saw[3], /in Sleeper now/); assert.ok(saw[3].includes((await p.evaluate(() => navigator.clipboard.readText())).split(' ').slice(1).join(' ')));
+  await p.evaluate(() => window.__go('team')); await p.waitForTimeout(500); await tap(p, '.st'); const who = await said(p); await p.goBack(); await p.waitForTimeout(500); assert.equal(await p.evaluate(() => location.hash), '#team', 'the back gesture returns to the team'); console.log(`way to Sleeper: ${saw.join(' | ')} | ${who}`); await p.context().close();
+  for (const s of ['lineup', 'draft']) { const q = await open({}, `#${s}`); assert.equal(await q.evaluate(() => document.documentElement.dataset.screen), s, 'the address opens the screen'); await q.context().close(); }
 }
-
-const ms = Object.fromEntries([...SCREENS, 'slider', 'picks', 'empty call'].map((k) => [k, []]));
-for (let load = 0; load < 8; load++) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }), page = await context.newPage();
-  await page.goto(url); await page.waitForTimeout(500);
-  const cdp = await context.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  await cdp.send('Performance.enable', { timeDomain: 'threadTicks' });
-  const busy = async () => (await cdp.send('Performance.getMetrics')).metrics.find((m) => m.name === 'TaskDuration').value * 1000;
-  const time = async (k, f, arg, rest) => { const a = await busy(); await page.evaluate(f, arg); ms[k].push(await busy() - a); await page.waitForTimeout(rest); };
-  const open = (s) => { window.__go(s); document.body.offsetHeight; }, slide = (v) => { const w = document.querySelector('#w'); w.value = v; w.dispatchEvent(new Event('input', { bubbles: true })); document.body.offsetHeight; }, pick = (k) => { document.querySelector(`[data-do="pk:${k}"]`).click(); document.body.offsetHeight; };
-  for (let i = 0; i < 4; i++) await time('empty call', () => 1, null, 100);
-  for (const s of [...SCREENS.slice(1), 'home']) await time(s, open, s, 500);
-  await page.evaluate(open, 'trade'); await page.waitForTimeout(500);
-  for (const v of [0, 25, 50, 75, 100]) await time('slider', slide, v, 400);
-  for (const k of ['2028-3', '2029-2', '2028-1', '2028-3']) await time('picks', pick, k, 400);
-  await context.close();
-}
-const empty = stat(ms['empty call']).median; for (const k in ms) result.ms4x[k] = stat(k === 'empty call' ? ms[k] : ms[k].map((x) => Math.max(0, x - empty)));
-console.log(JSON.stringify(result, null, 1)); await browser.close(); process.exit(result.problems.length ? 1 : 0);
+for (const colorScheme of ['dark', 'light']) for (const [width, height] of [[844, 390], [667, 375], [195, 422]]) { const p = await open({ viewport: { width, height }, colorScheme }), bad = [];
+  for (const s of SCREENS) { await p.evaluate((x) => window.__go(x), s); await p.waitForTimeout(170); if (out && width > 195) await p.screenshot({ path: `${out}/${colorScheme}-${width}-${s}.png` });
+    const r = await p.evaluate(() => { const d = document.documentElement, say = document.querySelector('#say').getBoundingClientRect(), bar = document.querySelector('.index').getBoundingClientRect().top, act = document.querySelector('#act').getBoundingClientRect(), out = []; if (d.scrollWidth > innerWidth) out.push(`scrolls sideways ${d.scrollWidth}`); if (innerWidth > 400 && say.bottom > innerHeight * 0.62) out.push('answer too low'); if (innerWidth > 400 && getComputedStyle(document.querySelector('#act')).position === 'fixed') out.push('button covers the page'); for (const e of document.querySelectorAll('.tabs button, .chips button')) { const q = e.getBoundingClientRect(); if (q.right > innerWidth + 1 || q.left < -1) out.push(`${e.innerText} cut off`); } return out; }); if (r.length) bad.push(`${s}: ${r.join(', ')}`); }
+  console.log(`${width} x ${height}, ${colorScheme}: ${bad.length ? bad.join('; ') : 'fits'}`); faults.push(...bad); await p.context().close(); }
+{ let seed = 11, taps = 0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, end = Date.now() + 14000;
+  for (const [width, height] of [[390, 844], [844, 390], [1280, 800]]) { const p = await open({ viewport: { width, height }, reducedMotion: 'reduce' }), stop = Date.now() + (end - Date.now()) / 2;
+    while (Date.now() < stop) { const r = await p.evaluate((x) => { const l = [...document.querySelectorAll('[data-do],[data-go],summary,input[type=range]')].filter((e) => e.getBoundingClientRect().width), e = l[Math.floor(x * l.length)]; if (e.type === 'range') { e.value = 20 * Math.floor(x * 5e4 % 51); e.dispatchEvent(new Event('input', { bubbles: true })); } else e.click(); const t = document.querySelector('#page').innerText; return { what: e.dataset.do || e.dataset.go || e.tagName, wide: document.documentElement.scrollWidth > innerWidth, empty: !document.querySelector('#say').innerText || !document.querySelector('#ex').innerText, odd: /undefined|NaN|\[object/.test(t), sample: (document.querySelector('#ctx').innerText.match(/Sample data/g) || []).length !== 1 }; }, rnd()); taps++; for (const k of ['wide', 'empty', 'odd', 'sample']) if (r[k]) faults.push(`${k} after ${r.what} at ${width}`); if (taps % 9 === 0) await p.waitForTimeout(15); }
+    await p.context().close(); }
+  console.log(`${taps} random taps`); }
+{ const p = await open(), cdp = await p.context().newCDPSession(p); await p.waitForTimeout(500); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); const cost = {};
+  for (const s of [...SCREENS, 'home']) cost[s] = await p.evaluate(async (x) => { const t = performance.now(); window.__go(x); document.body.offsetHeight; const a = performance.now() - t; await new Promise((r) => setTimeout(r, 620)); return Math.round(a); }, s);
+  await p.evaluate(() => window.__go('trade')); await p.waitForTimeout(600); cost.slider = await p.evaluate(async () => { const r = document.querySelector('#w'); let m = 0; for (const v of [540, 480, 400, 300, 700]) { r.value = v; const t = performance.now(); r.dispatchEvent(new Event('input', { bubbles: true })); document.body.offsetHeight; m = Math.max(m, performance.now() - t); await new Promise((q) => setTimeout(q, 300)); } return Math.round(m); });
+  console.log('milliseconds at 4x slower:', JSON.stringify(cost)); await p.context().close(); }
+await b.close(); console.log(faults.length ? `FAULTS\n${[...new Set(faults)].slice(0, 20).join('\n')}` : 'no faults'); process.exitCode = faults.length ? 1 : 0;

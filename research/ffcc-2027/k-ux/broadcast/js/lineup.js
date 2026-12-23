@@ -25,11 +25,12 @@ function fieldHtml5(st, H) {
 function viewLineup(strapOnly) {
   const l = LG[S.league], m = l.matchup, st = lineupState(l), w = st.w; if (strapOnly) return { l3: lineupStrap(l, st) };
   const W = stageW(), title = lineupTitle(l, st), head = fitBlock(title, W, { sizes: wide() ? [84, 76, 68] : short() ? [44, 40, 36, 32] : [58, 54, 50, 46, 42], lines: short() ? 1 : 2, min: 64, max: 132 }), n = st.left ? S.plan[l.id].moves.length : w.all.length;
-  const rowsH = st.left ? n * 60 : sum(w.all, (c) => (swapNote(l, c) ? 96 : 60)), H = Math.min(wide() ? 460 : 400, Math.max(land() ? 200 : 216, vh() - DESK - (land() ? 20 : wide() ? 120 : 92) - 82 - blockH(head) - rowsH - (n ? 18 : 6)));
+  const side = land(), rowsH = side ? 0 : st.left ? n * 60 : sum(w.all, (c) => (swapNote(l, c) ? 96 : 60)), H = Math.min(wide() ? 460 : 400, Math.max(side ? 190 : 216, vh() - DESK - (side ? 0 : wide() ? 120 : 92) - 82 - blockH(head) - rowsH - (n && !side ? 18 : 6)));
+  const list = n ? `<ul class="${st.left ? 'todo-l' : 'swaps'}" aria-label="${st.left ? 'Moves to make in Sleeper' : 'Suggested swaps'}" ${st.open && !side ? 'data-pen="arrow" data-pen-to="#ln-top" data-pen-at="0.6" data-pen-from="top"' : ''}>${st.left ? moveRows(l.id) : swapRows(l, w, true)}</ul>` : ''; // on its side the phone shows the field left and the moves right
   const stage = `<section class="stage lu" data-l="${col(l.id)}" data-pen-host><div class="turf"></div>${strip(l.id)}<h1 aria-label="${h(title)}">${head}</h1>
     <p class="score"><span><b>${w.now.total.toFixed(0)}</b> you</span><span>${h(m.manager)}, ${m.record} <b>${m.oppProj.toFixed(0)}</b></span></p>${fieldHtml5(st, H)}
-    ${n ? `<ul class="${st.left ? 'todo-l' : 'swaps'}" aria-label="${st.left ? 'Moves to make in Sleeper' : 'Suggested swaps'}" ${st.open ? 'data-pen="arrow" data-pen-to="#ln-top" data-pen-at="0.6" data-pen-from="top"' : ''}>${st.left ? moveRows(l.id) : swapRows(l, w, true)}</ul>` : ''}</section>`;
-  return { league: l.id, l3: lineupStrap(l, st), html: split('lineup', stage, lineupDetail(l, st)) };
+    ${side ? '' : list}</section>`;
+  return { league: l.id, l3: lineupStrap(l, st), html: split('lineup', stage, `${side && list ? `<div class="lu-side" data-l="${col(l.id)}">${list}</div>` : ''}${lineupDetail(l, st)}`) };
 }
 function lineupStrap(l, st) {
   const w = st.w, n = w.moves.length;

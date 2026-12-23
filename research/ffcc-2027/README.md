@@ -53,6 +53,14 @@ bash research/ffcc-2027/a-audit/combined/browser.sh # the same in a real browser
 Tests need Node 22 and no packages. The studies need Python 3.12 or newer with numpy, pandas, scipy, scikit-learn, lightgbm, statsmodels, pyarrow, matplotlib, lifelines
 and numba, plus public data that is not stored here: `FFCC_DATA=<dir> bash research/ffcc-2027/shared/py/fetch_data.sh`. Every report ends with the commands that rebuild its numbers.
 
+## Asked for, and not or only partly done
+- **Nothing ran against the real Sleeper or on a real iPhone.** Sleeper's address is blocked in this environment. Every league here is invented, or real and years old.
+- **PlayerProfiler's own numbers were never tested.** No dated files exist. The test is ready for the desktop: `j-data/pp_test.py`.
+- **The owner's own rankings were never tested.** It takes dated copies from now on ([n-accountability](n-accountability/REPORT.md)).
+- **No chance that a rival says yes.** Refused offers are not public anywhere. Reasons and levels instead.
+- **Trades in redraft leagues** were tested in invented leagues only; public data hold none.
+- **Conversation with an AI:** only the check of its sentences was built and tested, and it let 20 of 22 false ones through. For a talk about a decision there is a briefing to copy ([l-architecture](l-architecture/REPORT.md)).
+
 ## What is not in here
 No private rankings, no provider files, no league, team or manager names, no keys. Players in tests and designs are invented.
 

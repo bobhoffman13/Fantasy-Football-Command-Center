@@ -16,5 +16,5 @@ if [ "$what" = replay ] || [ "$what" = all ]; then
   $PY real_rosters_data.py; for k in 0 1 2; do node real-rosters.mjs 4 $k/3 "$T/rr$k.json" > /dev/null & done; wait; node real-rosters.mjs sum "$T"/rr[012].json > /dev/null; for k in 0 1 2; do node real-answers.mjs $k/3 "$T/ra$k.json" > /dev/null & done; wait; node real-answers.mjs sum "$T"/ra[012].json > /dev/null
 fi
 if [ "$what" = synthetic ] || [ "$what" = all ]; then
-  node --test trades.test.mjs; node exp-curse.mjs synthetic 100; node exp-recall.mjs 16; node exp-truth.mjs 12; node exp-truth.mjs 12 --real-prices; FROM=100 node exp-truth.mjs 40; FROM=100 node exp-truth.mjs 40 --real-prices; node exp-multi.mjs 8; node bench-browser.mjs; node demo.mjs
+  node --test trades.test.mjs answer.test.mjs; node exp-curse.mjs synthetic 100; node exp-recall.mjs 16; node exp-truth.mjs 12; node exp-truth.mjs 12 --real-prices; FROM=100 node exp-truth.mjs 40; FROM=100 node exp-truth.mjs 40 --real-prices; node exp-multi.mjs 8; node bench-browser.mjs; node demo.mjs
 fi

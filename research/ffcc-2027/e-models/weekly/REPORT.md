@@ -218,6 +218,8 @@ How often a single early sign was right:
 
 ## 8. How fast to believe a new role
 
+Bayesian updating in its simplest form: how much a new observation moves the old expectation, measured instead of assumed.
+
 Share of the change that is still there in the three games after it (13 seasons).
 
 | Share | after 1 game | after 2 | after 3 | Four games predict the next four (r) |

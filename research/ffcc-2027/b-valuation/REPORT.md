@@ -172,6 +172,7 @@ The range comes from accepted real trades, where the larger side was worth a med
 | Sum of points per game | 0.13 [0.08, 0.17] | 55% [53, 56] | 59% [55, 64] |
 | Consensus price | 0.12 [0.07, 0.16] | 54% [51, 56] | 57% [52, 61] |
 
+**Scarcity needs no factor of its own.** Superflex quarterbacks, the tight end premium and thin positions count through the line-up of the league with its own slots and scoring, against the free agents that are really left. That is why the premium cannot be counted twice.
 The engine beats points above replacement in every comparison that pairs the seasons (+0.07 [0.05, 0.08] correlation, +3 [2, 3] points of accuracy). By size of the prediction: under half a point a week 53% right [50, 55], 1 to 2 points 59% [55, 63], over 4 points 78% [71, 85].
 Real change per predicted point: 0.71 [0.55, 0.87], with learning 0.80 [0.62, 0.99]. When it says both sides gain, both really did in 31% [13, 50] of cases against 9% normally (only 62 trades).
 

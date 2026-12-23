@@ -52,7 +52,14 @@
    "5.0": 4,
    "0.0": 1
   },
-  "position_limit_set": 17
+  "position_limit_set": 17,
+  "trade_deadline_present": 120,
+  "trade_deadline_is_a_week_1_to_18": 110,
+  "trade_deadline_99_none": 10,
+  "waiver_type_not_faab_but_waiver_budget>0": 38,
+  "waiver_type_not_faab": 39,
+  "dynasty_type_2": 54,
+  "dynasty_type_2_whose_name_does_not_say_dynasty_or_keeper": 41
  },
  "drafts": {
   "distinct": 56,

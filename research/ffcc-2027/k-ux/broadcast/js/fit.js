@@ -31,11 +31,18 @@ function fitLine(text, px, size, { min = 62.5, max = 150, cls = '' } = {}) {
   if (st < min) { size *= px / textWidth(text, size, min); st = min; }
   return `<span class="fit ${cls}" style="font-size:${size.toFixed(1)}px;font-stretch:${Math.min(max, st).toFixed(1)}%">${escapeHtml(text)}</span>`;
 }
+/** Small names: the widest of three set widths that fits. Fewer font instances than an exact fit, so it stays fast. */
+function fitSmall(text, px, size) {
+  const st = [100, 88, 76, 66].find((w) => textWidth(text, size, w) <= px) || 62.5, w = textWidth(text, size, st), z = w > px ? size * px / w : size;
+  return `<span class="fit" style="font-size:${z.toFixed(1)}px;font-stretch:${st}%">${escapeHtml(text)}</span>`;
+}
 /** A headline as a block of equal-width lines: same height, each line at its own letter width. */
 function fitBlock(text, px, { sizes = [60, 56, 52, 48, 44, 40, 36, 32, 28], lines = 3, min = 66, max = 138 } = {}) {
   const words = text.split(' ').map((w) => w.replace(/_/g, ' ')); px *= 0.985; let best = null;
   const cuts = (from, left) => { if (left === 1) return [[words.slice(from).join(' ')]]; const out = []; for (let k = from + 1; k <= words.length - left + 1; k++) for (const rest of cuts(k, left - 1)) out.push([words.slice(from, k).join(' '), ...rest]); return out; };
+  let tries = 0;
   for (const size of sizes) {
+    if (best && ++tries > 2) break; // the largest size that works, or one step down when its lines are more even
     for (let n = 1; n <= Math.min(lines, words.length); n++) for (const set of cuts(0, n)) {
       const st = set.map((l) => stretchFor(l, size, px)), lo = Math.min(...st), hi = Math.max(...st);
       if (lo < min || hi > max) continue;

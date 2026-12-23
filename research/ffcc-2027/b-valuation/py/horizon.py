@@ -11,17 +11,30 @@ def boot_mean(v, B=4000):
     v = np.asarray(v, float); return [round(float(x), 3) for x in np.percentile(v[rng.integers(0, len(v), (B, len(v)))].mean(1), [2.5, 97.5])] if len(v) > 2 else None
 
 
+def by_tier(c, fm='sf'):
+    """Average value above replacement in year h by today's consensus tier, as a share of that tier's year 1: the production discount curve."""
+    out = {}; x = c[c.kind == 'pre'].copy(); x['r'] = x.groupby(['cohort', 'pos'])[f'm_{fm}'].rank(ascending=False)
+    for pos in POS:
+        out[pos] = {}
+        for nm, a, b in (('top', 1, {'QB': 8, 'RB': 12, 'WR': 12, 'TE': 5}[pos]), ('next', {'QB': 9, 'RB': 13, 'WR': 13, 'TE': 6}[pos], {'QB': 24, 'RB': 36, 'WR': 48, 'TE': 14}[pos])):
+            z = x[(x.pos == pos) & x.r.between(a, b)]; y1 = z[f'y_{fm}_started_1']; o = {}
+            for h in range(1, 6):   # same cohorts in numerator and denominator, so a weak first season does not distort the ratio
+                y = z[f'y_{fm}_started_{h}']; k = y.notna(); o[str(h)] = {'seasonValue': round(float(y[k].mean()), 1), 'shareOfYear1': round(float(y[k].mean() / y1[k].mean()), 2), 'stillAboveZero': round(float((y[k] > 0).mean()), 2), 'n': int(k.sum())}
+            out[pos][f'{nm} ({a}-{b})'] = o
+    return out
+
+
 def consensus(c, fm='sf'):
     out = {}
     for pos in POS + ('ALL',):
         out[pos] = {}
         for h in range(1, 6):
-            r, r2, n = [], [], 0
+            r, r2, rp, n = [], [], [], 0
             for q, x in c[c.kind == 'pre'].groupby('cohort'):
                 x = (x if pos == 'ALL' else x[x.pos == pos]).nlargest(150 if pos == 'ALL' else TOPN[pos], f'm_{fm}'); y = x[f'y_{fm}_started_{h}']
                 if y.isna().any(): continue
-                r.append(spearmanr(x[f'm_{fm}'], y).statistic); r2.append(np.corrcoef(x[f'm_{fm}'], y)[0, 1]); n += len(x)
-            out[pos][str(h)] = {'spearman': round(float(np.mean(r)), 3), 'ci': boot_mean(r), 'pearson': round(float(np.mean(r2)), 3), 'n': n, 'seasons': len(r)}
+                r.append(spearmanr(x[f'm_{fm}'], y).statistic); r2.append(np.corrcoef(x[f'm_{fm}'], y)[0, 1]); rp.append(spearmanr(x[f'w3_{fm}'], y).statistic); n += len(x)
+            out[pos][str(h)] = {'spearman': round(float(np.mean(r)), 3), 'ci': boot_mean(r), 'pearson': round(float(np.mean(r2)), 3), 'samePlayersRankedByProduction': round(float(np.mean(rp)), 3), 'n': n, 'seasons': len(r)}
     return out
 
 
@@ -57,12 +70,13 @@ def production(d):
 def main():
     c = pd.read_parquet('/tmp/b-valuation/features.parquet'); con, one = consensus(c), consensus(c, 'oneqb'); prod, sim = production(long_history())
     ret = {p: {h: round(max(0, con[p][h]['spearman']) / con[p]['1']['spearman'], 2) for h in con[p]} for p in con}; retp = {p: {h: round(prod[p][h]['spearman'] / prod[p]['1']['spearman'], 2) for h in prod[p]} for p in prod}
-    for p in con: print(p, 'consensus', {h: (v['spearman'], v['ci'], v['seasons']) for h, v in con[p].items()})
-    for p in prod: print(p, 'history', {h: (v['spearman'], v['ci']) for h, v in prod[p].items()}, '\n   sim', sim[p])
+    for p in con: print(p, 'consensus', {h: (v['spearman'], v['ci'], v['samePlayersRankedByProduction']) for h, v in con[p].items()})
+    for p, z in by_tier(c).items(): print(p, {k: [(v['shareOfYear1'], v['stillAboveZero']) for v in o.values()] for k, o in z.items()})
+    for p in prod: print(p, 'history', {h: (v['spearman'], v['ci']) for h, v in prod[p].items()})
     save('horizon_decay.json', {'_meta': {'label': 'REAL', 'year': 'year 1 = the season that starts next; each later year is scored on its own', 'consensus': 'last dynasty Superflex consensus before Week 1 of 2020-2025, top %s by position, rank correlation with points above replacement in weeks the player would have started (12-team Superflex, half-PPR, 0.5 TE bonus)' % TOPN,
                                           'history': 'players relevant in season t (2001-2024), projection from their last three seasons, rank correlation with value above the relevance line in year h', 'simulator': 'for players with 6+ games in year h: ppg_h - mean = slope x (projection - mean) + meanShift + noise(residualSdPpg); exits are in pRelevant and pPlays6, half-PPR without TE bonus',
                                           'interval': 'bootstrap over seasons; none when fewer than 3 seasons', 'caveat': 'consensus years 4 and 5 rest on 3 and 2 seasons; use the shape of the history curve there'},
-                                'consensus': con, 'consensus_oneqb': one, 'history': prod, 'retentionVsYear1': {'consensus': ret, 'history': retp}, 'simulator': sim})
+                                'consensus': con, 'consensus_oneqb': one, 'valueByTier': by_tier(c), 'valueByTier_oneqb': by_tier(c, 'oneqb'), 'history': prod, 'retentionVsYear1': {'consensus': ret, 'history': retp}, 'simulator': sim})
 
 
 if __name__ == '__main__': main()

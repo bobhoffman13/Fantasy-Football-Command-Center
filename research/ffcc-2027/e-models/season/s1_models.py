@@ -125,8 +125,9 @@ def model_set(extra=False, lam=0.3):
         for s, cols in SIGNALS.items():
             ms['core+' + s] = rid(CORE + cols)
         ms['ridge lam .03'], ms['ridge lam 3'] = rid(CORE + ALL_SIGNALS, .03), rid(CORE + ALL_SIGNALS, 3.0)
-        ms['gbm bigger'] = lambda a, y: (lambda g: (lambda b: g(b[TREE])))(gbm_fit(a[TREE], y, num_leaves=15, n_estimators=400))
-        ms['gbm smaller'] = lambda a, y: (lambda g: (lambda b: g(b[TREE])))(gbm_fit(a[TREE], y, num_leaves=4, n_estimators=80))
+        if extra == 'all':                       # other tree sizes: run on the main series only, they are slow
+            ms['gbm bigger'] = lambda a, y: (lambda g: (lambda b: g(b[TREE])))(gbm_fit(a[TREE], y, num_leaves=15, n_estimators=400))
+            ms['gbm smaller'] = lambda a, y: (lambda g: (lambda b: g(b[TREE])))(gbm_fit(a[TREE], y, num_leaves=4, n_estimators=80))
     return ms
 
 
@@ -209,7 +210,7 @@ def main(kind):
                      'caveat': 'expert consensus, not trades; 12-month windows of neighbouring years overlap, so true uncertainty is larger'}}
     for h in HORIZONS:
         t0 = time.time()
-        q = walk(d, h, model_set(extra=True))
+        q = walk(d, h, model_set(extra='all' if kind == 'dp' else True))
         tw = TwoWay(q.ly, q.key, n=2000)
         o = {'n_rows': len(q), 'n_months': int(q.month.nunique()), 'n_players': int(q.key.nunique()), 'league_years': sorted(int(x) for x in q.ly.unique()),
              'first_test': q.date.min(), 'last_test': q.date.max(), 'models': {}}
@@ -222,6 +223,8 @@ def main(kind):
         b, ry = q.p_core.to_numpy(), group_ranks(y, q.month)
         rb = tw.corr(group_ranks(b, q.month), ry)
         for s in list(SIGNALS) + ['ridge lam .03', 'ridge lam 3', 'gbm bigger', 'gbm smaller']:
+            if s not in SIGNALS and 'p_' + s not in q:
+                continue
             p = q[('p_core+' + s) if s in SIGNALS else 'p_' + s].to_numpy()
             o['ablation_r2_gain_over_core'][s] = {'r2_gain': tw.est(tw.r2(y, p, b)), 'rank_corr_gain': tw.est(tw.corr(group_ranks(p, q.month), ry) - rb)}
         out[f'h{h}'] = o

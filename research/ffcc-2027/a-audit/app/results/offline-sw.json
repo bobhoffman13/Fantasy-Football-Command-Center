@@ -1,0 +1,29 @@
+{
+ "first_visit_cached": [
+  "/index.html",
+  "/app.webmanifest",
+  "/",
+  "/css/styles.css",
+  "/js/main.js",
+  "/icons/icon.svg"
+ ],
+ "offline_after_one_visit": {
+  "app": "",
+  "content": ""
+ },
+ "second_visit_cached_count": 52,
+ "offline_after_two_visits_home": {
+  "app": "⚠ Offline — showing cached data where available.\n🏈 Command Center\nWeek 16\nSleeper\n2026 Season (estimated)\nWeek 16\n0\nLeagues\n0\nDynasty\n0\nRedraft\n0\nCommish\nRankings\nDynasty board dynasty\n360 players\nRedraft board redraft\n360 players\n0 of 0 leagues have an assigned profile.\nJump to\nLineup\nMatchup\nFree Agents\nTrade Finder\nDraft\nTargets\nTransactions\nCommish\nTools\nSetup\n🏠\nHome\n🏈\nLeagues\n📣\nCommish\n🛠",
+  "content": "2026 Season (estimated)\nWeek 16\n0\nLeagues\n0\nDynasty\n0\nRedraft\n0\nCommish\nRankings\nDynasty board dynasty\n360 players\nRedraft board redraft\n360 players\n0 of 0 leagues have an assigned profile.\nJump to\nLineup\nMatchup\nFree Agents\nTrade Finder\nDraft\nTargets\nTransactions\nCommish\nTools\nSetup"
+ },
+ "offline_banner": "⚠ Offline — showing cached data where available.",
+ "offline_leagues": "Connect your account in Setup to see your leagues.",
+ "back_online_after_6s": "2026 Season (estimated) | Week 16 | 0 | Leagues | 0 | Dynasty | 0 | Redraft | 0 | Commish | Rankings | Dynasty board dynasty | 360 players | Redra",
+ "back_online_banner_hidden": true,
+ "liefi_cached_files": 52,
+ "liefi_result": "page.goto: Timeout 25000ms exceeded.",
+ "liefi_waited_ms": 25005,
+ "caches_after_install": [
+  "ffcc-v1"
+ ]
+}

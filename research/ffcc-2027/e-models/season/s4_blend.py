@@ -115,6 +115,7 @@ def blend_rows(g, seasons, weeks=range(1, 13)):
 
 def curve(rank, y, w):
     """Points per game as a straight line in log(rank + 3), weighted."""
+    rank, y, w = (np.asarray(v, float) for v in (rank, y, w))
     X = np.column_stack([np.ones(len(rank)), np.log(rank + 3.0)])
     b = np.linalg.lstsq(X * np.sqrt(w)[:, None], y * np.sqrt(w), rcond=None)[0]
     return lambda r: b[0] + b[1] * np.log(np.asarray(r, float) + 3.0)
@@ -267,7 +268,7 @@ def role_jumps(g):
 
 
 if __name__ == '__main__':
+    import sys
     g = games_table()
-    stability(g)
-    blend(g)
-    role_jumps(g)
+    for part in (sys.argv[1:] or ['stability', 'blend', 'role_jumps']):
+        globals()[part](g)

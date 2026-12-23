@@ -1,0 +1,1819 @@
+{
+ "_meta": {
+  "evidence": "REAL",
+  "scoring": "half-PPR",
+  "flex level": "ASSUMED 8.5 points per game",
+  "waiver level": "ASSUMED 6.0 points per game",
+  "starter": "RB with 50%+ of the backfield's carries and targets over his last 2 to 4 games, who then misses a team game",
+  "interval": "95%, seasons and team-seasons (or players) resampled"
+ },
+ "rb_next_man": {
+  "absences": {
+   "spells": 266,
+   "missed_games": 797,
+   "seasons": "2013-2025",
+   "games_per_spell": 2.9962
+  },
+  "next_man": {
+   "listed second on the last chart": {
+    "n": 797,
+    "played": [
+     0.8381,
+     0.7546,
+     0.9017
+    ],
+    "led_backfield_in_touches": [
+     0.5006,
+     0.4032,
+     0.5989
+    ],
+    "led_in_snaps": [
+     0.5082,
+     0.4185,
+     0.5988
+    ],
+    "led_in_points": [
+     0.4404,
+     0.3589,
+     0.5268
+    ],
+    "points": [
+     7.7034,
+     6.412,
+     9.0369
+    ],
+    "points_if_he_led": [
+     12.7015,
+     11.341,
+     14.2287
+    ],
+    "touch_share": [
+     0.415,
+     0.3541,
+     0.477
+    ],
+    "snap_share": [
+     0.417,
+     0.363,
+     0.4723
+    ],
+    "ten_points_or_more": [
+     0.3036,
+     0.2408,
+     0.3691
+    ],
+    "above_flex_level": [
+     0.3726,
+     0.3009,
+     0.4447
+    ],
+    "under_five": [
+     0.463,
+     0.3771,
+     0.5528
+    ],
+    "points_before": [
+     5.0139,
+     4.0629,
+     5.944
+    ],
+    "gain": [
+     2.6894,
+     1.2638,
+     4.1653
+    ],
+    "starter_before": [
+     11.9767,
+     10.5318,
+     13.5573
+    ],
+    "share_of_starter_points": [
+     0.6432,
+     0.5339,
+     0.7696
+    ]
+   },
+   "second in touches so far": {
+    "n": 797,
+    "played": [
+     0.8143,
+     0.7222,
+     0.8897
+    ],
+    "led_backfield_in_touches": [
+     0.527,
+     0.4284,
+     0.621
+    ],
+    "led_in_snaps": [
+     0.5521,
+     0.4618,
+     0.643
+    ],
+    "led_in_points": [
+     0.4956,
+     0.4059,
+     0.5859
+    ],
+    "points": [
+     8.4348,
+     7.0164,
+     9.9658
+    ],
+    "points_if_he_led": [
+     13.3164,
+     11.904,
+     14.8083
+    ],
+    "touch_share": [
+     0.4431,
+     0.3796,
+     0.5074
+    ],
+    "snap_share": [
+     0.4402,
+     0.3836,
+     0.4985
+    ],
+    "ten_points_or_more": [
+     0.3463,
+     0.2772,
+     0.4227
+    ],
+    "above_flex_level": [
+     0.409,
+     0.3368,
+     0.4865
+    ],
+    "under_five": [
+     0.4191,
+     0.3284,
+     0.5075
+    ],
+    "points_before": [
+     5.8291,
+     4.9808,
+     6.6777
+    ],
+    "gain": [
+     2.6057,
+     1.0039,
+     4.3313
+    ],
+    "starter_before": [
+     11.9767,
+     10.5318,
+     13.5573
+    ],
+    "share_of_starter_points": [
+     0.7043,
+     0.5923,
+     0.8379
+    ]
+   },
+   "listed third": {
+    "n": 733,
+    "played": [
+     0.7749,
+     0.6567,
+     0.8732
+    ],
+    "led_backfield_in_touches": [
+     0.2237,
+     0.1468,
+     0.3064
+    ],
+    "led_in_snaps": [
+     0.2237,
+     0.1508,
+     0.3025
+    ],
+    "led_in_points": [
+     0.2497,
+     0.1796,
+     0.3188
+    ],
+    "points": [
+     5.0548,
+     3.8483,
+     6.2511
+    ],
+    "points_if_he_led": [
+     13.0285,
+     10.9857,
+     15.226
+    ],
+    "touch_share": [
+     0.2592,
+     0.2027,
+     0.3131
+    ],
+    "snap_share": [
+     0.2704,
+     0.215,
+     0.3204
+    ],
+    "ten_points_or_more": [
+     0.1746,
+     0.1118,
+     0.2382
+    ],
+    "above_flex_level": [
+     0.2196,
+     0.1487,
+     0.2882
+    ],
+    "under_five": [
+     0.6371,
+     0.5474,
+     0.7279
+    ],
+    "starter_before": [
+     12.0158,
+     10.6705,
+     13.5706
+    ],
+    "share_of_starter_points": [
+     0.4207,
+     0.3079,
+     0.5336
+    ]
+   },
+   "top backup on the chart of game week": {
+    "n": 797,
+    "played": [
+     0.8193,
+     0.7282,
+     0.8959
+    ],
+    "led_backfield_in_touches": [
+     0.522,
+     0.4184,
+     0.6257
+    ],
+    "led_in_snaps": [
+     0.5207,
+     0.4274,
+     0.6151
+    ],
+    "led_in_points": [
+     0.4517,
+     0.362,
+     0.5434
+    ],
+    "points": [
+     7.738,
+     6.4284,
+     9.1671
+    ],
+    "points_if_he_led": [
+     12.5534,
+     11.3232,
+     14.0053
+    ],
+    "touch_share": [
+     0.423,
+     0.3552,
+     0.4898
+    ],
+    "snap_share": [
+     0.4196,
+     0.3597,
+     0.4781
+    ],
+    "ten_points_or_more": [
+     0.3061,
+     0.2432,
+     0.377
+    ],
+    "above_flex_level": [
+     0.3752,
+     0.3018,
+     0.4531
+    ],
+    "under_five": [
+     0.4542,
+     0.3626,
+     0.5489
+    ],
+    "starter_before": [
+     11.9767,
+     10.5318,
+     13.5573
+    ],
+    "share_of_starter_points": [
+     0.6461,
+     0.5364,
+     0.7765
+    ]
+   },
+   "highest in weekly expert consensus (2020 on)": {
+    "n": 394,
+    "played": [
+     0.7995,
+     0.6927,
+     0.8885
+    ],
+    "led_backfield_in_touches": [
+     0.665,
+     0.5578,
+     0.7442
+    ],
+    "led_in_snaps": [
+     0.6142,
+     0.5068,
+     0.7037
+    ],
+    "led_in_points": [
+     0.5812,
+     0.4833,
+     0.6606
+    ],
+    "points": [
+     8.8215,
+     7.1361,
+     10.3683
+    ],
+    "points_if_he_led": [
+     12.1927,
+     10.6207,
+     13.744
+    ],
+    "touch_share": [
+     0.495,
+     0.4254,
+     0.5501
+    ],
+    "snap_share": [
+     0.4574,
+     0.394,
+     0.5171
+    ],
+    "ten_points_or_more": [
+     0.3604,
+     0.2788,
+     0.4451
+    ],
+    "above_flex_level": [
+     0.4315,
+     0.3432,
+     0.5166
+    ],
+    "under_five": [
+     0.3629,
+     0.2857,
+     0.4646
+    ],
+    "starter_before": [
+     12.3786,
+     10.37,
+     14.5246
+    ],
+    "share_of_starter_points": [
+     0.7126,
+     0.5316,
+     0.9111
+    ]
+   },
+   "listed second, first missed game": {
+    "n": 266,
+    "played": [
+     0.891,
+     0.8156,
+     0.955
+    ],
+    "led_backfield_in_touches": [
+     0.5902,
+     0.4852,
+     0.6901
+    ],
+    "led_in_snaps": [
+     0.6241,
+     0.5219,
+     0.7172
+    ],
+    "led_in_points": [
+     0.5414,
+     0.4444,
+     0.6326
+    ],
+    "points": [
+     9.1809,
+     7.6026,
+     10.876
+    ],
+    "points_if_he_led": [
+     13.2752,
+     11.2247,
+     15.4073
+    ],
+    "touch_share": [
+     0.4937,
+     0.4317,
+     0.5524
+    ],
+    "snap_share": [
+     0.4848,
+     0.4298,
+     0.5371
+    ],
+    "ten_points_or_more": [
+     0.3571,
+     0.27,
+     0.4444
+    ],
+    "above_flex_level": [
+     0.4549,
+     0.3596,
+     0.552
+    ],
+    "under_five": [
+     0.3722,
+     0.2742,
+     0.4783
+    ],
+    "points_before": [
+     5.2834,
+     4.5945,
+     5.9725
+    ],
+    "gain": [
+     3.8975,
+     2.3645,
+     5.5054
+    ],
+    "starter_before": [
+     12.1561,
+     11.0256,
+     13.2988
+    ],
+    "share_of_starter_points": [
+     0.7553,
+     0.6253,
+     0.9004
+    ]
+   },
+   "listed second, later games": {
+    "n": 531,
+    "played": [
+     0.8117,
+     0.7054,
+     0.9041
+    ],
+    "led_backfield_in_touches": [
+     0.4557,
+     0.3432,
+     0.5734
+    ],
+    "led_in_snaps": [
+     0.4501,
+     0.3505,
+     0.5564
+    ],
+    "led_in_points": [
+     0.3898,
+     0.2979,
+     0.491
+    ],
+    "points": [
+     6.9632,
+     5.5709,
+     8.5929
+    ],
+    "points_if_he_led": [
+     12.3293,
+     10.8146,
+     14.1918
+    ],
+    "touch_share": [
+     0.3755,
+     0.3042,
+     0.4485
+    ],
+    "snap_share": [
+     0.3831,
+     0.319,
+     0.448
+    ],
+    "ten_points_or_more": [
+     0.2768,
+     0.203,
+     0.3636
+    ],
+    "above_flex_level": [
+     0.3315,
+     0.2516,
+     0.4204
+    ],
+    "under_five": [
+     0.5085,
+     0.4039,
+     0.6095
+    ],
+    "points_before": [
+     4.879,
+     3.6715,
+     5.9922
+    ],
+    "gain": [
+     2.0842,
+     0.3935,
+     4.0191
+    ],
+    "starter_before": [
+     11.8868,
+     10.2178,
+     13.7793
+    ],
+    "share_of_starter_points": [
+     0.5858,
+     0.4674,
+     0.7305
+    ]
+   },
+   "listed second, starter had 65%+ of touches": {
+    "n": 332,
+    "played": [
+     0.8343,
+     0.7042,
+     0.9315
+    ],
+    "led_backfield_in_touches": [
+     0.491,
+     0.3114,
+     0.6723
+    ],
+    "led_in_snaps": [
+     0.4849,
+     0.3154,
+     0.6694
+    ],
+    "led_in_points": [
+     0.4518,
+     0.2882,
+     0.6301
+    ],
+    "points": [
+     7.6616,
+     5.3161,
+     10.116
+    ],
+    "points_if_he_led": [
+     13.0822,
+     11.1376,
+     15.2821
+    ],
+    "touch_share": [
+     0.4145,
+     0.293,
+     0.5363
+    ],
+    "snap_share": [
+     0.4138,
+     0.3128,
+     0.5175
+    ],
+    "ten_points_or_more": [
+     0.3042,
+     0.1854,
+     0.431
+    ],
+    "above_flex_level": [
+     0.3825,
+     0.2472,
+     0.5222
+    ],
+    "under_five": [
+     0.4669,
+     0.2983,
+     0.6401
+    ],
+    "points_before": [
+     3.3713,
+     2.4653,
+     4.403
+    ],
+    "gain": [
+     4.2903,
+     2.3596,
+     6.3989
+    ],
+    "starter_before": [
+     14.3687,
+     12.2192,
+     16.6967
+    ],
+    "share_of_starter_points": [
+     0.5332,
+     0.3747,
+     0.7174
+    ]
+   },
+   "chart and touches agree": {
+    "n": 517,
+    "played": [
+     0.853,
+     0.7459,
+     0.939
+    ],
+    "led_backfield_in_touches": [
+     0.6035,
+     0.4838,
+     0.7325
+    ],
+    "led_in_snaps": [
+     0.6344,
+     0.5196,
+     0.7587
+    ],
+    "led_in_points": [
+     0.5513,
+     0.4438,
+     0.6773
+    ],
+    "points": [
+     9.4285,
+     7.6449,
+     11.6064
+    ],
+    "points_if_he_led": [
+     13.5891,
+     12.1151,
+     15.3559
+    ],
+    "touch_share": [
+     0.4911,
+     0.4125,
+     0.5792
+    ],
+    "snap_share": [
+     0.4848,
+     0.4096,
+     0.5672
+    ],
+    "ten_points_or_more": [
+     0.3985,
+     0.3129,
+     0.4988
+    ],
+    "above_flex_level": [
+     0.472,
+     0.3786,
+     0.5865
+    ],
+    "under_five": [
+     0.3636,
+     0.249,
+     0.4657
+    ],
+    "points_before": [
+     6.3795,
+     5.516,
+     7.2697
+    ],
+    "gain": [
+     3.0491,
+     1.0635,
+     5.3394
+    ],
+    "starter_before": [
+     12.2495,
+     10.6487,
+     14.3071
+    ],
+    "share_of_starter_points": [
+     0.7697,
+     0.6237,
+     0.9573
+    ]
+   },
+   "chart and touches disagree: listed": {
+    "n": 280,
+    "played": [
+     0.8107,
+     0.6839,
+     0.9134
+    ],
+    "led_backfield_in_touches": [
+     0.3107,
+     0.1445,
+     0.5049
+    ],
+    "led_in_snaps": [
+     0.275,
+     0.1559,
+     0.4025
+    ],
+    "led_in_points": [
+     0.2357,
+     0.1256,
+     0.36
+    ],
+    "points": [
+     4.5179,
+     2.8571,
+     6.3907
+    ],
+    "points_if_he_led": [
+     9.5184,
+     7.3479,
+     11.263
+    ],
+    "touch_share": [
+     0.2744,
+     0.1804,
+     0.3783
+    ],
+    "snap_share": [
+     0.292,
+     0.2142,
+     0.3683
+    ],
+    "ten_points_or_more": [
+     0.1286,
+     0.0462,
+     0.2327
+    ],
+    "above_flex_level": [
+     0.1893,
+     0.0839,
+     0.3095
+    ],
+    "under_five": [
+     0.6464,
+     0.4708,
+     0.8056
+    ],
+    "points_before": [
+     2.4926,
+     1.6523,
+     3.8161
+    ],
+    "gain": [
+     2.0253,
+     0.0163,
+     4.1982
+    ],
+    "starter_before": [
+     11.473,
+     9.408,
+     13.5492
+    ],
+    "share_of_starter_points": [
+     0.3938,
+     0.2422,
+     0.5863
+    ]
+   },
+   "chart and touches disagree: touches": {
+    "n": 280,
+    "played": [
+     0.7429,
+     0.5679,
+     0.8894
+    ],
+    "led_backfield_in_touches": [
+     0.3857,
+     0.2491,
+     0.5295
+    ],
+    "led_in_snaps": [
+     0.4,
+     0.271,
+     0.5369
+    ],
+    "led_in_points": [
+     0.3929,
+     0.2685,
+     0.5174
+    ],
+    "points": [
+     6.5999,
+     4.4699,
+     8.7751
+    ],
+    "points_if_he_led": [
+     12.5285,
+     9.7045,
+     15.2395
+    ],
+    "touch_share": [
+     0.3545,
+     0.2639,
+     0.4499
+    ],
+    "snap_share": [
+     0.358,
+     0.2654,
+     0.4476
+    ],
+    "ten_points_or_more": [
+     0.25,
+     0.1379,
+     0.3658
+    ],
+    "above_flex_level": [
+     0.2929,
+     0.1733,
+     0.4162
+    ],
+    "under_five": [
+     0.5214,
+     0.3556,
+     0.6774
+    ],
+    "points_before": [
+     4.8128,
+     3.5098,
+     6.3743
+    ],
+    "gain": [
+     1.7871,
+     -0.8422,
+     4.2382
+    ],
+    "starter_before": [
+     11.473,
+     9.408,
+     13.5492
+    ],
+    "share_of_starter_points": [
+     0.5753,
+     0.3963,
+     0.7704
+    ]
+   },
+   "listed second, 2020 on": {
+    "n": 409,
+    "played": [
+     0.8313,
+     0.6961,
+     0.9269
+    ],
+    "led_backfield_in_touches": [
+     0.4988,
+     0.3636,
+     0.6284
+    ],
+    "led_in_snaps": [
+     0.5403,
+     0.4195,
+     0.6613
+    ],
+    "led_in_points": [
+     0.4474,
+     0.3241,
+     0.5735
+    ],
+    "points": [
+     8.0148,
+     6.2421,
+     9.9015
+    ],
+    "points_if_he_led": [
+     13.3279,
+     11.5821,
+     15.2069
+    ],
+    "touch_share": [
+     0.4207,
+     0.3336,
+     0.509
+    ],
+    "snap_share": [
+     0.4242,
+     0.3466,
+     0.5019
+    ],
+    "ten_points_or_more": [
+     0.313,
+     0.2275,
+     0.4027
+    ],
+    "above_flex_level": [
+     0.3814,
+     0.2817,
+     0.4792
+    ],
+    "under_five": [
+     0.4597,
+     0.3446,
+     0.5865
+    ],
+    "points_before": [
+     5.1823,
+     4.0383,
+     6.2198
+    ],
+    "gain": [
+     2.8326,
+     1.0171,
+     4.5564
+    ],
+    "starter_before": [
+     12.4169,
+     10.3114,
+     14.5668
+    ],
+    "share_of_starter_points": [
+     0.6455,
+     0.5032,
+     0.8333
+    ]
+   },
+   "second in touches, 2020 on": {
+    "n": 409,
+    "played": [
+     0.8264,
+     0.6823,
+     0.9311
+    ],
+    "led_backfield_in_touches": [
+     0.5501,
+     0.4199,
+     0.6697
+    ],
+    "led_in_snaps": [
+     0.5819,
+     0.4635,
+     0.6935
+    ],
+    "led_in_points": [
+     0.4988,
+     0.3784,
+     0.6233
+    ],
+    "points": [
+     8.3182,
+     6.5735,
+     10.0732
+    ],
+    "points_if_he_led": [
+     13.0324,
+     11.453,
+     14.9479
+    ],
+    "touch_share": [
+     0.4502,
+     0.3611,
+     0.5332
+    ],
+    "snap_share": [
+     0.4417,
+     0.3643,
+     0.517
+    ],
+    "ten_points_or_more": [
+     0.3301,
+     0.2406,
+     0.4198
+    ],
+    "above_flex_level": [
+     0.3936,
+     0.3023,
+     0.4911
+    ],
+    "under_five": [
+     0.4279,
+     0.313,
+     0.5375
+    ],
+    "points_before": [
+     5.9481,
+     4.8455,
+     6.8171
+    ],
+    "gain": [
+     2.3701,
+     0.6563,
+     4.0419
+    ],
+    "starter_before": [
+     12.4169,
+     10.3114,
+     14.5668
+    ],
+    "share_of_starter_points": [
+     0.6699,
+     0.5399,
+     0.8505
+    ]
+   }
+  },
+  "who_led_the_touches": {
+   "listed second": 0.501,
+   "somebody else (signing, call-up, change of plan)": 0.248,
+   "second in touches (not listed second)": 0.136,
+   "listed third": 0.115
+  },
+  "whoever_led": {
+   "points": [
+    12.214,
+    11.168,
+    13.3693
+   ]
+  }
+ },
+ "rb_handcuffs": {
+  "next in consensus": {
+   "all": {
+    "player_seasons": 214,
+    "starter_missed_games": [
+     2.9393,
+     2.1042,
+     3.8626
+    ],
+    "starter_missed_any": [
+     0.6495,
+     0.5139,
+     0.7814
+    ],
+    "weeks_you_would_start_him": [
+     2.0888,
+     1.4101,
+     2.8215
+    ],
+    "weeks_above_flex_level": [
+     1.1495,
+     0.7621,
+     1.6328
+    ],
+    "points_in_those_weeks": [
+     10.7724,
+     8.9613,
+     12.6896
+    ],
+    "points_with_starter_active": [
+     6.0553,
+     5.2216,
+     6.8975
+    ],
+    "season_points_above_flex": [
+     4.7465,
+     0.9728,
+     9.1848
+    ],
+    "season_points_above_waiver": [
+     9.9685,
+     5.6729,
+     15.2433
+    ],
+    "never_needed": [
+     0.4486,
+     0.3116,
+     0.5931
+    ],
+    "four_or_more_starts": [
+     0.2103,
+     0.1198,
+     0.3088
+    ]
+   },
+   "starter RB1-12": {
+    "player_seasons": 84,
+    "starter_missed_games": [
+     2.3214,
+     1.1927,
+     3.684
+    ],
+    "starter_missed_any": [
+     0.5595,
+     0.3399,
+     0.7561
+    ],
+    "weeks_you_would_start_him": [
+     1.6071,
+     0.7036,
+     2.7211
+    ],
+    "weeks_above_flex_level": [
+     0.8452,
+     0.3417,
+     1.5581
+    ],
+    "points_in_those_weeks": [
+     10.6541,
+     7.7053,
+     13.7151
+    ],
+    "points_with_starter_active": [
+     5.5117,
+     4.2368,
+     6.8993
+    ],
+    "season_points_above_flex": [
+     3.4619,
+     -1.5426,
+     7.6504
+    ],
+    "season_points_above_waiver": [
+     7.4798,
+     2.5308,
+     13.5221
+    ],
+    "never_needed": [
+     0.5595,
+     0.3662,
+     0.7629
+    ],
+    "four_or_more_starts": [
+     0.1429,
+     0.0384,
+     0.2632
+    ]
+   },
+   "starter RB13-24": {
+    "player_seasons": 80,
+    "starter_missed_games": [
+     2.95,
+     1.6799,
+     4.5732
+    ],
+    "starter_missed_any": [
+     0.675,
+     0.4999,
+     0.8357
+    ],
+    "weeks_you_would_start_him": [
+     2.0875,
+     1.0476,
+     3.44
+    ],
+    "weeks_above_flex_level": [
+     1.1625,
+     0.5806,
+     1.9368
+    ],
+    "points_in_those_weeks": [
+     11.6299,
+     8.8463,
+     15.2108
+    ],
+    "points_with_starter_active": [
+     5.8981,
+     4.596,
+     7.258
+    ],
+    "season_points_above_flex": [
+     6.5338,
+     0.668,
+     14.788
+    ],
+    "season_points_above_waiver": [
+     11.7525,
+     5.1695,
+     21.9399
+    ],
+    "never_needed": [
+     0.4125,
+     0.2235,
+     0.6154
+    ],
+    "four_or_more_starts": [
+     0.225,
+     0.0795,
+     0.4074
+    ]
+   },
+   "starter RB25-36": {
+    "player_seasons": 50,
+    "starter_missed_games": [
+     3.96,
+     2.3453,
+     5.8981
+    ],
+    "starter_missed_any": [
+     0.76,
+     0.5667,
+     0.9333
+    ],
+    "weeks_you_would_start_him": [
+     2.9,
+     1.6729,
+     4.584
+    ],
+    "weeks_above_flex_level": [
+     1.64,
+     0.7676,
+     2.8889
+    ],
+    "points_in_those_weeks": [
+     9.8949,
+     6.8883,
+     12.6109
+    ],
+    "points_with_starter_active": [
+     7.524,
+     5.6553,
+     9.6891
+    ],
+    "season_points_above_flex": [
+     4.0452,
+     -4.1096,
+     15.3719
+    ],
+    "season_points_above_waiver": [
+     11.2952,
+     2.0394,
+     25.2405
+    ],
+    "never_needed": [
+     0.32,
+     0.1219,
+     0.5257
+    ],
+    "four_or_more_starts": [
+     0.3,
+     0.0975,
+     0.5366
+    ]
+   },
+   "true handcuff (own rank 37 or lower)": {
+    "player_seasons": 176,
+    "starter_missed_games": [
+     3.0284,
+     2.0773,
+     4.0462
+    ],
+    "starter_missed_any": [
+     0.6534,
+     0.5052,
+     0.7814
+    ],
+    "weeks_you_would_start_him": [
+     2.0909,
+     1.3143,
+     2.984
+    ],
+    "weeks_above_flex_level": [
+     1.1193,
+     0.6706,
+     1.6706
+    ],
+    "points_in_those_weeks": [
+     10.5333,
+     8.4831,
+     12.6066
+    ],
+    "points_with_starter_active": [
+     5.3795,
+     4.6173,
+     6.2133
+    ],
+    "season_points_above_flex": [
+     4.2515,
+     -0.0352,
+     9.5335
+    ],
+    "season_points_above_waiver": [
+     9.4788,
+     4.804,
+     16.0364
+    ],
+    "never_needed": [
+     0.4602,
+     0.3114,
+     0.6173
+    ],
+    "four_or_more_starts": [
+     0.1989,
+     0.0994,
+     0.3085
+    ]
+   },
+   "own rank 37-60": {
+    "player_seasons": 121,
+    "starter_missed_games": [
+     2.7851,
+     1.8908,
+     3.8183
+    ],
+    "starter_missed_any": [
+     0.6446,
+     0.4806,
+     0.7925
+    ],
+    "weeks_you_would_start_him": [
+     2.0909,
+     1.2521,
+     3.043
+    ],
+    "weeks_above_flex_level": [
+     1.1818,
+     0.6521,
+     1.8653
+    ],
+    "points_in_those_weeks": [
+     11.0113,
+     9.2383,
+     13.0565
+    ],
+    "points_with_starter_active": [
+     6.0752,
+     5.229,
+     7.0443
+    ],
+    "season_points_above_flex": [
+     5.2509,
+     1.38,
+     10.4278
+    ],
+    "season_points_above_waiver": [
+     10.4782,
+     5.3746,
+     17.523
+    ],
+    "never_needed": [
+     0.4463,
+     0.2866,
+     0.6154
+    ],
+    "four_or_more_starts": [
+     0.2149,
+     0.102,
+     0.3389
+    ]
+   },
+   "own rank 61+": {
+    "player_seasons": 55,
+    "starter_missed_games": [
+     3.5636,
+     1.7777,
+     5.7971
+    ],
+    "starter_missed_any": [
+     0.6727,
+     0.4615,
+     0.8621
+    ],
+    "weeks_you_would_start_him": [
+     2.0909,
+     0.855,
+     3.7145
+    ],
+    "weeks_above_flex_level": [
+     0.9818,
+     0.372,
+     1.8038
+    ],
+    "points_in_those_weeks": [
+     9.4817,
+     5.9313,
+     14.3122
+    ],
+    "points_with_starter_active": [
+     3.6173,
+     2.5808,
+     4.7422
+    ],
+    "season_points_above_flex": [
+     2.0527,
+     -7.1027,
+     12.7464
+    ],
+    "season_points_above_waiver": [
+     7.28,
+     -0.1453,
+     19.433
+    ],
+    "never_needed": [
+     0.4909,
+     0.2666,
+     0.7359
+    ],
+    "four_or_more_starts": [
+     0.1636,
+     0.0232,
+     0.3542
+    ]
+   }
+  },
+  "listed second in week 1": {
+   "all": {
+    "player_seasons": 214,
+    "starter_missed_games": [
+     2.9393,
+     2.0894,
+     3.9061
+    ],
+    "starter_missed_any": [
+     0.6495,
+     0.5074,
+     0.78
+    ],
+    "weeks_you_would_start_him": [
+     2.285,
+     1.5275,
+     3.1226
+    ],
+    "weeks_above_flex_level": [
+     1.215,
+     0.7817,
+     1.7066
+    ],
+    "points_in_those_weeks": [
+     10.6782,
+     9.058,
+     12.4859
+    ],
+    "points_with_starter_active": [
+     5.8947,
+     5.0631,
+     6.7666
+    ],
+    "season_points_above_flex": [
+     4.9774,
+     1.2457,
+     9.3688
+    ],
+    "season_points_above_waiver": [
+     10.69,
+     6.2336,
+     16.0539
+    ],
+    "never_needed": [
+     0.4159,
+     0.28,
+     0.5584
+    ],
+    "four_or_more_starts": [
+     0.229,
+     0.136,
+     0.3399
+    ]
+   },
+   "starter RB1-12": {
+    "player_seasons": 84,
+    "starter_missed_games": [
+     2.3214,
+     1.2359,
+     3.8385
+    ],
+    "starter_missed_any": [
+     0.5595,
+     0.3375,
+     0.7564
+    ],
+    "weeks_you_would_start_him": [
+     1.9762,
+     0.9444,
+     3.4684
+    ],
+    "weeks_above_flex_level": [
+     0.9762,
+     0.421,
+     1.725
+    ],
+    "points_in_those_weeks": [
+     10.2193,
+     7.852,
+     12.6727
+    ],
+    "points_with_starter_active": [
+     5.3161,
+     4.0867,
+     6.5553
+    ],
+    "season_points_above_flex": [
+     3.3976,
+     -1.4459,
+     8.19
+    ],
+    "season_points_above_waiver": [
+     8.3381,
+     3.1288,
+     15.0681
+    ],
+    "never_needed": [
+     0.4881,
+     0.2929,
+     0.6941
+    ],
+    "four_or_more_starts": [
+     0.1786,
+     0.0588,
+     0.3298
+    ]
+   },
+   "starter RB13-24": {
+    "player_seasons": 80,
+    "starter_missed_games": [
+     2.95,
+     1.6865,
+     4.5672
+    ],
+    "starter_missed_any": [
+     0.675,
+     0.4941,
+     0.8485
+    ],
+    "weeks_you_would_start_him": [
+     2.1625,
+     1.0769,
+     3.5445
+    ],
+    "weeks_above_flex_level": [
+     1.1875,
+     0.575,
+     1.9872
+    ],
+    "points_in_those_weeks": [
+     11.4896,
+     8.5852,
+     14.9919
+    ],
+    "points_with_starter_active": [
+     5.9181,
+     4.5538,
+     7.2008
+    ],
+    "season_points_above_flex": [
+     6.465,
+     0.1769,
+     14.7725
+    ],
+    "season_points_above_waiver": [
+     11.8712,
+     4.5673,
+     22.4153
+    ],
+    "never_needed": [
+     0.4,
+     0.2,
+     0.6001
+    ],
+    "four_or_more_starts": [
+     0.225,
+     0.0843,
+     0.3929
+    ]
+   },
+   "starter RB25-36": {
+    "player_seasons": 50,
+    "starter_missed_games": [
+     3.96,
+     2.38,
+     6.0005
+    ],
+    "starter_missed_any": [
+     0.76,
+     0.5741,
+     0.9412
+    ],
+    "weeks_you_would_start_him": [
+     3.0,
+     1.8043,
+     4.5278
+    ],
+    "weeks_above_flex_level": [
+     1.66,
+     0.7894,
+     2.7358
+    ],
+    "points_in_those_weeks": [
+     10.2504,
+     7.0824,
+     13.0951
+    ],
+    "points_with_starter_active": [
+     7.1791,
+     5.2592,
+     9.4968
+    ],
+    "season_points_above_flex": [
+     5.2512,
+     -3.9755,
+     15.5709
+    ],
+    "season_points_above_waiver": [
+     12.7512,
+     2.6283,
+     25.1972
+    ],
+    "never_needed": [
+     0.32,
+     0.1224,
+     0.5366
+    ],
+    "four_or_more_starts": [
+     0.32,
+     0.1373,
+     0.5136
+    ]
+   }
+  },
+  "consensus_and_chart_name_the_same_man": 0.7757
+ },
+ "wr": {
+  "missed_games": 424,
+  "spells": 150,
+  "fourth WR": {
+   "n": 351,
+   "points_before": 2.2325,
+   "points_with_star_out": [
+    4.3187,
+    3.0995,
+    5.862
+   ],
+   "gain_points": [
+    2.0862,
+    0.8654,
+    3.7154
+   ],
+   "gain_target_share": [
+    0.0526,
+    0.0277,
+    0.0791
+   ],
+   "ten_points_or_more": [
+    0.1282,
+    0.061,
+    0.2304
+   ]
+  },
+  "second WR": {
+   "n": 343,
+   "points_before": 8.9223,
+   "points_with_star_out": [
+    9.762,
+    8.4059,
+    10.9631
+   ],
+   "gain_points": [
+    0.8397,
+    -0.3342,
+    2.0315
+   ],
+   "gain_target_share": [
+    0.0355,
+    0.0127,
+    0.0564
+   ],
+   "ten_points_or_more": [
+    0.3965,
+    0.3097,
+    0.4713
+   ]
+  },
+  "third WR": {
+   "n": 341,
+   "points_before": 5.2949,
+   "points_with_star_out": [
+    6.4199,
+    5.1773,
+    7.8619
+   ],
+   "gain_points": [
+    1.1251,
+    -0.3927,
+    2.6843
+   ],
+   "gain_target_share": [
+    0.0353,
+    0.0145,
+    0.0595
+   ],
+   "ten_points_or_more": [
+    0.2287,
+    0.1555,
+    0.3128
+   ]
+  },
+  "top TE": {
+   "n": 357,
+   "points_before": 6.6937,
+   "points_with_star_out": [
+    7.6303,
+    6.4715,
+    8.782
+   ],
+   "gain_points": [
+    0.9366,
+    -0.4794,
+    2.3008
+   ],
+   "gain_target_share": [
+    0.0233,
+    0.0011,
+    0.0396
+   ],
+   "ten_points_or_more": [
+    0.3081,
+    0.2205,
+    0.4118
+   ]
+  },
+  "top receiving RB": {
+   "n": 359,
+   "points_before": 12.4558,
+   "points_with_star_out": [
+    11.386,
+    9.2266,
+    13.5072
+   ],
+   "gain_points": [
+    -1.0698,
+    -3.4378,
+    1.1303
+   ],
+   "gain_target_share": [
+    -0.0126,
+    -0.0263,
+    0.0035
+   ],
+   "ten_points_or_more": [
+    0.507,
+    0.387,
+    0.6215
+   ]
+  }
+ },
+ "qb": {
+  "2013-2025": {
+   "team_seasons": 416,
+   "starts_not_made_by_week1_starter": [
+    3.0649,
+    2.4255,
+    3.7481
+   ],
+   "listed_backup_starts": [
+    2.2067,
+    1.6851,
+    2.7644
+   ],
+   "listed_backup_never_starts": [
+    0.5312,
+    0.4495,
+    0.6106
+   ],
+   "share_of_those_starts_taken_by_listed_backup": [
+    0.72,
+    0.6302,
+    0.807
+   ],
+   "four_or_more_starts": [
+    0.2212,
+    0.1586,
+    0.2861
+   ],
+   "backup_points_per_start": [
+    13.9794,
+    12.6099,
+    15.3074
+   ],
+   "week1_starter_points_per_start": [
+    17.5732,
+    16.7914,
+    18.3842
+   ],
+   "season_points_above_flex": [
+    12.0915,
+    7.9251,
+    16.4178
+   ]
+  },
+  "2019-2025": {
+   "team_seasons": 224,
+   "starts_not_made_by_week1_starter": [
+    3.2545,
+    2.406,
+    4.2232
+   ],
+   "listed_backup_starts": [
+    2.2366,
+    1.5713,
+    2.9867
+   ],
+   "listed_backup_never_starts": [
+    0.5134,
+    0.4062,
+    0.6161
+   ],
+   "share_of_those_starts_taken_by_listed_backup": [
+    0.6872,
+    0.5602,
+    0.8097
+   ],
+   "four_or_more_starts": [
+    0.2232,
+    0.1384,
+    0.3125
+   ],
+   "backup_points_per_start": [
+    13.4405,
+    11.5318,
+    15.3585
+   ],
+   "week1_starter_points_per_start": [
+    17.7419,
+    16.5864,
+    18.8196
+   ],
+   "season_points_above_flex": [
+    11.05,
+    6.2103,
+    17.5613
+   ]
+  }
+ }
+}

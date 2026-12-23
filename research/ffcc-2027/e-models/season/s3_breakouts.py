@@ -136,7 +136,7 @@ def candidates(d, pos, cut):
 def logit_fit(X, y, l2):
     """Ridge logistic regression, intercept not penalised, X standardised outside."""
     Z = np.column_stack([np.ones(len(X)), X])
-    pen = np.r_[0.0, np.full(X.shape[1], 1.0)] * l2
+    pen = np.r_[0.0, np.broadcast_to(l2, X.shape[1])]
 
     def nll(b):
         e = Z @ b
@@ -253,14 +253,17 @@ def main():
             pr = d[(d.season == s) & (d.pos == p)].set_index('key').prank.reindex(top)
             r.append([(pr <= c).mean(), ((pr > c) & (pr <= POOL[p])).mean(), ((pr > POOL[p]) | pr.isna()).mean()])
         src[f'{p}{c}'] = dict(zip(['ranked_inside', 'candidates', 'deeper_or_unranked'], np.mean(r, 0)))
-    preds = []
-    for ep, c in allc.groupby('endpoint'):
-        for s in range(2020, 2026):
-            tr, te = c[c.season < s], c[c.season == s].copy()
-            for n, fit in MODELS.items():
-                te[n] = np.clip(fit(tr)(te), 1e-3, .999)
-            preds.append(te)
-    q = pd.concat(preds, ignore_index=True)
+    def run(split):
+        preds = []
+        for ep, c in allc.groupby('endpoint'):
+            for s in range(2020, 2026):
+                tr, te = c[split(c.season, s)], c[c.season == s].copy()
+                for n, fit in MODELS.items():
+                    te[n] = np.clip(fit(tr)(te), 1e-3, .999)
+                preds.append(te)
+        return pd.concat(preds, ignore_index=True)
+    q = run(lambda a, s: a < s)
+    loso = run(lambda a, s: a != s)          # more training data than a real forecast would have: gives the features their best chance
     q.to_parquet(f'{TMP}/s3_oos.parquet')
     out = {'_meta': {'evidence': 'REAL, walk forward: each season predicted from earlier seasons only (2019 is training only)', 'seasons': '2020 to 2025 (6 independent seasons)',
                      'interval': '95%, seasons and players resampled', 'scoring': 'half-PPR season totals in fantasy weeks', 'baseline': 'logistic curve on consensus rank'},
@@ -274,6 +277,14 @@ def main():
             print(f'  {m:52s} LL {r["log_loss"][0]:.4f} d {r["log_loss_minus_rank_only"][0]:+.4f} [{r["log_loss_minus_rank_only"][1]:+.4f},{r["log_loss_minus_rank_only"][2]:+.4f}]'
                   f' P@5 {r["precision_at_5"][0]:.2f} [{r["precision_at_5"][1]:.2f},{r["precision_at_5"][2]:.2f}] diff {r["precision_at_5_minus_rank_only"][0]:+.2f} [{r["precision_at_5_minus_rank_only"][1]:+.2f},{r["precision_at_5_minus_rank_only"][2]:+.2f}]'
                   f' P@10 {r["precision_at_10"][0]:.2f} diff {r["precision_at_10_minus_rank_only"][0]:+.2f} [{r["precision_at_10_minus_rank_only"][1]:+.2f},{r["precision_at_10_minus_rank_only"][2]:+.2f}] slope {r["calibration_slope"]:.2f}')
+    out['sensitivity'] = {}
+    for tag, z in (('test seasons 2022 to 2025 only (3+ training seasons)', q[q.season >= 2022]), ('leave one season out (uses later seasons for training)', loso)):
+        out['sensitivity'][tag] = {}
+        for n, eps in groups.items():
+            x = z[z.endpoint.isin(eps)].reset_index(drop=True)
+            r = evaluate(x, TwoWay(x.season, x.key))
+            out['sensitivity'][tag][n] = {m: {k: r[m][k] for k in ('log_loss_minus_rank_only', 'precision_at_5', 'precision_at_5_minus_rank_only')} for m in r}
+            print('  ', tag[:30], n, {m[:24]: (np.round(r[m]['log_loss_minus_rank_only'], 4).tolist(), np.round(r[m]['precision_at_5_minus_rank_only'], 2).tolist()) for m in r if m != 'consensus rank only'})
     for ep, x in q.groupby('endpoint'):
         x = x.reset_index(drop=True)
         r = evaluate(x, TwoWay(x.season, x.key))
@@ -282,7 +293,7 @@ def main():
     t = feature_tests(allc)
     out['feature_tests'] = {'method': 'score test against the rank-only curve, feature shuffled within season and 12-rank band, 4000 draws, seasons 2019 to 2025',
                             'n_tests': len(t), 'nominal_p_below_05': int((t.p < .05).sum()), 'expected_by_chance': round(.05 * len(t), 1),
-                            'survive_holm_5pct': t[t.holm][['endpoint', 'feature']].agg(' / '.join, axis=1).tolist(), 'survive_fdr_10pct': t[t.fdr10][['endpoint', 'feature']].agg(' / '.join, axis=1).tolist(),
+                            'survive_holm_5pct': [f'{a} / {b}' for a, b in zip(t.endpoint[t.holm], t.feature[t.holm])], 'survive_fdr_10pct': [f'{a} / {b}' for a, b in zip(t.endpoint[t.fdr10], t.feature[t.fdr10])],
                             'rows': t.sort_values('p').to_dict('records'), 'definitions': FEATURES}
     print(t.sort_values('p').head(30).to_string())
     print('tests', len(t), 'nominal', (t.p < .05).sum(), 'holm', t.holm.sum(), 'fdr', t.fdr10.sum())

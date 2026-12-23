@@ -6,13 +6,13 @@ const MARK = {
   granite: '<path d="M12 1.6 21.4 7 12 12.4 2.6 7Z"/><path d="M2.2 9.3 11 14.4v8.2L2.2 17.5Z" opacity=".8"/><path d="M21.8 9.3 13 14.4v8.2l8.8-5.1Z" opacity=".55"/>',
   harbor: '<path d="M1.5 9.2c3.5 0 3.5-3.4 7-3.4s3.5 3.4 7 3.4 3.5-3.4 7-3.4v3.9c-3.5 0-3.5 3.4-7 3.4s-3.5-3.4-7-3.4-3.5 3.4-7 3.4Z"/><path d="M1.5 17.2c3.5 0 3.5-3.4 7-3.4s3.5 3.4 7 3.4 3.5-3.4 7-3.4v3.9c-3.5 0-3.5 3.4-7 3.4s-3.5-3.4-7-3.4-3.5 3.4-7 3.4Z"/>',
   summit: '<path d="M9.6 3 14 11.2l-2.1 2.4-2.3-2.4-2.4 2.6-1.7-1.9Z"/><path d="m4.6 14 2.5 2.7 2.5-2.7 2.4 2.6 2.9-3.4 1.9-3.3L22.8 21H.8Z"/>',
-  lantern: '<path d="M8 1.5h8v3H8zM8 19.5h8v3H8z"/><path d="M7.6 6C4 7.2 2 9.3 2 12s2 4.8 5.6 6C6.3 16.3 5.7 14.3 5.7 12s.6-4.3 1.9-6ZM16.4 6c1.3 1.7 1.9 3.7 1.9 6s-.6 4.3-1.9 6c3.6-1.2 5.6-3.3 5.6-6s-2-4.8-5.6-6ZM12 5.700c-2.6 0-4 2.9-4 6.300s1.4 6.3 4 6.3 4-2.9 4-6.3-1.4-6.3-4-6.300Z"/>',
-  copper: '<path fill-rule="evenodd" d="M12 1.500A10.5 10.5 0 1 0 21.9 15.500l-4.2-1.400A6.1 6.1 0 1 1 17.7 9.900l4.2-1.400A10.5 10.5 0 0 0 12 1.500Z"/><circle cx="12" cy="12" r="2.9"/>',
+  lantern: '<path d="M8 1.5h8v3H8zM8 19.5h8v3H8z"/><path d="M7.6 6C4 7.2 2 9.3 2 12s2 4.8 5.6 6C6.3 16.3 5.7 14.3 5.7 12s.6-4.3 1.9-6ZM16.4 6c1.3 1.7 1.9 3.7 1.9 6s-.6 4.3-1.9 6c3.6-1.2 5.6-3.3 5.6-6s-2-4.8-5.6-6ZM12 5.7c-2.6 0-4 2.9-4 6.3s1.4 6.3 4 6.3 4-2.9 4-6.3-1.4-6.3-4-6.3Z"/>',
+  copper: '<path fill-rule="evenodd" d="M12 1.5A10.5 10.5 0 1 0 21.9 15.5l-4.2-1.4A6.1 6.1 0 1 1 17.7 9.9l4.2-1.4A10.5 10.5 0 0 0 12 1.5Z"/><circle cx="12" cy="12" r="2.9"/>',
 };
 const mark = (c, cls = 'mk') => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${MARK[c]}</svg>`;
 const ICON = {
-  pause: '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>', play: '<path d="M6 3.500v17L20.5 12Z"/>', skip: '<path d="M4 4v16l9-8Zm9 0v16l9-8Z"/>',
-  check: '<path d="M9.6 18.7 3 12.200l2.6-2.6 4 3.9 8.9-8.9 2.6 2.600Z"/>', lock: '<path fill-rule="evenodd" d="M7 10V7.500a5 5 0 0 1 10 0V10h2v11H5V10Zm2.5 0h5V7.500a2.5 2.5 0 0 0-5 0Z"/>',
+  pause: '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>', play: '<path d="M6 3.5v17L20.5 12Z"/>', skip: '<path d="M4 4v16l9-8Zm9 0v16l9-8Z"/>',
+  check: '<path d="M9.6 18.7 3 12.2l2.6-2.6 4 3.9 8.9-8.9 2.6 2.6Z"/>', lock: '<path fill-rule="evenodd" d="M7 10V7.500a5 5 0 0 1 10 0V10h2v11H5V10Zm2.5 0h5V7.500a2.5 2.5 0 0 0-5 0Z"/>',
 };
 const icon = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICON[n]}</svg>`;
 
@@ -68,14 +68,16 @@ function valueChart(i, W = 340, H = 150) {
     <g class="cross" hidden><line y1="${t - 8}" y2="${H - b}"/><circle r="5"/></g></svg>`;
 }
 /** Three plans over three years. The chosen plan is solid; the others stay as thin ranges so the overlap is visible. */
+const whole = (v) => (v > 0 && v < 0.5 ? '0' : String(Math.round(v)));
 function outlookChart(o, chosen, W = 340, H = 210) {
-  const max = 12, l = 30, b = 24, t = 10, ih = H - t - b, iw = W - l, y = (v) => t + ih * (1 - v / max), gw = iw / o.years.length;
+  const max = 13, l = 30, b = 24, t = 10, ih = H - t - b, iw = W - l, y = (v) => t + ih * (1 - v / max), gw = iw / o.years.length;
   return `<svg class="chart outlook" viewBox="0 0 ${W} ${H}" role="img" aria-label="Title chance by year. ${o.plans.map((p) => `${p.name}: ${o.years.map((yr, k) => `${yr} ${p.low[k]} to ${p.high[k]} percent`).join(', ')}`).join('. ')}.">
     ${[0, 4, 8, 12].map((v) => `<line class="gr" x1="${l}" x2="${W}" y1="${xy(y(v))}" y2="${xy(y(v))}"/><text class="ax" x="${l - 6}" y="${xy(y(v) + 4.5)}" text-anchor="end">${v}%</text>`).join('')}
     ${o.years.map((yr, k) => { const cx = l + gw * k + gw / 2; const rest = o.plans.map((p, j) => [p, j]).filter(([, j]) => j !== chosen);
       const c = o.plans[chosen];
       return `${rest.map(([p], q) => { const x = cx + (q ? 30 : -30); return `<rect class="oth" x="${xy(x - 2)}" y="${xy(y(p.high[k]))}" width="4" height="${xy(y(p.low[k]) - y(p.high[k]))}"/><rect class="othm" x="${xy(x - 6)}" y="${xy(y(p.title[k]) - 1.5)}" width="12" height="3"/>`; }).join('')}
         <rect class="sel" x="${xy(cx - 11)}" y="${xy(y(c.high[k]))}" width="22" height="${xy(Math.max(3, y(c.low[k]) - y(c.high[k])))}"/><rect class="selm" x="${xy(cx - 11)}" y="${xy(y(c.title[k]) - 1.5)}" width="22" height="3"/>
+        <text class="lb" x="${xy(cx)}" y="${xy(y(c.high[k]) - 6)}" text-anchor="middle">${whole(c.low[k])} to ${whole(c.high[k])}%</text>
         <text class="ax" x="${xy(cx)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; }).join('')}
   </svg>`;
 }

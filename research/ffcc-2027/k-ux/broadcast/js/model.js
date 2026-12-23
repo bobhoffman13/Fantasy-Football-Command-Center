@@ -104,12 +104,14 @@ function lineupStory(id) {
     confidence: doubt || small <= 3 ? 'Medium' : 'High', view: 'lineup',
   };
 }
+/** Is it right to wait for a Questionable player? Compares him, his late cover and the safe early option. */
+const waitWords = (d) => (d.breakEven > 0.95 ? 'no risk in waiting, you will know before his game locks.' : d.cover ? `wait for him, unless you think he is more likely than ${oddsWords(d.breakEven)} to sit.` : `a gamble. Start him only if you are better than ${oddsWords(1 - d.breakEven)} sure he plays.${d.safe ? ` Otherwise keep ${said(d.safe.id)}.` : ''}`);
 function checkStory() {
   const who = RUN.gameday.flatMap((id) => week(LG[id]).doubts.filter((d) => !d.newsOut).map((d) => ({ ...d, league: id })));
   if (!who.length) return null;
   return { id: 'check', league: who[0].league, also: who.slice(1).map((d) => d.league), kind: 'check', title: `Check ${listOf(who.map((d) => said(d.id)))} at 11:55`, short: 'Two names to check',
     sit: 'Inactive lists for the 1:25 games come out then.', minutes: who.length, due: 715, dueText: '11:55 AM', who,
-    why: who.map((d) => (d.cover ? `${shortName(LG[d.league])}: if ${said(d.id)} is out, start ${said(d.cover.id)}. He plays in the same window.` : `${shortName(LG[d.league])}: if ${said(d.id)} is out, nobody on your bench plays late enough to replace him.`)),
+    why: who.map((d) => `${said(d.id)}: ${waitWords(d)}`),
     unknown: 'Whether either one plays. A Questionable tag says little on its own.', confidence: 'High', view: 'lineup' };
 }
 const T = FFCC.trade, giveP = T.give[0].id, getP = T.get[0].id, PICK = T.give[1];
@@ -118,8 +120,16 @@ function tradeStory(season) {
   return { id: 'trade', league: T.league, kind: 'trade', title: `Ask ${T.partner.manager} about ${full(getP)}`, short: `Offer ${T.partner.manager} a trade`, sit: `Offer ${full(giveP)} and your ${PICK.pick}.`, minutes: 5,
     due: season === 'gameday' ? 9 * 1440 : 1440, dueText: season === 'gameday' ? 'Deadline in 9 days' : 'Before the rookie draft', why: [`Your running backs rank ${g.depth.RB.rank} of ${g.of}. Your receivers rank ${g.depth.WR.rank} of ${g.of}.`, `${T.partner.manager} gains about ${T.them.points.delta} points a week now, so there is a reason to say yes.`], unknown: T.unknown[0], confidence: T.confidence, view: 'trade' };
 }
-function draftStory() {
-  return { id: 'draft', league: FFCC.draft.league, kind: 'draft', title: 'You pick next, at 1.09', short: 'Make your first-round pick', sit: 'Your running backs are thin and a Tier 2 back is still there.', minutes: 2, due: 0, dueText: 'Now', why: ['Running back is thin and tight end is weak on your roster.', 'The best back is very unlikely to last until your next pick at 2.09.'], unknown: 'Rookies vary widely. About half the picks in this range never become starters.', confidence: 'Medium', view: 'draft' };
+/** What passing on a back costs: how many good ones are left, and how many should reach the turn after next. */
+function backsLeft() {
+  const n = nextMine(pickNo() - 1), after = n && nextMine(n.pick), good = pool().filter((p) => p.pos === 'RB' && p.tier <= 4); if (!after || !good.length) return '';
+  const e = sum(good, (p) => lasts(p, pickNo(), after.pick));
+  return `${Cap(words[good.length])} good running back${good.length > 1 ? 's are' : ' is'} left. Expect ${e < 0.75 ? 'almost none' : `about ${words[Math.round(e)]}`} to last until ${after.label}.`;
+}
+function draftStory() { // live: DR is the draft room in views.js
+  const o = onClock(), n = nextMine(pickNo() - 1), away = n ? n.pick - pickNo() : 0;
+  const title = !o ? 'The Harbor draft is over' : isMine() ? `You are on the clock at ${o.label}` : !n ? 'You have no picks left' : away === 1 ? `You pick next, at ${n.label}` : `You pick in ${away}, at ${n.label}`;
+  return { id: 'draft', league: FFCC.draft.league, kind: 'draft', title, short: 'Make your rookie pick', sit: 'Running back is thin and tight end is weak on your roster.', minutes: 2, due: 0, dueText: 'Now', why: [backsLeft(), runNote()].filter(Boolean), unknown: 'Rookies vary widely. About half the picks in this range never become starters.', confidence: 'Medium', view: 'draft' };
 }
 function planStory() {
   const l = LG[FFCC.outlook.league], S = l.matchup.best.starters.map((s) => PL[s.id].age).filter(Boolean);
@@ -128,7 +138,7 @@ function planStory() {
 }
 const STORIES = {
   gameday: [...RUN.gameday.filter((id) => week(LG[id]).legal.length).map(lineupStory), checkStory(), tradeStory('gameday')].filter(Boolean),
-  offseason: [draftStory(), tradeStory('offseason'), planStory()],
+  get offseason() { return [draftStory(), tradeStory('offseason'), planStory()]; },
 };
 
 /* Players who matter in more than one of your games, given the lineups as they stand. */
@@ -174,6 +184,12 @@ function advise(pool, pick) {
   const next = nextMine(pick), u = (p) => p.value * NEED[D.needs[p.pos]];
   const later = (skip) => { if (!next) return 0; let miss = 1, e = 0; for (const p of [...pool].sort((a, b) => u(b) - u(a))) { if (p.id === skip) continue; const c = lasts(p, pick + 1, next.pick); e += u(p) * c * miss; miss *= 1 - c; if (miss < 0.01) break; } return e; };
   return [...pool].sort((a, b) => u(b) - u(a)).slice(0, 10).map((p) => ({ p, score: u(p) + later(p.id), last: next ? lasts(p, pick + 1, next.pick) : 0 })).sort((a, b) => b.score - a.score);
+}
+
+/** Before our turn there is no single answer, only a list: the best players with at least a one in ten chance to reach us. */
+function wishList(pool, now, n = 3) {
+  const next = nextMine(now - 1); if (!next) return [];
+  return pool.map((p) => ({ p, c: lasts(p, now, next.pick) })).filter((x) => x.c >= 0.1).sort((a, b) => b.p.value * NEED[D.needs[b.p.pos]] - a.p.value * NEED[D.needs[a.p.pos]]).slice(0, n);
 }
 
 /* Player pages. The sample headlines contradict the sample games, so the read is computed. */

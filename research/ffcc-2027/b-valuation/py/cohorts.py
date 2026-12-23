@@ -37,16 +37,16 @@ def production_history():
     s = season_table(2015, LAST_FULL, f.HALF_TEP); return s.set_index(['gsis_id', 'season'])[['ppg', 'gp', 'pts', 'pos']]
 
 
-def build(series='page'):
+def build(series='page', last=LAST_FULL, extra=()):
     """One row per (cohort, player on the consensus list): market values, age, history features, targets by year ahead.
     series 'page': raw Superflex page, one method throughout (starts Oct 2020, so August 2020 falls back to the DynastyProcess formula and is
     marked modelled=True). series 'dp': values-players.csv as published, whose 2QB method changed in May 2021. 1QB values are the same in both."""
     v = f.dp_values(); v = add_pid(v[(v.player != 'Player Name') & v.pos.isin(POS)]); days = pd.Series(sorted(v.commit_date.unique()))
-    hist = production_history(); Y = realised(); pr = preseason_ranks(asof={s: d for n, d, s in decision_dates() if n.startswith('pre')}).set_index(['season', 'gsis_id']).prank; rows = []
+    hist = production_history(); Y = realised(); pr = preseason_ranks(asof={s: d for n, d, s in list(decision_dates()) + list(extra) if n.startswith('pre')}).set_index(['season', 'gsis_id']).prank; rows = []
     near = lambda d: (lambda c: c.iloc[(c - d).abs().argmin()] if len(c) and (c - d).abs().min() <= pd.Timedelta(days=21) else None)(days)
     file = lambda d, col: v[v.commit_date == d].sort_values(col, ascending=False).drop_duplicates('pid').set_index('pid')[col]
     sf = lambda d: (lambda q: q.set_index('pid').value if q is not None else None)(sf_asof(d)) if series == 'page' else file(d, 'value_2qb')
-    for name, d, s in decision_dates():
+    for name, d, s in list(decision_dates()) + list(extra):
         a = v[v.commit_date == d].sort_values('value_2qb', ascending=False).drop_duplicates('pid'); price = sf(d); modelled = price is None or (series == 'dp' and d < pd.Timestamp('2021-05-12'))
         if price is None: price = file(d, 'value_2qb')
         info0 = a.set_index('pid')[['player', 'pos', 'draft_year', 'age']]
@@ -63,7 +63,7 @@ def build(series='page'):
             for h in range(1, 6):
                 yr = s + h - 1
                 for c in ('started', 'bestball', 'seasonfloor', 'waiverlevel'):
-                    t = Y[fm][c].reindex(pd.MultiIndex.from_arrays([x.gsis_id, np.full(len(x), yr)])).fillna(0).to_numpy(); x[f'y_{fm}_{c}_{h}'] = t if yr <= LAST_FULL else np.nan
+                    t = Y[fm][c].reindex(pd.MultiIndex.from_arrays([x.gsis_id, np.full(len(x), yr)])).fillna(0).to_numpy(); x[f'y_{fm}_{c}_{h}'] = t if yr <= last else np.nan
         for m in (12, 24):
             t = d + pd.DateOffset(months=m); e = near(t); x[f'v{m}_sf'] = np.nan; x[f'v{m}_oneqb'] = np.nan
             if e is not None:

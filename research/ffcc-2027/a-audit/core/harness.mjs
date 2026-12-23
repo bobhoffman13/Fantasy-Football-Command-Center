@@ -96,9 +96,10 @@ let worldNo = 0;
 export async function setWorld({
   league = {}, isDynasty = true, setLeagueType = true, rosters, players, rankings = null, profileType = 'dynasty',
   weekly = null, weeklyWeek = 10, assignWeeklyExplicitly = false, market = null, trend = {}, nfl = {}, drafts = null, draft = null,
-  picks = [], draftTraded = [], leagueTraded = [], matchups = {}, settings = {},
+  picks = [], draftTraded = [], leagueTraded = [], matchups = {}, settings = {}, extraRoutes = [],
 }) {
   worldNo++;
+  while (body.firstChild) body.removeChild(body.firstChild); // the previous test's screen must not react to this one
   advance(25 * 3600e3); // expire every cache in the app
   const store = await app('store.js');
   const { clearLookupCache } = await app('lib/players.js');
@@ -121,6 +122,7 @@ export async function setWorld({
   const users = R.map((r, i) => ({ user_id: r.owner_id, display_name: `Manager ${i + 1}`, metadata: {} }));
   const state = { season: '2027', season_type: 'regular', display_week: 10, week: 10, ...nfl };
   routes = [
+    ...extraRoutes,
     [/\/state\/nfl$/, state],
     [/\/players\/nfl$/, players],
     [/\/league\/(\d+)\/rosters$/, () => R],
@@ -155,7 +157,7 @@ export async function renderView(path, sub) {
   const view = await app(`views/${path}.js`);
   const host = new FakeElement('main');
   host.className = 'app-content';
-  body.childNodes = [];
+  while (body.firstChild) body.removeChild(body.firstChild); // really detach the previous screen
   body.appendChild(host);
   const cleanup = view.render(host, sub);
   await settle(host);
@@ -167,6 +169,22 @@ export async function settle(host) {
     if (i > 3 && !host.querySelector('.loading')) return;
   }
   throw new Error('view never finished loading');
+}
+
+// Start the whole app (js/main.js) the way a page load does; module state like the store survives, as saved settings would.
+let boots = 0;
+globalThis.addEventListener ||= () => {};
+export async function bootApp() {
+  advance(3600e3);
+  while (body.firstChild) body.removeChild(body.firstChild);
+  const root = new FakeElement('div');
+  body.appendChild(root);
+  document.getElementById = (id) => (id === 'app' ? root : null);
+  location.hash = '#/home';
+  await import(`${APP}main.js?boot=${++boots}`);
+  for (let i = 0; i < 60; i++) await new Promise((r) => realSetTimeout(r, 3)); // boot() and the new-season check are not awaitable
+  await settle(root);
+  return root;
 }
 
 // Home: open the league card and return the action plan exactly as displayed.
@@ -191,3 +209,27 @@ export const person = (id, name, pos, extra = {}) => ({
   position: pos, fantasy_positions: [pos], team: 'KC', active: true, status: 'Active', injury_status: null, age: 26, years_exp: 4,
   depth_chart_order: 1, depth_chart_position: pos, ...extra,
 });
+
+// A plain 12-team league: QB RB2 WR2 TE FLEX + 3 bench, everyone healthy, every lineup already optimal.
+// Rank order = value order. add() puts one more player in the universe (not on a roster) and returns his id.
+// Roster index: 0 QB1, 1 RB1, 2 WR1, 3 RB2, 4 WR2, 5 TE1, 6 RB3 (FLEX), 7 WR3 (bench), 8 QB2 (bench), 9 WR4 (bench).
+export function leagueWorld({ teams = 12, lv = true } = {}) {
+  const players = {}, rankings = [], rosters = [];
+  let i = 0;
+  const add = (pos, { rank = null, lifetimeValue, ranked = true, ...extra } = {}) => {
+    const id = String(1000 + i), name = personName(i);
+    players[id] = person(id, name, pos, extra);
+    if (ranked) rankings.push({ rank: rank ?? i + 1, name, pos, team: 'KC', score: null, lifetimeValue: lifetimeValue !== undefined ? lifetimeValue : lv ? Math.round(9000 * Math.exp(-i / 60)) : null, lifetimeValueChange: null });
+    i++;
+    return id;
+  };
+  for (let t = 0; t < teams; t++) rosters.push({ players: [], starters: [], wins: 5, losses: 4, fpts: 1000 - t });
+  for (const pos of ['QB', 'RB', 'WR', 'RB', 'WR', 'TE', 'RB', 'WR', 'QB', 'WR']) for (const r of rosters) r.players.push(add(pos));
+  for (const r of rosters) { const p = r.players; r.starters = [p[0], p[1], p[3], p[2], p[4], p[5], p[6]]; }
+  const w = { players, rankings, rosters, add, me: rosters[0], nameOf: (id) => players[id].full_name };
+  w.unrank = (id) => { w.rankings.splice(w.rankings.findIndex((r) => r.name === players[id].full_name), 1); };
+  // This week's half-PPR projections in the same order as the ranks; { playerId: proj | null } overrides (null = not in the file).
+  w.weeklyFile = (over = {}) => Object.values(players).map((p, k) => ({ name: p.full_name, pos: p.position, team: 'KC', rec: null, opponent: 'DEN', proj: p.player_id in over ? over[p.player_id] : Math.round((22 - k * 0.12) * 10) / 10 })).filter((r) => r.proj != null);
+  return w;
+}
+export const NO_MOVES = /No clear moves right now\. That usually means your lineup is optimal/;

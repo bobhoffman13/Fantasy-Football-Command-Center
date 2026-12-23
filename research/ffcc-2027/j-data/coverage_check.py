@@ -86,6 +86,9 @@ OUT['games'] = {
     'unplayed_2026_with_line_by_week': {int(w): f'{int(x.spread_line.notna().sum())}/{len(x)}' for w, x in todo.groupby('week')},
     'line_columns_with_history': 0,
 }
+reg = g[(g.season == 2026) & (g.game_type == 'REG')]
+bye = {t: [w for w in range(1, 19) if t not in set(reg[reg.week == w].home_team) | set(reg[reg.week == w].away_team)] for t in set(reg.home_team)}
+OUT['games']['teams_with_exactly_one_bye_2026'] = f'{sum(len(b) == 1 for b in bye.values())}/{len(bye)}'
 
 # 5. Participation, FTN charting, Next Gen Stats -----------------------------------------------------------
 p = {}
@@ -120,6 +123,15 @@ c = c[c.pos.isin(SKILL)]
 OUT['combine_skill_players'] = {int(y): {'n': len(x), 'forty': r(x.forty.notna().mean(), 2), 'cone': r(x.cone.notna().mean(), 2), 'shuttle': r(x.shuttle.notna().mean(), 2)}
                                 for y, x in c[c.season.isin([2015, 2019, 2023, 2024, 2025, 2026])].groupby('season')}
 
+dpk = pd.read_parquet(f'{DATA}/nflverse/draft_picks.parquet', columns=['season']); hc = pd.read_parquet(f'{DATA}/nflverse/historical_contracts.parquet', columns=['otc_id'])
+OUT['draft_picks'] = {'rows': len(dpk), 'seasons': [int(dpk.season.min()), int(dpk.season.max())]}; OUT['contracts'] = {'rows': len(hc)}
+f = get('https://raw.githubusercontent.com/array-carpenter/nfl-draft-data/master/data/combine_pro_day.csv', 'combine_pro_day.csv')
+if f:
+    q = pd.read_csv(f, low_memory=False); q = q[q.POS_GP.isin(SKILL) & (q.Year == 2026)]
+    OUT['combine_plus_pro_day_2026'] = {'n': len(q), 'forty': r(q['40 Yard'].notna().mean(), 2), 'cone': r(q['3Cone'].notna().mean(), 2), 'shuttle': r(q['Shuttle'].notna().mean(), 2)}
+e = {y: pd.read_parquet(f'{DATA}/ffo/ep_weekly_{y}.parquet', columns=['week', 'player_id']) for y in (2006, 2026)}
+OUT['ffopportunity'] = {'first_season': 2006, 'rows_2006': len(e[2006]), 'last_week_2026': int(pd.to_numeric(e[2026].week).max()), 'rows_without_player_2026': r(e[2026].player_id.isna().mean())}
+
 # 7. DynastyProcess / FantasyPros archive -----------------------------------------------------------------
 import duckdb
 con = duckdb.connect(); con.execute('PRAGMA threads=1')
@@ -136,7 +148,10 @@ for x in cal.itertuples(index=False):
 v = pd.read_parquet(f'{DATA}/dp/values_players_history.parquet', columns=['commit_date'])
 u = pd.to_datetime(v.commit_date).drop_duplicates().sort_values().reset_index(drop=True); gap = u.diff().dt.days
 now = pd.read_csv(f'{DATA}/dp/values-players.csv', dtype={'fp_id': str})
-ids = pd.read_csv(f'{DATA}/dp/db_playerids.csv', dtype=str, low_memory=False).dropna(subset=['fantasypros_id']).drop_duplicates('fantasypros_id').set_index('fantasypros_id')
+allids = pd.read_csv(f'{DATA}/dp/db_playerids.csv', dtype=str, low_memory=False)
+rec = allids[allids.position.isin(SKILL) & (pd.to_numeric(allids.draft_year, errors='coerce') >= 2018)]
+OUT['player_id_map'] = {'rows': len(allids), 'skill_players_entering_since_2018': len(rec), 'share_filled': {c: r(rec[c].notna().mean()) for c in ('sleeper_id', 'gsis_id', 'espn_id', 'pfr_id', 'fantasypros_id', 'cfbref_id', 'ktc_id')}}
+ids = allids.dropna(subset=['fantasypros_id']).drop_duplicates('fantasypros_id').set_index('fantasypros_id')
 x = now[(now.value_2qb > 0) & now.ecr_2qb.notna()]
 slope, icpt = np.polyfit(x.ecr_2qb, np.log(x.value_2qb), 1)
 top = now.sort_values('value_2qb', ascending=False).head(300)
@@ -181,10 +196,11 @@ S = {k: dict(zip(zip(x.team, x.pos_abb, x.gsis_id), x.pos_rank.astype(int))) for
 ch = []
 for a, b in zip(sorted(S), sorted(S)[1:]):
     A, B = S[a], S[b]
-    ch.append({'moved': sum(1 for q, v in B.items() if q in A and v != A[q]), 'new_first_string': sum(1 for q, v in B.items() if v == 1 and A.get(q, 99) > 1), 'players': len(B)})
+    starts = lambda q, v: v <= (3 if q[1] == 'WR' else 1)                    # QB1, RB1, TE1, top-3 WR
+    ch.append({'moved': sum(1 for q, v in B.items() if q in A and v != A[q]), 'new_starter': sum(1 for q, v in B.items() if starts(q, v) and not starts(q, A.get(q, 99))), 'players': len(B)})
 ch = pd.DataFrame(ch)
 OUT['own_wire_depth_chart_changes_2026_season'] = {'days': len(ch), 'players_listed_per_day': int(ch.players.median()), 'median_players_moving_per_day': float(ch.moved.median()),
-                                                  'median_new_first_string_per_day': float(ch.new_first_string.median()), 'mean_new_first_string_per_day': r(ch.new_first_string.mean(), 2)}
+                                                  'median_new_starters_per_day': float(ch.new_starter.median()), 'mean_new_starters_per_day': r(ch.new_starter.mean(), 2)}
 
 # 10. Freshness stamps published with each nflverse release -------------------------------------------------
 if '--fetch' in sys.argv:

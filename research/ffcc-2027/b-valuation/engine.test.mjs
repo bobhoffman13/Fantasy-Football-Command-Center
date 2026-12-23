@@ -34,3 +34,8 @@ for (const key of Object.keys(PRESETS)) test(`${key}: legal rosters, no-op trade
   const v = e.evaluate(top(t2, 0), 1); assert.ok(v.utility.lineupPerWeek > 0 && v.market.value > 0 && v.production.points > 0); assert.equal(v.total, undefined);
   assert.ok(startingSlots(L.league).length > 0);
 });
+
+test('exported line-up inputs reproduce the engine: entry, wire, playable', () => {
+  const L = makeLeague('dynastySfTep', { seed: 2 }), e = engineFor(L, { sims: 50 }), ids = e.playable(3), list = ids.map(e.entry).concat(e.wire).sort((a, b) => b.v - a.v);
+  near(e.model.moments(list).mean, Math.max(...e.weekly(ids).mean), 1e-9); assert.equal(e.playable(3).some((id) => L.teams[2].taxi.includes(id)), false);
+});

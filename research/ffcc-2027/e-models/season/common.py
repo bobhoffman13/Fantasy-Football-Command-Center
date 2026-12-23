@@ -260,13 +260,13 @@ class TwoWay:
     All statistics here are functions of such sums, so 2000 draws cost one matrix product instead of 2000 passes."""
 
     def __init__(self, season, player, n=2000, seed=11):
-        s, self.s = np.unique(np.asarray(season), return_inverse=True)
-        p, self.p = np.unique(np.asarray(player), return_inverse=True)
+        s, self.si = np.unique(np.asarray(season), return_inverse=True)
+        p, self.pi = np.unique(np.asarray(player), return_inverse=True)
         rng = np.random.default_rng(seed)
         self.n, self.ns, self.np_ = n, len(s), len(p)
         self.ws = np.vstack([np.ones(len(s)), rng.multinomial(len(s), np.full(len(s), 1 / len(s)), size=n)]).astype(float)
         self.wp = np.vstack([np.ones(len(p)), rng.multinomial(len(p), np.full(len(p), 1 / len(p)), size=n)]).astype(float)
-        self.cell = self.s * len(p) + self.p
+        self.cell = self.si * len(p) + self.pi
 
     def S(self, x):
         x = np.broadcast_to(np.asarray(x, float), self.cell.shape)

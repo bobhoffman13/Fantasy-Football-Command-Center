@@ -1,0 +1,1141 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "nflverse results, schedules and closing lines; FantasyPros consensus via the DynastyProcess archive. Aggregates only.",
+  "interval": "95% t interval over seasons (mean of season means) or delete-one-season jackknife (pooled ratios)",
+  "through": "2026 week 15",
+  "caveats": [
+   "Closing lines are later than waiver time; streamNoisyLine adds 1.5 points of noise to each implied total.",
+   "Expert snapshots for defences are from Thursday night, after most waivers.",
+   "Six or seven seasons."
+  ]
+ },
+ "defences": {
+  "n": 14222,
+  "averagePoints": 3.7874,
+  "sd": 5.5262,
+  "pointsPerImpliedPoint": {
+   "mean": -0.3485,
+   "lo": -0.3896,
+   "hi": -0.3075,
+   "seasons": 28,
+   "seasonsPositive": 0
+  },
+  "withOwnForm": {
+   "opp_implied": {
+    "mean": -0.3487,
+    "lo": -0.392,
+    "hi": -0.3054,
+    "seasons": 28,
+    "seasonsPositive": 0
+   },
+   "own": {
+    "mean": 0.0108,
+    "lo": -0.0353,
+    "hi": 0.0569,
+    "seasons": 28,
+    "seasonsPositive": 13
+   }
+  },
+  "pointsPerWeek": {
+   "stream1": {
+    "mean": 8.5373,
+    "lo": 7.6392,
+    "hi": 9.4353,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "stream2": {
+    "mean": 7.9087,
+    "lo": 6.6582,
+    "hi": 9.1591,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "stream3": {
+    "mean": 7.8504,
+    "lo": 6.8059,
+    "hi": 8.895,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "stream4": {
+    "mean": 7.4471,
+    "lo": 6.5605,
+    "hi": 8.3337,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "stream6": {
+    "mean": 6.5922,
+    "lo": 4.8879,
+    "hi": 8.2964,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "streamNoisyLine": {
+    "mean": 8.6123,
+    "lo": 7.2539,
+    "hi": 9.9707,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "randomFree": {
+    "mean": 5.8475,
+    "lo": 5.4196,
+    "hi": 6.2754,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "streamByForm": {
+    "mean": 6.8929,
+    "lo": 5.4444,
+    "hi": 8.3413,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "hold1to3": {
+    "mean": 7.1178,
+    "lo": 6.1526,
+    "hi": 8.083,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "hold1to12": {
+    "mean": 7.2015,
+    "lo": 6.7136,
+    "hi": 7.6894,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "hold8to12": {
+    "mean": 7.2552,
+    "lo": 6.4294,
+    "hi": 8.0811,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "streamExperts": {
+    "mean": 8.6651,
+    "lo": 7.6693,
+    "hi": 9.661,
+    "seasons": 7,
+    "seasonsPositive": 7
+   }
+  },
+  "streamMinusHold": {
+   "stream1 minus hold1to12": {
+    "mean": 1.3357,
+    "lo": 0.3894,
+    "hi": 2.282,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "stream1 minus hold1to3": {
+    "mean": 1.4194,
+    "lo": 0.2189,
+    "hi": 2.6199,
+    "seasons": 7,
+    "seasonsPositive": 6
+   },
+   "stream1 minus hold8to12": {
+    "mean": 1.282,
+    "lo": -0.1428,
+    "hi": 2.7069,
+    "seasons": 7,
+    "seasonsPositive": 5
+   },
+   "stream2 minus hold1to12": {
+    "mean": 0.7071,
+    "lo": -0.5841,
+    "hi": 1.9984,
+    "seasons": 7,
+    "seasonsPositive": 5
+   },
+   "stream3 minus hold1to12": {
+    "mean": 0.6489,
+    "lo": -0.7375,
+    "hi": 2.0353,
+    "seasons": 7,
+    "seasonsPositive": 4
+   },
+   "stream4 minus hold1to12": {
+    "mean": 0.2455,
+    "lo": -1.0644,
+    "hi": 1.5554,
+    "seasons": 7,
+    "seasonsPositive": 4
+   },
+   "stream6 minus hold1to12": {
+    "mean": -0.6094,
+    "lo": -2.0325,
+    "hi": 0.8137,
+    "seasons": 7,
+    "seasonsPositive": 2
+   },
+   "streamNoisyLine minus hold1to12": {
+    "mean": 1.4108,
+    "lo": 0.1419,
+    "hi": 2.6797,
+    "seasons": 7,
+    "seasonsPositive": 6
+   },
+   "streamExperts minus hold1to12": {
+    "mean": 1.4835,
+    "lo": 0.4446,
+    "hi": 2.5225,
+    "seasons": 7,
+    "seasonsPositive": 7
+   },
+   "stream1 minus streamExperts": {
+    "mean": 0.107,
+    "lo": -0.546,
+    "hi": 0.76,
+    "seasons": 7,
+    "seasonsPositive": 4
+   },
+   "streamByForm minus hold1to12": {
+    "mean": -0.3027,
+    "lo": -1.97,
+    "hi": 1.3645,
+    "seasons": 7,
+    "seasonsPositive": 3
+   },
+   "randomFree minus hold1to12": {
+    "mean": -1.3541,
+    "lo": -1.7441,
+    "hi": -0.964,
+    "seasons": 7,
+    "seasonsPositive": 0
+   }
+  },
+  "weeks": 117,
+  "firstHalfToSecondHalfCorrelation": {
+   "mean": 0.2865,
+   "lo": 0.2318,
+   "hi": 0.3411,
+   "seasons": 28,
+   "seasonsPositive": 27
+  },
+  "preseasonRankToSeasonAverageSpearman": {
+   "mean": 0.3652,
+   "lo": 0.2844,
+   "hi": 0.446,
+   "seasons": 7,
+   "seasonsPositive": 7
+  }
+ },
+ "quarterbacksAndTightEnds": {
+  "QB": {
+   "weeks": 108,
+   "pointsPerWeek": {
+    "stream, 12 taken": {
+     "mean": 18.7626,
+     "lo": 16.768,
+     "hi": 20.7572,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "stream, 15 taken": {
+     "mean": 17.5579,
+     "lo": 15.3743,
+     "hi": 19.7415,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "stream, 20 taken": {
+     "mean": 15.8382,
+     "lo": 14.3737,
+     "hi": 17.3026,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "stream, 28 taken": {
+     "mean": 14.2954,
+     "lo": 12.4917,
+     "hi": 16.0991,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "stream claimed on Wednesday, 12 taken": {
+     "mean": 18.0843,
+     "lo": 15.6418,
+     "hi": 20.5269,
+     "seasons": 6,
+     "seasonsPositive": 6
+    },
+    "stream claimed on Wednesday, 15 taken": {
+     "mean": 18.2046,
+     "lo": 15.5725,
+     "hi": 20.8368,
+     "seasons": 6,
+     "seasonsPositive": 6
+    },
+    "stream claimed on Wednesday, 20 taken": {
+     "mean": 16.113,
+     "lo": 15.0174,
+     "hi": 17.2087,
+     "seasons": 6,
+     "seasonsPositive": 6
+    },
+    "stream claimed on Wednesday, 28 taken": {
+     "mean": 13.6909,
+     "lo": 10.4029,
+     "hi": 16.979,
+     "seasons": 6,
+     "seasonsPositive": 6
+    },
+    "hold drafted 1-3": {
+     "mean": 21.2322,
+     "lo": 20.1666,
+     "hi": 22.2978,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "hold drafted 4-6": {
+     "mean": 19.9241,
+     "lo": 18.1108,
+     "hi": 21.7374,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "hold drafted 7-10": {
+     "mean": 18.584,
+     "lo": 17.5388,
+     "hi": 19.6292,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "hold drafted 11-15": {
+     "mean": 17.92,
+     "lo": 16.5503,
+     "hi": 19.2896,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "hold drafted 16-20": {
+     "mean": 16.6518,
+     "lo": 15.7902,
+     "hi": 17.5134,
+     "seasons": 7,
+     "seasonsPositive": 7
+    }
+   },
+   "streamMinusHold": {
+    "stream (12 taken) minus hold drafted 1-3": {
+     "mean": -2.4696,
+     "lo": -4.922,
+     "hi": -0.0172,
+     "seasons": 7,
+     "seasonsPositive": 1
+    },
+    "stream (12 taken) minus hold drafted 4-6": {
+     "mean": -1.1615,
+     "lo": -4.1465,
+     "hi": 1.8234,
+     "seasons": 7,
+     "seasonsPositive": 2
+    },
+    "stream (12 taken) minus hold drafted 7-10": {
+     "mean": 0.1786,
+     "lo": -2.1557,
+     "hi": 2.5129,
+     "seasons": 7,
+     "seasonsPositive": 5
+    },
+    "stream (12 taken) minus hold drafted 11-15": {
+     "mean": 0.8426,
+     "lo": -0.5483,
+     "hi": 2.2336,
+     "seasons": 7,
+     "seasonsPositive": 4
+    },
+    "stream (12 taken) minus hold drafted 16-20": {
+     "mean": 2.1108,
+     "lo": 0.0471,
+     "hi": 4.1745,
+     "seasons": 7,
+     "seasonsPositive": 6
+    },
+    "stream (15 taken) minus hold drafted 1-3": {
+     "mean": -3.6743,
+     "lo": -5.786,
+     "hi": -1.5626,
+     "seasons": 7,
+     "seasonsPositive": 1
+    },
+    "stream (15 taken) minus hold drafted 4-6": {
+     "mean": -2.3662,
+     "lo": -4.9489,
+     "hi": 0.2165,
+     "seasons": 7,
+     "seasonsPositive": 1
+    },
+    "stream (15 taken) minus hold drafted 7-10": {
+     "mean": -1.0261,
+     "lo": -3.2594,
+     "hi": 1.2073,
+     "seasons": 7,
+     "seasonsPositive": 3
+    },
+    "stream (15 taken) minus hold drafted 11-15": {
+     "mean": -0.362,
+     "lo": -1.7441,
+     "hi": 1.0201,
+     "seasons": 7,
+     "seasonsPositive": 2
+    },
+    "stream (15 taken) minus hold drafted 16-20": {
+     "mean": 0.9061,
+     "lo": -1.2253,
+     "hi": 3.0375,
+     "seasons": 7,
+     "seasonsPositive": 4
+    },
+    "stream (20 taken) minus hold drafted 1-3": {
+     "mean": -5.394,
+     "lo": -7.0166,
+     "hi": -3.7713,
+     "seasons": 7,
+     "seasonsPositive": 0
+    },
+    "stream (20 taken) minus hold drafted 4-6": {
+     "mean": -4.0859,
+     "lo": -6.9752,
+     "hi": -1.1966,
+     "seasons": 7,
+     "seasonsPositive": 0
+    },
+    "stream (20 taken) minus hold drafted 7-10": {
+     "mean": -2.7458,
+     "lo": -5.0618,
+     "hi": -0.4298,
+     "seasons": 7,
+     "seasonsPositive": 1
+    },
+    "stream (20 taken) minus hold drafted 11-15": {
+     "mean": -2.0818,
+     "lo": -4.2295,
+     "hi": 0.0659,
+     "seasons": 7,
+     "seasonsPositive": 2
+    },
+    "stream (20 taken) minus hold drafted 16-20": {
+     "mean": -0.8136,
+     "lo": -2.9826,
+     "hi": 1.3554,
+     "seasons": 7,
+     "seasonsPositive": 3
+    },
+    "stream (28 taken) minus hold drafted 1-3": {
+     "mean": -6.9368,
+     "lo": -9.1369,
+     "hi": -4.7367,
+     "seasons": 7,
+     "seasonsPositive": 0
+    },
+    "stream (28 taken) minus hold drafted 4-6": {
+     "mean": -5.6287,
+     "lo": -8.4799,
+     "hi": -2.7775,
+     "seasons": 7,
+     "seasonsPositive": 0
+    },
+    "stream (28 taken) minus hold drafted 7-10": {
+     "mean": -4.2886,
+     "lo": -5.4129,
+     "hi": -3.1643,
+     "seasons": 7,
+     "seasonsPositive": 0
+    },
+    "stream (28 taken) minus hold drafted 11-15": {
+     "mean": -3.6246,
+     "lo": -4.9402,
+     "hi": -2.3089,
+     "seasons": 7,
+     "seasonsPositive": 0
+    },
+    "stream (28 taken) minus hold drafted 16-20": {
+     "mean": -2.3564,
+     "lo": -4.3116,
+     "hi": -0.4012,
+     "seasons": 7,
+     "seasonsPositive": 2
+    }
+   },
+   "bySeasonStream15MinusLate": {
+    "2020": -0.2648,
+    "2021": -0.6722,
+    "2022": 0.544,
+    "2023": -0.182,
+    "2024": -0.043,
+    "2025": 1.4532,
+    "2026": -3.3693
+   },
+   "similarCost": "drafted 11-15"
+  },
+  "TE": {
+   "weeks": 108,
+   "pointsPerWeek": {
+    "stream, 12 taken": {
+     "mean": 7.7527,
+     "lo": 6.5711,
+     "hi": 8.9344,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "stream, 15 taken": {
+     "mean": 6.5888,
+     "lo": 5.8478,
+     "hi": 7.3298,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "stream, 20 taken": {
+     "mean": 6.2514,
+     "lo": 4.4428,
+     "hi": 8.06,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "stream claimed on Wednesday, 12 taken": {
+     "mean": 7.4562,
+     "lo": 5.9045,
+     "hi": 9.0078,
+     "seasons": 6,
+     "seasonsPositive": 6
+    },
+    "stream claimed on Wednesday, 15 taken": {
+     "mean": 6.5694,
+     "lo": 5.5884,
+     "hi": 7.5505,
+     "seasons": 6,
+     "seasonsPositive": 6
+    },
+    "stream claimed on Wednesday, 20 taken": {
+     "mean": 6.1932,
+     "lo": 4.4326,
+     "hi": 7.9537,
+     "seasons": 6,
+     "seasonsPositive": 6
+    },
+    "hold drafted 1-3": {
+     "mean": 10.8805,
+     "lo": 10.4163,
+     "hi": 11.3448,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "hold drafted 4-6": {
+     "mean": 8.4507,
+     "lo": 7.5784,
+     "hi": 9.323,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "hold drafted 7-10": {
+     "mean": 7.8928,
+     "lo": 7.1578,
+     "hi": 8.6278,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "hold drafted 10-14": {
+     "mean": 7.5997,
+     "lo": 6.6725,
+     "hi": 8.527,
+     "seasons": 7,
+     "seasonsPositive": 7
+    },
+    "hold drafted 16-20": {
+     "mean": 6.5446,
+     "lo": 6.1378,
+     "hi": 6.9515,
+     "seasons": 7,
+     "seasonsPositive": 7
+    }
+   },
+   "streamMinusHold": {
+    "stream (12 taken) minus hold drafted 1-3": {
+     "mean": -3.1278,
+     "lo": -4.3658,
+     "hi": -1.8898,
+     "seasons": 7,
+     "seasonsPositive": 0
+    },
+    "stream (12 taken) minus hold drafted 4-6": {
+     "mean": -0.698,
+     "lo": -1.7821,
+     "hi": 0.3861,
+     "seasons": 7,
+     "seasonsPositive": 1
+    },
+    "stream (12 taken) minus hold drafted 7-10": {
+     "mean": -0.14,
+     "lo": -1.5715,
+     "hi": 1.2915,
+     "seasons": 7,
+     "seasonsPositive": 3
+    },
+    "stream (12 taken) minus hold drafted 10-14": {
+     "mean": 0.153,
+     "lo": -1.1668,
+     "hi": 1.4728,
+     "seasons": 7,
+     "seasonsPositive": 3
+    },
+    "stream (12 taken) minus hold drafted 16-20": {
+     "mean": 1.2081,
+     "lo": 0.1246,
+     "hi": 2.2916,
+     "seasons": 7,
+     "seasonsPositive": 6
+    },
+    "stream (15 taken) minus hold drafted 1-3": {
+     "mean": -4.2918,
+     "lo": -5.0432,
+     "hi": -3.5403,
+     "seasons": 7,
+     "seasonsPositive": 0
+    },
+    "stream (15 taken) minus hold drafted 4-6": {
+     "mean": -1.8619,
+     "lo": -2.5986,
+     "hi": -1.1252,
+     "seasons": 7,
+     "seasonsPositive": 0
+    },
+    "stream (15 taken) minus hold drafted 7-10": {
+     "mean": -1.304,
+     "lo": -2.3036,
+     "hi": -0.3044,
+     "seasons": 7,
+     "seasonsPositive": 1
+    },
+    "stream (15 taken) minus hold drafted 10-14": {
+     "mean": -1.0109,
+     "lo": -2.2184,
+     "hi": 0.1965,
+     "seasons": 7,
+     "seasonsPositive": 1
+    },
+    "stream (15 taken) minus hold drafted 16-20": {
+     "mean": 0.0442,
+     "lo": -0.831,
+     "hi": 0.9193,
+     "seasons": 7,
+     "seasonsPositive": 4
+    },
+    "stream (20 taken) minus hold drafted 1-3": {
+     "mean": -4.6292,
+     "lo": -6.8129,
+     "hi": -2.4454,
+     "seasons": 7,
+     "seasonsPositive": 0
+    },
+    "stream (20 taken) minus hold drafted 4-6": {
+     "mean": -2.1993,
+     "lo": -4.317,
+     "hi": -0.0816,
+     "seasons": 7,
+     "seasonsPositive": 0
+    },
+    "stream (20 taken) minus hold drafted 7-10": {
+     "mean": -1.6414,
+     "lo": -3.606,
+     "hi": 0.3233,
+     "seasons": 7,
+     "seasonsPositive": 1
+    },
+    "stream (20 taken) minus hold drafted 10-14": {
+     "mean": -1.3483,
+     "lo": -3.5248,
+     "hi": 0.8281,
+     "seasons": 7,
+     "seasonsPositive": 2
+    },
+    "stream (20 taken) minus hold drafted 16-20": {
+     "mean": -0.2932,
+     "lo": -1.923,
+     "hi": 1.3366,
+     "seasons": 7,
+     "seasonsPositive": 3
+    }
+   },
+   "bySeasonStream15MinusLate": {
+    "2020": -0.842,
+    "2021": 0.9812,
+    "2022": -0.6532,
+    "2023": -0.5988,
+    "2024": -0.5763,
+    "2025": -2.8929,
+    "2026": -2.4947
+   },
+   "similarCost": "drafted 10-14"
+  }
+ },
+ "strengthOfSchedule": {
+  "_note": "Weeks 15 to 17 (15 and 16 before 2021). A \"defence\" is every opponent. Measured through week 10 only.",
+  "persistence": {
+   "weeks 15-17": {
+    "QB": {
+     "corrRawPointsAllowed": {
+      "mean": 0.0934,
+      "lo": 0.0392,
+      "hi": 0.1477,
+      "seasons": 13,
+      "seasonsPositive": 11
+     },
+     "corrAdjustedPointsAllowed": {
+      "mean": 0.1251,
+      "lo": 0.0317,
+      "hi": 0.2184,
+      "seasons": 13,
+      "seasonsPositive": 10
+     },
+     "shareOfEdgeThatPersists": {
+      "mean": 0.2655,
+      "lo": 0.049,
+      "hi": 0.482,
+      "seasons": 13,
+      "seasonsPositive": 10
+     },
+     "n": 414,
+     "spreadOfAdjusted": 3.0546
+    },
+    "RB": {
+     "corrRawPointsAllowed": {
+      "mean": 0.1467,
+      "lo": 0.0184,
+      "hi": 0.275,
+      "seasons": 13,
+      "seasonsPositive": 10
+     },
+     "corrAdjustedPointsAllowed": {
+      "mean": 0.0821,
+      "lo": -0.0618,
+      "hi": 0.226,
+      "seasons": 13,
+      "seasonsPositive": 9
+     },
+     "shareOfEdgeThatPersists": {
+      "mean": 0.1485,
+      "lo": -0.1025,
+      "hi": 0.3994,
+      "seasons": 13,
+      "seasonsPositive": 9
+     },
+     "n": 416,
+     "spreadOfAdjusted": 4.0261
+    },
+    "WR": {
+     "corrRawPointsAllowed": {
+      "mean": 0.1478,
+      "lo": 0.0541,
+      "hi": 0.2415,
+      "seasons": 13,
+      "seasonsPositive": 9
+     },
+     "corrAdjustedPointsAllowed": {
+      "mean": 0.1172,
+      "lo": 0.0229,
+      "hi": 0.2115,
+      "seasons": 13,
+      "seasonsPositive": 10
+     },
+     "shareOfEdgeThatPersists": {
+      "mean": 0.1857,
+      "lo": 0.0446,
+      "hi": 0.3269,
+      "seasons": 13,
+      "seasonsPositive": 10
+     },
+     "n": 416,
+     "spreadOfAdjusted": 4.4595
+    },
+    "TE": {
+     "corrRawPointsAllowed": {
+      "mean": 0.0695,
+      "lo": -0.0628,
+      "hi": 0.2018,
+      "seasons": 13,
+      "seasonsPositive": 8
+     },
+     "corrAdjustedPointsAllowed": {
+      "mean": 0.0646,
+      "lo": -0.0701,
+      "hi": 0.1992,
+      "seasons": 13,
+      "seasonsPositive": 8
+     },
+     "shareOfEdgeThatPersists": {
+      "mean": 0.0684,
+      "lo": -0.1272,
+      "hi": 0.2639,
+      "seasons": 13,
+      "seasonsPositive": 8
+     },
+     "n": 416,
+     "spreadOfAdjusted": 2.6912
+    },
+    "all": {
+     "corrRawPointsAllowed": {
+      "mean": 0.1144,
+      "lo": 0.0632,
+      "hi": 0.1656,
+      "seasons": 13,
+      "seasonsPositive": 11
+     },
+     "corrAdjustedPointsAllowed": {
+      "mean": 0.0972,
+      "lo": 0.0348,
+      "hi": 0.1597,
+      "seasons": 13,
+      "seasonsPositive": 11
+     },
+     "shareOfEdgeThatPersists": {
+      "mean": 0.1683,
+      "lo": 0.0494,
+      "hi": 0.2872,
+      "seasons": 13,
+      "seasonsPositive": 10
+     },
+     "n": 1662,
+     "spreadOfAdjusted": 3.6261
+    }
+   },
+   "weeks 11-14": {
+    "QB": {
+     "corrRawPointsAllowed": {
+      "mean": 0.1827,
+      "lo": 0.0592,
+      "hi": 0.3062,
+      "seasons": 13,
+      "seasonsPositive": 9
+     },
+     "corrAdjustedPointsAllowed": {
+      "mean": 0.1426,
+      "lo": 0.0518,
+      "hi": 0.2334,
+      "seasons": 13,
+      "seasonsPositive": 11
+     },
+     "shareOfEdgeThatPersists": {
+      "mean": 0.2289,
+      "lo": 0.0721,
+      "hi": 0.3858,
+      "seasons": 13,
+      "seasonsPositive": 11
+     },
+     "n": 414,
+     "spreadOfAdjusted": 3.0562
+    },
+    "RB": {
+     "corrRawPointsAllowed": {
+      "mean": 0.1384,
+      "lo": 0.097,
+      "hi": 0.1798,
+      "seasons": 13,
+      "seasonsPositive": 13
+     },
+     "corrAdjustedPointsAllowed": {
+      "mean": 0.0794,
+      "lo": 0.0203,
+      "hi": 0.1384,
+      "seasons": 13,
+      "seasonsPositive": 10
+     },
+     "shareOfEdgeThatPersists": {
+      "mean": 0.1174,
+      "lo": 0.0256,
+      "hi": 0.2093,
+      "seasons": 13,
+      "seasonsPositive": 10
+     },
+     "n": 416,
+     "spreadOfAdjusted": 4.0261
+    },
+    "WR": {
+     "corrRawPointsAllowed": {
+      "mean": 0.0969,
+      "lo": -0.031,
+      "hi": 0.2247,
+      "seasons": 13,
+      "seasonsPositive": 8
+     },
+     "corrAdjustedPointsAllowed": {
+      "mean": 0.0863,
+      "lo": -0.0221,
+      "hi": 0.1948,
+      "seasons": 13,
+      "seasonsPositive": 10
+     },
+     "shareOfEdgeThatPersists": {
+      "mean": 0.1166,
+      "lo": -0.0324,
+      "hi": 0.2656,
+      "seasons": 13,
+      "seasonsPositive": 10
+     },
+     "n": 416,
+     "spreadOfAdjusted": 4.4595
+    },
+    "TE": {
+     "corrRawPointsAllowed": {
+      "mean": 0.1207,
+      "lo": 0.0346,
+      "hi": 0.2068,
+      "seasons": 13,
+      "seasonsPositive": 10
+     },
+     "corrAdjustedPointsAllowed": {
+      "mean": 0.1229,
+      "lo": 0.0393,
+      "hi": 0.2066,
+      "seasons": 13,
+      "seasonsPositive": 11
+     },
+     "shareOfEdgeThatPersists": {
+      "mean": 0.1546,
+      "lo": 0.043,
+      "hi": 0.2661,
+      "seasons": 13,
+      "seasonsPositive": 11
+     },
+     "n": 416,
+     "spreadOfAdjusted": 2.6912
+    },
+    "all": {
+     "corrRawPointsAllowed": {
+      "mean": 0.1347,
+      "lo": 0.0828,
+      "hi": 0.1865,
+      "seasons": 13,
+      "seasonsPositive": 13
+     },
+     "corrAdjustedPointsAllowed": {
+      "mean": 0.1078,
+      "lo": 0.0699,
+      "hi": 0.1457,
+      "seasons": 13,
+      "seasonsPositive": 13
+     },
+     "shareOfEdgeThatPersists": {
+      "mean": 0.143,
+      "lo": 0.0745,
+      "hi": 0.2114,
+      "seasons": 13,
+      "seasonsPositive": 11
+     },
+     "n": 1662,
+     "spreadOfAdjusted": 3.6264
+    }
+   }
+  },
+  "withinFirstTenWeeks": {
+   "QB": {
+    "mean": 0.1496,
+    "lo": 0.0227,
+    "hi": 0.2765,
+    "seasons": 13,
+    "seasonsPositive": 10
+   },
+   "RB": {
+    "mean": 0.181,
+    "lo": 0.0835,
+    "hi": 0.2785,
+    "seasons": 13,
+    "seasonsPositive": 11
+   },
+   "WR": {
+    "mean": 0.1944,
+    "lo": 0.0727,
+    "hi": 0.3162,
+    "seasons": 13,
+    "seasonsPositive": 11
+   },
+   "TE": {
+    "mean": 0.1793,
+    "lo": 0.0908,
+    "hi": 0.2677,
+    "seasons": 13,
+    "seasonsPositive": 11
+   }
+  },
+  "lastYearToThisYear": {
+   "QB": {
+    "mean": 0.224,
+    "lo": 0.0897,
+    "hi": 0.3582,
+    "seasons": 12,
+    "seasonsPositive": 10
+   },
+   "RB": {
+    "mean": 0.2934,
+    "lo": 0.1947,
+    "hi": 0.392,
+    "seasons": 12,
+    "seasonsPositive": 11
+   },
+   "WR": {
+    "mean": 0.2139,
+    "lo": 0.096,
+    "hi": 0.3318,
+    "seasons": 12,
+    "seasonsPositive": 10
+   },
+   "TE": {
+    "mean": 0.1499,
+    "lo": 0.0126,
+    "hi": 0.2872,
+    "seasons": 12,
+    "seasonsPositive": 9
+   }
+  },
+  "choosingByPlayoffSchedule": {
+   "similar expert rest-of-season rank, 2020-2025": {
+    "pairs": 2135,
+    "players": 726,
+    "easierScheduleGainPerGame": {
+     "mean": 0.3665,
+     "lo": -0.3898,
+     "hi": 1.1228,
+     "seasons": 6,
+     "n": 2135
+    },
+    "biggestQuarterOfScheduleGaps": {
+     "mean": 0.7708,
+     "lo": -1.2167,
+     "hi": 2.7583,
+     "seasons": 6,
+     "n": 535
+    },
+    "easierScheduleWins": {
+     "mean": 0.5255,
+     "lo": 0.4803,
+     "hi": 0.5708,
+     "seasons": 6,
+     "n": 2135
+    },
+    "byPos": {
+     "QB": {
+      "mean": 0.7941,
+      "lo": 0.0809,
+      "hi": 1.5073,
+      "seasons": 6,
+      "n": 315
+     },
+     "RB": {
+      "mean": 0.4517,
+      "lo": -1.7612,
+      "hi": 2.6646,
+      "seasons": 6,
+      "n": 532
+     },
+     "TE": {
+      "mean": 1.0735,
+      "lo": -0.3267,
+      "hi": 2.4737,
+      "seasons": 6,
+      "n": 227
+     },
+     "WR": {
+      "mean": 0.0455,
+      "lo": -1.1364,
+      "hi": 1.2274,
+      "seasons": 6,
+      "n": 1061
+     }
+    },
+    "averageScheduleGap": 2.4542
+   },
+   "similar average through week 10, 2013-2025": {
+    "pairs": 4370,
+    "players": 1527,
+    "easierScheduleGainPerGame": {
+     "mean": -0.0316,
+     "lo": -0.5666,
+     "hi": 0.5035,
+     "seasons": 13,
+     "n": 4370
+    },
+    "biggestQuarterOfScheduleGaps": {
+     "mean": 0.3274,
+     "lo": -0.8598,
+     "hi": 1.5146,
+     "seasons": 13,
+     "n": 1095
+    },
+    "easierScheduleWins": {
+     "mean": 0.505,
+     "lo": 0.469,
+     "hi": 0.5411,
+     "seasons": 13,
+     "n": 4370
+    },
+    "byPos": {
+     "QB": {
+      "mean": 0.0916,
+      "lo": -0.8602,
+      "hi": 1.0434,
+      "seasons": 13,
+      "n": 632
+     },
+     "RB": {
+      "mean": -0.0019,
+      "lo": -1.1209,
+      "hi": 1.1171,
+      "seasons": 13,
+      "n": 1066
+     },
+     "TE": {
+      "mean": 0.5182,
+      "lo": -0.2807,
+      "hi": 1.3171,
+      "seasons": 13,
+      "n": 459
+     },
+     "WR": {
+      "mean": -0.195,
+      "lo": -0.7406,
+      "hi": 0.3505,
+      "seasons": 13,
+      "n": 2213
+     }
+    },
+    "averageScheduleGap": 2.4574
+   }
+  },
+  "matchupAsWeeklyTieBreaker": {
+   "pairs": 23814,
+   "easierMatchupGain": {
+    "mean": 0.0706,
+    "lo": -0.2198,
+    "hi": 0.361,
+    "seasons": 7,
+    "n": 23814
+   },
+   "higherExpertRankGain": {
+    "mean": 0.5814,
+    "lo": 0.4751,
+    "hi": 0.6876,
+    "seasons": 7,
+    "n": 23814
+   },
+   "easierMatchupWins": {
+    "mean": 0.5035,
+    "lo": 0.495,
+    "hi": 0.5119,
+    "seasons": 7,
+    "n": 23814
+   },
+   "biggestQuarterOfMatchupGaps": {
+    "mean": 0.173,
+    "lo": -0.4021,
+    "hi": 0.7481,
+    "seasons": 7,
+    "n": 5957
+   }
+  }
+ }
+}

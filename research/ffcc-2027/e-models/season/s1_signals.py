@@ -157,6 +157,6 @@ def calendar():
 
 
 if __name__ == '__main__':
-    momentum()
-    rules()
-    calendar()
+    import sys
+    for part in (sys.argv[1:] or ['momentum', 'rules', 'calendar']):
+        globals()[part]()

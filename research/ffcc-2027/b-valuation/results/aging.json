@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "source": "nflverse weekly player stats 1999-2025 (production, survival); DynastyProcess archive of FantasyPros dynasty consensus Apr 2020-Dec 2026 (valueRetention)",
+  "source": "nflverse weekly player stats 1999-2025 (production, survival); FantasyPros Superflex page Oct 2020-Dec 2026 as archived by DynastyProcess (valueRetention; raw page, one method throughout)",
   "seasons": [
    1999,
    2025
@@ -20,19 +20,19 @@
   "method": {
    "production": "symmetric delta: pairs of consecutive seasons with 6+ games in both, chosen on the average of the two seasons, ratio of games-weighted sums, Gaussian smoothing over age, player-clustered bootstrap",
    "survival": "share of relevant players who are relevant again next season (exits and lost seasons count as no)",
-   "valueRetention": "median of value(+12 months)/value over month-start snapshots, players with value >= 300, vanished players = 0"
+   "valueRetention": "kernel-weighted median by age of value(+12 months)/value on monthly mean ranks, players with value >= 300, renamed players linked, vanished players = 0. valueRetentionMean = value-weighted mean: use it for expected values, because a few risers lift the mean well above the median. *1qb = same for 1QB values"
   },
   "howToUse": [
    "Expected points per game next season, exits counted as zero = ppg x production[a] x plays[a].",
    "Apply production to a PROJECTION (already regressed), not to last season's raw average: raw averages fall another 4 to 10 percent by regression alone.",
    "survival[a] is a one-year average over all relevant players. Stars survive longer (survivalTop) and depth players shorter (survivalRest).",
-   "Do not simply compound survival: some players return, so multi-year relevance is higher than the product (multiYearRelevance: observed versus compounded).",
+   "Do not compound survival over years: some players return and good players last, so the product is far too low (multiYearRelevance: observed versus compounded). Use relevantAfter[years][age] instead.",
    "productionIfRelevant is conditional on being relevant in both seasons: pair it with survival. production is conditional on playing 6+ games: pair it with plays."
   ],
   "caveats": [
    "Cells past the last age with 10+ pairs are smoothed extrapolations (see n).",
    "The estimator is slightly pessimistic (about -0.03 per year in a simulated world) because lucky seasons keep careers alive.",
-   "valueRetention rests on six years of expert rankings, not trades, and those years overlap.",
+   "valueRetention rests on six years of expert rankings, not trades, and those years overlap. Every value scale inflates or deflates with the rookie class, so read it as price relative to the whole market.",
    "Averages by age do not see injury history, role or talent."
   ],
   "appConstants": {
@@ -44,6 +44,37 @@
  },
  "pos": {
   "QB": {
+   "appCliff": {
+    "age": 34,
+    "survivalStep": {
+     "logOdds": -0.407,
+     "ci": [
+      -1.04,
+      0.226
+     ],
+     "logLossSmooth": 0.5966,
+     "logLossWithStep": 0.5966
+    },
+    "productionStep": {
+     "logRatio": -0.004,
+     "ci": [
+      -0.073,
+      0.065
+     ]
+    },
+    "priceStep": {
+     "share": -0.297,
+     "ci": [
+      -0.51,
+      -0.084
+     ]
+    },
+    "firstAgeProductionTimesPlaysBelow085": 36,
+    "firstAgeMeanPriceKeptBelow07": 33,
+    "production": 0.96,
+    "survival": 0.692,
+    "priceKeptMean": 0.556
+   },
    "bandwidth": {
     "production": 2.0,
     "survival": 2.5
@@ -157,6 +188,37 @@
    "nPlayers": 140
   },
   "RB": {
+   "appCliff": {
+    "age": 27,
+    "survivalStep": {
+     "logOdds": -0.016,
+     "ci": [
+      -0.415,
+      0.382
+     ],
+     "logLossSmooth": 0.6485,
+     "logLossWithStep": 0.649
+    },
+    "productionStep": {
+     "logRatio": 0.001,
+     "ci": [
+      -0.105,
+      0.108
+     ]
+    },
+    "priceStep": {
+     "share": -0.164,
+     "ci": [
+      -0.358,
+      0.029
+     ]
+    },
+    "firstAgeProductionTimesPlaysBelow085": 28,
+    "firstAgeMeanPriceKeptBelow07": 26,
+    "production": 0.927,
+    "survival": 0.626,
+    "priceKeptMean": 0.591
+   },
    "bandwidth": {
     "production": 1.0,
     "survival": 2.0
@@ -245,6 +307,37 @@
    "nPlayers": 291
   },
   "WR": {
+   "appCliff": {
+    "age": 29,
+    "survivalStep": {
+     "logOdds": 0.385,
+     "ci": [
+      0.007,
+      0.762
+     ],
+     "logLossSmooth": 0.6188,
+     "logLossWithStep": 0.6182
+    },
+    "productionStep": {
+     "logRatio": 0.032,
+     "ci": [
+      -0.043,
+      0.107
+     ]
+    },
+    "priceStep": {
+     "share": -0.063,
+     "ci": [
+      -0.273,
+      0.147
+     ]
+    },
+    "firstAgeProductionTimesPlaysBelow085": 30,
+    "firstAgeMeanPriceKeptBelow07": 27,
+    "production": 0.928,
+    "survival": 0.681,
+    "priceKeptMean": 0.597
+   },
    "bandwidth": {
     "production": 1.0,
     "survival": 1.0
@@ -343,6 +436,37 @@
    "nPlayers": 411
   },
   "TE": {
+   "appCliff": {
+    "age": 30,
+    "survivalStep": {
+     "logOdds": 0.473,
+     "ci": [
+      -0.224,
+      1.17
+     ],
+     "logLossSmooth": 0.6435,
+     "logLossWithStep": 0.6443
+    },
+    "productionStep": {
+     "logRatio": 0.043,
+     "ci": [
+      -0.089,
+      0.175
+     ]
+    },
+    "priceStep": {
+     "share": 0.311,
+     "ci": [
+      -0.102,
+      0.725
+     ]
+    },
+    "firstAgeProductionTimesPlaysBelow085": 30,
+    "firstAgeMeanPriceKeptBelow07": 27,
+    "production": 0.906,
+    "survival": 0.587,
+    "priceKeptMean": 0.615
+   },
    "bandwidth": {
     "production": 1.0,
     "survival": 2.0

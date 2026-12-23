@@ -1,0 +1,52 @@
+{
+ "A_before": {
+  "profiles": 3,
+  "weeklyFiles": [
+   "RB/TE/WR",
+   "QB"
+  ],
+  "weeklyApplies": true
+ },
+ "A_after_eviction": {
+  "profiles": 0,
+  "weeklySets": 0,
+  "status": "Rankings already up to date"
+ },
+ "A_after_new_files": {
+  "profiles": [
+   "PlayerProfiler Dynasty (automatic)"
+  ],
+  "weeklySets": [
+   "PlayerProfiler (automatic)"
+  ],
+  "defaultPointsToExistingSet": false,
+  "weeklyAppliesToLeague1": false,
+  "seasonRankingForLeague1": null
+ },
+ "B_toast": [
+  "Created \"New board\" — 360 players"
+ ],
+ "B_in_memory": [
+  "Dynasty board",
+  "Redraft board",
+  "New board"
+ ],
+ "B_after_restart": [],
+ "C": {
+  "small": "returned true",
+  "big": "returned true",
+  "events": [
+   "request success",
+   "complete"
+  ]
+ },
+ "D_home": "2026 Season | Week 15 | 0 | Leagues | 0 | Dynasty | 0 | Redraft | 0 | Commish | Rankings | Dynasty board dynasty",
+ "D_banner_visible": false,
+ "D_any_error_text": false,
+ "D_leagues": "Connect your account in Setup to see your leagues.",
+ "D_league_list_requests": 1,
+ "E_content_after_12s": {
+  "children": 0,
+  "text": ""
+ }
+}

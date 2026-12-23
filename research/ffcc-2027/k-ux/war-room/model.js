@@ -16,7 +16,8 @@
 
   // ---------- time ----------
   const DAY = { Thu: 4, Fri: 5, Sat: 6, Sun: 7, Mon: 8, Tue: 9, Wed: 10 };
-  const clock = (s) => { const m = /^(\w{3}).*?(\d+):(\d+) (AM|PM)$/.exec(s || ''); return m ? DAY[m[1]] * 1440 + (m[2] % 12 + (m[4] === 'PM' ? 12 : 0)) * 60 + +m[3] : null; };
+  const seenClock = new Map();
+  const clock = (s) => { if (seenClock.has(s)) return seenClock.get(s); const m = /^(\w{3}).*?(\d+):(\d+) (AM|PM)$/.exec(s || ''), v = m ? DAY[m[1]] * 1440 + (m[2] % 12 + (m[4] === 'PM' ? 12 : 0)) * 60 + +m[3] : null; seenClock.set(s, v); return v; };
   const NOW = clock(F.now.gameday);
   const hhmm = (min) => { const h = Math.floor((min % 1440) / 60), m = min % 60; return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')}`; };
   const windows = [...new Map(F.leagues.flatMap((l) => l.roster).filter((r) => r.kick).map((r) => [r.order, r.kick])).entries()].sort((a, b) => a[0] - b[0]).map(([order, kick]) => ({ order, kick, at: clock(kick) }));
@@ -75,7 +76,9 @@
     }
     return out;
   }
-  function bestOpen(l, cur) {
+  const bestOf = new WeakMap();
+  const bestOpen = (l, cur) => { if (!bestOf.has(cur)) bestOf.set(cur, findBest(l, cur)); return bestOf.get(cur); };
+  function findBest(l, cur) {
     const pool = l.roster.filter((r) => !r.taxi && !locked(r)).map((r) => r.id);
     const top = fill(l, cur, (s) => s.id && locked(row(l, s.id)), pool);
     const t = settle(l, cur, top), same = total(l, t) >= total(l, top) - 0.05 ? t : top;
@@ -148,20 +151,20 @@
   const nextMine = (made) => mine.find((i) => i >= made);
   function scripted(i, taken) { const id = D.script[i]; return taken.has(id) ? available(taken).sort((a, b) => a.adp - b.adp)[0].id : id; }
   const need = (pos, got) => { const n = got.filter((id) => pros[id].pos === pos).length, base = LEAN[D.needs[pos]] || 1; return n ? 1 + (base - 1) / (1 + n * 2) : base; };
-  // Expected value of the best player left at a position if you wait.
-  function later(list, from, to) { let miss = 1, v = 0; for (const p of [...list].sort((a, b) => b.value - a.value)) { const s = stays(p, from, to); v += miss * s * p.value; miss *= 1 - s; } return v; }
   function advise(made, taken, got) {
     const list = available(taken), up = D.order[made] && D.order[made].team === ME, at = nextMine(made);
-    if (at === undefined || !list.length) return { up: false, done: true, list: [], wait: {} };
+    if (at === undefined || !list.length) return { up: false, done: true, list: [], by: {}, wait: {} };
     const pick = at + 1, then = mine.find((i) => i > at), next = then === undefined ? null : then + 1, now = made + 1;
-    const here = (p) => (up ? 1 : stays(p, now, pick));
+    const from = up ? now + 1 : pick + 1, odds = new Map(list.map((p) => [p, next ? stays(p, from, next) : 0]));
+    const group = Object.fromEntries(POS.map((pos) => [pos, list.filter((p) => p.pos === pos)]));
+    const left = (pos, skip) => { let miss = 1, v = 0; for (const p of group[pos]) { if (p === skip) continue; const o = odds.get(p); v += miss * o * p.value; miss *= 1 - o; } return v; }; // expected value of the best one still there
+    const base = Object.fromEntries(POS.map((pos) => [pos, next ? left(pos) : 0]));
     const all = list.map((p) => {
-      const rest = list.filter((x) => x !== p), g2 = [...got, p.id];
-      const wait = next ? Math.max(...POS.map((pos) => later(rest.filter((x) => x.pos === pos), up ? now + 1 : pick + 1, next) * need(pos, g2))) : 0;
-      return { p, here: here(p), next: next ? stays(p, up ? now + 1 : pick + 1, next) : 0, score: p.value * need(p.pos, got) + wait };
+      const g2 = [...got, p.id], wait = next ? Math.max(...POS.map((pos) => (pos === p.pos ? left(pos, p) : base[pos]) * need(pos, g2))) : 0;
+      return { p, here: up ? 1 : stays(p, now, pick), next: odds.get(p), score: p.value * need(p.pos, got) + wait };
     });
     const ranked = [...all].sort((a, b) => b.score - a.score), wait = {};
-    for (const pos of POS) { const l = list.filter((p) => p.pos === pos), top = l[0]; wait[pos] = top && next ? { now: top.value, later: later(l, up ? now + 1 : pick + 1, next) } : null; }
+    for (const pos of POS) wait[pos] = group[pos].length && next ? { now: group[pos][0].value, later: base[pos] } : null;
     return { up, pick, next, list: ranked, by: Object.fromEntries(all.map((x) => [x.p.id, x])), wait };
   }
   function runs(ids, span = 6) { const recent = ids.slice(-span); return Object.fromEntries(POS.map((pos) => [pos, recent.filter((id) => pros[id].pos === pos).length])); }

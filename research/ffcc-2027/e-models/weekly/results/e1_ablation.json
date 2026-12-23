@@ -1,0 +1,537 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "model": "mean of ridge and LightGBM",
+  "test": "startable players 2021-2026 that played",
+  "intervals": "95% t over seasons"
+ },
+ "learning_curve": {
+  "last_1_seasons": {
+   "rmse": {
+    "mean": 7.0926,
+    "lo": 6.9956,
+    "hi": 7.1896,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.1436,
+    "lo": -0.2452,
+    "hi": -0.042,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.217,
+    "week_hi": -0.056,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": 0.1183,
+    "lo": 0.0801,
+    "hi": 0.1564,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.2105,
+    "lo": 0.0807,
+    "hi": 0.3403,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "train_rows": 5191
+  },
+  "last_2_seasons": {
+   "rmse": {
+    "mean": 7.0502,
+    "lo": 6.9655,
+    "hi": 7.1349,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.1537,
+    "lo": -0.2579,
+    "hi": -0.0496,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.2218,
+    "week_hi": -0.0722,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": 0.0759,
+    "lo": 0.0505,
+    "hi": 0.1012,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.2439,
+    "lo": 0.0919,
+    "hi": 0.3958,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "train_rows": 10346
+  },
+  "last_3_seasons": {
+   "rmse": {
+    "mean": 7.0227,
+    "lo": 6.9476,
+    "hi": 7.0977,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.127,
+    "lo": -0.2256,
+    "hi": -0.0284,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.1955,
+    "week_hi": -0.0518,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": 0.0483,
+    "lo": 0.0297,
+    "hi": 0.0669,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.2869,
+    "lo": 0.1478,
+    "hi": 0.426,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "train_rows": 15431
+  },
+  "last_5_seasons": {
+   "rmse": {
+    "mean": 6.9889,
+    "lo": 6.9188,
+    "hi": 7.059,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.0717,
+    "lo": -0.178,
+    "hi": 0.0346,
+    "seasons": 6,
+    "positive_seasons": 2,
+    "week_lo": -0.1397,
+    "week_hi": 0.0041,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": 0.0146,
+    "lo": -0.0022,
+    "hi": 0.0313,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.3512,
+    "lo": 0.2253,
+    "hi": 0.4772,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "train_rows": 25048
+  },
+  "last_7_seasons": {
+   "rmse": {
+    "mean": 6.9765,
+    "lo": 6.9029,
+    "hi": 7.05,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.045,
+    "lo": -0.1537,
+    "hi": 0.0638,
+    "seasons": 6,
+    "positive_seasons": 2,
+    "week_lo": -0.1091,
+    "week_hi": 0.0312,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": 0.0021,
+    "lo": -0.0035,
+    "hi": 0.0078,
+    "seasons": 6,
+    "positive_seasons": 3
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.3758,
+    "lo": 0.2259,
+    "hi": 0.5257,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "train_rows": 34041
+  },
+  "all_seasons": {
+   "rmse": {
+    "mean": 6.9743,
+    "lo": 6.9031,
+    "hi": 7.0455,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.0425,
+    "lo": -0.1544,
+    "hi": 0.0694,
+    "seasons": 6,
+    "positive_seasons": 2,
+    "week_lo": -0.1048,
+    "week_hi": 0.0318,
+    "n": 56412
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.3783,
+    "lo": 0.2364,
+    "hi": 0.5201,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "train_rows": 45288
+  }
+ },
+ "learning_curve_fit": {
+  "rmse_now": 6.9743,
+  "rmse_with_unlimited_similar_data": 6.9643,
+  "rmse_with_double_data": 6.9723
+ },
+ "add_to_prior_and_season_mean": {
+  "base": {
+   "rmse": {
+    "mean": 7.1468,
+    "lo": 7.0761,
+    "hi": 7.2175,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.2911,
+    "lo": -0.3614,
+    "hi": -0.2207,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.3756,
+    "week_hi": -0.2062,
+    "n": 56412
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.0777,
+    "lo": -0.0269,
+    "hi": 0.1822,
+    "seasons": 6,
+    "positive_seasons": 4
+   }
+  },
+  "form": {
+   "rmse": {
+    "mean": 7.0975,
+    "lo": 7.0304,
+    "hi": 7.1646,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.2846,
+    "lo": -0.3487,
+    "hi": -0.2205,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.3632,
+    "week_hi": -0.1979,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": -0.0493,
+    "lo": -0.0822,
+    "hi": -0.0164,
+    "seasons": 6,
+    "positive_seasons": 0
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.1325,
+    "lo": 0.048,
+    "hi": 0.2169,
+    "seasons": 6,
+    "positive_seasons": 6
+   }
+  },
+  "usage": {
+   "rmse": {
+    "mean": 7.1102,
+    "lo": 7.0487,
+    "hi": 7.1718,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.3154,
+    "lo": -0.4146,
+    "hi": -0.2163,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.3926,
+    "week_hi": -0.2375,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": -0.0366,
+    "lo": -0.0588,
+    "hi": -0.0143,
+    "seasons": 6,
+    "positive_seasons": 1
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.0869,
+    "lo": 0.0065,
+    "hi": 0.1672,
+    "seasons": 6,
+    "positive_seasons": 5
+   }
+  },
+  "snaps": {
+   "rmse": {
+    "mean": 7.0932,
+    "lo": 7.0122,
+    "hi": 7.1742,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.2452,
+    "lo": -0.3587,
+    "hi": -0.1316,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.325,
+    "week_hi": -0.1604,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": -0.0536,
+    "lo": -0.0777,
+    "hi": -0.0295,
+    "seasons": 6,
+    "positive_seasons": 0
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.1273,
+    "lo": -0.0036,
+    "hi": 0.2582,
+    "seasons": 6,
+    "positive_seasons": 4
+   }
+  },
+  "xfp": {
+   "rmse": {
+    "mean": 7.1115,
+    "lo": 7.0475,
+    "hi": 7.1756,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.3219,
+    "lo": -0.3917,
+    "hi": -0.252,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4007,
+    "week_hi": -0.2371,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": -0.0352,
+    "lo": -0.0591,
+    "hi": -0.0113,
+    "seasons": 6,
+    "positive_seasons": 1
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.0781,
+    "lo": -0.0025,
+    "hi": 0.1587,
+    "seasons": 6,
+    "positive_seasons": 4
+   }
+  },
+  "team": {
+   "rmse": {
+    "mean": 7.1361,
+    "lo": 7.0591,
+    "hi": 7.2131,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.2904,
+    "lo": -0.3606,
+    "hi": -0.2201,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.3796,
+    "week_hi": -0.205,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": -0.0107,
+    "lo": -0.0198,
+    "hi": -0.0017,
+    "seasons": 6,
+    "positive_seasons": 1
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.0856,
+    "lo": -0.0378,
+    "hi": 0.209,
+    "seasons": 6,
+    "positive_seasons": 4
+   }
+  },
+  "opp": {
+   "rmse": {
+    "mean": 7.1166,
+    "lo": 7.0556,
+    "hi": 7.1777,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.258,
+    "lo": -0.3148,
+    "hi": -0.2012,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.3378,
+    "week_hi": -0.1768,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": -0.0301,
+    "lo": -0.0569,
+    "hi": -0.0033,
+    "seasons": 6,
+    "positive_seasons": 1
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.1374,
+    "lo": 0.0602,
+    "hi": 0.2146,
+    "seasons": 6,
+    "positive_seasons": 6
+   }
+  },
+  "vegas": {
+   "rmse": {
+    "mean": 7.0949,
+    "lo": 7.0429,
+    "hi": 7.1469,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.2174,
+    "lo": -0.2895,
+    "hi": -0.1452,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.3013,
+    "week_hi": -0.1419,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": -0.0519,
+    "lo": -0.0785,
+    "hi": -0.0253,
+    "seasons": 6,
+    "positive_seasons": 0
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.1734,
+    "lo": 0.0973,
+    "hi": 0.2495,
+    "seasons": 6,
+    "positive_seasons": 6
+   }
+  },
+  "injury": {
+   "rmse": {
+    "mean": 7.1059,
+    "lo": 7.049,
+    "hi": 7.1627,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.2068,
+    "lo": -0.2712,
+    "hi": -0.1424,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.2896,
+    "week_hi": -0.123,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": -0.0409,
+    "lo": -0.0592,
+    "hi": -0.0227,
+    "seasons": 6,
+    "positive_seasons": 0
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.1314,
+    "lo": 0.0411,
+    "hi": 0.2216,
+    "seasons": 6,
+    "positive_seasons": 5
+   }
+  },
+  "bio": {
+   "rmse": {
+    "mean": 7.1286,
+    "lo": 7.0666,
+    "hi": 7.1906,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "close_pair_gain_vs_consensus": {
+    "mean": -0.3028,
+    "lo": -0.3942,
+    "hi": -0.2113,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.3867,
+    "week_hi": -0.2182,
+    "n": 56412
+   },
+   "rmse_change": {
+    "mean": -0.0182,
+    "lo": -0.0301,
+    "hi": -0.0064,
+    "seasons": 6,
+    "positive_seasons": 0
+   },
+   "weight_next_to_consensus": {
+    "mean": 0.101,
+    "lo": 0.0151,
+    "hi": 0.1869,
+    "seasons": 6,
+    "positive_seasons": 5
+   }
+  }
+ }
+}

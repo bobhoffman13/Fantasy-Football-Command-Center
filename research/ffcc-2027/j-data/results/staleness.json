@@ -2,749 +2,612 @@
  "_meta": {
   "label": "REAL",
   "proxy": "FantasyPros expert consensus via DynastyProcess stands in for PlayerProfiler",
+  "scoring": "half-PPR; the weekly expert pages rank for full PPR",
   "interval": "95% percentile bootstrap over whole seasons"
  },
  "dynasty_drift_top200": {
   "7": {
-   "snapshot_pairs": 319,
-   "spearman": {
-    "mean": 0.991,
-    "lo": 0.988,
-    "hi": 0.993,
-    "seasons": 7
-   },
+   "snapshot_pairs": 332,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.11,
-    "lo": 0.087,
-    "hi": 0.133,
+    "mean": 0.153,
+    "lo": 0.103,
+    "hi": 0.219,
     "seasons": 7
    },
    "share_of_top100_moving_12_or_more": {
-    "mean": 0.046,
-    "lo": 0.029,
-    "hi": 0.063,
+    "mean": 0.072,
+    "lo": 0.036,
+    "hi": 0.124,
     "seasons": 7
    }
   },
   "14": {
-   "snapshot_pairs": 310,
-   "spearman": {
-    "mean": 0.986,
-    "lo": 0.984,
-    "hi": 0.988,
-    "seasons": 7
-   },
+   "snapshot_pairs": 330,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.162,
-    "lo": 0.141,
-    "hi": 0.181,
+    "mean": 0.201,
+    "lo": 0.157,
+    "hi": 0.258,
     "seasons": 7
    },
    "share_of_top100_moving_12_or_more": {
-    "mean": 0.073,
-    "lo": 0.056,
-    "hi": 0.088,
+    "mean": 0.098,
+    "lo": 0.065,
+    "hi": 0.144,
     "seasons": 7
    }
   },
   "28": {
-   "snapshot_pairs": 305,
-   "spearman": {
-    "mean": 0.979,
-    "lo": 0.977,
-    "hi": 0.981,
-    "seasons": 7
-   },
+   "snapshot_pairs": 328,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.238,
-    "lo": 0.219,
-    "hi": 0.256,
+    "mean": 0.274,
+    "lo": 0.233,
+    "hi": 0.333,
     "seasons": 7
    },
    "share_of_top100_moving_12_or_more": {
-    "mean": 0.118,
-    "lo": 0.1,
-    "hi": 0.134,
+    "mean": 0.142,
+    "lo": 0.105,
+    "hi": 0.198,
     "seasons": 7
    }
   },
   "56": {
-   "snapshot_pairs": 291,
-   "spearman": {
-    "mean": 0.964,
-    "lo": 0.959,
-    "hi": 0.969,
-    "seasons": 7
-   },
+   "snapshot_pairs": 324,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.344,
-    "lo": 0.312,
-    "hi": 0.373,
+    "mean": 0.389,
+    "lo": 0.344,
+    "hi": 0.45,
     "seasons": 7
    },
    "share_of_top100_moving_12_or_more": {
-    "mean": 0.201,
-    "lo": 0.176,
-    "hi": 0.223,
+    "mean": 0.235,
+    "lo": 0.186,
+    "hi": 0.308,
     "seasons": 7
    }
   },
   "91": {
-   "snapshot_pairs": 282,
-   "spearman": {
-    "mean": 0.945,
-    "lo": 0.937,
-    "hi": 0.952,
-    "seasons": 7
-   },
+   "snapshot_pairs": 318,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.45,
-    "lo": 0.409,
-    "hi": 0.486,
+    "mean": 0.486,
+    "lo": 0.446,
+    "hi": 0.537,
     "seasons": 7
    },
    "share_of_top100_moving_12_or_more": {
-    "mean": 0.291,
-    "lo": 0.253,
-    "hi": 0.325,
+    "mean": 0.329,
+    "lo": 0.276,
+    "hi": 0.4,
     "seasons": 7
    }
   },
   "182": {
-   "snapshot_pairs": 282,
-   "spearman": {
-    "mean": 0.885,
-    "lo": 0.863,
-    "hi": 0.903,
-    "seasons": 7
-   },
+   "snapshot_pairs": 309,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.649,
-    "lo": 0.6,
-    "hi": 0.7,
-    "seasons": 7
+    "mean": 0.635,
+    "lo": 0.607,
+    "hi": 0.655,
+    "seasons": 6
    },
    "share_of_top100_moving_12_or_more": {
-    "mean": 0.499,
-    "lo": 0.421,
-    "hi": 0.588,
-    "seasons": 7
+    "mean": 0.477,
+    "lo": 0.441,
+    "hi": 0.506,
+    "seasons": 6
    }
   },
   "364": {
-   "snapshot_pairs": 279,
-   "spearman": {
-    "mean": 0.807,
-    "lo": 0.795,
-    "hi": 0.819,
-    "seasons": 6
-   },
+   "snapshot_pairs": 276,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.776,
-    "lo": 0.74,
-    "hi": 0.808,
+    "mean": 0.771,
+    "lo": 0.75,
+    "hi": 0.79,
     "seasons": 6
    },
    "share_of_top100_moving_12_or_more": {
-    "mean": 0.659,
-    "lo": 0.602,
-    "hi": 0.713,
+    "mean": 0.656,
+    "lo": 0.623,
+    "hi": 0.687,
     "seasons": 6
    }
   }
  },
  "dynasty_drift_28_days_by_period": {
   "Jan-Feb": {
-   "pairs": 45,
+   "pairs": 52,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.298,
-    "lo": 0.264,
-    "hi": 0.327,
+    "mean": 0.378,
+    "lo": 0.351,
+    "hi": 0.405,
     "seasons": 6
    }
   },
   "Jun-Aug": {
-   "pairs": 90,
+   "pairs": 82,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.059,
-    "lo": 0.036,
-    "hi": 0.082,
-    "seasons": 7
+    "mean": 0.067,
+    "lo": 0.046,
+    "hi": 0.088,
+    "seasons": 6
    }
   },
   "Mar to mid-Apr": {
-   "pairs": 25,
+   "pairs": 39,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.288,
-    "lo": 0.211,
-    "hi": 0.367,
-    "seasons": 4
+    "mean": 0.27,
+    "lo": 0.223,
+    "hi": 0.336,
+    "seasons": 6
    }
   },
   "NFL draft window (15 Apr-31 May)": {
-   "pairs": 29,
+   "pairs": 44,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.339,
-    "lo": 0.186,
-    "hi": 0.575,
-    "seasons": 7
+    "mean": 0.242,
+    "lo": 0.216,
+    "hi": 0.267,
+    "seasons": 6
    }
   },
   "Sep-Dec": {
-   "pairs": 116,
+   "pairs": 111,
    "share_moving_12_or_more_ranks": {
-    "mean": 0.329,
-    "lo": 0.309,
-    "hi": 0.35,
+    "mean": 0.354,
+    "lo": 0.317,
+    "hi": 0.393,
     "seasons": 7
    }
   }
  },
- "weekly_weeks_used": {
-  "2020": 6,
+ "weeks_used": {
   "2021": 15,
-  "2022": 14,
+  "2022": 15,
   "2023": 14,
-  "2024": 12,
-  "2025": 14,
+  "2024": 14,
+  "2025": 15,
   "2026": 13
  },
- "weekly_file_missing": {
+ "sunday_file_missing": {
   "deep_roster_22": {
-   "file_used_as_is": {
-    "team_weeks_simulated": 4920,
-    "weeks": 82,
-    "mean_points_with_fresh_file": 107.71,
-    "mean_points_hindsight_best": 125.95,
-    "points_lost_vs_fresh_file": {
-     "last_week_file": {
-      "what": "Last week's expert file, unlisted players ranked last (what the app does today)",
-      "mean": 8.825,
-      "lo": 8.304,
-      "hi": 9.42,
-      "seasons": 6
-     },
-     "two_weeks_old": {
-      "what": "Expert file from two weeks ago, unlisted players ranked last",
-      "mean": 10.79,
-      "lo": 10.116,
-      "hi": 11.255,
-      "seasons": 6
-     },
-     "last_week_filled": {
-      "what": "Last week's expert file, gaps filled from the rest-of-season list",
-      "mean": 4.759,
-      "lo": 4.16,
-      "hi": 5.23,
-      "seasons": 6
-     },
-     "rest_of_season": {
-      "what": "This week's rest-of-season expert list",
-      "mean": 4.218,
-      "lo": 3.824,
-      "hi": 4.549,
-      "seasons": 6
-     },
-     "dynasty_list": {
-      "what": "This week's expert dynasty list",
-      "mean": 9.086,
-      "lo": 8.449,
-      "hi": 9.723,
-      "seasons": 6
-     },
-     "trailing_points": {
-      "what": "Average points, last 4 games",
-      "mean": 9.734,
-      "lo": 8.875,
-      "hi": 10.62,
-      "seasons": 6
-     },
-     "trailing_expected": {
-      "what": "Average expected points, last 4 games",
-      "mean": 9.152,
-      "lo": 8.122,
-      "hi": 10.032,
-      "seasons": 6
-     },
-     "blend": {
-      "what": "Rest-of-season list blended with expected points of the last 4 games",
-      "mean": 4.5,
-      "lo": 4.071,
-      "hi": 4.929,
-      "seasons": 6
-     }
+   "team_weeks": 5160,
+   "weeks": 86,
+   "mean_points_with_sunday_file": 107.55,
+   "mean_points_hindsight_best": 122.37,
+   "injury_knowledge": "final report and game-day inactive list applied in every row",
+   "points_lost_vs_sunday_file": {
+    "thursday_file": {
+     "what": "This week's expert file, Thursday evening",
+     "mean": 0.494,
+     "lo": 0.338,
+     "hi": 0.65,
+     "seasons": 6
     },
-    "blend_minus_rest_of_season_points": {
-     "mean": -0.282,
-     "lo": -0.44,
-     "hi": -0.083,
+    "rest_of_season": {
+     "what": "Current season-long expert list",
+     "mean": 1.023,
+     "lo": 0.812,
+     "hi": 1.222,
+     "seasons": 6
+    },
+    "blend": {
+     "what": "Season-long list blended with expected points",
+     "mean": 0.992,
+     "lo": 0.727,
+     "hi": 1.24,
+     "seasons": 6
+    },
+    "last_week_filled": {
+     "what": "Last week's file, gaps filled from the season-long list",
+     "mean": 1.663,
+     "lo": 1.35,
+     "hi": 1.968,
+     "seasons": 6
+    },
+    "trailing_expected": {
+     "what": "Average expected points, last 4 games (free data)",
+     "mean": 3.581,
+     "lo": 3.276,
+     "hi": 3.89,
+     "seasons": 6
+    },
+    "trailing_points": {
+     "what": "Average points, last 4 games",
+     "mean": 4.197,
+     "lo": 3.688,
+     "hi": 4.755,
+     "seasons": 6
+    },
+    "dynasty_list": {
+     "what": "Current expert dynasty list",
+     "mean": 3.78,
+     "lo": 3.346,
+     "hi": 4.218,
+     "seasons": 6
+    },
+    "last_week_file": {
+     "what": "Last week's file, unlisted players last (what the app does today)",
+     "mean": 7.243,
+     "lo": 6.651,
+     "hi": 7.886,
+     "seasons": 6
+    },
+    "two_weeks_old": {
+     "what": "Two-week-old file, same",
+     "mean": 8.088,
+     "lo": 7.683,
+     "hi": 8.384,
      "seasons": 6
     }
    },
-   "inactives_removed": {
-    "team_weeks_simulated": 4920,
-    "weeks": 82,
-    "mean_points_with_fresh_file": 110.52,
-    "mean_points_hindsight_best": 125.98,
-    "points_lost_vs_fresh_file": {
-     "last_week_file": {
-      "what": "Last week's expert file, unlisted players ranked last (what the app does today)",
-      "mean": 6.035,
-      "lo": 5.524,
-      "hi": 6.536,
-      "seasons": 6
-     },
-     "two_weeks_old": {
-      "what": "Expert file from two weeks ago, unlisted players ranked last",
-      "mean": 6.681,
-      "lo": 6.146,
-      "hi": 7.272,
-      "seasons": 6
-     },
-     "last_week_filled": {
-      "what": "Last week's expert file, gaps filled from the rest-of-season list",
-      "mean": 1.404,
-      "lo": 1.118,
-      "hi": 1.786,
-      "seasons": 6
-     },
-     "rest_of_season": {
-      "what": "This week's rest-of-season expert list",
-      "mean": 0.573,
-      "lo": 0.419,
-      "hi": 0.755,
-      "seasons": 6
-     },
-     "dynasty_list": {
-      "what": "This week's expert dynasty list",
-      "mean": 2.514,
-      "lo": 1.957,
-      "hi": 3.096,
-      "seasons": 6
-     },
-     "trailing_points": {
-      "what": "Average points, last 4 games",
-      "mean": 2.686,
-      "lo": 2.288,
-      "hi": 3.033,
-      "seasons": 6
-     },
-     "trailing_expected": {
-      "what": "Average expected points, last 4 games",
-      "mean": 2.133,
-      "lo": 1.697,
-      "hi": 2.498,
-      "seasons": 6
-     },
-     "blend": {
-      "what": "Rest-of-season list blended with expected points of the last 4 games",
-      "mean": 0.562,
-      "lo": 0.309,
-      "hi": 0.798,
-      "seasons": 6
-     }
+   "blend_minus_season_list": {
+    "mean": 0.031,
+    "lo": -0.114,
+    "hi": 0.187,
+    "seasons": 6
+   },
+   "sunday_file_claims_over_season_list": {
+    "share_of_team_weeks_under_1_point": {
+     "mean": 0.779,
+     "lo": 0.768,
+     "hi": 0.793,
+     "seasons": 6
     },
-    "blend_minus_rest_of_season_points": {
-     "mean": 0.011,
-     "lo": -0.117,
-     "hi": 0.172,
+    "share_3_points_or_more": {
+     "mean": 0.048,
+     "lo": 0.036,
+     "hi": 0.06,
      "seasons": 6
     }
    }
   },
-  "sensitivity_deep_roster_dealt_by_past_points": {
-   "file_used_as_is": {
-    "team_weeks_simulated": 4920,
-    "weeks": 82,
-    "mean_points_with_fresh_file": 105.24,
-    "mean_points_hindsight_best": 123.3,
-    "points_lost_vs_fresh_file": {
-     "last_week_file": {
-      "what": "Last week's expert file, unlisted players ranked last (what the app does today)",
-      "mean": 8.005,
-      "lo": 7.566,
-      "hi": 8.475,
-      "seasons": 6
-     },
-     "two_weeks_old": {
-      "what": "Expert file from two weeks ago, unlisted players ranked last",
-      "mean": 10.027,
-      "lo": 9.597,
-      "hi": 10.475,
-      "seasons": 6
-     },
-     "last_week_filled": {
-      "what": "Last week's expert file, gaps filled from the rest-of-season list",
-      "mean": 4.63,
-      "lo": 4.104,
-      "hi": 5.072,
-      "seasons": 6
-     },
-     "rest_of_season": {
-      "what": "This week's rest-of-season expert list",
-      "mean": 4.256,
-      "lo": 3.531,
-      "hi": 4.855,
-      "seasons": 6
-     },
-     "dynasty_list": {
-      "what": "This week's expert dynasty list",
-      "mean": 8.658,
-      "lo": 7.936,
-      "hi": 9.509,
-      "seasons": 6
-     },
-     "trailing_points": {
-      "what": "Average points, last 4 games",
-      "mean": 10.607,
-      "lo": 9.847,
-      "hi": 11.304,
-      "seasons": 6
-     },
-     "trailing_expected": {
-      "what": "Average expected points, last 4 games",
-      "mean": 10.251,
-      "lo": 9.355,
-      "hi": 11.071,
-      "seasons": 6
-     },
-     "blend": {
-      "what": "Rest-of-season list blended with expected points of the last 4 games",
-      "mean": 4.59,
-      "lo": 3.907,
-      "hi": 5.114,
-      "seasons": 6
-     }
+  "sensitivity_dealt_by_past_points": {
+   "team_weeks": 5160,
+   "weeks": 86,
+   "mean_points_with_sunday_file": 105.18,
+   "mean_points_hindsight_best": 119.92,
+   "injury_knowledge": "final report and game-day inactive list applied in every row",
+   "points_lost_vs_sunday_file": {
+    "thursday_file": {
+     "what": "This week's expert file, Thursday evening",
+     "mean": 0.604,
+     "lo": 0.486,
+     "hi": 0.731,
+     "seasons": 6
     },
-    "blend_minus_rest_of_season_points": {
-     "mean": -0.334,
-     "lo": -0.439,
-     "hi": -0.209,
+    "rest_of_season": {
+     "what": "Current season-long expert list",
+     "mean": 1.346,
+     "lo": 1.064,
+     "hi": 1.72,
+     "seasons": 6
+    },
+    "blend": {
+     "what": "Season-long list blended with expected points",
+     "mean": 1.409,
+     "lo": 1.074,
+     "hi": 1.821,
+     "seasons": 6
+    },
+    "last_week_filled": {
+     "what": "Last week's file, gaps filled from the season-long list",
+     "mean": 2.059,
+     "lo": 1.705,
+     "hi": 2.424,
+     "seasons": 6
+    },
+    "trailing_expected": {
+     "what": "Average expected points, last 4 games (free data)",
+     "mean": 4.254,
+     "lo": 3.852,
+     "hi": 4.684,
+     "seasons": 6
+    },
+    "trailing_points": {
+     "what": "Average points, last 4 games",
+     "mean": 4.881,
+     "lo": 4.305,
+     "hi": 5.445,
+     "seasons": 6
+    },
+    "dynasty_list": {
+     "what": "Current expert dynasty list",
+     "mean": 3.625,
+     "lo": 3.003,
+     "hi": 4.344,
+     "seasons": 6
+    },
+    "last_week_file": {
+     "what": "Last week's file, unlisted players last (what the app does today)",
+     "mean": 6.816,
+     "lo": 6.373,
+     "hi": 7.256,
+     "seasons": 6
+    },
+    "two_weeks_old": {
+     "what": "Two-week-old file, same",
+     "mean": 7.742,
+     "lo": 7.403,
+     "hi": 8.061,
      "seasons": 6
     }
    },
-   "inactives_removed": {
-    "team_weeks_simulated": 4920,
-    "weeks": 82,
-    "mean_points_with_fresh_file": 108.44,
-    "mean_points_hindsight_best": 123.29,
-    "points_lost_vs_fresh_file": {
-     "last_week_file": {
-      "what": "Last week's expert file, unlisted players ranked last (what the app does today)",
-      "mean": 5.487,
-      "lo": 5.014,
-      "hi": 5.928,
-      "seasons": 6
-     },
-     "two_weeks_old": {
-      "what": "Expert file from two weeks ago, unlisted players ranked last",
-      "mean": 6.203,
-      "lo": 5.703,
-      "hi": 6.801,
-      "seasons": 6
-     },
-     "last_week_filled": {
-      "what": "Last week's expert file, gaps filled from the rest-of-season list",
-      "mean": 1.313,
-      "lo": 1.096,
-      "hi": 1.506,
-      "seasons": 6
-     },
-     "rest_of_season": {
-      "what": "This week's rest-of-season expert list",
-      "mean": 0.498,
-      "lo": 0.358,
-      "hi": 0.633,
-      "seasons": 6
-     },
-     "dynasty_list": {
-      "what": "This week's expert dynasty list",
-      "mean": 2.382,
-      "lo": 1.788,
-      "hi": 2.852,
-      "seasons": 6
-     },
-     "trailing_points": {
-      "what": "Average points, last 4 games",
-      "mean": 2.76,
-      "lo": 2.282,
-      "hi": 3.244,
-      "seasons": 6
-     },
-     "trailing_expected": {
-      "what": "Average expected points, last 4 games",
-      "mean": 2.333,
-      "lo": 2.12,
-      "hi": 2.561,
-      "seasons": 6
-     },
-     "blend": {
-      "what": "Rest-of-season list blended with expected points of the last 4 games",
-      "mean": 0.504,
-      "lo": 0.325,
-      "hi": 0.656,
-      "seasons": 6
-     }
+   "blend_minus_season_list": {
+    "mean": -0.063,
+    "lo": -0.231,
+    "hi": 0.062,
+    "seasons": 6
+   },
+   "sunday_file_claims_over_season_list": {
+    "share_of_team_weeks_under_1_point": {
+     "mean": 0.687,
+     "lo": 0.663,
+     "hi": 0.709,
+     "seasons": 6
     },
-    "blend_minus_rest_of_season_points": {
-     "mean": -0.007,
-     "lo": -0.075,
-     "hi": 0.064,
+    "share_3_points_or_more": {
+     "mean": 0.138,
+     "lo": 0.105,
+     "hi": 0.174,
      "seasons": 6
     }
    }
   },
   "short_roster_15": {
-   "file_used_as_is": {
-    "team_weeks_simulated": 4920,
-    "weeks": 82,
-    "mean_points_with_fresh_file": 106.91,
-    "mean_points_hindsight_best": 120.08,
-    "points_lost_vs_fresh_file": {
-     "last_week_file": {
-      "what": "Last week's expert file, unlisted players ranked last (what the app does today)",
-      "mean": 7.627,
-      "lo": 7.443,
-      "hi": 7.913,
-      "seasons": 6
-     },
-     "two_weeks_old": {
-      "what": "Expert file from two weeks ago, unlisted players ranked last",
-      "mean": 8.825,
-      "lo": 8.092,
-      "hi": 9.449,
-      "seasons": 6
-     },
-     "last_week_filled": {
-      "what": "Last week's expert file, gaps filled from the rest-of-season list",
-      "mean": 3.918,
-      "lo": 3.306,
-      "hi": 4.428,
-      "seasons": 6
-     },
-     "rest_of_season": {
-      "what": "This week's rest-of-season expert list",
-      "mean": 3.691,
-      "lo": 3.259,
-      "hi": 4.164,
-      "seasons": 6
-     },
-     "dynasty_list": {
-      "what": "This week's expert dynasty list",
-      "mean": 6.809,
-      "lo": 6.183,
-      "hi": 7.445,
-      "seasons": 6
-     },
-     "trailing_points": {
-      "what": "Average points, last 4 games",
-      "mean": 6.595,
-      "lo": 5.755,
-      "hi": 7.548,
-      "seasons": 6
-     },
-     "trailing_expected": {
-      "what": "Average expected points, last 4 games",
-      "mean": 6.157,
-      "lo": 5.212,
-      "hi": 7.085,
-      "seasons": 6
-     },
-     "blend": {
-      "what": "Rest-of-season list blended with expected points of the last 4 games",
-      "mean": 3.74,
-      "lo": 3.261,
-      "hi": 4.189,
-      "seasons": 6
-     }
+   "team_weeks": 5160,
+   "weeks": 86,
+   "mean_points_with_sunday_file": 106.81,
+   "mean_points_hindsight_best": 117.0,
+   "injury_knowledge": "final report and game-day inactive list applied in every row",
+   "points_lost_vs_sunday_file": {
+    "thursday_file": {
+     "what": "This week's expert file, Thursday evening",
+     "mean": 0.403,
+     "lo": 0.277,
+     "hi": 0.534,
+     "seasons": 6
     },
-    "blend_minus_rest_of_season_points": {
-     "mean": -0.049,
-     "lo": -0.222,
-     "hi": 0.125,
+    "rest_of_season": {
+     "what": "Current season-long expert list",
+     "mean": 0.546,
+     "lo": 0.352,
+     "hi": 0.751,
+     "seasons": 6
+    },
+    "blend": {
+     "what": "Season-long list blended with expected points",
+     "mean": 0.619,
+     "lo": 0.387,
+     "hi": 0.835,
+     "seasons": 6
+    },
+    "last_week_filled": {
+     "what": "Last week's file, gaps filled from the season-long list",
+     "mean": 1.212,
+     "lo": 1.083,
+     "hi": 1.357,
+     "seasons": 6
+    },
+    "trailing_expected": {
+     "what": "Average expected points, last 4 games (free data)",
+     "mean": 1.79,
+     "lo": 1.647,
+     "hi": 1.896,
+     "seasons": 6
+    },
+    "trailing_points": {
+     "what": "Average points, last 4 games",
+     "mean": 2.114,
+     "lo": 1.877,
+     "hi": 2.377,
+     "seasons": 6
+    },
+    "dynasty_list": {
+     "what": "Current expert dynasty list",
+     "mean": 2.378,
+     "lo": 1.959,
+     "hi": 2.803,
+     "seasons": 6
+    },
+    "last_week_file": {
+     "what": "Last week's file, unlisted players last (what the app does today)",
+     "mean": 5.923,
+     "lo": 5.555,
+     "hi": 6.368,
+     "seasons": 6
+    },
+    "two_weeks_old": {
+     "what": "Two-week-old file, same",
+     "mean": 6.313,
+     "lo": 5.719,
+     "hi": 6.93,
      "seasons": 6
     }
    },
-   "inactives_removed": {
-    "team_weeks_simulated": 4920,
-    "weeks": 82,
-    "mean_points_with_fresh_file": 109.62,
-    "mean_points_hindsight_best": 120.21,
-    "points_lost_vs_fresh_file": {
-     "last_week_file": {
-      "what": "Last week's expert file, unlisted players ranked last (what the app does today)",
-      "mean": 5.038,
-      "lo": 4.383,
-      "hi": 5.589,
-      "seasons": 6
-     },
-     "two_weeks_old": {
-      "what": "Expert file from two weeks ago, unlisted players ranked last",
-      "mean": 5.598,
-      "lo": 4.959,
-      "hi": 6.312,
-      "seasons": 6
-     },
-     "last_week_filled": {
-      "what": "Last week's expert file, gaps filled from the rest-of-season list",
-      "mean": 1.087,
-      "lo": 0.873,
-      "hi": 1.303,
-      "seasons": 6
-     },
-     "rest_of_season": {
-      "what": "This week's rest-of-season expert list",
-      "mean": 0.135,
-      "lo": 0.056,
-      "hi": 0.218,
-      "seasons": 6
-     },
-     "dynasty_list": {
-      "what": "This week's expert dynasty list",
-      "mean": 1.846,
-      "lo": 1.64,
-      "hi": 2.121,
-      "seasons": 6
-     },
-     "trailing_points": {
-      "what": "Average points, last 4 games",
-      "mean": 1.603,
-      "lo": 1.344,
-      "hi": 1.877,
-      "seasons": 6
-     },
-     "trailing_expected": {
-      "what": "Average expected points, last 4 games",
-      "mean": 1.384,
-      "lo": 1.081,
-      "hi": 1.689,
-      "seasons": 6
-     },
-     "blend": {
-      "what": "Rest-of-season list blended with expected points of the last 4 games",
-      "mean": 0.213,
-      "lo": 0.064,
-      "hi": 0.345,
-      "seasons": 6
-     }
+   "blend_minus_season_list": {
+    "mean": -0.074,
+    "lo": -0.184,
+    "hi": 0.024,
+    "seasons": 6
+   },
+   "sunday_file_claims_over_season_list": {
+    "share_of_team_weeks_under_1_point": {
+     "mean": 0.83,
+     "lo": 0.811,
+     "hi": 0.847,
+     "seasons": 6
     },
-    "blend_minus_rest_of_season_points": {
-     "mean": -0.078,
-     "lo": -0.25,
-     "hi": 0.13,
+    "share_3_points_or_more": {
+     "mean": 0.024,
+     "lo": 0.019,
+     "hi": 0.029,
      "seasons": 6
     }
    }
   }
  },
- "inactive_check_points_per_team_week": {
+ "within_the_week": {
   "deep_roster_22": {
-   "what": "Friday expert file with every inactive player removed, minus the same file as it is (upper bound: perfect knowledge)",
-   "mean": 2.795,
-   "lo": 2.412,
-   "hi": 3.259,
-   "seasons": 6
-  },
-  "sensitivity_deep_roster_dealt_by_past_points": {
-   "what": "Friday expert file with every inactive player removed, minus the same file as it is (upper bound: perfect knowledge)",
-   "mean": 3.195,
-   "lo": 2.629,
-   "hi": 3.742,
-   "seasons": 6
-  },
-  "short_roster_15": {
-   "what": "Friday expert file with every inactive player removed, minus the same file as it is (upper bound: perfect knowledge)",
-   "mean": 2.701,
-   "lo": 2.368,
-   "hi": 3.041,
-   "seasons": 6
-  }
- },
- "weekly_file_claims_over_season_list": {
-  "deep_roster_22": {
-   "share_of_team_weeks_gain_under_1_point": {
-    "mean": 0.773,
-    "lo": 0.74,
-    "hi": 0.8,
-    "seasons": 6
+   "team_weeks": 5160,
+   "points_by_file_and_injury_knowledge": {
+    "sunday_file": {
+     "nothing": 106.72,
+     "report": 106.82,
+     "gameday": 107.55
+    },
+    "saturday_file": {
+     "nothing": 106.49,
+     "report": 106.67,
+     "gameday": 107.51
+    },
+    "friday_file": {
+     "nothing": 105.54,
+     "report": 106.15,
+     "gameday": 107.09
+    },
+    "thursday_file": {
+     "nothing": 104.95,
+     "report": 106.13,
+     "gameday": 107.05
+    }
    },
-   "share_gain_3_points_or_more": {
-    "mean": 0.036,
-    "lo": 0.03,
-    "hi": 0.043,
-    "seasons": 6
+   "injury_checks_with_thursday_file": {
+    "final_report_vs_nothing": {
+     "mean": 1.171,
+     "lo": 0.951,
+     "hi": 1.537,
+     "seasons": 6
+    },
+    "gameday_list_vs_final_report": {
+     "mean": 0.921,
+     "lo": 0.792,
+     "hi": 1.073,
+     "seasons": 6
+    }
    },
-   "mean_claimed_gain": {
-    "mean": 0.646,
-    "lo": 0.595,
-    "hi": 0.709,
-    "seasons": 6
+   "later_file_with_final_report_only": {
+    "friday_vs_thursday": {
+     "mean": 0.017,
+     "lo": -0.047,
+     "hi": 0.08,
+     "seasons": 6
+    },
+    "saturday_vs_friday": {
+     "mean": 0.52,
+     "lo": 0.357,
+     "hi": 0.727,
+     "seasons": 6
+    },
+    "sunday_vs_saturday": {
+     "mean": 0.146,
+     "lo": 0.059,
+     "hi": 0.239,
+     "seasons": 6
+    }
    },
-   "mean_real_gain": {
-    "mean": 0.573,
-    "lo": 0.419,
-    "hi": 0.759,
+   "later_file_with_gameday_list": {
+    "friday_vs_thursday": {
+     "mean": 0.038,
+     "lo": -0.016,
+     "hi": 0.098,
+     "seasons": 6
+    },
+    "sunday_vs_friday": {
+     "mean": 0.456,
+     "lo": 0.336,
+     "hi": 0.595,
+     "seasons": 6
+    }
+   },
+   "gameday_list_on_top_of_sunday_file": {
+    "mean": 0.829,
+    "lo": 0.66,
+    "hi": 1.048,
     "seasons": 6
    }
   },
-  "sensitivity_deep_roster_dealt_by_past_points": {
-   "share_of_team_weeks_gain_under_1_point": {
-    "mean": 0.745,
-    "lo": 0.72,
-    "hi": 0.766,
-    "seasons": 6
-   },
-   "share_gain_3_points_or_more": {
-    "mean": 0.059,
-    "lo": 0.049,
-    "hi": 0.067,
-    "seasons": 6
-   },
-   "mean_claimed_gain": {
-    "mean": 0.903,
-    "lo": 0.835,
-    "hi": 0.968,
-    "seasons": 6
-   },
-   "mean_real_gain": {
-    "mean": 0.498,
-    "lo": 0.358,
-    "hi": 0.633,
-    "seasons": 6
-   }
-  },
   "short_roster_15": {
-   "share_of_team_weeks_gain_under_1_point": {
-    "mean": 0.806,
-    "lo": 0.785,
-    "hi": 0.825,
-    "seasons": 6
+   "team_weeks": 5160,
+   "points_by_file_and_injury_knowledge": {
+    "sunday_file": {
+     "nothing": 105.97,
+     "report": 106.11,
+     "gameday": 106.81
+    },
+    "saturday_file": {
+     "nothing": 105.75,
+     "report": 105.99,
+     "gameday": 106.73
+    },
+    "friday_file": {
+     "nothing": 104.96,
+     "report": 105.63,
+     "gameday": 106.51
+    },
+    "thursday_file": {
+     "nothing": 104.27,
+     "report": 105.54,
+     "gameday": 106.41
+    }
    },
-   "share_gain_3_points_or_more": {
-    "mean": 0.023,
-    "lo": 0.017,
-    "hi": 0.031,
-    "seasons": 6
+   "injury_checks_with_thursday_file": {
+    "final_report_vs_nothing": {
+     "mean": 1.27,
+     "lo": 1.112,
+     "hi": 1.471,
+     "seasons": 6
+    },
+    "gameday_list_vs_final_report": {
+     "mean": 0.869,
+     "lo": 0.748,
+     "hi": 0.992,
+     "seasons": 6
+    }
    },
-   "mean_claimed_gain": {
-    "mean": 0.527,
-    "lo": 0.477,
-    "hi": 0.578,
-    "seasons": 6
+   "later_file_with_final_report_only": {
+    "friday_vs_thursday": {
+     "mean": 0.086,
+     "lo": 0.016,
+     "hi": 0.167,
+     "seasons": 6
+    },
+    "saturday_vs_friday": {
+     "mean": 0.364,
+     "lo": 0.227,
+     "hi": 0.549,
+     "seasons": 6
+    },
+    "sunday_vs_saturday": {
+     "mean": 0.123,
+     "lo": 0.024,
+     "hi": 0.243,
+     "seasons": 6
+    }
    },
-   "mean_real_gain": {
-    "mean": 0.135,
-    "lo": 0.056,
-    "hi": 0.217,
+   "later_file_with_gameday_list": {
+    "friday_vs_thursday": {
+     "mean": 0.095,
+     "lo": 0.037,
+     "hi": 0.167,
+     "seasons": 6
+    },
+    "sunday_vs_friday": {
+     "mean": 0.308,
+     "lo": 0.196,
+     "hi": 0.419,
+     "seasons": 6
+    }
+   },
+   "gameday_list_on_top_of_sunday_file": {
+    "mean": 0.837,
+    "lo": 0.645,
+    "hi": 1.033,
     "seasons": 6
    }
   }
  },
  "weekly_moves_top300": {
-  "weeks": 294,
-  "median_players_moving": 21.5,
-  "p90": 99.0,
-  "in_season_median": 59.0,
-  "offseason_median": 10.0
+  "weeks": 310,
+  "in_season_median": 75.5,
+  "offseason_median": 12.0
  }
 }

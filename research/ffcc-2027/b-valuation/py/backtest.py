@@ -10,6 +10,7 @@ from sklearn.isotonic import IsotonicRegression
 import lightgbm as lgb
 
 R = repl(); GAMES = 15
+LEARNERS = (('pos', 'market + position (learned)'), ('pos age', 'market + position + age (learned)'), ('pos age rookie', 'market + position + age + rookie (learned)'), ('pos age rookie prod', 'learned blend with production'), ('gbm', 'gradient boosting'))
 AGEFIT = fit_until(2019)                     # curves known before the first decision date
 
 
@@ -38,7 +39,7 @@ def add_features(c):
     base = c.pos.map(R['sf']) * .6; c['wppg'] = (num + 4 * base) / (g1 + g2 + g3 + 4); c['nohist'] = (g1 + g2 + g3) == 0
     # projection from the redraft consensus (August cohorts only); the points curve never sees the test season
     c['proj'] = np.nan
-    for s in PRE:
+    for s in sorted(c['first'][c.kind == 'pre'].unique()):
         for p in POS:
             k = (c.cohort == f'pre{s}') & (c.pos == p); cur, rec = loso_curve(d, p, s); r = c[k].prank.fillna(121).clip(upper=120)
             c.loc[k, 'proj'] = np.interp(r, np.arange(1, 121), cur) + (.5 * np.interp(r, np.arange(1, 121), rec) if p == 'TE' else 0)
@@ -58,12 +59,12 @@ def as_market(score, market):
 
 def design(c, fm, kind):
     lv = c[f'logv_{fm}'].to_numpy(); ag = c.age.to_numpy() - 25.5; X = [lv, lv ** 2 / 10]
-    for p in POS: i = (c.pos == p).to_numpy(float); X += [i, i * lv] + ([i * ag] if 'age' in kind else [])
+    for p in POS: i = (c.pos == p).to_numpy(float); X += [i, i * lv] + ([i * ag] if 'age' in kind else []) + ([i * c.rookie.to_numpy()] if 'rookie' in kind else [])
     if 'prod' in kind: X += [np.log1p(c[f'dcf_{fm}_1'].clip(lower=0).to_numpy()), c.nohist.to_numpy(float)]
     return np.column_stack(X)
 
 
-GB = ['age', 'exp', 'draft_pick', 'ppg_1', 'ppg_2', 'ppg_3', 'gp_1', 'gp_2', 'wppg']
+GB = ['age', 'exp', 'rookie', 'draft_pick', 'ppg_1', 'ppg_2', 'ppg_3', 'gp_1', 'gp_2', 'wppg']
 
 
 def gx(c, fm): return np.column_stack([c[f'logv_{fm}'], c[f'dcf_{fm}_1'], *[c[k].astype(float) for k in GB], *[(c.pos == p).astype(float) for p in POS]])
@@ -93,7 +94,7 @@ def scores(c, fm, H, loso=False, learn=True):
             if not np.isnan(s[src][i]).any(): z[i] = (1 - w) * s['market'][i] + w * as_market(s[src][i], s['market'][i])
         s[nm] = z
     if not learn: return s
-    for kind, nm in (('pos', 'market + position (learned)'), ('pos age', 'market + position + age (learned)'), ('pos age prod', 'learned blend with production'), ('gbm', 'gradient boosting')):
+    for kind, nm in LEARNERS:
         z = np.full(len(c), np.nan)
         for q in c.cohort.unique():
             i = (c.cohort == q).to_numpy(); S = c['first'][i].iloc[0]; tot = np.zeros(i.sum())
@@ -163,7 +164,7 @@ def years(c, fm, H, kind='started'): return sum(c[f'y_{fm}_{kind}_{h}'] for h in
 def value_scores(c, fm, m):
     """Candidates for predicting the consensus price m months ahead."""
     s = {'market': c[f'm_{fm}'].to_numpy(), 'production DCF': c[f'dcf_{fm}_3'].to_numpy()}; s['blend 75/25 production'] = scores(c, fm, 3, learn=False)['blend 75/25 production']
-    for kind, nm in (('pos', 'market + position (learned)'), ('pos age', 'market + position + age (learned)'), ('pos age prod', 'learned blend with production'), ('gbm', 'gradient boosting')):
+    for kind, nm in LEARNERS:
         z = np.full(len(c), np.nan)
         for q in c.cohort.unique():
             i = (c.cohort == q).to_numpy(); fn = learned(c, fm, kind, f'v{m}_{fm}', c.date + pd.DateOffset(months=m) <= c.date[i].iloc[0])
@@ -173,6 +174,7 @@ def value_scores(c, fm, m):
 
 
 def main():
+    if '--dp' in sys.argv: return main_dp()
     c = add_features(pd.read_parquet('/tmp/b-valuation/cohorts.parquet')); c.to_parquet('/tmp/b-valuation/features.parquet'); out = {'production': {}, 'futureValue': {}, 'robustness': {}, 'subsets': {}}
     for fm in FMT:
         for H in range(1, 6):
@@ -192,6 +194,16 @@ def main():
                     'intervals': 'ci and vsMarketCi: percentile bootstrap over outcome seasons (February and August cohorts of a season move together); vsMarketT: t interval over seasons. Only 2 to 6 seasons exist, and multi-year windows overlap.',
                     'learned': 'trained only on cohorts whose outcome year had ended before the test date; the year-h part of a multi-year score needs that year-h outcome', 'note2020': 'before October 2020 the archive derived Superflex value from 1QB ranks by formula'}
     save('backtest.json', out)
+
+
+def main_dp():
+    """Sensitivity: the same tests with the Superflex values as DynastyProcess published them (method change in May 2021), and without the two modelled cohorts."""
+    c = add_features(pd.read_parquet('/tmp/b-valuation/cohorts_dp.parquet')); p = pd.read_parquet('/tmp/b-valuation/features.parquet'); out = {}
+    for nm, q in (('published values', c), ('raw page, modelled cohort dropped', p[~p.modelled].reset_index(drop=True))):
+        for H in (1, 2, 3): out[f'{nm} | sf_years1to{H}'] = summarise(run(q, 'sf', scores(q, 'sf', H), years(q, 'sf', H)))
+        out[f'{nm} | sf_12m'] = summarise(run(q, 'sf', value_scores(q, 'sf', 12), q.v12_sf))
+    for k, v in out.items(): print('\n' + k); show(v)
+    save('backtest_series_check.json', {'_meta': {'label': 'REAL', 'what': 'does the choice of the Superflex price series change any conclusion? Compare with backtest.json'}, **out})
 
 
 if __name__ == '__main__': main()

@@ -1,0 +1,7142 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "test_seasons": "2021-2026 week 15, one at a time, fitted on earlier seasons",
+  "baseline": "Sunday-morning FantasyPros consensus positional rank",
+  "scoring": "half-PPR (consensus pages are full PPR)",
+  "intervals": "lo/hi: 95% t interval over seasons; week_lo/week_hi: bootstrap over weeks",
+  "startable": {
+   "QB": 24,
+   "RB": 36,
+   "WR": 54,
+   "TE": 18
+  },
+  "close": {
+   "QB": 4,
+   "RB": 6,
+   "WR": 8,
+   "TE": 4
+  },
+  "gain": "points of the model choice minus points of the consensus choice, per decision"
+ },
+ "missing_filled_with_consensus": {
+  "std": 0.0,
+  "ewm": 0.0,
+  "xfp": 0.0,
+  "ridge_core": 0.0,
+  "gbm_core": 0.0,
+  "ens_core": 0.0,
+  "ens_inj": 0.0,
+  "ens_veg": 0.0,
+  "ridge_all": 0.0,
+  "gbm_all": 0.0,
+  "ens_all": 0.0,
+  "cons_t": 0.0666,
+  "cons_s": 0.0,
+  "blend_xfp": 0.0,
+  "blend_core": 0.0,
+  "blend_inj": 0.0,
+  "blend_all": 0.0,
+  "gbm_resid": 0.0
+ },
+ "n_startable_rows": 11708,
+ "n_played": 11563,
+ "blend_weight_on_model": {
+  "blend_all": {
+   "QB": {
+    "2021": 0.411,
+    "2022": 0.2669,
+    "2023": 0.2949,
+    "2024": 0.2824,
+    "2025": 0.3174,
+    "2026": 0.3156
+   },
+   "RB": {
+    "2021": 0.3887,
+    "2022": 0.3158,
+    "2023": 0.4035,
+    "2024": 0.4842,
+    "2025": 0.4468,
+    "2026": 0.41
+   },
+   "WR": {
+    "2021": 0.3629,
+    "2022": 0.4144,
+    "2023": 0.4051,
+    "2024": 0.4092,
+    "2025": 0.3771,
+    "2026": 0.3809
+   },
+   "TE": {
+    "2021": 0.5961,
+    "2022": 0.4559,
+    "2023": 0.5703,
+    "2024": 0.5366,
+    "2025": 0.5825,
+    "2026": 0.5323
+   }
+  },
+  "blend_inj": {
+   "QB": {
+    "2021": 0.3076,
+    "2022": 0.2159,
+    "2023": 0.2275,
+    "2024": 0.2176,
+    "2025": 0.2498,
+    "2026": 0.2386
+   },
+   "RB": {
+    "2021": 0.4048,
+    "2022": 0.2989,
+    "2023": 0.3818,
+    "2024": 0.4434,
+    "2025": 0.3907,
+    "2026": 0.3502
+   },
+   "WR": {
+    "2021": 0.3028,
+    "2022": 0.3662,
+    "2023": 0.3452,
+    "2024": 0.3603,
+    "2025": 0.3344,
+    "2026": 0.3343
+   },
+   "TE": {
+    "2021": 0.4518,
+    "2022": 0.3346,
+    "2023": 0.4497,
+    "2024": 0.4458,
+    "2025": 0.5092,
+    "2026": 0.4639
+   }
+  },
+  "blend_core": {
+   "QB": {
+    "2021": 0.3173,
+    "2022": 0.2077,
+    "2023": 0.225,
+    "2024": 0.2057,
+    "2025": 0.2435,
+    "2026": 0.2343
+   },
+   "RB": {
+    "2021": 0.3629,
+    "2022": 0.23,
+    "2023": 0.3218,
+    "2024": 0.3774,
+    "2025": 0.3292,
+    "2026": 0.2928
+   },
+   "WR": {
+    "2021": 0.0681,
+    "2022": 0.2076,
+    "2023": 0.2289,
+    "2024": 0.2541,
+    "2025": 0.2359,
+    "2026": 0.2313
+   },
+   "TE": {
+    "2021": 0.5146,
+    "2022": 0.3565,
+    "2023": 0.4474,
+    "2024": 0.4453,
+    "2025": 0.4663,
+    "2026": 0.4203
+   }
+  },
+  "blend_xfp": {
+   "QB": {
+    "2021": 0.2007,
+    "2022": 0.1592,
+    "2023": 0.1684,
+    "2024": 0.1454,
+    "2025": 0.1577,
+    "2026": 0.1465
+   },
+   "RB": {
+    "2021": 0.2707,
+    "2022": 0.052,
+    "2023": 0.0442,
+    "2024": 0.0725,
+    "2025": 0.0816,
+    "2026": 0.082
+   },
+   "WR": {
+    "2021": 0.0405,
+    "2022": 0.0856,
+    "2023": 0.0841,
+    "2024": 0.061,
+    "2025": 0.0744,
+    "2026": 0.0638
+   },
+   "TE": {
+    "2021": 0.5152,
+    "2022": 0.2996,
+    "2023": 0.2539,
+    "2024": 0.172,
+    "2025": 0.1621,
+    "2026": 0.146
+   }
+  },
+  "blend_t_core": {
+   "QB": {
+    "2021": 0.3173,
+    "2022": 0.2683,
+    "2023": 0.2684,
+    "2024": 0.2681,
+    "2025": 0.3183,
+    "2026": 0.3213
+   },
+   "RB": {
+    "2021": 0.3629,
+    "2022": 0.3238,
+    "2023": 0.4446,
+    "2024": 0.5027,
+    "2025": 0.4922,
+    "2026": 0.4516
+   },
+   "WR": {
+    "2021": 0.0681,
+    "2022": 0.2503,
+    "2023": 0.3229,
+    "2024": 0.3574,
+    "2025": 0.3386,
+    "2026": 0.3336
+   },
+   "TE": {
+    "2021": 0.5146,
+    "2022": 0.4619,
+    "2023": 0.5568,
+    "2024": 0.4978,
+    "2025": 0.5262,
+    "2026": 0.4732
+   }
+  },
+  "blend_t_all": {
+   "QB": {
+    "2021": 0.411,
+    "2022": 0.3445,
+    "2023": 0.3454,
+    "2024": 0.3521,
+    "2025": 0.4081,
+    "2026": 0.4259
+   },
+   "RB": {
+    "2021": 0.3887,
+    "2022": 0.4236,
+    "2023": 0.5391,
+    "2024": 0.621,
+    "2025": 0.6254,
+    "2026": 0.5877
+   },
+   "WR": {
+    "2021": 0.3629,
+    "2022": 0.4687,
+    "2023": 0.4968,
+    "2024": 0.515,
+    "2025": 0.4812,
+    "2026": 0.4918
+   },
+   "TE": {
+    "2021": 0.5961,
+    "2022": 0.5322,
+    "2023": 0.6663,
+    "2024": 0.5779,
+    "2025": 0.6374,
+    "2026": 0.5845
+   }
+  }
+ },
+ "point_accuracy": {
+  "std": {
+   "mae": {
+    "mean": 5.5544,
+    "lo": 5.4891,
+    "hi": 5.6197,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 7.1464,
+    "lo": 7.0977,
+    "hi": 7.1951,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.4631,
+    "lo": 0.1505,
+    "hi": 0.7758,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "spearman": {
+    "mean": 0.2781,
+    "lo": 0.252,
+    "hi": 0.3041,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "ewm": {
+   "mae": {
+    "mean": 5.5459,
+    "lo": 5.4881,
+    "hi": 5.6037,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 7.1216,
+    "lo": 7.081,
+    "hi": 7.1622,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.4702,
+    "lo": 0.1972,
+    "hi": 0.7432,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "spearman": {
+    "mean": 0.2818,
+    "lo": 0.2531,
+    "hi": 0.3105,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "xfp": {
+   "mae": {
+    "mean": 5.5614,
+    "lo": 5.4942,
+    "hi": 5.6287,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 7.142,
+    "lo": 7.0937,
+    "hi": 7.1903,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.443,
+    "lo": 0.073,
+    "hi": 0.813,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "spearman": {
+    "mean": 0.2751,
+    "lo": 0.2475,
+    "hi": 0.3028,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "ridge_core": {
+   "mae": {
+    "mean": 5.5123,
+    "lo": 5.4279,
+    "hi": 5.5968,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 7.0431,
+    "lo": 6.9577,
+    "hi": 7.1284,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.2602,
+    "lo": -0.0627,
+    "hi": 0.5832,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "spearman": {
+    "mean": 0.301,
+    "lo": 0.2823,
+    "hi": 0.3198,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "gbm_core": {
+   "mae": {
+    "mean": 5.5344,
+    "lo": 5.4511,
+    "hi": 5.6176,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 7.0739,
+    "lo": 6.9905,
+    "hi": 7.1573,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.3097,
+    "lo": 0.0231,
+    "hi": 0.5962,
+    "seasons": 6,
+    "positive_seasons": 5
+   },
+   "spearman": {
+    "mean": 0.2918,
+    "lo": 0.2725,
+    "hi": 0.3112,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "ens_core": {
+   "mae": {
+    "mean": 5.511,
+    "lo": 5.4292,
+    "hi": 5.5929,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 7.0402,
+    "lo": 6.957,
+    "hi": 7.1235,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.2849,
+    "lo": -0.017,
+    "hi": 0.5869,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "spearman": {
+    "mean": 0.3014,
+    "lo": 0.2814,
+    "hi": 0.3215,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "ens_inj": {
+   "mae": {
+    "mean": 5.4936,
+    "lo": 5.4222,
+    "hi": 5.5651,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 7.0151,
+    "lo": 6.9391,
+    "hi": 7.091,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.2596,
+    "lo": -0.0301,
+    "hi": 0.5494,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "spearman": {
+    "mean": 0.3069,
+    "lo": 0.2861,
+    "hi": 0.3278,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "ens_veg": {
+   "mae": {
+    "mean": 5.4712,
+    "lo": 5.3884,
+    "hi": 5.5539,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 6.9975,
+    "lo": 6.9202,
+    "hi": 7.0749,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.3117,
+    "lo": 0.0503,
+    "hi": 0.5731,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "spearman": {
+    "mean": 0.321,
+    "lo": 0.2983,
+    "hi": 0.3437,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "ridge_all": {
+   "mae": {
+    "mean": 5.4693,
+    "lo": 5.3946,
+    "hi": 5.544,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 6.9924,
+    "lo": 6.9196,
+    "hi": 7.0652,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.2482,
+    "lo": -0.0072,
+    "hi": 0.5036,
+    "seasons": 6,
+    "positive_seasons": 5
+   },
+   "spearman": {
+    "mean": 0.3179,
+    "lo": 0.2977,
+    "hi": 0.338,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "gbm_all": {
+   "mae": {
+    "mean": 5.4747,
+    "lo": 5.3975,
+    "hi": 5.5519,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 6.9977,
+    "lo": 6.9231,
+    "hi": 7.0723,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.2971,
+    "lo": 0.0499,
+    "hi": 0.5443,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "spearman": {
+    "mean": 0.3171,
+    "lo": 0.297,
+    "hi": 0.3372,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "ens_all": {
+   "mae": {
+    "mean": 5.4573,
+    "lo": 5.3835,
+    "hi": 5.5311,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 6.9743,
+    "lo": 6.9031,
+    "hi": 7.0455,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.2726,
+    "lo": 0.0234,
+    "hi": 0.5219,
+    "seasons": 6,
+    "positive_seasons": 5
+   },
+   "spearman": {
+    "mean": 0.3234,
+    "lo": 0.3029,
+    "hi": 0.3438,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "cons_t": {
+   "mae": {
+    "mean": 5.4746,
+    "lo": 5.4098,
+    "hi": 5.5394,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 6.9688,
+    "lo": 6.9175,
+    "hi": 7.02,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": -0.0608,
+    "lo": -0.3116,
+    "hi": 0.1901,
+    "seasons": 6,
+    "positive_seasons": 1
+   },
+   "spearman": {
+    "mean": 0.3175,
+    "lo": 0.3007,
+    "hi": 0.3343,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "cons_s": {
+   "mae": {
+    "mean": 5.4519,
+    "lo": 5.394,
+    "hi": 5.5099,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 6.9296,
+    "lo": 6.8803,
+    "hi": 6.9788,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": -0.0984,
+    "lo": -0.3541,
+    "hi": 0.1572,
+    "seasons": 6,
+    "positive_seasons": 1
+   },
+   "spearman": {
+    "mean": 0.3286,
+    "lo": 0.3108,
+    "hi": 0.3464,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "blend_xfp": {
+   "mae": {
+    "mean": 5.4335,
+    "lo": 5.3673,
+    "hi": 5.4997,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 6.9321,
+    "lo": 6.8855,
+    "hi": 6.9786,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.1126,
+    "lo": -0.2089,
+    "hi": 0.4341,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "spearman": {
+    "mean": 0.3261,
+    "lo": 0.308,
+    "hi": 0.3443,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "blend_core": {
+   "mae": {
+    "mean": 5.4285,
+    "lo": 5.357,
+    "hi": 5.5001,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 6.9217,
+    "lo": 6.867,
+    "hi": 6.9763,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.1151,
+    "lo": -0.1998,
+    "hi": 0.43,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "spearman": {
+    "mean": 0.3304,
+    "lo": 0.3109,
+    "hi": 0.3499,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "blend_inj": {
+   "mae": {
+    "mean": 5.427,
+    "lo": 5.3583,
+    "hi": 5.4957,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 6.9175,
+    "lo": 6.862,
+    "hi": 6.973,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.1102,
+    "lo": -0.2059,
+    "hi": 0.4263,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "spearman": {
+    "mean": 0.3321,
+    "lo": 0.3146,
+    "hi": 0.3496,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "blend_all": {
+   "mae": {
+    "mean": 5.4153,
+    "lo": 5.3484,
+    "hi": 5.4822,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 6.906,
+    "lo": 6.852,
+    "hi": 6.9599,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.1236,
+    "lo": -0.1561,
+    "hi": 0.4033,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "spearman": {
+    "mean": 0.3358,
+    "lo": 0.3173,
+    "hi": 0.3542,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  },
+  "gbm_resid": {
+   "mae": {
+    "mean": 5.4263,
+    "lo": 5.3611,
+    "hi": 5.4915,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "rmse": {
+    "mean": 6.9133,
+    "lo": 6.8612,
+    "hi": 6.9654,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "bias": {
+    "mean": 0.0488,
+    "lo": -0.2256,
+    "hi": 0.3232,
+    "seasons": 6,
+    "positive_seasons": 3
+   },
+   "spearman": {
+    "mean": 0.3323,
+    "lo": 0.3142,
+    "hi": 0.3505,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "n": 11563
+  }
+ },
+ "point_accuracy_by_pos": {
+  "QB": {
+   "std": {
+    "mae": 6.062,
+    "rmse": 7.675,
+    "spearman": 0.274
+   },
+   "xfp": {
+    "mae": 6.07,
+    "rmse": 7.676,
+    "spearman": 0.272
+   },
+   "ens_core": {
+    "mae": 5.989,
+    "rmse": 7.55,
+    "spearman": 0.29
+   },
+   "ens_all": {
+    "mae": 5.919,
+    "rmse": 7.455,
+    "spearman": 0.326
+   },
+   "cons_t": {
+    "mae": 5.895,
+    "rmse": 7.409,
+    "spearman": 0.321
+   },
+   "cons_s": {
+    "mae": 5.872,
+    "rmse": 7.376,
+    "spearman": 0.328
+   },
+   "blend_all": {
+    "mae": 5.832,
+    "rmse": 7.339,
+    "spearman": 0.334
+   }
+  },
+  "RB": {
+   "std": {
+    "mae": 5.921,
+    "rmse": 7.618,
+    "spearman": 0.306
+   },
+   "xfp": {
+    "mae": 5.919,
+    "rmse": 7.607,
+    "spearman": 0.306
+   },
+   "ens_core": {
+    "mae": 5.815,
+    "rmse": 7.441,
+    "spearman": 0.337
+   },
+   "ens_all": {
+    "mae": 5.746,
+    "rmse": 7.359,
+    "spearman": 0.354
+   },
+   "cons_t": {
+    "mae": 5.761,
+    "rmse": 7.392,
+    "spearman": 0.353
+   },
+   "cons_s": {
+    "mae": 5.715,
+    "rmse": 7.309,
+    "spearman": 0.375
+   },
+   "blend_all": {
+    "mae": 5.698,
+    "rmse": 7.285,
+    "spearman": 0.373
+   }
+  },
+  "TE": {
+   "std": {
+    "mae": 4.6,
+    "rmse": 6.012,
+    "spearman": 0.223
+   },
+   "xfp": {
+    "mae": 4.599,
+    "rmse": 6.017,
+    "spearman": 0.21
+   },
+   "ens_core": {
+    "mae": 4.581,
+    "rmse": 5.904,
+    "spearman": 0.257
+   },
+   "ens_all": {
+    "mae": 4.551,
+    "rmse": 5.884,
+    "spearman": 0.276
+   },
+   "cons_t": {
+    "mae": 4.603,
+    "rmse": 5.9,
+    "spearman": 0.245
+   },
+   "cons_s": {
+    "mae": 4.595,
+    "rmse": 5.89,
+    "spearman": 0.254
+   },
+   "blend_all": {
+    "mae": 4.556,
+    "rmse": 5.861,
+    "spearman": 0.278
+   }
+  },
+  "WR": {
+   "std": {
+    "mae": 5.404,
+    "rmse": 6.915,
+    "spearman": 0.309
+   },
+   "xfp": {
+    "mae": 5.419,
+    "rmse": 6.911,
+    "spearman": 0.312
+   },
+   "ens_core": {
+    "mae": 5.407,
+    "rmse": 6.871,
+    "spearman": 0.323
+   },
+   "ens_all": {
+    "mae": 5.362,
+    "rmse": 6.816,
+    "spearman": 0.338
+   },
+   "cons_t": {
+    "mae": 5.39,
+    "rmse": 6.799,
+    "spearman": 0.351
+   },
+   "cons_s": {
+    "mae": 5.377,
+    "rmse": 6.78,
+    "spearman": 0.358
+   },
+   "blend_all": {
+    "mae": 5.329,
+    "rmse": 6.763,
+    "spearman": 0.357
+   }
+  }
+ },
+ "rmse_change_vs_consensus": {
+  "std": {
+   "mean": 0.2168,
+   "lo": 0.1864,
+   "hi": 0.2473,
+   "seasons": 6,
+   "positive_seasons": 6
+  },
+  "ewm": {
+   "mean": 0.192,
+   "lo": 0.15,
+   "hi": 0.234,
+   "seasons": 6,
+   "positive_seasons": 6
+  },
+  "xfp": {
+   "mean": 0.2125,
+   "lo": 0.1887,
+   "hi": 0.2362,
+   "seasons": 6,
+   "positive_seasons": 6
+  },
+  "ridge_core": {
+   "mean": 0.1135,
+   "lo": 0.0549,
+   "hi": 0.1721,
+   "seasons": 6,
+   "positive_seasons": 6
+  },
+  "gbm_core": {
+   "mean": 0.1443,
+   "lo": 0.0807,
+   "hi": 0.2079,
+   "seasons": 6,
+   "positive_seasons": 6
+  },
+  "ens_core": {
+   "mean": 0.1106,
+   "lo": 0.0489,
+   "hi": 0.1724,
+   "seasons": 6,
+   "positive_seasons": 6
+  },
+  "ens_inj": {
+   "mean": 0.0855,
+   "lo": 0.0306,
+   "hi": 0.1404,
+   "seasons": 6,
+   "positive_seasons": 6
+  },
+  "ens_veg": {
+   "mean": 0.068,
+   "lo": 0.0084,
+   "hi": 0.1275,
+   "seasons": 6,
+   "positive_seasons": 5
+  },
+  "ridge_all": {
+   "mean": 0.0628,
+   "lo": 0.018,
+   "hi": 0.1077,
+   "seasons": 6,
+   "positive_seasons": 6
+  },
+  "gbm_all": {
+   "mean": 0.0681,
+   "lo": 0.0087,
+   "hi": 0.1275,
+   "seasons": 6,
+   "positive_seasons": 5
+  },
+  "ens_all": {
+   "mean": 0.0447,
+   "lo": -0.007,
+   "hi": 0.0965,
+   "seasons": 6,
+   "positive_seasons": 5
+  },
+  "cons_t": {
+   "mean": 0.0392,
+   "lo": 0.0244,
+   "hi": 0.054,
+   "seasons": 6,
+   "positive_seasons": 6
+  },
+  "cons_s": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "seasons": 6,
+   "positive_seasons": 0
+  },
+  "blend_xfp": {
+   "mean": 0.0025,
+   "lo": -0.0112,
+   "hi": 0.0161,
+   "seasons": 6,
+   "positive_seasons": 3
+  },
+  "blend_core": {
+   "mean": -0.0079,
+   "lo": -0.0303,
+   "hi": 0.0145,
+   "seasons": 6,
+   "positive_seasons": 2
+  },
+  "blend_inj": {
+   "mean": -0.0121,
+   "lo": -0.0363,
+   "hi": 0.0121,
+   "seasons": 6,
+   "positive_seasons": 2
+  },
+  "blend_all": {
+   "mean": -0.0236,
+   "lo": -0.0491,
+   "hi": 0.0019,
+   "seasons": 6,
+   "positive_seasons": 1
+  },
+  "gbm_resid": {
+   "mean": -0.0163,
+   "lo": -0.0393,
+   "hi": 0.0068,
+   "seasons": 6,
+   "positive_seasons": 1
+  }
+ },
+ "close_pairs": {
+  "std": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.3258,
+    "lo": -0.4168,
+    "hi": -0.2348,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4097,
+    "week_hi": -0.2429,
+    "by_season": {
+     "2021": -0.3174,
+     "2022": -0.3402,
+     "2023": -0.4695,
+     "2024": -0.2234,
+     "2025": -0.3525,
+     "2026": -0.2517
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5072,
+    "lo": 0.4977,
+    "hi": 0.5167,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.4991,
+    "week_hi": 0.5145,
+    "by_season": {
+     "2021": 0.5021,
+     "2022": 0.5013,
+     "2023": 0.4963,
+     "2024": 0.5183,
+     "2025": 0.5076,
+     "2026": 0.5176
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.3292,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.9921,
+    "lo": -1.2621,
+    "hi": -0.7222,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -1.2438,
+    "week_hi": -0.7387,
+    "by_season": {
+     "2021": -0.9832,
+     "2022": -1.0888,
+     "2023": -1.4074,
+     "2024": -0.6691,
+     "2025": -1.0215,
+     "2026": -0.783
+    },
+    "n": 18573
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.3095,
+     "lo": -0.4785,
+     "hi": -0.1405,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.5119,
+     "week_hi": -0.1217,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.3116,
+     "lo": -0.4039,
+     "hi": -0.2192,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4528,
+     "week_hi": -0.1713,
+     "n": 14890
+    },
+    "TE": {
+     "mean": -0.1521,
+     "lo": -0.3309,
+     "hi": 0.0266,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.3115,
+     "week_hi": 0.0101,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.3539,
+     "lo": -0.481,
+     "hi": -0.2269,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4712,
+     "week_hi": -0.2391,
+     "n": 30157
+    }
+   }
+  },
+  "ewm": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.2835,
+    "lo": -0.3608,
+    "hi": -0.2061,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.3653,
+    "week_hi": -0.1983,
+    "by_season": {
+     "2021": -0.1968,
+     "2022": -0.2629,
+     "2023": -0.3671,
+     "2024": -0.2747,
+     "2025": -0.3759,
+     "2026": -0.2233
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.51,
+    "lo": 0.5026,
+    "hi": 0.5174,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5022,
+    "week_hi": 0.5172,
+    "by_season": {
+     "2021": 0.5127,
+     "2022": 0.5102,
+     "2023": 0.4996,
+     "2024": 0.512,
+     "2025": 0.5053,
+     "2026": 0.5204
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.3341,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.8345,
+    "lo": -1.0357,
+    "hi": -0.6333,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -1.0838,
+    "week_hi": -0.5764,
+    "by_season": {
+     "2021": -0.6339,
+     "2022": -0.805,
+     "2023": -1.0834,
+     "2024": -0.7512,
+     "2025": -1.0561,
+     "2026": -0.6774
+    },
+    "n": 18850
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.16,
+     "lo": -0.5089,
+     "hi": 0.1889,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.3627,
+     "week_hi": 0.0219,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.2813,
+     "lo": -0.4791,
+     "hi": -0.0834,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4119,
+     "week_hi": -0.1241,
+     "n": 14890
+    },
+    "TE": {
+     "mean": -0.1035,
+     "lo": -0.2893,
+     "hi": 0.0822,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.2864,
+     "week_hi": 0.082,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.3306,
+     "lo": -0.4374,
+     "hi": -0.2239,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4452,
+     "week_hi": -0.2202,
+     "n": 30157
+    }
+   }
+  },
+  "xfp": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.3044,
+    "lo": -0.4301,
+    "hi": -0.1787,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.3839,
+    "week_hi": -0.2276,
+    "by_season": {
+     "2021": -0.3668,
+     "2022": -0.3001,
+     "2023": -0.5038,
+     "2024": -0.1866,
+     "2025": -0.2817,
+     "2026": -0.1874
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5104,
+    "lo": 0.4978,
+    "hi": 0.523,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5029,
+    "week_hi": 0.5168,
+    "by_season": {
+     "2021": 0.5009,
+     "2022": 0.5054,
+     "2023": 0.4957,
+     "2024": 0.5224,
+     "2025": 0.5123,
+     "2026": 0.526
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.3295,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.9267,
+    "lo": -1.2981,
+    "hi": -0.5552,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -1.17,
+    "week_hi": -0.6964,
+    "by_season": {
+     "2021": -1.0839,
+     "2022": -0.9668,
+     "2023": -1.5148,
+     "2024": -0.5721,
+     "2025": -0.8447,
+     "2026": -0.5777
+    },
+    "n": 18588
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.22,
+     "lo": -0.4683,
+     "hi": 0.0282,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.4206,
+     "week_hi": -0.0385,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.3322,
+     "lo": -0.4222,
+     "hi": -0.2422,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4688,
+     "week_hi": -0.2018,
+     "n": 14890
+    },
+    "TE": {
+     "mean": -0.2078,
+     "lo": -0.3632,
+     "hi": -0.0524,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4056,
+     "week_hi": -0.0208,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.3177,
+     "lo": -0.4922,
+     "hi": -0.1431,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4294,
+     "week_hi": -0.2158,
+     "n": 30157
+    }
+   }
+  },
+  "ridge_core": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.166,
+    "lo": -0.2817,
+    "hi": -0.0503,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.2426,
+    "week_hi": -0.0767,
+    "by_season": {
+     "2021": -0.0613,
+     "2022": -0.0261,
+     "2023": -0.1382,
+     "2024": -0.2657,
+     "2025": -0.3004,
+     "2026": -0.2043
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5227,
+    "lo": 0.5135,
+    "hi": 0.532,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5158,
+    "week_hi": 0.5303,
+    "by_season": {
+     "2021": 0.5259,
+     "2022": 0.5319,
+     "2023": 0.5256,
+     "2024": 0.5134,
+     "2025": 0.5102,
+     "2026": 0.5294
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.3246,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.5064,
+    "lo": -0.853,
+    "hi": -0.1598,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.7406,
+    "week_hi": -0.2344,
+    "by_season": {
+     "2021": -0.1993,
+     "2022": -0.0826,
+     "2023": -0.4153,
+     "2024": -0.8027,
+     "2025": -0.9055,
+     "2026": -0.6332
+    },
+    "n": 18312
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.1163,
+     "lo": -0.3461,
+     "hi": 0.1135,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.3187,
+     "week_hi": 0.0731,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.2035,
+     "lo": -0.5369,
+     "hi": 0.13,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.3374,
+     "week_hi": -0.0343,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.0857,
+     "lo": -0.0504,
+     "hi": 0.2219,
+     "seasons": 6,
+     "positive_seasons": 4,
+     "week_lo": -0.0705,
+     "week_hi": 0.2268,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.1845,
+     "lo": -0.3382,
+     "hi": -0.0308,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.312,
+     "week_hi": -0.0582,
+     "n": 30157
+    }
+   }
+  },
+  "gbm_core": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.1992,
+    "lo": -0.3324,
+    "hi": -0.0659,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.2763,
+    "week_hi": -0.1129,
+    "by_season": {
+     "2021": -0.1493,
+     "2022": 0.0221,
+     "2023": -0.2016,
+     "2024": -0.3257,
+     "2025": -0.3092,
+     "2026": -0.2315
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5168,
+    "lo": 0.5066,
+    "hi": 0.5269,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5102,
+    "week_hi": 0.524,
+    "by_season": {
+     "2021": 0.5196,
+     "2022": 0.5327,
+     "2023": 0.5144,
+     "2024": 0.5052,
+     "2025": 0.5091,
+     "2026": 0.5196
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.3553,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.5594,
+    "lo": -0.9385,
+    "hi": -0.1803,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.7753,
+    "week_hi": -0.317,
+    "by_season": {
+     "2021": -0.423,
+     "2022": 0.0861,
+     "2023": -0.5993,
+     "2024": -0.8999,
+     "2025": -0.8574,
+     "2026": -0.663
+    },
+    "n": 20041
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.1966,
+     "lo": -0.4965,
+     "hi": 0.1034,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.395,
+     "week_hi": -0.0106,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.1873,
+     "lo": -0.5705,
+     "hi": 0.1958,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.3352,
+     "week_hi": -0.0015,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.1208,
+     "lo": 0.0019,
+     "hi": 0.2397,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": -0.0807,
+     "week_hi": 0.3107,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.2497,
+     "lo": -0.4887,
+     "hi": -0.0107,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.3707,
+     "week_hi": -0.1292,
+     "n": 30157
+    }
+   }
+  },
+  "ens_core": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.1709,
+    "lo": -0.2884,
+    "hi": -0.0533,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.2466,
+    "week_hi": -0.0828,
+    "by_season": {
+     "2021": -0.1432,
+     "2022": 0.006,
+     "2023": -0.1117,
+     "2024": -0.2796,
+     "2025": -0.2891,
+     "2026": -0.2076
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5205,
+    "lo": 0.5103,
+    "hi": 0.5308,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.514,
+    "week_hi": 0.5278,
+    "by_season": {
+     "2021": 0.5171,
+     "2022": 0.5372,
+     "2023": 0.5232,
+     "2024": 0.5109,
+     "2025": 0.5116,
+     "2026": 0.5234
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.332,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.5062,
+    "lo": -0.8608,
+    "hi": -0.1516,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.7305,
+    "week_hi": -0.2429,
+    "by_season": {
+     "2021": -0.4415,
+     "2022": 0.0494,
+     "2023": -0.3497,
+     "2024": -0.824,
+     "2025": -0.8526,
+     "2026": -0.6187
+    },
+    "n": 18731
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.1077,
+     "lo": -0.4132,
+     "hi": 0.1978,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.2994,
+     "week_hi": 0.0768,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.1798,
+     "lo": -0.5181,
+     "hi": 0.1584,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.3253,
+     "week_hi": -0.0009,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.1091,
+     "lo": 0.0125,
+     "hi": 0.2057,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": -0.0602,
+     "week_hi": 0.2696,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.2158,
+     "lo": -0.4173,
+     "hi": -0.0144,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.3349,
+     "week_hi": -0.091,
+     "n": 30157
+    }
+   }
+  },
+  "ens_inj": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.1207,
+    "lo": -0.224,
+    "hi": -0.0174,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.189,
+    "week_hi": -0.0416,
+    "by_season": {
+     "2021": -0.0801,
+     "2022": 0.0272,
+     "2023": -0.103,
+     "2024": -0.2337,
+     "2025": -0.2287,
+     "2026": -0.106
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5248,
+    "lo": 0.5146,
+    "hi": 0.5349,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5182,
+    "week_hi": 0.5319,
+    "by_season": {
+     "2021": 0.5251,
+     "2022": 0.5372,
+     "2023": 0.5248,
+     "2024": 0.5121,
+     "2025": 0.5159,
+     "2026": 0.5335
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.331,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.3578,
+    "lo": -0.6703,
+    "hi": -0.0453,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.5674,
+    "week_hi": -0.1214,
+    "by_season": {
+     "2021": -0.2468,
+     "2022": 0.0901,
+     "2023": -0.3091,
+     "2024": -0.6949,
+     "2025": -0.6902,
+     "2026": -0.2958
+    },
+    "n": 18672
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.1404,
+     "lo": -0.4297,
+     "hi": 0.1489,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.3284,
+     "week_hi": 0.0349,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.1618,
+     "lo": -0.5091,
+     "hi": 0.1856,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.3068,
+     "week_hi": 0.017,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.1544,
+     "lo": 0.0282,
+     "hi": 0.2805,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": -0.0194,
+     "week_hi": 0.3061,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.1297,
+     "lo": -0.297,
+     "hi": 0.0377,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.2376,
+     "week_hi": -0.0212,
+     "n": 30157
+    }
+   }
+  },
+  "ens_veg": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.0708,
+    "lo": -0.1962,
+    "hi": 0.0545,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.1451,
+    "week_hi": 0.0111,
+    "by_season": {
+     "2021": -0.0359,
+     "2022": 0.1132,
+     "2023": -0.0575,
+     "2024": -0.2353,
+     "2025": -0.1627,
+     "2026": -0.047
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5294,
+    "lo": 0.5182,
+    "hi": 0.5407,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5228,
+    "week_hi": 0.5365,
+    "by_season": {
+     "2021": 0.5298,
+     "2022": 0.5447,
+     "2023": 0.5276,
+     "2024": 0.5152,
+     "2025": 0.5213,
+     "2026": 0.5378
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.3254,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.2142,
+    "lo": -0.6025,
+    "hi": 0.1742,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.4359,
+    "week_hi": 0.044,
+    "by_season": {
+     "2021": -0.1139,
+     "2022": 0.3523,
+     "2023": -0.192,
+     "2024": -0.7478,
+     "2025": -0.4599,
+     "2026": -0.1237
+    },
+    "n": 18354
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.0766,
+     "lo": -0.1373,
+     "hi": 0.2906,
+     "seasons": 6,
+     "positive_seasons": 4,
+     "week_lo": -0.095,
+     "week_hi": 0.2382,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.1113,
+     "lo": -0.4652,
+     "hi": 0.2425,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.2689,
+     "week_hi": 0.0776,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.1654,
+     "lo": -0.0219,
+     "hi": 0.3527,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": -0.0057,
+     "week_hi": 0.3197,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.1101,
+     "lo": -0.346,
+     "hi": 0.1258,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.233,
+     "week_hi": 0.0106,
+     "n": 30157
+    }
+   }
+  },
+  "ridge_all": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.0634,
+    "lo": -0.1487,
+    "hi": 0.022,
+    "seasons": 6,
+    "positive_seasons": 2,
+    "week_lo": -0.1317,
+    "week_hi": 0.0105,
+    "by_season": {
+     "2021": 0.0023,
+     "2022": 0.0271,
+     "2023": -0.0208,
+     "2024": -0.1725,
+     "2025": -0.1459,
+     "2026": -0.0704
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5308,
+    "lo": 0.5224,
+    "hi": 0.5393,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5243,
+    "week_hi": 0.5376,
+    "by_season": {
+     "2021": 0.5342,
+     "2022": 0.5377,
+     "2023": 0.5342,
+     "2024": 0.5178,
+     "2025": 0.5241,
+     "2026": 0.5369
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.3205,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.1991,
+    "lo": -0.4576,
+    "hi": 0.0594,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.4141,
+    "week_hi": 0.0317,
+    "by_season": {
+     "2021": -0.001,
+     "2022": 0.0589,
+     "2023": -0.062,
+     "2024": -0.5223,
+     "2025": -0.4716,
+     "2026": -0.1965
+    },
+    "n": 18079
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.0295,
+     "lo": -0.2583,
+     "hi": 0.1993,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.219,
+     "week_hi": 0.1569,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.0926,
+     "lo": -0.4587,
+     "hi": 0.2735,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.2282,
+     "week_hi": 0.0706,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.1483,
+     "lo": -0.0299,
+     "hi": 0.3265,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": -0.0078,
+     "week_hi": 0.2934,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.0759,
+     "lo": -0.1955,
+     "hi": 0.0437,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.1786,
+     "week_hi": 0.0304,
+     "n": 30157
+    }
+   }
+  },
+  "gbm_all": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.0738,
+    "lo": -0.1917,
+    "hi": 0.0441,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.1374,
+    "week_hi": 0.0008,
+    "by_season": {
+     "2021": -0.0684,
+     "2022": 0.1337,
+     "2023": -0.0785,
+     "2024": -0.1967,
+     "2025": -0.1415,
+     "2026": -0.0916
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5279,
+    "lo": 0.5161,
+    "hi": 0.5397,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5223,
+    "week_hi": 0.5345,
+    "by_season": {
+     "2021": 0.5275,
+     "2022": 0.5486,
+     "2023": 0.526,
+     "2024": 0.5144,
+     "2025": 0.5234,
+     "2026": 0.5275
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.346,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.2158,
+    "lo": -0.562,
+    "hi": 0.1305,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.3996,
+    "week_hi": -0.0028,
+    "by_season": {
+     "2021": -0.1891,
+     "2022": 0.3913,
+     "2023": -0.2676,
+     "2024": -0.5864,
+     "2025": -0.401,
+     "2026": -0.2419
+    },
+    "n": 19519
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.0373,
+     "lo": -0.2653,
+     "hi": 0.3399,
+     "seasons": 6,
+     "positive_seasons": 4,
+     "week_lo": -0.1214,
+     "week_hi": 0.1877,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.0841,
+     "lo": -0.4592,
+     "hi": 0.2911,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.242,
+     "week_hi": 0.1054,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.1631,
+     "lo": -0.0091,
+     "hi": 0.3353,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": -0.0259,
+     "week_hi": 0.3308,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.1187,
+     "lo": -0.342,
+     "hi": 0.1045,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.2217,
+     "week_hi": -0.0143,
+     "n": 30157
+    }
+   }
+  },
+  "ens_all": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.0425,
+    "lo": -0.1544,
+    "hi": 0.0694,
+    "seasons": 6,
+    "positive_seasons": 2,
+    "week_lo": -0.1048,
+    "week_hi": 0.0318,
+    "by_season": {
+     "2021": 0.0168,
+     "2022": 0.1001,
+     "2023": -0.0269,
+     "2024": -0.2062,
+     "2025": -0.1169,
+     "2026": -0.0215
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.531,
+    "lo": 0.5201,
+    "hi": 0.5419,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.525,
+    "week_hi": 0.5379,
+    "by_season": {
+     "2021": 0.5348,
+     "2022": 0.5462,
+     "2023": 0.5299,
+     "2024": 0.5155,
+     "2025": 0.525,
+     "2026": 0.5346
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.3237,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.129,
+    "lo": -0.4757,
+    "hi": 0.2177,
+    "seasons": 6,
+    "positive_seasons": 2,
+    "week_lo": -0.3242,
+    "week_hi": 0.0997,
+    "by_season": {
+     "2021": 0.0594,
+     "2022": 0.2971,
+     "2023": -0.0957,
+     "2024": -0.6421,
+     "2025": -0.3624,
+     "2026": -0.0303
+    },
+    "n": 18263
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.0796,
+     "lo": -0.1438,
+     "hi": 0.3029,
+     "seasons": 6,
+     "positive_seasons": 4,
+     "week_lo": -0.0929,
+     "week_hi": 0.2446,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.0731,
+     "lo": -0.4108,
+     "hi": 0.2646,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.2157,
+     "week_hi": 0.1007,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.1512,
+     "lo": 0.0326,
+     "hi": 0.2698,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": -0.0181,
+     "week_hi": 0.309,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.0749,
+     "lo": -0.275,
+     "hi": 0.1252,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.1795,
+     "week_hi": 0.0324,
+     "n": 30157
+    }
+   }
+  },
+  "cons_t": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.108,
+    "lo": -0.1504,
+    "hi": -0.0657,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.1389,
+    "week_hi": -0.0761,
+    "by_season": {
+     "2021": -0.0671,
+     "2022": -0.0709,
+     "2023": -0.0871,
+     "2024": -0.1148,
+     "2025": -0.1677,
+     "2026": -0.1405
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.525,
+    "lo": 0.5216,
+    "hi": 0.5284,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.521,
+    "week_hi": 0.529,
+    "by_season": {
+     "2021": 0.5237,
+     "2022": 0.5301,
+     "2023": 0.5227,
+     "2024": 0.5276,
+     "2025": 0.5217,
+     "2026": 0.5243
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.0906,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -1.2123,
+    "lo": -1.5717,
+    "hi": -0.8529,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -1.5729,
+    "week_hi": -0.8313,
+    "by_season": {
+     "2021": -0.6456,
+     "2022": -1.1841,
+     "2023": -1.0577,
+     "2024": -1.3684,
+     "2025": -1.6507,
+     "2026": -1.3672
+    },
+    "n": 5109
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.0824,
+     "lo": -0.169,
+     "hi": 0.0041,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.1603,
+     "week_hi": -0.0002,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.2253,
+     "lo": -0.3508,
+     "hi": -0.0997,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.3054,
+     "week_hi": -0.1407,
+     "n": 14890
+    },
+    "TE": {
+     "mean": -0.0437,
+     "lo": -0.1248,
+     "hi": 0.0375,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.1275,
+     "week_hi": 0.0334,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.0641,
+     "lo": -0.1606,
+     "hi": 0.0325,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.1166,
+     "week_hi": -0.0144,
+     "n": 30157
+    }
+   }
+  },
+  "blend_xfp": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.0265,
+    "lo": -0.0606,
+    "hi": 0.0076,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.0473,
+    "week_hi": -0.0077,
+    "by_season": {
+     "2021": -0.0898,
+     "2022": -0.0176,
+     "2023": -0.0296,
+     "2024": -0.0093,
+     "2025": 0.0002,
+     "2026": -0.0129
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5336,
+    "lo": 0.5273,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5297,
+    "week_hi": 0.537,
+    "by_season": {
+     "2021": 0.523,
+     "2022": 0.534,
+     "2023": 0.531,
+     "2024": 0.5397,
+     "2025": 0.5366,
+     "2026": 0.5373
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.0335,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.7257,
+    "lo": -1.0365,
+    "hi": -0.4149,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -1.3029,
+    "week_hi": -0.2107,
+    "by_season": {
+     "2021": -1.1381,
+     "2022": -0.6775,
+     "2023": -0.7423,
+     "2024": -0.3112,
+     "2025": -0.9588,
+     "2026": -0.5264
+    },
+    "n": 1891
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.0008,
+     "lo": -0.0968,
+     "hi": 0.0951,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.0666,
+     "week_hi": 0.0635,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.0703,
+     "lo": -0.2034,
+     "hi": 0.0627,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.1268,
+     "week_hi": -0.0228,
+     "n": 14890
+    },
+    "TE": {
+     "mean": -0.0431,
+     "lo": -0.1325,
+     "hi": 0.0463,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.134,
+     "week_hi": 0.0359,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.0043,
+     "lo": -0.0229,
+     "hi": 0.0144,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.0191,
+     "week_hi": 0.0096,
+     "n": 30157
+    }
+   }
+  },
+  "blend_core": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.0276,
+    "lo": -0.0739,
+    "hi": 0.0187,
+    "seasons": 6,
+    "positive_seasons": 2,
+    "week_lo": -0.0602,
+    "week_hi": 0.013,
+    "by_season": {
+     "2021": -0.0144,
+     "2022": 0.0311,
+     "2023": 0.0089,
+     "2024": -0.0854,
+     "2025": -0.0616,
+     "2026": -0.0443
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5332,
+    "lo": 0.5305,
+    "hi": 0.5359,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5292,
+    "week_hi": 0.5375,
+    "by_season": {
+     "2021": 0.5293,
+     "2022": 0.5368,
+     "2023": 0.5351,
+     "2024": 0.5325,
+     "2025": 0.5331,
+     "2026": 0.5325
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.1006,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.2251,
+    "lo": -0.6494,
+    "hi": 0.1993,
+    "seasons": 6,
+    "positive_seasons": 2,
+    "week_lo": -0.5487,
+    "week_hi": 0.167,
+    "by_season": {
+     "2021": -0.2178,
+     "2022": 0.4095,
+     "2023": 0.0554,
+     "2024": -0.6977,
+     "2025": -0.5267,
+     "2026": -0.3731
+    },
+    "n": 5676
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.0582,
+     "lo": -0.0895,
+     "hi": 0.2059,
+     "seasons": 6,
+     "positive_seasons": 4,
+     "week_lo": -0.0232,
+     "week_hi": 0.1327,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.0545,
+     "lo": -0.2386,
+     "hi": 0.1296,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.1348,
+     "week_hi": 0.0412,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.0892,
+     "lo": -0.0053,
+     "hi": 0.1838,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": -0.0277,
+     "week_hi": 0.1883,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.0458,
+     "lo": -0.1022,
+     "hi": 0.0105,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.091,
+     "week_hi": 0.0023,
+     "n": 30157
+    }
+   }
+  },
+  "blend_inj": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.0055,
+    "lo": -0.0602,
+    "hi": 0.0492,
+    "seasons": 6,
+    "positive_seasons": 3,
+    "week_lo": -0.0465,
+    "week_hi": 0.0431,
+    "by_season": {
+     "2021": 0.0027,
+     "2022": 0.0536,
+     "2023": 0.0446,
+     "2024": -0.086,
+     "2025": -0.0107,
+     "2026": -0.0374
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5352,
+    "lo": 0.5302,
+    "hi": 0.5402,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5308,
+    "week_hi": 0.54,
+    "by_season": {
+     "2021": 0.5312,
+     "2022": 0.5405,
+     "2023": 0.5396,
+     "2024": 0.5281,
+     "2025": 0.5361,
+     "2026": 0.5358
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.1419,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.0252,
+    "lo": -0.4205,
+    "hi": 0.37,
+    "seasons": 6,
+    "positive_seasons": 3,
+    "week_lo": -0.3171,
+    "week_hi": 0.3114,
+    "by_season": {
+     "2021": 0.0282,
+     "2022": 0.4671,
+     "2023": 0.2964,
+     "2024": -0.5794,
+     "2025": -0.1341,
+     "2026": -0.2293
+    },
+    "n": 8007
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.0795,
+     "lo": -0.0512,
+     "hi": 0.2102,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": -0.0017,
+     "week_hi": 0.156,
+     "n": 6587
+    },
+    "RB": {
+     "mean": -0.0636,
+     "lo": -0.3045,
+     "hi": 0.1774,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.1527,
+     "week_hi": 0.0486,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.1316,
+     "lo": 0.0551,
+     "hi": 0.2081,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.0155,
+     "week_hi": 0.2365,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.0089,
+     "lo": -0.0639,
+     "hi": 0.0461,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.0739,
+     "week_hi": 0.0572,
+     "n": 30157
+    }
+   }
+  },
+  "blend_all": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": 0.023,
+    "lo": -0.0558,
+    "hi": 0.1017,
+    "seasons": 6,
+    "positive_seasons": 4,
+    "week_lo": -0.0202,
+    "week_hi": 0.0762,
+    "by_season": {
+     "2021": 0.0688,
+     "2022": 0.1056,
+     "2023": 0.0681,
+     "2024": -0.0999,
+     "2025": 0.0178,
+     "2026": -0.0226
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5383,
+    "lo": 0.5309,
+    "hi": 0.5457,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5338,
+    "week_hi": 0.5433,
+    "by_season": {
+     "2021": 0.5394,
+     "2022": 0.547,
+     "2023": 0.5425,
+     "2024": 0.5261,
+     "2025": 0.5382,
+     "2026": 0.5365
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.1586,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": 0.1604,
+    "lo": -0.342,
+    "hi": 0.6627,
+    "seasons": 6,
+    "positive_seasons": 4,
+    "week_lo": -0.1129,
+    "week_hi": 0.4878,
+    "by_season": {
+     "2021": 0.4055,
+     "2022": 0.7433,
+     "2023": 0.4168,
+     "2024": -0.6301,
+     "2025": 0.0905,
+     "2026": -0.0638
+    },
+    "n": 8947
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.1046,
+     "lo": -0.0202,
+     "hi": 0.2295,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": 0.0129,
+     "week_hi": 0.1962,
+     "n": 6587
+    },
+    "RB": {
+     "mean": 0.0001,
+     "lo": -0.2561,
+     "hi": 0.2563,
+     "seasons": 6,
+     "positive_seasons": 4,
+     "week_lo": -0.0917,
+     "week_hi": 0.1122,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.1853,
+     "lo": 0.1148,
+     "hi": 0.2557,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.0525,
+     "week_hi": 0.3105,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.0031,
+     "lo": -0.0897,
+     "hi": 0.0835,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.0713,
+     "week_hi": 0.0671,
+     "n": 30157
+    }
+   }
+  },
+  "gbm_resid": {
+   "n_decisions": 56412,
+   "gain_per_decision": {
+    "mean": -0.0088,
+    "lo": -0.0807,
+    "hi": 0.0631,
+    "seasons": 6,
+    "positive_seasons": 4,
+    "week_lo": -0.0592,
+    "week_hi": 0.046,
+    "by_season": {
+     "2021": 0.0047,
+     "2022": 0.054,
+     "2023": 0.0279,
+     "2024": -0.1408,
+     "2025": 0.0151,
+     "2026": -0.0137
+    },
+    "n": 56412
+   },
+   "accuracy": {
+    "mean": 0.5343,
+    "lo": 0.5275,
+    "hi": 0.541,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5296,
+    "week_hi": 0.5391,
+    "by_season": {
+     "2021": 0.5319,
+     "2022": 0.5413,
+     "2023": 0.5368,
+     "2024": 0.5225,
+     "2025": 0.5366,
+     "2026": 0.5364
+    },
+    "n": 56412
+   },
+   "accuracy_base": {
+    "mean": 0.5359,
+    "lo": 0.532,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5323,
+    "week_hi": 0.5393,
+    "by_season": {
+     "2021": 0.5308,
+     "2022": 0.5371,
+     "2023": 0.5322,
+     "2024": 0.5407,
+     "2025": 0.5367,
+     "2026": 0.5382
+    },
+    "n": 56412
+   },
+   "share_different": 0.1586,
+   "coin_flip_vs_base": {
+    "mean": -0.4371,
+    "lo": -0.4761,
+    "hi": -0.398,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4694,
+    "week_hi": -0.4023,
+    "by_season": {
+     "2021": -0.3959,
+     "2022": -0.3971,
+     "2023": -0.4685,
+     "2024": -0.4228,
+     "2025": -0.4551,
+     "2026": -0.483
+    },
+    "n": 56412
+   },
+   "left_on_bench_base": {
+    "mean": 3.3368,
+    "lo": 3.2878,
+    "hi": 3.3858,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2743,
+    "week_hi": 3.4016,
+    "by_season": {
+     "2021": 3.4118,
+     "2022": 3.3705,
+     "2023": 3.3016,
+     "2024": 3.3134,
+     "2025": 3.2885,
+     "2026": 3.335
+    },
+    "n": 56412
+   },
+   "gain_when_different": {
+    "mean": -0.0622,
+    "lo": -0.5369,
+    "hi": 0.4125,
+    "seasons": 6,
+    "positive_seasons": 4,
+    "week_lo": -0.3679,
+    "week_hi": 0.2666,
+    "by_season": {
+     "2021": 0.0318,
+     "2022": 0.3461,
+     "2023": 0.1243,
+     "2024": -0.9439,
+     "2025": 0.1259,
+     "2026": -0.0577
+    },
+    "n": 8945
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.0109,
+     "lo": -0.0822,
+     "hi": 0.0603,
+     "seasons": 6,
+     "positive_seasons": 4,
+     "week_lo": -0.1079,
+     "week_hi": 0.0735,
+     "n": 6587
+    },
+    "RB": {
+     "mean": 0.0047,
+     "lo": -0.1697,
+     "hi": 0.179,
+     "seasons": 6,
+     "positive_seasons": 4,
+     "week_lo": -0.0991,
+     "week_hi": 0.1299,
+     "n": 14890
+    },
+    "TE": {
+     "mean": 0.1203,
+     "lo": -0.0421,
+     "hi": 0.2828,
+     "seasons": 6,
+     "positive_seasons": 4,
+     "week_lo": 0.0028,
+     "week_hi": 0.2215,
+     "n": 4778
+    },
+    "WR": {
+     "mean": -0.0356,
+     "lo": -0.1492,
+     "hi": 0.078,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.1113,
+     "week_hi": 0.0361,
+     "n": 30157
+    }
+   }
+  }
+ },
+ "close_trios": {
+  "xfp": {
+   "n_decisions": 135384,
+   "gain_per_decision": {
+    "mean": -0.4707,
+    "lo": -0.6763,
+    "hi": -0.2651,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.6047,
+    "week_hi": -0.3444,
+    "by_season": {
+     "2021": -0.5744,
+     "2022": -0.4675,
+     "2023": -0.792,
+     "2024": -0.2512,
+     "2025": -0.4378,
+     "2026": -0.3013
+    },
+    "n": 135384
+   },
+   "accuracy": {
+    "mean": 0.336,
+    "lo": 0.3211,
+    "hi": 0.351,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3264,
+    "week_hi": 0.3446,
+    "by_season": {
+     "2021": 0.3211,
+     "2022": 0.3293,
+     "2023": 0.322,
+     "2024": 0.3496,
+     "2025": 0.3392,
+     "2026": 0.3548
+    },
+    "n": 135384
+   },
+   "accuracy_base": {
+    "mean": 0.3676,
+    "lo": 0.3628,
+    "hi": 0.3723,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3628,
+    "week_hi": 0.3719,
+    "by_season": {
+     "2021": 0.3635,
+     "2022": 0.3683,
+     "2023": 0.3633,
+     "2024": 0.3704,
+     "2025": 0.3652,
+     "2026": 0.3749
+    },
+    "n": 135384
+   },
+   "share_different": 0.4702,
+   "coin_flip_vs_base": {
+    "mean": -0.568,
+    "lo": -0.6243,
+    "hi": -0.5117,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.6233,
+    "week_hi": -0.5063,
+    "by_season": {
+     "2021": -0.506,
+     "2022": -0.5288,
+     "2023": -0.5738,
+     "2024": -0.54,
+     "2025": -0.6133,
+     "2026": -0.6462
+    },
+    "n": 135384
+   },
+   "left_on_bench_base": {
+    "mean": 5.3593,
+    "lo": 5.292,
+    "hi": 5.4266,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 5.2381,
+    "week_hi": 5.489,
+    "by_season": {
+     "2021": 5.4681,
+     "2022": 5.3763,
+     "2023": 5.3435,
+     "2024": 5.3498,
+     "2025": 5.27,
+     "2026": 5.3481
+    },
+    "n": 135384
+   },
+   "gain_when_different": {
+    "mean": -1.0087,
+    "lo": -1.4428,
+    "hi": -0.5747,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -1.2893,
+    "week_hi": -0.7476,
+    "by_season": {
+     "2021": -1.209,
+     "2022": -1.0344,
+     "2023": -1.6906,
+     "2024": -0.5648,
+     "2025": -0.9267,
+     "2026": -0.6267
+    },
+    "n": 63658
+   }
+  },
+  "ens_core": {
+   "n_decisions": 135384,
+   "gain_per_decision": {
+    "mean": -0.2752,
+    "lo": -0.4906,
+    "hi": -0.0598,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.4115,
+    "week_hi": -0.1267,
+    "by_season": {
+     "2021": -0.2586,
+     "2022": 0.0693,
+     "2023": -0.1896,
+     "2024": -0.4317,
+     "2025": -0.5146,
+     "2026": -0.3259
+    },
+    "n": 135384
+   },
+   "accuracy": {
+    "mean": 0.3496,
+    "lo": 0.3339,
+    "hi": 0.3652,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3403,
+    "week_hi": 0.3598,
+    "by_season": {
+     "2021": 0.3443,
+     "2022": 0.3767,
+     "2023": 0.3515,
+     "2024": 0.3348,
+     "2025": 0.3384,
+     "2026": 0.3516
+    },
+    "n": 135384
+   },
+   "accuracy_base": {
+    "mean": 0.3676,
+    "lo": 0.3628,
+    "hi": 0.3723,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3628,
+    "week_hi": 0.3719,
+    "by_season": {
+     "2021": 0.3635,
+     "2022": 0.3683,
+     "2023": 0.3633,
+     "2024": 0.3704,
+     "2025": 0.3652,
+     "2026": 0.3749
+    },
+    "n": 135384
+   },
+   "share_different": 0.4787,
+   "coin_flip_vs_base": {
+    "mean": -0.568,
+    "lo": -0.6243,
+    "hi": -0.5117,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.6233,
+    "week_hi": -0.5063,
+    "by_season": {
+     "2021": -0.506,
+     "2022": -0.5288,
+     "2023": -0.5738,
+     "2024": -0.54,
+     "2025": -0.6133,
+     "2026": -0.6462
+    },
+    "n": 135384
+   },
+   "left_on_bench_base": {
+    "mean": 5.3593,
+    "lo": 5.292,
+    "hi": 5.4266,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 5.2381,
+    "week_hi": 5.489,
+    "by_season": {
+     "2021": 5.4681,
+     "2022": 5.3763,
+     "2023": 5.3435,
+     "2024": 5.3498,
+     "2025": 5.27,
+     "2026": 5.3481
+    },
+    "n": 135384
+   },
+   "gain_when_different": {
+    "mean": -0.5616,
+    "lo": -1.0005,
+    "hi": -0.1228,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.8397,
+    "week_hi": -0.2551,
+    "by_season": {
+     "2021": -0.5461,
+     "2022": 0.1639,
+     "2023": -0.4271,
+     "2024": -0.8707,
+     "2025": -1.037,
+     "2026": -0.6528
+    },
+    "n": 64810
+   }
+  },
+  "ens_all": {
+   "n_decisions": 135384,
+   "gain_per_decision": {
+    "mean": -0.1143,
+    "lo": -0.3174,
+    "hi": 0.0888,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.231,
+    "week_hi": 0.0162,
+    "by_season": {
+     "2021": -0.032,
+     "2022": 0.1578,
+     "2023": -0.1142,
+     "2024": -0.4272,
+     "2025": -0.1968,
+     "2026": -0.0735
+    },
+    "n": 135384
+   },
+   "accuracy": {
+    "mean": 0.3602,
+    "lo": 0.3441,
+    "hi": 0.3762,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3521,
+    "week_hi": 0.369,
+    "by_season": {
+     "2021": 0.3603,
+     "2022": 0.382,
+     "2023": 0.3605,
+     "2024": 0.3348,
+     "2025": 0.3565,
+     "2026": 0.3668
+    },
+    "n": 135384
+   },
+   "accuracy_base": {
+    "mean": 0.3676,
+    "lo": 0.3628,
+    "hi": 0.3723,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3628,
+    "week_hi": 0.3719,
+    "by_season": {
+     "2021": 0.3635,
+     "2022": 0.3683,
+     "2023": 0.3633,
+     "2024": 0.3704,
+     "2025": 0.3652,
+     "2026": 0.3749
+    },
+    "n": 135384
+   },
+   "share_different": 0.4683,
+   "coin_flip_vs_base": {
+    "mean": -0.568,
+    "lo": -0.6243,
+    "hi": -0.5117,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.6233,
+    "week_hi": -0.5063,
+    "by_season": {
+     "2021": -0.506,
+     "2022": -0.5288,
+     "2023": -0.5738,
+     "2024": -0.54,
+     "2025": -0.6133,
+     "2026": -0.6462
+    },
+    "n": 135384
+   },
+   "left_on_bench_base": {
+    "mean": 5.3593,
+    "lo": 5.292,
+    "hi": 5.4266,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 5.2381,
+    "week_hi": 5.489,
+    "by_season": {
+     "2021": 5.4681,
+     "2022": 5.3763,
+     "2023": 5.3435,
+     "2024": 5.3498,
+     "2025": 5.27,
+     "2026": 5.3481
+    },
+    "n": 135384
+   },
+   "gain_when_different": {
+    "mean": -0.2332,
+    "lo": -0.664,
+    "hi": 0.1975,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.4815,
+    "week_hi": 0.0465,
+    "by_season": {
+     "2021": -0.045,
+     "2022": 0.3201,
+     "2023": -0.2432,
+     "2024": -0.9104,
+     "2025": -0.4028,
+     "2026": -0.1181
+    },
+    "n": 63398
+   }
+  },
+  "blend_core": {
+   "n_decisions": 135384,
+   "gain_per_decision": {
+    "mean": -0.0672,
+    "lo": -0.1554,
+    "hi": 0.021,
+    "seasons": 6,
+    "positive_seasons": 2,
+    "week_lo": -0.1287,
+    "week_hi": 0.0083,
+    "by_season": {
+     "2021": -0.0178,
+     "2022": 0.0275,
+     "2023": 0.0145,
+     "2024": -0.1461,
+     "2025": -0.1513,
+     "2026": -0.13
+    },
+    "n": 135384
+   },
+   "accuracy": {
+    "mean": 0.3628,
+    "lo": 0.3581,
+    "hi": 0.3675,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3572,
+    "week_hi": 0.3688,
+    "by_season": {
+     "2021": 0.36,
+     "2022": 0.369,
+     "2023": 0.3665,
+     "2024": 0.358,
+     "2025": 0.359,
+     "2026": 0.3642
+    },
+    "n": 135384
+   },
+   "accuracy_base": {
+    "mean": 0.3676,
+    "lo": 0.3628,
+    "hi": 0.3723,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3628,
+    "week_hi": 0.3719,
+    "by_season": {
+     "2021": 0.3635,
+     "2022": 0.3683,
+     "2023": 0.3633,
+     "2024": 0.3704,
+     "2025": 0.3652,
+     "2026": 0.3749
+    },
+    "n": 135384
+   },
+   "share_different": 0.1565,
+   "coin_flip_vs_base": {
+    "mean": -0.568,
+    "lo": -0.6243,
+    "hi": -0.5117,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.6233,
+    "week_hi": -0.5063,
+    "by_season": {
+     "2021": -0.506,
+     "2022": -0.5288,
+     "2023": -0.5738,
+     "2024": -0.54,
+     "2025": -0.6133,
+     "2026": -0.6462
+    },
+    "n": 135384
+   },
+   "left_on_bench_base": {
+    "mean": 5.3593,
+    "lo": 5.292,
+    "hi": 5.4266,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 5.2381,
+    "week_hi": 5.489,
+    "by_season": {
+     "2021": 5.4681,
+     "2022": 5.3763,
+     "2023": 5.3435,
+     "2024": 5.3498,
+     "2025": 5.27,
+     "2026": 5.3481
+    },
+    "n": 135384
+   },
+   "gain_when_different": {
+    "mean": -0.3795,
+    "lo": -0.8389,
+    "hi": 0.0798,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.7732,
+    "week_hi": 0.074,
+    "by_season": {
+     "2021": -0.2323,
+     "2022": 0.2353,
+     "2023": -0.0263,
+     "2024": -0.7705,
+     "2025": -0.8378,
+     "2026": -0.6454
+    },
+    "n": 21189
+   }
+  },
+  "blend_all": {
+   "n_decisions": 135384,
+   "gain_per_decision": {
+    "mean": 0.01,
+    "lo": -0.114,
+    "hi": 0.1339,
+    "seasons": 6,
+    "positive_seasons": 3,
+    "week_lo": -0.0709,
+    "week_hi": 0.1036,
+    "by_season": {
+     "2021": 0.1157,
+     "2022": 0.1107,
+     "2023": 0.0917,
+     "2024": -0.1719,
+     "2025": -0.0043,
+     "2026": -0.0823
+    },
+    "n": 135384
+   },
+   "accuracy": {
+    "mean": 0.3699,
+    "lo": 0.3596,
+    "hi": 0.3802,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3636,
+    "week_hi": 0.3767,
+    "by_season": {
+     "2021": 0.3705,
+     "2022": 0.3799,
+     "2023": 0.377,
+     "2024": 0.3518,
+     "2025": 0.3714,
+     "2026": 0.3688
+    },
+    "n": 135384
+   },
+   "accuracy_base": {
+    "mean": 0.3676,
+    "lo": 0.3628,
+    "hi": 0.3723,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3628,
+    "week_hi": 0.3719,
+    "by_season": {
+     "2021": 0.3635,
+     "2022": 0.3683,
+     "2023": 0.3633,
+     "2024": 0.3704,
+     "2025": 0.3652,
+     "2026": 0.3749
+    },
+    "n": 135384
+   },
+   "share_different": 0.2553,
+   "coin_flip_vs_base": {
+    "mean": -0.568,
+    "lo": -0.6243,
+    "hi": -0.5117,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.6233,
+    "week_hi": -0.5063,
+    "by_season": {
+     "2021": -0.506,
+     "2022": -0.5288,
+     "2023": -0.5738,
+     "2024": -0.54,
+     "2025": -0.6133,
+     "2026": -0.6462
+    },
+    "n": 135384
+   },
+   "left_on_bench_base": {
+    "mean": 5.3593,
+    "lo": 5.292,
+    "hi": 5.4266,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 5.2381,
+    "week_hi": 5.489,
+    "by_season": {
+     "2021": 5.4681,
+     "2022": 5.3763,
+     "2023": 5.3435,
+     "2024": 5.3498,
+     "2025": 5.27,
+     "2026": 5.3481
+    },
+    "n": 135384
+   },
+   "gain_when_different": {
+    "mean": 0.0534,
+    "lo": -0.4282,
+    "hi": 0.5351,
+    "seasons": 6,
+    "positive_seasons": 3,
+    "week_lo": -0.266,
+    "week_hi": 0.4183,
+    "by_season": {
+     "2021": 0.4517,
+     "2022": 0.4771,
+     "2023": 0.344,
+     "2024": -0.6745,
+     "2025": -0.023,
+     "2026": -0.2547
+    },
+    "n": 34559
+   }
+  },
+  "gbm_resid": {
+   "n_decisions": 135384,
+   "gain_per_decision": {
+    "mean": -0.0385,
+    "lo": -0.216,
+    "hi": 0.139,
+    "seasons": 6,
+    "positive_seasons": 3,
+    "week_lo": -0.1375,
+    "week_hi": 0.0657,
+    "by_season": {
+     "2021": -0.0052,
+     "2022": 0.0861,
+     "2023": 0.0921,
+     "2024": -0.3656,
+     "2025": 0.009,
+     "2026": -0.0474
+    },
+    "n": 135384
+   },
+   "accuracy": {
+    "mean": 0.3656,
+    "lo": 0.3533,
+    "hi": 0.3779,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3585,
+    "week_hi": 0.3728,
+    "by_season": {
+     "2021": 0.3641,
+     "2022": 0.3721,
+     "2023": 0.3732,
+     "2024": 0.3426,
+     "2025": 0.3712,
+     "2026": 0.3704
+    },
+    "n": 135384
+   },
+   "accuracy_base": {
+    "mean": 0.3676,
+    "lo": 0.3628,
+    "hi": 0.3723,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3628,
+    "week_hi": 0.3719,
+    "by_season": {
+     "2021": 0.3635,
+     "2022": 0.3683,
+     "2023": 0.3633,
+     "2024": 0.3704,
+     "2025": 0.3652,
+     "2026": 0.3749
+    },
+    "n": 135384
+   },
+   "share_different": 0.2645,
+   "coin_flip_vs_base": {
+    "mean": -0.568,
+    "lo": -0.6243,
+    "hi": -0.5117,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.6233,
+    "week_hi": -0.5063,
+    "by_season": {
+     "2021": -0.506,
+     "2022": -0.5288,
+     "2023": -0.5738,
+     "2024": -0.54,
+     "2025": -0.6133,
+     "2026": -0.6462
+    },
+    "n": 135384
+   },
+   "left_on_bench_base": {
+    "mean": 5.3593,
+    "lo": 5.292,
+    "hi": 5.4266,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 5.2381,
+    "week_hi": 5.489,
+    "by_season": {
+     "2021": 5.4681,
+     "2022": 5.3763,
+     "2023": 5.3435,
+     "2024": 5.3498,
+     "2025": 5.27,
+     "2026": 5.3481
+    },
+    "n": 135384
+   },
+   "gain_when_different": {
+    "mean": -0.1491,
+    "lo": -0.7889,
+    "hi": 0.4907,
+    "seasons": 6,
+    "positive_seasons": 3,
+    "week_lo": -0.489,
+    "week_hi": 0.2261,
+    "by_season": {
+     "2021": -0.0269,
+     "2022": 0.3131,
+     "2023": 0.2654,
+     "2024": -1.3387,
+     "2025": 0.0578,
+     "2026": -0.1654
+    },
+    "n": 35815
+   }
+  },
+  "cons_t": {
+   "n_decisions": 135384,
+   "gain_per_decision": {
+    "mean": -0.1441,
+    "lo": -0.2241,
+    "hi": -0.0642,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.1965,
+    "week_hi": -0.0875,
+    "by_season": {
+     "2021": -0.046,
+     "2022": -0.0993,
+     "2023": -0.1752,
+     "2024": -0.0947,
+     "2025": -0.2464,
+     "2026": -0.2033
+    },
+    "n": 135384
+   },
+   "accuracy": {
+    "mean": 0.3559,
+    "lo": 0.3491,
+    "hi": 0.3627,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3498,
+    "week_hi": 0.3616,
+    "by_season": {
+     "2021": 0.3581,
+     "2022": 0.3614,
+     "2023": 0.349,
+     "2024": 0.3626,
+     "2025": 0.3469,
+     "2026": 0.3573
+    },
+    "n": 135384
+   },
+   "accuracy_base": {
+    "mean": 0.3676,
+    "lo": 0.3628,
+    "hi": 0.3723,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.3628,
+    "week_hi": 0.3719,
+    "by_season": {
+     "2021": 0.3635,
+     "2022": 0.3683,
+     "2023": 0.3633,
+     "2024": 0.3704,
+     "2025": 0.3652,
+     "2026": 0.3749
+    },
+    "n": 135384
+   },
+   "share_different": 0.1427,
+   "coin_flip_vs_base": {
+    "mean": -0.568,
+    "lo": -0.6243,
+    "hi": -0.5117,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.6233,
+    "week_hi": -0.5063,
+    "by_season": {
+     "2021": -0.506,
+     "2022": -0.5288,
+     "2023": -0.5738,
+     "2024": -0.54,
+     "2025": -0.6133,
+     "2026": -0.6462
+    },
+    "n": 135384
+   },
+   "left_on_bench_base": {
+    "mean": 5.3593,
+    "lo": 5.292,
+    "hi": 5.4266,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 5.2381,
+    "week_hi": 5.489,
+    "by_season": {
+     "2021": 5.4681,
+     "2022": 5.3763,
+     "2023": 5.3435,
+     "2024": 5.3498,
+     "2025": 5.27,
+     "2026": 5.3481
+    },
+    "n": 135384
+   },
+   "gain_when_different": {
+    "mean": -1.1059,
+    "lo": -1.5514,
+    "hi": -0.6604,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -1.4989,
+    "week_hi": -0.673,
+    "by_season": {
+     "2021": -0.3681,
+     "2022": -1.0455,
+     "2023": -1.5483,
+     "2024": -0.9508,
+     "2025": -1.3986,
+     "2026": -1.3241
+    },
+    "n": 19316
+   }
+  }
+ },
+ "flex_pairs": {
+  "xfp": {
+   "n_decisions": 51058,
+   "gain_per_decision": {
+    "mean": -0.1498,
+    "lo": -0.2937,
+    "hi": -0.0058,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.2503,
+    "week_hi": -0.0553,
+    "by_season": {
+     "2021": -0.2705,
+     "2022": -0.1669,
+     "2023": -0.2225,
+     "2024": 0.112,
+     "2025": -0.2204,
+     "2026": -0.1303
+    },
+    "n": 51058
+   },
+   "accuracy": {
+    "mean": 0.5114,
+    "lo": 0.4997,
+    "hi": 0.5231,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5026,
+    "week_hi": 0.5196,
+    "by_season": {
+     "2021": 0.4953,
+     "2022": 0.5171,
+     "2023": 0.5056,
+     "2024": 0.5279,
+     "2025": 0.5079,
+     "2026": 0.5149
+    },
+    "n": 51058
+   },
+   "accuracy_base": {
+    "mean": 0.5227,
+    "lo": 0.5178,
+    "hi": 0.5276,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5188,
+    "week_hi": 0.5264,
+    "by_season": {
+     "2021": 0.523,
+     "2022": 0.5189,
+     "2023": 0.5263,
+     "2024": 0.5168,
+     "2025": 0.5217,
+     "2026": 0.5295
+    },
+    "n": 51058
+   },
+   "share_different": 0.4034,
+   "coin_flip_vs_base": {
+    "mean": -0.2631,
+    "lo": -0.2919,
+    "hi": -0.2342,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.2926,
+    "week_hi": -0.2315,
+    "by_season": {
+     "2021": -0.248,
+     "2022": -0.2535,
+     "2023": -0.2858,
+     "2024": -0.2325,
+     "2025": -0.2522,
+     "2026": -0.3065
+    },
+    "n": 51058
+   },
+   "left_on_bench_base": {
+    "mean": 3.3012,
+    "lo": 3.2063,
+    "hi": 3.3962,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2352,
+    "week_hi": 3.3747,
+    "by_season": {
+     "2021": 3.3428,
+     "2022": 3.3161,
+     "2023": 3.3197,
+     "2024": 3.3995,
+     "2025": 3.2983,
+     "2026": 3.1311
+    },
+    "n": 51058
+   },
+   "gain_when_different": {
+    "mean": -0.3717,
+    "lo": -0.716,
+    "hi": -0.0274,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.6203,
+    "week_hi": -0.1336,
+    "by_season": {
+     "2021": -0.6442,
+     "2022": -0.4421,
+     "2023": -0.5295,
+     "2024": 0.2651,
+     "2025": -0.5383,
+     "2026": -0.3413
+    },
+    "n": 20597
+   }
+  },
+  "ens_core": {
+   "n_decisions": 51058,
+   "gain_per_decision": {
+    "mean": 0.0133,
+    "lo": -0.106,
+    "hi": 0.1326,
+    "seasons": 6,
+    "positive_seasons": 3,
+    "week_lo": -0.0761,
+    "week_hi": 0.1142,
+    "by_season": {
+     "2021": -0.0818,
+     "2022": 0.1097,
+     "2023": 0.1493,
+     "2024": 0.0795,
+     "2025": -0.0519,
+     "2026": -0.125
+    },
+    "n": 51058
+   },
+   "accuracy": {
+    "mean": 0.5253,
+    "lo": 0.5159,
+    "hi": 0.5347,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.517,
+    "week_hi": 0.5339,
+    "by_season": {
+     "2021": 0.5171,
+     "2022": 0.5318,
+     "2023": 0.5389,
+     "2024": 0.5268,
+     "2025": 0.5214,
+     "2026": 0.5158
+    },
+    "n": 51058
+   },
+   "accuracy_base": {
+    "mean": 0.5227,
+    "lo": 0.5178,
+    "hi": 0.5276,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5188,
+    "week_hi": 0.5264,
+    "by_season": {
+     "2021": 0.523,
+     "2022": 0.5189,
+     "2023": 0.5263,
+     "2024": 0.5168,
+     "2025": 0.5217,
+     "2026": 0.5295
+    },
+    "n": 51058
+   },
+   "share_different": 0.398,
+   "coin_flip_vs_base": {
+    "mean": -0.2631,
+    "lo": -0.2919,
+    "hi": -0.2342,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.2926,
+    "week_hi": -0.2315,
+    "by_season": {
+     "2021": -0.248,
+     "2022": -0.2535,
+     "2023": -0.2858,
+     "2024": -0.2325,
+     "2025": -0.2522,
+     "2026": -0.3065
+    },
+    "n": 51058
+   },
+   "left_on_bench_base": {
+    "mean": 3.3012,
+    "lo": 3.2063,
+    "hi": 3.3962,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2352,
+    "week_hi": 3.3747,
+    "by_season": {
+     "2021": 3.3428,
+     "2022": 3.3161,
+     "2023": 3.3197,
+     "2024": 3.3995,
+     "2025": 3.2983,
+     "2026": 3.1311
+    },
+    "n": 51058
+   },
+   "gain_when_different": {
+    "mean": 0.043,
+    "lo": -0.2629,
+    "hi": 0.3489,
+    "seasons": 6,
+    "positive_seasons": 3,
+    "week_lo": -0.18,
+    "week_hi": 0.2946,
+    "by_season": {
+     "2021": -0.2024,
+     "2022": 0.2849,
+     "2023": 0.404,
+     "2024": 0.1948,
+     "2025": -0.1042,
+     "2026": -0.3189
+    },
+    "n": 20321
+   }
+  },
+  "ens_all": {
+   "n_decisions": 51058,
+   "gain_per_decision": {
+    "mean": 0.0915,
+    "lo": -0.0365,
+    "hi": 0.2195,
+    "seasons": 6,
+    "positive_seasons": 4,
+    "week_lo": 0.0039,
+    "week_hi": 0.1914,
+    "by_season": {
+     "2021": -0.0086,
+     "2022": 0.2176,
+     "2023": 0.2651,
+     "2024": 0.0504,
+     "2025": 0.0574,
+     "2026": -0.033
+    },
+    "n": 51058
+   },
+   "accuracy": {
+    "mean": 0.5323,
+    "lo": 0.5237,
+    "hi": 0.541,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5243,
+    "week_hi": 0.5409,
+    "by_season": {
+     "2021": 0.5283,
+     "2022": 0.5381,
+     "2023": 0.5457,
+     "2024": 0.5264,
+     "2025": 0.5318,
+     "2026": 0.5237
+    },
+    "n": 51058
+   },
+   "accuracy_base": {
+    "mean": 0.5227,
+    "lo": 0.5178,
+    "hi": 0.5276,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5188,
+    "week_hi": 0.5264,
+    "by_season": {
+     "2021": 0.523,
+     "2022": 0.5189,
+     "2023": 0.5263,
+     "2024": 0.5168,
+     "2025": 0.5217,
+     "2026": 0.5295
+    },
+    "n": 51058
+   },
+   "share_different": 0.3941,
+   "coin_flip_vs_base": {
+    "mean": -0.2631,
+    "lo": -0.2919,
+    "hi": -0.2342,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.2926,
+    "week_hi": -0.2315,
+    "by_season": {
+     "2021": -0.248,
+     "2022": -0.2535,
+     "2023": -0.2858,
+     "2024": -0.2325,
+     "2025": -0.2522,
+     "2026": -0.3065
+    },
+    "n": 51058
+   },
+   "left_on_bench_base": {
+    "mean": 3.3012,
+    "lo": 3.2063,
+    "hi": 3.3962,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2352,
+    "week_hi": 3.3747,
+    "by_season": {
+     "2021": 3.3428,
+     "2022": 3.3161,
+     "2023": 3.3197,
+     "2024": 3.3995,
+     "2025": 3.2983,
+     "2026": 3.1311
+    },
+    "n": 51058
+   },
+   "gain_when_different": {
+    "mean": 0.232,
+    "lo": -0.1058,
+    "hi": 0.5699,
+    "seasons": 6,
+    "positive_seasons": 4,
+    "week_lo": 0.0103,
+    "week_hi": 0.4868,
+    "by_season": {
+     "2021": -0.0214,
+     "2022": 0.5727,
+     "2023": 0.6876,
+     "2024": 0.1051,
+     "2025": 0.1421,
+     "2026": -0.0938
+    },
+    "n": 20121
+   }
+  },
+  "blend_core": {
+   "n_decisions": 51058,
+   "gain_per_decision": {
+    "mean": 0.085,
+    "lo": -0.0058,
+    "hi": 0.1757,
+    "seasons": 6,
+    "positive_seasons": 4,
+    "week_lo": 0.022,
+    "week_hi": 0.1527,
+    "by_season": {
+     "2021": -0.0268,
+     "2022": 0.184,
+     "2023": 0.1611,
+     "2024": 0.1176,
+     "2025": 0.0793,
+     "2026": -0.0055
+    },
+    "n": 51058
+   },
+   "accuracy": {
+    "mean": 0.5325,
+    "lo": 0.5233,
+    "hi": 0.5416,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5255,
+    "week_hi": 0.5392,
+    "by_season": {
+     "2021": 0.5173,
+     "2022": 0.5392,
+     "2023": 0.5415,
+     "2024": 0.5327,
+     "2025": 0.5356,
+     "2026": 0.5286
+    },
+    "n": 51058
+   },
+   "accuracy_base": {
+    "mean": 0.5227,
+    "lo": 0.5178,
+    "hi": 0.5276,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5188,
+    "week_hi": 0.5264,
+    "by_season": {
+     "2021": 0.523,
+     "2022": 0.5189,
+     "2023": 0.5263,
+     "2024": 0.5168,
+     "2025": 0.5217,
+     "2026": 0.5295
+    },
+    "n": 51058
+   },
+   "share_different": 0.2374,
+   "coin_flip_vs_base": {
+    "mean": -0.2631,
+    "lo": -0.2919,
+    "hi": -0.2342,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.2926,
+    "week_hi": -0.2315,
+    "by_season": {
+     "2021": -0.248,
+     "2022": -0.2535,
+     "2023": -0.2858,
+     "2024": -0.2325,
+     "2025": -0.2522,
+     "2026": -0.3065
+    },
+    "n": 51058
+   },
+   "left_on_bench_base": {
+    "mean": 3.3012,
+    "lo": 3.2063,
+    "hi": 3.3962,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2352,
+    "week_hi": 3.3747,
+    "by_season": {
+     "2021": 3.3428,
+     "2022": 3.3161,
+     "2023": 3.3197,
+     "2024": 3.3995,
+     "2025": 3.2983,
+     "2026": 3.1311
+    },
+    "n": 51058
+   },
+   "gain_when_different": {
+    "mean": 0.384,
+    "lo": -0.0599,
+    "hi": 0.8279,
+    "seasons": 6,
+    "positive_seasons": 4,
+    "week_lo": 0.1055,
+    "week_hi": 0.6932,
+    "by_season": {
+     "2021": -0.1321,
+     "2022": 0.9747,
+     "2023": 0.7199,
+     "2024": 0.416,
+     "2025": 0.3467,
+     "2026": -0.0212
+    },
+    "n": 12122
+   }
+  },
+  "blend_all": {
+   "n_decisions": 51058,
+   "gain_per_decision": {
+    "mean": 0.1385,
+    "lo": 0.0389,
+    "hi": 0.2382,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.0691,
+    "week_hi": 0.2188,
+    "by_season": {
+     "2021": 0.0301,
+     "2022": 0.2612,
+     "2023": 0.236,
+     "2024": 0.1117,
+     "2025": 0.1434,
+     "2026": 0.0489
+    },
+    "n": 51058
+   },
+   "accuracy": {
+    "mean": 0.536,
+    "lo": 0.5281,
+    "hi": 0.544,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.529,
+    "week_hi": 0.5433,
+    "by_season": {
+     "2021": 0.5279,
+     "2022": 0.5428,
+     "2023": 0.546,
+     "2024": 0.5323,
+     "2025": 0.5386,
+     "2026": 0.5286
+    },
+    "n": 51058
+   },
+   "accuracy_base": {
+    "mean": 0.5227,
+    "lo": 0.5178,
+    "hi": 0.5276,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5188,
+    "week_hi": 0.5264,
+    "by_season": {
+     "2021": 0.523,
+     "2022": 0.5189,
+     "2023": 0.5263,
+     "2024": 0.5168,
+     "2025": 0.5217,
+     "2026": 0.5295
+    },
+    "n": 51058
+   },
+   "share_different": 0.2812,
+   "coin_flip_vs_base": {
+    "mean": -0.2631,
+    "lo": -0.2919,
+    "hi": -0.2342,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.2926,
+    "week_hi": -0.2315,
+    "by_season": {
+     "2021": -0.248,
+     "2022": -0.2535,
+     "2023": -0.2858,
+     "2024": -0.2325,
+     "2025": -0.2522,
+     "2026": -0.3065
+    },
+    "n": 51058
+   },
+   "left_on_bench_base": {
+    "mean": 3.3012,
+    "lo": 3.2063,
+    "hi": 3.3962,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2352,
+    "week_hi": 3.3747,
+    "by_season": {
+     "2021": 3.3428,
+     "2022": 3.3161,
+     "2023": 3.3197,
+     "2024": 3.3995,
+     "2025": 3.2983,
+     "2026": 3.1311
+    },
+    "n": 51058
+   },
+   "gain_when_different": {
+    "mean": 0.4994,
+    "lo": 0.0899,
+    "hi": 0.9089,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.2441,
+    "week_hi": 0.7922,
+    "by_season": {
+     "2021": 0.0807,
+     "2022": 1.0646,
+     "2023": 0.8594,
+     "2024": 0.3568,
+     "2025": 0.4763,
+     "2026": 0.1587
+    },
+    "n": 14360
+   }
+  },
+  "gbm_resid": {
+   "n_decisions": 51058,
+   "gain_per_decision": {
+    "mean": 0.1013,
+    "lo": 0.0143,
+    "hi": 0.1882,
+    "seasons": 6,
+    "positive_seasons": 5,
+    "week_lo": 0.0305,
+    "week_hi": 0.1771,
+    "by_season": {
+     "2021": 0.1109,
+     "2022": 0.1872,
+     "2023": 0.085,
+     "2024": -0.0369,
+     "2025": 0.1843,
+     "2026": 0.0771
+    },
+    "n": 51058
+   },
+   "accuracy": {
+    "mean": 0.534,
+    "lo": 0.5258,
+    "hi": 0.5423,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5276,
+    "week_hi": 0.5412,
+    "by_season": {
+     "2021": 0.5341,
+     "2022": 0.5385,
+     "2023": 0.5374,
+     "2024": 0.5191,
+     "2025": 0.5413,
+     "2026": 0.5337
+    },
+    "n": 51058
+   },
+   "accuracy_base": {
+    "mean": 0.5227,
+    "lo": 0.5178,
+    "hi": 0.5276,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5188,
+    "week_hi": 0.5264,
+    "by_season": {
+     "2021": 0.523,
+     "2022": 0.5189,
+     "2023": 0.5263,
+     "2024": 0.5168,
+     "2025": 0.5217,
+     "2026": 0.5295
+    },
+    "n": 51058
+   },
+   "share_different": 0.2791,
+   "coin_flip_vs_base": {
+    "mean": -0.2631,
+    "lo": -0.2919,
+    "hi": -0.2342,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.2926,
+    "week_hi": -0.2315,
+    "by_season": {
+     "2021": -0.248,
+     "2022": -0.2535,
+     "2023": -0.2858,
+     "2024": -0.2325,
+     "2025": -0.2522,
+     "2026": -0.3065
+    },
+    "n": 51058
+   },
+   "left_on_bench_base": {
+    "mean": 3.3012,
+    "lo": 3.2063,
+    "hi": 3.3962,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.2352,
+    "week_hi": 3.3747,
+    "by_season": {
+     "2021": 3.3428,
+     "2022": 3.3161,
+     "2023": 3.3197,
+     "2024": 3.3995,
+     "2025": 3.2983,
+     "2026": 3.1311
+    },
+    "n": 51058
+   },
+   "gain_when_different": {
+    "mean": 0.3504,
+    "lo": 0.0479,
+    "hi": 0.653,
+    "seasons": 6,
+    "positive_seasons": 5,
+    "week_lo": 0.1082,
+    "week_hi": 0.612,
+    "by_season": {
+     "2021": 0.4849,
+     "2022": 0.6531,
+     "2023": 0.2857,
+     "2024": -0.152,
+     "2025": 0.5581,
+     "2026": 0.2728
+    },
+    "n": 14250
+   }
+  }
+ },
+ "encompassing_weight": {
+  "std": {
+   "mean": 0.0657,
+   "lo": -0.0093,
+   "hi": 0.1408,
+   "seasons": 6,
+   "positive_seasons": 5,
+   "by_season": {
+    "2021": 0.0131,
+    "2022": 0.0604,
+    "2023": 0.082,
+    "2024": 0.191,
+    "2025": -0.0168,
+    "2026": 0.0645
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.0476,
+     "lo": -0.1444,
+     "hi": 0.2395,
+     "seasons": 6,
+     "positive_seasons": 3
+    },
+    "RB": {
+     "mean": 0.0557,
+     "lo": -0.1345,
+     "hi": 0.2458,
+     "seasons": 6,
+     "positive_seasons": 3
+    },
+    "TE": {
+     "mean": 0.1522,
+     "lo": -0.1661,
+     "hi": 0.4706,
+     "seasons": 6,
+     "positive_seasons": 4
+    },
+    "WR": {
+     "mean": -0.0362,
+     "lo": -0.2148,
+     "hi": 0.1424,
+     "seasons": 6,
+     "positive_seasons": 3
+    }
+   }
+  },
+  "xfp": {
+   "mean": 0.0683,
+   "lo": -0.0114,
+   "hi": 0.148,
+   "seasons": 6,
+   "positive_seasons": 5,
+   "by_season": {
+    "2021": -0.0159,
+    "2022": 0.0559,
+    "2023": 0.0321,
+    "2024": 0.2094,
+    "2025": 0.0504,
+    "2026": 0.0778
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.0873,
+     "lo": -0.0451,
+     "hi": 0.2197,
+     "seasons": 6,
+     "positive_seasons": 4
+    },
+    "RB": {
+     "mean": 0.0419,
+     "lo": -0.1345,
+     "hi": 0.2182,
+     "seasons": 6,
+     "positive_seasons": 3
+    },
+    "TE": {
+     "mean": 0.1798,
+     "lo": -0.0623,
+     "hi": 0.4219,
+     "seasons": 6,
+     "positive_seasons": 5
+    },
+    "WR": {
+     "mean": -0.0251,
+     "lo": -0.2304,
+     "hi": 0.1802,
+     "seasons": 6,
+     "positive_seasons": 2
+    }
+   }
+  },
+  "ens_core": {
+   "mean": 0.2234,
+   "lo": 0.0732,
+   "hi": 0.3736,
+   "seasons": 6,
+   "positive_seasons": 6,
+   "by_season": {
+    "2021": 0.2114,
+    "2022": 0.385,
+    "2023": 0.4126,
+    "2024": 0.1417,
+    "2025": 0.112,
+    "2026": 0.0777
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.2029,
+     "lo": 0.0667,
+     "hi": 0.3391,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "RB": {
+     "mean": 0.2139,
+     "lo": -0.1852,
+     "hi": 0.613,
+     "seasons": 6,
+     "positive_seasons": 4
+    },
+    "TE": {
+     "mean": 0.4525,
+     "lo": 0.2226,
+     "hi": 0.6824,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "WR": {
+     "mean": 0.1515,
+     "lo": -0.001,
+     "hi": 0.3041,
+     "seasons": 6,
+     "positive_seasons": 4
+    }
+   }
+  },
+  "ens_inj": {
+   "mean": 0.2737,
+   "lo": 0.1353,
+   "hi": 0.4121,
+   "seasons": 6,
+   "positive_seasons": 6,
+   "by_season": {
+    "2021": 0.2736,
+    "2022": 0.4304,
+    "2023": 0.4356,
+    "2024": 0.1827,
+    "2025": 0.1916,
+    "2026": 0.1283
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.2062,
+     "lo": 0.0742,
+     "hi": 0.3381,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "RB": {
+     "mean": 0.2514,
+     "lo": -0.1627,
+     "hi": 0.6654,
+     "seasons": 6,
+     "positive_seasons": 4
+    },
+    "TE": {
+     "mean": 0.4931,
+     "lo": 0.2022,
+     "hi": 0.784,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "WR": {
+     "mean": 0.2605,
+     "lo": 0.1411,
+     "hi": 0.3799,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   }
+  },
+  "ens_veg": {
+   "mean": 0.3248,
+   "lo": 0.169,
+   "hi": 0.4806,
+   "seasons": 6,
+   "positive_seasons": 6,
+   "by_season": {
+    "2021": 0.2828,
+    "2022": 0.5193,
+    "2023": 0.5041,
+    "2024": 0.1798,
+    "2025": 0.2358,
+    "2026": 0.2273
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.307,
+     "lo": 0.1853,
+     "hi": 0.4287,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "RB": {
+     "mean": 0.3142,
+     "lo": -0.0831,
+     "hi": 0.7115,
+     "seasons": 6,
+     "positive_seasons": 5
+    },
+    "TE": {
+     "mean": 0.557,
+     "lo": 0.2323,
+     "hi": 0.8816,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "WR": {
+     "mean": 0.248,
+     "lo": 0.0607,
+     "hi": 0.4354,
+     "seasons": 6,
+     "positive_seasons": 5
+    }
+   }
+  },
+  "ens_all": {
+   "mean": 0.3783,
+   "lo": 0.2364,
+   "hi": 0.5201,
+   "seasons": 6,
+   "positive_seasons": 6,
+   "by_season": {
+    "2021": 0.3292,
+    "2022": 0.5613,
+    "2023": 0.5324,
+    "2024": 0.2368,
+    "2025": 0.3264,
+    "2026": 0.2834
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.3169,
+     "lo": 0.1912,
+     "hi": 0.4426,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "RB": {
+     "mean": 0.3957,
+     "lo": -0.0117,
+     "hi": 0.8031,
+     "seasons": 6,
+     "positive_seasons": 5
+    },
+    "TE": {
+     "mean": 0.5442,
+     "lo": 0.2185,
+     "hi": 0.8698,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "WR": {
+     "mean": 0.3316,
+     "lo": 0.1655,
+     "hi": 0.4977,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   }
+  }
+ },
+ "close_pairs_dnp0": {
+  "ens_all": {
+   "n_decisions": 57848,
+   "gain_per_decision": {
+    "mean": -0.0551,
+    "lo": -0.1561,
+    "hi": 0.0459,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.1185,
+    "week_hi": 0.016,
+    "by_season": {
+     "2021": -0.0516,
+     "2022": 0.0901,
+     "2023": -0.0214,
+     "2024": -0.1928,
+     "2025": -0.1227,
+     "2026": -0.0319
+    },
+    "n": 57848
+   },
+   "accuracy": {
+    "mean": 0.5299,
+    "lo": 0.519,
+    "hi": 0.5407,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5238,
+    "week_hi": 0.5365,
+    "by_season": {
+     "2021": 0.53,
+     "2022": 0.547,
+     "2023": 0.5294,
+     "2024": 0.5154,
+     "2025": 0.5249,
+     "2026": 0.5325
+    },
+    "n": 57848
+   },
+   "accuracy_base": {
+    "mean": 0.5362,
+    "lo": 0.5325,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5328,
+    "week_hi": 0.5395,
+    "by_season": {
+     "2021": 0.5311,
+     "2022": 0.5383,
+     "2023": 0.5329,
+     "2024": 0.5406,
+     "2025": 0.5371,
+     "2026": 0.5374
+    },
+    "n": 57848
+   },
+   "share_different": 0.3252,
+   "coin_flip_vs_base": {
+    "mean": -0.4428,
+    "lo": -0.4754,
+    "hi": -0.4101,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4736,
+    "week_hi": -0.4107,
+    "by_season": {
+     "2021": -0.4049,
+     "2022": -0.4134,
+     "2023": -0.469,
+     "2024": -0.4287,
+     "2025": -0.4621,
+     "2026": -0.4786
+    },
+    "n": 57848
+   },
+   "left_on_bench_base": {
+    "mean": 3.364,
+    "lo": 3.3065,
+    "hi": 3.4216,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.3016,
+    "week_hi": 3.428,
+    "by_season": {
+     "2021": 3.4534,
+     "2022": 3.3827,
+     "2023": 3.3389,
+     "2024": 3.3514,
+     "2025": 3.2873,
+     "2026": 3.3705
+    },
+    "n": 57848
+   },
+   "gain_when_different": {
+    "mean": -0.1678,
+    "lo": -0.4796,
+    "hi": 0.144,
+    "seasons": 6,
+    "positive_seasons": 1,
+    "week_lo": -0.3636,
+    "week_hi": 0.0512,
+    "by_season": {
+     "2021": -0.1523,
+     "2022": 0.2628,
+     "2023": -0.0711,
+     "2024": -0.601,
+     "2025": -0.3848,
+     "2026": -0.0601
+    },
+    "n": 18814
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.0487,
+     "lo": -0.1878,
+     "hi": 0.2852,
+     "seasons": 6,
+     "positive_seasons": 4,
+     "week_lo": -0.1251,
+     "week_hi": 0.208,
+     "n": 6715
+    },
+    "RB": {
+     "mean": -0.0885,
+     "lo": -0.456,
+     "hi": 0.2789,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.2288,
+     "week_hi": 0.0897,
+     "n": 15282
+    },
+    "TE": {
+     "mean": 0.1258,
+     "lo": 0.0353,
+     "hi": 0.2163,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": -0.0443,
+     "week_hi": 0.2827,
+     "n": 4858
+    },
+    "WR": {
+     "mean": -0.0837,
+     "lo": -0.2948,
+     "hi": 0.1274,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.1931,
+     "week_hi": 0.0258,
+     "n": 30993
+    }
+   }
+  },
+  "blend_all": {
+   "n_decisions": 57848,
+   "gain_per_decision": {
+    "mean": 0.015,
+    "lo": -0.0618,
+    "hi": 0.0918,
+    "seasons": 6,
+    "positive_seasons": 4,
+    "week_lo": -0.0294,
+    "week_hi": 0.0676,
+    "by_season": {
+     "2021": 0.0204,
+     "2022": 0.109,
+     "2023": 0.072,
+     "2024": -0.0965,
+     "2025": 0.0173,
+     "2026": -0.0322
+    },
+    "n": 57848
+   },
+   "accuracy": {
+    "mean": 0.5375,
+    "lo": 0.5294,
+    "hi": 0.5457,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5331,
+    "week_hi": 0.5426,
+    "by_season": {
+     "2021": 0.536,
+     "2022": 0.5486,
+     "2023": 0.542,
+     "2024": 0.5254,
+     "2025": 0.5386,
+     "2026": 0.5345
+    },
+    "n": 57848
+   },
+   "accuracy_base": {
+    "mean": 0.5362,
+    "lo": 0.5325,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5328,
+    "week_hi": 0.5395,
+    "by_season": {
+     "2021": 0.5311,
+     "2022": 0.5383,
+     "2023": 0.5329,
+     "2024": 0.5406,
+     "2025": 0.5371,
+     "2026": 0.5374
+    },
+    "n": 57848
+   },
+   "share_different": 0.16,
+   "coin_flip_vs_base": {
+    "mean": -0.4428,
+    "lo": -0.4754,
+    "hi": -0.4101,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4736,
+    "week_hi": -0.4107,
+    "by_season": {
+     "2021": -0.4049,
+     "2022": -0.4134,
+     "2023": -0.469,
+     "2024": -0.4287,
+     "2025": -0.4621,
+     "2026": -0.4786
+    },
+    "n": 57848
+   },
+   "left_on_bench_base": {
+    "mean": 3.364,
+    "lo": 3.3065,
+    "hi": 3.4216,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.3016,
+    "week_hi": 3.428,
+    "by_season": {
+     "2021": 3.4534,
+     "2022": 3.3827,
+     "2023": 3.3389,
+     "2024": 3.3514,
+     "2025": 3.2873,
+     "2026": 3.3705
+    },
+    "n": 57848
+   },
+   "gain_when_different": {
+    "mean": 0.1124,
+    "lo": -0.3816,
+    "hi": 0.6063,
+    "seasons": 6,
+    "positive_seasons": 4,
+    "week_lo": -0.1485,
+    "week_hi": 0.4346,
+    "by_season": {
+     "2021": 0.1154,
+     "2022": 0.7766,
+     "2023": 0.4254,
+     "2024": -0.6055,
+     "2025": 0.0784,
+     "2026": -0.116
+    },
+    "n": 9256
+   },
+   "by_pos": {
+    "QB": {
+     "mean": 0.0848,
+     "lo": -0.0507,
+     "hi": 0.2203,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": -0.0093,
+     "week_hi": 0.17,
+     "n": 6715
+    },
+    "RB": {
+     "mean": -0.0118,
+     "lo": -0.302,
+     "hi": 0.2784,
+     "seasons": 6,
+     "positive_seasons": 4,
+     "week_lo": -0.1015,
+     "week_hi": 0.1038,
+     "n": 15282
+    },
+    "TE": {
+     "mean": 0.1718,
+     "lo": 0.1072,
+     "hi": 0.2364,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.0424,
+     "week_hi": 0.296,
+     "n": 4858
+    },
+    "WR": {
+     "mean": -0.0077,
+     "lo": -0.0981,
+     "hi": 0.0827,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.0758,
+     "week_hi": 0.0609,
+     "n": 30993
+    }
+   }
+  },
+  "cons_t": {
+   "n_decisions": 57848,
+   "gain_per_decision": {
+    "mean": -0.1444,
+    "lo": -0.1739,
+    "hi": -0.1149,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.1782,
+    "week_hi": -0.1103,
+    "by_season": {
+     "2021": -0.1527,
+     "2022": -0.1083,
+     "2023": -0.118,
+     "2024": -0.1445,
+     "2025": -0.1859,
+     "2026": -0.157
+    },
+    "n": 57848
+   },
+   "accuracy": {
+    "mean": 0.5221,
+    "lo": 0.5179,
+    "hi": 0.5262,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5178,
+    "week_hi": 0.5259,
+    "by_season": {
+     "2021": 0.5171,
+     "2022": 0.5276,
+     "2023": 0.5199,
+     "2024": 0.5259,
+     "2025": 0.5199,
+     "2026": 0.5219
+    },
+    "n": 57848
+   },
+   "accuracy_base": {
+    "mean": 0.5362,
+    "lo": 0.5325,
+    "hi": 0.5399,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 0.5328,
+    "week_hi": 0.5395,
+    "by_season": {
+     "2021": 0.5311,
+     "2022": 0.5383,
+     "2023": 0.5329,
+     "2024": 0.5406,
+     "2025": 0.5371,
+     "2026": 0.5374
+    },
+    "n": 57848
+   },
+   "share_different": 0.0938,
+   "coin_flip_vs_base": {
+    "mean": -0.4428,
+    "lo": -0.4754,
+    "hi": -0.4101,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -0.4736,
+    "week_hi": -0.4107,
+    "by_season": {
+     "2021": -0.4049,
+     "2022": -0.4134,
+     "2023": -0.469,
+     "2024": -0.4287,
+     "2025": -0.4621,
+     "2026": -0.4786
+    },
+    "n": 57848
+   },
+   "left_on_bench_base": {
+    "mean": 3.364,
+    "lo": 3.3065,
+    "hi": 3.4216,
+    "seasons": 6,
+    "positive_seasons": 6,
+    "week_lo": 3.3016,
+    "week_hi": 3.428,
+    "by_season": {
+     "2021": 3.4534,
+     "2022": 3.3827,
+     "2023": 3.3389,
+     "2024": 3.3514,
+     "2025": 3.2873,
+     "2026": 3.3705
+    },
+    "n": 57848
+   },
+   "gain_when_different": {
+    "mean": -1.5826,
+    "lo": -1.7628,
+    "hi": -1.4025,
+    "seasons": 6,
+    "positive_seasons": 0,
+    "week_lo": -1.9766,
+    "week_hi": -1.1846,
+    "by_season": {
+     "2021": -1.6301,
+     "2022": -1.6242,
+     "2023": -1.3052,
+     "2024": -1.6178,
+     "2025": -1.8226,
+     "2026": -1.4959
+    },
+    "n": 5428
+   },
+   "by_pos": {
+    "QB": {
+     "mean": -0.1331,
+     "lo": -0.2228,
+     "hi": -0.0435,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.2272,
+     "week_hi": -0.0388,
+     "n": 6715
+    },
+    "RB": {
+     "mean": -0.2775,
+     "lo": -0.4127,
+     "hi": -0.1423,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.3639,
+     "week_hi": -0.1892,
+     "n": 15282
+    },
+    "TE": {
+     "mean": -0.0505,
+     "lo": -0.1399,
+     "hi": 0.0388,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.1423,
+     "week_hi": 0.0337,
+     "n": 4858
+    },
+    "WR": {
+     "mean": -0.0962,
+     "lo": -0.1866,
+     "hi": -0.0058,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.1507,
+     "week_hi": -0.0456,
+     "n": 30993
+    }
+   }
+  }
+ },
+ "thursday_decisions": {
+  "played_only": {
+   "s_rank": {
+    "n_decisions": 50095,
+    "gain_per_decision": {
+     "mean": 0.1104,
+     "lo": 0.0861,
+     "hi": 0.1346,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.0744,
+     "week_hi": 0.1469,
+     "by_season": {
+      "2021": 0.0861,
+      "2022": 0.0816,
+      "2023": 0.1055,
+      "2024": 0.1307,
+      "2025": 0.137,
+      "2026": 0.1211
+     },
+     "n": 50095
+    },
+    "accuracy": {
+     "mean": 0.5449,
+     "lo": 0.5387,
+     "hi": 0.5512,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5404,
+     "week_hi": 0.5489,
+     "by_season": {
+      "2021": 0.5412,
+      "2022": 0.5398,
+      "2023": 0.5387,
+      "2024": 0.5505,
+      "2025": 0.5466,
+      "2026": 0.553
+     },
+     "n": 50095
+    },
+    "accuracy_base": {
+     "mean": 0.5337,
+     "lo": 0.5291,
+     "hi": 0.5384,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5301,
+     "week_hi": 0.5371,
+     "by_season": {
+      "2021": 0.5326,
+      "2022": 0.5317,
+      "2023": 0.5275,
+      "2024": 0.5345,
+      "2025": 0.5356,
+      "2026": 0.5406
+     },
+     "n": 50095
+    },
+    "share_different": 0.0903,
+    "coin_flip_vs_base": {
+     "mean": -0.4343,
+     "lo": -0.474,
+     "hi": -0.3947,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4704,
+     "week_hi": -0.3964,
+     "by_season": {
+      "2021": -0.4057,
+      "2022": -0.3894,
+      "2023": -0.4443,
+      "2024": -0.4267,
+      "2025": -0.4416,
+      "2026": -0.4982
+     },
+     "n": 50095
+    },
+    "left_on_bench_base": {
+     "mean": 3.3853,
+     "lo": 3.3251,
+     "hi": 3.4455,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 3.3193,
+     "week_hi": 3.4582,
+     "by_season": {
+      "2021": 3.4525,
+      "2022": 3.4592,
+      "2023": 3.3666,
+      "2024": 3.3435,
+      "2025": 3.3212,
+      "2026": 3.3689
+     },
+     "n": 50095
+    },
+    "gain_when_different": {
+     "mean": 1.1827,
+     "lo": 0.9577,
+     "hi": 1.4078,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.7575,
+     "week_hi": 1.5987,
+     "by_season": {
+      "2021": 0.8049,
+      "2022": 1.1656,
+      "2023": 1.2097,
+      "2024": 1.4667,
+      "2025": 1.1932,
+      "2026": 1.2564
+     },
+     "n": 4525
+    },
+    "by_pos": {
+     "QB": {
+      "mean": 0.1112,
+      "lo": 0.0642,
+      "hi": 0.1582,
+      "seasons": 6,
+      "positive_seasons": 6,
+      "week_lo": 0.025,
+      "week_hi": 0.1958,
+      "n": 5966
+     },
+     "RB": {
+      "mean": 0.2105,
+      "lo": 0.0602,
+      "hi": 0.3608,
+      "seasons": 6,
+      "positive_seasons": 6,
+      "week_lo": 0.1185,
+      "week_hi": 0.3036,
+      "n": 13262
+     },
+     "TE": {
+      "mean": 0.0594,
+      "lo": -0.0181,
+      "hi": 0.1369,
+      "seasons": 6,
+      "positive_seasons": 4,
+      "week_lo": -0.0241,
+      "week_hi": 0.1492,
+      "n": 4300
+     },
+     "WR": {
+      "mean": 0.0699,
+      "lo": -0.0234,
+      "hi": 0.1632,
+      "seasons": 6,
+      "positive_seasons": 5,
+      "week_lo": 0.018,
+      "week_hi": 0.1191,
+      "n": 26567
+     }
+    }
+   },
+   "ens_core": {
+    "n_decisions": 50095,
+    "gain_per_decision": {
+     "mean": -0.1016,
+     "lo": -0.2229,
+     "hi": 0.0197,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.1751,
+     "week_hi": -0.0149,
+     "by_season": {
+      "2021": -0.1039,
+      "2022": 0.0821,
+      "2023": -0.0166,
+      "2024": -0.2259,
+      "2025": -0.1847,
+      "2026": -0.1605
+     },
+     "n": 50095
+    },
+    "accuracy": {
+     "mean": 0.5257,
+     "lo": 0.5165,
+     "hi": 0.5349,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5192,
+     "week_hi": 0.5329,
+     "by_season": {
+      "2021": 0.5194,
+      "2022": 0.5401,
+      "2023": 0.5275,
+      "2024": 0.5166,
+      "2025": 0.5202,
+      "2026": 0.5304
+     },
+     "n": 50095
+    },
+    "accuracy_base": {
+     "mean": 0.5337,
+     "lo": 0.5291,
+     "hi": 0.5384,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5301,
+     "week_hi": 0.5371,
+     "by_season": {
+      "2021": 0.5326,
+      "2022": 0.5317,
+      "2023": 0.5275,
+      "2024": 0.5345,
+      "2025": 0.5356,
+      "2026": 0.5406
+     },
+     "n": 50095
+    },
+    "share_different": 0.3279,
+    "coin_flip_vs_base": {
+     "mean": -0.4343,
+     "lo": -0.474,
+     "hi": -0.3947,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4704,
+     "week_hi": -0.3964,
+     "by_season": {
+      "2021": -0.4057,
+      "2022": -0.3894,
+      "2023": -0.4443,
+      "2024": -0.4267,
+      "2025": -0.4416,
+      "2026": -0.4982
+     },
+     "n": 50095
+    },
+    "left_on_bench_base": {
+     "mean": 3.3853,
+     "lo": 3.3251,
+     "hi": 3.4455,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 3.3193,
+     "week_hi": 3.4582,
+     "by_season": {
+      "2021": 3.4525,
+      "2022": 3.4592,
+      "2023": 3.3666,
+      "2024": 3.3435,
+      "2025": 3.3212,
+      "2026": 3.3689
+     },
+     "n": 50095
+    },
+    "gain_when_different": {
+     "mean": -0.3084,
+     "lo": -0.6801,
+     "hi": 0.0632,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.5326,
+     "week_hi": -0.0464,
+     "by_season": {
+      "2021": -0.3244,
+      "2022": 0.2634,
+      "2023": -0.0546,
+      "2024": -0.6739,
+      "2025": -0.5694,
+      "2026": -0.4918
+     },
+     "n": 16428
+    },
+    "by_pos": {
+     "QB": {
+      "mean": 0.0159,
+      "lo": -0.3115,
+      "hi": 0.3433,
+      "seasons": 6,
+      "positive_seasons": 2,
+      "week_lo": -0.2157,
+      "week_hi": 0.2321,
+      "n": 5966
+     },
+     "RB": {
+      "mean": -0.0817,
+      "lo": -0.3887,
+      "hi": 0.2254,
+      "seasons": 6,
+      "positive_seasons": 3,
+      "week_lo": -0.2186,
+      "week_hi": 0.0819,
+      "n": 13262
+     },
+     "TE": {
+      "mean": 0.14,
+      "lo": 0.0109,
+      "hi": 0.2692,
+      "seasons": 6,
+      "positive_seasons": 5,
+      "week_lo": -0.0096,
+      "week_hi": 0.2994,
+      "n": 4300
+     },
+     "WR": {
+      "mean": -0.1685,
+      "lo": -0.3552,
+      "hi": 0.0182,
+      "seasons": 6,
+      "positive_seasons": 1,
+      "week_lo": -0.2853,
+      "week_hi": -0.038,
+      "n": 26567
+     }
+    }
+   },
+   "blend_t_core": {
+    "n_decisions": 50095,
+    "gain_per_decision": {
+     "mean": -0.0032,
+     "lo": -0.0629,
+     "hi": 0.0564,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.0457,
+     "week_hi": 0.0433,
+     "by_season": {
+      "2021": 0.0205,
+      "2022": 0.0781,
+      "2023": 0.0188,
+      "2024": -0.0893,
+      "2025": -0.0129,
+      "2026": -0.0345
+     },
+     "n": 50095
+    },
+    "accuracy": {
+     "mean": 0.5326,
+     "lo": 0.5275,
+     "hi": 0.5376,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5282,
+     "week_hi": 0.5369,
+     "by_season": {
+      "2021": 0.5319,
+      "2022": 0.538,
+      "2023": 0.5281,
+      "2024": 0.526,
+      "2025": 0.5345,
+      "2026": 0.537
+     },
+     "n": 50095
+    },
+    "accuracy_base": {
+     "mean": 0.5337,
+     "lo": 0.5291,
+     "hi": 0.5384,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5301,
+     "week_hi": 0.5371,
+     "by_season": {
+      "2021": 0.5326,
+      "2022": 0.5317,
+      "2023": 0.5275,
+      "2024": 0.5345,
+      "2025": 0.5356,
+      "2026": 0.5406
+     },
+     "n": 50095
+    },
+    "share_different": 0.1327,
+    "coin_flip_vs_base": {
+     "mean": -0.4343,
+     "lo": -0.474,
+     "hi": -0.3947,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4704,
+     "week_hi": -0.3964,
+     "by_season": {
+      "2021": -0.4057,
+      "2022": -0.3894,
+      "2023": -0.4443,
+      "2024": -0.4267,
+      "2025": -0.4416,
+      "2026": -0.4982
+     },
+     "n": 50095
+    },
+    "left_on_bench_base": {
+     "mean": 3.3853,
+     "lo": 3.3251,
+     "hi": 3.4455,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 3.3193,
+     "week_hi": 3.4582,
+     "by_season": {
+      "2021": 3.4525,
+      "2022": 3.4592,
+      "2023": 3.3666,
+      "2024": 3.3435,
+      "2025": 3.3212,
+      "2026": 3.3689
+     },
+     "n": 50095
+    },
+    "gain_when_different": {
+     "mean": 0.0369,
+     "lo": -0.4059,
+     "hi": 0.4797,
+     "seasons": 6,
+     "positive_seasons": 3,
+     "week_lo": -0.2947,
+     "week_hi": 0.3903,
+     "by_season": {
+      "2021": 0.2587,
+      "2022": 0.6853,
+      "2023": 0.1037,
+      "2024": -0.5525,
+      "2025": -0.0726,
+      "2026": -0.2013
+     },
+     "n": 6647
+    },
+    "by_pos": {
+     "QB": {
+      "mean": 0.1068,
+      "lo": -0.0443,
+      "hi": 0.2579,
+      "seasons": 6,
+      "positive_seasons": 4,
+      "week_lo": -0.0144,
+      "week_hi": 0.2198,
+      "n": 5966
+     },
+     "RB": {
+      "mean": -0.0414,
+      "lo": -0.2509,
+      "hi": 0.1682,
+      "seasons": 6,
+      "positive_seasons": 3,
+      "week_lo": -0.136,
+      "week_hi": 0.0677,
+      "n": 13262
+     },
+     "TE": {
+      "mean": 0.1312,
+      "lo": 0.0243,
+      "hi": 0.238,
+      "seasons": 6,
+      "positive_seasons": 6,
+      "week_lo": 0.0094,
+      "week_hi": 0.2534,
+      "n": 4300
+     },
+     "WR": {
+      "mean": -0.0285,
+      "lo": -0.0893,
+      "hi": 0.0323,
+      "seasons": 6,
+      "positive_seasons": 1,
+      "week_lo": -0.0919,
+      "week_hi": 0.0322,
+      "n": 26567
+     }
+    }
+   },
+   "ens_all": {
+    "n_decisions": 50095,
+    "gain_per_decision": {
+     "mean": 0.0571,
+     "lo": -0.0437,
+     "hi": 0.1579,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": -0.0093,
+     "week_hi": 0.1369,
+     "by_season": {
+      "2021": 0.0946,
+      "2022": 0.1617,
+      "2023": 0.0993,
+      "2024": -0.1198,
+      "2025": 0.0349,
+      "2026": 0.072
+     },
+     "n": 50095
+    },
+    "accuracy": {
+     "mean": 0.5382,
+     "lo": 0.5279,
+     "hi": 0.5485,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5322,
+     "week_hi": 0.5453,
+     "by_season": {
+      "2021": 0.5391,
+      "2022": 0.5481,
+      "2023": 0.5377,
+      "2024": 0.5208,
+      "2025": 0.5366,
+      "2026": 0.5469
+     },
+     "n": 50095
+    },
+    "accuracy_base": {
+     "mean": 0.5337,
+     "lo": 0.5291,
+     "hi": 0.5384,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5301,
+     "week_hi": 0.5371,
+     "by_season": {
+      "2021": 0.5326,
+      "2022": 0.5317,
+      "2023": 0.5275,
+      "2024": 0.5345,
+      "2025": 0.5356,
+      "2026": 0.5406
+     },
+     "n": 50095
+    },
+    "share_different": 0.3227,
+    "coin_flip_vs_base": {
+     "mean": -0.4343,
+     "lo": -0.474,
+     "hi": -0.3947,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4704,
+     "week_hi": -0.3964,
+     "by_season": {
+      "2021": -0.4057,
+      "2022": -0.3894,
+      "2023": -0.4443,
+      "2024": -0.4267,
+      "2025": -0.4416,
+      "2026": -0.4982
+     },
+     "n": 50095
+    },
+    "left_on_bench_base": {
+     "mean": 3.3853,
+     "lo": 3.3251,
+     "hi": 3.4455,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 3.3193,
+     "week_hi": 3.4582,
+     "by_season": {
+      "2021": 3.4525,
+      "2022": 3.4592,
+      "2023": 3.3666,
+      "2024": 3.3435,
+      "2025": 3.3212,
+      "2026": 3.3689
+     },
+     "n": 50095
+    },
+    "gain_when_different": {
+     "mean": 0.1786,
+     "lo": -0.1278,
+     "hi": 0.485,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": -0.0281,
+     "week_hi": 0.4247,
+     "by_season": {
+      "2021": 0.292,
+      "2022": 0.4892,
+      "2023": 0.303,
+      "2024": -0.3585,
+      "2025": 0.0932,
+      "2026": 0.2527
+     },
+     "n": 16167
+    },
+    "by_pos": {
+     "QB": {
+      "mean": 0.2127,
+      "lo": -0.0147,
+      "hi": 0.4402,
+      "seasons": 6,
+      "positive_seasons": 5,
+      "week_lo": 0.0132,
+      "week_hi": 0.4087,
+      "n": 5966
+     },
+     "RB": {
+      "mean": 0.0735,
+      "lo": -0.2106,
+      "hi": 0.3575,
+      "seasons": 6,
+      "positive_seasons": 3,
+      "week_lo": -0.0627,
+      "week_hi": 0.2308,
+      "n": 13262
+     },
+     "TE": {
+      "mean": 0.2069,
+      "lo": 0.0636,
+      "hi": 0.3501,
+      "seasons": 6,
+      "positive_seasons": 6,
+      "week_lo": 0.0505,
+      "week_hi": 0.3603,
+      "n": 4300
+     },
+     "WR": {
+      "mean": -0.0021,
+      "lo": -0.2001,
+      "hi": 0.1959,
+      "seasons": 6,
+      "positive_seasons": 4,
+      "week_lo": -0.103,
+      "week_hi": 0.1058,
+      "n": 26567
+     }
+    }
+   },
+   "blend_t_all": {
+    "n_decisions": 50095,
+    "gain_per_decision": {
+     "mean": 0.0892,
+     "lo": 0.0028,
+     "hi": 0.1756,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": 0.0412,
+     "week_hi": 0.1455,
+     "by_season": {
+      "2021": 0.0982,
+      "2022": 0.1904,
+      "2023": 0.1072,
+      "2024": -0.0621,
+      "2025": 0.0941,
+      "2026": 0.1076
+     },
+     "n": 50095
+    },
+    "accuracy": {
+     "mean": 0.5412,
+     "lo": 0.5331,
+     "hi": 0.5494,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5359,
+     "week_hi": 0.5468,
+     "by_season": {
+      "2021": 0.5401,
+      "2022": 0.5493,
+      "2023": 0.5382,
+      "2024": 0.5279,
+      "2025": 0.544,
+      "2026": 0.5476
+     },
+     "n": 50095
+    },
+    "accuracy_base": {
+     "mean": 0.5337,
+     "lo": 0.5291,
+     "hi": 0.5384,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5301,
+     "week_hi": 0.5371,
+     "by_season": {
+      "2021": 0.5326,
+      "2022": 0.5317,
+      "2023": 0.5275,
+      "2024": 0.5345,
+      "2025": 0.5356,
+      "2026": 0.5406
+     },
+     "n": 50095
+    },
+    "share_different": 0.1894,
+    "coin_flip_vs_base": {
+     "mean": -0.4343,
+     "lo": -0.474,
+     "hi": -0.3947,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4704,
+     "week_hi": -0.3964,
+     "by_season": {
+      "2021": -0.4057,
+      "2022": -0.3894,
+      "2023": -0.4443,
+      "2024": -0.4267,
+      "2025": -0.4416,
+      "2026": -0.4982
+     },
+     "n": 50095
+    },
+    "left_on_bench_base": {
+     "mean": 3.3853,
+     "lo": 3.3251,
+     "hi": 3.4455,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 3.3193,
+     "week_hi": 3.4582,
+     "by_season": {
+      "2021": 3.4525,
+      "2022": 3.4592,
+      "2023": 3.3666,
+      "2024": 3.3435,
+      "2025": 3.3212,
+      "2026": 3.3689
+     },
+     "n": 50095
+    },
+    "gain_when_different": {
+     "mean": 0.4859,
+     "lo": 0.0101,
+     "hi": 0.9617,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": 0.2252,
+     "week_hi": 0.7799,
+     "by_season": {
+      "2021": 0.5572,
+      "2022": 1.0888,
+      "2023": 0.574,
+      "2024": -0.3095,
+      "2025": 0.4071,
+      "2026": 0.5979
+     },
+     "n": 9490
+    },
+    "by_pos": {
+     "QB": {
+      "mean": 0.1536,
+      "lo": -0.0575,
+      "hi": 0.3646,
+      "seasons": 6,
+      "positive_seasons": 4,
+      "week_lo": 0.0408,
+      "week_hi": 0.2724,
+      "n": 5966
+     },
+     "RB": {
+      "mean": 0.1148,
+      "lo": -0.0883,
+      "hi": 0.3179,
+      "seasons": 6,
+      "positive_seasons": 4,
+      "week_lo": 0.0116,
+      "week_hi": 0.2355,
+      "n": 13262
+     },
+     "TE": {
+      "mean": 0.2555,
+      "lo": 0.1094,
+      "hi": 0.4015,
+      "seasons": 6,
+      "positive_seasons": 6,
+      "week_lo": 0.1294,
+      "week_hi": 0.3806,
+      "n": 4300
+     },
+     "WR": {
+      "mean": 0.0388,
+      "lo": -0.084,
+      "hi": 0.1617,
+      "seasons": 6,
+      "positive_seasons": 4,
+      "week_lo": -0.032,
+      "week_hi": 0.1168,
+      "n": 26567
+     }
+    }
+   }
+  },
+  "dnp_counts_zero": {
+   "s_rank": {
+    "n_decisions": 53782,
+    "gain_per_decision": {
+     "mean": 0.3364,
+     "lo": 0.2637,
+     "hi": 0.4092,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.2849,
+     "week_hi": 0.3896,
+     "by_season": {
+      "2021": 0.4364,
+      "2022": 0.2698,
+      "2023": 0.2792,
+      "2024": 0.408,
+      "2025": 0.3169,
+      "2026": 0.3084
+     },
+     "n": 53782
+    },
+    "accuracy": {
+     "mean": 0.5672,
+     "lo": 0.5589,
+     "hi": 0.5755,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5616,
+     "week_hi": 0.5727,
+     "by_season": {
+      "2021": 0.5747,
+      "2022": 0.5583,
+      "2023": 0.5582,
+      "2024": 0.5757,
+      "2025": 0.5649,
+      "2026": 0.5714
+     },
+     "n": 53782
+    },
+    "accuracy_base": {
+     "mean": 0.5335,
+     "lo": 0.5297,
+     "hi": 0.5374,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.53,
+     "week_hi": 0.537,
+     "by_season": {
+      "2021": 0.5335,
+      "2022": 0.5317,
+      "2023": 0.528,
+      "2024": 0.5335,
+      "2025": 0.5354,
+      "2026": 0.5391
+     },
+     "n": 53782
+    },
+    "share_different": 0.1101,
+    "coin_flip_vs_base": {
+     "mean": -0.4482,
+     "lo": -0.4828,
+     "hi": -0.4136,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4816,
+     "week_hi": -0.4126,
+     "by_season": {
+      "2021": -0.4377,
+      "2022": -0.3989,
+      "2023": -0.4655,
+      "2024": -0.4433,
+      "2025": -0.4451,
+      "2026": -0.4987
+     },
+     "n": 53782
+    },
+    "left_on_bench_base": {
+     "mean": 3.4587,
+     "lo": 3.3836,
+     "hi": 3.5337,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 3.3884,
+     "week_hi": 3.5347,
+     "by_season": {
+      "2021": 3.5607,
+      "2022": 3.5242,
+      "2023": 3.4201,
+      "2024": 3.4508,
+      "2025": 3.3668,
+      "2026": 3.4292
+     },
+     "n": 53782
+    },
+    "gain_when_different": {
+     "mean": 2.898,
+     "lo": 2.4013,
+     "hi": 3.3948,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 2.4294,
+     "week_hi": 3.358,
+     "by_season": {
+      "2021": 3.6908,
+      "2022": 2.8249,
+      "2023": 2.5997,
+      "2024": 3.2306,
+      "2025": 2.4841,
+      "2026": 2.5582
+     },
+     "n": 5921
+    },
+    "by_pos": {
+     "QB": {
+      "mean": 0.4,
+      "lo": 0.1611,
+      "hi": 0.6389,
+      "seasons": 6,
+      "positive_seasons": 6,
+      "week_lo": 0.2326,
+      "week_hi": 0.5887,
+      "n": 6289
+     },
+     "RB": {
+      "mean": 0.4396,
+      "lo": 0.2053,
+      "hi": 0.6738,
+      "seasons": 6,
+      "positive_seasons": 6,
+      "week_lo": 0.3131,
+      "week_hi": 0.5634,
+      "n": 14239
+     },
+     "TE": {
+      "mean": 0.1805,
+      "lo": 0.083,
+      "hi": 0.2779,
+      "seasons": 6,
+      "positive_seasons": 6,
+      "week_lo": 0.0758,
+      "week_hi": 0.2866,
+      "n": 4536
+     },
+     "WR": {
+      "mean": 0.2996,
+      "lo": 0.2562,
+      "hi": 0.3431,
+      "seasons": 6,
+      "positive_seasons": 6,
+      "week_lo": 0.238,
+      "week_hi": 0.3607,
+      "n": 28718
+     }
+    }
+   },
+   "blend_t_core": {
+    "n_decisions": 53782,
+    "gain_per_decision": {
+     "mean": -0.0434,
+     "lo": -0.1271,
+     "hi": 0.0403,
+     "seasons": 6,
+     "positive_seasons": 2,
+     "week_lo": -0.0913,
+     "week_hi": 0.0107,
+     "by_season": {
+      "2021": -0.0421,
+      "2022": 0.0503,
+      "2023": 0.0039,
+      "2024": -0.1714,
+      "2025": -0.0043,
+      "2026": -0.0968
+     },
+     "n": 53782
+    },
+    "accuracy": {
+     "mean": 0.529,
+     "lo": 0.5227,
+     "hi": 0.5353,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5246,
+     "week_hi": 0.5338,
+     "by_season": {
+      "2021": 0.528,
+      "2022": 0.5353,
+      "2023": 0.5266,
+      "2024": 0.5195,
+      "2025": 0.5357,
+      "2026": 0.529
+     },
+     "n": 53782
+    },
+    "accuracy_base": {
+     "mean": 0.5335,
+     "lo": 0.5297,
+     "hi": 0.5374,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.53,
+     "week_hi": 0.537,
+     "by_season": {
+      "2021": 0.5335,
+      "2022": 0.5317,
+      "2023": 0.528,
+      "2024": 0.5335,
+      "2025": 0.5354,
+      "2026": 0.5391
+     },
+     "n": 53782
+    },
+    "share_different": 0.1368,
+    "coin_flip_vs_base": {
+     "mean": -0.4482,
+     "lo": -0.4828,
+     "hi": -0.4136,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4816,
+     "week_hi": -0.4126,
+     "by_season": {
+      "2021": -0.4377,
+      "2022": -0.3989,
+      "2023": -0.4655,
+      "2024": -0.4433,
+      "2025": -0.4451,
+      "2026": -0.4987
+     },
+     "n": 53782
+    },
+    "left_on_bench_base": {
+     "mean": 3.4587,
+     "lo": 3.3836,
+     "hi": 3.5337,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 3.3884,
+     "week_hi": 3.5347,
+     "by_season": {
+      "2021": 3.5607,
+      "2022": 3.5242,
+      "2023": 3.4201,
+      "2024": 3.4508,
+      "2025": 3.3668,
+      "2026": 3.4292
+     },
+     "n": 53782
+    },
+    "gain_when_different": {
+     "mean": -0.2965,
+     "lo": -0.836,
+     "hi": 0.243,
+     "seasons": 6,
+     "positive_seasons": 1,
+     "week_lo": -0.643,
+     "week_hi": 0.0803,
+     "by_season": {
+      "2021": -0.5122,
+      "2022": 0.413,
+      "2023": -0.0018,
+      "2024": -0.9924,
+      "2025": -0.0297,
+      "2026": -0.656
+     },
+     "n": 7356
+    },
+    "by_pos": {
+     "QB": {
+      "mean": 0.0214,
+      "lo": -0.1448,
+      "hi": 0.1876,
+      "seasons": 6,
+      "positive_seasons": 3,
+      "week_lo": -0.1086,
+      "week_hi": 0.1444,
+      "n": 6289
+     },
+     "RB": {
+      "mean": -0.0908,
+      "lo": -0.3261,
+      "hi": 0.1446,
+      "seasons": 6,
+      "positive_seasons": 3,
+      "week_lo": -0.201,
+      "week_hi": 0.0327,
+      "n": 14239
+     },
+     "TE": {
+      "mean": 0.0622,
+      "lo": -0.0351,
+      "hi": 0.1595,
+      "seasons": 6,
+      "positive_seasons": 4,
+      "week_lo": -0.063,
+      "week_hi": 0.1932,
+      "n": 4536
+     },
+     "WR": {
+      "mean": -0.0531,
+      "lo": -0.1425,
+      "hi": 0.0363,
+      "seasons": 6,
+      "positive_seasons": 0,
+      "week_lo": -0.1142,
+      "week_hi": 0.0102,
+      "n": 28718
+     }
+    }
+   },
+   "blend_t_all": {
+    "n_decisions": 53782,
+    "gain_per_decision": {
+     "mean": 0.0917,
+     "lo": -0.0039,
+     "hi": 0.1874,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": 0.0398,
+     "week_hi": 0.1514,
+     "by_season": {
+      "2021": 0.074,
+      "2022": 0.2067,
+      "2023": 0.127,
+      "2024": -0.0662,
+      "2025": 0.1317,
+      "2026": 0.0772
+     },
+     "n": 53782
+    },
+    "accuracy": {
+     "mean": 0.5414,
+     "lo": 0.5336,
+     "hi": 0.5492,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.5366,
+     "week_hi": 0.5466,
+     "by_season": {
+      "2021": 0.5377,
+      "2022": 0.5501,
+      "2023": 0.5411,
+      "2024": 0.5291,
+      "2025": 0.5473,
+      "2026": 0.5428
+     },
+     "n": 53782
+    },
+    "accuracy_base": {
+     "mean": 0.5335,
+     "lo": 0.5297,
+     "hi": 0.5374,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 0.53,
+     "week_hi": 0.537,
+     "by_season": {
+      "2021": 0.5335,
+      "2022": 0.5317,
+      "2023": 0.528,
+      "2024": 0.5335,
+      "2025": 0.5354,
+      "2026": 0.5391
+     },
+     "n": 53782
+    },
+    "share_different": 0.1938,
+    "coin_flip_vs_base": {
+     "mean": -0.4482,
+     "lo": -0.4828,
+     "hi": -0.4136,
+     "seasons": 6,
+     "positive_seasons": 0,
+     "week_lo": -0.4816,
+     "week_hi": -0.4126,
+     "by_season": {
+      "2021": -0.4377,
+      "2022": -0.3989,
+      "2023": -0.4655,
+      "2024": -0.4433,
+      "2025": -0.4451,
+      "2026": -0.4987
+     },
+     "n": 53782
+    },
+    "left_on_bench_base": {
+     "mean": 3.4587,
+     "lo": 3.3836,
+     "hi": 3.5337,
+     "seasons": 6,
+     "positive_seasons": 6,
+     "week_lo": 3.3884,
+     "week_hi": 3.5347,
+     "by_season": {
+      "2021": 3.5607,
+      "2022": 3.5242,
+      "2023": 3.4201,
+      "2024": 3.4508,
+      "2025": 3.3668,
+      "2026": 3.4292
+     },
+     "n": 53782
+    },
+    "gain_when_different": {
+     "mean": 0.4811,
+     "lo": -0.0122,
+     "hi": 0.9744,
+     "seasons": 6,
+     "positive_seasons": 5,
+     "week_lo": 0.2224,
+     "week_hi": 0.7915,
+     "by_season": {
+      "2021": 0.4146,
+      "2022": 1.16,
+      "2023": 0.621,
+      "2024": -0.298,
+      "2025": 0.5737,
+      "2026": 0.4153
+     },
+     "n": 10423
+    },
+    "by_pos": {
+     "QB": {
+      "mean": 0.1483,
+      "lo": -0.0446,
+      "hi": 0.3412,
+      "seasons": 6,
+      "positive_seasons": 4,
+      "week_lo": 0.0206,
+      "week_hi": 0.2728,
+      "n": 6289
+     },
+     "RB": {
+      "mean": 0.1305,
+      "lo": -0.0859,
+      "hi": 0.3468,
+      "seasons": 6,
+      "positive_seasons": 5,
+      "week_lo": 0.0275,
+      "week_hi": 0.2496,
+      "n": 14239
+     },
+     "TE": {
+      "mean": 0.1676,
+      "lo": 0.0374,
+      "hi": 0.2978,
+      "seasons": 6,
+      "positive_seasons": 5,
+      "week_lo": 0.042,
+      "week_hi": 0.2979,
+      "n": 4536
+     },
+     "WR": {
+      "mean": 0.0449,
+      "lo": -0.0961,
+      "hi": 0.1859,
+      "seasons": 6,
+      "positive_seasons": 4,
+      "week_lo": -0.0283,
+      "week_hi": 0.1338,
+      "n": 28718
+     }
+    }
+   }
+  }
+ }
+}

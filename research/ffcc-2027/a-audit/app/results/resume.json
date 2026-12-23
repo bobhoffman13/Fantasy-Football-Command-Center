@@ -1,0 +1,71 @@
+{
+ "resume_requests": [
+  "sleeper.app/league/110000000000000001/transactions/15",
+  "sleeper.app/league/110000000000000002/transactions/15",
+  "sleeper.app/league/110000000000000003/transactions/15",
+  "sleeper.app/league/110000000000000004/transactions/15",
+  "sleeper.app/league/110000000000000005/transactions/15",
+  "github.com/repos/example-owner/example-rankings-data/contents/manifest.json",
+  "github.com/repos/example-owner/example-rankings-data/contents/weekly/flex.csv"
+ ],
+ "resume_toast": [
+  "Rankings updated: weekly RB/TE/WR"
+ ],
+ "resume_lineup_unchanged": true,
+ "ruled_out_overnight": [
+  "Boone Ravensholt",
+  "Dash Pinecroft"
+ ],
+ "still_suggested_as_starters": [
+  false,
+  true
+ ],
+ "after_tab_switch_requests": [
+  "sleeper.app/league/110000000000000004/rosters",
+  "sleeper.app/league/110000000000000004/users",
+  "sleeper.app/league/110000000000000004/matchups/15"
+ ],
+ "after_tab_switch_injury_visible": [
+  false,
+  false
+ ],
+ "home_footer_0h": "Updated 0s ago. Rebuilds automatically when your rankings change.",
+ "home_resume_requests": [
+  "sleeper.app/league/110000000000000001/transactions/15",
+  "sleeper.app/league/110000000000000002/transactions/15",
+  "sleeper.app/league/110000000000000003/transactions/15",
+  "sleeper.app/league/110000000000000004/transactions/15",
+  "sleeper.app/league/110000000000000005/transactions/15",
+  "github.com/repos/example-owner/example-rankings-data/contents/manifest.json",
+  "github.com/repos/example-owner/example-rankings-data/contents/weekly/flex.csv"
+ ],
+ "home_footer_after_14h_untouched": "Updated 0s ago. Rebuilds automatically when your rankings change.",
+ "home_plan_same_after_new_weekly_files": true,
+ "home_weekly_files_in_store": [
+  "K 2026-12-20T03:00",
+  "DEF 2026-12-20T03:00",
+  "QB 2026-12-20T03:00",
+  "RB/TE/WR 2026-12-20T17:00"
+ ],
+ "home_footer_after_reopen": "Updated 14h ago. Rebuilds automatically when your rankings change.",
+ "home_refresh_requests": [
+  "sleeper.app/league/110000000000000004/rosters",
+  "sleeper.app/league/110000000000000004/users",
+  "fantasycalc.com/values/current"
+ ],
+ "home_refresh_footer": "Updated 0s ago. Rebuilds automatically when your rankings change.",
+ "home_refresh_sources": "Based on your “Redraft board” rankings, public market values (FantasyCalc), live NFL data (injuries, depth chart, age, byes).",
+ "home_second_refresh_requests": [],
+ "home_second_refresh_footer": "Updated 0s ago. Rebuilds automatically when your rankings change.",
+ "wed_header": "🏈 Command Center\nWeek 15\nSleeper",
+ "wed_state_requests": 0,
+ "wed_lineup_warns_about_old_week": false,
+ "wed_lineup_top": [
+  "Week 15",
+  "All 28 rostered players have a projection this week."
+ ],
+ "wed_matchup_week": "Week 15",
+ "wed_transactions_requests": [
+  "15"
+ ]
+}

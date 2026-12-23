@@ -16,8 +16,9 @@ Usage: python3 -W ignore research/ffcc-2027/m-competitive/wire_vs_experts.py
 import json, os, sys
 import numpy as np
 import pandas as pd
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'shared', 'py'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '..', 'shared', 'py')]
 import ffdata as f
+from events import starter_events
 RNG = np.random.default_rng(5)
 POS = ['QB', 'RB', 'WR', 'TE']; CAP = {'QB': 40, 'RB': 90, 'WR': 110, 'TE': 45}
 SEASON = {2025: ('2025-09-04', '2025-12-15'), 2026: ('2026-09-08', '2026-12-01')}      # leave room for outcomes
@@ -25,18 +26,8 @@ SEASON = {2025: ('2025-09-04', '2025-12-15'), 2026: ('2026-09-08', '2026-12-01')
 d = pd.concat([pd.read_parquet(f'{f.DATA}/nflverse/depth_charts_{y}.parquet', columns=['dt', 'team', 'gsis_id', 'pos_abb', 'pos_rank']) for y in (2025, 2026)])
 d = d[d.pos_abb.isin(POS) & d.gsis_id.notna()]
 d['day'] = pd.to_datetime(d.dt.str[:10]); d = d[d.dt.isin(d.groupby('day').dt.max())]
-d['starter'] = d.pos_rank.astype(int) <= np.where(d.pos_abb == 'WR', 3, 1)
 days = np.array(sorted(d.day.unique()))
-events = []
-for (g, p), x in d[d.starter].groupby(['gsis_id', 'pos_abb']):
-    on = np.array(sorted(x.day.unique()))
-    for i, e in enumerate(on):
-        prev = on[i - 1] if i else np.datetime64('1900-01-01')
-        if (e - prev) / np.timedelta64(1, 'D') <= 14: continue
-        if ((days >= e - np.timedelta64(14, 'D')) & (days < e)).sum() < 8: continue       # need a real look-back
-        s = next((k for k, (a, b) in SEASON.items() if np.datetime64(a) <= e <= np.datetime64(b)), None)
-        if s: events.append({'gsis_id': g, 'pos': p, 'day': pd.Timestamp(e), 'season': s})
-ev = pd.DataFrame(events)
+ev = starter_events(d, SEASON)
 ros = f.ecr([f'redraft-{p.lower()}' for p in POS], '2025-07-01').dropna(subset=['gsis_id'])
 ros['pos'] = ros.page_type.str[-2:].str.upper(); ros = ros.drop_duplicates(['scrape_date', 'pos', 'gsis_id'])
 ros['rk'] = ros.groupby(['scrape_date', 'pos']).ecr.rank(method='first')
@@ -113,10 +104,11 @@ for name, x in [('all', q), ('ranked_by_experts_before', q[q.fantasy_relevant])]
                  'updates_2_to_4_raw_event_players': ci(x.assign(z=x.k4 - x.k1), 'z'), 'updates_2_to_4_raw_controls': ci(x.assign(z=x.c4 - x.c1), 'z'),
                  'next_4_games_points_vs_similar_players_after_first_update': ci(x, 'edge1'),
                  'next_game_points_above_weekly_expert_rank': ci(x, 'weekly_resid_game1'), 'next_4_games_points_above_weekly_expert_rank': ci(x, 'weekly_resid_games_1_4'),
-                 'median_rank': {k: float(x[k].median()) for k in ('rank_before', 'rank_event', 'rank_first', 'rank_fourth')}}
+                 'median_rank': {k: float(x[k].median()) for k in ('rank_before', 'rank_event', 'rank_first', 'rank_fourth')},
+                 'places_gained_at_first_update': {'median': float((x.rank_event - x.rank_first).median()), 'mean': round(float((x.rank_event - x.rank_first).mean()), 1), 'share_5_or_more': round(float((x.rank_event - x.rank_first >= 5).mean()), 2)}}
 os.makedirs(f'{HERE}/results', exist_ok=True); json.dump(out, open(f'{HERE}/results/wire_vs_experts.json', 'w'), indent=1, default=str)
 print(json.dumps(out['_meta'], default=str))
 for n, x in out.items():
     if n == '_meta': continue
     print('\n', n)
-    for k, v in x.items(): print(f"   {k:58s}", f"{v['mean']:7.3f} [{v['lo']:.3f}, {v['hi']:.3f}] events {v['events']} players {v['players']}" if 'mean' in v else v)
+    for k, v in x.items(): print(f"   {k:58s}", f"{v['mean']:7.3f} [{v['lo']:.3f}, {v['hi']:.3f}] events {v['events']} players {v['players']}" if 'lo' in v else v)

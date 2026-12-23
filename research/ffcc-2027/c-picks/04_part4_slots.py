@@ -54,23 +54,54 @@ def ev_curves(d, target='r1'):
     return S.curve(S.fit_curve(d.slot, d.v0), SL), S.curve(S.fit_curve(d.slot, d[target]), SL)
 
 
-def shrink_cv(d, target='r1', grid=np.linspace(0, 1, 11)):
-    """Leave one class out: how much of the estimated over/under-pricing should be believed?
-    Error = squared log ratio between predicted and actual group totals (slots 1-24)."""
-    d = d[d[target].notna() & d.v0.notna() & (d.slot <= 24)]
-    err = {w: [] for w in grid}
-    for c in sorted(d.cls.unique()):
-        p, r = ev_curves(d[d.cls != c], target)
-        te = d[d.cls == c]
-        ratio = r / p
-        for a, b in [(1, 3), (4, 8), (9, 12), (13, 24)]:
-            q = te[te.slot.between(a, b)]
-            act, v0 = q[target].sum(), q.v0.sum()
-            for w in grid:
-                pred = (q.v0 * ratio[q.slot.astype(int) - 1] ** w).sum()
-                err[w].append(np.log(max(act, 1) / pred) ** 2)
-    m = {float(w): float(np.mean(e)) for w, e in err.items()}
-    return min(m, key=m.get), m
+TG = [(1, 3), (4, 8), (9, 12), (13, 24)]
+
+
+def forecast_test(d):
+    """TIME-ORDERED test. For each class, predict the one-year total return of its slot groups from earlier classes only.
+    price      the class's own post-draft consensus price, no adjustment
+    price x average premium / x last class / x last two classes: price times how much earlier classes returned on their price
+    slot average  the mean return of the slot in earlier classes, ignoring the class's own price
+    Error = log(actual group total / predicted)."""
+    has = d[d.r1.notna() & d.v0.notna() & (d.slot <= 24)]; cs = sorted(has.cls.unique()); err = {}
+    ratio = {c: np.log(g.r1.sum() / g.v0.sum()) for c, g in has.groupby('cls')}
+    for c in cs[2:]:
+        te = has[has.cls == c]; past = d[(d.cls < c) & d.r1.notna()]; prev = [x for x in cs if x < c]
+        lev = S.curve(S.fit_curve(past.slot, past.r1), SL)
+        rules = {'price': te.v0, 'price x average premium': te.v0 * np.exp(np.mean([ratio[x] for x in prev])), 'price x last class premium': te.v0 * np.exp(ratio[prev[-1]]),
+                 'price x last two premiums': te.v0 * np.exp(np.mean([ratio[x] for x in prev[-2:]])), 'slot average of earlier classes': pd.Series(lev[te.slot.astype(int) - 1], index=te.index)}
+        if te.dp.notna().all():
+            rules['DynastyProcess formula'] = te.dp
+        for nm, pr in rules.items():
+            for a_, b_ in TG:
+                k = te.slot.between(a_, b_); err.setdefault(nm, []).append((c, np.log(max(te.r1[k].sum(), 1) / pr[k].sum())))
+    return dict(test_classes=[int(c) for c in cs[2:]], rules={nm: dict(rmse_log=float(np.sqrt(np.mean([e ** 2 for _, e in v]))), bias_log=float(np.mean([e for _, e in v])),
+                bias_by_class={int(c): float(np.mean([e for x, e in v if x == c])) for c in sorted({x for x, _ in v})}) for nm, v in err.items()})
+
+
+def premium_trend(d, fmt):
+    """First-year return on price by class, its trend, and the same ratio on 18 December (the only date the 2026 class has reached)."""
+    out = {}
+    for lo_, hi_ in ((1, 12), (13, 24), (1, 24)):
+        q = d[d.slot.between(lo_, hi_) & d.r1.notna() & d.v0.notna()].groupby('cls').agg(v0=('v0', 'sum'), r1=('r1', 'sum')); r = q.r1 / q.v0
+        sp = stats.spearmanr(r.index, r); ls = stats.linregress(r.index, np.log(r))
+        out[lab(lo_, hi_)] = dict(by_class={int(k): float(v) for k, v in r.items()}, spearman_with_year=float(sp.statistic), p=float(sp.pvalue), change_per_year=float(np.exp(ls.slope) - 1), slope_p=float(ls.pvalue))
+    import rookie_window as R
+    x = R.store(); w = pd.read_parquet(L.CACHE / 'windows.parquet'); page = S.PAGE[fmt]; dec = {}
+    for c in range(2019, 2027):
+        m = w[(w.cls == c) & w[f'{page}_post'].notna()].copy()
+        r = R.snap(x, page, 'before', pd.Timestamp(f'{c}-12-18'))
+        if m.empty or r is None:
+            continue
+        m['slot'] = m[f'{page}_post'].rank(method='first'); m = m[m.slot <= 24]
+        v = pd.Series(L.value(m.pid.map(r[1].set_index('pid').ecr))).fillna(0)
+        dec[c] = dict(date=str(r[0].date()), price_total=float(m[f'v_{page}_post'].sum()), december_total=float(v.sum()), ratio=float(v.sum() / m[f'v_{page}_post'].sum()))
+    out['december_check_slots1_24'] = dec
+    lev = d[d.r1.notna() & (d.slot <= 24)].groupby('cls').r1.sum(); pr = d[d.v0.notna() & (d.slot <= 24)].groupby('cls').v0.sum()
+    j = pd.concat([lev, pr], axis=1).dropna(); e = stats.linregress(np.log(j.v0), np.log(j.r1))
+    out['class_strength'] = dict(one_year_return_total={int(k): float(v) for k, v in lev.items()}, cv=float(lev.std() / lev.mean()), price_total={int(k): float(v) for k, v in pr.items()}, price_cv=float(pr.std() / pr.mean()),
+                                 elasticity_of_return_to_class_price=dict(slope=float(e.slope), se=float(e.stderr), r=float(e.rvalue), n=len(j)))
+    return out
 
 
 def boot(d, fn, n=NB, seed=11):
@@ -187,7 +218,7 @@ def main():
     params = {}
     for fmt in L.FORMATS:
         d = t[t.fmt == fmt]
-        r = {'classes_outcomes': sorted(int(c) for c in d[d.best3.notna()].cls.unique()), 'classes_value': sorted(int(c) for c in d[d.r1.notna() & d.v0.notna()].cls.unique()), 'classes_price': sorted(int(c) for c in d[d.v0.notna()].cls.unique())}
+        r = {'classes_outcomes': sorted(int(c) for c in d[d.best3.notna()].cls.unique()), 'classes_value': sorted(int(c) for c in d[d.r1.notna()].cls.unique()), 'classes_price': sorted(int(c) for c in d[d.v0.notna()].cls.unique())}
         # raw group table
         r['groups'] = {}
         for lo, hi in GROUPS:
@@ -223,19 +254,17 @@ def main():
         r['same_price_benchmark_1y'] = yard
         cl = z[z.v0 > 400].groupby(['cls', 'grp']).apply(lambda x: x.r1.sum() / x.v0.sum()).unstack()
         r['rookies_minus_year2to4_total_return'] = dict(by_class={int(k): float(v) for k, v in (cl.rookie - cl.year2to4).items()}, **L.boot_mean_ci((cl.rookie - cl.year2to4).values))
-        # shrinkage and the expected value curve
-        w, cv = shrink_cv(d, 'r1'); r['shrinkage'] = dict(weight=w, loco_error_by_weight=cv)
-        price, ret = ev_curves(d); ratio = ret / price
+        # how the premium moved, and which rule would have forecast the next class best
+        r['premium_over_time'] = premium_trend(d, fmt); r['forecast_test'] = forecast_test(d)
+        # expected value = the average LEVEL a slot has delivered (value a year later + production), all classes with a one-year result
         now, now_date = S.dp_price('2026-12-31', fmt)
-        base = d[d.v0.notna() & (d.cls >= 2020)]             # price level of recent classes, all with a dated consensus
+        base = d[d.v0.notna() & (d.cls >= 2020)]             # price level: dated consensus of recent classes (2019 list was thin)
         p_all = S.curve(S.fit_curve(base.slot, base.v0), SL)
-        ev = np.minimum.accumulate(p_all * ratio ** w)
-
-        def one(q):
-            p, rr = ev_curves(q); b0 = q[q.v0.notna() & (q.cls >= 2020)]
-            pa = S.curve(S.fit_curve(b0.slot, b0.v0), SL) if len(b0) else p
-            return np.minimum.accumulate(pa * (rr / p) ** w)
-        B = boot(d, one); lo, hi = np.nanpercentile(B, [2.5, 97.5], axis=0)
+        done = d[d.r1.notna()]; bfull = S.fit_curve(done.slot, done.r1); ev = S.curve(bfull, SL)
+        B = boot(done, lambda q: S.curve(S.fit_curve(q.slot, q.r1, floor=bfull[3]), SL)); lo, hi = np.nanpercentile(B, [2.5, 97.5], axis=0)
+        q_ = r['premium_over_time']['1-24']['by_class']; last2 = [v for _, v in sorted(q_.items())][-2:]; al = np.log([v for v in q_.values()])
+        r['forward_premium'] = dict(estimate=float(np.exp(np.mean(np.log(last2)))), basis='geometric mean of the last two complete classes; the December value of the 2026 class agrees', plausible_range=[1.0, float(np.exp(al.mean()))])
+        r['curve_fit_check'] = {lab(*g): dict(fitted=float(ev[g[0] - 1:g[1]].mean()), observed=float(done[done.slot.between(*g)].r1.mean())) for g in GROUPS}
         o = d[d.r1.notna()]; mu = S.curve(S.fit_curve(o.slot, o.r1), o.slot)
         sd = np.sqrt(S.curve(S.fit_curve(o.slot, (o.r1 - mu) ** 2), SL))
         # tiers
@@ -254,16 +283,6 @@ def main():
         r['tier_model']['max_change_in_any_probability_without_2020'] = float(np.abs(P20 - P).max())
         r['breaks_in_outcomes'] = {k: breaks(d, k) for k in ('r1', 'par3')}
         r['breaks_in_price'] = price_gaps(d)
-        # which curve predicts an unseen class best? (mean squared error of total return, slots 1-24)
-        mse = {'consensus curve': [], 'expected value (this file)': [], 'DynastyProcess formula': []}
-        dd = d[d.r1.notna() & d.v0.notna() & (d.slot <= 24)]
-        for c in sorted(dd.cls.unique()):
-            te = dd[dd.cls == c]; p, rr = ev_curves(d[d.cls != c]); i = te.slot.astype(int).values - 1
-            mse['consensus curve'].append(((te.r1 - p[i]) ** 2).mean()); mse['expected value (this file)'].append(((te.r1 - (p * (rr / p) ** w)[i]) ** 2).mean())
-            mse['DynastyProcess formula'].append(((te.r1 - te.dp) ** 2).mean() if te.dp.notna().all() else np.nan)
-        r['loco_rmse_total_return_slots1_24'] = {k: float(np.sqrt(np.nanmean(v))) for k, v in mse.items()}
-        k = ~np.isnan(np.array(mse['DynastyProcess formula']))
-        r['mse_gain_vs_dp_formula_by_class'] = [float(x) for x in (np.array(mse['DynastyProcess formula'])[k] - np.array(mse['expected value (this file)'])[k])]
         res[fmt] = r
         vals = {f'v{h}': S.curve(S.fit_curve(*(lambda q: (q.slot, q[f'v{h}']))(d[d[f'v{h}'].notna()])), SL) for h in (1, 2, 3)}
         par = S.curve(S.fit_curve(q.slot, q.par3), SL)
@@ -283,8 +302,9 @@ def main():
         'n': {'classes_for_value': {f: res[f]['classes_value'] for f in L.FORMATS}, 'classes_for_tiers': {f: res[f]['classes_outcomes'] for f in L.FORMATS}},
         'scoring': 'half-PPR, 4-pt pass TD, +0.5 per TE reception, 12 teams', 'asOf': res['_meta']['market_price_date'],
         'method': {
-            'expectedValue': 'Consensus value scale (10376*exp(-0.02343*rank)). Price of the k-th rookie two weeks after the NFL Draft, multiplied by how much more or less than a same-priced veteran that slot returned over the next year (later value plus production), shrunk by leave-one-class-out validation. Comparable with a veteran\'s consensus value today.',
-            'consensusAtDraft': 'Price only: consensus value of the k-th rookie two weeks after the draft, classes 2020-2025(6). Use this if you want no opinion on mispricing.',
+            'expectedValue': 'Consensus value scale (10376*exp(-0.02343*rank)). Average of what the k-th rookie returned in his first year: consensus value a year after the draft plus points above replacement, converted at the rate that makes veterans of the same dates break even. Comparable with a veteran\'s consensus value today. It is a level for an AVERAGE class; class strength varies by about 15 to 20 percent.',
+            'consensusAtDraft': 'Price only: average consensus value of the k-th rookie two weeks after the NFL Draft (1QB classes 2020-2026, Superflex 2021-2026). Use this if you want no opinion on mispricing.',
+            'premium': 'expectedValue is above consensusAtDraft because past classes beat their price. That premium has SHRUNK almost every year (see the premium block); do not multiply a new class\'s price by the historical average.',
             'marketPrice': 'DynastyProcess exact-slot value on the asOf date. A public FORMULA refitted weekly to recent rookie classes, not observed trades. Replace it with a live trade source when one is available.',
             'sd': 'Standard deviation of ONE pick\'s one-year total return around expectedValue (player outcome risk). lo95/hi95 is the uncertainty of the expected value itself (classes resampled).',
             'tiers': 'Best season in years 1-3 by points per game (8+ games): elite QB 1-6 / RB 1-8 / WR 1-12 / TE 1-4; starter QB 7-24, RB 9-32, WR 13-44, TE 5-16; useful QB 25-32, RB 33-48, WR 45-66, TE 17-24; else bust. 1QB uses QB 1-3 / 4-12 / 13-18. The four probabilities are exclusive and sum to 1.',
@@ -292,8 +312,12 @@ def main():
         'caveats': ['Only 6 to 8 rookie classes; intervals resample classes, neighbouring slots are not independent evidence.',
                     'Consensus values come from expert rankings, not trades. League mates may ask more for rookies in May than experts do.',
                     'Slot numbers are 12-team overall picks 1-48. The engine converts other league sizes by overall pick number.']},
-        'superflex': params['sf'], 'oneQb': params['oneqb']}
-    for k in ('discount', 'slotOutlook', 'classStrength', 'bucketValues'):
+        'superflex': params['sf'], 'oneQb': params['oneqb'],
+        'premium': {k: {'firstYearReturnOnPriceByClass': res[f]['premium_over_time']['1-24']['by_class'], 'decemberValueOverPriceByClass': {c: v['ratio'] for c, v in res[f]['premium_over_time']['december_check_slots1_24'].items()},
+                        'forwardPremium': res[f]['forward_premium']} for k, f in (('superflex', 'sf'), ('oneQb', 'oneqb'))},
+        'classStrength': {k: {'sdOfClassTotal': res[f]['premium_over_time']['class_strength']['cv']} for k, f in (('superflex', 'sf'), ('oneQb', 'oneqb'))}}
+    out = json.loads(json.dumps(out, default=float)); out['premium'], out['classStrength'] = L.clean(out['premium']), L.clean(out['classStrength'])
+    for k in ('discount', 'slotOutlook', 'bucketValues', 'future'):
         if k in old:
             out[k] = old[k]
     if 'discount' not in out:
@@ -306,7 +330,8 @@ def main():
 if __name__ == '__main__':
     t, res = main()
     for fmt in L.FORMATS:
-        r = res[fmt]; print('=====', fmt, 'shrink', r['shrinkage']['weight'], {k: round(v, 3) for k, v in r['shrinkage']['loco_error_by_weight'].items()})
+        r = res[fmt]; print('=====', fmt, 'classes', r['classes_value'], r['classes_price'], r['classes_outcomes'])
+        print('trend', json.dumps(L.clean(r['premium_over_time']))); print('forecast', json.dumps(L.clean(r['forecast_test']))); print('forward', r['forward_premium']); print('fit', json.dumps(L.clean(r['curve_fit_check'])))
         for k in ('priced_vs_consensus', 'priced_vs_dp_formula'):
             for h, q in r[k].items():
                 print(k, h, {g: (None if v is None else (round(v['ratio'], 2), [round(x, 2) for x in v['ci95']], f"{v['classes_above_1']}/{v['classes']}")) for g, v in q.items()})
@@ -314,4 +339,3 @@ if __name__ == '__main__':
         print('share beating price', {k: round(v, 2) for k, v in r['share_of_top24_rookies_that_beat_price_by_group'].items()})
         print('rookie - year2to4', r['rookies_minus_year2to4_total_return'])
         print('tier model', r['tier_model']); print('breaks', json.dumps(L.clean(r['breaks_in_outcomes']))); print('gaps', json.dumps(L.clean(r['breaks_in_price'])))
-        print('rmse', r['loco_rmse_total_return_slots1_24'], r['mse_gain_vs_dp_formula_by_class'])

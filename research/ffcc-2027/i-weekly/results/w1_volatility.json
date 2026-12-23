@@ -1,0 +1,125 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "seasons": "2021 to 2026 week 15",
+  "n": 14014,
+  "interval": "95% t interval over 6 seasons",
+  "question": "Does past volatility or expert disagreement predict the size of the next surprise?"
+ },
+ "raw": {
+  "what": "own past volatility, barely shrunk (what popular boom/bust tags use)",
+  "correlationWithNextSquaredSurprise": {
+   "mean": 0.0163,
+   "lo": -0.0107,
+   "hi": 0.0432,
+   "seasons": 6,
+   "seasonsPositive": 4
+  },
+  "quintiles": [
+   {
+    "predictedSpreadMultiplier": 0.8149,
+    "realisedSpreadMultiplier": 1.0003,
+    "n": 2804
+   },
+   {
+    "predictedSpreadMultiplier": 0.9273,
+    "realisedSpreadMultiplier": 0.9794,
+    "n": 2803
+   },
+   {
+    "predictedSpreadMultiplier": 1.004,
+    "realisedSpreadMultiplier": 0.9868,
+    "n": 2800
+   },
+   {
+    "predictedSpreadMultiplier": 1.0856,
+    "realisedSpreadMultiplier": 1.0232,
+    "n": 2803
+   },
+   {
+    "predictedSpreadMultiplier": 1.2543,
+    "realisedSpreadMultiplier": 1.019,
+    "n": 2804
+   }
+  ]
+ },
+ "shrunk": {
+  "what": "own past volatility, shrunk with 12 games",
+  "correlationWithNextSquaredSurprise": {
+   "mean": 0.0173,
+   "lo": -0.0102,
+   "hi": 0.0448,
+   "seasons": 6,
+   "seasonsPositive": 4
+  },
+  "quintiles": [
+   {
+    "predictedSpreadMultiplier": 0.8708,
+    "realisedSpreadMultiplier": 1.0004,
+    "n": 2804
+   },
+   {
+    "predictedSpreadMultiplier": 0.946,
+    "realisedSpreadMultiplier": 0.9815,
+    "n": 2803
+   },
+   {
+    "predictedSpreadMultiplier": 1.0032,
+    "realisedSpreadMultiplier": 0.9847,
+    "n": 2800
+   },
+   {
+    "predictedSpreadMultiplier": 1.0651,
+    "realisedSpreadMultiplier": 1.0173,
+    "n": 2803
+   },
+   {
+    "predictedSpreadMultiplier": 1.1905,
+    "realisedSpreadMultiplier": 1.0248,
+    "n": 2804
+   }
+  ]
+ },
+ "experts": {
+  "what": "experts disagree more than usual at this rank",
+  "correlationWithNextSquaredSurprise": {
+   "mean": 0.0145,
+   "lo": -0.0004,
+   "hi": 0.0294,
+   "seasons": 6,
+   "seasonsPositive": 5
+  },
+  "quintiles": [
+   {
+    "logDisagreement": -0.6372,
+    "realisedSpreadMultiplier": 1.0003,
+    "n": 2807
+   },
+   {
+    "logDisagreement": -0.2538,
+    "realisedSpreadMultiplier": 0.9875,
+    "n": 2798
+   },
+   {
+    "logDisagreement": -0.0382,
+    "realisedSpreadMultiplier": 0.9729,
+    "n": 2802
+   },
+   {
+    "logDisagreement": 0.1717,
+    "realisedSpreadMultiplier": 1.0112,
+    "n": 2801
+   },
+   {
+    "logDisagreement": 0.5796,
+    "realisedSpreadMultiplier": 1.0366,
+    "n": 2803
+   }
+  ]
+ },
+ "trueSpreadBetweenPlayers": {
+  "players": 261,
+  "sdOfVarianceMultiplier": 0.1309,
+  "meaning": "real differences between players in variance after removing sampling noise; half of it is the difference in spread"
+ }
+}

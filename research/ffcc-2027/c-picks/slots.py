@@ -121,37 +121,40 @@ def add_returns(t, lam):
 
 
 # ---------------------------------------------------------------- smooth monotone mean curve
-def fit_curve(slot, y, w=None, ridge=1e-3, iters=60):
-    """E[y | slot] = exp(b0 + b1*log(slot) + b2*(slot-1)/12), fitted by Poisson quasi-likelihood (it targets the MEAN and
-    copes with zeros and heavy tails). b1, b2 <= 0 is enforced, so the curve never rises with the slot number."""
+def fit_curve(slot, y, w=None, ridge=1e-3, iters=40, floor=None):
+    """E[y | slot] = c + exp(b0 + b1*log(slot) + b2*(slot-1)/12), fitted by Poisson quasi-likelihood (it targets the MEAN and
+    copes with zeros and heavy tails). b1, b2 <= 0 and c >= 0, so the curve never rises with the slot number. The floor c
+    stands for the small chance that any late pick turns into something; it is chosen from a short grid unless given."""
     slot = np.asarray(slot, float); y = np.asarray(y, float)
     w = np.ones_like(y) if w is None else np.asarray(w, float)
-    X0 = np.c_[np.ones_like(slot), np.log(slot), (slot - 1) / 12]
+    X0 = np.c_[np.ones_like(slot), np.log(slot), (slot - 1) / 12]; mean = np.average(y, weights=w) + 1e-9
 
-    def solve(cols):
-        X = X0[:, cols]; b = np.zeros(X.shape[1]); b[0] = np.log(np.average(y, weights=w) + 1e-9)
+    def solve(cols, c):
+        X = X0[:, cols]; b = np.zeros(X.shape[1]); b[0] = np.log(max(mean - c, 0.05 * mean))
         for _ in range(iters):
-            mu = np.exp(np.clip(X @ b, -20, 20))
-            H = X.T @ (X * (w * mu)[:, None]); H[np.diag_indices_from(H)] += ridge * mu.mean()
-            step = np.linalg.solve(H, X.T @ (w * (y - mu)))
-            b = b + np.clip(step, -1.5, 1.5)
-            if np.abs(step).max() < 1e-9:
+            g = np.exp(np.clip(X @ b, -20, 20)); mu = c + g
+            H = X.T @ (X * (w * g * g / mu)[:, None]); H[np.diag_indices_from(H)] += ridge * mean
+            step = np.linalg.solve(H, X.T @ (w * (y / mu - 1) * g)); b = b + np.clip(step, -1.0, 1.0)
+            if np.abs(step).max() < 1e-7:
                 break
-        full = np.zeros(3); full[cols] = b
-        mu = np.exp(np.clip(X @ b, -20, 20))
+        mu = c + np.exp(np.clip(X @ b, -20, 20)); full = np.zeros(4); full[cols] = b; full[3] = c
         return full, float((w * (y * np.log(mu + 1e-12) - mu)).sum())
 
     best = None
-    for cols in ([0, 1, 2], [0, 1], [0, 2], [0]):
-        b, ll = solve(cols)
-        if b[1] <= 1e-9 and b[2] <= 1e-9 and (best is None or ll > best[1] + 1e-9):
-            best = (b, ll)
+    for c in ([0, 0.02, 0.05, 0.08, 0.12, 0.16, 0.2] if floor is None else [floor / mean]):
+        for cols in ([0, 1, 2], [0, 1], [0, 2], [0]):
+            b, ll = solve(cols, c * mean)
+            if b[1] <= 1e-9 and b[2] <= 1e-9:
+                if best is None or ll > best[1] + 1e-9:
+                    best = (b, ll)
+                if len(cols) == 3:
+                    break                                   # the full model is admissible, so its sub-models cannot fit better
     return best[0]
 
 
 def curve(b, slot):
     slot = np.asarray(slot, float)
-    return np.exp(b[0] + b[1] * np.log(slot) + b[2] * (slot - 1) / 12)
+    return b[3] + np.exp(b[0] + b[1] * np.log(slot) + b[2] * (slot - 1) / 12)
 
 
 def dp_price(date, fmt, season=None, after=False):

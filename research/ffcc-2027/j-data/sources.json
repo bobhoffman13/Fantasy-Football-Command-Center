@@ -1,8 +1,904 @@
 {
-  "_meta": {
-    "purpose": "Machine-readable data-source inventory for the FFCC-2027 lab. Work in progress; the prose is in REPORT.md.",
-    "checked_on": "2026-12-22",
-    "status": "draft"
+ "_meta": {
+  "purpose": "Data-source inventory for the FFCC-2027 lab. Prose and reasoning are in REPORT.md.",
+  "checked_on": "2026-12-22",
+  "measured_here": "numbers re-derived by coverage_check.py and stored in results/coverage.json",
+  "verification_levels": [
+   "measured",
+   "official page read",
+   "official page seen only as a search snippet",
+   "client source only",
+   "not checked"
+  ],
+  "terms_note": "Summaries of terms are a lay reading, not legal advice."
+ },
+ "sources": [
+  {
+   "id": "pp_rankings",
+   "name": "PlayerProfiler rankings (weekly, dynasty, rookie, seasonal)",
+   "category": "owner opinion",
+   "verdict": "primary",
+   "useful_fields": [
+    "weekly projected points",
+    "opponent rank vs position",
+    "implied total",
+    "dynasty rank",
+    "Lifetime Value and its change"
+   ],
+   "coverage": {
+    "documented": "Rankings for dynasty leagues, rookie drafts, seasonal formats and weekly projections",
+    "measured_here": "Not measured: the lab has no PlayerProfiler history. The owner's private data repository keeps every changed version since the downloader started (17 to 18 Dec 2026)"
+   },
+   "cost": "Owner already subscribes. Public snippets on 2026-12-22 show two prices for the all-in package ($40 \"through January 31, 2027\" and $135 for the 2026 season); which one renews on 1 Feb is not verified",
+   "reliability": "Site download button; the existing job depends on page layout and on the PC being on",
+   "access": "Download by hand in the browser, or the already approved PC job. No API or feed is mentioned",
+   "update_frequency": "Weekly numbers still change on Sunday morning (observed by the project on 2026-12-20); dynasty changes irregularly",
+   "licence_and_limits_on_use": "Terms of Use: no copying or capturing content, no scraping or similar techniques, no republishing or sharing, credentials stay private; annual plan renews 1 February, no refund. No exception for the site's own downloads or for personal use is written there",
+   "quality_limits": "No publication date inside the files; no public archive; TE premium only through the site's own option",
+   "maintenance": "medium: page changes break the job, and permission is unclear",
+   "incremental_value": "Highest: this is the owner's chosen opinion and nothing else replaces it",
+   "checked": "2026-12-22",
+   "verification": "official page read (terms); prices and product list from search snippets",
+   "urls": [
+    "https://www.playerprofiler.com/terms-of-use/",
+    "https://www.playerprofiler.com/fantasy-football-rankings/",
+    "https://www.playerprofiler.com/membership-account/membership-levels/"
+   ]
   },
-  "sources": []
+  {
+   "id": "pp_data_analysis",
+   "name": "PlayerProfiler Data Analysis (stats export tool)",
+   "category": "advanced stats and prospects",
+   "verdict": "optional",
+   "useful_fields": [
+    "300+ metric categories",
+    "fantasy scoring",
+    "usage",
+    "athletic testing",
+    "dynasty projections"
+   ],
+   "coverage": {
+    "documented": "Offence and defence; season range not stated on the page",
+    "measured_here": "not measured"
+   },
+   "cost": "Included in the all-in plan; single product shown at $15 per season in a search snippet (not verified on the page)",
+   "reliability": "vendor product",
+   "access": "One-click export to Excel, Python or R by hand; no API or feed mentioned",
+   "update_frequency": "not stated",
+   "licence_and_limits_on_use": "Same Terms of Use as above. The page advertises exporting for the subscriber's own analysis but states no reuse rights",
+   "quality_limits": "Credits SportsDataIO and FTN Data as data partners, so some metrics overlap with free FTN data",
+   "maintenance": "low if used a few times a year by hand",
+   "incremental_value": "Medium: a legitimate way to get PlayerProfiler prospect and efficiency metrics into private research",
+   "checked": "2026-12-22",
+   "verification": "official page read",
+   "urls": [
+    "https://www.playerprofiler.com/fantasy-football-stats/"
+   ]
+  },
+  {
+   "id": "pp_data_analysis_plus",
+   "name": "PlayerProfiler Data Analysis PLUS",
+   "category": "advanced stats",
+   "verdict": "not needed",
+   "useful_fields": [
+    "game logs since 2015",
+    "play-by-play charting",
+    "medical history reports"
+   ],
+   "coverage": {
+    "documented": "Older pages: game logs from 2015; $150 for the 2023 season",
+    "measured_here": "not measured"
+   },
+   "cost": "$150 in 2023; current availability and price not verified",
+   "reliability": "unknown",
+   "access": "add-on for subscribers",
+   "update_frequency": "unknown",
+   "licence_and_limits_on_use": "Same Terms of Use",
+   "quality_limits": "Page is about three years old",
+   "maintenance": "n/a",
+   "incremental_value": "Low against its cost: above the budget and mostly covered by free data",
+   "checked": "2026-12-22",
+   "verification": "search snippets only, old",
+   "urls": [
+    "https://www.playerprofiler.com/data-analysis-plus/"
+   ]
+  },
+  {
+   "id": "sleeper_api",
+   "name": "Sleeper API (official, read-only)",
+   "category": "league data",
+   "verdict": "primary",
+   "useful_fields": [
+    "leagues and settings",
+    "rosters",
+    "matchups with starters and players",
+    "transactions with bids",
+    "traded picks",
+    "drafts and picks",
+    "player status, practice and depth order",
+    "trending adds and drops"
+   ],
+   "coverage": {
+    "documented": "18 GET endpoints; no login; current player map about 5 MB",
+    "measured_here": "Open-source client ffscrapr turns failed waiver claims into rows with bid, priority and the reason note, so failed claims are visible after processing (not re-tested live here)"
+   },
+   "cost": "free",
+   "reliability": "high; but endpoints have been withdrawn before (player stats and projections were once documented and are gone)",
+   "access": "HTTPS JSON, no key",
+   "update_frequency": "live",
+   "licence_and_limits_on_use": "Free for non-commercial use; commercial use needs a licence from Sleeper; trending data needs visible credit; stay under 1,000 calls a minute; fetch the player map at most once a day",
+   "quality_limits": "Not documented: bye weeks, ADP, projections, stats, pending or rejected trades, past injury states, past settings, past taxi or IR use. The player map is meant to be fetched once a day, so WHEN it is fetched decides how old injury news is",
+   "maintenance": "low",
+   "incremental_value": "Highest: every league fact comes from here",
+   "checked": "2026-12-22",
+   "verification": "official page read; client source read",
+   "urls": [
+    "https://docs.sleeper.com",
+    "https://raw.githubusercontent.com/ffverse/ffscrapr/main/R/sleeper_transactions.R",
+    "https://raw.githubusercontent.com/ffverse/ffscrapr/main/NEWS.md"
+   ]
+  },
+  {
+   "id": "sleeper_undocumented",
+   "name": "Sleeper endpoints outside the documentation (projections, ADP)",
+   "category": "market",
+   "verdict": "avoid",
+   "useful_fields": [
+    "projections",
+    "ADP"
+   ],
+   "coverage": {
+    "documented": "Not in the current documentation",
+    "measured_here": "not called"
+   },
+   "cost": "free",
+   "reliability": "can disappear without notice",
+   "access": "unofficial",
+   "update_frequency": "unknown",
+   "licence_and_limits_on_use": "No stated permission",
+   "quality_limits": "no contract at all",
+   "maintenance": "high",
+   "incremental_value": "Low: other ADP and projection sources exist",
+   "checked": "2026-12-22",
+   "verification": "documentation checked: absent",
+   "urls": [
+    "https://docs.sleeper.com"
+   ]
+  },
+  {
+   "id": "nflverse_stats",
+   "name": "nflverse weekly player and team stats, play-by-play",
+   "category": "historical NFL",
+   "verdict": "primary",
+   "useful_fields": [
+    "all box score stats",
+    "air yards",
+    "target share",
+    "EPA"
+   ],
+   "coverage": {
+    "documented": "since 1999",
+    "measured_here": "28 seasons of weekly files, 1999 to 2026 week 15; refreshed 2026-12-22"
+   },
+   "cost": "free",
+   "reliability": "high",
+   "access": "GitHub release files (parquet, csv)",
+   "update_frequency": "after each game window; corrections until Thursday",
+   "licence_and_limits_on_use": "CC BY 4.0 for the compilation; the NFL data itself stays under its owners' terms (nflreadr README)",
+   "quality_limits": "A player who was active without a stat may have no row; join snap counts for true zeros",
+   "maintenance": "low",
+   "incremental_value": "High: base for every backtest",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/nflverse/nflverse-data/releases",
+    "https://raw.githubusercontent.com/nflverse/nflreadr/main/vignettes/articles/nflverse_data_schedule.Rmd"
+   ]
+  },
+  {
+   "id": "nflverse_snaps",
+   "name": "Snap counts (Pro Football Reference via nflverse)",
+   "category": "participation",
+   "verdict": "use",
+   "useful_fields": [
+    "offence snaps and share"
+   ],
+   "coverage": {
+    "documented": "since 2012",
+    "measured_here": "2012 file is empty; real rows start in 2013; 2026 through week 15 (224 games)"
+   },
+   "cost": "free",
+   "reliability": "high",
+   "access": "GitHub release",
+   "update_frequency": "several times a day in season",
+   "licence_and_limits_on_use": "CC BY 4.0 for the compilation; the NFL data itself stays under its owners' terms (nflreadr README)",
+   "quality_limits": "Uses PFR ids; every 2026 id maps to nflverse players",
+   "maintenance": "low",
+   "incremental_value": "High for role changes",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/nflverse/nflverse-data/releases"
+   ]
+  },
+  {
+   "id": "nflverse_depth",
+   "name": "Depth charts (nflverse)",
+   "category": "depth charts",
+   "verdict": "use",
+   "useful_fields": [
+    "position rank per team, dated"
+   ],
+   "coverage": {
+    "documented": "since 2001; new source (ESPN) and new shape from 2025",
+    "measured_here": "2001 to 2024 by week; since 2025-08-03 dated snapshots (219 days, then 275 days in 2026, longest gap 4 days)"
+   },
+   "cost": "free",
+   "reliability": "high",
+   "access": "GitHub release",
+   "update_frequency": "daily, all year",
+   "licence_and_limits_on_use": "CC BY 4.0 for the compilation; the NFL data itself stays under its owners' terms (nflreadr README)",
+   "quality_limits": "Break in 2025: other source, other columns, no week. Editorial charts can lag",
+   "maintenance": "low",
+   "incremental_value": "High: already keeps daily history, so the app need not save it",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/nflverse/nflverse-data/releases"
+   ]
+  },
+  {
+   "id": "nflverse_injuries",
+   "name": "Injury reports (nflverse)",
+   "category": "injuries",
+   "verdict": "use with care",
+   "useful_fields": [
+    "game status",
+    "practice status",
+    "injury"
+   ],
+   "coverage": {
+    "documented": "since 2009",
+    "measured_here": "2009 to 2026 week 15. One row per player and week. The time stamp column is missing since 2025. 2013 and 2023 lack the last play-off weeks"
+   },
+   "cost": "free",
+   "reliability": "medium",
+   "access": "GitHub release",
+   "update_frequency": "daily in season",
+   "licence_and_limits_on_use": "CC BY 4.0 for the compilation; the NFL data itself stays under its owners' terms (nflreadr README)",
+   "quality_limits": "Only the final state of the week survives, so \"what was known on Wednesday\" cannot be rebuilt; from 2025 not even the time of the last edit",
+   "maintenance": "low",
+   "incremental_value": "Medium for models, low for replaying decisions: save daily status yourself",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/nflverse/nflverse-data/releases"
+   ]
+  },
+  {
+   "id": "nflverse_schedules",
+   "name": "Schedule, results, closing lines, weather (Lee Sharpe via nflverse)",
+   "category": "schedule and lines",
+   "verdict": "primary",
+   "useful_fields": [
+    "kickoff",
+    "spread",
+    "total",
+    "moneyline",
+    "roof",
+    "rest",
+    "quarterbacks"
+   ],
+   "coverage": {
+    "documented": "since 1999",
+    "measured_here": "7,548 games; spread and total filled for every played game since 1999, moneyline since 2010; lines present two weeks ahead (weeks 16 and 17 full, week 18 empty on 2026-12-22); temperature filled for only 20% of 2026 games"
+   },
+   "cost": "free",
+   "reliability": "high",
+   "access": "GitHub release",
+   "update_frequency": "every few minutes on game days",
+   "licence_and_limits_on_use": "CC BY 4.0 for the compilation; the NFL data itself stays under its owners' terms (nflreadr README)",
+   "quality_limits": "One line per game, overwritten: no opening line, no history. Weather is sparse",
+   "maintenance": "low",
+   "incremental_value": "High: gives bye weeks (32 of 32 teams have exactly one in 2026), which Sleeper does not document",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/nflverse/nflverse-data/releases",
+    "https://raw.githubusercontent.com/nflverse/nfldata/master/DATASETS.md"
+   ]
+  },
+  {
+   "id": "nflverse_participation",
+   "name": "Participation (who was on the field)",
+   "category": "participation",
+   "verdict": "use with care",
+   "useful_fields": [
+    "players on field",
+    "pressure",
+    "target route",
+    "coverage"
+   ],
+   "coverage": {
+    "documented": "since 2016",
+    "measured_here": "2016 to 2025; no 2026 file; last release update 2026-02-10. Target route filled on 36 to 42% of plays"
+   },
+   "cost": "free",
+   "reliability": "medium: the original source died in 2023, FTN replaced it",
+   "access": "GitHub release",
+   "update_frequency": "once a year, after the post-season",
+   "licence_and_limits_on_use": "CC BY-SA 4.0: credit \"FTN Data via nflverse\" (2023 on) or \"NFL NextGenStats via nflverse\" (to 2022); published derivatives must use the same licence",
+   "quality_limits": "No use during the season",
+   "maintenance": "low",
+   "incremental_value": "Medium: off-season research only",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://raw.githubusercontent.com/nflverse/nflreadr/main/R/load_participation.R",
+    "https://github.com/nflverse/nflverse-data/releases"
+   ]
+  },
+  {
+   "id": "nflverse_ngs",
+   "name": "Next Gen Stats weekly",
+   "category": "advanced stats",
+   "verdict": "optional",
+   "useful_fields": [
+    "separation",
+    "cushion",
+    "rush yards over expected",
+    "completion over expected"
+   ],
+   "coverage": {
+    "documented": "since 2016",
+    "measured_here": "2016 to 2026 week 15; about 72 receivers, 30 rushers and 30 passers a week"
+   },
+   "cost": "free",
+   "reliability": "medium",
+   "access": "GitHub release",
+   "update_frequency": "nightly",
+   "licence_and_limits_on_use": "CC BY 4.0 for the compilation; the NFL data itself stays under its owners' terms (nflreadr README)",
+   "quality_limits": "Only players above a minimum volume, so breakouts are missing exactly when they matter",
+   "maintenance": "low",
+   "incremental_value": "Low to medium",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/nflverse/nflverse-data/releases"
+   ]
+  },
+  {
+   "id": "ftn_charting",
+   "name": "FTN charting (free subset)",
+   "category": "advanced stats",
+   "verdict": "optional",
+   "useful_fields": [
+    "play action",
+    "motion",
+    "catchable",
+    "contested",
+    "drops",
+    "blitzers"
+   ],
+   "coverage": {
+    "documented": "since 2022",
+    "measured_here": "2022 to 2026; 223 of 224 games played in 2026 were charted on 2026-12-22"
+   },
+   "cost": "free",
+   "reliability": "medium",
+   "access": "GitHub release",
+   "update_frequency": "within about 48 hours of a game",
+   "licence_and_limits_on_use": "CC BY-SA 4.0 with credit \"FTN Data via nflverse\"",
+   "quality_limits": "Play level, needs joining; only five seasons",
+   "maintenance": "low",
+   "incremental_value": "Medium for research on efficiency",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://raw.githubusercontent.com/nflverse/nflreadr/main/R/load_ftn_charting.R",
+    "https://github.com/nflverse/nflverse-data/releases"
+   ]
+  },
+  {
+   "id": "ffopportunity",
+   "name": "ffopportunity expected fantasy points",
+   "category": "opportunity",
+   "verdict": "use",
+   "useful_fields": [
+    "expected points from usage"
+   ],
+   "coverage": {
+    "documented": "since 2006",
+    "measured_here": "2006 to 2026 week 15; 7% of 2026 rows have no player"
+   },
+   "cost": "free",
+   "reliability": "medium: small project, marked experimental",
+   "access": "GitHub release",
+   "update_frequency": "in season; last build seen 2026-12-22",
+   "licence_and_limits_on_use": "Package GPL-3 or later; built from nflverse data",
+   "quality_limits": "Full-PPR scoring; subtract half the expected receptions for half-PPR",
+   "maintenance": "low",
+   "incremental_value": "High as the free fallback for projections (cost measured in REPORT.md)",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://raw.githubusercontent.com/ffverse/ffopportunity/main/README.md",
+    "https://raw.githubusercontent.com/ffverse/ffopportunity/main/DESCRIPTION"
+   ]
+  },
+  {
+   "id": "dynastyprocess_consensus",
+   "name": "FantasyPros expert consensus archive (DynastyProcess)",
+   "category": "expert consensus",
+   "verdict": "research only; owner decision before live use",
+   "useful_fields": [
+    "rank",
+    "spread between experts",
+    "best",
+    "worst"
+   ],
+   "coverage": {
+    "documented": "weekly scrape",
+    "measured_here": "1.91 million rows, 378 dates, 2019-12-27 to 2026-12-18. Weekly pages: 95 of 109 scrapes on Friday; 17 of 122 regular weeks missing, among them week 1 in 5 of 7 seasons and every week 18"
+   },
+   "cost": "free",
+   "reliability": "medium: depends on scraping FantasyPros; the workflow gained a scraping-service key in May 2026",
+   "access": "raw.githubusercontent.com",
+   "update_frequency": "weekly",
+   "licence_and_limits_on_use": "Repository is GPL-3, but the content comes from FantasyPros and is governed by FantasyPros' terms (ffpros README). Private research is one thing; showing or publishing it is another",
+   "quality_limits": "Friday scrape misses Thursday games and Sunday news",
+   "maintenance": "low",
+   "incremental_value": "High for backtests, medium as a live fallback",
+   "checked": "2026-12-22",
+   "verification": "measured; licence position from the maintainers' own README",
+   "urls": [
+    "https://github.com/dynastyprocess/data",
+    "https://raw.githubusercontent.com/ffverse/ffpros/main/README.md"
+   ]
+  },
+  {
+   "id": "dynastyprocess_values",
+   "name": "DynastyProcess player and pick values",
+   "category": "market proxy",
+   "verdict": "use with care",
+   "useful_fields": [
+    "1QB and superflex value",
+    "pick values"
+   ],
+   "coverage": {
+    "documented": "weekly",
+    "measured_here": "351 dated versions 2019-04-06 to 2026-12-18; gaps of 85, 35, 33, 21 and 62 days since 2021, the last one from 27 Feb to 30 Apr 2026, the whole run-up to the NFL draft. Value = 10376 * exp(-0.02343 * expert rank), R2 0.998; 99.3% of the top 300 map to a Sleeper id"
+   },
+   "cost": "free",
+   "reliability": "medium",
+   "access": "raw.githubusercontent.com and git history",
+   "update_frequency": "weekly when the job runs",
+   "licence_and_limits_on_use": "as above",
+   "quality_limits": "Not a market: a fixed curve over expert ranks. No trades are involved",
+   "maintenance": "low",
+   "incremental_value": "Medium: dated history nobody else offers free",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/dynastyprocess/data"
+   ]
+  },
+  {
+   "id": "player_ids",
+   "name": "DynastyProcess player id map",
+   "category": "identity",
+   "verdict": "primary",
+   "useful_fields": [
+    "sleeper, gsis, espn, pfr, fantasypros ids"
+   ],
+   "coverage": {
+    "documented": "",
+    "measured_here": "12,552 players; for skill players since 2018: Sleeper 98.0%, ESPN 94.7%, GSIS 94.0%, FantasyPros 89.0%, PFR 87.8%, college reference 44.2%"
+   },
+   "cost": "free",
+   "reliability": "high",
+   "access": "raw.githubusercontent.com",
+   "update_frequency": "weekly",
+   "licence_and_limits_on_use": "GPL-3 repository",
+   "quality_limits": "College id sparse; use the ESPN id for college links",
+   "maintenance": "low",
+   "incremental_value": "High: ends name matching for every free source",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/dynastyprocess/data"
+   ]
+  },
+  {
+   "id": "fantasycalc",
+   "name": "FantasyCalc values API",
+   "category": "market values",
+   "verdict": "use, after fixing two terms gaps",
+   "useful_fields": [
+    "trade value",
+    "overall and position rank",
+    "30-day trend",
+    "Sleeper id"
+   ],
+   "coverage": {
+    "documented": "Values from about 8.9 million real trades; separate runs for 1QB and superflex, regression for TE premium, PPR and league size; recency-weighted; outlier trades dropped",
+    "measured_here": "not called"
+   },
+   "cost": "free",
+   "reliability": "high",
+   "access": "GET /values/current, no key mentioned",
+   "update_frequency": "every three hours",
+   "licence_and_limits_on_use": "Terms effective 2026-10-10: free below 1,000 monthly users with visible credit and a link; only /values/current without written permission; cache and refresh at most every three hours; no substitute for their trade calculator or other key features; not on gambling sites",
+   "quality_limits": "The site offers a TE premium switch; whether the API has a parameter for it is not verified. Storing history is not addressed in the text I could see",
+   "maintenance": "low",
+   "incremental_value": "High: the only free source built from real trades with an official API",
+   "checked": "2026-12-22",
+   "verification": "official pages, seen only as search snippets because the site needs JavaScript",
+   "urls": [
+    "https://fantasycalc.com/api-docs",
+    "https://fantasycalc.com/terms-of-usage",
+    "https://fantasycalc.com/frequently-asked-questions"
+   ]
+  },
+  {
+   "id": "keeptradecut",
+   "name": "KeepTradeCut",
+   "category": "market values",
+   "verdict": "avoid as data; look by hand",
+   "useful_fields": [
+    "crowd value",
+    "trade-based value",
+    "liquidity score"
+   ],
+   "coverage": {
+    "documented": "Crowd votes (Elo-type) and, since 2026-05-01, a second set from real trades, plus a blend; future picks one value per round in the trade set",
+    "measured_here": "not called"
+   },
+   "cost": "free",
+   "reliability": "high",
+   "access": "website only",
+   "update_frequency": "continuous",
+   "licence_and_limits_on_use": "FAQ: no API or export; scraping forbidden; using full values in tools forbidden; quoting single values with credit is welcome",
+   "quality_limits": "Values assume 12 teams and half-PPR; power rankings ignore scoring and starters and treat future picks as mid-round",
+   "maintenance": "n/a",
+   "incremental_value": "Low for the app (not permitted), useful as a manual cross-check",
+   "checked": "2026-12-22",
+   "verification": "official page read",
+   "urls": [
+    "https://keeptradecut.com/frequently-asked-questions"
+   ]
+  },
+  {
+   "id": "fantasypros_api",
+   "name": "FantasyPros public API",
+   "category": "expert consensus and news",
+   "verdict": "owner decision (above the $5 ceiling)",
+   "useful_fields": [
+    "consensus ranks",
+    "projections",
+    "player news",
+    "injuries"
+   ],
+   "coverage": {
+    "documented": "NFL among four sports",
+    "measured_here": "not called"
+   },
+   "cost": "Free key: sample data, non-production. Personal production key comes with the HOF plan, from $8.99 a month billed yearly",
+   "reliability": "high",
+   "access": "API key",
+   "update_frequency": "live",
+   "licence_and_limits_on_use": "Personal and non-commercial apps on the premium tier; commercial plan separate",
+   "quality_limits": "Cost",
+   "maintenance": "low",
+   "incremental_value": "Medium: the clean, licensed way to get what the archive scrapes",
+   "checked": "2026-12-22",
+   "verification": "official page seen as search snippet",
+   "urls": [
+    "https://www.fantasypros.com/api-data/"
+   ]
+  },
+  {
+   "id": "college_production",
+   "name": "College production (SportsDataverse, from ESPN)",
+   "category": "prospects",
+   "verdict": "use",
+   "useful_fields": [
+    "receiving, rushing and passing by season",
+    "EPA",
+    "box scores",
+    "recruit stars"
+   ],
+   "coverage": {
+    "documented": "since 2004 (recruits since 2002)",
+    "measured_here": "2017 to 2026 checked. 91 to 98% of drafted QB/RB/WR/TE since 2019 link to their last college season by ESPN id, no name matching; rounds 1 to 3: 91 to 100%. Receptions per target: 0.66 to 0.68 up to 2020, then 0.74, 0.77, 0.79, 0.88 in 2021 to 2024, 0.65 since 2025"
+   },
+   "cost": "free",
+   "reliability": "medium",
+   "access": "GitHub release files, no key",
+   "update_frequency": "several times a week in season",
+   "licence_and_limits_on_use": "CC BY 4.0 for the compilation; private research explicitly free; upstream terms still apply",
+   "quality_limits": "College targets are incomplete in 2021 to 2024: target share and yards per target from those years are wrong. Yards, receptions and touchdowns are usable",
+   "maintenance": "low",
+   "incremental_value": "High: free inputs for rookie models",
+   "checked": "2026-12-22",
+   "verification": "measured; data-use note read",
+   "urls": [
+    "https://raw.githubusercontent.com/sportsdataverse/sportsdataverse-data/main/DATA-USE.md",
+    "https://raw.githubusercontent.com/sportsdataverse/cfbfastR-cfb-data/main/README.md"
+   ]
+  },
+  {
+   "id": "cfbd_api",
+   "name": "CollegeFootballData API",
+   "category": "prospects",
+   "verdict": "not needed now",
+   "useful_fields": [
+    "player stats",
+    "usage",
+    "recruiting"
+   ],
+   "coverage": {
+    "documented": "many endpoints; needs a personal key",
+    "measured_here": "not called"
+   },
+   "cost": "free key; paid tiers and limits not verified",
+   "reliability": "high",
+   "access": "API key",
+   "update_frequency": "live",
+   "licence_and_limits_on_use": "The MIT licence covers the API description only",
+   "quality_limits": "key and quota to manage",
+   "maintenance": "medium",
+   "incremental_value": "Low: SportsDataverse already republishes the useful part",
+   "checked": "2026-12-22",
+   "verification": "client README read",
+   "urls": [
+    "https://raw.githubusercontent.com/CFBD/cfbd-python/main/README.md"
+   ]
+  },
+  {
+   "id": "combine",
+   "name": "NFL combine (PFR via nflverse)",
+   "category": "prospects",
+   "verdict": "use with care",
+   "useful_fields": [
+    "height",
+    "weight",
+    "forty",
+    "vertical",
+    "cone"
+   ],
+   "coverage": {
+    "documented": "since 2000",
+    "measured_here": "Skill players with a 40 time: 99% in 2015, 82% in 2019, 63% in 2026; cone 71%, 66%, 14%"
+   },
+   "cost": "free",
+   "reliability": "high",
+   "access": "GitHub release",
+   "update_frequency": "once a year",
+   "licence_and_limits_on_use": "CC BY 4.0 for the compilation; the NFL data itself stays under its owners' terms (nflreadr README)",
+   "quality_limits": "Missing tests are unlikely to be random. Never impute silently",
+   "maintenance": "low",
+   "incremental_value": "Medium",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/nflverse/nflverse-data/releases"
+   ]
+  },
+  {
+   "id": "combine_pro_day",
+   "name": "Combine plus pro day (hand-charted, public GitHub)",
+   "category": "prospects",
+   "verdict": "research only",
+   "useful_fields": [
+    "as above plus arm, hand, splits"
+   ],
+   "coverage": {
+    "documented": "2007 to 2026",
+    "measured_here": "8,647 rows; 2026 skill players: 40 time 78% (63% in the combine file), cone 38%, shuttle 45%"
+   },
+   "cost": "free",
+   "reliability": "low: one person",
+   "access": "raw.githubusercontent.com",
+   "update_frequency": "yearly",
+   "licence_and_limits_on_use": "No licence file: do not republish",
+   "quality_limits": "Pro-day times run fast; keep the source flag",
+   "maintenance": "low",
+   "incremental_value": "Medium: fills the growing combine gap",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://raw.githubusercontent.com/array-carpenter/nfl-draft-data/master/README.md"
+   ]
+  },
+  {
+   "id": "draft_picks",
+   "name": "NFL draft picks (PFR via nflverse)",
+   "category": "draft capital",
+   "verdict": "primary",
+   "useful_fields": [
+    "round",
+    "pick",
+    "team",
+    "age"
+   ],
+   "coverage": {
+    "documented": "since 1980",
+    "measured_here": "12,927 picks, 1980 to 2026"
+   },
+   "cost": "free",
+   "reliability": "high",
+   "access": "GitHub release",
+   "update_frequency": "weekly",
+   "licence_and_limits_on_use": "CC BY 4.0 for the compilation; the NFL data itself stays under its owners' terms (nflreadr README)",
+   "quality_limits": "",
+   "maintenance": "low",
+   "incremental_value": "High: best single rookie predictor",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/nflverse/nflverse-data/releases"
+   ]
+  },
+  {
+   "id": "contracts",
+   "name": "Contracts (OverTheCap via nflverse)",
+   "category": "role security",
+   "verdict": "optional",
+   "useful_fields": [
+    "guarantees",
+    "years",
+    "cap share"
+   ],
+   "coverage": {
+    "documented": "",
+    "measured_here": "54,343 contracts; refreshed 2026-12-22"
+   },
+   "cost": "free",
+   "reliability": "medium",
+   "access": "GitHub release",
+   "update_frequency": "nightly",
+   "licence_and_limits_on_use": "CC BY 4.0 for the compilation; the NFL data itself stays under its owners' terms (nflreadr README)",
+   "quality_limits": "",
+   "maintenance": "low",
+   "incremental_value": "Medium for dynasty risk",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/nflverse/nflverse-data/releases",
+    "https://raw.githubusercontent.com/nflverse/nflreadr/main/R/load_contracts.R"
+   ]
+  },
+  {
+   "id": "adp_ffc",
+   "name": "Fantasy Football Calculator ADP",
+   "category": "ADP",
+   "verdict": "use, after checking its terms",
+   "useful_fields": [
+    "ADP by format: half-PPR, 2QB, dynasty, rookie"
+   ],
+   "coverage": {
+    "documented": "Endpoint takes year, teams and format (seen in open-source client)",
+    "measured_here": "not called (host not open to this lab)"
+   },
+   "cost": "free, no key in the client code",
+   "reliability": "not verified",
+   "access": "GET /api/v1/adp/{format}?teams=&year=",
+   "update_frequency": "not verified",
+   "licence_and_limits_on_use": "not verified",
+   "quality_limits": "Mock drafts, not real leagues",
+   "maintenance": "low",
+   "incremental_value": "High for the redraft war room",
+   "checked": "2026-12-22",
+   "verification": "client source only",
+   "urls": [
+    "https://raw.githubusercontent.com/FantasyFootballAnalytics/ffanalytics/master/R/adp_functions.R"
+   ]
+  },
+  {
+   "id": "adp_mfl",
+   "name": "MyFantasyLeague ADP",
+   "category": "ADP",
+   "verdict": "use, after checking its terms",
+   "useful_fields": [
+    "ADP by period, league size, PPR, keeper or rookie-only"
+   ],
+   "coverage": {
+    "documented": "Year is part of the address, so past seasons can be asked for",
+    "measured_here": "not called (host not open to this lab)"
+   },
+   "cost": "free, no key in the client code",
+   "reliability": "not verified",
+   "access": "GET api.myfantasyleague.com/{year}/export?TYPE=adp",
+   "update_frequency": "not verified",
+   "licence_and_limits_on_use": "not verified",
+   "quality_limits": "Real leagues, but a different player base than Sleeper",
+   "maintenance": "low",
+   "incremental_value": "High: the only free source seen here with rookie-only ADP by year",
+   "checked": "2026-12-22",
+   "verification": "client source only",
+   "urls": [
+    "https://raw.githubusercontent.com/FantasyFootballAnalytics/ffanalytics/master/R/adp_functions.R"
+   ]
+  },
+  {
+   "id": "adp_underdog",
+   "name": "Underdog Best Ball Mania drafts 2020 to 2022",
+   "category": "ADP",
+   "verdict": "research only",
+   "useful_fields": [
+    "every pick",
+    "ADP at the time of the pick"
+   ],
+   "coverage": {
+    "documented": "three seasons, pick by pick",
+    "measured_here": "README and field list read"
+   },
+   "cost": "free",
+   "reliability": "high (static)",
+   "access": "GitHub",
+   "update_frequency": "never",
+   "licence_and_limits_on_use": "Published by Underdog for a public contest; no licence file seen",
+   "quality_limits": "Best ball drafts are not managed leagues",
+   "maintenance": "none",
+   "incremental_value": "Medium: tests draft availability models on large sets of real picks",
+   "checked": "2026-12-22",
+   "verification": "documentation read",
+   "urls": [
+    "https://raw.githubusercontent.com/fantasydatapros/best-ball-data-bowl/master/data/README.md"
+   ]
+  },
+  {
+   "id": "own_wire",
+   "name": "Own news wire: daily difference of depth charts and player status",
+   "category": "news",
+   "verdict": "build",
+   "useful_fields": [
+    "promotions",
+    "demotions",
+    "status changes"
+   ],
+   "coverage": {
+    "documented": "",
+    "measured_here": "2026 season, 105 days: of 587 listed QB/RB/WR/TE a median 15 change place per day; one becomes a new starter (QB1, RB1, TE1 or top-3 WR), mean 1.65"
+   },
+   "cost": "free",
+   "reliability": "high",
+   "access": "computed from nflverse and Sleeper",
+   "update_frequency": "daily",
+   "licence_and_limits_on_use": "same as its inputs",
+   "quality_limits": "No reasons or quotes, only facts; charts can lag",
+   "maintenance": "low",
+   "incremental_value": "High: a legitimate feed limited to players who matter in five leagues",
+   "checked": "2026-12-22",
+   "verification": "measured",
+   "urls": [
+    "https://github.com/nflverse/nflverse-data/releases"
+   ]
+  },
+  {
+   "id": "news_rss",
+   "name": "Publisher news feeds (RSS)",
+   "category": "news",
+   "verdict": "not verified",
+   "useful_fields": [
+    "headlines"
+   ],
+   "coverage": {
+    "documented": "",
+    "measured_here": "not checked: web-call limit reached"
+   },
+   "cost": "unknown",
+   "reliability": "unknown",
+   "access": "RSS",
+   "update_frequency": "live",
+   "licence_and_limits_on_use": "Each publisher's terms must be read first",
+   "quality_limits": "",
+   "maintenance": "medium",
+   "incremental_value": "Low: headlines rarely change a decision that status and depth data do not already trigger",
+   "checked": "2026-12-22",
+   "verification": "not checked",
+   "urls": []
+  }
+ ]
 }

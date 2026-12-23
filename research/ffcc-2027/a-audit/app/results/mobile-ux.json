@@ -1,0 +1,4539 @@
+{
+ "widths": {
+  "375": {
+   "home": {
+    "overflowX": 0,
+    "height": 1522,
+    "screens": 2.3,
+    "nodes": 164,
+    "texts": 75,
+    "below12px": {
+     "10": 1,
+     "11": 27
+    },
+    "lowContrast": {
+     "season-week": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Week 15",
+      "px": 13
+     },
+     "pill pill-commish": {
+      "ratio": 3.98,
+      "n": 1,
+      "example": "commish",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 1,
+    "tapTotal": 21,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [],
+    "tab": null
+   },
+   "home+plans": {
+    "overflowX": 0,
+    "height": 7180,
+    "screens": 10.8,
+    "nodes": 404,
+    "texts": 230,
+    "below12px": {
+     "10": 1,
+     "11": 42
+    },
+    "lowContrast": {
+     "season-week": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Week 15",
+      "px": 13
+     },
+     "pill pill-commish": {
+      "ratio": 3.98,
+      "n": 1,
+      "example": "commish",
+      "px": 11
+     },
+     "plan-num": {
+      "ratio": 3.89,
+      "n": 15,
+      "example": "1",
+      "px": 12
+     },
+     "pill horizon-now": {
+      "ratio": 3.96,
+      "n": 6,
+      "example": "Win now",
+      "px": 11
+     },
+     "plan-posture-label": {
+      "ratio": 3.95,
+      "n": 2,
+      "example": "Win now",
+      "px": 13
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 36,
+    "tapTotal": 56,
+    "tapWorst": [
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [],
+    "tab": null
+   },
+   "leagues/lineup": {
+    "overflowX": 0,
+    "height": 3195,
+    "screens": 4.8,
+    "nodes": 330,
+    "texts": 197,
+    "below12px": {
+     "10": 15,
+     "11": 71
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Lineup",
+      "px": 13
+     },
+     "swap-tag add": {
+      "ratio": 3.45,
+      "n": 8,
+      "example": "ADD",
+      "px": 10
+     },
+     "badge tier-deep": {
+      "ratio": 4.36,
+      "n": 1,
+      "example": "#149",
+      "px": 11
+     },
+     "badge inj-out": {
+      "ratio": 4.29,
+      "n": 1,
+      "example": "Out",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 9,
+    "tapTotal": 15,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [
+     {
+      "text": "Jax Rookwoode",
+      "shown": 31,
+      "px": 44,
+      "cls": "pr-name"
+     },
+     {
+      "text": "Knox Pellegrave",
+      "shown": 98,
+      "px": 115,
+      "cls": "pr-name"
+     }
+    ],
+    "unnamed": [
+     "select near \"League\""
+    ],
+    "tab": {
+     "active": "Lineup",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/matchup": {
+    "overflowX": 0,
+    "height": 1122,
+    "screens": 1.7,
+    "nodes": 162,
+    "texts": 65,
+    "below12px": {
+     "10": 1,
+     "11": 6
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Matchup",
+      "px": 13
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 9,
+    "tapTotal": 16,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "select near \"Week\""
+    ],
+    "tab": {
+     "active": "Matchup",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/freeagents": {
+    "overflowX": 0,
+    "height": 6166,
+    "screens": 9.2,
+    "nodes": 672,
+    "texts": 320,
+    "below12px": {
+     "10": 1,
+     "11": 115
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Free Agents",
+      "px": 13
+     },
+     "badge inj-out": {
+      "ratio": 4.29,
+      "n": 5,
+      "example": "IR",
+      "px": 11
+     },
+     "badge tier-deep": {
+      "ratio": 4.36,
+      "n": 23,
+      "example": "#85",
+      "px": 11
+     },
+     "badge tier-low": {
+      "ratio": 2.42,
+      "n": 66,
+      "example": "#181",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 11,
+    "tapTotal": 19,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab active"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Search name…\") near \"ALL\"",
+     "select near \"ALL\""
+    ],
+    "tab": {
+     "active": "Free Agents",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/rosterrank": {
+    "overflowX": 0,
+    "height": 2968,
+    "screens": 4.4,
+    "nodes": 390,
+    "texts": 219,
+    "below12px": {
+     "10": 11,
+     "11": 70
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Roster Rank",
+      "px": 13
+     },
+     "badge tier-deep": {
+      "ratio": 3.97,
+      "n": 24,
+      "example": "#149",
+      "px": 11
+     },
+     "badge inj-out": {
+      "ratio": 3.82,
+      "n": 4,
+      "example": "IR",
+      "px": 11
+     },
+     "swap-tag add": {
+      "ratio": 3.45,
+      "n": 5,
+      "example": "ADD",
+      "px": 10
+     },
+     "swap-tag cut": {
+      "ratio": 4.29,
+      "n": 5,
+      "example": "DROP",
+      "px": 10
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "My roster",
+      "px": 13
+     },
+     "badge tier-elite": {
+      "ratio": 3.85,
+      "n": 1,
+      "example": "#10",
+      "px": 11
+     },
+     "badge tier-good": {
+      "ratio": 3.35,
+      "n": 2,
+      "example": "#27",
+      "px": 11
+     },
+     "badge rr-cut": {
+      "ratio": 4.29,
+      "n": 5,
+      "example": "CUT",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 11,
+    "tapTotal": 18,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "My roster",
+      "w": 87,
+      "h": 40,
+      "cls": "seg active"
+     }
+    ],
+    "truncated": [
+     {
+      "text": "Knox Pellegrave",
+      "shown": 90,
+      "px": 91,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "WR · BRV · age 26",
+      "shown": 72,
+      "px": 138,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "Cade Rookwoode",
+      "shown": 83,
+      "px": 91,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Halden Castellory",
+      "shown": 82,
+      "px": 92,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Vance Kettleburn",
+      "shown": 90,
+      "px": 97,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Amari Fenwicke",
+      "shown": 91,
+      "px": 91,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Tobin Dunmarrow",
+      "shown": 87,
+      "px": 97,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Emery Lockridge-Vale",
+      "shown": 65,
+      "px": 91,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Dray Thackerley",
+      "shown": 93,
+      "px": 96,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "QB · VLE · age 33",
+      "shown": 73,
+      "px": 138,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "Zeke Thackerley",
+      "shown": 94,
+      "px": 98,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Rook Jessamine",
+      "shown": 93,
+      "px": 96,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "QB · CRG · age 34",
+      "shown": 72,
+      "px": 138,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "Jorell Hargrave-Lowe",
+      "shown": 71,
+      "px": 96,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "QB · SBL · age 26",
+      "shown": 73,
+      "px": 138,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "Kade Hargrave-Lowe",
+      "shown": 72,
+      "px": 96,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Kade Oakenshaw",
+      "shown": 89,
+      "px": 97,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Rook Hargrave-Lowe",
+      "shown": 73,
+      "px": 96,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Malik Larkspurr",
+      "shown": 95,
+      "px": 93,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Ellis Iverdale",
+      "shown": 97,
+      "px": 88,
+      "cls": "pr-name"
+     },
+     {
+      "text": "Knox Pellegrave",
+      "shown": 85,
+      "px": 99,
+      "cls": "pr-name"
+     }
+    ],
+    "unnamed": [
+     "select near \"League\"",
+     "select near \"My roster\""
+    ],
+    "tab": {
+     "active": "Roster Rank",
+     "fully_visible": false,
+     "any_visible": true,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/tradefinder": {
+    "overflowX": 0,
+    "height": 1424,
+    "screens": 2.1,
+    "nodes": 279,
+    "texts": 128,
+    "below12px": {
+     "10": 10,
+     "11": 26
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Trade Finder",
+      "px": 13
+     },
+     "badge tier-elite": {
+      "ratio": 3.85,
+      "n": 9,
+      "example": "#1",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 36,
+    "tapTotal": 44,
+    "tapWorst": [
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     }
+    ],
+    "truncated": [
+     {
+      "text": "Emery Lockridge-Vale",
+      "shown": 86,
+      "px": 138,
+      "cls": "tf-check-name"
+     },
+     {
+      "text": "Tobin Hargrave-Lowe",
+      "shown": 96,
+      "px": 150,
+      "cls": "pr-name"
+     }
+    ],
+    "unnamed": [
+     "select near \"League\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "select near \"ALL\""
+    ],
+    "tab": {
+     "active": "Trade Finder",
+     "fully_visible": false,
+     "any_visible": false,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/draft": {
+    "overflowX": 0,
+    "height": 14660,
+    "screens": 22,
+    "nodes": 1643,
+    "texts": 909,
+    "below12px": {
+     "10": 1,
+     "11": 447
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Draft",
+      "px": 13
+     },
+     "draft-rec-num": {
+      "ratio": 3.89,
+      "n": 3,
+      "example": "1",
+      "px": 12
+     },
+     "draft-rec-why muted small": {
+      "ratio": 4.32,
+      "n": 3,
+      "example": "#55 available, LV 4,939",
+      "px": 12
+     },
+     "badge inj-out": {
+      "ratio": 4.29,
+      "n": 11,
+      "example": "IR",
+      "px": 11
+     },
+     "badge tier-deep": {
+      "ratio": 4.36,
+      "n": 23,
+      "example": "#85",
+      "px": 11
+     },
+     "badge tier-low": {
+      "ratio": 2.42,
+      "n": 176,
+      "example": "#181",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 10,
+    "tapTotal": 18,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "↻ Refresh",
+      "w": 86,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Search name…\") near \"ALL\"",
+     "select near \"ALL\""
+    ],
+    "tab": {
+     "active": "Draft",
+     "fully_visible": false,
+     "any_visible": false,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/targets": {
+    "overflowX": 0,
+    "height": 1462,
+    "screens": 2.2,
+    "nodes": 146,
+    "texts": 56,
+    "below12px": {
+     "10": 1,
+     "11": 8
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Targets",
+      "px": 13
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "All",
+      "px": 13
+     },
+     "badge tier-elite": {
+      "ratio": 3.85,
+      "n": 1,
+      "example": "#8",
+      "px": 11
+     },
+     "badge tier-good": {
+      "ratio": 3.35,
+      "n": 1,
+      "example": "#22",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 17,
+    "tapTotal": 24,
+    "tapWorst": [
+     {
+      "name": "×",
+      "w": 29,
+      "h": 30,
+      "cls": "btn btn-sm int-remove"
+     },
+     {
+      "name": "×",
+      "w": 29,
+      "h": 30,
+      "cls": "btn btn-sm int-remove"
+     },
+     {
+      "name": "×",
+      "w": 29,
+      "h": 30,
+      "cls": "btn btn-sm int-remove"
+     },
+     {
+      "name": "All",
+      "w": 45,
+      "h": 40,
+      "cls": "seg active"
+     },
+     {
+      "name": "TE",
+      "w": 45,
+      "h": 40,
+      "cls": "seg"
+     },
+     {
+      "name": "RB",
+      "w": 47,
+      "h": 40,
+      "cls": "seg"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Search players to add…\") near \"Add to targets list\""
+    ],
+    "tab": {
+     "active": "Targets",
+     "fully_visible": false,
+     "any_visible": false,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/transactions": {
+    "overflowX": 0,
+    "height": 928,
+    "screens": 1.4,
+    "nodes": 128,
+    "texts": 58,
+    "below12px": {
+     "10": 10,
+     "11": 5
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Transactions",
+      "px": 13
+     }
+    },
+    "tapBelow44": 9,
+    "tapTotal": 15,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\""
+    ],
+    "tab": {
+     "active": "Transactions",
+     "fully_visible": false,
+     "any_visible": false,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/waivers": {
+    "overflowX": 0,
+    "height": 1280,
+    "screens": 1.9,
+    "nodes": 103,
+    "texts": 34,
+    "below12px": {
+     "11": 5
+    },
+    "lowContrast": {
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Download config JSON",
+      "px": 14
+     }
+    },
+    "tapBelow44": 10,
+    "tapTotal": 26,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"e.g. 100\") near \"Granite Dynasty\"",
+     "input (placeholder \"e.g. 100\") near \"Harbor Dynasty\"",
+     "input (placeholder \"e.g. 100\") near \"Summit Dynasty\"",
+     "input (placeholder \"e.g. 100\") near \"Lantern Redraft\"",
+     "input (placeholder \"e.g. 100\") near \"Copper Redraft\"",
+     "input (placeholder \"App token\") near \"App token\"",
+     "input (placeholder \"User key\") near \"User key\""
+    ],
+    "tab": null
+   },
+   "commish/messages": {
+    "overflowX": 0,
+    "height": 1008,
+    "screens": 1.5,
+    "nodes": 76,
+    "texts": 23,
+    "below12px": {
+     "11": 5
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Messages",
+      "px": 13
+     },
+     "chip active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Season Welcome",
+      "px": 12
+     },
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Copy message",
+      "px": 14
+     }
+    },
+    "tapBelow44": 11,
+    "tapTotal": 19,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Waiver Alert",
+      "w": 95,
+      "h": 36,
+      "cls": "chip"
+     },
+     {
+      "name": "Messages",
+      "w": 92,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Playoff Race",
+      "w": 98,
+      "h": 36,
+      "cls": "chip"
+     },
+     {
+      "name": "Rule Change",
+      "w": 99,
+      "h": 36,
+      "cls": "chip"
+     },
+     {
+      "name": "Weekly Hype",
+      "w": 100,
+      "h": 36,
+      "cls": "chip"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "textarea near \"Message\""
+    ],
+    "tab": {
+     "active": "Messages",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "commish/dues": {
+    "overflowX": 0,
+    "height": 1359,
+    "screens": 2,
+    "nodes": 138,
+    "texts": 45,
+    "below12px": {
+     "11": 8
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Dues & Payouts",
+      "px": 13
+     }
+    },
+    "tapBelow44": 15,
+    "tapTotal": 23,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Dues per manager\") near \"\""
+    ],
+    "tab": {
+     "active": "Dues & Payouts",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "tools/playoff": {
+    "overflowX": 0,
+    "height": 1816,
+    "screens": 2.7,
+    "nodes": 171,
+    "texts": 78,
+    "below12px": {
+     "11": 19
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Playoff Race",
+      "px": 13
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Points for",
+      "px": 13
+     },
+     "pill pill-bad": {
+      "ratio": 4.1,
+      "n": 1,
+      "example": "Out",
+      "px": 11
+     }
+    },
+    "tapBelow44": 7,
+    "tapTotal": 15,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Points for",
+      "w": 89,
+      "h": 40,
+      "cls": "seg active"
+     },
+     {
+      "name": "Draft Tools",
+      "w": 98,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Playoff Race",
+      "w": 108,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Head-to-head",
+      "w": 111,
+      "h": 40,
+      "cls": "seg"
+     },
+     {
+      "name": "Points against",
+      "w": 117,
+      "h": 40,
+      "cls": "seg"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\""
+    ],
+    "tab": {
+     "active": "Playoff Race",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "tools/draft": {
+    "overflowX": 0,
+    "height": 1061,
+    "screens": 1.6,
+    "nodes": 90,
+    "texts": 28,
+    "below12px": {
+     "11": 5
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Draft Tools",
+      "px": 13
+     },
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 2,
+      "example": "Copy poll message",
+      "px": 14
+     }
+    },
+    "tapBelow44": 7,
+    "tapTotal": 23,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Draft Tools",
+      "w": 98,
+      "h": 38,
+      "cls": "subnav-tab active"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "input (placeholder \"Add custom date/option\") near \"Add\"",
+     "input (placeholder \"Confirmed date\") near \"Snake\"",
+     "select near \"Snake\""
+    ],
+    "tab": {
+     "active": "Draft Tools",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "setup": {
+    "overflowX": 0,
+    "height": 4930,
+    "screens": 7.4,
+    "nodes": 335,
+    "texts": 123,
+    "below12px": {
+     "11": 9
+    },
+    "lowContrast": {
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 2,
+      "example": "Reconnect / refresh leag",
+      "px": 14
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 5,
+      "example": "Dynasty",
+      "px": 13
+     },
+     "btn btn-sm btn-primary": {
+      "ratio": 3.89,
+      "n": 3,
+      "example": "Upload CSV & create",
+      "px": 13
+     },
+     "btn btn-primary btn-sm": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Save & check",
+      "px": 13
+     },
+     "seg-title": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Balanced",
+      "px": 13
+     },
+     "seg-desc muted small": {
+      "ratio": 1.34,
+      "n": 1,
+      "example": "Start Questionable playe",
+      "px": 12
+     }
+    },
+    "tapBelow44": 32,
+    "tapTotal": 64,
+    "tapWorst": [
+     {
+      "name": "Delete",
+      "w": 61,
+      "h": 36,
+      "cls": "btn btn-sm btn-danger"
+     },
+     {
+      "name": "Delete",
+      "w": 61,
+      "h": 36,
+      "cls": "btn btn-sm btn-danger"
+     },
+     {
+      "name": "Delete",
+      "w": 61,
+      "h": 36,
+      "cls": "btn btn-sm btn-danger"
+     },
+     {
+      "name": "Upload",
+      "w": 66,
+      "h": 36,
+      "cls": "btn btn-sm "
+     },
+     {
+      "name": "Upload",
+      "w": 66,
+      "h": 36,
+      "cls": "btn btn-sm "
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "input (placeholder \"Sleeper username\") near \"Username\"",
+     "input (placeholder \"Season\") near \"Season\"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "input (placeholder \"Profile name (e.g. Dynas\") near \"\"",
+     "select near \"Redraft\"",
+     "input (placeholder \"Set name (e.g. Half PPR)\") near \"\"",
+     "input (placeholder \"owner/repository\") near \"Repository\"",
+     "input (placeholder \"GitHub token (read-only,\") near \"Token\"",
+     "select near \"Weekly files go to\"",
+     "select near \"Dynasty file updates\"",
+     "input (placeholder \"App token\") near \"App token\"",
+     "input (placeholder \"User key\") near \"User key\""
+    ],
+    "tab": null
+   }
+  },
+  "390": {
+   "home": {
+    "overflowX": 0,
+    "height": 1522,
+    "screens": 1.8,
+    "nodes": 164,
+    "texts": 75,
+    "below12px": {
+     "10": 1,
+     "11": 27
+    },
+    "lowContrast": {
+     "season-week": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Week 15",
+      "px": 13
+     },
+     "pill pill-commish": {
+      "ratio": 3.98,
+      "n": 1,
+      "example": "commish",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 1,
+    "tapTotal": 21,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [],
+    "tab": null
+   },
+   "home+plans": {
+    "overflowX": 0,
+    "height": 6908,
+    "screens": 8.2,
+    "nodes": 404,
+    "texts": 230,
+    "below12px": {
+     "10": 1,
+     "11": 42
+    },
+    "lowContrast": {
+     "season-week": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Week 15",
+      "px": 13
+     },
+     "pill pill-commish": {
+      "ratio": 3.98,
+      "n": 1,
+      "example": "commish",
+      "px": 11
+     },
+     "plan-num": {
+      "ratio": 3.89,
+      "n": 15,
+      "example": "1",
+      "px": 12
+     },
+     "pill horizon-now": {
+      "ratio": 3.96,
+      "n": 6,
+      "example": "Win now",
+      "px": 11
+     },
+     "plan-posture-label": {
+      "ratio": 3.95,
+      "n": 2,
+      "example": "Win now",
+      "px": 13
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 36,
+    "tapTotal": 56,
+    "tapWorst": [
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [],
+    "tab": null
+   },
+   "leagues/lineup": {
+    "overflowX": 0,
+    "height": 3166,
+    "screens": 3.8,
+    "nodes": 330,
+    "texts": 197,
+    "below12px": {
+     "10": 15,
+     "11": 71
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Lineup",
+      "px": 13
+     },
+     "swap-tag add": {
+      "ratio": 3.45,
+      "n": 8,
+      "example": "ADD",
+      "px": 10
+     },
+     "badge tier-deep": {
+      "ratio": 4.36,
+      "n": 1,
+      "example": "#149",
+      "px": 11
+     },
+     "badge inj-out": {
+      "ratio": 4.29,
+      "n": 1,
+      "example": "Out",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 9,
+    "tapTotal": 15,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [
+     {
+      "text": "Jax Rookwoode",
+      "shown": 41,
+      "px": 59,
+      "cls": "pr-name"
+     }
+    ],
+    "unnamed": [
+     "select near \"League\""
+    ],
+    "tab": {
+     "active": "Lineup",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/matchup": {
+    "overflowX": 0,
+    "height": 1057,
+    "screens": 1.3,
+    "nodes": 162,
+    "texts": 65,
+    "below12px": {
+     "10": 1,
+     "11": 6
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Matchup",
+      "px": 13
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 9,
+    "tapTotal": 16,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "select near \"Week\""
+    ],
+    "tab": {
+     "active": "Matchup",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/freeagents": {
+    "overflowX": 0,
+    "height": 6166,
+    "screens": 7.3,
+    "nodes": 672,
+    "texts": 320,
+    "below12px": {
+     "10": 1,
+     "11": 115
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Free Agents",
+      "px": 13
+     },
+     "badge inj-out": {
+      "ratio": 4.29,
+      "n": 5,
+      "example": "IR",
+      "px": 11
+     },
+     "badge tier-deep": {
+      "ratio": 4.36,
+      "n": 23,
+      "example": "#85",
+      "px": 11
+     },
+     "badge tier-low": {
+      "ratio": 2.42,
+      "n": 66,
+      "example": "#181",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 11,
+    "tapTotal": 19,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab active"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Search name…\") near \"ALL\"",
+     "select near \"ALL\""
+    ],
+    "tab": {
+     "active": "Free Agents",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/rosterrank": {
+    "overflowX": 0,
+    "height": 2883,
+    "screens": 3.4,
+    "nodes": 390,
+    "texts": 219,
+    "below12px": {
+     "10": 11,
+     "11": 70
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Roster Rank",
+      "px": 13
+     },
+     "badge tier-deep": {
+      "ratio": 3.97,
+      "n": 24,
+      "example": "#149",
+      "px": 11
+     },
+     "badge inj-out": {
+      "ratio": 3.82,
+      "n": 4,
+      "example": "IR",
+      "px": 11
+     },
+     "swap-tag add": {
+      "ratio": 3.45,
+      "n": 5,
+      "example": "ADD",
+      "px": 10
+     },
+     "swap-tag cut": {
+      "ratio": 4.29,
+      "n": 5,
+      "example": "DROP",
+      "px": 10
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "My roster",
+      "px": 13
+     },
+     "badge tier-elite": {
+      "ratio": 3.85,
+      "n": 1,
+      "example": "#10",
+      "px": 11
+     },
+     "badge tier-good": {
+      "ratio": 3.35,
+      "n": 2,
+      "example": "#27",
+      "px": 11
+     },
+     "badge rr-cut": {
+      "ratio": 4.29,
+      "n": 5,
+      "example": "CUT",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 11,
+    "tapTotal": 18,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "My roster",
+      "w": 87,
+      "h": 40,
+      "cls": "seg active"
+     }
+    ],
+    "truncated": [
+     {
+      "text": "Knox Pellegrave",
+      "shown": 98,
+      "px": 99,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "WR · BRV · age 26",
+      "shown": 76,
+      "px": 145,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "Cade Rookwoode",
+      "shown": 90,
+      "px": 99,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Halden Castellory",
+      "shown": 88,
+      "px": 99,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Vance Kettleburn",
+      "shown": 96,
+      "px": 104,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Amari Fenwicke",
+      "shown": 98,
+      "px": 98,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Tobin Dunmarrow",
+      "shown": 93,
+      "px": 104,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Emery Lockridge-Vale",
+      "shown": 71,
+      "px": 98,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "QB · VLE · age 33",
+      "shown": 77,
+      "px": 145,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "QB · CRG · age 34",
+      "shown": 76,
+      "px": 145,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "Jorell Hargrave-Lowe",
+      "shown": 77,
+      "px": 104,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "QB · SBL · age 26",
+      "shown": 77,
+      "px": 145,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "Kade Hargrave-Lowe",
+      "shown": 78,
+      "px": 104,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Kade Oakenshaw",
+      "shown": 95,
+      "px": 104,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Rook Hargrave-Lowe",
+      "shown": 79,
+      "px": 104,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Knox Pellegrave",
+      "shown": 97,
+      "px": 114,
+      "cls": "pr-name"
+     }
+    ],
+    "unnamed": [
+     "select near \"League\"",
+     "select near \"My roster\""
+    ],
+    "tab": {
+     "active": "Roster Rank",
+     "fully_visible": false,
+     "any_visible": true,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/tradefinder": {
+    "overflowX": 0,
+    "height": 1408,
+    "screens": 1.7,
+    "nodes": 279,
+    "texts": 128,
+    "below12px": {
+     "10": 10,
+     "11": 26
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Trade Finder",
+      "px": 13
+     },
+     "badge tier-elite": {
+      "ratio": 3.85,
+      "n": 9,
+      "example": "#1",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 36,
+    "tapTotal": 44,
+    "tapWorst": [
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     }
+    ],
+    "truncated": [
+     {
+      "text": "Emery Lockridge-Vale",
+      "shown": 95,
+      "px": 153,
+      "cls": "tf-check-name"
+     }
+    ],
+    "unnamed": [
+     "select near \"League\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "select near \"ALL\""
+    ],
+    "tab": {
+     "active": "Trade Finder",
+     "fully_visible": false,
+     "any_visible": false,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/draft": {
+    "overflowX": 0,
+    "height": 14619,
+    "screens": 17.3,
+    "nodes": 1643,
+    "texts": 909,
+    "below12px": {
+     "10": 1,
+     "11": 447
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Draft",
+      "px": 13
+     },
+     "draft-rec-num": {
+      "ratio": 3.89,
+      "n": 3,
+      "example": "1",
+      "px": 12
+     },
+     "draft-rec-why muted small": {
+      "ratio": 4.32,
+      "n": 3,
+      "example": "#55 available, LV 4,939",
+      "px": 12
+     },
+     "badge inj-out": {
+      "ratio": 4.29,
+      "n": 11,
+      "example": "IR",
+      "px": 11
+     },
+     "badge tier-deep": {
+      "ratio": 4.36,
+      "n": 23,
+      "example": "#85",
+      "px": 11
+     },
+     "badge tier-low": {
+      "ratio": 2.42,
+      "n": 176,
+      "example": "#181",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 10,
+    "tapTotal": 18,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "↻ Refresh",
+      "w": 86,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Search name…\") near \"ALL\"",
+     "select near \"ALL\""
+    ],
+    "tab": {
+     "active": "Draft",
+     "fully_visible": false,
+     "any_visible": false,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/targets": {
+    "overflowX": 0,
+    "height": 1462,
+    "screens": 1.7,
+    "nodes": 146,
+    "texts": 56,
+    "below12px": {
+     "10": 1,
+     "11": 8
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Targets",
+      "px": 13
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "All",
+      "px": 13
+     },
+     "badge tier-elite": {
+      "ratio": 3.85,
+      "n": 1,
+      "example": "#8",
+      "px": 11
+     },
+     "badge tier-good": {
+      "ratio": 3.35,
+      "n": 1,
+      "example": "#22",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 17,
+    "tapTotal": 24,
+    "tapWorst": [
+     {
+      "name": "×",
+      "w": 29,
+      "h": 30,
+      "cls": "btn btn-sm int-remove"
+     },
+     {
+      "name": "×",
+      "w": 29,
+      "h": 30,
+      "cls": "btn btn-sm int-remove"
+     },
+     {
+      "name": "×",
+      "w": 29,
+      "h": 30,
+      "cls": "btn btn-sm int-remove"
+     },
+     {
+      "name": "All",
+      "w": 45,
+      "h": 40,
+      "cls": "seg active"
+     },
+     {
+      "name": "TE",
+      "w": 45,
+      "h": 40,
+      "cls": "seg"
+     },
+     {
+      "name": "RB",
+      "w": 47,
+      "h": 40,
+      "cls": "seg"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Search players to add…\") near \"Add to targets list\""
+    ],
+    "tab": {
+     "active": "Targets",
+     "fully_visible": false,
+     "any_visible": false,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/transactions": {
+    "overflowX": 0,
+    "height": 928,
+    "screens": 1.1,
+    "nodes": 128,
+    "texts": 58,
+    "below12px": {
+     "10": 10,
+     "11": 5
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Transactions",
+      "px": 13
+     }
+    },
+    "tapBelow44": 9,
+    "tapTotal": 15,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\""
+    ],
+    "tab": {
+     "active": "Transactions",
+     "fully_visible": false,
+     "any_visible": false,
+     "tabs_fully_visible": 3,
+     "of": 8
+    }
+   },
+   "leagues/waivers": {
+    "overflowX": 0,
+    "height": 1280,
+    "screens": 1.5,
+    "nodes": 103,
+    "texts": 34,
+    "below12px": {
+     "11": 5
+    },
+    "lowContrast": {
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Download config JSON",
+      "px": 14
+     }
+    },
+    "tapBelow44": 10,
+    "tapTotal": 26,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"e.g. 100\") near \"Granite Dynasty\"",
+     "input (placeholder \"e.g. 100\") near \"Harbor Dynasty\"",
+     "input (placeholder \"e.g. 100\") near \"Summit Dynasty\"",
+     "input (placeholder \"e.g. 100\") near \"Lantern Redraft\"",
+     "input (placeholder \"e.g. 100\") near \"Copper Redraft\"",
+     "input (placeholder \"App token\") near \"App token\"",
+     "input (placeholder \"User key\") near \"User key\""
+    ],
+    "tab": null
+   },
+   "commish/messages": {
+    "overflowX": 0,
+    "height": 966,
+    "screens": 1.1,
+    "nodes": 76,
+    "texts": 23,
+    "below12px": {
+     "11": 5
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Messages",
+      "px": 13
+     },
+     "chip active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Season Welcome",
+      "px": 12
+     },
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Copy message",
+      "px": 14
+     }
+    },
+    "tapBelow44": 11,
+    "tapTotal": 19,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Waiver Alert",
+      "w": 95,
+      "h": 36,
+      "cls": "chip"
+     },
+     {
+      "name": "Messages",
+      "w": 92,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Playoff Race",
+      "w": 98,
+      "h": 36,
+      "cls": "chip"
+     },
+     {
+      "name": "Rule Change",
+      "w": 99,
+      "h": 36,
+      "cls": "chip"
+     },
+     {
+      "name": "Weekly Hype",
+      "w": 100,
+      "h": 36,
+      "cls": "chip"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "textarea near \"Message\""
+    ],
+    "tab": {
+     "active": "Messages",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "commish/dues": {
+    "overflowX": 0,
+    "height": 1359,
+    "screens": 1.6,
+    "nodes": 138,
+    "texts": 45,
+    "below12px": {
+     "11": 8
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Dues & Payouts",
+      "px": 13
+     }
+    },
+    "tapBelow44": 15,
+    "tapTotal": 23,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Dues per manager\") near \"\""
+    ],
+    "tab": {
+     "active": "Dues & Payouts",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "tools/playoff": {
+    "overflowX": 0,
+    "height": 1780,
+    "screens": 2.1,
+    "nodes": 171,
+    "texts": 78,
+    "below12px": {
+     "11": 19
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Playoff Race",
+      "px": 13
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Points for",
+      "px": 13
+     },
+     "pill pill-bad": {
+      "ratio": 4.1,
+      "n": 1,
+      "example": "Out",
+      "px": 11
+     }
+    },
+    "tapBelow44": 7,
+    "tapTotal": 15,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Points for",
+      "w": 89,
+      "h": 40,
+      "cls": "seg active"
+     },
+     {
+      "name": "Draft Tools",
+      "w": 98,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Playoff Race",
+      "w": 108,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Head-to-head",
+      "w": 111,
+      "h": 40,
+      "cls": "seg"
+     },
+     {
+      "name": "Points against",
+      "w": 117,
+      "h": 40,
+      "cls": "seg"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\""
+    ],
+    "tab": {
+     "active": "Playoff Race",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "tools/draft": {
+    "overflowX": 0,
+    "height": 1061,
+    "screens": 1.3,
+    "nodes": 90,
+    "texts": 28,
+    "below12px": {
+     "11": 5
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Draft Tools",
+      "px": 13
+     },
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 2,
+      "example": "Copy poll message",
+      "px": 14
+     }
+    },
+    "tapBelow44": 7,
+    "tapTotal": 23,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Draft Tools",
+      "w": 98,
+      "h": 38,
+      "cls": "subnav-tab active"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "input (placeholder \"Add custom date/option\") near \"Add\"",
+     "input (placeholder \"Confirmed date\") near \"Snake\"",
+     "select near \"Snake\""
+    ],
+    "tab": {
+     "active": "Draft Tools",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "setup": {
+    "overflowX": 0,
+    "height": 4865,
+    "screens": 5.8,
+    "nodes": 335,
+    "texts": 123,
+    "below12px": {
+     "11": 9
+    },
+    "lowContrast": {
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 2,
+      "example": "Reconnect / refresh leag",
+      "px": 14
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 5,
+      "example": "Dynasty",
+      "px": 13
+     },
+     "btn btn-sm btn-primary": {
+      "ratio": 3.89,
+      "n": 3,
+      "example": "Upload CSV & create",
+      "px": 13
+     },
+     "btn btn-primary btn-sm": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Save & check",
+      "px": 13
+     },
+     "seg-title": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Balanced",
+      "px": 13
+     },
+     "seg-desc muted small": {
+      "ratio": 1.34,
+      "n": 1,
+      "example": "Start Questionable playe",
+      "px": 12
+     }
+    },
+    "tapBelow44": 32,
+    "tapTotal": 64,
+    "tapWorst": [
+     {
+      "name": "Delete",
+      "w": 61,
+      "h": 36,
+      "cls": "btn btn-sm btn-danger"
+     },
+     {
+      "name": "Delete",
+      "w": 61,
+      "h": 36,
+      "cls": "btn btn-sm btn-danger"
+     },
+     {
+      "name": "Delete",
+      "w": 61,
+      "h": 36,
+      "cls": "btn btn-sm btn-danger"
+     },
+     {
+      "name": "Upload",
+      "w": 66,
+      "h": 36,
+      "cls": "btn btn-sm "
+     },
+     {
+      "name": "Upload",
+      "w": 66,
+      "h": 36,
+      "cls": "btn btn-sm "
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "input (placeholder \"Sleeper username\") near \"Username\"",
+     "input (placeholder \"Season\") near \"Season\"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "input (placeholder \"Profile name (e.g. Dynas\") near \"\"",
+     "select near \"Redraft\"",
+     "input (placeholder \"Set name (e.g. Half PPR)\") near \"\"",
+     "input (placeholder \"owner/repository\") near \"Repository\"",
+     "input (placeholder \"GitHub token (read-only,\") near \"Token\"",
+     "select near \"Weekly files go to\"",
+     "select near \"Dynasty file updates\"",
+     "input (placeholder \"App token\") near \"App token\"",
+     "input (placeholder \"User key\") near \"User key\""
+    ],
+    "tab": null
+   }
+  },
+  "430": {
+   "home": {
+    "overflowX": 0,
+    "height": 1522,
+    "screens": 1.6,
+    "nodes": 164,
+    "texts": 75,
+    "below12px": {
+     "10": 1,
+     "11": 27
+    },
+    "lowContrast": {
+     "season-week": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Week 15",
+      "px": 13
+     },
+     "pill pill-commish": {
+      "ratio": 3.98,
+      "n": 1,
+      "example": "commish",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 1,
+    "tapTotal": 21,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [],
+    "tab": null
+   },
+   "home+plans": {
+    "overflowX": 0,
+    "height": 6317,
+    "screens": 6.8,
+    "nodes": 404,
+    "texts": 230,
+    "below12px": {
+     "10": 1,
+     "11": 42
+    },
+    "lowContrast": {
+     "season-week": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Week 15",
+      "px": 13
+     },
+     "pill pill-commish": {
+      "ratio": 3.98,
+      "n": 1,
+      "example": "commish",
+      "px": 11
+     },
+     "plan-num": {
+      "ratio": 3.89,
+      "n": 15,
+      "example": "1",
+      "px": 12
+     },
+     "pill horizon-now": {
+      "ratio": 3.96,
+      "n": 6,
+      "example": "Win now",
+      "px": 11
+     },
+     "plan-posture-label": {
+      "ratio": 3.95,
+      "n": 2,
+      "example": "Win now",
+      "px": 13
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 36,
+    "tapTotal": 56,
+    "tapWorst": [
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     },
+     {
+      "name": "Snooze for a week (3 sno",
+      "w": 32,
+      "h": 32,
+      "cls": "plan-x"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [],
+    "tab": null
+   },
+   "leagues/lineup": {
+    "overflowX": 0,
+    "height": 3070,
+    "screens": 3.3,
+    "nodes": 330,
+    "texts": 197,
+    "below12px": {
+     "10": 15,
+     "11": 71
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Lineup",
+      "px": 13
+     },
+     "swap-tag add": {
+      "ratio": 3.45,
+      "n": 8,
+      "example": "ADD",
+      "px": 10
+     },
+     "badge tier-deep": {
+      "ratio": 4.36,
+      "n": 1,
+      "example": "#149",
+      "px": 11
+     },
+     "badge inj-out": {
+      "ratio": 4.29,
+      "n": 1,
+      "example": "Out",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 9,
+    "tapTotal": 15,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [
+     {
+      "text": "Jax Rookwoode",
+      "shown": 69,
+      "px": 99,
+      "cls": "pr-name"
+     }
+    ],
+    "unnamed": [
+     "select near \"League\""
+    ],
+    "tab": {
+     "active": "Lineup",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 4,
+     "of": 8
+    }
+   },
+   "leagues/matchup": {
+    "overflowX": 0,
+    "height": 992,
+    "screens": 1.1,
+    "nodes": 162,
+    "texts": 65,
+    "below12px": {
+     "10": 1,
+     "11": 6
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Matchup",
+      "px": 13
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 9,
+    "tapTotal": 16,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "select near \"Week\""
+    ],
+    "tab": {
+     "active": "Matchup",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 4,
+     "of": 8
+    }
+   },
+   "leagues/freeagents": {
+    "overflowX": 0,
+    "height": 6166,
+    "screens": 6.6,
+    "nodes": 672,
+    "texts": 320,
+    "below12px": {
+     "10": 1,
+     "11": 115
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Free Agents",
+      "px": 13
+     },
+     "badge inj-out": {
+      "ratio": 4.29,
+      "n": 5,
+      "example": "IR",
+      "px": 11
+     },
+     "badge tier-deep": {
+      "ratio": 4.36,
+      "n": 23,
+      "example": "#85",
+      "px": 11
+     },
+     "badge tier-low": {
+      "ratio": 2.42,
+      "n": 66,
+      "example": "#181",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 11,
+    "tapTotal": 19,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab active"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Search name…\") near \"ALL\"",
+     "select near \"ALL\""
+    ],
+    "tab": {
+     "active": "Free Agents",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 4,
+     "of": 8
+    }
+   },
+   "leagues/rosterrank": {
+    "overflowX": 0,
+    "height": 2821,
+    "screens": 3,
+    "nodes": 390,
+    "texts": 219,
+    "below12px": {
+     "10": 11,
+     "11": 70
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Roster Rank",
+      "px": 13
+     },
+     "badge tier-deep": {
+      "ratio": 3.97,
+      "n": 24,
+      "example": "#149",
+      "px": 11
+     },
+     "badge inj-out": {
+      "ratio": 3.82,
+      "n": 4,
+      "example": "IR",
+      "px": 11
+     },
+     "swap-tag add": {
+      "ratio": 3.45,
+      "n": 5,
+      "example": "ADD",
+      "px": 10
+     },
+     "swap-tag cut": {
+      "ratio": 4.29,
+      "n": 5,
+      "example": "DROP",
+      "px": 10
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "My roster",
+      "px": 13
+     },
+     "badge tier-elite": {
+      "ratio": 3.85,
+      "n": 1,
+      "example": "#10",
+      "px": 11
+     },
+     "badge tier-good": {
+      "ratio": 3.35,
+      "n": 2,
+      "example": "#27",
+      "px": 11
+     },
+     "badge rr-cut": {
+      "ratio": 4.29,
+      "n": 5,
+      "example": "CUT",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 11,
+    "tapTotal": 18,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "My roster",
+      "w": 87,
+      "h": 40,
+      "cls": "seg active"
+     }
+    ],
+    "truncated": [
+     {
+      "text": "WR · BRV · age 26",
+      "shown": 86,
+      "px": 165,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "Emery Lockridge-Vale",
+      "shown": 85,
+      "px": 118,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "QB · VLE · age 33",
+      "shown": 88,
+      "px": 165,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "QB · CRG · age 34",
+      "shown": 86,
+      "px": 165,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "Jorell Hargrave-Lowe",
+      "shown": 92,
+      "px": 124,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "QB · SBL · age 26",
+      "shown": 88,
+      "px": 165,
+      "cls": "muted small sbs-meta"
+     },
+     {
+      "text": "Kade Hargrave-Lowe",
+      "shown": 93,
+      "px": 124,
+      "cls": "sbs-name"
+     },
+     {
+      "text": "Rook Hargrave-Lowe",
+      "shown": 94,
+      "px": 124,
+      "cls": "sbs-name"
+     }
+    ],
+    "unnamed": [
+     "select near \"League\"",
+     "select near \"My roster\""
+    ],
+    "tab": {
+     "active": "Roster Rank",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 4,
+     "of": 8
+    }
+   },
+   "leagues/tradefinder": {
+    "overflowX": 0,
+    "height": 1408,
+    "screens": 1.5,
+    "nodes": 279,
+    "texts": 128,
+    "below12px": {
+     "10": 10,
+     "11": 26
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Trade Finder",
+      "px": 13
+     },
+     "badge tier-elite": {
+      "ratio": 3.85,
+      "n": 9,
+      "example": "#1",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 36,
+    "tapTotal": 44,
+    "tapWorst": [
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     },
+     {
+      "name": "BUTTON",
+      "w": 45,
+      "h": 36,
+      "cls": "btn btn-sm sell-toggle"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "button near \"\"",
+     "select near \"ALL\""
+    ],
+    "tab": {
+     "active": "Trade Finder",
+     "fully_visible": false,
+     "any_visible": true,
+     "tabs_fully_visible": 4,
+     "of": 8
+    }
+   },
+   "leagues/draft": {
+    "overflowX": 0,
+    "height": 14464,
+    "screens": 15.5,
+    "nodes": 1643,
+    "texts": 909,
+    "below12px": {
+     "10": 1,
+     "11": 447
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Draft",
+      "px": 13
+     },
+     "draft-rec-num": {
+      "ratio": 3.89,
+      "n": 3,
+      "example": "1",
+      "px": 12
+     },
+     "draft-rec-why muted small": {
+      "ratio": 4.32,
+      "n": 3,
+      "example": "#55 available, LV 4,939",
+      "px": 12
+     },
+     "badge inj-out": {
+      "ratio": 4.29,
+      "n": 11,
+      "example": "IR",
+      "px": 11
+     },
+     "badge tier-deep": {
+      "ratio": 4.36,
+      "n": 23,
+      "example": "#85",
+      "px": 11
+     },
+     "badge tier-low": {
+      "ratio": 2.42,
+      "n": 176,
+      "example": "#181",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 10,
+    "tapTotal": 18,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "↻ Refresh",
+      "w": 86,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Search name…\") near \"ALL\"",
+     "select near \"ALL\""
+    ],
+    "tab": {
+     "active": "Draft",
+     "fully_visible": false,
+     "any_visible": false,
+     "tabs_fully_visible": 4,
+     "of": 8
+    }
+   },
+   "leagues/targets": {
+    "overflowX": 0,
+    "height": 1428,
+    "screens": 1.5,
+    "nodes": 146,
+    "texts": 56,
+    "below12px": {
+     "10": 1,
+     "11": 8
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Targets",
+      "px": 13
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "All",
+      "px": 13
+     },
+     "badge tier-elite": {
+      "ratio": 3.85,
+      "n": 1,
+      "example": "#8",
+      "px": 11
+     },
+     "badge tier-good": {
+      "ratio": 3.35,
+      "n": 1,
+      "example": "#22",
+      "px": 11
+     },
+     "nav-badge": {
+      "ratio": 3.01,
+      "n": 1,
+      "example": "10",
+      "px": 10
+     }
+    },
+    "tapBelow44": 17,
+    "tapTotal": 24,
+    "tapWorst": [
+     {
+      "name": "×",
+      "w": 29,
+      "h": 30,
+      "cls": "btn btn-sm int-remove"
+     },
+     {
+      "name": "×",
+      "w": 29,
+      "h": 30,
+      "cls": "btn btn-sm int-remove"
+     },
+     {
+      "name": "×",
+      "w": 29,
+      "h": 30,
+      "cls": "btn btn-sm int-remove"
+     },
+     {
+      "name": "All",
+      "w": 45,
+      "h": 40,
+      "cls": "seg active"
+     },
+     {
+      "name": "TE",
+      "w": 45,
+      "h": 40,
+      "cls": "seg"
+     },
+     {
+      "name": "RB",
+      "w": 47,
+      "h": 40,
+      "cls": "seg"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Search players to add…\") near \"Add to targets list\""
+    ],
+    "tab": {
+     "active": "Targets",
+     "fully_visible": false,
+     "any_visible": false,
+     "tabs_fully_visible": 4,
+     "of": 8
+    }
+   },
+   "leagues/transactions": {
+    "overflowX": 0,
+    "height": 932,
+    "screens": 1,
+    "nodes": 128,
+    "texts": 58,
+    "below12px": {
+     "10": 10,
+     "11": 5
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Transactions",
+      "px": 13
+     }
+    },
+    "tapBelow44": 9,
+    "tapTotal": 15,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\""
+    ],
+    "tab": {
+     "active": "Transactions",
+     "fully_visible": false,
+     "any_visible": false,
+     "tabs_fully_visible": 4,
+     "of": 8
+    }
+   },
+   "leagues/waivers": {
+    "overflowX": 0,
+    "height": 1280,
+    "screens": 1.4,
+    "nodes": 103,
+    "texts": 34,
+    "below12px": {
+     "11": 5
+    },
+    "lowContrast": {
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Download config JSON",
+      "px": 14
+     }
+    },
+    "tapBelow44": 10,
+    "tapTotal": 26,
+    "tapWorst": [
+     {
+      "name": "Draft",
+      "w": 60,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Lineup",
+      "w": 73,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Targets",
+      "w": 76,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Matchup",
+      "w": 83,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Free Agents",
+      "w": 105,
+      "h": 38,
+      "cls": "subnav-tab"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"e.g. 100\") near \"Granite Dynasty\"",
+     "input (placeholder \"e.g. 100\") near \"Harbor Dynasty\"",
+     "input (placeholder \"e.g. 100\") near \"Summit Dynasty\"",
+     "input (placeholder \"e.g. 100\") near \"Lantern Redraft\"",
+     "input (placeholder \"e.g. 100\") near \"Copper Redraft\"",
+     "input (placeholder \"App token\") near \"App token\"",
+     "input (placeholder \"User key\") near \"User key\""
+    ],
+    "tab": null
+   },
+   "commish/messages": {
+    "overflowX": 0,
+    "height": 966,
+    "screens": 1,
+    "nodes": 76,
+    "texts": 23,
+    "below12px": {
+     "11": 5
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Messages",
+      "px": 13
+     },
+     "chip active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Season Welcome",
+      "px": 12
+     },
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Copy message",
+      "px": 14
+     }
+    },
+    "tapBelow44": 11,
+    "tapTotal": 19,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Waiver Alert",
+      "w": 95,
+      "h": 36,
+      "cls": "chip"
+     },
+     {
+      "name": "Messages",
+      "w": 92,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Playoff Race",
+      "w": 98,
+      "h": 36,
+      "cls": "chip"
+     },
+     {
+      "name": "Rule Change",
+      "w": 99,
+      "h": 36,
+      "cls": "chip"
+     },
+     {
+      "name": "Weekly Hype",
+      "w": 100,
+      "h": 36,
+      "cls": "chip"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "textarea near \"Message\""
+    ],
+    "tab": {
+     "active": "Messages",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "commish/dues": {
+    "overflowX": 0,
+    "height": 1359,
+    "screens": 1.5,
+    "nodes": 138,
+    "texts": 45,
+    "below12px": {
+     "11": 8
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Dues & Payouts",
+      "px": 13
+     }
+    },
+    "tapBelow44": 15,
+    "tapTotal": 23,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     },
+     {
+      "name": "INPUT",
+      "w": 82,
+      "h": 38,
+      "cls": ""
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\"",
+     "input (placeholder \"Dues per manager\") near \"\""
+    ],
+    "tab": {
+     "active": "Dues & Payouts",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "tools/playoff": {
+    "overflowX": 0,
+    "height": 1742,
+    "screens": 1.9,
+    "nodes": 171,
+    "texts": 78,
+    "below12px": {
+     "11": 19
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Playoff Race",
+      "px": 13
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Points for",
+      "px": 13
+     },
+     "pill pill-bad": {
+      "ratio": 4.1,
+      "n": 1,
+      "example": "Out",
+      "px": 11
+     }
+    },
+    "tapBelow44": 7,
+    "tapTotal": 15,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Points for",
+      "w": 89,
+      "h": 40,
+      "cls": "seg active"
+     },
+     {
+      "name": "Draft Tools",
+      "w": 98,
+      "h": 38,
+      "cls": "subnav-tab"
+     },
+     {
+      "name": "Playoff Race",
+      "w": 108,
+      "h": 38,
+      "cls": "subnav-tab active"
+     },
+     {
+      "name": "Head-to-head",
+      "w": 111,
+      "h": 40,
+      "cls": "seg"
+     },
+     {
+      "name": "Points against",
+      "w": 117,
+      "h": 40,
+      "cls": "seg"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "select near \"League\""
+    ],
+    "tab": {
+     "active": "Playoff Race",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "tools/draft": {
+    "overflowX": 0,
+    "height": 1009,
+    "screens": 1.1,
+    "nodes": 90,
+    "texts": 28,
+    "below12px": {
+     "11": 5
+    },
+    "lowContrast": {
+     "subnav-tab active": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Draft Tools",
+      "px": 13
+     },
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 2,
+      "example": "Copy poll message",
+      "px": 14
+     }
+    },
+    "tapBelow44": 7,
+    "tapTotal": 23,
+    "tapWorst": [
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Remove",
+      "w": 73,
+      "h": 36,
+      "cls": "btn btn-sm"
+     },
+     {
+      "name": "Draft Tools",
+      "w": 98,
+      "h": 38,
+      "cls": "subnav-tab active"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "input (placeholder \"Add custom date/option\") near \"Add\"",
+     "input (placeholder \"Confirmed date\") near \"Snake\"",
+     "select near \"Snake\""
+    ],
+    "tab": {
+     "active": "Draft Tools",
+     "fully_visible": true,
+     "any_visible": true,
+     "tabs_fully_visible": 2,
+     "of": 2
+    }
+   },
+   "setup": {
+    "overflowX": 0,
+    "height": 4730,
+    "screens": 5.1,
+    "nodes": 335,
+    "texts": 123,
+    "below12px": {
+     "11": 9
+    },
+    "lowContrast": {
+     "btn btn-primary": {
+      "ratio": 3.89,
+      "n": 2,
+      "example": "Reconnect / refresh leag",
+      "px": 14
+     },
+     "seg active": {
+      "ratio": 3.89,
+      "n": 5,
+      "example": "Dynasty",
+      "px": 13
+     },
+     "btn btn-sm btn-primary": {
+      "ratio": 3.89,
+      "n": 3,
+      "example": "Upload CSV & create",
+      "px": 13
+     },
+     "btn btn-primary btn-sm": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Save & check",
+      "px": 13
+     },
+     "seg-title": {
+      "ratio": 3.89,
+      "n": 1,
+      "example": "Balanced",
+      "px": 13
+     },
+     "seg-desc muted small": {
+      "ratio": 1.34,
+      "n": 1,
+      "example": "Start Questionable playe",
+      "px": 12
+     }
+    },
+    "tapBelow44": 32,
+    "tapTotal": 64,
+    "tapWorst": [
+     {
+      "name": "Delete",
+      "w": 61,
+      "h": 36,
+      "cls": "btn btn-sm btn-danger"
+     },
+     {
+      "name": "Delete",
+      "w": 61,
+      "h": 36,
+      "cls": "btn btn-sm btn-danger"
+     },
+     {
+      "name": "Delete",
+      "w": 61,
+      "h": 36,
+      "cls": "btn btn-sm btn-danger"
+     },
+     {
+      "name": "Upload",
+      "w": 66,
+      "h": 36,
+      "cls": "btn btn-sm "
+     },
+     {
+      "name": "Upload",
+      "w": 66,
+      "h": 36,
+      "cls": "btn btn-sm "
+     },
+     {
+      "name": "Sleeper",
+      "w": 70,
+      "h": 36,
+      "cls": "btn btn-sm header-sleeper"
+     }
+    ],
+    "truncated": [],
+    "unnamed": [
+     "input (placeholder \"Sleeper username\") near \"Username\"",
+     "input (placeholder \"Season\") near \"Season\"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "select near \"Ranking profile\"",
+     "select near \"Weekly rankings (lineup \"",
+     "input (placeholder \"Profile name (e.g. Dynas\") near \"\"",
+     "select near \"Redraft\"",
+     "input (placeholder \"Set name (e.g. Half PPR)\") near \"\"",
+     "input (placeholder \"owner/repository\") near \"Repository\"",
+     "input (placeholder \"GitHub token (read-only,\") near \"Token\"",
+     "select near \"Weekly files go to\"",
+     "select near \"Dynasty file updates\"",
+     "input (placeholder \"App token\") near \"App token\"",
+     "input (placeholder \"User key\") near \"User key\""
+    ],
+    "tab": null
+   }
+  }
+ },
+ "scroll": {
+  "home -> setup": {
+   "scrolled_to": 900,
+   "new_screen_opens_at": 900,
+   "page_height": 4865
+  },
+  "setup -> home": {
+   "scrolled_to": 900,
+   "new_screen_opens_at": 900,
+   "page_height": 6908
+  },
+  "leagues/freeagents -> setup": {
+   "scrolled_to": 900,
+   "new_screen_opens_at": 900,
+   "page_height": 4865
+  },
+  "setup -> tools/draft": {
+   "scrolled_to": 900,
+   "new_screen_opens_at": 217,
+   "page_height": 1061
+  },
+  "setup -> leagues/lineup": {
+   "scrolled_to": 900,
+   "new_screen_opens_at": 0,
+   "page_height": 3166
+  }
+ },
+ "misc": {
+  "reduced_motion_rules": 0,
+  "focus_visible_rules": 0,
+  "viewport": "width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1",
+  "landmarks": {
+   "headings": 0,
+   "navCurrent": 0,
+   "liveRegions": 0,
+   "tooltipsOnly": 55
+  },
+  "focus_after_navigation": "BODY"
+ }
+}

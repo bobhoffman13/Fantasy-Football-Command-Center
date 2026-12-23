@@ -112,6 +112,41 @@ test('VERIFIED CORRECT: with a weekly median game no clinch or elimination is ev
   assert.ok(checks > 2000, `${checks}`);
 });
 
+// Divisions, from the rules in words: the best team of each division is in; with mode 'top' those winners take
+// the top seeds, with 'in' everyone is seeded by record; the rest are wildcards by record.
+function seedOf(x, wins, div, spots, mode, tiesFor, shuffle) {
+  const order = wins.map((_, i) => i).sort((a, b) => wins[b] - wins[a] || (a === x ? (tiesFor ? -1 : 1) : b === x ? (tiesFor ? 1 : -1) : shuffle[a] - shuffle[b]));
+  const winners = order.filter((t, k) => order.findIndex((u) => div[u] === div[t]) === k);
+  const wild = order.filter((t) => !winners.includes(t)).slice(0, Math.max(0, spots - winners.length));
+  const inn = mode === 'top' ? [...winners, ...wild] : order.filter((t) => winners.includes(t) || wild.includes(t));
+  return { seed: inn.indexOf(x) + 1, winner: winners.includes(x) };
+}
+
+test('VERIFIED CORRECT: division leagues (clinched, bye, division title, eliminated) equal brute force in both seeding modes', () => {
+  const r = rng(515);
+  let checks = 0;
+  for (const [n, D, W, reps] of [[6, 2, 1, 40], [6, 2, 3, 30], [6, 3, 2, 30], [8, 2, 2, 25], [8, 4, 1, 25]]) for (let k = 0; k < reps; k++) {
+    const cfg = { ...randomLeague(r, { n, W }), divisions: D };
+    cfg.teams.forEach((t, i) => { t.div = (i % D) + 1; });
+    cfg.spots = D + Math.floor(r() * (n - D));
+    const all = outcomes(n, cfg.weeks, 0), base = cfg.teams.map((t) => t.w), div = cfg.teams.map((t) => t.div);
+    for (const mode of ['top', 'in']) {
+      const m = makeModel(cfg), an = analyzeRace(m, 'pf', mode);
+      for (let x = 0; x < n; x++) {
+        const worst = [], best = [];
+        for (const o of all) { const w = base.map((b, i) => b + o.wins[i]), sh = w.map(() => r()); worst.push(seedOf(x, w, div, cfg.spots, mode, false, sh)); best.push(seedOf(x, w, div, cfg.spots, mode, true, sh)); }
+        const a = an.get(x + 1), tag = `${mode} n${n} D${D} W${W} #${k} T${x + 1} ${JSON.stringify(cfg)}`, bye = (s) => m.byes > 0 && s.seed >= 1 && s.seed <= m.byes;
+        assert.equal(Boolean(a.inClinched), worst.every((s) => s.seed > 0), `clinched ${tag}`);
+        assert.equal(a.status === 'eliminated', !best.some((s) => s.seed > 0), `eliminated ${tag}`);
+        assert.equal(a.status === 'clinched_bye' && !a.hedged, worst.every(bye), `bye ${tag}`);
+        assert.equal(a.divClinched, worst.every((s) => s.winner), `division ${tag}`);
+        checks += 4;
+      }
+    }
+  }
+  assert.ok(checks > 7000, `${checks}`);
+});
+
 test('VERIFIED CORRECT: seeding, points-for tiebreak and byes', () => {
   const m = makeModel({ teams: [{ w: 9, l: 4, pf: 1200 }, { w: 9, l: 4, pf: 1300 }, { w: 10, l: 3, pf: 900 }, { w: 2, l: 11, pf: 1500 }], weeks: [[[0, 1], [2, 3]]], played: 13, spots: 3 });
   assert.deepEqual(currentStandings(m).map((t) => t.rosterId), [3, 2, 1, 4]);

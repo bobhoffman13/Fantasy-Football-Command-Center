@@ -57,7 +57,8 @@ def season(y):
         p = os.path.join(t, 'x.parquet')
         get(f'{BASE}/player_stats/parquet/player_stats_{y}.parquet' if y >= 2014 else f'{BASE}/pbp/parquet/play_by_play_{y}.parquet', p)
         o = new(p) if y >= 2014 else old(p)
-    o['player'] = o.player.astype(str).str.replace(r'\s*\(.*?\)', '', regex=True).str.strip(); o['team'] = o.team.astype(str)
+    o['player'] = (o.player.astype(str).str.replace(r'\s*\(.*?\)', '', regex=True).str.replace(r'^(pass (complete|incomplete)( to)?|rush|run)\s+', '', regex=True, case=False).str.strip())
+    o['team'] = o.team.astype(str)
     o = o[o.player.ne('') & o.player.str.upper().ne('TEAM') & ~o.team.isin(['nan', 'None'])]
     g = o.groupby(['team', 'player', 'stat']).agg(n=('yds', 'size'), yds=('yds', 'sum'), td=('td', 'sum')).unstack('stat', fill_value=0)
     g.columns = [f'{b}_{a}' for a, b in g.columns]; g = g.reset_index()
@@ -66,9 +67,10 @@ def season(y):
             g[c] = 0.0
     games = o.groupby('team').game.nunique(); pg = o.groupby(['team', 'player']).game.nunique().rename('gp').reset_index()
     g = g.merge(pg, on=['team', 'player']); g['team_g'] = g.team.map(games)
-    tm = g.groupby('team')[['rec_yds', 'rec_td', 'rush_yds', 'rush_td', 'rec_n', 'cmp_n', 'inc_n', 'int_n']].sum()
+    tm = g.groupby('team')[['rec_yds', 'rec_td', 'rush_yds', 'rush_td', 'rec_n', 'cmp_n', 'cmp_yds', 'inc_n', 'int_n']].sum()
     g['t_rec_yds'], g['t_rec_td'], g['t_rush_yds'], g['t_rush_td'] = (g.team.map(tm[c]) for c in ('rec_yds', 'rec_td', 'rush_yds', 'rush_td'))
     g['t_att'] = g.team.map(tm.cmp_n + tm.inc_n + tm.int_n)
+    g['rec_cover'] = g.team.map(tm.rec_yds / tm.cmp_yds.where(tm.cmp_yds > 0))   # receiving yards with a named receiver / passing yards
     g.insert(0, 'season', y)
     return g[(g.rec_n + g.rush_n + g.cmp_n + g.inc_n) >= 5]
 

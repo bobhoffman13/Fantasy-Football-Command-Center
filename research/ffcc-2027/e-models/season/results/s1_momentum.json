@@ -1,0 +1,2135 @@
+{
+ "_meta": {
+  "evidence": "REAL, descriptive regression with controls (not a forecast)",
+  "interval": "95%, league years and players resampled",
+  "reading": "slope +0.10: a player who gained 10% more than peers in the look-back gains 1% more than peers afterwards; negative = part is given back",
+  "skip": "look-back ends 2 to 5 weeks before the decision, so noise in the starting value cannot fake a reversal"
+ },
+ "dp": {
+  "series": "DynastyProcess 2QB, May 2020 to Dec 2026",
+  "results": {
+   "lookback 1m -> next 1m": {
+    "slope": [
+     0.0561,
+     -0.0455,
+     0.143
+    ],
+    "partial_corr": [
+     0.0555,
+     -0.043,
+     0.1428
+    ],
+    "n": 9812,
+    "players": 396,
+    "league_years": 7,
+    "years_positive": 5
+   },
+   "lookback 1m -> next 3m": {
+    "slope": [
+     0.1339,
+     -0.0321,
+     0.2571
+    ],
+    "partial_corr": [
+     0.0733,
+     -0.018,
+     0.1418
+    ],
+    "n": 9064,
+    "players": 392,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 1m -> next 6m": {
+    "slope": [
+     0.1763,
+     0.0029,
+     0.3174
+    ],
+    "partial_corr": [
+     0.0699,
+     0.0005,
+     0.1229
+    ],
+    "n": 8689,
+    "players": 378,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 1m -> next 12m": {
+    "slope": [
+     0.2701,
+     0.0514,
+     0.4675
+    ],
+    "partial_corr": [
+     0.0764,
+     0.0149,
+     0.1304
+    ],
+    "n": 7528,
+    "players": 337,
+    "league_years": 5,
+    "years_positive": 5
+   },
+   "lookback 3m -> next 1m": {
+    "slope": [
+     0.0514,
+     0.0078,
+     0.0842
+    ],
+    "partial_corr": [
+     0.0896,
+     0.0127,
+     0.1487
+    ],
+    "n": 9128,
+    "players": 390,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 3m -> next 3m": {
+    "slope": [
+     0.0924,
+     0.021,
+     0.1522
+    ],
+    "partial_corr": [
+     0.0926,
+     0.0202,
+     0.1513
+    ],
+    "n": 8681,
+    "players": 389,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 3m -> next 6m": {
+    "slope": [
+     0.1353,
+     0.0447,
+     0.2168
+    ],
+    "partial_corr": [
+     0.0957,
+     0.0312,
+     0.1524
+    ],
+    "n": 8543,
+    "players": 374,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "lookback 3m -> next 12m": {
+    "slope": [
+     0.1533,
+     -0.002,
+     0.3045
+    ],
+    "partial_corr": [
+     0.0789,
+     -0.0013,
+     0.1546
+    ],
+    "n": 7250,
+    "players": 331,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "lookback 6m -> next 1m": {
+    "slope": [
+     0.0331,
+     0.0137,
+     0.0483
+    ],
+    "partial_corr": [
+     0.0912,
+     0.0364,
+     0.1343
+    ],
+    "n": 8472,
+    "players": 370,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 6m -> next 3m": {
+    "slope": [
+     0.0703,
+     0.0256,
+     0.1104
+    ],
+    "partial_corr": [
+     0.1055,
+     0.0378,
+     0.167
+    ],
+    "n": 8175,
+    "players": 371,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 6m -> next 6m": {
+    "slope": [
+     0.0942,
+     0.0127,
+     0.1668
+    ],
+    "partial_corr": [
+     0.1033,
+     0.0136,
+     0.1813
+    ],
+    "n": 7610,
+    "players": 347,
+    "league_years": 7,
+    "years_positive": 5
+   },
+   "lookback 6m -> next 12m": {
+    "slope": [
+     0.1076,
+     -0.0274,
+     0.2283
+    ],
+    "partial_corr": [
+     0.0813,
+     -0.0191,
+     0.1725
+    ],
+    "n": 6749,
+    "players": 317,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "lookback 12m -> next 1m": {
+    "slope": [
+     0.0205,
+     0.0032,
+     0.036
+    ],
+    "partial_corr": [
+     0.0787,
+     0.0116,
+     0.1408
+    ],
+    "n": 7041,
+    "players": 300,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "lookback 12m -> next 3m": {
+    "slope": [
+     0.045,
+     0.0022,
+     0.082
+    ],
+    "partial_corr": [
+     0.095,
+     0.0037,
+     0.1741
+    ],
+    "n": 6766,
+    "players": 298,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "lookback 12m -> next 6m": {
+    "slope": [
+     0.0545,
+     -0.0243,
+     0.1269
+    ],
+    "partial_corr": [
+     0.0809,
+     -0.0358,
+     0.1863
+    ],
+    "n": 6355,
+    "players": 289,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "lookback 12m -> next 12m": {
+    "slope": [
+     0.0604,
+     -0.0627,
+     0.1788
+    ],
+    "partial_corr": [
+     0.0629,
+     -0.0657,
+     0.1816
+    ],
+    "n": 5641,
+    "players": 272,
+    "league_years": 4,
+    "years_positive": 3
+   },
+   "lookback 3m, skipping the last weeks -> next 1m": {
+    "slope": [
+     0.0696,
+     0.0385,
+     0.1057
+    ],
+    "partial_corr": [
+     0.104,
+     0.0587,
+     0.1457
+    ],
+    "n": 8716,
+    "players": 387,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, in season (Oct to Jan) -> next 1m": {
+    "slope": [
+     0.0729,
+     0.0277,
+     0.122
+    ],
+    "partial_corr": [
+     0.1064,
+     0.0401,
+     0.164
+    ],
+    "n": 3430,
+    "players": 367,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, offseason (Feb to Sep) -> next 1m": {
+    "slope": [
+     0.0616,
+     0.0256,
+     0.1025
+    ],
+    "partial_corr": [
+     0.0952,
+     0.0385,
+     0.1436
+    ],
+    "n": 5286,
+    "players": 365,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, QB -> next 1m": {
+    "slope": [
+     0.0279,
+     -0.0693,
+     0.093
+    ],
+    "partial_corr": [
+     0.0394,
+     -0.0882,
+     0.1314
+    ],
+    "n": 1912,
+    "players": 72,
+    "league_years": 7,
+    "years_positive": 3
+   },
+   "skip, RB -> next 1m": {
+    "slope": [
+     0.0743,
+     0.0242,
+     0.142
+    ],
+    "partial_corr": [
+     0.1154,
+     0.0385,
+     0.1983
+    ],
+    "n": 2430,
+    "players": 118,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, WR -> next 1m": {
+    "slope": [
+     0.0818,
+     0.0418,
+     0.1292
+    ],
+    "partial_corr": [
+     0.1211,
+     0.0628,
+     0.1839
+    ],
+    "n": 3371,
+    "players": 147,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, TE -> next 1m": {
+    "slope": [
+     0.0886,
+     0.0174,
+     0.1703
+    ],
+    "partial_corr": [
+     0.1471,
+     0.0272,
+     0.2606
+    ],
+    "n": 1003,
+    "players": 50,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "lookback 3m, skipping the last weeks -> next 3m": {
+    "slope": [
+     0.1225,
+     0.0646,
+     0.2055
+    ],
+    "partial_corr": [
+     0.1052,
+     0.0562,
+     0.1629
+    ],
+    "n": 8269,
+    "players": 386,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, in season (Oct to Jan) -> next 3m": {
+    "slope": [
+     0.1065,
+     0.0158,
+     0.2152
+    ],
+    "partial_corr": [
+     0.1024,
+     0.0165,
+     0.1911
+    ],
+    "n": 2984,
+    "players": 338,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "skip, offseason (Feb to Sep) -> next 3m": {
+    "slope": [
+     0.135,
+     0.0681,
+     0.2224
+    ],
+    "partial_corr": [
+     0.1009,
+     0.0512,
+     0.1543
+    ],
+    "n": 5285,
+    "players": 363,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, QB -> next 3m": {
+    "slope": [
+     0.1255,
+     -0.0207,
+     0.2879
+    ],
+    "partial_corr": [
+     0.1015,
+     -0.017,
+     0.2173
+    ],
+    "n": 1808,
+    "players": 71,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, RB -> next 3m": {
+    "slope": [
+     0.107,
+     -0.0097,
+     0.2234
+    ],
+    "partial_corr": [
+     0.0922,
+     -0.0089,
+     0.1917
+    ],
+    "n": 2321,
+    "players": 118,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, WR -> next 3m": {
+    "slope": [
+     0.14,
+     0.0584,
+     0.2419
+    ],
+    "partial_corr": [
+     0.1218,
+     0.0504,
+     0.1989
+    ],
+    "n": 3189,
+    "players": 146,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, TE -> next 3m": {
+    "slope": [
+     0.1034,
+     -0.0145,
+     0.2829
+    ],
+    "partial_corr": [
+     0.0992,
+     -0.0156,
+     0.2543
+    ],
+    "n": 951,
+    "players": 51,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "lookback 3m, skipping the last weeks -> next 6m": {
+    "slope": [
+     0.1532,
+     0.0742,
+     0.2626
+    ],
+    "partial_corr": [
+     0.0952,
+     0.0475,
+     0.1486
+    ],
+    "n": 8281,
+    "players": 374,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, in season (Oct to Jan) -> next 6m": {
+    "slope": [
+     0.1612,
+     0.0492,
+     0.2997
+    ],
+    "partial_corr": [
+     0.1218,
+     0.0406,
+     0.2047
+    ],
+    "n": 3131,
+    "players": 349,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "skip, offseason (Feb to Sep) -> next 6m": {
+    "slope": [
+     0.144,
+     0.0448,
+     0.2651
+    ],
+    "partial_corr": [
+     0.0723,
+     0.0227,
+     0.127
+    ],
+    "n": 5150,
+    "players": 351,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, QB -> next 6m": {
+    "slope": [
+     0.209,
+     0.0252,
+     0.3788
+    ],
+    "partial_corr": [
+     0.1223,
+     0.0131,
+     0.2095
+    ],
+    "n": 1815,
+    "players": 70,
+    "league_years": 7,
+    "years_positive": 5
+   },
+   "skip, RB -> next 6m": {
+    "slope": [
+     0.1222,
+     -0.0394,
+     0.3062
+    ],
+    "partial_corr": [
+     0.0757,
+     -0.0275,
+     0.1844
+    ],
+    "n": 2333,
+    "players": 117,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, WR -> next 6m": {
+    "slope": [
+     0.1804,
+     0.0481,
+     0.3347
+    ],
+    "partial_corr": [
+     0.1121,
+     0.0292,
+     0.1975
+    ],
+    "n": 3187,
+    "players": 138,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, TE -> next 6m": {
+    "slope": [
+     0.0815,
+     -0.0806,
+     0.3098
+    ],
+    "partial_corr": [
+     0.0564,
+     -0.0589,
+     0.2018
+    ],
+    "n": 946,
+    "players": 49,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 3m, skipping the last weeks -> next 12m": {
+    "slope": [
+     0.1345,
+     -0.0229,
+     0.2837
+    ],
+    "partial_corr": [
+     0.0608,
+     -0.0097,
+     0.1281
+    ],
+    "n": 7125,
+    "players": 331,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "skip, in season (Oct to Jan) -> next 12m": {
+    "slope": [
+     0.1865,
+     0.0329,
+     0.3226
+    ],
+    "partial_corr": [
+     0.105,
+     0.0181,
+     0.1817
+    ],
+    "n": 2834,
+    "players": 317,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "skip, offseason (Feb to Sep) -> next 12m": {
+    "slope": [
+     0.0513,
+     -0.1919,
+     0.3031
+    ],
+    "partial_corr": [
+     0.0181,
+     -0.068,
+     0.1033
+    ],
+    "n": 4291,
+    "players": 287,
+    "league_years": 5,
+    "years_positive": 3
+   },
+   "skip, QB -> next 12m": {
+    "slope": [
+     0.1631,
+     -0.1544,
+     0.5476
+    ],
+    "partial_corr": [
+     0.0676,
+     -0.0662,
+     0.2102
+    ],
+    "n": 1550,
+    "players": 64,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "skip, RB -> next 12m": {
+    "slope": [
+     0.1504,
+     -0.0537,
+     0.3528
+    ],
+    "partial_corr": [
+     0.0684,
+     -0.028,
+     0.1567
+    ],
+    "n": 2025,
+    "players": 101,
+    "league_years": 5,
+    "years_positive": 5
+   },
+   "skip, WR -> next 12m": {
+    "slope": [
+     0.1504,
+     -0.0996,
+     0.3777
+    ],
+    "partial_corr": [
+     0.0674,
+     -0.0446,
+     0.1692
+    ],
+    "n": 2740,
+    "players": 124,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "skip, TE -> next 12m": {
+    "slope": [
+     0.0493,
+     -0.2868,
+     0.3528
+    ],
+    "partial_corr": [
+     0.0249,
+     -0.14,
+     0.1761
+    ],
+    "n": 810,
+    "players": 42,
+    "league_years": 5,
+    "years_positive": 3
+   }
+  }
+ },
+ "dsf": {
+  "series": "FantasyPros superflex page, Oct 2020 to Dec 2026",
+  "results": {
+   "lookback 1m -> next 1m": {
+    "slope": [
+     -0.0314,
+     -0.1438,
+     0.0737
+    ],
+    "partial_corr": [
+     -0.0325,
+     -0.1447,
+     0.0773
+    ],
+    "n": 10280,
+    "players": 392,
+    "league_years": 7,
+    "years_positive": 2
+   },
+   "lookback 1m -> next 3m": {
+    "slope": [
+     0.0475,
+     -0.1168,
+     0.2092
+    ],
+    "partial_corr": [
+     0.0296,
+     -0.0805,
+     0.1214
+    ],
+    "n": 9980,
+    "players": 390,
+    "league_years": 7,
+    "years_positive": 5
+   },
+   "lookback 1m -> next 6m": {
+    "slope": [
+     0.0747,
+     -0.1093,
+     0.2756
+    ],
+    "partial_corr": [
+     0.0331,
+     -0.0544,
+     0.11
+    ],
+    "n": 9562,
+    "players": 375,
+    "league_years": 7,
+    "years_positive": 5
+   },
+   "lookback 1m -> next 12m": {
+    "slope": [
+     0.1261,
+     -0.1051,
+     0.3714
+    ],
+    "partial_corr": [
+     0.0386,
+     -0.0358,
+     0.1028
+    ],
+    "n": 8693,
+    "players": 363,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "lookback 3m -> next 1m": {
+    "slope": [
+     0.022,
+     -0.0432,
+     0.0729
+    ],
+    "partial_corr": [
+     0.0391,
+     -0.0729,
+     0.1323
+    ],
+    "n": 9964,
+    "players": 384,
+    "league_years": 7,
+    "years_positive": 5
+   },
+   "lookback 3m -> next 3m": {
+    "slope": [
+     0.0745,
+     -0.0228,
+     0.1562
+    ],
+    "partial_corr": [
+     0.0781,
+     -0.0239,
+     0.1596
+    ],
+    "n": 9664,
+    "players": 382,
+    "league_years": 7,
+    "years_positive": 5
+   },
+   "lookback 3m -> next 6m": {
+    "slope": [
+     0.0962,
+     -0.0182,
+     0.2076
+    ],
+    "partial_corr": [
+     0.071,
+     -0.0133,
+     0.1472
+    ],
+    "n": 9246,
+    "players": 367,
+    "league_years": 7,
+    "years_positive": 5
+   },
+   "lookback 3m -> next 12m": {
+    "slope": [
+     0.1158,
+     -0.0448,
+     0.2585
+    ],
+    "partial_corr": [
+     0.0587,
+     -0.0233,
+     0.1272
+    ],
+    "n": 8381,
+    "players": 355,
+    "league_years": 6,
+    "years_positive": 4
+   },
+   "lookback 6m -> next 1m": {
+    "slope": [
+     0.0305,
+     0.0105,
+     0.0492
+    ],
+    "partial_corr": [
+     0.0811,
+     0.0259,
+     0.1367
+    ],
+    "n": 9435,
+    "players": 366,
+    "league_years": 6,
+    "years_positive": 6
+   },
+   "lookback 6m -> next 3m": {
+    "slope": [
+     0.0702,
+     0.0249,
+     0.1114
+    ],
+    "partial_corr": [
+     0.1069,
+     0.0369,
+     0.1742
+    ],
+    "n": 9136,
+    "players": 363,
+    "league_years": 6,
+    "years_positive": 6
+   },
+   "lookback 6m -> next 6m": {
+    "slope": [
+     0.0904,
+     0.0063,
+     0.1638
+    ],
+    "partial_corr": [
+     0.0962,
+     0.0062,
+     0.1765
+    ],
+    "n": 8719,
+    "players": 349,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "lookback 6m -> next 12m": {
+    "slope": [
+     0.0962,
+     -0.0353,
+     0.2226
+    ],
+    "partial_corr": [
+     0.07,
+     -0.0255,
+     0.1576
+    ],
+    "n": 7868,
+    "players": 339,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "lookback 12m -> next 1m": {
+    "slope": [
+     0.0165,
+     -0.0019,
+     0.0321
+    ],
+    "partial_corr": [
+     0.061,
+     -0.0065,
+     0.1246
+    ],
+    "n": 8352,
+    "players": 334,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "lookback 12m -> next 3m": {
+    "slope": [
+     0.0415,
+     -0.0003,
+     0.0796
+    ],
+    "partial_corr": [
+     0.0885,
+     -0.0016,
+     0.1702
+    ],
+    "n": 8069,
+    "players": 333,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "lookback 12m -> next 6m": {
+    "slope": [
+     0.059,
+     -0.0128,
+     0.1268
+    ],
+    "partial_corr": [
+     0.0874,
+     -0.0186,
+     0.1872
+    ],
+    "n": 7660,
+    "players": 324,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "lookback 12m -> next 12m": {
+    "slope": [
+     0.0621,
+     -0.0498,
+     0.1719
+    ],
+    "partial_corr": [
+     0.0639,
+     -0.0525,
+     0.1722
+    ],
+    "n": 6813,
+    "players": 302,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "lookback 3m, skipping the last weeks -> next 1m": {
+    "slope": [
+     0.0688,
+     0.0246,
+     0.103
+    ],
+    "partial_corr": [
+     0.1037,
+     0.035,
+     0.1528
+    ],
+    "n": 9964,
+    "players": 384,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, in season (Oct to Jan) -> next 1m": {
+    "slope": [
+     0.0869,
+     0.0272,
+     0.14
+    ],
+    "partial_corr": [
+     0.1269,
+     0.0423,
+     0.1949
+    ],
+    "n": 3278,
+    "players": 346,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "skip, offseason (Feb to Sep) -> next 1m": {
+    "slope": [
+     0.0501,
+     0.0043,
+     0.0878
+    ],
+    "partial_corr": [
+     0.0778,
+     0.0066,
+     0.1299
+    ],
+    "n": 6686,
+    "players": 365,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, QB -> next 1m": {
+    "slope": [
+     0.0308,
+     -0.0831,
+     0.1093
+    ],
+    "partial_corr": [
+     0.0425,
+     -0.1084,
+     0.159
+    ],
+    "n": 2207,
+    "players": 74,
+    "league_years": 7,
+    "years_positive": 5
+   },
+   "skip, RB -> next 1m": {
+    "slope": [
+     0.0814,
+     0.0346,
+     0.1348
+    ],
+    "partial_corr": [
+     0.126,
+     0.0534,
+     0.2018
+    ],
+    "n": 2789,
+    "players": 115,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, WR -> next 1m": {
+    "slope": [
+     0.0828,
+     0.0395,
+     0.126
+    ],
+    "partial_corr": [
+     0.1296,
+     0.0599,
+     0.1929
+    ],
+    "n": 3801,
+    "players": 141,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, TE -> next 1m": {
+    "slope": [
+     0.0558,
+     -0.0196,
+     0.1114
+    ],
+    "partial_corr": [
+     0.093,
+     -0.0324,
+     0.1875
+    ],
+    "n": 1167,
+    "players": 54,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 3m, skipping the last weeks -> next 3m": {
+    "slope": [
+     0.121,
+     0.0629,
+     0.1795
+    ],
+    "partial_corr": [
+     0.1078,
+     0.0556,
+     0.1565
+    ],
+    "n": 9664,
+    "players": 382,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, in season (Oct to Jan) -> next 3m": {
+    "slope": [
+     0.1123,
+     0.0116,
+     0.2186
+    ],
+    "partial_corr": [
+     0.1062,
+     0.0106,
+     0.1918
+    ],
+    "n": 2978,
+    "players": 323,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "skip, offseason (Feb to Sep) -> next 3m": {
+    "slope": [
+     0.1247,
+     0.0615,
+     0.2152
+    ],
+    "partial_corr": [
+     0.1056,
+     0.0536,
+     0.1627
+    ],
+    "n": 6686,
+    "players": 365,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, QB -> next 3m": {
+    "slope": [
+     0.125,
+     -0.0119,
+     0.2797
+    ],
+    "partial_corr": [
+     0.1081,
+     -0.0121,
+     0.2345
+    ],
+    "n": 2143,
+    "players": 74,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, RB -> next 3m": {
+    "slope": [
+     0.113,
+     0.0094,
+     0.2256
+    ],
+    "partial_corr": [
+     0.0992,
+     0.0076,
+     0.1956
+    ],
+    "n": 2716,
+    "players": 114,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, WR -> next 3m": {
+    "slope": [
+     0.1494,
+     0.0561,
+     0.2454
+    ],
+    "partial_corr": [
+     0.1324,
+     0.0523,
+     0.2073
+    ],
+    "n": 3679,
+    "players": 140,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, TE -> next 3m": {
+    "slope": [
+     0.074,
+     -0.0319,
+     0.1733
+    ],
+    "partial_corr": [
+     0.0732,
+     -0.0332,
+     0.1785
+    ],
+    "n": 1126,
+    "players": 54,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 3m, skipping the last weeks -> next 6m": {
+    "slope": [
+     0.1329,
+     0.0491,
+     0.2225
+    ],
+    "partial_corr": [
+     0.0835,
+     0.0303,
+     0.137
+    ],
+    "n": 9246,
+    "players": 367,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, in season (Oct to Jan) -> next 6m": {
+    "slope": [
+     0.1624,
+     0.0282,
+     0.3068
+    ],
+    "partial_corr": [
+     0.1175,
+     0.0213,
+     0.2075
+    ],
+    "n": 2978,
+    "players": 323,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "skip, offseason (Feb to Sep) -> next 6m": {
+    "slope": [
+     0.1099,
+     0.0088,
+     0.2433
+    ],
+    "partial_corr": [
+     0.0624,
+     0.0054,
+     0.1311
+    ],
+    "n": 6268,
+    "players": 350,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, QB -> next 6m": {
+    "slope": [
+     0.1676,
+     -0.0433,
+     0.3883
+    ],
+    "partial_corr": [
+     0.1047,
+     -0.0299,
+     0.2205
+    ],
+    "n": 2051,
+    "players": 72,
+    "league_years": 7,
+    "years_positive": 5
+   },
+   "skip, RB -> next 6m": {
+    "slope": [
+     0.0892,
+     -0.0616,
+     0.2509
+    ],
+    "partial_corr": [
+     0.0547,
+     -0.0379,
+     0.1495
+    ],
+    "n": 2610,
+    "players": 111,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, WR -> next 6m": {
+    "slope": [
+     0.1988,
+     0.0585,
+     0.3492
+    ],
+    "partial_corr": [
+     0.1213,
+     0.0364,
+     0.2043
+    ],
+    "n": 3512,
+    "players": 132,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, TE -> next 6m": {
+    "slope": [
+     0.0382,
+     -0.1243,
+     0.1936
+    ],
+    "partial_corr": [
+     0.0274,
+     -0.0885,
+     0.1335
+    ],
+    "n": 1073,
+    "players": 52,
+    "league_years": 7,
+    "years_positive": 4
+   },
+   "lookback 3m, skipping the last weeks -> next 12m": {
+    "slope": [
+     0.1363,
+     0.0024,
+     0.2737
+    ],
+    "partial_corr": [
+     0.0589,
+     0.0005,
+     0.1165
+    ],
+    "n": 8381,
+    "players": 355,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "skip, in season (Oct to Jan) -> next 12m": {
+    "slope": [
+     0.2092,
+     0.0204,
+     0.3796
+    ],
+    "partial_corr": [
+     0.1085,
+     0.0129,
+     0.1912
+    ],
+    "n": 2831,
+    "players": 320,
+    "league_years": 5,
+    "years_positive": 4
+   },
+   "skip, offseason (Feb to Sep) -> next 12m": {
+    "slope": [
+     0.065,
+     -0.0995,
+     0.2651
+    ],
+    "partial_corr": [
+     0.0244,
+     -0.0382,
+     0.0958
+    ],
+    "n": 5550,
+    "players": 311,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "skip, QB -> next 12m": {
+    "slope": [
+     0.2147,
+     -0.087,
+     0.5968
+    ],
+    "partial_corr": [
+     0.0895,
+     -0.0373,
+     0.2277
+    ],
+    "n": 1858,
+    "players": 70,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "skip, RB -> next 12m": {
+    "slope": [
+     0.1177,
+     -0.0873,
+     0.318
+    ],
+    "partial_corr": [
+     0.051,
+     -0.0388,
+     0.1352
+    ],
+    "n": 2398,
+    "players": 110,
+    "league_years": 6,
+    "years_positive": 6
+   },
+   "skip, WR -> next 12m": {
+    "slope": [
+     0.198,
+     -0.0676,
+     0.4361
+    ],
+    "partial_corr": [
+     0.0814,
+     -0.0292,
+     0.1704
+    ],
+    "n": 3159,
+    "players": 128,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "skip, TE -> next 12m": {
+    "slope": [
+     -0.0479,
+     -0.2998,
+     0.1821
+    ],
+    "partial_corr": [
+     -0.0237,
+     -0.1556,
+     0.0905
+    ],
+    "n": 966,
+    "players": 47,
+    "league_years": 6,
+    "years_positive": 1
+   }
+  }
+ },
+ "oneqb": {
+  "series": "FantasyPros 1QB page, Feb 2019 to Dec 2026",
+  "results": {
+   "lookback 1m -> next 1m": {
+    "slope": [
+     0.0373,
+     -0.034,
+     0.1128
+    ],
+    "partial_corr": [
+     0.0382,
+     -0.0347,
+     0.1153
+    ],
+    "n": 12863,
+    "players": 460,
+    "league_years": 9,
+    "years_positive": 5
+   },
+   "lookback 1m -> next 3m": {
+    "slope": [
+     0.1783,
+     0.0803,
+     0.2809
+    ],
+    "partial_corr": [
+     0.1045,
+     0.0483,
+     0.159
+    ],
+    "n": 12564,
+    "players": 458,
+    "league_years": 9,
+    "years_positive": 8
+   },
+   "lookback 1m -> next 6m": {
+    "slope": [
+     0.2482,
+     0.1189,
+     0.3884
+    ],
+    "partial_corr": [
+     0.1004,
+     0.05,
+     0.1517
+    ],
+    "n": 12164,
+    "players": 443,
+    "league_years": 9,
+    "years_positive": 8
+   },
+   "lookback 1m -> next 12m": {
+    "slope": [
+     0.3009,
+     0.134,
+     0.4809
+    ],
+    "partial_corr": [
+     0.0842,
+     0.0385,
+     0.13
+    ],
+    "n": 11424,
+    "players": 432,
+    "league_years": 8,
+    "years_positive": 7
+   },
+   "lookback 3m -> next 1m": {
+    "slope": [
+     0.0594,
+     0.028,
+     0.0964
+    ],
+    "partial_corr": [
+     0.1052,
+     0.0481,
+     0.1701
+    ],
+    "n": 12528,
+    "players": 451,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "lookback 3m -> next 3m": {
+    "slope": [
+     0.1337,
+     0.0781,
+     0.1905
+    ],
+    "partial_corr": [
+     0.1353,
+     0.0812,
+     0.188
+    ],
+    "n": 12229,
+    "players": 449,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "lookback 3m -> next 6m": {
+    "slope": [
+     0.1718,
+     0.0799,
+     0.275
+    ],
+    "partial_corr": [
+     0.1215,
+     0.0577,
+     0.1867
+    ],
+    "n": 11828,
+    "players": 434,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "lookback 3m -> next 12m": {
+    "slope": [
+     0.2146,
+     0.081,
+     0.3552
+    ],
+    "partial_corr": [
+     0.1047,
+     0.0405,
+     0.1677
+    ],
+    "n": 11089,
+    "players": 423,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 6m -> next 1m": {
+    "slope": [
+     0.0377,
+     0.0224,
+     0.0539
+    ],
+    "partial_corr": [
+     0.1003,
+     0.0576,
+     0.1441
+    ],
+    "n": 11949,
+    "players": 435,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "lookback 6m -> next 3m": {
+    "slope": [
+     0.0818,
+     0.0424,
+     0.1182
+    ],
+    "partial_corr": [
+     0.1251,
+     0.0634,
+     0.1823
+    ],
+    "n": 11650,
+    "players": 431,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "lookback 6m -> next 6m": {
+    "slope": [
+     0.1151,
+     0.0335,
+     0.1904
+    ],
+    "partial_corr": [
+     0.1231,
+     0.0359,
+     0.2089
+    ],
+    "n": 11250,
+    "players": 415,
+    "league_years": 8,
+    "years_positive": 7
+   },
+   "lookback 6m -> next 12m": {
+    "slope": [
+     0.1452,
+     0.0294,
+     0.2627
+    ],
+    "partial_corr": [
+     0.1058,
+     0.0194,
+     0.1887
+    ],
+    "n": 10523,
+    "players": 406,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 12m -> next 1m": {
+    "slope": [
+     0.019,
+     0.0062,
+     0.0309
+    ],
+    "partial_corr": [
+     0.0701,
+     0.0226,
+     0.1156
+    ],
+    "n": 10811,
+    "players": 386,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 12m -> next 3m": {
+    "slope": [
+     0.0466,
+     0.0101,
+     0.0796
+    ],
+    "partial_corr": [
+     0.0973,
+     0.0206,
+     0.1662
+    ],
+    "n": 10527,
+    "players": 384,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 12m -> next 6m": {
+    "slope": [
+     0.0638,
+     -0.0075,
+     0.1346
+    ],
+    "partial_corr": [
+     0.091,
+     -0.0108,
+     0.1903
+    ],
+    "n": 10123,
+    "players": 375,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "lookback 12m -> next 12m": {
+    "slope": [
+     0.0691,
+     -0.045,
+     0.176
+    ],
+    "partial_corr": [
+     0.0685,
+     -0.0442,
+     0.176
+    ],
+    "n": 9293,
+    "players": 360,
+    "league_years": 6,
+    "years_positive": 5
+   },
+   "lookback 3m, skipping the last weeks -> next 1m": {
+    "slope": [
+     0.0789,
+     0.0456,
+     0.1155
+    ],
+    "partial_corr": [
+     0.1181,
+     0.0658,
+     0.1699
+    ],
+    "n": 12380,
+    "players": 451,
+    "league_years": 8,
+    "years_positive": 7
+   },
+   "skip, in season (Oct to Jan) -> next 1m": {
+    "slope": [
+     0.087,
+     0.0374,
+     0.1377
+    ],
+    "partial_corr": [
+     0.1248,
+     0.0505,
+     0.2006
+    ],
+    "n": 4320,
+    "players": 420,
+    "league_years": 8,
+    "years_positive": 7
+   },
+   "skip, offseason (Feb to Sep) -> next 1m": {
+    "slope": [
+     0.0688,
+     0.0339,
+     0.1103
+    ],
+    "partial_corr": [
+     0.108,
+     0.0514,
+     0.1644
+    ],
+    "n": 8060,
+    "players": 435,
+    "league_years": 8,
+    "years_positive": 7
+   },
+   "skip, QB -> next 1m": {
+    "slope": [
+     0.0803,
+     0.0051,
+     0.1629
+    ],
+    "partial_corr": [
+     0.1135,
+     0.0071,
+     0.2166
+    ],
+    "n": 1873,
+    "players": 57,
+    "league_years": 8,
+    "years_positive": 7
+   },
+   "skip, RB -> next 1m": {
+    "slope": [
+     0.0869,
+     0.0375,
+     0.133
+    ],
+    "partial_corr": [
+     0.1341,
+     0.0567,
+     0.2054
+    ],
+    "n": 3806,
+    "players": 143,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "skip, WR -> next 1m": {
+    "slope": [
+     0.0695,
+     0.0277,
+     0.1083
+    ],
+    "partial_corr": [
+     0.1033,
+     0.0389,
+     0.1599
+    ],
+    "n": 5094,
+    "players": 185,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "skip, TE -> next 1m": {
+    "slope": [
+     0.0815,
+     -0.0004,
+     0.1845
+    ],
+    "partial_corr": [
+     0.128,
+     -0.0035,
+     0.2696
+    ],
+    "n": 1607,
+    "players": 66,
+    "league_years": 8,
+    "years_positive": 7
+   },
+   "lookback 3m, skipping the last weeks -> next 3m": {
+    "slope": [
+     0.1391,
+     0.089,
+     0.1963
+    ],
+    "partial_corr": [
+     0.1193,
+     0.0776,
+     0.1651
+    ],
+    "n": 12081,
+    "players": 449,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "skip, in season (Oct to Jan) -> next 3m": {
+    "slope": [
+     0.1401,
+     0.059,
+     0.232
+    ],
+    "partial_corr": [
+     0.1302,
+     0.0562,
+     0.2025
+    ],
+    "n": 4021,
+    "players": 396,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, offseason (Feb to Sep) -> next 3m": {
+    "slope": [
+     0.1411,
+     0.085,
+     0.2038
+    ],
+    "partial_corr": [
+     0.1117,
+     0.0667,
+     0.15
+    ],
+    "n": 8060,
+    "players": 435,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "skip, QB -> next 3m": {
+    "slope": [
+     0.1522,
+     0.0053,
+     0.2981
+    ],
+    "partial_corr": [
+     0.1245,
+     0.0028,
+     0.2603
+    ],
+    "n": 1820,
+    "players": 57,
+    "league_years": 8,
+    "years_positive": 7
+   },
+   "skip, RB -> next 3m": {
+    "slope": [
+     0.133,
+     0.0444,
+     0.2304
+    ],
+    "partial_corr": [
+     0.1139,
+     0.0374,
+     0.1936
+    ],
+    "n": 3734,
+    "players": 142,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "skip, WR -> next 3m": {
+    "slope": [
+     0.153,
+     0.081,
+     0.244
+    ],
+    "partial_corr": [
+     0.128,
+     0.0691,
+     0.1945
+    ],
+    "n": 4965,
+    "players": 184,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "skip, TE -> next 3m": {
+    "slope": [
+     0.1503,
+     0.0299,
+     0.3121
+    ],
+    "partial_corr": [
+     0.138,
+     0.0239,
+     0.2822
+    ],
+    "n": 1562,
+    "players": 66,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "lookback 3m, skipping the last weeks -> next 6m": {
+    "slope": [
+     0.1671,
+     0.0802,
+     0.268
+    ],
+    "partial_corr": [
+     0.1001,
+     0.0496,
+     0.1531
+    ],
+    "n": 11680,
+    "players": 434,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "skip, in season (Oct to Jan) -> next 6m": {
+    "slope": [
+     0.2183,
+     0.0889,
+     0.3619
+    ],
+    "partial_corr": [
+     0.1548,
+     0.0648,
+     0.2407
+    ],
+    "n": 4168,
+    "players": 399,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, offseason (Feb to Sep) -> next 6m": {
+    "slope": [
+     0.1246,
+     0.0325,
+     0.2303
+    ],
+    "partial_corr": [
+     0.0646,
+     0.017,
+     0.1168
+    ],
+    "n": 7512,
+    "players": 420,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "skip, QB -> next 6m": {
+    "slope": [
+     0.2742,
+     0.0753,
+     0.4871
+    ],
+    "partial_corr": [
+     0.1627,
+     0.0439,
+     0.2842
+    ],
+    "n": 1739,
+    "players": 56,
+    "league_years": 8,
+    "years_positive": 7
+   },
+   "skip, RB -> next 6m": {
+    "slope": [
+     0.1377,
+     -0.0062,
+     0.287
+    ],
+    "partial_corr": [
+     0.0811,
+     -0.0043,
+     0.1641
+    ],
+    "n": 3629,
+    "players": 139,
+    "league_years": 8,
+    "years_positive": 7
+   },
+   "skip, WR -> next 6m": {
+    "slope": [
+     0.1967,
+     0.0815,
+     0.334
+    ],
+    "partial_corr": [
+     0.1144,
+     0.0462,
+     0.186
+    ],
+    "n": 4803,
+    "players": 175,
+    "league_years": 8,
+    "years_positive": 8
+   },
+   "skip, TE -> next 6m": {
+    "slope": [
+     0.159,
+     -0.0256,
+     0.4047
+    ],
+    "partial_corr": [
+     0.1016,
+     -0.0186,
+     0.2568
+    ],
+    "n": 1509,
+    "players": 64,
+    "league_years": 8,
+    "years_positive": 6
+   },
+   "lookback 3m, skipping the last weeks -> next 12m": {
+    "slope": [
+     0.2019,
+     0.0637,
+     0.3429
+    ],
+    "partial_corr": [
+     0.0836,
+     0.0263,
+     0.1378
+    ],
+    "n": 10941,
+    "players": 423,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, in season (Oct to Jan) -> next 12m": {
+    "slope": [
+     0.2945,
+     0.1201,
+     0.4606
+    ],
+    "partial_corr": [
+     0.1514,
+     0.0631,
+     0.2315
+    ],
+    "n": 4018,
+    "players": 392,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, offseason (Feb to Sep) -> next 12m": {
+    "slope": [
+     0.0916,
+     -0.0692,
+     0.2664
+    ],
+    "partial_corr": [
+     0.0314,
+     -0.0237,
+     0.0881
+    ],
+    "n": 6923,
+    "players": 383,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, QB -> next 12m": {
+    "slope": [
+     0.3567,
+     0.0224,
+     0.6844
+    ],
+    "partial_corr": [
+     0.1394,
+     0.0083,
+     0.2682
+    ],
+    "n": 1611,
+    "players": 54,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, RB -> next 12m": {
+    "slope": [
+     0.2158,
+     -0.0046,
+     0.422
+    ],
+    "partial_corr": [
+     0.0899,
+     -0.0014,
+     0.1705
+    ],
+    "n": 3446,
+    "players": 137,
+    "league_years": 7,
+    "years_positive": 7
+   },
+   "skip, WR -> next 12m": {
+    "slope": [
+     0.2079,
+     0.0047,
+     0.4099
+    ],
+    "partial_corr": [
+     0.0816,
+     0.0017,
+     0.1538
+    ],
+    "n": 4483,
+    "players": 171,
+    "league_years": 7,
+    "years_positive": 6
+   },
+   "skip, TE -> next 12m": {
+    "slope": [
+     0.1271,
+     -0.1742,
+     0.4852
+    ],
+    "partial_corr": [
+     0.0569,
+     -0.0821,
+     0.2054
+    ],
+    "n": 1401,
+    "players": 61,
+    "league_years": 7,
+    "years_positive": 5
+   }
+  }
+ }
+}

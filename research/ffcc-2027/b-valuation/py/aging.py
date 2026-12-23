@@ -75,24 +75,43 @@ def fit_until(last):
     return out
 
 
-def value_pairs():
-    """Consensus Superflex value now and 12 months later; one snapshot per calendar month, vanished players count as 0."""
-    v = f.dp_values(); v = v[v.gsis_id.notna()]
-    v = v.sort_values('value_2qb', ascending=False).drop_duplicates(['commit_date', 'gsis_id'])
-    days = pd.Series(sorted(v.commit_date.unique())); first = days.groupby(days.dt.to_period('M')).min(); out = []
-    for d in first:
-        later = days[(days >= d + pd.Timedelta(days=351)) & (days <= d + pd.Timedelta(days=379))]
-        if later.empty: continue
-        e = later.iloc[(later - (d + pd.Timedelta(days=365))).abs().argmin()]
-        a = v[(v.commit_date == d) & (v.value_2qb >= 300)]; b = v[v.commit_date == e].set_index('gsis_id')
-        x = a[['gsis_id', 'pos', 'value_2qb', 'value_1qb']].copy(); x['d'] = d
-        x['v12'] = x.gsis_id.map(b.value_2qb).fillna(0); x['v12_1qb'] = x.gsis_id.map(b.value_1qb).fillna(0); out.append(x)
-    x = pd.concat(out); x['age_exact'] = (x.d.to_numpy() - x.gsis_id.map(births().birth_date).to_numpy()) / np.timedelta64(1, 'D') / 365.25
-    x['age'] = np.floor(x.age_exact); return x[x.age.notna() & x.pos.isin(POS)]
+def value_pairs(fmt='sf'):
+    """Consensus value now and 12 months later, monthly mean ranks (single scrapes can rest on a handful of experts), players linked across
+    renames, vanished players = 0. Superflex uses the raw Superflex page only (from Oct 2020), so no method change can look like ageing."""
+    if fmt == 'sf': r = sf_page()[['date', 'pid', 'gsis_id', 'pos', 'ecr']]
+    else:
+        e = f.ecr(['dynasty-overall', 'dynasty-offense']); e = e[e.ecr_type.eq('do') & e.pos.isin(POS) & (e.player != 'Player Name')]; r = add_pid(e).rename(columns={'scrape_date': 'date'})[['date', 'pid', 'gsis_id', 'pos', 'ecr']]
+    m = r.assign(m=r.date.dt.to_period('M')).groupby(['m', 'pid']).agg(ecr=('ecr', 'mean'), pos=('pos', 'last'), gsis_id=('gsis_id', 'last')).reset_index(); m['v'] = f.dp_value_from_ecr(m.ecr); x = m[m.v >= 300].copy()
+    later = m[['m', 'pid', 'v']].copy(); later['m'] = later.m - 12; x = x.merge(later.rename(columns={'v': 'v12'}), on=['m', 'pid'], how='left'); x = x[x.m.isin(later.m.unique())]; x['v12'] = x.v12.fillna(0)
+    x['age_exact'] = ((x.m.dt.start_time + pd.Timedelta(days=14)) - pd.to_datetime(x.gsis_id.map(births().birth_date))).dt.days / 365.25; x['age'] = np.floor(x.age_exact); return x[x.age.notna() & x.pos.isin(POS)]
+
+
+def smooth_retention(x, grid, bw=1.0):
+    """Kernel-weighted median and value-weighted mean of value(+12 months)/value by age, with the number of players behind each age."""
+    med, mean, n = [], [], []
+    for a in grid:
+        w = np.exp(-.5 * ((x.age - a) / bw) ** 2).to_numpy(); r = (x.v12 / x.v).to_numpy(); o = np.argsort(r); c = np.cumsum(w[o]); med.append(float(r[o][np.searchsorted(c, c[-1] / 2)])); mean.append(float((w * x.v12).sum() / (w * x.v).sum())); n.append(int(x[(x.age - a).abs() <= 1].pid.nunique()))
+    return med, mean, n
+
+
+def cliff_test(rel, sym, x, cliff):
+    """Is there a step at the app's cliff age on top of a smooth curve? Coefficients with player-clustered intervals, plus leave-one-season-out fit."""
+    import statsmodels.api as sm
+    out = {}; age = rel.age.to_numpy(float) - 26; X = np.column_stack([np.ones(len(rel)), age, age ** 2]); S = (rel.age >= cliff).to_numpy(float); y = rel.relevant1.to_numpy(float)
+    fit = sm.GLM(y, np.column_stack([X, S]), family=sm.families.Binomial()).fit(cov_type='cluster', cov_kwds={'groups': pd.factorize(rel.gsis_id)[0]}); lo, hi = fit.conf_int()[3]
+    def loss(M):
+        e = 0
+        for s in rel.season.unique(): k = (rel.season == s).to_numpy(); q = sm.GLM(y[~k], M[~k], family=sm.families.Binomial()).fit().predict(M[k]).clip(1e-6, 1 - 1e-6); e -= (y[k] * np.log(q) + (1 - y[k]) * np.log(1 - q)).sum()
+        return e / len(y)
+    out['survivalStep'] = {'logOdds': round(float(fit.params[3]), 3), 'ci': [round(float(lo), 3), round(float(hi), 3)], 'logLossSmooth': round(loss(X), 4), 'logLossWithStep': round(loss(np.column_stack([X, S])), 4)}
+    a = sym.age.to_numpy(float) - 26; Z = np.column_stack([np.ones(len(sym)), a, a ** 2, (sym.age >= cliff).to_numpy(float)]); q = np.log((sym.y1 / sym.y).clip(.2, 5)); f2 = sm.WLS(q, Z, weights=sym.w).fit(cov_type='cluster', cov_kwds={'groups': pd.factorize(sym.gsis_id)[0]}); lo, hi = f2.conf_int().iloc[3]
+    out['productionStep'] = {'logRatio': round(float(f2.params.iloc[3]), 3), 'ci': [round(float(lo), 3), round(float(hi), 3)]}
+    a = x.age.to_numpy(float) - 26; Z = np.column_stack([np.ones(len(x)), a, a ** 2, (x.age >= cliff).to_numpy(float)]); q = (x.v12 / x.v).clip(0, 3); f3 = sm.WLS(q, Z, weights=x.v).fit(cov_type='cluster', cov_kwds={'groups': pd.factorize(x.pid)[0]}); lo, hi = f3.conf_int().iloc[3]
+    out['priceStep'] = {'share': round(float(f3.params.iloc[3]), 3), 'ci': [round(float(lo), 3), round(float(hi), 3)]}; return out
 
 
 def main():
-    rng = np.random.default_rng(7); s, m = pairs(); vp = value_pairs()
+    rng = np.random.default_rng(7); s, m = pairs(); vp, vp1 = value_pairs('sf'), value_pairs('oneqb')
     out, ev = {}, {}
     both = m[(m.gp >= MIN_GP) & (m.gp1 >= MIN_GP)].copy(); both['w'] = 2 / (1 / both.gp + 1 / both.gp1)
     both['num'], both['den'] = both.w * both.y1, both.w * both.y
@@ -124,19 +143,14 @@ def main():
         # naive cross-section of whoever is still playing
         z = s[(s.pos == pos) & (s.gp >= MIN_GP)].copy(); z['age'] = z.age.astype(int); z['one'] = 1.0
         lvl = smooth_ratio(z, np.arange(lo, hi + 2).astype(float), 1.0, 'y', 'one'); naive = lvl[1:] / lvl[:-1]
-        x = vp[vp.pos == pos]; ret, retm, vn = [], [], []
-        for a in grid:
-            k = x[(x.age >= a - .5 - .5 * (a in (lo, hi))) & (x.age < a + 1.5)] if len(x[x.age == a]) < 40 else x[x.age == a]
-            ok = len(k) >= 25
-            ret.append(float((k.v12 / k.value_2qb).median()) if ok else None); retm.append(float(k.v12.sum() / k.value_2qb.sum()) if ok else None)
-            vn.append(int(k.gsis_id.nunique()))
-        last = next(v for v in reversed(ret) if v is not None); lastm = next(v for v in reversed(retm) if v is not None)
-        ret = [last if v is None else v for v in ret]; retm = [lastm if v is None else v for v in retm]
+        x = vp[vp.pos == pos]; ret, retm, vn = smooth_retention(x, grid); x1 = vp1[vp1.pos == pos]; ret1, retm1, _ = smooth_retention(x1, grid)
+        after = {}
+        for h in range(1, 6): z = rel[rel[f'relevant{h}'].notna()]; after[str(h)] = {str(int(a)): round(float(v), 3) for a, v in zip(grid, smooth_ratio(z, grid, max(sbw, 1.5), f'relevant{h}', 'one'))}
         key = lambda arr, nd=3: {str(int(a)): round(float(v), nd) for a, v in zip(grid, arr)}
         nraw = sym.groupby('age').size(); nrel = rel.groupby('age').size()
         out[pos] = {'production': key(prod), 'survival': key(surv), 'valueRetention': key(ret),
                     'plays': key(plays), 'productionIfRelevant': key(prr), 'valueRetentionMean': key(retm),
-                    'survivalTop': key(tier['top']), 'survivalRest': key(tier['rest']),
+                    'valueRetention1qb': key(ret1), 'valueRetentionMean1qb': key(retm1), 'survivalTop': key(tier['top']), 'survivalRest': key(tier['rest']), 'relevantAfter': after,
                     'multiYearRelevance': multi, 'returnAfterMiss': round(float(gone.relevant2.mean()), 3),
                     'ci95': {'production': {str(int(a)): [round(float(l), 3), round(float(h), 3)] for a, l, h in zip(grid, *ci)},
                              'survival': {str(int(a)): [round(float(l), 3), round(float(h), 3)] for a, l, h in zip(grid, *sci)}},
@@ -144,24 +158,26 @@ def main():
                           'valueRetentionPlayers': {str(int(a)): n for a, n in zip(grid, vn)}}}
         b0, ages = BASE_AGE[pos], np.arange(lo, hi + 1)
         cum = lambda step: {str(int(a + 1)): round(float(np.prod(step[(ages >= b0) & (ages <= a)])), 3) for a in ages if a >= b0}
-        ev[pos] = {'bandwidth': {'production': bw, 'survival': sbw}, 'cvProduction': cv, 'cvSurvival': scv, 'baseAge': b0,
+        first = lambda v, bar: next((int(a) for a, q in zip(grid, v) if q < bar), None)
+        ev[pos] = {'appCliff': {'age': APP_CLIFF[pos], **cliff_test(rel, sym, x, APP_CLIFF[pos]), 'firstAgeProductionTimesPlaysBelow085': first(prod * plays, .85), 'firstAgeMeanPriceKeptBelow07': first(retm, .7), 'production': key(prod)[str(APP_CLIFF[pos])], 'survival': key(surv)[str(APP_CLIFF[pos])], 'priceKeptMean': key(retm)[str(APP_CLIFF[pos])]},
+                   'bandwidth': {'production': bw, 'survival': sbw}, 'cvProduction': cv, 'cvSurvival': scv, 'baseAge': b0,
                    'cumulativeFromBaseAge': {'naiveCrossSection': cum(naive), 'deltaSelectedOnSeasonT': cum(naive_t), 'symmetricDelta': cum(prod), 'symmetricDeltaWithExits': cum(prod * plays), 'relevantProduction': cum(prr * surv)},
                    'overallRatio': {'symmetric': round(float(sym.num.sum() / sym.den.sum()), 3), 'selectedOnSeasonT': round(float(sel.num.sum() / sel.den.sum()), 3)}, 'nPairs': int(len(sym)), 'nPlayers': int(sym.gsis_id.nunique())}
         print(pos, 'bw', bw, sbw, '\n prod', out[pos]['production'], '\n surv', out[pos]['survival'], '\n ret ', out[pos]['valueRetention'], '\n retM', out[pos]['valueRetentionMean'], '\n multi', multi, out[pos]['returnAfterMiss'])
-        print(' cum', {k: list(v.items())[::3] for k, v in ev[pos]['cumulativeFromBaseAge'].items()})
-    meta = {'source': 'nflverse weekly player stats 1999-2025 (production, survival); DynastyProcess archive of FantasyPros dynasty consensus Apr 2020-Dec 2026 (valueRetention)',
+        print(' cliff', ev[pos]['appCliff'])
+    meta = {'source': 'nflverse weekly player stats 1999-2025 (production, survival); FantasyPros Superflex page Oct 2020-Dec 2026 as archived by DynastyProcess (valueRetention; raw page, one method throughout)',
             'seasons': [1999, 2025], 'scoring': 'half-PPR, no TE premium, normalised by each season\'s positional scoring level', 'label': 'REAL',
             'age': 'completed years on 1 September of the season',
             'relevant': {'definition': 'top N at the position by total points, or by points per game with at least 6 games', 'N': RELEVANT_N},
             'method': {'production': 'symmetric delta: pairs of consecutive seasons with 6+ games in both, chosen on the average of the two seasons, ratio of games-weighted sums, Gaussian smoothing over age, player-clustered bootstrap',
-                       'survival': 'share of relevant players who are relevant again next season (exits and lost seasons count as no)', 'valueRetention': 'median of value(+12 months)/value over month-start snapshots, players with value >= 300, vanished players = 0'},
+                       'survival': 'share of relevant players who are relevant again next season (exits and lost seasons count as no)', 'valueRetention': 'kernel-weighted median by age of value(+12 months)/value on monthly mean ranks, players with value >= 300, renamed players linked, vanished players = 0. valueRetentionMean = value-weighted mean: use it for expected values, because a few risers lift the mean well above the median. *1qb = same for 1QB values'},
             'howToUse': ['Expected points per game next season, exits counted as zero = ppg x production[a] x plays[a].',
                          'Apply production to a PROJECTION (already regressed), not to last season\'s raw average: raw averages fall another 4 to 10 percent by regression alone.',
                          'survival[a] is a one-year average over all relevant players. Stars survive longer (survivalTop) and depth players shorter (survivalRest).',
-                         'Do not simply compound survival: some players return, so multi-year relevance is higher than the product (multiYearRelevance: observed versus compounded).',
+                         'Do not compound survival over years: some players return and good players last, so the product is far too low (multiYearRelevance: observed versus compounded). Use relevantAfter[years][age] instead.',
                          'productionIfRelevant is conditional on being relevant in both seasons: pair it with survival. production is conditional on playing 6+ games: pair it with plays.'],
             'caveats': ['Cells past the last age with 10+ pairs are smoothed extrapolations (see n).', 'The estimator is slightly pessimistic (about -0.03 per year in a simulated world) because lucky seasons keep careers alive.',
-                        'valueRetention rests on six years of expert rankings, not trades, and those years overlap.', 'Averages by age do not see injury history, role or talent.']}
+                        'valueRetention rests on six years of expert rankings, not trades, and those years overlap. Every value scale inflates or deflates with the rookie class, so read it as price relative to the whole market.', 'Averages by age do not see injury history, role or talent.']}
     (LAB / 'shared/params/aging.json').write_text(json.dumps({'_meta': meta, 'pos': out}, indent=1) + '\n'); print('wrote aging.json')
     save('aging.json', {'_meta': {**meta, 'appConstants': APP_CLIFF}, 'pos': ev})
 

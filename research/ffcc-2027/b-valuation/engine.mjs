@@ -114,14 +114,17 @@ const seedOrder = (n) => { let a = [0]; while (a.length < n) { const m = a.lengt
 
 // ---------------------------------------------------------------- picks: default plug-in for shared/params/picks.json
 // Unknown future slots are handled as a distribution: near drafts follow the original owner's strength, far ones are uniform.
+// price12/price24 are PRICES, like a player's: a pick used now grows as recent rookie classes did, a later pick only comes one year closer.
+// `expected` is something else (what the slot returned including points, in veteran price units) and is passed through under its own name.
 export function picksFromParams(params, { league, teams, season, discount = params.discount?.perYear ?? 0.85 }) {
-  const table = params[isSuperflex(league) ? 'superflex' : 'oneQb'], n = teams.length, rank = [...teams].sort((a, b) => (a.strength ?? 0) - (b.strength ?? 0)).map((t) => t.rosterId);
+  const fmt = isSuperflex(league) ? 'superflex' : 'oneQb', table = params[fmt], n = teams.length, rank = [...teams].sort((a, b) => (a.strength ?? 0) - (b.strength ?? 0)).map((t) => t.rosterId);
+  const recent = Object.entries(params.premium?.[fmt]?.decemberValueOverPriceByClass ?? {}).sort(([a], [b]) => b - a).slice(0, 3).map(([, v]) => v), growth = recent.length ? sum(recent) / recent.length : 1;
   return (pick) => {
     const years = Math.max(0, pick.season - season), mid = rank.indexOf(pick.origRosterId) + 1, sd = years === 0 ? 2.5 : years === 1 ? 4.5 : Infinity;
     const w = Array.from({ length: n }, (_, i) => (pick.slot ? +(pick.slot === i + 1) : sd === Infinity || !mid ? 1 : Math.exp(-0.5 * ((i + 1 - mid) / sd) ** 2))), W = sum(w);
     const at = (i) => table[Math.min(table.length - 1, (pick.round - 1) * n + i)], E = (f) => w.reduce((s, x, i) => s + x * f(at(i)), 0) / W, d = discount ** years;
-    const ev = E((x) => x.expectedValue);
-    return { price: E((x) => x.consensusAtDraft) * d, expected: ev * d, sd: Math.sqrt(E((x) => x.sd ** 2 + (x.expectedValue - ev) ** 2)) * d, years };
+    const ev = E((x) => x.expectedValue), price = E((x) => x.consensusAtDraft) * d, later = E((x) => x.value2y ?? 1) / E((x) => x.value1y ?? 1), step = [growth, later], price12 = price * (years ? 1 / discount : step[0]), price24 = price12 * (years > 1 ? 1 / discount : years ? step[0] : step[1]);
+    return { price, price12, price24, expected: ev * d, sd: Math.sqrt(E((x) => x.sd ** 2 + (x.expectedValue - ev) ** 2)) * d, years };
   };
 }
 
@@ -196,7 +199,7 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
   // Quantities 1, 2 and 4 for one asset. They do not depend on the team.
   const isPick = (a) => typeof a === 'object' && a.round !== undefined;
   function parts(a) {
-    if (isPick(a)) { const v = pickValue ? pickValue(a) : { price: 0, expected: 0, sd: 0 }; return { market: v.price, production: { ppg: 0, points: 0, aboveReplacement: 0 }, longTerm: { price12: v.expected, price24: v.expected, sd: v.sd, futureAboveReplacement: null } }; }
+    if (isPick(a)) { const v = pickValue ? pickValue(a) : { price: 0 }; return { market: v.price, production: { ppg: 0, points: 0, aboveReplacement: 0 }, longTerm: { price12: v.price12 ?? v.price, price24: v.price24 ?? v.price12 ?? v.price, expected: v.expected ?? null, sd: v.sd ?? null, futureAboveReplacement: null } }; }
     const p = byId.get(typeof a === 'object' ? a.id : a), v = points(p), avail = p.pActive ?? 1, games = sim.weeks - (p.bye >= week && p.bye < sim.start ? 1 : 0), bar = replacement[p.pos] ?? 0, cur = aging?.pos?.[p.pos];
     const production = { ppg: v, points: v * avail * games, aboveReplacement: Math.max(0, v - bar) * avail * games, replacementPpg: bar };
     if (!cur || !dynasty) return { market: price(p), production, longTerm: { price12: dynasty ? price(p) : 0, price24: dynasty ? price(p) : 0, sd: null, futureAboveReplacement: 0 } };
@@ -229,5 +232,6 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
     };
     return { [a]: side(a, bGives, aGives), [b]: side(b, aGives, bGives) };
   }
-  return { evaluate, trade, utility, rosterAfter, replacement, baseline: () => Object.fromEntries(baseline().map((o, i) => [teams[i].rosterId, { ...o, lineup: avgLineup(base[i]) }])), leverage: (id) => leverage(index.get(id)), weekly, model, sim };
+  // parts(asset) = quantities 1, 2 and 4 of one asset without any team. entry, wire and playable are the exact line-up inputs, so a search can screen moves without copying the rules above.
+  return { evaluate, trade, utility, parts, rosterAfter, replacement, wire, entry: (id) => entries.get(id), playable: (id) => playable(teams[index.get(id)]), baseline: () => Object.fromEntries(baseline().map((o, i) => [teams[i].rosterId, { ...o, lineup: avgLineup(base[i]) }])), leverage: (id) => leverage(index.get(id)), weekly, model, sim };
 }

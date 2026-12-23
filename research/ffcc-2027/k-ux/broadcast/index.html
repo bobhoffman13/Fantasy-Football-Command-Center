@@ -46,18 +46,18 @@
 [data-l=copper] { --l: var(--copper); }
 /* Reading surfaces are always a step of the league's own colour, never a neutral page. */
 body, [data-l] {
-  --deep: light-dark(color-mix(in oklch, var(--l) 7%, white), color-mix(in oklch, var(--l) 34%, black));
-  --deep-2: light-dark(#fff, color-mix(in oklch, var(--l) 44%, black));
+  --deep: light-dark(color-mix(in oklch, var(--l) 7%, white), oklch(from var(--l) .215 calc(c * .56) h));
+  --deep-2: light-dark(#fff, oklch(from var(--l) .265 calc(c * .62) h));
   --text: light-dark(color-mix(in oklch, var(--l) 30%, #0b0d12), #fff);
   --soft: light-dark(color-mix(in oklch, var(--l) 55%, #20242e), color-mix(in oklch, var(--l) 22%, white));
-  --hair: light-dark(color-mix(in oklch, var(--l) 24%, white), color-mix(in oklch, var(--l) 72%, black));
+  --hair: light-dark(color-mix(in oklch, var(--l) 24%, white), oklch(from var(--l) .4 calc(c * .7) h));
   --mark: light-dark(var(--l), #fff);
-  --track: light-dark(color-mix(in oklch, var(--l) 18%, white), color-mix(in oklch, var(--l) 80%, black));
+  --track: light-dark(color-mix(in oklch, var(--l) 18%, white), oklch(from var(--l) .37 calc(c * .8) h));
 }
 
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 180px; }
-body { font: 500 16px/1.38 Georama, system-ui, sans-serif; background: var(--deep); color: var(--text); min-height: 100dvh; padding-bottom: var(--desk-h); -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+body { font: 550 16px/1.38 Georama, system-ui, sans-serif; background: var(--deep); color: var(--text); min-height: 100dvh; padding-bottom: var(--desk-h); -webkit-tap-highlight-color: transparent; overflow-x: clip; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; touch-action: manipulation; }
 h1, h2, h3 { font-weight: 800; line-height: 1.04; text-wrap: balance; }
 ul, ol { list-style: none; padding: 0; }
@@ -67,8 +67,8 @@ svg { display: block; }
 :focus-visible { outline: 3px solid var(--gain); outline-offset: -3px; box-shadow: 0 0 0 5px var(--ink) inset; }
 .fit { display: block; font-weight: 800; white-space: nowrap; line-height: .92; letter-spacing: 0; }
 .fit-plain { display: block; font-weight: 800; font-size: 28px; line-height: 1; }
-.num { font-weight: 800; font-stretch: 78%; }
-b, strong { font-weight: 750; }
+.num { font-weight: 800; font-stretch: 76%; }
+b, strong { font-weight: 700; }
 
 /* ---------- Stage: the league's colour, edge to edge ---------- */
 /* Layers inside a stage: colour 0, painted grid 1, patches that interrupt the grid behind numbers 2, light 3, type 4, pen 6.
@@ -76,6 +76,7 @@ b, strong { font-weight: 750; }
 .stage { position: relative; background: var(--l); color: var(--chalk); isolation: isolate; }
 .stage > * { position: relative; z-index: 4; }
 .stage > .field { z-index: auto; }
+.stage > .sr { position: absolute; }
 .stage > .turf, .wall > .turf { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
 .patch::before { content: ''; position: absolute; inset: 0; z-index: 2; background: var(--l); }
 .patch > * { position: relative; z-index: 4; }
@@ -88,20 +89,22 @@ b, strong { font-weight: 750; }
 .band { background: var(--deep); padding: 22px var(--pad) 26px; }
 .band + .band { border-top: 1px solid var(--hair); }
 .band.alt { background: var(--deep-2); }
-.band h2 { font-size: 23px; font-stretch: 104%; margin-bottom: 4px; }
+.band h2 { font-size: 23px; font-stretch: 100%; margin-bottom: 4px; }
 .band .lead { color: var(--soft); font-size: 15px; margin-bottom: 14px; max-width: 62ch; }
 .note { color: var(--soft); font-size: 14px; max-width: 62ch; }
 
 /* ---------- The lower third: every screen's decision sits here, right above the thumb ---------- */
-.l3 { position: fixed; z-index: 20; left: 10px; right: 10px; bottom: calc(var(--desk-h) + 10px); display: flex; align-items: stretch; min-height: 62px; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .32)); }
+/* It grows out of the score bug, like the pop-up strap on a real one. On Home it floats, so the bars reach their names. */
+.l3 { position: fixed; z-index: 20; left: 10px; right: 10px; bottom: var(--desk-h); display: flex; align-items: stretch; min-height: 62px; box-shadow: 0 0 0 2px var(--desk-bg), 0 -4px 18px 2px rgb(0 0 0 / .28); }
+[data-view=home] .l3 { bottom: calc(var(--desk-h) + 10px); }
 .l3-text { flex: 1 1 0; min-width: 0; background: var(--plate); color: var(--plate-text); padding: 9px 12px 10px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
-.l3-text b { font-size: 17px; font-stretch: 92%; line-height: 1.12; font-weight: 800; }
-.l3-text span { font-size: 14px; font-stretch: 94%; line-height: 1.22; }
-.cap { background: var(--gain); color: var(--ink); font-weight: 800; font-size: 17px; font-stretch: 88%; line-height: 1.08; padding: 0 16px; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+.l3-text b { font-size: 17px; font-stretch: 88%; line-height: 1.12; font-weight: 800; }
+.l3-text span { font-size: 14px; font-stretch: 88%; line-height: 1.22; }
+.cap { background: var(--gain); color: var(--ink); font-weight: 800; font-size: 17px; font-stretch: 88%; line-height: 1.1; padding: 0 16px; min-height: 48px; max-width: 172px; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; gap: 8px; }
 .cap:active, .quiet:active { transform: translateY(1px); }
-.quiet { background: var(--plate); color: var(--plate-text); font-weight: 700; font-size: 16px; font-stretch: 90%; line-height: 1.08; padding: 0 14px; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.quiet { background: var(--plate); color: var(--plate-text); font-weight: 700; font-size: 16px; font-stretch: 88%; line-height: 1.08; padding: 0 14px; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; }
 .l3 > .quiet + .cap, .l3 > .l3-text + .quiet { border-left: 1px solid color-mix(in srgb, var(--plate-text) 26%, transparent); }
-.l3 .grow { flex: 1; }
+.l3 .grow { flex: 1; max-width: none; }
 .l3.in .l3-text, .l3.in .quiet { animation: strap .24s var(--wipe); }
 @keyframes strap { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
@@ -111,30 +114,31 @@ b, strong { font-weight: 750; }
 .cell { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--l); color: #fff; display: grid; justify-items: center; align-content: center; gap: 2px; transition: flex-grow .3s var(--wipe); }
 .cell + .cell { border-left: 2px solid var(--desk-bg); }
 .cell .mk { width: 15px; height: 15px; }
-.cell b { font-size: 17px; font-stretch: 80%; font-weight: 800; line-height: 1; }
+.cell b { font-size: 17px; font-stretch: 76%; font-weight: 800; line-height: 1; }
 .cell-name { display: none; }
 .cell-sub { display: none; }
 .cell.on { flex-grow: 3.1; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: 8px; padding: 0 10px; box-shadow: inset 0 4px 0 #fff; }
 .cell.on .mk { width: 24px; height: 24px; grid-row: 1 / 3; }
-.cell.on .cell-name { display: block; font-size: 16px; font-weight: 800; font-stretch: 92%; line-height: 1; white-space: nowrap; align-self: end; }
-.cell.on .cell-sub { display: block; font-size: 13px; font-stretch: 84%; line-height: 1.1; white-space: nowrap; align-self: start; grid-column: 2; }
+.cell.on .cell-name { display: block; font-size: 16px; font-weight: 800; font-stretch: 88%; line-height: 1; white-space: nowrap; align-self: end; }
+.cell.on .cell-sub { display: block; font-size: 13px; font-stretch: 88%; line-height: 1.1; white-space: nowrap; align-self: start; grid-column: 2; }
 .cell.on b { font-size: 25px; grid-column: 3; grid-row: 1 / 3; }
 /* Home: the bars stand on the bug, so the cells are equal and carry the names. */
 .desk.home .cell { flex-grow: 1; grid-template-columns: none; justify-items: center; padding: 0; column-gap: 0; box-shadow: none; }
 .desk.home .cell .mk { width: 18px; height: 18px; grid-row: auto; }
-.desk.home .cell .cell-name { display: block; font-size: 14px; font-weight: 750; font-stretch: 88%; line-height: 1; align-self: auto; }
+.desk.home .cell .cell-name { display: block; font-size: 14px; font-weight: 700; font-stretch: 88%; line-height: 1; align-self: auto; }
 .desk.home .cell b, .desk.home .cell .cell-sub { display: none; }
 .desk.home .cell + .cell { border-left-color: transparent; border-left-width: 0; }
 .flag { position: absolute; right: 0; top: 0; width: 13px; height: 13px; background: var(--gain); clip-path: polygon(0 0, 100% 0, 100% 100%); }
 .cell.on .flag { width: 15px; height: 15px; }
 .cell.dim b { font-size: 14px; font-weight: 700; }
 .tabs { display: grid; grid-template-columns: repeat(7, 1fr); }
-.tab { position: relative; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-stretch: 84%; }
-.tab[aria-current] { font-weight: 850; }
+.tab { position: relative; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 550; font-stretch: 88%; }
+.tab[aria-current] { font-weight: 800; }
 .tab[aria-current]::before { content: ''; position: absolute; left: 9px; right: 9px; top: 0; height: 4px; background: currentColor; }
-.tab sup { font-size: 13px; font-weight: 800; background: var(--gain); color: var(--ink); min-width: 17px; height: 17px; line-height: 17px; text-align: center; margin-left: 4px; font-stretch: 80%; }
+.onair { display: none; }
+.tab sup { font-size: 13px; font-weight: 800; background: var(--gain); color: var(--ink); min-width: 17px; height: 17px; line-height: 17px; text-align: center; margin-left: 4px; font-stretch: 76%; }
 
-.toast { position: fixed; z-index: 40; left: 10px; right: 10px; bottom: calc(var(--desk-h) + 82px); background: var(--plate); color: var(--plate-text); font-size: 15px; line-height: 1.3; padding: 11px 13px; border-left: 6px solid var(--gain); box-shadow: 0 8px 24px rgb(0 0 0 / .35); }
+.toast { position: fixed; z-index: 40; left: 10px; right: 10px; bottom: calc(var(--desk-h) + 80px); background: var(--plate); color: var(--plate-text); font-size: 15px; line-height: 1.3; padding: 11px 13px; border-left: 6px solid var(--gain); box-shadow: 0 8px 24px rgb(0 0 0 / .35); }
 .toast[hidden] { display: none; }
 
 /* ---------- The telestrator: at most one pen mark per screen, on the thing to look at ---------- */
@@ -175,13 +179,13 @@ b, strong { font-weight: 750; }
 .ln.now { height: 5px; margin-bottom: -2.5px; background: #fff; }
 .ln.top { height: 5px; margin-bottom: -2.5px; background: var(--gain); }
 .gz { position: absolute; left: 0; right: 0; z-index: 2; background: repeating-linear-gradient(135deg, rgb(255 220 31 / .5) 0 2px, transparent 2px 7px); }
-.topn { position: absolute; z-index: 4; left: 0; right: 0; text-align: center; color: var(--gain); font-size: 22px; font-weight: 850; font-stretch: 80%; line-height: 1; padding-bottom: 6px; }
+.topn { position: absolute; z-index: 4; left: 0; right: 0; text-align: center; color: var(--gain); font-size: 22px; font-weight: 800; font-stretch: 76%; line-height: 1; padding-bottom: 6px; }
 .under, .over { position: absolute; left: 0; right: 0; text-align: center; padding: 7px 3px 3px; margin-top: 2px; display: grid; justify-items: center; }
 .over { padding: 3px 3px 7px; margin: 0 0 2px; }
-.under b, .over b { font-size: 35px; font-weight: 850; font-stretch: 70%; line-height: .95; }
-.under small { font-size: 19px; font-weight: 800; }
-.under span, .over span { font-size: 14px; font-weight: 600; font-stretch: 86%; line-height: 1.15; }
-.even { position: absolute; z-index: 4; left: 6px; bottom: calc(50% + 3px); font-size: 13px; font-weight: 650; font-stretch: 86%; line-height: 1.1; }
+.under b, .over b { font-size: 35px; font-weight: 800; font-stretch: 76%; line-height: .95; }
+.under small { font-size: 19px; font-weight: 800; } .topn small { font-size: 14px; font-weight: 800; }
+.under span, .over span { font-size: 14px; font-weight: 550; font-stretch: 88%; line-height: 1.15; }
+.even { position: absolute; z-index: 4; left: 6px; bottom: calc(50% + 3px); font-size: 13px; font-weight: 700; font-stretch: 88%; line-height: 1.1; }
 .wall.off { --pt: calc(262px + var(--safe-t)); --pb: 130px; }
 .grid.ranks i { background: rgb(255 255 255 / .28); }
 .ln.val { height: 0; border-top: 4px dashed #fff; margin-bottom: -2px; }
@@ -198,10 +202,10 @@ b, strong { font-weight: 750; }
 .watch-head p { font-size: 15px; font-weight: 550; margin-top: 4px; max-width: 44ch; }
 .w-row { display: block; width: 100%; border-top: 1px solid rgb(255 255 255 / .42); padding: 9px 0 10px; color: #fff; }
 .w-name { display: flex; justify-content: space-between; align-items: baseline; padding: 0 var(--pad); }
-.w-name b { font-size: 19px; font-weight: 800; font-stretch: 94%; }
-.w-name span { font-size: 14px; font-weight: 600; font-stretch: 88%; }
+.w-name b { font-size: 19px; font-weight: 800; font-stretch: 88%; }
+.w-name span { font-size: 14px; font-weight: 550; font-stretch: 88%; }
 .w-cells { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 6px; }
-.w-cells i { font-style: normal; font-size: 14px; font-weight: 750; font-stretch: 84%; text-align: center; line-height: 26px; height: 26px; margin: 0 5px; }
+.w-cells i { font-style: normal; font-size: 14px; font-weight: 700; font-stretch: 88%; text-align: center; line-height: 26px; height: 26px; margin: 0 5px; }
 .w-cells .for { background: #fff; color: var(--ink); }
 .w-cells .against { box-shadow: inset 0 0 0 2px #fff; }
 
@@ -209,18 +213,18 @@ b, strong { font-weight: 750; }
 .close p { max-width: 60ch; }
 .close .note { color: inherit; }
 .close-set { display: grid; gap: 14px; }
-.close-l { display: block; font-size: 14px; font-weight: 650; margin-bottom: 5px; }
+.close-l { display: block; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
 .seg { display: flex; }
-.seg button { flex: 1; min-height: 44px; padding: 0 10px; text-align: center; font-size: 15px; font-weight: 650; font-stretch: 90%; box-shadow: inset 0 0 0 2px currentColor; line-height: 1.1; }
+.seg button { flex: 1; min-height: 44px; padding: 0 10px; text-align: center; font-size: 15px; font-weight: 700; font-stretch: 88%; box-shadow: inset 0 0 0 2px currentColor; line-height: 1.1; }
 .seg button + button { margin-left: -2px; }
 .seg button[aria-pressed=true] { background: var(--desk-text); color: var(--desk-bg); }
 
 /* ---------- Lineup: one bar, opened ---------- */
-.field-stage { min-height: calc(100dvh - var(--desk-h)); display: flex; flex-direction: column; padding: calc(12px + var(--safe-t)) 0 84px; }
+.field-stage { min-height: calc(100dvh - var(--desk-h)); display: flex; flex-direction: column; padding: calc(12px + var(--safe-t)) 0 74px; }
 .ez { padding: 0 var(--pad); }
 .ez .fit { line-height: 1; }
-.ez-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
-.ez-row b { font-size: 22px; font-weight: 850; font-stretch: 82%; }
+.ez-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 550; }
+.ez-row b { font-size: 22px; font-weight: 800; font-stretch: 88%; }
 .ez.me { padding-top: 6px; }
 .field { position: relative; flex: 1; min-height: 330px; margin-top: 8px; }
 .yards { position: absolute; inset: 0; z-index: 1; }
@@ -229,16 +233,16 @@ b, strong { font-weight: 750; }
 .yards i.goal { height: 5px; background: rgb(255 255 255 / .92); }
 .yards u { position: absolute; top: 0; bottom: 0; width: 9px; left: 33%; background: repeating-linear-gradient(to top, rgb(255 255 255 / .45) 0 1px, transparent 1px 2%); }
 .yards u + u { left: auto; right: 33%; }
-.field .even { right: var(--pad); left: auto; bottom: calc(50% + 4px); }
+.field .even { left: var(--pad); bottom: calc(50% + 4px); } .field .even.r { left: auto; right: var(--pad); } .field .even.dn { bottom: auto; top: calc(50% + 4px); }
 .field .ln.now { bottom: calc(var(--now) * 1%); height: 7px; margin-bottom: -3.500px; }
 .field .ln.top { bottom: calc(var(--top) * 1%); height: 7px; margin-bottom: -3.500px; }
 .field .gz { bottom: calc(var(--now) * 1%); height: calc((var(--top) - var(--now)) * 1%); }
 .big { position: absolute; line-height: 1; }
-.big b { display: block; font-weight: 850; font-stretch: 74%; line-height: .84; }
+.big b { display: block; font-weight: 800; font-stretch: 76%; line-height: .84; }
 .big small { font-weight: 800; font-size: .52em; }
-.big span { font-size: 15px; font-weight: 650; display: block; }
+.big span { font-size: 15px; font-weight: 700; display: block; }
 .big.now { left: 0; padding: 12px 12px 7px var(--pad); top: calc((100 - var(--now)) * 1% + 3px); }
-.big.now > b { font-size: 96px; font-stretch: 78%; }
+.big.now > b { font-size: 96px; font-stretch: 76%; }
 .big.now b span { font: inherit; display: inline; }
 .big.now > span { margin-top: 9px; }
 .big.top { right: 0; padding: 0 var(--pad) 9px 10px; bottom: calc(var(--top) * 1% + 3px); color: var(--gain); text-align: right; }
@@ -248,39 +252,41 @@ b, strong { font-weight: 750; }
 .field.low .swaps { bottom: auto; top: 14px; }
 .swap { display: grid; grid-template-columns: 62px 1fr 48px; background: rgb(0 0 0 / .34); min-height: 56px; align-items: stretch; }
 .sw-pts { background: var(--gain); color: var(--ink); display: grid; align-content: center; justify-items: center; }
-.sw-pts b { font-size: 21px; font-stretch: 82%; font-weight: 850; line-height: 1; }
-.sw-pts span { font-size: 13px; font-stretch: 86%; font-weight: 600; line-height: 1.1; }
+.sw-pts b { font-size: 21px; font-stretch: 88%; font-weight: 800; line-height: 1; }
+.sw-pts span { font-size: 13px; font-stretch: 88%; font-weight: 550; line-height: 1.1; }
 .sw-who { padding: 0 10px; display: grid; align-content: center; gap: 1px; min-width: 0; }
 .sw-who span { display: flex; justify-content: space-between; gap: 8px; line-height: 1.2; white-space: nowrap; }
-.sw-who i { font-style: normal; font-stretch: 86%; }
-.sw-who .in { font-size: 18px; font-weight: 800; font-stretch: 92%; }
+.sw-who abbr { background: #fff; color: var(--ink); font-size: 14px; font-weight: 800; padding: 0 5px; margin-left: 7px; text-decoration: none; }
+.sw-who i { font-style: normal; font-stretch: 88%; }
+.sw-who .in { font-size: 18px; font-weight: 800; font-stretch: 88%; }
 .sw-who .out { font-size: 15px; font-weight: 550; }
 .sw-tog { display: grid; place-items: center; border-left: 1px solid rgb(255 255 255 / .3); }
 .sw-tog svg { background: #fff; color: var(--ink); padding: 3px; width: 26px; height: 26px; }
 .sw-tog:empty::before { content: ''; width: 26px; height: 26px; box-shadow: inset 0 0 0 2px #fff; }
 .swap.off .sw-pts { background: none; color: #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .5); }
 .swap.off .in { font-weight: 550; }
-.swap.off .out { font-weight: 750; }
+.swap.off .out { font-weight: 700; }
 
 .kw { margin-top: 14px; }
 .kw h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; font-weight: 800; padding-bottom: 5px; border-bottom: 3px solid var(--mark); }
 .kw h3 span + span { font-weight: 550; font-size: 14px; }
 .kw li + li { border-top: 1px solid var(--hair); }
-.row { display: grid; grid-template-columns: 54px minmax(0, 1fr) 82px 42px; align-items: center; gap: 8px; width: 100%; min-height: 50px; }
-.r-slot { font-size: 14px; font-weight: 650; font-stretch: 82%; }
+.row { display: grid; grid-template-columns: 58px minmax(0, 1fr) 78px 40px; align-items: center; gap: 8px; width: 100%; min-height: 50px; }
+.r-slot { font-size: 14px; font-weight: 700; font-stretch: 88%; }
 .r-name { display: grid; min-width: 0; line-height: 1.2; }
-.r-name b { font-size: 17px; font-weight: 750; font-stretch: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.r-name span { font-size: 13px; color: var(--soft); font-stretch: 90%; white-space: nowrap; }
-.r-name em { font-style: normal; font-weight: 750; color: var(--text); }
+.r-name b { font-size: 17px; font-weight: 700; font-stretch: 88%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-name span { font-size: 13px; color: var(--soft); font-stretch: 88%; white-space: nowrap; }
+.r-name em { font-style: normal; font-weight: 700; color: var(--text); }
 .row .num { font-size: 18px; text-align: right; }
 .rb { position: relative; height: 10px; background: var(--track); }
 .rb i { position: absolute; top: 2px; bottom: 2px; background: var(--mark); }
 .rb em { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.500px; background: var(--deep); box-shadow: 0 0 0 1.500px var(--text); }
-.kw .new { box-shadow: inset 5px 0 0 var(--gain); }
-.kw .new .row { padding-left: 12px; grid-template-columns: 42px minmax(0, 1fr) 82px 42px; }
+/* A swapped-in player is flagged at the very edge of the screen, so the columns stay aligned. */
+.kw .new { margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); box-shadow: inset 7px 0 0 var(--gain); }
 .band .kw + .note { margin-top: 16px; }
 .note + .note { margin-top: 10px; }
 .doubt + .doubt { margin-top: 22px; }
+.doubt { margin-top: 14px; }
 .doubt h3 { font-size: 18px; margin-bottom: 10px; }
 .steps { display: grid; gap: 0; border-left: 4px solid var(--mark); }
 .steps li { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 7px 0 7px 12px; font-size: 15px; line-height: 1.3; }
@@ -290,11 +296,287 @@ b, strong { font-weight: 750; }
 
 @media (max-width: 380px), (max-height: 720px) {
   .wall { --pt: calc(172px + var(--safe-t)); --pb: 96px; }
-  .wall.off { --pt: calc(226px + var(--safe-t)); --pb: 112px; }
+  .wall.off { --pt: calc(252px + var(--safe-t)); --pb: 118px; }
   .cold p { font-size: 16px; }
-  .big.now > b { font-size: 74px; }
+  .big.now { display: flex; align-items: flex-end; gap: 9px; } .big.now > b { font-size: 66px; } .big.now { padding-top: 9px; padding-bottom: 4px; } .big.now > span { margin: 0 0 2px; max-width: 6.5em; line-height: 1.05; }
+  .swap { min-height: 46px; } .swaps { gap: 4px; bottom: 9px; } .field { margin-top: 5px; } .field-stage { padding-top: calc(8px + var(--safe-t)); padding-bottom: 80px; }
   .big.top b { font-size: 46px; }
   .field { min-height: 300px; }
+}
+
+/* ---------- Shared bits ---------- */
+.mk-l { width: 22px; height: 22px; flex: none; }
+.story-top { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 700; gap: 12px; }
+.who { display: flex; align-items: center; gap: 8px; }
+.who b { font-size: 17px; font-weight: 800; font-stretch: 100%; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; font-weight: 550; margin: 12px 0 6px; }
+.key span { display: flex; align-items: center; gap: 7px; }
+.key i { display: block; }
+.ghost { min-height: 44px; padding: 0 14px; font-weight: 700; font-size: 15px; font-stretch: 88%; box-shadow: inset 0 0 0 2px currentColor; white-space: nowrap; }
+.toast span { display: block; }
+.toast { display: flex; align-items: center; gap: 12px; }
+.toast button { flex: none; min-height: 44px; padding: 0 14px; font-weight: 800; box-shadow: inset 0 0 0 2px currentColor; }
+table { border-collapse: collapse; width: 100%; }
+.stand { font-size: 15px; }
+.stand th, .stand td { text-align: right; padding: 9px 0; border-bottom: 1px solid var(--hair); font-weight: 550; font-stretch: 88%; }
+.stand th:first-child { text-align: left; }
+.stand tbody th span { display: inline-block; width: 26px; color: var(--soft); }
+.stand thead th { font-size: 14px; color: var(--soft); font-weight: 700; padding-top: 4px; }
+.stand .me th, .stand .me td { font-weight: 800; box-shadow: inset 0 -3px 0 var(--mark); }
+.stand .me th span { color: inherit; }
+.plain li { padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 16px; }
+.plain + .note { margin-top: 12px; }
+details { margin-top: 10px; }
+summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; font-size: 15px; cursor: pointer; }
+.chart { width: 100%; height: auto; overflow: visible; font-family: inherit; touch-action: pan-y; }
+.chart .gr { stroke: var(--hair); stroke-width: 1; }
+.chart .ax { fill: var(--soft); font-size: 13px; font-weight: 550; font-stretch: 88%; }
+.chart .lb { fill: var(--text); font-size: 13px; font-weight: 700; }
+.chart .big { font-size: 16px; font-weight: 800; font-stretch: 88%; }
+.tip { font-size: 14px; font-weight: 550; min-height: 22px; margin-top: 8px; }
+
+/* ---------- Next ---------- */
+.story { min-height: calc(100dvh - var(--desk-h)); padding: calc(10px + var(--safe-t)) var(--pad) 78px; display: flex; flex-direction: column; gap: 10px; }
+.rd-bar { flex: none; display: flex; gap: 3px; height: 10px; margin: 0 calc(-1 * var(--pad)) 4px; padding: 0 var(--pad); }
+.rd-bar i { background: color-mix(in oklch, var(--l) 72%, #fff); flex: 1 1 0; }
+.rd-bar .cur { background: #fff; }
+.rd-bar .done { background: rgb(0 0 0 / .38); }
+.story h1 { margin-top: 6px; }
+.story-sit { font-size: 18px; font-weight: 700; line-height: 1.25; }
+.why { margin-top: 4px; }
+.why li { padding: 9px 0; border-top: 1px solid rgb(255 255 255 / .42); font-size: 16px; line-height: 1.3; font-weight: 550; }
+.why li:last-child { border-bottom: 1px solid rgb(255 255 255 / .42); }
+.unk { font-size: 15px; font-weight: 550; line-height: 1.32; }
+.has-dock { padding-right: calc(var(--pad) + 84px); }
+.has-dock .story-top { margin-right: -84px; }
+.has-dock .story-top, .has-dock .rd-bar { z-index: 5; }
+.has-dock .rd-bar { margin-right: calc(-1 * var(--pad) - 84px); }
+.stage > .dock { position: absolute; z-index: auto; right: 0; bottom: 0; width: 78px; top: calc(var(--safe-t) + 66px); border-left: 1px solid rgb(255 255 255 / .42); }
+.dock .grid, .dock .ln, .dock .gz { left: 0; right: 0; }
+.dock .grid { top: 0; bottom: 0; }
+.stage > .dock { bottom: 64px; }
+.two .quiet { flex: 0 0 38%; }
+.chk { display: grid; gap: 2px; margin: 4px calc(-1 * var(--pad)); }
+.chk li { background: var(--l); display: flex; align-items: center; gap: 12px; padding: 14px var(--pad); }
+.chk b { display: block; font-size: 22px; font-weight: 800; line-height: 1.1; }
+.chk span { font-size: 15px; font-weight: 550; }
+.nx-pick { padding: 6px 0; }
+.nx-pick > span:first-child, .nx-pick p { font-size: 16px; font-weight: 550; }
+.nx-plan { display: grid; gap: 10px; padding: 6px 0; font-size: 15px; font-weight: 550; }
+.nx-plan > div { display: grid; grid-template-columns: 104px 1fr 78px; align-items: center; gap: 10px; }
+.nx-plan b { font-weight: 700; font-stretch: 88%; } .nx-plan span:last-child { text-align: right; font-stretch: 88%; }
+.nx-r { position: relative; height: 14px; background: rgb(0 0 0 / .26); }
+.nx-r i { position: absolute; top: 3px; bottom: 3px; background: #fff; } .nx-r em { position: absolute; top: -3px; bottom: -3px; width: 4px; background: var(--l); box-shadow: 0 0 0 2px #fff; }
+
+.run { padding-left: 0; padding-right: 0; padding-bottom: 110px; }
+.run > h2, .run > .lead, .rh { padding-left: var(--pad); padding-right: var(--pad); }
+.rh { display: flex; justify-content: space-between; font-size: 16px; padding-top: 12px; padding-bottom: 8px; }
+.rr { width: 100%; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 64px; padding: 9px var(--pad); background: var(--l); color: #fff; }
+.run li + li { margin-top: 2px; }
+.rr-t b { display: block; font-size: 17px; font-weight: 700; font-stretch: 88%; line-height: 1.16; }
+.rr-t > span { font-size: 14px; font-weight: 550; font-stretch: 88%; }
+.rr-m { font-size: 16px; font-weight: 800; font-stretch: 88%; white-space: nowrap; }
+.rr.cur { box-shadow: inset 7px 0 0 #fff; padding-left: calc(var(--pad) + 8px); }
+.rr.done { background: color-mix(in oklch, var(--l) 52%, light-dark(#4c5260, #000)); }
+
+/* ---------- Trade ---------- */
+.trade { padding: calc(12px + var(--safe-t)) var(--pad) 20px; display: grid; gap: 14px; }
+.corner { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; font-size: 15px; font-weight: 550; font-stretch: 88%; position: relative; }
+.corner::before { content: ''; position: absolute; left: 50%; top: 2px; bottom: 2px; width: 2px; margin-left: -1px; background: rgb(255 255 255 / .6); }
+.corner > div { min-width: 0; }
+.corner .fit { margin: 4px 0 3px; }
+.c-who { font-size: 16px; font-weight: 700; }
+.c-pick { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.c-pick span:last-child { font-weight: 800; }
+.tape table { table-layout: fixed; }
+.tape td { width: 33%; text-align: center; border-top: 2px solid rgb(255 255 255 / .55); height: 66px; padding: 0; }
+.tape th { width: 34%; border-top: 2px solid rgb(255 255 255 / .55); padding: 0; font-weight: 700; font-size: 15px; line-height: 1.15; }
+.tape tr:last-child > * { border-bottom: 2px solid rgb(255 255 255 / .55); }
+.tape td b { font-size: 34px; font-weight: 800; font-stretch: 76%; line-height: 1; }
+.tape .up { background: #fff; color: var(--ink); }
+.t-lab { width: 100%; min-height: 64px; text-align: center; font-weight: 700; font-stretch: 88%; line-height: 1.12; padding: 0 6px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgb(255 255 255 / .7); }
+.t-why td { width: auto; height: auto; text-align: left; padding: 11px 12px 13px; background: rgb(0 0 0 / .3); border: 0 !important; font-size: 15px; line-height: 1.36; }
+.t-brief { display: none; }
+.tape-n { font-size: 14px; font-weight: 550; margin-top: 10px; }
+.tape.mini td { height: 46px; } .tape.mini td b { font-size: 25px; } .tape.mini th { font-size: 15px; font-weight: 550; }
+.drive { position: relative; display: grid; gap: 8px; margin: 12px 0 12px; }
+.drive button, .drive .stop div { width: 100%; min-height: 58px; display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; padding: 8px 14px; box-shadow: inset 0 0 0 2px var(--hair); font-size: 16px; line-height: 1.2; }
+.drive b { font-weight: 800; font-stretch: 88%; }
+.drive button[aria-pressed=true] { background: var(--mark); color: light-dark(#fff, #10131a); box-shadow: none; }
+.drive .stop div { box-shadow: none; border-top: 4px solid var(--mark); padding-top: 10px; min-height: 48px; }
+.v-big { margin-top: 10px; }
+.v-big.lv0 { opacity: 1; }
+.v-sub { font-size: 17px; font-weight: 700; line-height: 1.25; margin: 5px 0 8px; }
+.slide { margin: 18px 0 14px; }
+.zones { position: relative; height: 54px; }
+.zones i { position: absolute; font-style: normal; font-size: 14px; font-weight: 700; font-stretch: 88%; height: 25px; line-height: 25px; padding: 0 7px; white-space: nowrap; }
+.z-you { left: 0; top: 0; background: var(--mark); color: light-dark(#fff, #10131a); }
+.z-them { right: 0; bottom: 0; box-shadow: inset 0 0 0 2px var(--mark); }
+.ends { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; margin-top: 2px; }
+input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; background: none; margin: 0; cursor: grab; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; background: var(--track); }
+input[type=range]::-moz-range-track { height: 8px; background: var(--track); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 44px; margin-top: -18px; background: var(--gain); border: 3px solid var(--ink); box-shadow: 0 0 0 2px var(--deep); }
+input[type=range]::-moz-range-thumb { width: 16px; height: 38px; border-radius: 0; background: var(--gain); border: 3px solid var(--ink); }
+.quietv { min-height: calc(100dvh - var(--desk-h)); padding: calc(20px + var(--safe-t)) var(--pad) 90px; font-size: 18px; font-weight: 550; }
+.quietv h1 { margin-bottom: 16px; }
+.quietv p { max-width: 40ch; }
+
+/* ---------- Draft ---------- */
+.draft { min-height: 340px; padding: calc(14px + var(--safe-t)) var(--pad) 16px; }
+.air-top { display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-weight: 700; }
+.air-top b { font-size: 34px; font-weight: 800; font-stretch: 76%; line-height: 1; }
+.air-first { font-size: 26px; font-weight: 700; line-height: 1; margin: 16px 0 2px; }
+.air-b { font-size: 17px; font-weight: 550; margin-top: 8px; }
+.air-say { font-size: 17px; font-weight: 550; margin-top: 2px; }
+.ck { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; font-weight: 550; border-top: 2px solid rgb(255 255 255 / .6); margin-top: 16px; padding-top: 11px; }
+.ck-me { font-size: 17px; font-weight: 800; }
+.ck-done { font-size: 18px; margin-top: 16px; }
+/* Our list for the next turn, in order */
+.coming { margin-top: 14px; font-size: 16px; font-weight: 550; } .coming > p { font-weight: 700; margin-bottom: 3px; }
+.coming li { display: grid; grid-template-columns: minmax(0, 1fr) 72px 78px; align-items: baseline; gap: 8px; border-top: 1px solid rgb(255 255 255 / .42); padding: 7px 0 6px; } .coming li b { font-stretch: 88%; font-size: 17px; font-weight: 700; } .coming li:first-child b { font-weight: 800; font-size: 19px; } .coming span { font-size: 14px; font-stretch: 88%; } .coming span:last-child { text-align: right; font-weight: 700; }
+/* The stage turns the colour of "your move" only while you are on the clock. */
+.draft.go { background: var(--gain); color: var(--ink); }
+.draft.go .turf::after { display: none; }
+.y-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.y-top b { display: block; font-size: 20px; font-weight: 800; line-height: 1.1; } .y-top span { font-size: 16px; font-weight: 550; }
+.y-clock { font-size: 58px; font-weight: 800; font-stretch: 76%; line-height: .86; }
+.y-why { margin-top: 12px; } .y-why li { border-top: 2px solid rgb(16 19 26 / .8); padding: 8px 0; font-size: 16px; font-weight: 700; line-height: 1.28; }
+/* The replay wipe: the old picture is swept off by a white edge and the pick is already standing there. */
+.draft { overflow: clip; }
+.draft.reveal::after { content: ''; position: absolute; inset: 0 -12px 0 0; z-index: 5; background: var(--deep); border-left: 12px solid #fff; animation: replay .34s cubic-bezier(.5, .05, .2, 1) both; }
+@keyframes replay { from { transform: translateX(-12px); } to { transform: translateX(100%); } }
+.slim { padding-top: 0; padding-bottom: 16px; }
+.ticks { display: flex; overflow-x: auto; gap: 2px; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 0; background: light-dark(var(--track), #000); scrollbar-width: none; }
+.ticks::-webkit-scrollbar { display: none; }
+.ticks li { flex: none; padding: 9px 14px 9px 0; font-size: 14px; line-height: 1.2; display: grid; grid-template-columns: auto auto; column-gap: 7px; }
+.ticks li b { grid-column: 1 / -1; font-stretch: 88%; font-weight: 700; font-size: 15px; } .ticks li span { color: var(--soft); font-weight: 550; } .ticks li span:last-child { grid-row: 1; grid-column: 2; }
+.ticks .me b { background: var(--mark); color: light-dark(#fff, #10131a); padding: 0 5px; margin-left: -5px; }
+.run-n { font-size: 17px; font-weight: 700; line-height: 1.28; margin-top: 14px; }
+.needs { display: flex; gap: 6px; margin-top: 12px; }
+.needs li { flex: 1; text-align: center; white-space: nowrap; font-size: 14px; font-weight: 550; padding: 6px 2px; box-shadow: inset 0 0 0 1px var(--hair); font-stretch: 88%; }
+.needs b { font-weight: 800; } .needs .on { background: var(--mark); color: light-dark(#fff, #10131a); }
+.board { padding-bottom: 110px; }
+.tier { margin-top: 16px; }
+.tier h3 { display: flex; align-items: center; gap: 12px; font-size: 17px; padding-bottom: 6px; border-bottom: 3px solid var(--mark); }
+.tier h3 > span:last-child { margin-left: auto; font-size: 14px; font-weight: 550; }
+.tk { display: flex; gap: 3px; } .tk i { width: 9px; height: 15px; box-shadow: inset 0 0 0 1.5px var(--mark); } .tk .on { background: var(--mark); } .tk.many { gap: 2px; } .tk.many i { width: 6px; }
+.tier li + li { border-top: 1px solid var(--hair); }
+.pr { width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr) 84px; gap: 8px; align-items: center; min-height: 52px; }
+.pr-r { font-size: 16px; font-weight: 700; font-stretch: 76%; }
+.pr-c { text-align: right; font-size: 13px; font-weight: 550; font-stretch: 88%; line-height: 1.2; }
+.cb { display: block; height: 8px; background: var(--track); margin-bottom: 4px; } .cb u { display: block; height: 100%; background: var(--mark); }
+.pr.adv { box-shadow: inset 5px 0 0 var(--gain); padding-left: 10px; margin-left: -10px; width: calc(100% + 10px); }
+.pr.sel { background: var(--track); box-shadow: inset 5px 0 0 var(--mark); padding-left: 10px; margin-left: -10px; width: calc(100% + 10px); }
+
+/* ---------- Team ---------- */
+.team { padding: calc(12px + var(--safe-t)) 0 14px; }
+.team > h1, .t-line, .t-nums, .depth-n { padding-left: var(--pad); padding-right: var(--pad); }
+.t-line { font-size: 15px; font-weight: 550; margin-top: 5px; }
+.t-nums { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px; margin: 12px 0 12px; }
+.t-nums dt { font-size: 14px; font-weight: 550; font-stretch: 88%; } .t-nums dd { margin: 0; font-size: 25px; font-weight: 800; font-stretch: 76%; line-height: 1; }
+.stage > .pos-lanes { position: relative; z-index: auto; height: 218px; margin: 30px 0 26px; display: grid; grid-template-columns: repeat(4, 1fr); }
+.pl { position: relative; } .pl + .pl { border-left: 1px solid rgb(255 255 255 / .42); }
+.pos-lanes .yards i { background: rgb(255 255 255 / .24); }
+.pos-lanes .yards i:nth-child(2), .pos-lanes .yards i:last-child { height: 3px; background: rgb(255 255 255 / .7); } .pos-lanes .yards i:first-child { height: 3px; background: rgb(255 255 255 / .7); } .pos-lanes .yards i:nth-child(2) { height: 1px; background: rgb(255 255 255 / .24); }
+.edge { position: absolute; left: var(--pad); font-size: 13px; font-weight: 550; font-stretch: 88%; z-index: 4; } .edge.t { bottom: calc(100% + 5px); } .edge.b { top: calc(100% + 5px); } .edge.r { left: auto; right: var(--pad); }
+.pl .under b, .pl .over b { font-size: 32px; font-stretch: 76%; } .pl .under, .pl .over { padding-left: 8px; padding-right: 8px; justify-self: center; left: 14%; right: 14%; }
+.depth { display: grid; grid-template-columns: repeat(4, 1fr); }
+.dp { min-width: 0; padding: 0 5px 0 9px; } .dp:first-child { padding-left: var(--pad); } .dp + .dp { border-left: 1px solid rgb(255 255 255 / .42); }
+.dp h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 19px; font-weight: 800; padding-bottom: 5px; } .dp h3 span { font-size: 15px; font-weight: 700; font-stretch: 88%; }
+.dp li { border-top: 1px solid rgb(255 255 255 / .42); } .dp li button { width: 100%; min-height: 44px; padding: 5px 0; } .dp .fit { font-weight: 550; }
+.dp .st .fit { font-weight: 800; } .dp .st { border-top: 3px solid #fff; }
+.dp li button > span:last-child { font-size: 13px; font-weight: 550; font-stretch: 88%; line-height: 1.15; display: block; white-space: nowrap; }
+.dp .more { font-size: 13px; font-weight: 550; padding: 7px 0; }
+.depth-n { display: flex; gap: 14px; align-items: center; margin-top: 14px; font-size: 14px; font-weight: 550; line-height: 1.32; }
+.picks th { text-align: left; font-size: 15px; font-weight: 700; padding: 9px 8px 9px 0; vertical-align: top; } .picks thead th { font-size: 14px; color: var(--soft); padding: 0 0 4px; }
+.picks td { vertical-align: top; padding: 7px 6px 7px 0; } .picks tbody tr { border-top: 1px solid var(--hair); }
+.picks td span { display: block; font-size: 15px; font-weight: 550; font-stretch: 88%; line-height: 1.15; padding: 4px 0; } .picks .got { background: var(--mark); color: light-dark(#fff, #10131a); font-weight: 700; padding: 5px 8px; margin: 2px 0 2px -8px; width: fit-content; } .picks .gone { font-weight: 550; color: var(--soft); }
+.plan-say { font-size: 18px; font-weight: 700; line-height: 1.26; margin: 14px 0 12px; min-height: 46px; }
+.outlook .sel { fill: var(--mark); } .outlook .selm { fill: var(--deep); } .outlook .oth { fill: var(--soft); } .outlook .othm { fill: var(--soft); } .outlook .lb { font-stretch: 88%; }
+.k-sel { width: 14px; height: 14px; background: var(--mark); } .k-oth { width: 4px; height: 15px; background: var(--soft); }
+.teamv .detail > .band:last-child { padding-bottom: 110px; }
+
+/* ---------- Player ---------- */
+.playr { padding: calc(12px + var(--safe-t)) var(--pad) 18px; min-height: 400px; display: flex; flex-direction: column; }
+.stage > .p-bars { position: absolute; inset: 0; z-index: 0; display: flex; } .p-bars > i { flex: 1; background: var(--l); font-style: normal; font-size: 16px; font-weight: 700; display: flex; align-items: flex-start; gap: 7px; padding: calc(12px + var(--safe-t)) var(--pad); line-height: 22px; }
+.playr h1 { margin-top: 44px; } .p-first { display: block; font-size: 30px; font-weight: 700; line-height: 1; margin-bottom: 3px; }
+.p-line { font-size: 16px; font-weight: 700; margin-top: 10px; }
+.rng { margin-top: auto; padding-top: 34px; } .rng p { font-size: 15px; font-weight: 550; margin-top: 12px; line-height: 1.3; }
+.rng-n { position: relative; height: 34px; } .rng-n b { position: absolute; transform: translateX(-50%); bottom: 4px; font-size: 21px; font-weight: 800; font-stretch: 88%; line-height: 1; } .rng-n .mid { font-size: 38px; font-weight: 800; }
+.rng-t { position: relative; height: 18px; background: rgb(0 0 0 / .32); } .rng-t i { position: absolute; top: 0; bottom: 0; background: #fff; } .rng-t em { position: absolute; top: -5px; bottom: -5px; width: 5px; margin-left: -2.5px; background: var(--l); box-shadow: 0 0 0 2.5px #fff; }
+.rng-d { position: relative; height: 16px; margin-top: 6px; } .rng-d i { position: absolute; top: 3px; width: 11px; height: 11px; border-radius: 50%; margin-left: -5.5px; background: #fff; box-shadow: 0 0 0 2px rgb(0 0 0 / .45); }
+.rng-off { margin-top: auto; font-size: 20px; font-weight: 700; }
+.p-switch { display: flex; background: var(--deep-2); border-bottom: 1px solid var(--hair); } .p-switch button { flex: 1; min-height: 50px; text-align: center; font-weight: 700; font-size: 16px; } .p-switch button[aria-pressed=true] { box-shadow: inset 0 -5px 0 var(--mark); font-weight: 800; }
+.chart .hit { fill: transparent; } .chart .gap { stroke: var(--soft); stroke-width: 2; } .chart .exp { fill: var(--soft); } .chart .pts { fill: var(--mark); stroke: var(--deep); stroke-width: 2; } .wk.on .hit { fill: var(--track); } .wk { outline-offset: 0; cursor: pointer; }
+.k-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--mark); } .k-exp { width: 16px; height: 4px; background: var(--soft); }
+.value .area { fill: var(--mark); opacity: .12; } .value .ln { fill: none; stroke: var(--mark); stroke-width: 2.5; stroke-linejoin: round; } .value .end, .value .pk, .cross circle { fill: var(--mark); stroke: var(--deep); stroke-width: 2; } .cross[hidden] { display: none; } .cross line { stroke: var(--text); stroke-width: 1; }
+.ranks { display: flex; gap: 34px; margin: 8px 0 8px; } .ranks b { display: block; font-size: 42px; font-weight: 800; font-stretch: 76%; line-height: 1; } .ranks span { font-size: 15px; font-weight: 550; }
+.touch { margin: 12px calc(-1 * var(--pad)); } .touch li { display: grid; grid-template-columns: 24px 88px 1fr; align-items: center; gap: 10px; min-height: 48px; padding: 0 var(--pad); font-size: 16px; } .touch li + li { margin-top: 2px; }
+.touch b { font-weight: 800; } .touch .own { background: var(--l); color: #fff; font-weight: 700; } .touch .opp { box-shadow: inset 0 0 0 3px var(--l); font-weight: 700; } .touch li:not(.own):not(.opp) { color: var(--soft); }
+.mind { margin-top: 10px; } .mind li { border-top: 1px solid var(--hair); padding: 11px 0; } .mind b { display: block; font-size: 17px; line-height: 1.25; } .mind span { font-size: 15px; color: var(--soft); }
+.playerv .detail > :last-child { padding-bottom: 110px; } .lineup .detail > :last-child, .tradev .detail > :last-child { padding-bottom: 110px; }
+
+</style>
+<style>
+/* Desktop is a control room, not a wide phone: the stage stays on the left, the working material sits beside it,
+   and the bug has room to show every league in full. */
+@media (min-width: 1000px) {
+  :root { --pad: 26px; --bug-h: 60px; --tabs-h: 44px; }
+  .cell, .cell.on, .desk.home .cell { flex-grow: 1; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: 11px; padding: 0 16px 0 var(--pad); }
+  .cell.on { box-shadow: inset 0 6px 0 #fff; }
+  .cell .mk, .cell.on .mk, .desk.home .cell .mk { width: 27px; height: 27px; grid-row: 1 / 3; }
+  .cell .cell-name, .cell.on .cell-name, .desk.home .cell .cell-name { display: block; font-size: 18px; font-weight: 800; font-stretch: 88%; line-height: 1; align-self: end; }
+  .cell .cell-sub, .cell.on .cell-sub, .desk.home .cell .cell-sub { display: block; grid-column: 2; font-size: 14px; font-weight: 550; font-stretch: 88%; line-height: 1.1; align-self: start; white-space: nowrap; }
+  .cell b, .cell.on b, .desk.home .cell b, .cell.dim b { display: block; font-size: 29px; font-weight: 800; grid-column: 3; grid-row: 1 / 3; }
+  .tabs { display: flex; padding: 0 calc(var(--pad) - 16px); } .tab { font-size: 17px; font-stretch: 88%; padding: 0 16px; } .tab[aria-current]::before { left: 16px; right: 16px; }
+  .tab:hover { background: color-mix(in srgb, var(--desk-text) 14%, transparent); } .onair { display: block; margin-left: auto; align-self: center; padding-right: 16px; font-size: 15px; font-weight: 550; }
+  .cell:hover, .lane:hover { background-image: linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .1)); }
+
+  .l3, [data-view=home] .l3 { left: var(--pad); right: auto; width: 560px; bottom: calc(var(--desk-h) + 22px); min-height: 72px; }
+  .l3-text { padding: 10px 18px; } .l3-text b { font-size: 21px; } .l3-text span { font-size: 16px; }
+  .cap { font-size: 19px; padding: 0 22px; max-width: 220px; } .quiet { font-size: 17px; padding: 0 20px; }
+  .cap:hover { background: #ffe75c; } .quiet:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .toast { left: auto; right: 24px; width: 470px; bottom: calc(var(--desk-h) + 24px); }
+
+  /* Home */
+  .wall { --pt: 286px; --pb: 128px; min-height: 660px; } .wall.off { --pt: 352px; --pb: 170px; }
+  .cold { top: 26px; } .cold p { font-size: 21px; max-width: 60ch; }
+  .under b, .over b { font-size: 60px; } .under small { font-size: 32px; } .topn small { font-size: 21px; } .under span, .over span { font-size: 17px; } .topn { font-size: 34px; }
+  .under .more { font-size: 15px; font-weight: 550; } .light b { font-size: 42px; } .even { font-size: 15px; left: 12px; }
+  .ln.now, .ln.top { height: 7px; margin-bottom: -3.5px; }
+  .watch-head { padding-top: 34px; } .watch-head h2 { font-size: 44px; } .watch-head p { font-size: 18px; }
+  .w-row { display: grid; grid-template-columns: 1fr; padding: 12px 0 14px; } .w-name b { font-size: 25px; } .w-name span { font-size: 17px; } .w-cells { margin-top: 8px; } .w-cells i { height: 34px; line-height: 34px; font-size: 16px; margin: 0 26px; }
+  .w-row:hover { background: rgb(0 0 0 / .18); }
+  .close { grid-template-columns: 1fr 1fr; padding: 34px var(--pad) 130px; column-gap: 60px; font-size: 17px; } .close > .note { grid-column: 1 / -1; } .close-set { grid-template-columns: 1.4fr 1fr; }
+
+  /* Split screens */
+  .split { display: grid; grid-template-columns: var(--stage-w, 620px) minmax(0, 1fr); align-items: start; }
+  .split > .stage { position: sticky; top: 0; height: calc(100dvh - var(--desk-h)); min-height: 660px; overflow: hidden; }
+  .band { padding: 26px 30px 30px; } .band h2 { font-size: 28px; }
+  .detail { min-height: calc(100dvh - var(--desk-h)); background: var(--deep); }
+  .run, .board, .teamv .detail > .band:last-child, .lineup .detail > :last-child, .tradev .detail > :last-child, .playerv .detail > :last-child { padding-bottom: 40px; }
+
+  .nextv { --stage-w: 740px; } .story { padding: 20px var(--pad) 110px; gap: 12px; } .story h1 { margin-top: 10px; } .story-sit { font-size: 23px; } .why li { font-size: 18px; padding: 10px 0; } .unk { font-size: 17px; } .story-top { font-size: 18px; } .who b { font-size: 21px; }
+  .has-dock { padding-right: 176px; } .has-dock .story-top { margin-right: -150px; } .has-dock .rd-bar { margin-right: -176px; } .stage > .dock { width: 150px; top: 84px; bottom: 0; }
+  .run { padding-left: 0; padding-right: 0; } .run > h2, .run > .lead, .rh { padding-left: 30px; padding-right: 30px; } .rr { padding: 11px 30px; min-height: 72px; } .rr.cur { padding-left: 38px; } .rr-t b { font-size: 20px; } .rr-t > span { font-size: 15px; } .rr:hover { filter: brightness(1.12); }
+
+  .lineup { --stage-w: 500px; } .field-stage { padding-bottom: 110px; } .lineup ~ .x, .lineup .detail { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-content: start; }
+  .lineup .detail > .band:first-child { grid-row: 1 / 4; border-right: 1px solid var(--hair); } .lineup .detail > .band { border-top: 0; } .row { grid-template-columns: 62px minmax(0, 1fr) 110px 46px; } .big.now > b { font-size: 124px; } .big.top b { font-size: 76px; } .swaps { left: var(--pad); right: var(--pad); }
+  [data-view=lineup] .l3 { width: 448px; } [data-view=lineup] .cap { max-width: 170px; font-size: 18px; }
+
+  .tradev { --stage-w: 760px; } .trade { padding: 22px 30px 110px; align-content: start; } .corner { column-gap: 32px; font-size: 18px; } .c-who { font-size: 19px; } .c-pick { column-gap: 32px; } .tape td { height: 86px; } .tape td b { font-size: 54px; } .tape th, .t-lab { font-size: 19px; } .t-lab { min-height: 84px; } .tape-n { font-size: 16px; } .tape.mini td { height: 60px; } .tape.mini td b { font-size: 34px; } .tape.mini th { font-size: 18px; }
+  .t-why td { font-size: 17px; } .t-brief { display: block; font-size: 14px; font-weight: 550; margin: -20px 6px 12px; } .t-lab { min-height: 74px; }
+
+  .draftv { --stage-w: 560px; } .draft { padding: 22px var(--pad) 110px; } .air-first { font-size: 36px; margin-top: 34px; } .air-b, .air-say, .ck, .ck-me { font-size: 20px; } .air-top { font-size: 24px; } .air-top b { font-size: 48px; } .y-clock { font-size: 92px; } .y-top b { font-size: 26px; } .y-why li { font-size: 19px; } .ck { margin-top: 26px; } .air-first { margin-top: 26px; } .coming { margin-top: 26px; font-size: 19px; } .coming li { padding: 10px 0; grid-template-columns: minmax(0, 1fr) 90px 100px; } .coming li b { font-size: 22px; } .coming li:first-child b { font-size: 27px; } .coming span { font-size: 17px; }
+  [data-view=draft] .l3 { width: 508px; } .board { columns: 2; column-gap: 34px; } .bd-head { column-span: all; } .tier { margin: 0 0 18px; } .tier h3 { break-after: avoid; } .tier li { break-inside: avoid; } .pr:hover, .row:hover { background: var(--track); } .slim { display: grid; grid-template-columns: 1fr auto; column-gap: 30px; align-items: center; } #ticks { grid-column: 1 / -1; min-width: 0; margin: 0 -30px; } .ticks { margin: 0; padding: 0 30px; } .needs { margin-top: 14px; } .needs li { padding: 7px 14px; font-size: 15px; }
+
+  .teamv { --stage-w: 640px; } .team { padding-top: 16px; overflow-y: auto !important; scrollbar-width: none; } .t-line { font-size: 18px; } .t-nums dt { font-size: 16px; } .t-nums dd { font-size: 34px; } .t-nums { margin: 8px 0 0; } .stage > .pos-lanes { height: 156px; } .depth-n { margin-top: 10px; } .pl .under b, .pl .over b { font-size: 42px; } .dp, .dp:first-child { padding: 0 12px; } .dp:first-child { padding-left: var(--pad); } .dp h3 { font-size: 23px; } .dp li button > span:last-child { font-size: 14px; } .depth-n { padding-bottom: 104px; }
+  [data-view=team] .l3 { width: 588px; }
+
+  .playerv { display: block; } .playerv > .stage { position: relative; height: 452px; min-height: 0; } .playr h1 { margin-top: 50px; } .p-first { font-size: 44px; } .p-line { font-size: 21px; } .p-bars > i { font-size: 20px; } .stage > .rng { position: absolute; right: 26px; bottom: 22px; width: 560px; } .rng p { font-size: 16px; } .rng-n b { font-size: 27px; } .rng-n .mid { font-size: 52px; } .rng-n { height: 48px; }
+  .playerv .detail { min-height: 0; display: grid; grid-template-columns: repeat(12, 1fr); } .p-switch { grid-column: 1 / -1; } .playerv .detail > .band { grid-column: span 4; border-top: 0; padding-bottom: 44px; } .playerv .detail > .band + .band { border-left: 1px solid var(--hair); }
+  [data-view=player] .l3 { position: absolute; top: 354px; bottom: auto; }
 }
 
 </style>
@@ -344,11 +626,18 @@ function fitLine(text, px, size, { min = 62.5, max = 150, cls = '' } = {}) {
   if (st < min) { size *= px / textWidth(text, size, min); st = min; }
   return `<span class="fit ${cls}" style="font-size:${size.toFixed(1)}px;font-stretch:${Math.min(max, st).toFixed(1)}%">${escapeHtml(text)}</span>`;
 }
+/** Small names: the widest of three set widths that fits. Fewer font instances than an exact fit, so it stays fast. */
+function fitSmall(text, px, size) {
+  const st = [100, 88, 76, 66].find((w) => textWidth(text, size, w) <= px) || 62.5, w = textWidth(text, size, st), z = w > px ? size * px / w : size;
+  return `<span class="fit" style="font-size:${z.toFixed(1)}px;font-stretch:${st}%">${escapeHtml(text)}</span>`;
+}
 /** A headline as a block of equal-width lines: same height, each line at its own letter width. */
 function fitBlock(text, px, { sizes = [60, 56, 52, 48, 44, 40, 36, 32, 28], lines = 3, min = 66, max = 138 } = {}) {
   const words = text.split(' ').map((w) => w.replace(/_/g, ' ')); px *= 0.985; let best = null;
   const cuts = (from, left) => { if (left === 1) return [[words.slice(from).join(' ')]]; const out = []; for (let k = from + 1; k <= words.length - left + 1; k++) for (const rest of cuts(k, left - 1)) out.push([words.slice(from, k).join(' '), ...rest]); return out; };
+  let tries = 0;
   for (const size of sizes) {
+    if (best && ++tries > 2) break; // the largest size that works, or one step down when its lines are more even
     for (let n = 1; n <= Math.min(lines, words.length); n++) for (const set of cuts(0, n)) {
       const st = set.map((l) => stretchFor(l, size, px)), lo = Math.min(...st), hi = Math.max(...st);
       if (lo < min || hi > max) continue;
@@ -468,12 +757,14 @@ function lineupStory(id) {
     confidence: doubt || small <= 3 ? 'Medium' : 'High', view: 'lineup',
   };
 }
+/** Is it right to wait for a Questionable player? Compares him, his late cover and the safe early option. */
+const waitWords = (d) => (d.breakEven > 0.95 ? 'no risk in waiting, you will know before his game locks.' : d.cover ? `wait for him, unless you think he is more likely than ${oddsWords(d.breakEven)} to sit.` : `a gamble. Start him only if you are better than ${oddsWords(1 - d.breakEven)} sure he plays.${d.safe ? ` Otherwise keep ${said(d.safe.id)}.` : ''}`);
 function checkStory() {
   const who = RUN.gameday.flatMap((id) => week(LG[id]).doubts.filter((d) => !d.newsOut).map((d) => ({ ...d, league: id })));
   if (!who.length) return null;
   return { id: 'check', league: who[0].league, also: who.slice(1).map((d) => d.league), kind: 'check', title: `Check ${listOf(who.map((d) => said(d.id)))} at 11:55`, short: 'Two names to check',
     sit: 'Inactive lists for the 1:25 games come out then.', minutes: who.length, due: 715, dueText: '11:55 AM', who,
-    why: who.map((d) => (d.cover ? `${shortName(LG[d.league])}: if ${said(d.id)} is out, start ${said(d.cover.id)}. He plays in the same window.` : `${shortName(LG[d.league])}: if ${said(d.id)} is out, nobody on your bench plays late enough to replace him.`)),
+    why: who.map((d) => `${said(d.id)}: ${waitWords(d)}`),
     unknown: 'Whether either one plays. A Questionable tag says little on its own.', confidence: 'High', view: 'lineup' };
 }
 const T = FFCC.trade, giveP = T.give[0].id, getP = T.get[0].id, PICK = T.give[1];
@@ -482,8 +773,16 @@ function tradeStory(season) {
   return { id: 'trade', league: T.league, kind: 'trade', title: `Ask ${T.partner.manager} about ${full(getP)}`, short: `Offer ${T.partner.manager} a trade`, sit: `Offer ${full(giveP)} and your ${PICK.pick}.`, minutes: 5,
     due: season === 'gameday' ? 9 * 1440 : 1440, dueText: season === 'gameday' ? 'Deadline in 9 days' : 'Before the rookie draft', why: [`Your running backs rank ${g.depth.RB.rank} of ${g.of}. Your receivers rank ${g.depth.WR.rank} of ${g.of}.`, `${T.partner.manager} gains about ${T.them.points.delta} points a week now, so there is a reason to say yes.`], unknown: T.unknown[0], confidence: T.confidence, view: 'trade' };
 }
-function draftStory() {
-  return { id: 'draft', league: FFCC.draft.league, kind: 'draft', title: 'You pick next, at 1.09', short: 'Make your first-round pick', sit: 'Your running backs are thin and a Tier 2 back is still there.', minutes: 2, due: 0, dueText: 'Now', why: ['Running back is thin and tight end is weak on your roster.', 'The best back is very unlikely to last until your next pick at 2.09.'], unknown: 'Rookies vary widely. About half the picks in this range never become starters.', confidence: 'Medium', view: 'draft' };
+/** What passing on a back costs: how many good ones are left, and how many should reach the turn after next. */
+function backsLeft() {
+  const n = nextMine(pickNo() - 1), after = n && nextMine(n.pick), good = pool().filter((p) => p.pos === 'RB' && p.tier <= 4); if (!after || !good.length) return '';
+  const e = sum(good, (p) => lasts(p, pickNo(), after.pick));
+  return `${Cap(words[good.length])} good running back${good.length > 1 ? 's are' : ' is'} left. Expect ${e < 0.75 ? 'almost none' : `about ${words[Math.round(e)]}`} to last until ${after.label}.`;
+}
+function draftStory() { // live: DR is the draft room in views.js
+  const o = onClock(), n = nextMine(pickNo() - 1), away = n ? n.pick - pickNo() : 0;
+  const title = !o ? 'The Harbor draft is over' : isMine() ? `You are on the clock at ${o.label}` : !n ? 'You have no picks left' : away === 1 ? `You pick next, at ${n.label}` : `You pick in ${away}, at ${n.label}`;
+  return { id: 'draft', league: FFCC.draft.league, kind: 'draft', title, short: 'Make your rookie pick', sit: 'Running back is thin and tight end is weak on your roster.', minutes: 2, due: 0, dueText: 'Now', why: [backsLeft(), runNote()].filter(Boolean), unknown: 'Rookies vary widely. About half the picks in this range never become starters.', confidence: 'Medium', view: 'draft' };
 }
 function planStory() {
   const l = LG[FFCC.outlook.league], S = l.matchup.best.starters.map((s) => PL[s.id].age).filter(Boolean);
@@ -492,7 +791,7 @@ function planStory() {
 }
 const STORIES = {
   gameday: [...RUN.gameday.filter((id) => week(LG[id]).legal.length).map(lineupStory), checkStory(), tradeStory('gameday')].filter(Boolean),
-  offseason: [draftStory(), tradeStory('offseason'), planStory()],
+  get offseason() { return [draftStory(), tradeStory('offseason'), planStory()]; },
 };
 
 /* Players who matter in more than one of your games, given the lineups as they stand. */
@@ -540,6 +839,12 @@ function advise(pool, pick) {
   return [...pool].sort((a, b) => u(b) - u(a)).slice(0, 10).map((p) => ({ p, score: u(p) + later(p.id), last: next ? lasts(p, pick + 1, next.pick) : 0 })).sort((a, b) => b.score - a.score);
 }
 
+/** Before our turn there is no single answer, only a list: the best players with at least a one in ten chance to reach us. */
+function wishList(pool, now, n = 3) {
+  const next = nextMine(now - 1); if (!next) return [];
+  return pool.map((p) => ({ p, c: lasts(p, now, next.pick) })).filter((x) => x.c >= 0.1).sort((a, b) => b.p.value * NEED[D.needs[b.p.pos]] - a.p.value * NEED[D.needs[a.p.pos]]).slice(0, n);
+}
+
 /* Player pages. The sample headlines contradict the sample games, so the read is computed. */
 const INTEL = Object.fromEntries(FFCC.intel.map((i) => [i.id, i]));
 function usageRead(i) {
@@ -558,13 +863,13 @@ const MARK = {
   granite: '<path d="M12 1.6 21.4 7 12 12.4 2.6 7Z"/><path d="M2.2 9.3 11 14.4v8.2L2.2 17.5Z" opacity=".8"/><path d="M21.8 9.3 13 14.4v8.2l8.8-5.1Z" opacity=".55"/>',
   harbor: '<path d="M1.5 9.2c3.5 0 3.5-3.4 7-3.4s3.5 3.4 7 3.4 3.5-3.4 7-3.4v3.9c-3.5 0-3.5 3.4-7 3.4s-3.5-3.4-7-3.4-3.5 3.4-7 3.4Z"/><path d="M1.5 17.2c3.5 0 3.5-3.4 7-3.4s3.5 3.4 7 3.4 3.5-3.4 7-3.4v3.9c-3.5 0-3.5 3.4-7 3.4s-3.5-3.4-7-3.4-3.5 3.4-7 3.4Z"/>',
   summit: '<path d="M9.6 3 14 11.2l-2.1 2.4-2.3-2.4-2.4 2.6-1.7-1.9Z"/><path d="m4.6 14 2.5 2.7 2.5-2.7 2.4 2.6 2.9-3.4 1.9-3.3L22.8 21H.8Z"/>',
-  lantern: '<path d="M8 1.5h8v3H8zM8 19.5h8v3H8z"/><path d="M7.6 6C4 7.2 2 9.3 2 12s2 4.8 5.6 6C6.3 16.3 5.7 14.3 5.7 12s.6-4.3 1.9-6ZM16.4 6c1.3 1.7 1.9 3.7 1.9 6s-.6 4.3-1.9 6c3.6-1.2 5.6-3.3 5.6-6s-2-4.8-5.6-6ZM12 5.700c-2.6 0-4 2.9-4 6.300s1.4 6.3 4 6.3 4-2.9 4-6.3-1.4-6.3-4-6.300Z"/>',
-  copper: '<path fill-rule="evenodd" d="M12 1.500A10.5 10.5 0 1 0 21.9 15.500l-4.2-1.400A6.1 6.1 0 1 1 17.7 9.900l4.2-1.400A10.5 10.5 0 0 0 12 1.500Z"/><circle cx="12" cy="12" r="2.9"/>',
+  lantern: '<path d="M8 1.5h8v3H8zM8 19.5h8v3H8z"/><path d="M7.6 6C4 7.2 2 9.3 2 12s2 4.8 5.6 6C6.3 16.3 5.7 14.3 5.7 12s.6-4.3 1.9-6ZM16.4 6c1.3 1.7 1.9 3.7 1.9 6s-.6 4.3-1.9 6c3.6-1.2 5.6-3.3 5.6-6s-2-4.8-5.6-6ZM12 5.7c-2.6 0-4 2.9-4 6.3s1.4 6.3 4 6.3 4-2.9 4-6.3-1.4-6.3-4-6.3Z"/>',
+  copper: '<path fill-rule="evenodd" d="M12 1.5A10.5 10.5 0 1 0 21.9 15.5l-4.2-1.4A6.1 6.1 0 1 1 17.7 9.9l4.2-1.4A10.5 10.5 0 0 0 12 1.5Z"/><circle cx="12" cy="12" r="2.9"/>',
 };
 const mark = (c, cls = 'mk') => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${MARK[c]}</svg>`;
 const ICON = {
-  pause: '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>', play: '<path d="M6 3.500v17L20.5 12Z"/>', skip: '<path d="M4 4v16l9-8Zm9 0v16l9-8Z"/>',
-  check: '<path d="M9.6 18.7 3 12.200l2.6-2.6 4 3.9 8.9-8.9 2.6 2.600Z"/>', lock: '<path fill-rule="evenodd" d="M7 10V7.500a5 5 0 0 1 10 0V10h2v11H5V10Zm2.5 0h5V7.500a2.5 2.5 0 0 0-5 0Z"/>',
+  pause: '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>', play: '<path d="M6 3.5v17L20.5 12Z"/>', skip: '<path d="M4 4v16l9-8Zm9 0v16l9-8Z"/>',
+  check: '<path d="M9.6 18.7 3 12.2l2.6-2.6 4 3.9 8.9-8.9 2.6 2.6Z"/>', lock: '<path fill-rule="evenodd" d="M7 10V7.500a5 5 0 0 1 10 0V10h2v11H5V10Zm2.5 0h5V7.500a2.5 2.5 0 0 0-5 0Z"/>',
 };
 const icon = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICON[n]}</svg>`;
 
@@ -620,14 +925,16 @@ function valueChart(i, W = 340, H = 150) {
     <g class="cross" hidden><line y1="${t - 8}" y2="${H - b}"/><circle r="5"/></g></svg>`;
 }
 /** Three plans over three years. The chosen plan is solid; the others stay as thin ranges so the overlap is visible. */
+const whole = (v) => (v > 0 && v < 0.5 ? '0' : String(Math.round(v)));
 function outlookChart(o, chosen, W = 340, H = 210) {
-  const max = 12, l = 30, b = 24, t = 10, ih = H - t - b, iw = W - l, y = (v) => t + ih * (1 - v / max), gw = iw / o.years.length;
+  const max = 13, l = 30, b = 24, t = 10, ih = H - t - b, iw = W - l, y = (v) => t + ih * (1 - v / max), gw = iw / o.years.length;
   return `<svg class="chart outlook" viewBox="0 0 ${W} ${H}" role="img" aria-label="Title chance by year. ${o.plans.map((p) => `${p.name}: ${o.years.map((yr, k) => `${yr} ${p.low[k]} to ${p.high[k]} percent`).join(', ')}`).join('. ')}.">
     ${[0, 4, 8, 12].map((v) => `<line class="gr" x1="${l}" x2="${W}" y1="${xy(y(v))}" y2="${xy(y(v))}"/><text class="ax" x="${l - 6}" y="${xy(y(v) + 4.5)}" text-anchor="end">${v}%</text>`).join('')}
     ${o.years.map((yr, k) => { const cx = l + gw * k + gw / 2; const rest = o.plans.map((p, j) => [p, j]).filter(([, j]) => j !== chosen);
       const c = o.plans[chosen];
       return `${rest.map(([p], q) => { const x = cx + (q ? 30 : -30); return `<rect class="oth" x="${xy(x - 2)}" y="${xy(y(p.high[k]))}" width="4" height="${xy(y(p.low[k]) - y(p.high[k]))}"/><rect class="othm" x="${xy(x - 6)}" y="${xy(y(p.title[k]) - 1.5)}" width="12" height="3"/>`; }).join('')}
         <rect class="sel" x="${xy(cx - 11)}" y="${xy(y(c.high[k]))}" width="22" height="${xy(Math.max(3, y(c.low[k]) - y(c.high[k])))}"/><rect class="selm" x="${xy(cx - 11)}" y="${xy(y(c.title[k]) - 1.5)}" width="22" height="3"/>
+        <text class="lb" x="${xy(cx)}" y="${xy(y(c.high[k]) - 6)}" text-anchor="middle">${whole(c.low[k])} to ${whole(c.high[k])}%</text>
         <text class="ax" x="${xy(cx)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; }).join('')}
   </svg>`;
 }
@@ -637,6 +944,9 @@ function outlookChart(o, chosen, W = 340, H = 210) {
 /* Seven screens. Each returns { html, l3, league } and draws nothing itself. */
 const vw = () => document.documentElement.clientWidth, wide = () => vw() >= 1000;
 const PAD = 14;
+/* Width available to fitted type: the phone minus its padding, or the desktop stage of that screen minus its own. */
+const STAGE = { next: 538, lineup: 448, trade: 700, draft: 508, team: 588, player: 1228 };
+const fitW = (view) => (wide() ? STAGE[view] : vw() - 2 * PAD);
 const col = (id) => COLOR[id];
 const flagSvg = '<i class="flag"></i>';
 const l3 = ({ b, s = '', cap, act, data = '', quiet, qact, qdata = '' }) => `<div class="l3 in"><div class="l3-text"><b>${b}</b>${s ? `<span>${s}</span>` : ''}</div>${quiet ? `<button class="quiet" data-act="${qact}" ${qdata}>${quiet}</button>` : ''}${cap ? `<button class="cap" data-act="${act}" ${data}>${cap}</button>` : ''}</div>`;
@@ -650,28 +960,30 @@ function gridLines(labels = true) {
 function homeGameday() {
   const ids = RUN.gameday, st = ids.map((id) => lineupState(LG[id])), ahead = st.filter((w) => w.win >= 50).length, open = st.filter((w) => w.open).length, W = wide() ? Math.min(760, vw() * 0.56) : vw() - 2 * PAD;
   const title = ahead === 5 ? 'Ahead in all five' : ahead === 0 ? 'Behind in all five' : `Ahead in ${words[ahead]}, chasing ${words[5 - ahead]}`;
-  const evenAt = ids.map((id, i) => [Math.abs(st[i].win - 50), i]).sort((a, b) => b[0] - a[0])[0][1];
+  // "Even" goes on the 50 line in the first bar whose own numbers leave that spot free.
+  const small = innerHeight <= 720 || vw() <= 380, plotH = Math.max(540, innerHeight - 96) - (small ? 268 : 310), pc = (px) => 100 * px / plotH;
+  const evenAt = ids.findIndex((id, i) => st[i].win - pc(st[i].open ? 82 : 98) > 50 + pc(20) || (st[i].open ? st[i].target + pc(30) : st[i].win + pc(4)) < 50);
   const lanes = ids.map((id, i) => {
     const l = LG[id], w = st[i], m = l.matchup, y = w.win, z = w.target;
     return `<li data-l="${col(id)}"><button class="lane" data-act="open" data-id="${id}" aria-label="${l.name} against ${m.opponent}. ${Math.round(y)} percent to win${w.open ? `, ${Math.round(z)} percent with ${plural(w.w.legal.length, 'swap')}` : ', lineup planned'}. Open lineup.">
       <span class="plot">
         ${i === evenAt ? '<span class="even">Even</span>' : ''}
-        ${w.open ? `<i class="gz" style="bottom:${y}%;height:${z - y}%"></i><i class="ln top" style="bottom:${z}%"></i><b class="topn" style="bottom:${z}%">${Math.round(z)}</b>` : ''}
+        ${w.open ? `<i class="gz" style="bottom:${y}%;height:${z - y}%"></i><i class="ln top" style="bottom:${z}%"></i><b class="topn" style="bottom:${z}%">${Math.round(z)}<small>%</small></b>` : ''}
         <i class="ln now" style="bottom:${y}%"></i>
-        <span class="under patch" style="top:${100 - y}%"><b>${Math.round(y)}<small>%</small></b><span>v ${m.manager}</span>${wide() ? `<span class="more">${m.opponent}, ${m.record}</span><span class="more">${Math.round(w.total)} to ${Math.round(m.oppProj)} projected</span><span class="more">${w.open ? h(w.w.legal.map((c) => `Start ${tag(c.start)}`).join(', ')) : 'Lineup planned'}</span>` : w.open ? '' : '<span>Planned</span>'}</span>
+        <span class="under patch" style="top:${100 - y}%"><b>${Math.round(y)}<small>%</small></b><span>to beat ${m.manager}</span>${wide() ? `<span class="more">${m.opponent}, ${m.record}</span><span class="more">${Math.round(w.total)} to ${Math.round(m.oppProj)} projected</span><span class="more">${w.open ? h(w.w.legal.map((c) => `Start ${tag(c.start)}`).join(', ')) : 'Lineup planned'}</span>` : w.open ? '' : '<span>Planned</span>'}</span>
       </span></button></li>`;
   }).join('');
   const first = STORIES.gameday.find((s) => s.kind === 'lineup' && lineupState(LG[s.league]).open);
   const rest = STORIES.gameday.find((s) => s.kind !== 'lineup' && !S.done[s.id]);
   const strap = first ? l3({ b: `${shortName(LG[first.league])} first`, s: `${Cap(plural(week(LG[first.league]).legal.length, 'swap'))}: ${Math.round(first.from)}% to ${Math.round(first.to)}%`, cap: 'See the swaps', act: 'open', data: `data-id="${first.league}"` })
-    : l3({ b: 'All five lineups are planned', s: rest ? `Next up: ${rest.short.toLowerCase()}` : 'Nothing else needs you today', cap: rest ? 'Open next' : '', act: 'go', data: 'data-to="next"' });
+    : l3({ b: 'All five lineups are planned', s: rest ? `Next up: ${rest.short[0].toLowerCase()}${rest.short.slice(1)}` : 'Nothing else needs you today', cap: rest ? 'Open next' : '', act: 'go', data: 'data-to="next"' });
   return { l3: strap, html: `<section class="wall"><ol class="lanes">${lanes}</ol>${gridLines()}<div class="turf"></div>
     <header class="cold"><h1 aria-label="${title}">${fitBlock(title, W, { sizes: wide() ? [104, 96, 88, 80] : [66, 62, 58, 54, 50, 46], lines: 2, min: 70 })}</h1>
-      <p>${open ? `<b>${MINUTES_TO_LOCK} minutes</b> until the first lineups lock. ${open === 5 ? 'All five can be better.' : `${Cap(words[open])} can still be better.`}` : `<b>${MINUTES_TO_LOCK} minutes</b> until the first lineups lock, and nothing left to change.`}</p></header></section>${watchHtml('gameday')}${closing()}` };
+      <p>It is 9:12 on Sunday. <b>${MINUTES_TO_LOCK} minutes</b> until lineups lock. ${open === 5 ? 'All five can be better.' : open ? `${Cap(words[open])} can still be better.` : 'Nothing left to change.'}</p></header></section>${watchHtml('gameday')}${closing()}` };
 }
 const rankY = (r, n) => 100 * (n - r) / (n - 1);
 function homeOffseason() {
-  const ids = RUN.offseason, W = wide() ? Math.min(760, vw() * 0.56) : vw() - 2 * PAD, title = 'Harbor is drafting. You pick next';
+  const ids = RUN.offseason, W = wide() ? Math.min(760, vw() * 0.56) : vw() - 2 * PAD, n = nextMine(pickNo() - 1), away = n ? n.pick - pickNo() : 0, title = isMine() ? 'You are on the clock in Harbor' : !n ? 'Quiet until August' : away === 1 ? 'Harbor is drafting. You pick next' : `Harbor is drafting. You pick in ${away}`;
   const lanes = ids.map((id) => {
     const l = LG[id], dyn = l.type === 'dynasty', a = rankY(l.strengthRank, l.of), b = rankY(l.valueRank, l.of), up = a >= b;
     if (!dyn) return `<li data-l="${col(id)}"><button class="lane rest" data-act="open" data-id="${id}" aria-label="${l.name}. Redraft league, no roster until the August draft. Open team."><span class="plot"><span class="under" style="top:42%"><span>No roster until August</span></span></span></button></li>`;
@@ -680,10 +992,10 @@ function homeOffseason() {
       <i class="ln val" style="bottom:${b}%"></i><span class="${up ? 'under' : 'over'} patch light" style="${up ? `top:${100 - b}%` : `bottom:${b}%`}"><b>${nth(l.valueRank)}</b><span>value</span></span>
     </span></button></li>`;
   }).join('');
-  return { l3: l3({ b: 'Harbor, pick 1.09', s: 'A Tier 2 back is still on the board', cap: 'Open the draft', act: 'go', data: 'data-to="draft"' }),
+  return { l3: n || isMine() ? l3({ b: `Harbor, pick ${isMine() ? onClock().label : n.label}`, s: isMine() ? `We would take ${adviceNow().p.name}` : `First choice: ${wishList(pool(), pickNo())[0].p.name}`, cap: 'Open the draft', act: 'go', data: 'data-to="draft"' }) : l3({ b: 'Your draft is done', s: 'Two items left in the offseason list', cap: 'Open next', act: 'go', data: 'data-to="next"' }),
     html: `<section class="wall off"><ol class="lanes">${lanes}</ol><div class="grid ranks" aria-hidden="true">${[0, 25, 50, 75, 100].map((v) => `<i style="bottom:${v}%"></i>`).join('')}</div><div class="turf"></div>
     <header class="cold"><h1 aria-label="${title}">${fitBlock(title, W, { sizes: wide() ? [104, 96, 88, 80] : [58, 54, 50, 46, 42], lines: 2, min: 66 })}</h1>
-      <p>Where your dynasty rosters stand: solid line is strength now, dashed is what the roster is worth. Top is first in the league.</p></header></section>${watchHtml('offseason')}${closing()}` };
+      <p>Where each roster stands in its league. Solid line: strength now. Dashed: what the market says it is worth.</p></header></section>${watchHtml('offseason')}${closing()}` };
 }
 function watchHtml(when) {
   const ids = RUN[when], day = when === 'gameday';
@@ -696,7 +1008,7 @@ function watchHtml(when) {
 function closing() {
   const seg = (name, act, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([v, t]) => `<button data-act="${act}" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join('')}</div>`;
   return `<section class="close"><p><b>How the calls are doing.</b> You followed ${FFCC.records.followed} of ${FFCC.records.decided}. ${FFCC.records.note.replace(/^Of 29 followed calls, /, 'Of those, ')}</p>
-    <div class="close-set"><div><span class="close-l">Sample moment</span>${seg('Sample moment', 'moment', [['gameday', 'Sunday in November'], ['offseason', 'Draft night in May']], S.moment)}</div>
+    <div class="close-set"><div><span class="close-l">Sample moment: ${FFCC.now[S.moment]}</span>${seg('Sample moment', 'moment', [['gameday', 'Sunday in November'], ['offseason', 'Draft night in May']], S.moment)}</div>
     <div><span class="close-l">Look</span>${seg('Look', 'theme', [['auto', 'Auto'], ['light', 'Day'], ['dark', 'Night']], S.theme)}</div></div>
     <p class="note">${FFCC.notice} This prototype never contacts Sleeper.</p></section>`;
 }
@@ -704,18 +1016,23 @@ function closing() {
 /* ---------- Lineup: the bar opened into a full field ---------- */
 const rowName = (s, extra = '') => `<span class="r-name"><b>${h(tag(s.id))}</b><span>${PL[s.id].pos}, ${PL[s.id].team}${s.opp ? ` v ${s.opp}` : ''}${extra}</span></span>`;
 function viewLineup() {
-  const l = LG[S.league], m = l.matchup, w = lineupState(l), base = w.w, W = wide() ? 440 : vw() - 2 * PAD, y = w.win, z = w.target, low = y < 50, n = base.all.length;
-  const swaps = base.all.map((c) => { const on = !w.off.includes(c.start), a = base.R[c.start], b = base.R[c.sit]; return `<li class="swap ${on ? '' : 'off'}"><span class="sw-pts"><b>${signed(c.points)}</b><span>points</span></span><span class="sw-who"><span class="in">${h(tag(c.start))}<i>${a.proj.toFixed(1)}</i></span><span class="out"><span>for ${h(tag(c.sit))}</span><i>${b.proj.toFixed(1)}</i></span></span>${w.applied ? '' : `<button class="sw-tog" data-act="swap" data-id="${c.start}" aria-pressed="${on}" aria-label="Include ${h(full(c.start))} for ${h(full(c.sit))}">${on ? icon('check', 20) : ''}</button>`}</li>`; }).join('');
+  const l = LG[S.league], m = l.matchup, w = lineupState(l), base = w.w, W = fitW('lineup'), y = w.win, z = w.target, low = y < 50, n = base.all.length;
+  // Room is tight on a small phone, so the end zones give way first. The label for the 50 line takes the first free spot.
+  const small = innerHeight <= 720 && !wide(), ez = small ? 34 : 46, fh = Math.max(300, innerHeight - (wide() ? 370 : small ? 300 : 332)), pc = (px) => 100 * px / fh;
+  const busy = [['l', y - pc(small ? 82 : wide() ? 160 : 124), y], ...(w.open ? [['r', z, z + pc(small ? 66 : 92)]] : []), ['', y - pc(5), z + pc(5)], n ? (low ? ['', 100 - pc(n * 62 + 16), 100] : ['', 0, pc(n * 62 + 16)]) : ['', 0, 0]];
+  const free = (side, a, b) => !busy.some(([s0, lo, hi]) => (!s0 || s0 === side) && a < hi && b > lo);
+  const spot = [['r', 'up', 50, 50 + pc(20)], ['r', 'dn', 50 - pc(20), 50], ['l', 'up', 50, 50 + pc(20)], ['l', 'dn', 50 - pc(20), 50]].find(([d, , a, b]) => free(d, a, b));
+  const swaps = base.all.map((c) => { const on = !w.off.includes(c.start), a = base.R[c.start], b = base.R[c.sit]; return `<li class="swap ${on ? '' : 'off'}"><span class="sw-pts"><b>${signed(c.points)}</b><span>points</span></span><span class="sw-who"><span class="in"><span>${h(tag(c.start))}${a.status === 'Questionable' ? '<abbr title="Questionable" aria-label="Questionable">Q</abbr>' : ''}</span><i>${a.proj.toFixed(1)}</i></span><span class="out"><span>for ${h(tag(c.sit))}</span><i>${b.proj.toFixed(1)}</i></span></span>${w.applied ? '' : `<button class="sw-tog" data-act="swap" data-id="${c.start}" aria-pressed="${on}" aria-label="Include ${h(full(c.start))} for ${h(full(c.sit))}">${on ? icon('check', 20) : ''}</button>`}</li>`; }).join('');
   const stage = `<section class="stage field-stage" data-l="${col(l.id)}" data-pen-host><div class="turf"></div>
-    <header class="ez"><h1 class="sr">${l.name} against ${m.opponent}</h1><div aria-hidden="true">${fitLine(m.opponent, W, 46, { max: 150 })}</div><p class="ez-row"><span>${m.manager}, ${m.record}</span><span><b>${m.oppProj.toFixed(0)}</b> projected</span></p></header>
+    <header class="ez"><h1 class="sr">${l.name} against ${m.opponent}</h1><div aria-hidden="true">${fitLine(m.opponent, W, ez)}</div><p class="ez-row"><span>${m.manager}, ${m.record}</span><span><b>${m.oppProj.toFixed(0)}</b> projected</span></p></header>
     <div class="field ${low ? 'low' : ''}" style="--now:${y.toFixed(1)};--top:${z.toFixed(1)}">
-      <div class="yards" aria-hidden="true">${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((v) => `<i class="${v === 50 ? 'mid' : v % 100 ? '' : 'goal'}" style="bottom:${v}%"></i>`).join('')}<u></u><u></u></div><span class="even" aria-hidden="true">Even game</span>
+      <div class="yards" aria-hidden="true">${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((v) => `<i class="${v === 50 ? 'mid' : v % 100 ? '' : 'goal'}" style="bottom:${v}%"></i>`).join('')}<u></u><u></u></div>${spot ? `<span class="even ${spot[0]} ${spot[1]}" aria-hidden="true">Even game</span>` : ''}
       ${w.open ? '<i class="gz"></i><i class="ln top" id="ln-top"></i>' : ''}<i class="ln now"></i>
       ${w.open ? `<p class="big top patch"><b>${Math.round(z)}<small>%</small></b><span>with ${n === 1 ? 'the swap' : w.w.legal.length === n ? (n === 2 ? 'both swaps' : 'all swaps') : 'one swap'}</span></p>` : ''}
       <p class="big now patch"><b><span id="win-n">${Math.round(y)}</span><small>%</small></b><span>${w.applied ? 'to win, as planned' : 'to win as set'}</span></p>
       ${n ? `<ul class="swaps" aria-label="Suggested swaps" ${w.open ? `data-pen="arrow" data-pen-to="#ln-top" data-pen-at="0.6" data-pen-from="${low ? 'bottom' : 'top'}"` : ''}>${swaps}</ul>` : ''}
     </div>
-    <footer class="ez me"><div aria-hidden="true">${fitLine(ME, W, 46, { max: 150 })}</div><p class="ez-row"><span>You, ${l.record}, ${nth(l.place)} of ${l.of}</span><span><b>${w.total.toFixed(0)}</b> projected</span></p></footer></section>`;
+    <footer class="ez me"><div aria-hidden="true">${fitLine(ME, W, ez)}</div><p class="ez-row"><span>You, ${l.record}, ${nth(l.place)} of ${l.of}</span><span><b>${w.total.toFixed(0)}</b> projected</span></p></footer></section>`;
   return { league: l.id, l3: lineupStrap(l, w), html: `<div class="split lineup">${stage}<div class="detail">${lineupDetail(l, w)}</div></div>` };
 }
 function lineupStrap(l, w) {
@@ -738,88 +1055,408 @@ function lineupDetail(l, w) {
       <p class="note">Thursday scores are not in this sample, so projections stand in for them. Nothing here knows about weather or a late role change.</p></div>`;
 }
 function doubtHtml(d) {
-  const who = full(d.id), cover = d.cover, safe = d.safe;
-  const early = d.tooEarly[0];
+  const who = full(d.id), cover = d.cover, early = d.tooEarly[0];
   const steps = d.order === 1 ? [[d.news, d.newsOut ? 'Inactive list is out. Check his name.' : 'His status is public.', true], ['10:00 AM', cover ? `Out? Start ${tag(cover.id)}, ${cover.proj}.` : 'Kickoff. No cover on your bench.', false]]
     : [['10:00 AM', early ? `Last chance to play it safe with ${tag(early.id)}, ${early.proj}.` : 'Early games lock.', false], [d.news, 'His status is public.', true], [WINDOWS[d.order].time, cover ? `Out? ${tag(cover.id)}, ${cover.proj}, can still go in.` : 'Out? Nobody on your bench plays this late.', false]];
-  const verdictText = d.breakEven > 0.95 ? `No risk in waiting: you will know before his game locks.` : cover ? `Wait for him, unless you think he is more likely than ${oddsWords(d.breakEven)} to sit.` : `Only start him if you are better than ${oddsWords(1 - d.breakEven)} sure he plays. ${safe ? `Otherwise keep ${tag(safe.id)}.` : ''}`;
-  return `<article class="doubt"><h3>${h(who)}, Questionable</h3><ol class="steps">${steps.map(([t, x, k]) => `<li class="${k ? 'key' : ''}"><b>${t}</b><span>${x}</span></li>`).join('')}</ol><p class="doubt-v">${verdictText}</p></article>`;
+  return `<article class="doubt"><h3>${h(who)}, Questionable</h3><ol class="steps">${steps.map(([t, x, k]) => `<li class="${k ? 'key' : ''}"><b>${t}</b><span>${x}</span></li>`).join('')}</ol><p class="doubt-v">${Cap(waitWords(d))}</p></article>`;
+}
+
+/* ---------- Next: the running order, one story on the screen at a time ---------- */
+const queue = () => STORIES[S.moment];
+const openStories = () => queue().filter((s) => !isDone(s));
+function currentStory() { const q = queue(), a = q.find((s) => s.id === S.story); return a || openStories()[0] || q[0]; }
+const clockText = (min) => { const t = NOW + min, hh = Math.floor(t / 60); return `${((hh + 11) % 12) + 1}:${String(t % 60).padStart(2, '0')}`; };
+function rundownBar(cur) {
+  return `<div class="rd-bar" aria-hidden="true">${queue().map((s) => `<i data-l="${col(s.league)}" class="${s.id === cur.id ? 'cur' : ''} ${isDone(s) ? 'done' : ''}" style="flex-grow:${s.minutes + 1.5}"></i>`).join('')}</div>`;
+}
+/** The league's own bar, docked at the edge, with the same two lines it had on Home. */
+function dockedLane(s) {
+  const w = lineupState(LG[s.league]), y = w.win, z = w.target;
+  return `<div class="dock" aria-hidden="true"><div class="grid">${[10, 20, 30, 40, 50, 60, 70, 80, 90].map((v) => `<i class="${v === 50 ? 'mid' : ''}" style="bottom:${v}%"></i>`).join('')}</div>${w.open ? `<i class="gz" style="bottom:${y}%;height:${z - y}%"></i><i class="ln top" style="bottom:${z}%"></i><b class="topn" style="bottom:${z}%">${Math.round(z)}<small>%</small></b>` : ''}<i class="ln now" style="bottom:${y}%"></i><span class="under patch" style="top:${100 - y}%"><b>${Math.round(y)}<small>%</small></b><span>to win</span></span></div>`;
+}
+function storyGraphic(s) {
+  if (s.kind === 'check') return `<ul class="chk">${s.who.map((d) => `<li data-l="${col(d.league)}">${mark(col(d.league), 'mk-l')}<div><b>${h(full(d.id))}</b><span>${d.cover ? `If he is out: ${h(full(d.cover.id))}, ${d.cover.proj}` : 'If he is out: no cover on your bench'}</span></div></li>`).join('')}</ul>`;
+  if (s.kind === 'trade') return tapeHtml('target', true);
+  if (s.kind === 'draft') { const m = isMine(), a = m ? { p: adviceNow().p } : wishList(pool(), pickNo())[0]; if (!a) return ''; return `<div class="nx-pick"><span>${m ? 'We would take' : `First choice at ${nextMine(pickNo() - 1).label}`}</span>${fitLine(a.p.name.split(' ')[1], fitW('next') + (wide() ? 150 : 0), wide() ? 96 : 60)}<p>${a.p.name.split(' ')[0]}, ${POS_WORD[a.p.pos]}, Tier ${a.p.tier}.${m ? '' : ` ${Cap(chanceWords(a.c))} to still be there.`}</p></div>`; }
+  if (s.kind === 'plan') return `<div class="nx-plan">${FFCC.outlook.plans.map((p) => `<div><b>${p.name}</b><span class="nx-r"><i style="left:${p.low[2] / 0.13}%;width:${(p.high[2] - p.low[2]) / 0.13}%"></i><em style="left:${p.title[2] / 0.13}%"></em></span><span>${whole(p.low[2])} to ${whole(p.high[2])}%</span></div>`).join('')}<p>Title chance in ${FFCC.outlook.years[2]}, low to high.</p></div>`;
+  return '';
+}
+function viewNext() {
+  const s = currentStory(), q = queue(), n = q.indexOf(s), done = isDone(s), lane = s.kind === 'lineup', W = fitW('next') - (lane && !wide() ? 86 : 0) + (lane || !wide() ? 0 : 150), late = s.dueText.includes('AM') && s.due === 600;
+  const cap = { lineup: ['Use this lineup', 'use'], check: ['Remind me at 11:55', 'remind'], trade: ['Open the trade', 'go', 'data-to="trade"'], draft: ['Open the draft', 'go', 'data-to="draft"'], plan: ['Compare the plans', 'plan-go'] }[s.kind];
+  const strap = done ? l3({ b: s.kind === 'lineup' ? `${shortName(LG[s.league])} planned at ${Math.round(lineupState(LG[s.league]).win)}%` : 'Taken care of', s: openStories().length ? `${Cap(plural(openStories().length, 'item'))} still open` : 'That was the last one', cap: openStories().length ? 'Next one' : '', act: 'skip', quiet: 'Undo', qact: 'story-undo', qdata: `data-id="${s.id}"` })
+    : `<div class="l3 in two"><button class="quiet" data-act="skip">Skip for now</button><button class="cap grow" data-act="${cap[1]}" data-id="${s.league}" ${cap[2] || ''}>${cap[0]}</button></div>`;
+  const stage = `<section class="stage story ${lane ? 'has-dock' : ''}" data-l="${col(s.league)}"><div class="turf"></div>${rundownBar(s)}
+    <div class="story-top"><span class="who">${mark(col(s.league), 'mk-l')}<b>${s.also ? listOf([s.league, ...s.also].map((x) => shortName(LG[x]))) : LG[s.league].name}</b></span><span>${late ? `Locks in ${MINUTES_TO_LOCK} min` : s.dueText}</span></div>
+    <h1 aria-label="${h(s.title)}">${fitBlock(s.title, W, { sizes: wide() ? [70, 64, 58, 52] : [56, 52, 48, 44, 40, 36, 32], lines: wide() ? 3 : 4, min: 68 })}</h1>
+    <p class="story-sit">${h(s.sit)}</p>${storyGraphic(s)}
+    <ul class="why">${s.why.map((x) => `<li>${h(x)}</li>`).join('')}</ul>
+    <p class="unk"><b>What we cannot see.</b> ${h(s.unknown)}</p><p class="unk">Confidence: ${s.confidence.toLowerCase()}. About ${s.minutes} minute${s.minutes > 1 ? 's' : ''}.</p>
+    ${lane ? dockedLane(s) : ''}</section>`;
+  const early = q.filter((x) => x.due === 600), left = early.filter((x) => !isDone(x)), t = sum(left, (x) => x.minutes);
+  const groups = S.moment === 'gameday' ? [['Before 10:00 AM', early], ['Later today', q.filter((x) => x.due === 715)], ['This week', q.filter((x) => x.due > 715)]] : [['Now', q.slice(0, 1)], ['Soon', q.slice(1)]];
+  const list = `<section class="band run" data-l="${col(s.league)}"><h2>Running order</h2><p class="lead">${S.moment === 'gameday' ? (left.length ? `Start now and the lineups are done by ${clockText(t)}, ${MINUTES_TO_LOCK - t} minutes before the lock. ${ORDER_RULE}` : 'Every lineup is planned. The rest can wait for its time.') : 'What closes first comes first.'}</p>
+    ${groups.map(([name, a]) => (a.length ? `<h3 class="rh"><span>${name}</span><span>${sum(a.filter((x) => !isDone(x)), (x) => x.minutes)} min</span></h3><ol>${a.map((x) => `<li><button class="rr ${x.id === s.id ? 'cur' : ''} ${isDone(x) ? 'done' : ''}" data-l="${col(x.league)}" data-act="story" data-id="${x.id}" data-k="s-${x.id}" ${x.id === s.id ? 'aria-current="true"' : ''}>${mark(col(x.league), 'mk-l')}<span class="rr-t"><b>${h(x.title)}</b><span>${[x.league, ...(x.also || [])].map((y) => shortName(LG[y])).join(' and ')}${x.kind === 'lineup' ? `, ${Math.round(x.from)}% to ${Math.round(x.to)}%` : `, ${x.dueText.toLowerCase().replace(' am', ' AM')}`}</span></span><span class="rr-m">${isDone(x) ? icon('check', 22) + '<span class="sr">Done</span>' : `${x.minutes} min`}</span></button></li>`).join('')}</ol>` : '')).join('')}</section>`;
+  return { league: s.league, l3: strap, html: `<div class="split nextv">${stage}<div class="detail">${list}</div></div>` };
+}
+
+/* ---------- Trade: tale of the tape ---------- */
+const TAPE = [ // key, name, decimals, full explanation, one-line version for desktop
+  ['market', 'Market value today', 0, 'What the trade market would pay right now. It is a crowd price, not our opinion, and it cancels out: what you lose, the other side gains.', 'What the crowd would pay now'],
+  ['points', 'Points a week', 1, 'Your best lineup before and after, for the rest of this season. Both sides can gain, because each fixes a weaker spot.', 'Best lineup, before and after'],
+  ['title', 'Title chance', 1, 'In percentage points, worked out from the points above. Moves this small are inside the noise of one season.', 'Percentage points, tiny either way'],
+  ['future', 'Value in two years', 0, 'What each side is likely to hold in two years. It assumes receivers keep more of their value than running backs from here. The widest guess of the four.', 'The widest guess of the four'],
+];
+function tapeHtml(step, mini = false) {
+  const t = tradeAt(step), H = 171;
+  const W = mini ? (wide() ? 520 : vw() - 2 * PAD) : wide() ? 700 : vw() - 2 * PAD, half = (W - 16) / 2;
+  return `<div class="tape ${mini ? 'mini' : ''}">${mini ? '' : `<div class="corner"><div><span class="c-who">You get</span>${fitLine(last(getP), half, wide() ? 54 : 29)}<span>${full(getP).split(' ')[0]}, ${PL[getP].pos}, age ${Math.floor(PL[getP].age)}</span></div><div><span class="c-who">${T.partner.manager} gets</span>${fitLine(last(giveP), half, wide() ? 54 : 29)}<span>${full(giveP).split(' ')[0]}, ${PL[giveP].pos}, age ${Math.floor(PL[giveP].age)}</span></div>
+      <p class="c-pick ${step === 'target' ? 'on' : ''}"><span></span><span>${step === 'target' ? `and your ${PICK.pick}` : 'nothing else'}</span></p></div>`}
+    <table><caption class="sr">What the trade does for each side, in four separate units</caption><thead class="sr"><tr><th>You</th><th>Measure</th><th>${T.partner.manager}</th></tr></thead><tbody>${TAPE.map(([k, name, d, why, brief]) => { const a = t.you[k], b = t.them[k], f = (x) => signed(x, d); return `<tr><td class="${a > 0 ? 'up' : ''}"><b>${f(a)}</b></td><th scope="row">${mini ? name : `<button class="t-lab" data-act="tape" data-id="${k}" data-k="tp-${k}" aria-expanded="${S.tape === k}">${name}</button><span class="t-brief">${brief}</span>`}</th><td class="${b > 0 ? 'up' : ''}"><b>${f(b)}</b></td></tr>${!mini && S.tape === k ? `<tr class="t-why"><td colspan="3">${why}</td></tr>` : ''}`; }).join('')}</tbody></table>
+    <p class="tape-n">${mini ? `Left is you, right is ${T.partner.manager}. White means that side gains.` : 'White means that side gains. Four units that do not add up, so we never add them. Tap a name for what it means.'}</p></div>`;
+}
+function verdictWords(w) {
+  const t = tradeAt(S.step), v = verdict(w, t.blend), pick = S.step === 'target';
+  const text = v.level === 2 ? 'Make this offer' : v.level === 1 ? 'Worth asking' : pick ? 'Not worth a 2nd' : 'Too small to matter';
+  const sub = v.level === 2 ? 'The later value carries it on its own.' : v.level === 1 ? 'You gain, but mostly after this season.' : pick ? 'This season alone it adds 0.3 points a week. Try it without the pick.' : 'This season alone it adds 0.3 points a week.';
+  return { v, text, sub, t };
+}
+const lean = (w) => (w <= 0.1 ? 'only later seasons' : w < 0.45 ? 'mostly later seasons' : w <= 0.55 ? 'now and later equally' : w < 0.9 ? 'mostly this season' : 'only this season');
+function verdictHtml() {
+  const { v, text, sub, t } = verdictWords(S.w), W = wide() ? 440 : vw() - 2 * PAD;
+  return `<p class="v-big lv${v.level}">${fitLine(text, W, wide() ? 62 : 52)}</p><p class="v-sub">${sub}</p>
+    <p class="note">At ${Math.round(S.w * 100)}% on this season: title chance counts ${v.now.toFixed(1)}, value in two years counts ${v.later.toFixed(1)}. Together ${v.v.toFixed(1)}; we act from 1.0 up. One point is one point of title chance, or 900 of value in two years.</p>`;
+}
+function tradeStrap() {
+  const { text } = verdictWords(S.w), s = STEPS.find((x) => x.key === S.step);
+  return l3({ b: text, s: S.step === 'open' ? 'Mossgrove straight up' : 'Mossgrove and a 2028 2nd', cap: 'Copy offer and open Sleeper', act: 'copy-trade' });
+}
+function viewTrade() {
+  const l = LG[S.league];
+  if (l.id !== T.league) return { league: l.id, l3: l3({ b: 'One offer is worth sending', s: `It is in ${LG[T.league].name}`, cap: 'Open it', act: 'trade-league' }), html: `<section class="stage quietv" data-l="${col(l.id)}"><div class="turf"></div><h1>${fitBlock(`Nothing to offer in ${shortName(l)}`, (wide() ? 760 : vw()) - 2 * PAD, { sizes: [64, 58, 52, 46], lines: 3 })}</h1><p>${l.type === 'dynasty' ? 'No trade in this sample helps both sides here.' : 'Redraft trades run through the same tape. This sample holds one trade, and it is not in this league.'}</p></section>` };
+  const g = l, t = tradeAt(S.step), flip = flipAt(t.blend), from = themFrom(t);
+  const stage = `<section class="stage trade" data-l="${col(l.id)}"><div class="turf"></div><h1 class="sr">Trade with ${T.partner.manager}: ${full(getP)} for ${full(giveP)}</h1><div class="story-top"><span class="who">${mark(col(l.id), 'mk-l')}<b>${l.name}</b></span><span>${S.moment === 'gameday' ? 'Deadline in 9 days' : 'Before the rookie draft'}</span></div><div id="tape">${tapeHtml(S.step)}</div></section>`;
+  const steps = `<div class="band alt" data-l="${col(l.id)}"><h2>How far to go</h2><ol class="drive">${STEPS.map((s) => `<li><button data-act="step" data-id="${s.key}" data-k="st-${s.key}" aria-pressed="${S.step === s.key}"><b>${s.name}</b><span>${s.text}</span></button></li>`).join('')}<li class="stop"><div><b>Walk away</b><span>${T.range.walkAway}</span></div></li></ol><p class="note">Pick a step and the tape above follows it.</p></div>`;
+  const slider = `<div class="band" data-l="${col(l.id)}"><h2 id="sl-h">What are you playing for?</h2><div id="verdict">${verdictHtml()}</div>
+    <div class="slide" style="--w:${S.w * 100}%"><div class="zones" aria-hidden="true"><i class="z-you" style="width:${flip * 100}%">Works for you</i><i class="z-them" style="left:${from * 100}%">For ${T.partner.manager}</i></div><input type="range" id="w" min="0" max="100" step="5" value="${Math.round(S.w * 100)}" aria-labelledby="sl-h" aria-valuetext="${lean(S.w)}"><div class="ends"><span>Later seasons</span><span>This season</span></div></div>
+    <p class="note">Each of you sits somewhere on this line. The deal works for you left of about ${Math.round(flip * 20) * 5}%, and for ${T.partner.manager} right of about ${Math.round(from * 20) * 5}%. At ${T.partner.record}, ${T.partner.manager} probably sits there. That is a guess.</p></div>`;
+  const why = `<div class="band alt" data-l="${col(l.id)}"><h2>Why this one</h2><ul class="plain">${T.why.map((x) => `<li>${h(x)}</li>`).join('')}</ul><p class="note"><b>What we cannot see.</b> ${T.unknown[0]}</p><p class="note">Confidence: ${T.confidence.toLowerCase()}. No roster cut is needed; both teams stay legal.</p></div>`;
+  return { league: l.id, l3: tradeStrap(), html: `<div class="split tradev">${stage}<div class="detail">${steps}${slider}${why}</div></div>` };
+}
+
+/* ---------- Draft: live from the script ---------- */
+const DR = { taken: D.script.slice(0, D.startAt).map((id, i) => ({ id, n: i + 1 })), rest: D.script.slice(D.startAt), wait: 5, clock: D.clockSeconds, paused: false, chosen: null, mine: [], sent: false };
+const pickNo = () => DR.taken.length + 1;
+const onClock = () => D.order[pickNo() - 1] || null;
+const isMine = () => onClock()?.team === ME;
+const pool = () => { const t = new Set(DR.taken.map((x) => x.id)); return D.prospects.filter((p) => !t.has(p.id)); };
+const adviceNow = () => advise(pool(), pickNo())[0];
+const chanceNote = (a) => { const n = nextMine(pickNo()); return n ? `${Cap(chanceWords(a.last))} to last until ${n.label}.` : 'This is your last pick.'; };
+/** What just happened, said the way a booth would: from rank and pick number only. */
+function pickLine({ id, n }) { const p = RK[id], d = n - p.rank; return d <= -3 ? `Ranked ${nth(p.rank)}, so he goes ${words[-d] || -d} spots early.` : d >= 3 ? `Ranked ${nth(p.rank)}. He fell ${words[d] || d} spots.` : `Ranked ${nth(p.rank)}, taken ${nth(n)}. No surprise.`; }
+function runNote() {
+  const lastN = DR.taken.slice(-6), c = {}; lastN.forEach((x) => (c[RK[x.id].pos] = (c[RK[x.id].pos] || 0) + 1));
+  const [pos, k] = Object.entries(c).sort((a, b) => b[1] - a[1])[0] || []; if (!k || k < 3) return `No run on: the last ${words[lastN.length]} picks were spread across positions.`;
+  const left = pool().filter((p) => p.pos === pos && p.tier <= 4).length;
+  return `Run on ${POS_PLURAL[pos].toLowerCase()}: ${words[k]} of the last ${words[lastN.length]}. ${D.needs[pos] === 'Set' ? 'You are set there, so it pushes other players down to you.' : left ? `${Cap(words[left] || String(left))} left in the first four tiers, and you need one.` : 'The good ones are gone.'}`;
+}
+const teamSays = (t) => (t === ME ? 'You take' : `${t} take${/s$/.test(t) ? '' : 's'}`);
+function airHtml(W) {
+  const x = DR.taken[DR.taken.length - 1], p = RK[x.id], o = D.order[x.n - 1], mine = o.team === ME;
+  return `<div class="air ${mine ? 'mine' : ''}"><p class="air-top"><b>${o.label}</b><span>${teamSays(o.team)}</span></p><p class="air-first">${p.name.split(' ')[0]}</p>${fitLine(p.name.split(' ')[1], W, wide() ? 108 : 78)}<p class="air-b"><b>${Cap(POS_WORD[p.pos])}</b>, ${p.team}, age ${p.age}</p><p class="air-say">${pickLine(x)}</p></div>`;
+}
+function clockHtml() {
+  const o = onClock(); if (!o) return '<p class="ck-done"><b>That is the draft.</b></p>';
+  const m = isMine(), nx = nextMine(pickNo() - 1), away = nx ? nx.pick - pickNo() : 0;
+  if (m) return '';
+  return `<p class="ck"><span><b>${o.label}</b> ${o.team}</span><span id="ck-wait">${DR.paused ? 'Paused' : `Next pick in ${DR.wait}`}</span></p><p class="ck-me">${away === 1 ? 'You pick next.' : nx ? `You pick in ${away}, at ${nx.label}.` : 'No picks left for you.'}</p>`;
+}
+const clockFmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/** Why this player now. For a position that is already set, say what happens to the one we need. */
+function whyNow(p) {
+  if (D.needs[p.pos] !== 'Set') return `Your ${POS_PLURAL[p.pos].toLowerCase()} are ${D.needs[p.pos].toLowerCase()}.`;
+  const nx = nextMine(pickNo()), q = pool().filter((x) => D.needs[x.pos] !== 'Set').sort((a, b) => b.value * NEED[D.needs[b.pos]] - a.value * NEED[D.needs[a.pos]])[0], c = q && nx ? lasts(q, pickNo() + 1, nx.pick) : 0;
+  return c >= 0.5 ? `You are set at ${POS_WORD[p.pos]}, but ${q.name}, the ${POS_WORD[q.pos]} you need, is ${chanceWords(c)} to last until ${nx.label}.` : `You are set at ${POS_WORD[p.pos]}. He is simply worth more than anyone at a position you need.`;
+}
+function mineHtml(W) {
+  const a = adviceNow(), p = a.p, o = onClock(), same = pool().filter((q) => q.tier === p.tier).length;
+  return `<div class="yours"><div class="y-top"><p><b>You are on the clock</b><span>${o.label}${o.via && o.via !== 'own' ? `, from ${o.via}` : ''}</span></p><p class="y-clock" id="y-clock" role="timer" aria-label="Time left">${clockFmt(DR.clock)}</p></div>
+    <p class="air-first">Take ${p.name.split(' ')[0]}</p>${fitLine(p.name.split(' ')[1], W, wide() ? 108 : 78)}<p class="air-b"><b>${Cap(POS_WORD[p.pos])}</b>, ${p.team}, age ${p.age}</p>
+    <ul class="y-why"><li>${same === 1 ? `Last player left in Tier ${p.tier}.` : `One of ${words[same] || same} left in Tier ${p.tier}.`} ${whyNow(p)}</li><li>${chanceNote(a)}</li><li>About ${p.starter} in 100 like him become starters. ${p.bust} in 100 bust.</li></ul></div>`;
+}
+/** While others pick: who we want at the next turn, in order, with the chance each one gets there. */
+function comingHtml() {
+  const nx = nextMine(pickNo() - 1), a = wishList(pool(), pickNo()); if (!nx || !a.length) return '';
+  return `<div class="coming"><p>Your list for ${nx.label}</p><ol>${a.map(({ p, c }) => `<li><b>${p.name}</b><span>${p.pos}, Tier ${p.tier}</span><span>${chanceWords(c)}</span></li>`).join('')}</ol></div>`;
+}
+const draftStage = (W) => (isMine() ? mineHtml(W) : airHtml(W) + clockHtml() + comingHtml());
+function boardHtml() {
+  const P0 = pool(), m = isMine(), from = m ? pickNo() + 1 : pickNo(), nx = nextMine(m ? pickNo() : pickNo() - 1), adv = m ? adviceNow().p.id : wishList(P0, pickNo())[0]?.p.id;
+  const tiers = [1, 2, 3, 4, 5, 6].map((t) => [t, D.prospects.filter((p) => p.tier === t)]);
+  const goneIds = new Set(DR.taken.map((x) => x.id));
+  return `<div class="bd-head"><h2>The board</h2><p class="lead">${nx ? `Chance each player is still there at <b>${nx.label}</b>, from average draft position and its spread.` : 'You have no picks left. The board shows who is available.'}</p></div>
+    ${tiers.map(([t, all]) => { const left = all.filter((p) => !goneIds.has(p.id)); return `<section class="tier" aria-label="Tier ${t}, ${left.length} of ${all.length} left"><h3><span>Tier ${t}</span><span class="tk ${all.length > 12 ? 'many' : ''}" aria-hidden="true">${all.map((p) => `<i class="${goneIds.has(p.id) ? '' : 'on'}"></i>`).join('')}</span><span>${left.length ? `${left.length} of ${all.length} left` : 'all gone'}</span></h3>
+      ${left.length ? `<ul>${left.map((p) => { const c = nx ? lasts(p, from, nx.pick) : 0; return `<li><button class="pr ${DR.chosen === p.id ? 'sel' : ''} ${adv === p.id ? 'adv' : ''}" data-act="choose" data-id="${p.id}" data-k="p-${p.id}" aria-pressed="${DR.chosen === p.id}"><span class="pr-r">${p.rank}</span><span class="r-name"><b>${p.name}</b><span>${p.pos}, ${p.team}${D.needs[p.pos] !== 'Set' ? `, <em>you need one</em>` : ''}</span></span><span class="pr-c">${nx ? `<i class="cb" aria-hidden="true"><u style="width:${(100 * c).toFixed(0)}%"></u></i><span>${chanceWords(c)}</span>` : ''}</span></button></li>`; }).join('')}</ul>` : ''}</section>`; }).join('')}`;
+}
+const tickHtml = () => `<ol class="ticks" aria-label="Picks so far">${[...DR.taken].reverse().map((x) => { const o = D.order[x.n - 1], p = RK[x.id]; return `<li class="${o.team === ME ? 'me' : ''}"><span>${o.label}</span><b>${p.name[0]}. ${p.name.split(' ')[1]}</b><span>${p.pos}</span></li>`; }).join('')}</ol>`;
+function draftStrap() {
+  const o = onClock(); if (!o) return l3({ b: `You drafted ${words[DR.mine.length] || DR.mine.length} players`, s: 'Rosters are unchanged in this sample', cap: 'Run it again', act: 'redraft' });
+  const m = isMine(), pick = DR.chosen ? RK[DR.chosen] : m ? adviceNow().p : wishList(pool(), pickNo())[0]?.p;
+  if (m) return l3({ b: pick.name, s: DR.sent ? 'Copied. Waiting for Sleeper' : DR.chosen && DR.chosen !== adviceNow().p.id ? `${pick.pos}, Tier ${pick.tier}. Your choice, not ours` : `${pick.pos}, Tier ${pick.tier}, our pick`, cap: DR.sent ? 'Copied' : 'Copy name, open Sleeper', act: 'draft-pick' });
+  const nx = nextMine(pickNo() - 1);
+  return `<div class="l3 in"><div class="l3-text"><b>${nx ? pick.name : 'No picks left'}</b><span>${nx ? `${DR.chosen ? 'Your target, ' : ''}${DR.chosen ? chanceWords(lasts(pick, pickNo(), nx.pick)) : Cap(chanceWords(lasts(pick, pickNo(), nx.pick)))} to reach ${nx.label}` : 'You can keep watching'}</span></div><button class="quiet" data-act="pause" data-k="pause" aria-label="${DR.paused ? 'Resume the draft' : 'Pause the draft'}">${icon(DR.paused ? 'play' : 'pause', 22)}</button>${nx ? '<button class="cap" data-act="to-me">To my pick</button>' : '<button class="cap" data-act="to-me">To the end</button>'}</div>`;
+}
+function viewDraft() {
+  const l = LG[D.league], W = fitW('draft'), m = isMine();
+  if (S.league !== l.id) S.league = l.id;
+  const stage = `<section class="stage draft ${m ? 'go' : ''}" id="air" data-l="${col(l.id)}"><div class="turf"></div><h1 class="sr">${D.name}</h1>${draftStage(W)}</section>`;
+  return { league: l.id, l3: draftStrap(), html: `<div class="split draftv">${stage}<div class="detail"><div class="band slim" data-l="${col(l.id)}"><div id="ticks">${tickHtml()}</div><p class="run-n" id="run">${runNote()}</p><ul class="needs" aria-label="What your roster needs">${['RB', 'TE', 'QB', 'WR'].map((k) => `<li class="${D.needs[k] === 'Set' ? '' : 'on'}"><b>${k}</b> ${D.needs[k].toLowerCase()}</li>`).join('')}</ul></div><div class="band alt board" id="board" data-l="${col(l.id)}">${boardHtml()}</div></div></div>` };
+}
+
+/* ---------- Team ---------- */
+const NEEDN = (l) => ({ QB: /Superflex/.test(l.format) ? 2 : 1, RB: 3, WR: 4, TE: 1 });
+function viewTeam() {
+  const l = LG[S.league], W = fitW('team'), need = NEEDN(l), cw = (wide() ? 640 : vw()) / 4 - (wide() ? 38 : 19), dyn = l.type === 'dynasty', open = S.depthAll;
+  const pos = ['QB', 'RB', 'WR', 'TE'], worst = [...pos].sort((a, b) => l.depth[b].rank / l.depth[b].of - l.depth[a].rank / l.depth[a].of || (l.depth[a].points - l.depth[a].leagueMedian) - (l.depth[b].points - l.depth[b].leagueMedian))[0];
+  const cols = pos.map((k) => { const d = l.depth[k], y = rankY(d.rank, d.of), up = y < 52; return `<div class="pl" role="img" aria-label="${POS_PLURAL[k]} rank ${d.rank} of ${d.of}: ${d.points} points a week, league median ${d.leagueMedian}, best ${d.leagueBest}"><i class="ln now" style="bottom:${y}%"></i><span class="${up ? 'over' : 'under'} patch" style="${up ? `bottom:${y}%` : `top:${100 - y}%`}"><b ${k === worst ? 'data-pen="loop"' : ''}>${nth(d.rank)}</b></span></div>`; }).join('');
+  const depth = pos.map((k) => { const a = l.roster.filter((r) => PL[r.id].pos === k).sort((x, y) => (x.taxi - y.taxi) || PL[y.id].ppg - PL[x.id].ppg), cut = open ? a : a.slice(0, Math.max(need[k], 4));
+    return `<div class="dp"><h3>${k}<span>${signed(l.depth[k].points - l.depth[k].leagueMedian)}</span></h3><ul>${cut.map((r, i) => `<li class="${i < need[k] ? 'st' : ''}"><button data-act="player" data-id="${r.id}">${fitSmall(last(r.id), cw, wide() ? 18 : 16)}<span>${full(r.id).split(' ')[0]} ${PL[r.id].ppg.toFixed(1)}${r.taxi ? ', taxi' : r.status === 'Out' ? ', out' : ''}</span></button></li>`).join('')}${!open && a.length > cut.length ? `<li class="more">${a.length - cut.length} more</li>` : ''}</ul></div>`; }).join('');
+  const stage = `<section class="stage team" data-l="${col(l.id)}" data-pen-host><div class="turf"></div><h1 aria-label="${l.name}">${fitLine(l.name, W, wide() ? 72 : 50)}</h1><p class="t-line">${l.record}, ${nth(l.place)} of ${l.of}. ${l.format.replace(/^\d+ teams, /, '')}.</p>
+    <dl class="t-nums"><div><dt>Playoffs</dt><dd>${pct(l.playoffPct)}</dd></div><div><dt>Title</dt><dd>${pct(l.titlePct)}</dd></div>${dyn ? `<div><dt>Roster value</dt><dd>${nth(l.valueRank)}</dd></div>` : `<div><dt>Strength</dt><dd>${nth(l.strengthRank)}</dd></div>`}<div><dt>Average age</dt><dd>${l.avgAge}</dd></div></dl>
+    <div class="pos-lanes"><div class="yards" aria-hidden="true">${Array.from({ length: l.of }, (_, i) => `<i style="bottom:${100 * i / (l.of - 1)}%"></i>`).join('')}</div><span class="edge t" aria-hidden="true">Best in the league</span><span class="edge b" aria-hidden="true">Last</span><span class="edge b r">Points a week v the median team</span>${cols}</div>
+    <div class="depth">${depth}</div><div class="depth-n"><p>Under each name: points a game${/TE \+/.test(l.format) ? ', before the tight end bonus' : ''}. Bold names start.</p><button class="ghost" data-act="depth">${open ? 'Show fewer' : `Show all ${l.roster.length}`}</button></div></section>`;
+  const years = [...new Set(l.picks.map((p) => p.season))];
+  const picks = dyn ? `<div class="band alt" data-l="${col(l.id)}"><h2>Your picks</h2><p class="lead">${sum(l.picks, (p) => p.round === 1)} firsts in the next ${words[years.length]} drafts${l.picks.some((p) => p.from !== 'own') ? ', solid ones came from other teams' : ''}.</p><table class="picks"><thead><tr><th scope="col"><span class="sr">Year</span></th><th scope="col">1st</th><th scope="col">2nd</th><th scope="col">3rd</th></tr></thead><tbody>${years.map((y) => `<tr><th scope="row">${y}</th>${[1, 2, 3].map((r) => `<td>${l.picks.filter((p) => p.season === y && p.round === r).sort((a, b) => (b.from === 'own') - (a.from === 'own')).map((p) => `<span class="${p.from === 'own' ? 'own' : 'got'}">${p.from === 'own' ? 'Yours' : p.from}</span>`).join('') || '<span class="gone">Traded</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<div class="band alt" data-l="${col(l.id)}"><h2>Redraft league</h2><p class="lead">Rosters reset in August, so there are no future picks and no three-year plan to weigh.</p></div>`;
+  const o = FFCC.outlook, has = o.league === l.id, k = S.plan3, p = o.plans[k];
+  const plan = has ? `<div class="band" id="plan" data-l="${col(l.id)}"><h2>Three ways to run this team</h2><div class="seg" role="group" aria-label="Plan">${o.plans.map((q, i) => `<button data-act="plan" data-v="${i}" data-k="pl-${i}" aria-pressed="${i === k}">${q.name}</button>`).join('')}</div>
+      <p class="plan-say">${planSay(p, o)}</p>${outlookChart(o, k, wide() ? 420 : 340, wide() ? 230 : 210)}<p class="key"><span><i class="k-sel"></i>${p.name}, low to high</span><span><i class="k-oth"></i>${o.plans.filter((_, i) => i !== k).map((q) => q.name).join(' and ')}</span></p>
+      <p class="note">Chance of a title in each season. ${o.note} Read it as a direction, not odds.</p></div>`
+    : dyn ? `<div class="band" data-l="${col(l.id)}"><h2>Three-year outlook</h2><p class="lead">Only ${LG[o.league].name} has a plan outlook in this sample.</p><button class="ghost line" data-act="open-plan">See it for ${shortName(LG[o.league])}</button></div>` : '';
+  const near = l.standings.map((s, i) => [s, i]);
+  const table = `<div class="band ${has || dyn ? 'alt' : ''}" data-l="${col(l.id)}"><h2>Standings</h2><table class="stand"><thead><tr><th scope="col">Team</th><th scope="col">Record</th><th scope="col">Points</th></tr></thead><tbody>${near.map(([s, i]) => `<tr class="${s.me ? 'me' : ''}"><th scope="row"><span>${i + 1}</span>${s.name}</th><td>${s.w}-${s.l}</td><td>${s.pf.toLocaleString('en-US', { minimumFractionDigits: 1 })}</td></tr>`).join('')}</tbody></table></div>`;
+  return { league: l.id, l3: teamStrap(l, worst), html: `<div class="split teamv">${stage}<div class="detail">${plan && has ? plan + picks : picks + plan}${table}</div></div>` };
+}
+const planSay = (p, o) => ({ 'Compete now': `The best shot next season, ${whole(p.low[0])} to ${whole(p.high[0])}%, and it fades from there.`, Balanced: `Little next season, then a fair chance in ${o.years[1]} and ${o.years[2]}.`, Rebuild: `Gives up ${o.years[0]}. By ${o.years[2]} it has the highest middle estimate, but the range is wide: ${whole(p.low[2])} to ${whole(p.high[2])}%.` }[p.name]);
+function teamStrap(l, worst) {
+  const d = l.depth[worst], day = S.moment === 'gameday', w = lineupState(l);
+  if (l.id === FFCC.outlook.league) { const p = FFCC.outlook.plans[S.plan3]; return S.done.plan === p.name ? l3({ b: `Plan set: ${p.name.toLowerCase()}`, s: 'Trades and picks are judged against it', quiet: 'Undo', qact: 'plan-undo' }) : l3({ b: p.name === 'Rebuild' ? 'Rebuild is our pick here' : `You are looking at: ${p.name.toLowerCase()}`, s: p.name === 'Rebuild' ? 'Young core, 9th of 10 in strength' : 'Our pick is the rebuild', cap: `Set plan: ${p.name.toLowerCase()}`, act: 'plan-set' }); }
+  if (l.id === T.league) return l3({ b: `${POS_PLURAL[worst]} are the hole`, s: `${nth(d.rank)} of ${d.of}. One offer fixes part of it`, cap: 'See the trade', act: 'go', data: 'data-to="trade"' });
+  if (!day && l.id === D.league) return l3({ b: `${POS_PLURAL[worst]} rank ${nth(d.rank)}`, s: 'The draft room says backs first', cap: 'Open the draft', act: 'go', data: 'data-to="draft"' });
+  if (!day) return l3({ b: 'Nothing to do until August', s: 'This league drafts from scratch' });
+  return w.open ? l3({ b: `${POS_PLURAL[worst]} rank ${nth(d.rank)} of ${d.of}`, s: `First, ${plural(w.w.legal.length, 'lineup swap')} for today`, cap: 'See the swaps', act: 'go', data: 'data-to="lineup"' }) : l3({ b: 'This week is planned', s: `${Math.round(w.win)}% to win` });
+}
+
+/* ---------- Player: his name across the colours of every team that owns him ---------- */
+function viewPlayer() {
+  const id = S.player, p = PL[id], day = S.moment === 'gameday', own = ownedIn(id).filter((x) => day || LG[x].type === 'dynasty'), i = INTEL[id], W = fitW('player'), order = RUN[S.moment].filter((x) => own.includes(x)), bars = order.length ? order : [S.league];
+  const r0 = LG[bars[0]].roster.find((x) => x.id === id) || FFCC.leagues.flatMap((l) => l.matchup.oppStarters).find((x) => x.id === id), R = i ? { ...r0, floor: i.range.floor, ceil: i.range.ceil, proj: i.range.mid } : r0;
+  const side = RUN[S.moment].map((lid) => { const l = LG[lid], mine = l.roster.some((x) => x.id === id), st = lineupState(l).starters.some((x) => x.id === id), opp = day && l.matchup.oppStarters.some((x) => x.id === id); return { l, mine: mine && (day || l.type === 'dynasty'), st, opp, say: !day ? (l.type === 'redraft' ? 'Rosters reset in August' : mine ? 'On your roster' : 'Not on your roster') : mine ? (st ? 'Starting for you' : 'On your bench') : opp ? 'Against you today' : 'Not in your game' }; });
+  const max = 35, x = (v) => `${(100 * Math.min(max, v) / max).toFixed(1)}%`;
+  const range = R && R.proj ? `<div class="rng" role="img" aria-label="This week: ${R.floor} to ${R.ceil} points, most likely around ${R.proj}."><div class="rng-n"><b style="left:${x(R.floor)}">${Math.round(R.floor)}</b><b class="mid" style="left:${x(R.proj)}">${Math.round(R.proj)}</b><b style="left:${x(R.ceil)}">${Math.round(R.ceil)}</b></div><div class="rng-t"><i style="left:${x(R.floor)};width:calc(${x(R.ceil)} - ${x(R.floor)})"></i><em style="left:${x(R.proj)}"></em></div>${i ? `<div class="rng-d">${i.games.map((g) => `<i style="left:${x(g.points)}"></i>`).join('')}</div>` : ''}<p>${i ? `Points ${day ? 'this week' : 'in a normal week'}, poor to great. Dots are his last ten games: ${words[usageRead(i).inside]} landed inside.` : `Points ${day ? 'this week' : 'in a normal week'}, from a poor game to a great one.`}</p></div>` : `<p class="rng-off">${R?.status === 'Bye' ? 'On a bye this week.' : R?.status === 'Out' ? 'Ruled out this week.' : 'No projection this week.'}</p>`;
+  const nick = last(id), intelIds = FFCC.intel.map((q) => q.id);
+  const stage = `<section class="stage playr" data-l="${col(bars[0])}"><div class="p-bars" aria-hidden="true">${bars.map((b) => `<i data-l="${col(b)}">${mark(col(b), 'mk-l')}<span>${shortName(LG[b])}</span></i>`).join('')}</div><div class="turf"></div>
+    <h1 aria-label="${h(p.name)}"><span class="p-first">${p.pos === 'DEF' ? '' : p.name.split(' ')[0]}</span>${fitLine(nick, W, wide() ? 140 : 84)}</h1><p class="p-line">${Cap(POS_WORD[p.pos])}, ${p.team}${p.age ? `, age ${p.age}` : ''}${R?.status ? `, ${R.status.toLowerCase()}` : ''}${day && R?.opp ? `. ${kickText(R.order)} v ${R.opp}` : ''}</p>${range}</section>`;
+  const sw = `<div class="p-switch" role="group" aria-label="Deep profiles in this sample">${intelIds.map((q) => `<button data-act="player" data-id="${q}" aria-pressed="${q === id}">${tag(q)}</button>`).join('')}</div>`;
+  const where = `<section class="band alt" data-l="${col(bars[0])}"><h2>${day ? 'In your five games today' : 'Where you hold him'}</h2><ul class="touch">${side.map((q) => `<li data-l="${col(q.l.id)}" class="${q.mine ? 'own' : q.opp ? 'opp' : ''}">${mark(col(q.l.id), 'mk-l')}<b>${shortName(q.l)}</b><span>${q.say}</span></li>`).join('')}</ul><p class="note">${own.length > 1 ? `One injury hits ${words[own.length]} of your ${day ? 'five' : 'three dynasty'} teams.` : own.length ? 'He is on one of your five teams.' : 'You do not own him anywhere.'}</p></section>`;
+  if (!i) return { league: bars[0], l3: l3({ b: own.length ? `Yours in ${listOf(order.map((q) => shortName(LG[q])))}` : 'Not on your teams', s: 'No deep profile in this sample', cap: 'Open a deep one', act: 'player', data: `data-id="${intelIds[0]}"` }), html: `<div class="split playerv">${stage}<div class="detail">${sw}${where}<section class="band" data-l="${col(bars[0])}"><h2>Season so far</h2><p class="lead">Projects for ${p.ppg.toFixed(1)} points a game${p.posRank && p.age ? `, ${nth(p.posRank)} at his position` : ''}. This sample has game logs and value history for ${listOf(intelIds.map((q) => full(q)))} only.</p></section></div></div>` };
+  const u = usageRead(i), gap = i.yours - i.market;
+  const usage = `<section class="band" data-l="${col(bars[0])}"><h2>${Math.abs(u.all) < 1 ? 'Scoring what his usage says' : u.all < 0 ? 'Scoring less than his usage' : 'Scoring more than his usage'}</h2><p class="lead">His usage was worth ${u.expected.toFixed(1)} points a week and he scored ${u.points.toFixed(1)}. Over his last four games the gap is ${Math.abs(u.four).toFixed(0)}. ${u.all < 0 ? 'If the usage holds, more points should follow.' : 'Expect a little less.'}</p>
+      <p class="key"><span><i class="k-dot"></i>Scored</span><span><i class="k-exp"></i>What the usage was worth</span></p>${usageChart(i, wide() ? 420 : 362, 176)}<p class="tip" id="tip" aria-hidden="true">Tap a week for its numbers.</p>
+      <details><summary>All ten games as a table</summary><table class="stand"><thead><tr><th scope="col">Week</th><th scope="col">Scored</th><th scope="col">Usage worth</th><th scope="col">Snaps</th></tr></thead><tbody>${i.games.map((g) => `<tr><th scope="row">${g.week}</th><td>${g.points.toFixed(1)}</td><td>${g.expected.toFixed(1)}</td><td>${g.snaps}%</td></tr>`).join('')}</tbody></table></details></section>`;
+  const v = i.valueHistory, ch = v[v.length - 1] / v[0] - 1;
+  const value = `<section class="band" data-l="${col(bars[0])}"><h2>${gap <= -5 ? 'You like him more than the market' : gap >= 5 ? 'The market likes him more than you' : 'You and the market agree'}</h2><div class="ranks"><p><b>${nth(i.yours)}</b><span>on your list</span></p><p><b>${nth(i.market)}</b><span>on the market</span></p></div><p class="lead">His price is ${ch > 0 ? 'up' : 'down'} ${Math.abs(ch * 100).toFixed(0)}% in two years. ${i.ageCurve}; he is ${p.age}.</p>${valueChart(i, wide() ? 420 : 362, 158)}<p class="tip" id="vtip" aria-hidden="true">Drag along the line for any month.</p></section>`;
+  const l2 = i.games.slice(-2).map((g) => `${g.snaps}%`).join(' and ');
+  const mind = `<section class="band alt" data-l="${col(bars[0])}"><h2>What would change our mind</h2><ul class="mind">${i.changeMind.map((c) => `<li><b>${c}</b><span>${/Snap share/.test(c) ? `Last two weeks: ${l2}. Not close.` : /market/i.test(c) ? `Now ${nth(i.market)} on the market, ${nth(i.yours)} on your list.` : 'Not tracked in this sample.'}</span></li>`).join('')}</ul><p class="note"><b>What we cannot see.</b> ${i.unknown}.</p></section>`;
+  const on = S.done[`watch-${id}`], call = gap <= -5 ? ['Hold him', 'You would sell below your own price'] : gap >= 5 ? ['Listen to offers', 'The market pays more than you think he is worth'] : ['Hold him', 'Fair price, and usage says more is coming'];
+  return { league: bars[0], l3: on ? l3({ b: 'Watching both signs', s: 'You hear from us if one trips', quiet: 'Stop', qact: 'watch' }) : l3({ b: call[0], s: call[1], cap: 'Watch these signs', act: 'watch' }), html: `<div class="split playerv">${stage}<div class="detail">${sw}${usage}${value}${where}${mind}</div></div>` };
 }
 
 </script>
 <script>
-/* State, navigation, events. */
-const S = { view: 'home', moment: 'gameday', league: RUN.gameday[0], theme: 'auto', plan: {}, off: {}, done: {}, player: FFCC.intel[0].id };
-const $ = (q, r = document) => r.querySelector(q), viewEl = $('#view'), deskEl = $('#desk'), strapEl = $('#strap'), liveEl = $('#live');
+/* State, navigation, events. Nothing here talks to a network: the owner copies, the owner sends. */
+const S = { view: 'home', moment: 'gameday', league: RUN.gameday[0], picked: false, theme: 'auto', plan: {}, off: {}, done: {}, story: null, w: 0.5, step: 'target', tape: null, plan3: 2, depthAll: false, player: FFCC.intel[0].id };
+const $ = (q, r = document) => r.querySelector(q), viewEl = $('#view'), deskEl = $('#desk'), strapEl = $('#strap'), liveEl = $('#live'), rootEl = document.documentElement;
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* The lineup as the owner has planned it: applied or not, and which swaps are left out. */
 function lineupState(l) {
   const off = S.off[l.id] || [], w = week(l, off.join()), applied = !!S.plan[l.id];
-  return { w, off, applied, open: !applied && w.legal.length > 0, win: applied ? w.top.win : w.now.win, total: applied ? w.top.total : w.now.total, target: w.top.win, starters: applied ? w.best : w.cur };
+  return { w, off, applied, open: !applied && w.all.length > 0, win: applied ? w.top.win : w.now.win, total: applied ? w.top.total : w.now.total, target: w.top.win, starters: applied ? w.best : w.cur };
 }
+const isDone = (s) => (s.kind === 'lineup' ? !lineupState(LG[s.league]).open : s.kind === 'plan' ? !!S.done.plan : !!S.done[s.id]);
 
 const TABS = [['home', 'Home'], ['next', 'Next'], ['lineup', 'Lineup'], ['trade', 'Trade'], ['team', 'Team'], ['draft', 'Draft'], ['player', 'Player']];
-const VIEWS = { home: () => (S.moment === 'gameday' ? homeGameday() : homeOffseason()), lineup: viewLineup };
+const VIEWS = { home: () => (S.moment === 'gameday' ? homeGameday() : homeOffseason()), next: viewNext, lineup: viewLineup, trade: viewTrade, team: viewTeam, draft: viewDraft, player: viewPlayer };
 
+/* ---------- The desk: score bug and destinations ---------- */
 function cellState(l) {
-  if (S.moment === 'gameday') { const w = lineupState(l); return { v: `${Math.round(w.win)}%`, sub: w.open ? `${Math.round(w.target)}% is there` : w.applied ? 'planned' : `${l.record}`, flag: w.open, say: `${Math.round(w.win)} percent to win${w.open ? ', a better lineup is waiting' : ''}` }; }
-  if (l.id === FFCC.draft.league) return { v: '1.09', sub: 'You pick next', flag: true, say: 'you pick next at 1.09' };
-  if (l.id === FFCC.trade.league) return { v: 'Offer', sub: 'Trade to send', flag: true, say: 'a trade is worth sending' };
-  if (l.id === FFCC.outlook.league) return { v: 'Plan', sub: 'Choose a plan', flag: true, say: 'a plan to choose' };
+  if (S.moment === 'gameday') { const w = lineupState(l); return { v: `${Math.round(w.win)}%`, sub: wide() ? `v ${l.matchup.manager}, ${Math.round(w.total)} to ${Math.round(l.matchup.oppProj)}` : w.open ? `${Math.round(w.target)}% is there` : w.applied ? 'planned' : l.record, flag: w.open, say: `${Math.round(w.win)} percent to win${w.open ? ', a better lineup is waiting' : ''}` }; }
+  if (l.id === D.league) { const o = onClock(), n = nextMine(pickNo() - 1); return !o ? { v: 'Done', sub: 'Draft is over', say: 'draft is over' } : isMine() ? { v: clockFmt(DR.clock), sub: 'You are up', flag: true, say: `you are on the clock at ${o.label}` } : { v: o.label, sub: n ? (n.pick - o.pick === 1 ? 'You pick next' : `You pick in ${n.pick - o.pick}`) : 'No picks left', flag: !!n && n.pick - o.pick === 1, say: `drafting, pick ${o.label}` }; }
+  if (l.id === T.league) return { v: 'Offer', sub: 'Trade to send', flag: !S.done.trade, say: 'a trade is worth sending' };
+  if (l.id === FFCC.outlook.league) return { v: S.done.plan ? 'Set' : 'Plan', sub: S.done.plan || 'Choose a plan', flag: !S.done.plan, say: S.done.plan ? `plan set: ${S.done.plan}` : 'a plan to choose' };
   return { v: 'Aug', sub: 'Drafts in August', dim: true, say: 'nothing until the August draft' };
 }
 function renderDesk() {
-  const focus = document.activeElement?.closest?.('#desk [data-k]')?.dataset.k, home = S.view === 'home', left = STORIES[S.moment].filter((s) => !isDone(s)).length;
+  const focus = document.activeElement?.closest?.('#desk [data-k]')?.dataset.k, home = S.view === 'home', left = openStories().length;
   deskEl.className = `desk ${home ? 'home' : ''}`;
-  deskEl.innerHTML = `<nav class="bug" aria-label="Your five leagues">${RUN[S.moment].map((id) => { const l = LG[id], c = cellState(l), on = !home && id === S.league; return `<button class="cell ${on ? 'on' : ''} ${c.dim ? 'dim' : ''}" data-l="${COLOR[id]}" data-act="cell" data-id="${id}" data-k="c-${id}" ${on ? 'aria-current="true"' : ''} aria-label="${l.name}, ${c.say}">${mark(COLOR[id])}<span class="cell-name">${shortName(l)}</span><span class="cell-sub">${c.sub}</span><b>${c.v}</b>${c.flag ? '<i class="flag"></i>' : ''}</button>`; }).join('')}</nav>
-    <nav class="tabs" aria-label="Screens">${TABS.map(([k, t]) => `<button class="tab" data-act="go" data-to="${k}" data-k="t-${k}" ${S.view === k ? 'aria-current="page"' : ''}>${t}${k === 'next' && left ? `<sup aria-label="${left} open">${left}</sup>` : ''}</button>`).join('')}</nav>`;
+  deskEl.innerHTML = `<nav class="bug" aria-label="Your five leagues">${RUN[S.moment].map((id) => { const l = LG[id], c = cellState(l), on = !home && id === S.now; return `<button class="cell ${on ? 'on' : ''} ${c.dim ? 'dim' : ''}" data-l="${COLOR[id]}" data-act="cell" data-id="${id}" data-k="c-${id}" ${on ? 'aria-current="true"' : ''} aria-label="${l.name}, ${c.say}">${mark(COLOR[id])}<span class="cell-name">${shortName(l)}</span><span class="cell-sub">${c.sub}</span><b>${c.v}</b>${c.flag ? '<i class="flag"></i>' : ''}</button>`; }).join('')}</nav>
+    <nav class="tabs" aria-label="Screens">${TABS.map(([k, t]) => `<button class="tab" data-act="go" data-to="${k}" data-k="t-${k}" ${S.view === k ? 'aria-current="page"' : ''}>${t}${k === 'next' && left ? `<sup aria-label="${left} open">${left}</sup>` : ''}</button>`).join('')}<span class="onair">${FFCC.now[S.moment]}${S.moment === 'gameday' ? `. First lock in ${MINUTES_TO_LOCK} minutes` : ''}</span></nav>`;
   if (focus) $(`[data-k="${focus}"]`, deskEl)?.focus({ preventScroll: true });
 }
-const isDone = (s) => (s.kind === 'lineup' ? !lineupState(LG[s.league]).open : !!S.done[s.id]);
 
+/* ---------- Render and navigate ---------- */
+const focusKey = () => document.activeElement?.closest?.('#view [data-k]')?.dataset.k;
+const refocus = (key) => key && $(`#view [data-k="${key}"]`)?.focus({ preventScroll: true });
 function render({ top = false, pen = true } = {}) {
-  const key = document.activeElement?.closest?.('#view [data-k]')?.dataset.k, out = VIEWS[S.view]();
-  viewEl.innerHTML = out.html; strapEl.innerHTML = out.l3 || ''; document.body.dataset.l = COLOR[out.league || S.league]; document.body.dataset.view = S.view;
-  renderDesk(); if (top) scrollTo(0, 0);
-  const tc = getComputedStyle($('.stage, .lane', viewEl) || document.body).backgroundColor; $('meta[name=theme-color]').content = tc;
-  if (key) $(`[data-k="${key}"]`, viewEl)?.focus({ preventScroll: true });
+  const key = focusKey(), out = VIEWS[S.view]();
+  S.now = out.league || null; viewEl.innerHTML = out.html; strapEl.innerHTML = out.l3 || '';
+  document.body.dataset.l = COLOR[out.league || S.league]; document.body.dataset.view = S.view;
+  renderDesk(); if (top) scrollTo(0, 0); refocus(key);
+  $('meta[name=theme-color]').content = getComputedStyle($('.stage, .lanes li', viewEl) || document.body).backgroundColor;
   drawPen(viewEl, pen && !still());
 }
-/** Change screen or league. `from` is the tapped element: the new screen opens out of it, like a bar widening. */
-function go(view, { league, from, player } = {}) {
-  if (view === 'draft') S.moment = 'offseason'; if (view === 'lineup') S.moment = 'gameday';
-  if (league) S.league = league; if (player) S.player = player; S.view = view;
-  if (!from || still() || !document.startViewTransition) return render({ top: true });
-  const r = from.getBoundingClientRect(), root = document.documentElement; root.style.setProperty('--from-l', `${Math.max(0, r.left)}px`); root.style.setProperty('--from-r', `${Math.max(0, innerWidth - r.right)}px`);
-  go.t?.skipTransition(); go.t = document.startViewTransition(() => render({ top: true })); go.t.finished.catch(() => {}); go.t.ready.catch(() => {}); go.t.updateCallbackDone.catch(() => {});
+/** Swap the screen under a wipe. `edge` says which strip of the screen the new one opens from. */
+function wipe(change, edge) {
+  if (!edge || still() || !document.startViewTransition || document.hidden) return change();
+  rootEl.style.setProperty('--from-l', `${Math.max(0, edge[0])}px`); rootEl.style.setProperty('--from-r', `${Math.max(0, innerWidth - edge[1])}px`);
+  wipe.t?.skipTransition(); const t = (wipe.t = document.startViewTransition(change)); for (const k of ['finished', 'ready', 'updateCallbackDone']) t[k].catch(() => {});
+}
+const edgeOf = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.right]; };
+function go(view, { league, player, edge } = {}) {
+  wipe(() => {
+    if (view === 'draft') { S.moment = 'offseason'; startDraft(); } if (view === 'lineup') S.moment = 'gameday';
+    if (league) { S.league = league; S.picked = true; } else if (view === 'trade') S.league = T.league; else if (view === 'draft') S.league = D.league; else if (view === 'team' && !S.picked) S.league = FFCC.outlook.league;
+    if (player) S.player = player; S.view = view; render({ top: true });
+  }, edge);
 }
 window.__go = (name) => go(name);
+const homeOf = (id) => (S.moment === 'gameday' ? 'lineup' : id === D.league ? 'draft' : id === T.league ? 'trade' : 'team');
 
-const homeOf = (id) => (S.moment === 'gameday' ? 'lineup' : id === FFCC.draft.league ? 'draft' : id === FFCC.trade.league ? 'trade' : 'team');
-function toast(text) { const t = $('#toast'); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 5200); }
+/* ---------- Saying things ---------- */
 const say = (text) => { liveEl.textContent = ''; requestAnimationFrame(() => (liveEl.textContent = text)); };
+function toast(text, undo) {
+  const t = $('#toast'); t.innerHTML = `<span>${h(text)}</span>${undo ? `<button data-act="${undo.act}" data-id="${undo.id || ''}">${undo.label}</button>` : ''}`; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 6000);
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* older or locked-down browsers */ }
+  const a = document.createElement('textarea'); a.value = text; a.className = 'sr'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; } a.remove(); return ok;
+}
+const handOff = async (text, after) => { const ok = await copy(text); toast(`${ok ? 'Copied' : 'Copy this yourself'}: \u201c${text}\u201d. ${after}`); };
 
-const ACT = {
-  go: (el) => go(el.dataset.to, { from: el.closest('.tabs') ? null : el }),
-  open: (el) => go(homeOf(el.dataset.id), { league: el.dataset.id, from: el }),
-  cell: (el) => { const id = el.dataset.id, keep = ['lineup', 'team'].includes(S.view); go(keep ? S.view : homeOf(id), { league: id, from: el }); },
-  player: (el) => go('player', { player: el.dataset.id, from: el }),
-  moment: (el) => { S.moment = el.dataset.v; S.league = RUN[S.moment][0]; render(); },
-  theme: (el) => { S.theme = el.dataset.v; const r = document.documentElement; S.theme === 'auto' ? r.removeAttribute('data-theme') : r.setAttribute('data-theme', S.theme); render({ pen: false }); },
-  swap: (el) => { const id = S.league, o = new Set(S.off[id] || []); o.has(el.dataset.id) ? o.delete(el.dataset.id) : o.add(el.dataset.id); S.off[id] = [...o]; render({ pen: false }); },
-  apply: () => { const l = LG[S.league], a = lineupState(l).win; S.plan[l.id] = true; const b = lineupState(l).win; moveLine(a, b, () => render({ pen: false })); renderDesk(); strapEl.innerHTML = lineupStrap(l, lineupState(l)); say(`${l.name} lineup planned. ${Math.round(b)} percent to win. Undo is available.`); },
-  undo: () => { const l = LG[S.league], a = lineupState(l).win; delete S.plan[l.id]; const b = lineupState(l).win; moveLine(a, b, () => render()); renderDesk(); strapEl.innerHTML = lineupStrap(l, lineupState(l)); say(`Undone. ${l.name} is back to ${Math.round(b)} percent.`); },
-};
+/* ---------- Lineup ---------- */
 /* Applying a lineup moves the white line up to the yellow one: the only thing that changed. */
 function moveLine(a, b, then) {
   const f = $('.field'), n = $('#win-n'); if (!f || still()) return then();
-  const t0 = performance.now(), D = 320; f.classList.add('moving');
-  const step = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - (1 - k) ** 3, v = a + (b - a) * e; f.style.setProperty('--now', v.toFixed(2)); n.textContent = Math.round(v); k < 1 ? requestAnimationFrame(step) : then(); };
+  const t0 = performance.now(), D0 = 320;
+  const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / D0)), e = 1 - (1 - k) ** 3, v = a + (b - a) * e; if (!f.isConnected) return; f.style.setProperty('--now', v.toFixed(2)); n.textContent = Math.round(v); k < 1 ? requestAnimationFrame(step) : then(); };
   requestAnimationFrame(step);
 }
+function setPlan(id, on) {
+  const l = LG[id], a = lineupState(l).win; if (on) S.plan[id] = true; else delete S.plan[id];
+  const st = lineupState(l); renderDesk();
+  if (S.view === 'lineup' && S.league === id) { strapEl.innerHTML = lineupStrap(l, st); moveLine(a, st.win, () => { if (S.view === 'lineup') render({ pen: !on }); }); } else render();
+  say(on ? `${l.name} lineup planned, ${Math.round(st.win)} percent to win. Undo is available.` : `Undone. ${l.name} is back to ${Math.round(st.win)} percent.`);
+}
+const lineupText = (l) => { const w = lineupState(l).w; return `${l.name}: ${w.legal.map((c) => `start ${full(c.start)}, sit ${full(c.sit)}`).join('; ')}`; };
+
+/* ---------- Draft: picks arrive on a timer; the owner's own pick waits for the owner ---------- */
+function startDraft() { if (!startDraft.on) { startDraft.on = true; setInterval(tick, 1000); } }
+function tick() {
+  if (DR.paused || !onClock()) return;
+  if (isMine()) { DR.clock -= 1; if (DR.clock <= 0) return takePick(DR.rest[0]); const t = clockFmt(DR.clock), e = $('#y-clock'); if (e) e.textContent = t; const c = $(`#desk [data-id="${D.league}"] b`); if (c && S.moment === 'offseason') c.textContent = t; if (DR.clock === 30 || DR.clock === 10) say(`${DR.clock} seconds left on your pick.`); }
+  else { DR.wait -= 1; if (DR.wait <= 0) return takePick(DR.rest[0]); const e = $('#ck-wait'); if (e) e.textContent = `Next pick in ${DR.wait}`; }
+}
+/** Records one pick. When the owner takes someone else, the script simply skips him later. */
+function takePick(id, quiet) {
+  const o = onClock(); if (!o) return;
+  DR.taken.push({ id, n: o.pick }); DR.rest = DR.rest.filter((x) => x !== id); if (o.team === ME) DR.mine.push(id);
+  if (DR.chosen === id || o.team === ME) DR.chosen = null; DR.wait = 4; DR.clock = D.clockSeconds; DR.sent = false;
+  if (quiet) return;
+  paintDraft(true); const p = RK[id]; say(`${o.label}. ${teamSays(o.team)} ${p.name}, ${POS_WORD[p.pos]}.${isMine() ? ' You are on the clock.' : ''}`);
+}
+function paintDraft(reveal) {
+  if (S.view !== 'draft') return S.moment === 'offseason' ? renderDesk() : undefined;
+  const key = focusKey(), W = fitW('draft'), air = $('#air'), m = isMine();
+  air.className = `stage draft ${m ? 'go' : ''}`; air.innerHTML = `<div class="turf"></div><h1 class="sr">${D.name}</h1>${draftStage(W)}`;
+  if (reveal && !still()) { air.classList.add('reveal'); setTimeout(() => air.classList.remove('reveal'), 420); }
+  $('#ticks').innerHTML = tickHtml(); $('#run').textContent = runNote(); $('#board').innerHTML = boardHtml(); paintStrap(); renderDesk(); refocus(key);
+}
+const paintStrap = () => { const had = strapEl.contains(document.activeElement) ? document.activeElement.dataset.act : null; strapEl.innerHTML = draftStrap(); if (had) $(`[data-act="${had}"]`, strapEl)?.focus({ preventScroll: true }); };
+
+/* ---------- Actions ---------- */
+const ACT = {
+  go: (el) => go(el.dataset.to, { edge: el.closest('.tabs') ? null : edgeOf(el) }),
+  open: (el) => go(homeOf(el.dataset.id), { league: el.dataset.id, edge: edgeOf(el) }),
+  cell: (el) => { const id = el.dataset.id; if (S.view !== 'home' && id === S.now && S.view === homeOf(id)) return scrollTo({ top: 0, behavior: still() ? 'auto' : 'smooth' }); go(S.view === 'team' || S.view === 'trade' ? S.view : homeOf(id), { league: id, edge: edgeOf(el) }); },
+  player: (el) => go('player', { player: el.dataset.id, edge: edgeOf(el) }),
+  moment: (el) => { S.moment = el.dataset.v; S.story = null; S.league = RUN[S.moment][0]; S.picked = false; render({ top: true }); },
+  theme: (el) => { S.theme = el.dataset.v; S.theme === 'auto' ? rootEl.removeAttribute('data-theme') : rootEl.setAttribute('data-theme', S.theme); render({ pen: false }); },
+
+  swap: (el) => { const id = S.league, o = new Set(S.off[id] || []); o.has(el.dataset.id) ? o.delete(el.dataset.id) : o.add(el.dataset.id); S.off[id] = [...o]; render({ pen: false }); const w = lineupState(LG[id]); say(`${plural(w.w.legal.length, 'swap')} included, ${Math.round(w.target)} percent to win.`); },
+  apply: () => setPlan(S.league, true),
+  undo: () => setPlan(S.league, false),
+  'next-league': () => { const r = RUN.gameday, id = r.find((x) => x !== S.league && lineupState(LG[x]).open) || r[(r.indexOf(S.league) + 1) % r.length]; go('lineup', { league: id, edge: [innerWidth, innerWidth] }); },
+  'copy-lineup': () => handOff(lineupText(LG[S.league]), 'The real app opens Sleeper here. Nothing changes until you set it there.'),
+
+  use: (el) => { const id = el.dataset.id, l = LG[id]; S.plan[id] = true; const st = lineupState(l), nx = openStories()[0]; S.story = nx ? nx.id : `lineup-${id}`; wipe(() => render({ top: true }), [innerWidth, innerWidth]); toast(`${shortName(l)} planned at ${Math.round(st.win)}%. Set it in Sleeper when you are done here.`, { act: 'use-undo', id, label: 'Undo' }); say(`${l.name} planned. ${nx ? `Next: ${nx.title}` : 'That was the last one.'}`); },
+  'use-undo': (el) => { delete S.plan[el.dataset.id]; S.story = `lineup-${el.dataset.id}`; $('#toast').hidden = true; render({ top: true }); say('Undone.'); },
+  skip: () => step(1),
+  story: (el) => { const e = edgeOf(el); wipe(() => { S.story = el.dataset.id; render({ top: true }); }, e); },
+  'story-undo': (el) => { const s = queue().find((x) => x.id === el.dataset.id); if (s.kind === 'lineup') delete S.plan[s.league]; else delete S.done[s.id]; render(); },
+  remind: () => { S.done.check = true; const nx = openStories()[0]; if (nx) S.story = nx.id; wipe(() => render({ top: true }), [innerWidth, innerWidth]); toast('Reminder set for 11:55 AM in this sample.', { act: 'remind-undo', label: 'Undo' }); },
+  'remind-undo': () => { delete S.done.check; S.story = 'check'; $('#toast').hidden = true; render({ top: true }); },
+  'plan-go': () => { go('team', { league: FFCC.outlook.league, edge: [innerWidth, innerWidth] }); setTimeout(() => $('#plan')?.scrollIntoView({ block: 'start' }), still() || !document.startViewTransition ? 0 : 60); },
+
+  tape: (el) => { S.tape = S.tape === el.dataset.id ? null : el.dataset.id; const k = focusKey(); $('#tape').innerHTML = tapeHtml(S.step); refocus(k); },
+  step: (el) => { S.step = el.dataset.id; render({ pen: false }); const t = tradeAt(S.step); say(`${STEPS.find((x) => x.key === S.step).text}. Market value ${signed(t.you.market, 0)}, value in two years ${signed(t.you.future, 0)}.`); },
+  'trade-league': (el) => go('trade', { league: T.league, edge: edgeOf(el) }),
+  'copy-trade': () => handOff(`${full(giveP)}${S.step === 'target' ? ` and my ${PICK.pick}` : ''} for ${full(getP)}`, 'The real app opens Sleeper here. Nothing is sent until you send it.'),
+
+  choose: (el) => { DR.chosen = DR.chosen === el.dataset.id ? null : el.dataset.id; const k = focusKey(); $('#board').innerHTML = boardHtml(); paintStrap(); refocus(k); const p = RK[el.dataset.id]; say(DR.chosen ? `${p.name} is your target.` : 'Back to our pick.'); },
+  'draft-pick': async () => { if (DR.sent || !isMine()) return; const p = DR.chosen ? RK[DR.chosen] : adviceNow().p, n = pickNo(); DR.sent = true; paintStrap(); const ok = await copy(p.name); toast(`${ok ? 'Copied' : 'Pick'} \u201c${p.name}\u201d. You make the pick in Sleeper; this sample plays it back.`); setTimeout(() => { if (pickNo() !== n) return; if (S.view === 'draft') scrollTo(0, 0); takePick(p.id); }, still() ? 400 : 1000); },
+  pause: () => { DR.paused = !DR.paused; paintStrap(); const e = $('#ck-wait'); if (e) e.textContent = DR.paused ? 'Paused' : `Next pick in ${DR.wait}`; say(DR.paused ? 'Draft paused.' : 'Draft running.'); },
+  'to-me': () => { let guard = 60; while (onClock() && !isMine() && guard--) takePick(DR.rest[0], true); DR.paused = false; paintDraft(true); scrollTo(0, 0); say(isMine() ? 'You are on the clock.' : 'The draft is over.'); },
+  redraft: () => { Object.assign(DR, { taken: D.script.slice(0, D.startAt).map((id, i) => ({ id, n: i + 1 })), rest: D.script.slice(D.startAt), wait: 5, clock: D.clockSeconds, paused: false, chosen: null, mine: [], sent: false }); paintDraft(true); },
+
+  depth: () => { S.depthAll = !S.depthAll; render({ pen: false }); },
+  plan: (el) => { S.plan3 = +el.dataset.v; render({ pen: false }); },
+  'plan-set': () => { S.done.plan = FFCC.outlook.plans[S.plan3].name; render({ pen: false }); say(`Plan set: ${S.done.plan}.`); },
+  'plan-undo': () => { delete S.done.plan; render({ pen: false }); },
+  'open-plan': (el) => { const e = edgeOf(el); go('team', { league: FFCC.outlook.league, edge: e }); },
+  watch: () => { const k = `watch-${S.player}`; S.done[k] = !S.done[k]; render({ pen: false }); say(S.done[k] ? 'Watching both signs.' : 'Stopped watching.'); },
+};
+function step(d) {
+  const q = queue(), n = q.length, at = q.indexOf(currentStory()); let k = at;
+  for (let i = 0; i < n; i++) { k = (k + d + n) % n; if (!isDone(q[k])) break; }
+  wipe(() => { S.story = q[k].id; render({ top: true }); }, d > 0 ? [innerWidth, innerWidth] : [0, 0]);
+}
 document.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el, e); });
-let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => render({ pen: false }), 120); });
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'w') return;
+  const was = verdictWords(S.w).v.level; S.w = e.target.value / 100; const now = verdictWords(S.w);
+  $('.slide').style.setProperty('--w', `${S.w * 100}%`); $('#verdict').innerHTML = verdictHtml(); e.target.setAttribute('aria-valuetext', `${lean(S.w)}. ${now.text}`);
+  if (was !== now.v.level) strapEl.innerHTML = tradeStrap();
+});
+/* Chart readouts: tap, hover or focus a week; drag across the value line. */
+const tip = (e) => { const g = e.target.closest?.('.wk'); if (g) { $('#tip').textContent = g.dataset.tip; viewEl.querySelectorAll('.wk.on').forEach((x) => x.classList.remove('on')); g.classList.add('on'); } };
+document.addEventListener('pointerover', tip); document.addEventListener('focusin', tip); document.addEventListener('click', tip);
+document.addEventListener('pointermove', (e) => {
+  const c = e.target.closest?.('.chart.value'); if (!c) return;
+  const i = INTEL[S.player], v = i.valueHistory, r = c.getBoundingClientRect(), x = (e.clientX - r.left) * c.dataset.w / r.width, x0 = +c.dataset.x0, x1 = +c.dataset.x1, k = Math.max(0, Math.min(v.length - 1, Math.round((x - x0) / (x1 - x0) * (v.length - 1)))), m = $('.ln', c).getAttribute('d').slice(1).split('L')[k].split(' ');
+  const g = $('.cross', c); g.removeAttribute('hidden'); g.firstElementChild.setAttribute('x1', m[0]); g.firstElementChild.setAttribute('x2', m[0]); g.lastElementChild.setAttribute('cx', m[0]); g.lastElementChild.setAttribute('cy', m[1]);
+  $('#vtip').textContent = `${k === v.length - 1 ? 'Now' : `${v.length - 1 - k} months ago`}: ${v[k].toLocaleString('en-US')}`;
+});
+/* Swipe left or right on a stage: the next or previous story, or the next league's lineup. */
+let sx = 0, sy = 0;
+document.addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (Math.abs(dx) < 70 || Math.abs(dy) > 45 || !e.target.closest?.('.stage')) return;
+  if (S.view === 'next') step(dx < 0 ? 1 : -1);
+  else if (S.view === 'lineup') { const r = RUN.gameday, k = (r.indexOf(S.league) + (dx < 0 ? 1 : -1) + r.length) % r.length; go('lineup', { league: r[k], edge: dx < 0 ? [innerWidth, innerWidth] : [0, 0] }); }
+}, { passive: true });
+let rs, rw = vw(); addEventListener('resize', () => { if (vw() === rw) return; rw = vw(); clearTimeout(rs); rs = setTimeout(() => render({ pen: false }), 120); });
+matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => render({ pen: false }));
 render({ top: true });
 
 </script>

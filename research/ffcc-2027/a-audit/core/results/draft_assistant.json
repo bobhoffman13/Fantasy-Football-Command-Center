@@ -1,0 +1,111 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "note": "Points are projected starting-lineup points per game. A synthetic result shows the logic flaw, not a real-league effect size."
+ },
+ "rows": [
+  {
+   "league": "12-team 1QB, K and DEF in the rankings",
+   "drafts": 300,
+   "assistantPpg": 97,
+   "bestAvailablePpg": 108.6,
+   "skillOnlyDifference": 1.8,
+   "difference": -11.7,
+   "ci95": [
+    -12.2,
+    -11.2
+   ],
+   "assistantDraftsWithAnEmptyStartingSlot": 300,
+   "bestAvailableDraftsWithAnEmptySlot": 0,
+   "slotsLeftEmpty": {
+    "K": 300,
+    "DEF": 180
+   },
+   "assistantRoster": {
+    "QB": 3,
+    "RB": 4.2,
+    "WR": 5.4,
+    "TE": 2,
+    "K": 0,
+    "DEF": 0.4
+   },
+   "bestAvailableRoster": {
+    "QB": 1.9,
+    "RB": 4.3,
+    "WR": 5.3,
+    "TE": 1.6,
+    "K": 1,
+    "DEF": 1
+   }
+  },
+  {
+   "league": "12-team 1QB, skill players only in the rankings",
+   "drafts": 300,
+   "assistantPpg": 93.5,
+   "bestAvailablePpg": 91.7,
+   "skillOnlyDifference": 1.7,
+   "difference": 1.7,
+   "ci95": [
+    1.5,
+    2
+   ],
+   "assistantDraftsWithAnEmptyStartingSlot": 300,
+   "bestAvailableDraftsWithAnEmptySlot": 300,
+   "slotsLeftEmpty": {
+    "K": 300,
+    "DEF": 300
+   },
+   "assistantRoster": {
+    "QB": 3.2,
+    "RB": 4.1,
+    "WR": 5.4,
+    "TE": 2.3,
+    "K": 0,
+    "DEF": 0
+   },
+   "bestAvailableRoster": {
+    "QB": 2,
+    "RB": 5.2,
+    "WR": 5.9,
+    "TE": 1.9,
+    "K": 0,
+    "DEF": 0
+   }
+  },
+  {
+   "league": "10-team Superflex, K and DEF in the rankings",
+   "drafts": 300,
+   "assistantPpg": 113.8,
+   "bestAvailablePpg": 129.1,
+   "skillOnlyDifference": 1.8,
+   "difference": -15.3,
+   "ci95": [
+    -15.5,
+    -15.1
+   ],
+   "assistantDraftsWithAnEmptyStartingSlot": 300,
+   "bestAvailableDraftsWithAnEmptySlot": 0,
+   "slotsLeftEmpty": {
+    "K": 300,
+    "DEF": 300,
+    "TE": 1
+   },
+   "assistantRoster": {
+    "QB": 5.5,
+    "RB": 3.8,
+    "WR": 5.1,
+    "TE": 1.7,
+    "K": 0,
+    "DEF": 0
+   },
+   "bestAvailableRoster": {
+    "QB": 3,
+    "RB": 4.1,
+    "WR": 5.4,
+    "TE": 1.5,
+    "K": 1,
+    "DEF": 1
+   }
+  }
+ ]
+}

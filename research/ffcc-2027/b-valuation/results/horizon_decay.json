@@ -11,245 +11,270 @@
  "consensus": {
   "QB": {
    "1": {
-    "spearman": 0.457,
+    "spearman": 0.483,
     "ci": [
-     0.421,
-     0.498
+     0.459,
+     0.507
     ],
-    "pearson": 0.546,
+    "pearson": 0.559,
+    "samePlayersRankedByProduction": 0.486,
     "n": 192,
     "seasons": 6
    },
    "2": {
-    "spearman": 0.476,
+    "spearman": 0.489,
     "ci": [
-     0.374,
-     0.578
+     0.394,
+     0.584
     ],
     "pearson": 0.513,
+    "samePlayersRankedByProduction": 0.368,
     "n": 160,
     "seasons": 5
    },
    "3": {
-    "spearman": 0.544,
+    "spearman": 0.542,
     "ci": [
-     0.496,
-     0.594
+     0.494,
+     0.604
     ],
     "pearson": 0.564,
+    "samePlayersRankedByProduction": 0.375,
     "n": 128,
     "seasons": 4
    },
    "4": {
-    "spearman": 0.503,
+    "spearman": 0.504,
     "ci": [
      0.467,
-     0.532
+     0.535
     ],
-    "pearson": 0.508,
+    "pearson": 0.512,
+    "samePlayersRankedByProduction": 0.258,
     "n": 96,
     "seasons": 3
    },
    "5": {
-    "spearman": 0.475,
+    "spearman": 0.481,
     "ci": null,
-    "pearson": 0.511,
+    "pearson": 0.509,
+    "samePlayersRankedByProduction": 0.077,
     "n": 64,
     "seasons": 2
    }
   },
   "RB": {
    "1": {
-    "spearman": 0.665,
+    "spearman": 0.653,
     "ci": [
-     0.627,
-     0.705
+     0.612,
+     0.69
     ],
-    "pearson": 0.607,
+    "pearson": 0.602,
+    "samePlayersRankedByProduction": 0.496,
     "n": 360,
     "seasons": 6
    },
    "2": {
-    "spearman": 0.586,
+    "spearman": 0.58,
     "ci": [
-     0.542,
-     0.625
+     0.549,
+     0.607
     ],
-    "pearson": 0.592,
+    "pearson": 0.597,
+    "samePlayersRankedByProduction": 0.334,
     "n": 300,
     "seasons": 5
    },
    "3": {
-    "spearman": 0.568,
+    "spearman": 0.563,
     "ci": [
-     0.5,
-     0.643
+     0.49,
+     0.644
     ],
-    "pearson": 0.571,
+    "pearson": 0.569,
+    "samePlayersRankedByProduction": 0.236,
     "n": 240,
     "seasons": 4
    },
    "4": {
-    "spearman": 0.515,
+    "spearman": 0.508,
     "ci": [
-     0.459,
+     0.451,
      0.58
     ],
-    "pearson": 0.541,
+    "pearson": 0.545,
+    "samePlayersRankedByProduction": 0.223,
     "n": 180,
     "seasons": 3
    },
    "5": {
-    "spearman": 0.461,
+    "spearman": 0.456,
     "ci": null,
-    "pearson": 0.54,
+    "pearson": 0.543,
+    "samePlayersRankedByProduction": 0.178,
     "n": 120,
     "seasons": 2
    }
   },
   "WR": {
    "1": {
-    "spearman": 0.62,
+    "spearman": 0.621,
     "ci": [
-     0.577,
-     0.664
+     0.586,
+     0.658
     ],
-    "pearson": 0.602,
+    "pearson": 0.605,
+    "samePlayersRankedByProduction": 0.541,
     "n": 432,
     "seasons": 6
    },
    "2": {
-    "spearman": 0.593,
+    "spearman": 0.598,
     "ci": [
-     0.545,
-     0.633
+     0.552,
+     0.626
     ],
-    "pearson": 0.583,
+    "pearson": 0.585,
+    "samePlayersRankedByProduction": 0.376,
     "n": 360,
     "seasons": 5
    },
    "3": {
-    "spearman": 0.587,
+    "spearman": 0.602,
     "ci": [
-     0.551,
-     0.624
+     0.572,
+     0.637
     ],
-    "pearson": 0.596,
+    "pearson": 0.592,
+    "samePlayersRankedByProduction": 0.273,
     "n": 288,
     "seasons": 4
    },
    "4": {
-    "spearman": 0.549,
+    "spearman": 0.556,
     "ci": [
-     0.514,
-     0.575
+     0.511,
+     0.583
     ],
-    "pearson": 0.509,
+    "pearson": 0.505,
+    "samePlayersRankedByProduction": 0.176,
     "n": 216,
     "seasons": 3
    },
    "5": {
-    "spearman": 0.507,
+    "spearman": 0.521,
     "ci": null,
-    "pearson": 0.408,
+    "pearson": 0.412,
+    "samePlayersRankedByProduction": 0.121,
     "n": 144,
     "seasons": 2
    }
   },
   "TE": {
    "1": {
-    "spearman": 0.619,
+    "spearman": 0.623,
     "ci": [
-     0.571,
-     0.676
+     0.573,
+     0.68
     ],
-    "pearson": 0.554,
+    "pearson": 0.557,
+    "samePlayersRankedByProduction": 0.518,
     "n": 168,
     "seasons": 6
    },
    "2": {
-    "spearman": 0.555,
+    "spearman": 0.561,
     "ci": [
-     0.484,
-     0.618
+     0.485,
+     0.637
     ],
-    "pearson": 0.531,
+    "pearson": 0.535,
+    "samePlayersRankedByProduction": 0.41,
     "n": 140,
     "seasons": 5
    },
    "3": {
-    "spearman": 0.554,
+    "spearman": 0.574,
     "ci": [
-     0.513,
-     0.602
+     0.538,
+     0.609
     ],
-    "pearson": 0.499,
+    "pearson": 0.521,
+    "samePlayersRankedByProduction": 0.377,
     "n": 112,
     "seasons": 4
    },
    "4": {
-    "spearman": 0.538,
+    "spearman": 0.534,
     "ci": [
-     0.463,
-     0.631
+     0.444,
+     0.637
     ],
-    "pearson": 0.53,
+    "pearson": 0.544,
+    "samePlayersRankedByProduction": 0.444,
     "n": 84,
     "seasons": 3
    },
    "5": {
-    "spearman": 0.569,
+    "spearman": 0.572,
     "ci": null,
-    "pearson": 0.747,
+    "pearson": 0.742,
+    "samePlayersRankedByProduction": 0.459,
     "n": 56,
     "seasons": 2
    }
   },
   "ALL": {
    "1": {
-    "spearman": 0.504,
+    "spearman": 0.516,
     "ci": [
-     0.463,
-     0.546
+     0.479,
+     0.552
     ],
-    "pearson": 0.494,
+    "pearson": 0.499,
+    "samePlayersRankedByProduction": 0.48,
     "n": 900,
     "seasons": 6
    },
    "2": {
-    "spearman": 0.501,
+    "spearman": 0.516,
     "ci": [
-     0.467,
-     0.534
+     0.474,
+     0.561
     ],
-    "pearson": 0.484,
+    "pearson": 0.492,
+    "samePlayersRankedByProduction": 0.344,
     "n": 750,
     "seasons": 5
    },
    "3": {
-    "spearman": 0.511,
+    "spearman": 0.518,
     "ci": [
-     0.496,
-     0.526
+     0.497,
+     0.533
     ],
-    "pearson": 0.506,
+    "pearson": 0.508,
+    "samePlayersRankedByProduction": 0.272,
     "n": 600,
     "seasons": 4
    },
    "4": {
-    "spearman": 0.479,
+    "spearman": 0.471,
     "ci": [
      0.409,
-     0.522
+     0.524
     ],
-    "pearson": 0.462,
+    "pearson": 0.466,
+    "samePlayersRankedByProduction": 0.2,
     "n": 450,
     "seasons": 3
    },
    "5": {
-    "spearman": 0.457,
+    "spearman": 0.475,
     "ci": null,
-    "pearson": 0.464,
+    "pearson": 0.479,
+    "samePlayersRankedByProduction": 0.14,
     "n": 300,
     "seasons": 2
    }
@@ -264,6 +289,7 @@
      0.609
     ],
     "pearson": 0.61,
+    "samePlayersRankedByProduction": 0.493,
     "n": 192,
     "seasons": 6
    },
@@ -274,6 +300,7 @@
      0.563
     ],
     "pearson": 0.535,
+    "samePlayersRankedByProduction": 0.302,
     "n": 160,
     "seasons": 5
    },
@@ -284,6 +311,7 @@
      0.493
     ],
     "pearson": 0.541,
+    "samePlayersRankedByProduction": 0.269,
     "n": 128,
     "seasons": 4
    },
@@ -294,6 +322,7 @@
      0.526
     ],
     "pearson": 0.486,
+    "samePlayersRankedByProduction": 0.244,
     "n": 96,
     "seasons": 3
    },
@@ -301,6 +330,7 @@
     "spearman": 0.474,
     "ci": null,
     "pearson": 0.527,
+    "samePlayersRankedByProduction": 0.101,
     "n": 64,
     "seasons": 2
    }
@@ -313,6 +343,7 @@
      0.701
     ],
     "pearson": 0.622,
+    "samePlayersRankedByProduction": 0.503,
     "n": 360,
     "seasons": 6
    },
@@ -323,6 +354,7 @@
      0.619
     ],
     "pearson": 0.602,
+    "samePlayersRankedByProduction": 0.336,
     "n": 300,
     "seasons": 5
    },
@@ -333,6 +365,7 @@
      0.642
     ],
     "pearson": 0.572,
+    "samePlayersRankedByProduction": 0.241,
     "n": 240,
     "seasons": 4
    },
@@ -343,6 +376,7 @@
      0.58
     ],
     "pearson": 0.534,
+    "samePlayersRankedByProduction": 0.231,
     "n": 180,
     "seasons": 3
    },
@@ -350,6 +384,7 @@
     "spearman": 0.461,
     "ci": null,
     "pearson": 0.539,
+    "samePlayersRankedByProduction": 0.181,
     "n": 120,
     "seasons": 2
    }
@@ -362,6 +397,7 @@
      0.666
     ],
     "pearson": 0.611,
+    "samePlayersRankedByProduction": 0.539,
     "n": 432,
     "seasons": 6
    },
@@ -372,6 +408,7 @@
      0.643
     ],
     "pearson": 0.593,
+    "samePlayersRankedByProduction": 0.37,
     "n": 360,
     "seasons": 5
    },
@@ -382,6 +419,7 @@
      0.623
     ],
     "pearson": 0.602,
+    "samePlayersRankedByProduction": 0.265,
     "n": 288,
     "seasons": 4
    },
@@ -392,6 +430,7 @@
      0.575
     ],
     "pearson": 0.522,
+    "samePlayersRankedByProduction": 0.164,
     "n": 216,
     "seasons": 3
    },
@@ -399,38 +438,42 @@
     "spearman": 0.508,
     "ci": null,
     "pearson": 0.426,
+    "samePlayersRankedByProduction": 0.113,
     "n": 144,
     "seasons": 2
    }
   },
   "TE": {
    "1": {
-    "spearman": 0.603,
+    "spearman": 0.618,
     "ci": [
-     0.544,
-     0.675
+     0.565,
+     0.679
     ],
-    "pearson": 0.567,
+    "pearson": 0.571,
+    "samePlayersRankedByProduction": 0.522,
     "n": 168,
     "seasons": 6
    },
    "2": {
-    "spearman": 0.53,
+    "spearman": 0.543,
     "ci": [
-     0.429,
-     0.607
+     0.432,
+     0.635
     ],
-    "pearson": 0.541,
+    "pearson": 0.542,
+    "samePlayersRankedByProduction": 0.412,
     "n": 140,
     "seasons": 5
    },
    "3": {
-    "spearman": 0.536,
+    "spearman": 0.568,
     "ci": [
-     0.481,
-     0.595
+     0.531,
+     0.604
     ],
-    "pearson": 0.509,
+    "pearson": 0.52,
+    "samePlayersRankedByProduction": 0.385,
     "n": 112,
     "seasons": 4
    },
@@ -441,6 +484,7 @@
      0.614
     ],
     "pearson": 0.528,
+    "samePlayersRankedByProduction": 0.452,
     "n": 84,
     "seasons": 3
    },
@@ -448,6 +492,7 @@
     "spearman": 0.574,
     "ci": null,
     "pearson": 0.738,
+    "samePlayersRankedByProduction": 0.468,
     "n": 56,
     "seasons": 2
    }
@@ -460,6 +505,7 @@
      0.608
     ],
     "pearson": 0.544,
+    "samePlayersRankedByProduction": 0.507,
     "n": 900,
     "seasons": 6
    },
@@ -470,6 +516,7 @@
      0.554
     ],
     "pearson": 0.538,
+    "samePlayersRankedByProduction": 0.36,
     "n": 750,
     "seasons": 5
    },
@@ -480,6 +527,7 @@
      0.574
     ],
     "pearson": 0.538,
+    "samePlayersRankedByProduction": 0.27,
     "n": 600,
     "seasons": 4
    },
@@ -490,6 +538,7 @@
      0.509
     ],
     "pearson": 0.49,
+    "samePlayersRankedByProduction": 0.213,
     "n": 450,
     "seasons": 3
    },
@@ -497,8 +546,541 @@
     "spearman": 0.461,
     "ci": null,
     "pearson": 0.47,
+    "samePlayersRankedByProduction": 0.151,
     "n": 300,
     "seasons": 2
+   }
+  }
+ },
+ "valueByTier": {
+  "QB": {
+   "top (1-8)": {
+    "1": {
+     "seasonValue": 98.4,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.96,
+     "n": 48
+    },
+    "2": {
+     "seasonValue": 83.4,
+     "shareOfYear1": 0.81,
+     "stillAboveZero": 0.93,
+     "n": 40
+    },
+    "3": {
+     "seasonValue": 80.3,
+     "shareOfYear1": 0.76,
+     "stillAboveZero": 0.94,
+     "n": 32
+    },
+    "4": {
+     "seasonValue": 70.8,
+     "shareOfYear1": 0.64,
+     "stillAboveZero": 0.92,
+     "n": 24
+    },
+    "5": {
+     "seasonValue": 66.5,
+     "shareOfYear1": 0.57,
+     "stillAboveZero": 0.88,
+     "n": 16
+    }
+   },
+   "next (9-24)": {
+    "1": {
+     "seasonValue": 44.6,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.74,
+     "n": 96
+    },
+    "2": {
+     "seasonValue": 37.7,
+     "shareOfYear1": 0.85,
+     "stillAboveZero": 0.7,
+     "n": 80
+    },
+    "3": {
+     "seasonValue": 26.5,
+     "shareOfYear1": 0.6,
+     "stillAboveZero": 0.55,
+     "n": 64
+    },
+    "4": {
+     "seasonValue": 25.8,
+     "shareOfYear1": 0.55,
+     "stillAboveZero": 0.44,
+     "n": 48
+    },
+    "5": {
+     "seasonValue": 32.2,
+     "shareOfYear1": 0.63,
+     "stillAboveZero": 0.5,
+     "n": 32
+    }
+   }
+  },
+  "RB": {
+   "top (1-12)": {
+    "1": {
+     "seasonValue": 104.8,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.99,
+     "n": 72
+    },
+    "2": {
+     "seasonValue": 99.7,
+     "shareOfYear1": 0.99,
+     "stillAboveZero": 0.95,
+     "n": 60
+    },
+    "3": {
+     "seasonValue": 91.0,
+     "shareOfYear1": 0.9,
+     "stillAboveZero": 0.9,
+     "n": 48
+    },
+    "4": {
+     "seasonValue": 70.5,
+     "shareOfYear1": 0.68,
+     "stillAboveZero": 0.67,
+     "n": 36
+    },
+    "5": {
+     "seasonValue": 74.5,
+     "shareOfYear1": 0.71,
+     "stillAboveZero": 0.58,
+     "n": 24
+    }
+   },
+   "next (13-36)": {
+    "1": {
+     "seasonValue": 49.4,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.74,
+     "n": 144
+    },
+    "2": {
+     "seasonValue": 39.2,
+     "shareOfYear1": 0.81,
+     "stillAboveZero": 0.57,
+     "n": 120
+    },
+    "3": {
+     "seasonValue": 33.7,
+     "shareOfYear1": 0.74,
+     "stillAboveZero": 0.45,
+     "n": 96
+    },
+    "4": {
+     "seasonValue": 25.9,
+     "shareOfYear1": 0.54,
+     "stillAboveZero": 0.43,
+     "n": 72
+    },
+    "5": {
+     "seasonValue": 19.7,
+     "shareOfYear1": 0.45,
+     "stillAboveZero": 0.29,
+     "n": 48
+    }
+   }
+  },
+  "WR": {
+   "top (1-12)": {
+    "1": {
+     "seasonValue": 97.4,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 1.0,
+     "n": 72
+    },
+    "2": {
+     "seasonValue": 87.4,
+     "shareOfYear1": 0.88,
+     "stillAboveZero": 0.93,
+     "n": 60
+    },
+    "3": {
+     "seasonValue": 81.5,
+     "shareOfYear1": 0.81,
+     "stillAboveZero": 0.96,
+     "n": 48
+    },
+    "4": {
+     "seasonValue": 71.8,
+     "shareOfYear1": 0.72,
+     "stillAboveZero": 0.89,
+     "n": 36
+    },
+    "5": {
+     "seasonValue": 43.8,
+     "shareOfYear1": 0.48,
+     "stillAboveZero": 0.75,
+     "n": 24
+    }
+   },
+   "next (13-48)": {
+    "1": {
+     "seasonValue": 44.1,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.76,
+     "n": 216
+    },
+    "2": {
+     "seasonValue": 39.6,
+     "shareOfYear1": 0.86,
+     "stillAboveZero": 0.68,
+     "n": 180
+    },
+    "3": {
+     "seasonValue": 32.8,
+     "shareOfYear1": 0.73,
+     "stillAboveZero": 0.54,
+     "n": 144
+    },
+    "4": {
+     "seasonValue": 27.1,
+     "shareOfYear1": 0.61,
+     "stillAboveZero": 0.45,
+     "n": 108
+    },
+    "5": {
+     "seasonValue": 18.9,
+     "shareOfYear1": 0.39,
+     "stillAboveZero": 0.35,
+     "n": 72
+    }
+   }
+  },
+  "TE": {
+   "top (1-5)": {
+    "1": {
+     "seasonValue": 82.1,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 1.0,
+     "n": 30
+    },
+    "2": {
+     "seasonValue": 73.1,
+     "shareOfYear1": 0.92,
+     "stillAboveZero": 1.0,
+     "n": 25
+    },
+    "3": {
+     "seasonValue": 71.4,
+     "shareOfYear1": 0.9,
+     "stillAboveZero": 0.95,
+     "n": 20
+    },
+    "4": {
+     "seasonValue": 61.2,
+     "shareOfYear1": 0.75,
+     "stillAboveZero": 0.87,
+     "n": 15
+    },
+    "5": {
+     "seasonValue": 63.5,
+     "shareOfYear1": 0.77,
+     "stillAboveZero": 1.0,
+     "n": 10
+    }
+   },
+   "next (6-14)": {
+    "1": {
+     "seasonValue": 43.2,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.8,
+     "n": 54
+    },
+    "2": {
+     "seasonValue": 35.4,
+     "shareOfYear1": 0.79,
+     "stillAboveZero": 0.62,
+     "n": 45
+    },
+    "3": {
+     "seasonValue": 21.9,
+     "shareOfYear1": 0.5,
+     "stillAboveZero": 0.56,
+     "n": 36
+    },
+    "4": {
+     "seasonValue": 28.4,
+     "shareOfYear1": 0.69,
+     "stillAboveZero": 0.48,
+     "n": 27
+    },
+    "5": {
+     "seasonValue": 13.7,
+     "shareOfYear1": 0.29,
+     "stillAboveZero": 0.33,
+     "n": 18
+    }
+   }
+  }
+ },
+ "valueByTier_oneqb": {
+  "QB": {
+   "top (1-8)": {
+    "1": {
+     "seasonValue": 59.7,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.85,
+     "n": 48
+    },
+    "2": {
+     "seasonValue": 46.0,
+     "shareOfYear1": 0.71,
+     "stillAboveZero": 0.75,
+     "n": 40
+    },
+    "3": {
+     "seasonValue": 44.8,
+     "shareOfYear1": 0.67,
+     "stillAboveZero": 0.78,
+     "n": 32
+    },
+    "4": {
+     "seasonValue": 32.1,
+     "shareOfYear1": 0.44,
+     "stillAboveZero": 0.62,
+     "n": 24
+    },
+    "5": {
+     "seasonValue": 38.1,
+     "shareOfYear1": 0.54,
+     "stillAboveZero": 0.62,
+     "n": 16
+    }
+   },
+   "next (9-24)": {
+    "1": {
+     "seasonValue": 17.3,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.44,
+     "n": 96
+    },
+    "2": {
+     "seasonValue": 15.1,
+     "shareOfYear1": 0.91,
+     "stillAboveZero": 0.36,
+     "n": 80
+    },
+    "3": {
+     "seasonValue": 7.5,
+     "shareOfYear1": 0.45,
+     "stillAboveZero": 0.2,
+     "n": 64
+    },
+    "4": {
+     "seasonValue": 11.0,
+     "shareOfYear1": 0.58,
+     "stillAboveZero": 0.23,
+     "n": 48
+    },
+    "5": {
+     "seasonValue": 11.0,
+     "shareOfYear1": 0.44,
+     "stillAboveZero": 0.28,
+     "n": 32
+    }
+   }
+  },
+  "RB": {
+   "top (1-12)": {
+    "1": {
+     "seasonValue": 105.9,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.99,
+     "n": 72
+    },
+    "2": {
+     "seasonValue": 98.8,
+     "shareOfYear1": 0.98,
+     "stillAboveZero": 0.93,
+     "n": 60
+    },
+    "3": {
+     "seasonValue": 90.2,
+     "shareOfYear1": 0.9,
+     "stillAboveZero": 0.88,
+     "n": 48
+    },
+    "4": {
+     "seasonValue": 70.4,
+     "shareOfYear1": 0.68,
+     "stillAboveZero": 0.67,
+     "n": 36
+    },
+    "5": {
+     "seasonValue": 74.5,
+     "shareOfYear1": 0.71,
+     "stillAboveZero": 0.58,
+     "n": 24
+    }
+   },
+   "next (13-36)": {
+    "1": {
+     "seasonValue": 49.8,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.76,
+     "n": 144
+    },
+    "2": {
+     "seasonValue": 40.6,
+     "shareOfYear1": 0.83,
+     "stillAboveZero": 0.57,
+     "n": 120
+    },
+    "3": {
+     "seasonValue": 34.8,
+     "shareOfYear1": 0.75,
+     "stillAboveZero": 0.47,
+     "n": 96
+    },
+    "4": {
+     "seasonValue": 26.8,
+     "shareOfYear1": 0.56,
+     "stillAboveZero": 0.44,
+     "n": 72
+    },
+    "5": {
+     "seasonValue": 20.7,
+     "shareOfYear1": 0.48,
+     "stillAboveZero": 0.31,
+     "n": 48
+    }
+   }
+  },
+  "WR": {
+   "top (1-12)": {
+    "1": {
+     "seasonValue": 93.5,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.99,
+     "n": 71
+    },
+    "2": {
+     "seasonValue": 85.2,
+     "shareOfYear1": 0.87,
+     "stillAboveZero": 0.93,
+     "n": 59
+    },
+    "3": {
+     "seasonValue": 84.0,
+     "shareOfYear1": 0.85,
+     "stillAboveZero": 0.96,
+     "n": 47
+    },
+    "4": {
+     "seasonValue": 73.3,
+     "shareOfYear1": 0.75,
+     "stillAboveZero": 0.89,
+     "n": 35
+    },
+    "5": {
+     "seasonValue": 43.7,
+     "shareOfYear1": 0.48,
+     "stillAboveZero": 0.75,
+     "n": 24
+    }
+   },
+   "next (13-48)": {
+    "1": {
+     "seasonValue": 43.7,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.75,
+     "n": 215
+    },
+    "2": {
+     "seasonValue": 38.5,
+     "shareOfYear1": 0.86,
+     "stillAboveZero": 0.66,
+     "n": 179
+    },
+    "3": {
+     "seasonValue": 31.8,
+     "shareOfYear1": 0.72,
+     "stillAboveZero": 0.54,
+     "n": 143
+    },
+    "4": {
+     "seasonValue": 26.8,
+     "shareOfYear1": 0.62,
+     "stillAboveZero": 0.45,
+     "n": 107
+    },
+    "5": {
+     "seasonValue": 18.8,
+     "shareOfYear1": 0.4,
+     "stillAboveZero": 0.35,
+     "n": 72
+    }
+   }
+  },
+  "TE": {
+   "top (1-5)": {
+    "1": {
+     "seasonValue": 81.3,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 1.0,
+     "n": 30
+    },
+    "2": {
+     "seasonValue": 71.9,
+     "shareOfYear1": 0.92,
+     "stillAboveZero": 1.0,
+     "n": 25
+    },
+    "3": {
+     "seasonValue": 68.8,
+     "shareOfYear1": 0.88,
+     "stillAboveZero": 0.95,
+     "n": 20
+    },
+    "4": {
+     "seasonValue": 60.9,
+     "shareOfYear1": 0.75,
+     "stillAboveZero": 0.87,
+     "n": 15
+    },
+    "5": {
+     "seasonValue": 63.2,
+     "shareOfYear1": 0.77,
+     "stillAboveZero": 1.0,
+     "n": 10
+    }
+   },
+   "next (6-14)": {
+    "1": {
+     "seasonValue": 42.4,
+     "shareOfYear1": 1.0,
+     "stillAboveZero": 0.78,
+     "n": 54
+    },
+    "2": {
+     "seasonValue": 34.5,
+     "shareOfYear1": 0.79,
+     "stillAboveZero": 0.62,
+     "n": 45
+    },
+    "3": {
+     "seasonValue": 20.5,
+     "shareOfYear1": 0.48,
+     "stillAboveZero": 0.53,
+     "n": 36
+    },
+    "4": {
+     "seasonValue": 20.1,
+     "shareOfYear1": 0.51,
+     "stillAboveZero": 0.44,
+     "n": 27
+    },
+    "5": {
+     "seasonValue": 10.4,
+     "shareOfYear1": 0.24,
+     "stillAboveZero": 0.28,
+     "n": 18
+    }
    }
   }
  },
@@ -696,38 +1278,38 @@
   "consensus": {
    "QB": {
     "1": 1.0,
-    "2": 1.04,
-    "3": 1.19,
-    "4": 1.1,
-    "5": 1.04
+    "2": 1.01,
+    "3": 1.12,
+    "4": 1.04,
+    "5": 1.0
    },
    "RB": {
     "1": 1.0,
-    "2": 0.88,
-    "3": 0.85,
-    "4": 0.77,
-    "5": 0.69
+    "2": 0.89,
+    "3": 0.86,
+    "4": 0.78,
+    "5": 0.7
    },
    "WR": {
     "1": 1.0,
     "2": 0.96,
-    "3": 0.95,
-    "4": 0.89,
-    "5": 0.82
+    "3": 0.97,
+    "4": 0.9,
+    "5": 0.84
    },
    "TE": {
     "1": 1.0,
     "2": 0.9,
-    "3": 0.89,
-    "4": 0.87,
+    "3": 0.92,
+    "4": 0.86,
     "5": 0.92
    },
    "ALL": {
     "1": 1.0,
-    "2": 0.99,
-    "3": 1.01,
-    "4": 0.95,
-    "5": 0.91
+    "2": 1.0,
+    "3": 1.0,
+    "4": 0.91,
+    "5": 0.92
    }
   },
   "history": {

@@ -1,0 +1,139 @@
+{
+ "_meta": {
+  "label": "REAL values (DynastyProcess weekly snapshots, one date per season 2021-2026; redraft = FantasyPros rank turned into value). The TE x1.2 rows are ASSUMED: 1.2 is the app's own TE-premium factor.",
+  "method": "the SAME source is used on both sides, only the format differs, so every signal is false by construction; arbitrage computed with the app's computeArbitrage on the list's top 250"
+ },
+ "Superflex list in a 1QB league": {
+  "dates": 6,
+  "playersCompared": 1500,
+  "recommendedTargetsTop25": 150,
+  "byPosition": {
+   "QB": 150
+  },
+  "flaggedBuyLow": 249,
+  "buyByPosition": {
+   "QB": 244,
+   "WR": 3,
+   "RB": 1,
+   "TE": 1
+  },
+  "flaggedSellHigh": 569,
+  "sellByPosition": {
+   "WR": 268,
+   "RB": 226,
+   "TE": 75
+  },
+  "medianAgeOfRecommended": null,
+  "medianAgeOfPool": null,
+  "medianRedraftRankOfRecommended": null
+ },
+ "1QB list in a Superflex league": {
+  "dates": 6,
+  "playersCompared": 1500,
+  "recommendedTargetsTop25": 150,
+  "byPosition": {
+   "RB": 74,
+   "WR": 66,
+   "TE": 9,
+   "QB": 1
+  },
+  "flaggedBuyLow": 413,
+  "buyByPosition": {
+   "RB": 174,
+   "WR": 194,
+   "TE": 44,
+   "QB": 1
+  },
+  "flaggedSellHigh": 209,
+  "sellByPosition": {
+   "QB": 198,
+   "WR": 7,
+   "TE": 4
+  },
+  "medianAgeOfRecommended": null,
+  "medianAgeOfPool": null,
+  "medianRedraftRankOfRecommended": null
+ },
+ "TE-premium list (TE x1.2) in a league without TE premium": {
+  "dates": 6,
+  "playersCompared": 1500,
+  "recommendedTargetsTop25": 150,
+  "byPosition": {
+   "TE": 150
+  },
+  "flaggedBuyLow": 4,
+  "buyByPosition": {
+   "TE": 4
+  },
+  "flaggedSellHigh": 0,
+  "sellByPosition": {},
+  "medianAgeOfRecommended": null,
+  "medianAgeOfPool": null,
+  "medianRedraftRankOfRecommended": null
+ },
+ "Superflex + TE-premium list in a 1QB league without TE premium": {
+  "dates": 6,
+  "playersCompared": 1500,
+  "recommendedTargetsTop25": 150,
+  "byPosition": {
+   "QB": 150
+  },
+  "flaggedBuyLow": 249,
+  "buyByPosition": {
+   "QB": 244,
+   "WR": 3,
+   "RB": 1,
+   "TE": 1
+  },
+  "flaggedSellHigh": 602,
+  "sellByPosition": {
+   "RB": 257,
+   "WR": 329,
+   "TE": 16
+  },
+  "medianAgeOfRecommended": null,
+  "medianAgeOfPool": null,
+  "medianRedraftRankOfRecommended": null
+ },
+ "matching formats": {
+  "dates": 6,
+  "playersCompared": 1500,
+  "recommendedTargetsTop25": 0,
+  "byPosition": {},
+  "flaggedBuyLow": 0,
+  "buyByPosition": {},
+  "flaggedSellHigh": 0,
+  "sellByPosition": {},
+  "medianAgeOfRecommended": null,
+  "medianAgeOfPool": null,
+  "medianRedraftRankOfRecommended": null
+ },
+ "dynasty list in a redraft league": {
+  "dates": 6,
+  "playersCompared": 1500,
+  "recommendedTargetsTop25": 150,
+  "byPosition": {
+   "WR": 63,
+   "TE": 39,
+   "QB": 29,
+   "RB": 19
+  },
+  "flaggedBuyLow": 520,
+  "buyByPosition": {
+   "RB": 87,
+   "WR": 221,
+   "QB": 108,
+   "TE": 104
+  },
+  "flaggedSellHigh": 530,
+  "sellByPosition": {
+   "WR": 193,
+   "RB": 232,
+   "QB": 51,
+   "TE": 54
+  },
+  "medianAgeOfRecommended": 23.5,
+  "medianAgeOfPool": 25.5,
+  "medianRedraftRankOfRecommended": 203
+ }
+}

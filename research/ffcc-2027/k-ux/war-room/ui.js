@@ -26,7 +26,7 @@
   const dot = (st) => (STATE[st] ? `<i class="dot ${STATE[st][0]}"></i>` : '');
   const key = (...st) => `<p class="key">${st.map((s) => `<span>${dot(s)}${s === 'Bye' ? 'On bye' : s}</span>`).join('')}</p>`;
   function magnet({ k: kk, name, sub = '', val = '', st = '', cls = '', act = 'player', id = '', say, attr = '', extra = '' }) {
-    return `<button type="button" class="strip ${cls}" data-k="${kk || id}" data-act="${act}" data-id="${id}" ${attr} style="--e:${em(name)}${extra}" aria-label="${say || `${sub} ${name}`}"><span class="n">${name}</span><span class="d"><span>${sub}</span><span class="v">${dot(st)}${dot(st) ? ' ' : ''}${val}</span></span></button>`;
+    return `<button type="button" class="strip ${cls}${STATE[st] ? ' flag' : ''}" data-k="${kk || id}" data-act="${act}" data-id="${id}" ${attr} style="--e:${em(name)}${extra}" aria-label="${say || `${sub} ${name}`}">${dot(st)}<span class="n">${name}</span><span class="d"><span>${sub}</span><span class="v">${val}</span></span></button>`;
   }
   const say = (id, more = '') => `${P[id].pos === 'DEF' ? P[id].name : P[id].name}, ${M.POS_ONE[P[id].pos]}${more ? `, ${more}` : ''}`;
 
@@ -44,7 +44,7 @@
   }
   const loop = (r, { pad = 7, seed = 1, turn = 1.12 } = {}) => {
     const cx = r.x + r.w / 2, cy = r.y + r.h / 2, rx = r.w / 2 + pad, ry = r.h / 2 + pad, pts = [];
-    for (let i = 0; i <= 90; i++) { const t = i / 90, a = -2.25 + t * turn * 2 * Math.PI, g = 1 + 0.03 * Math.sin(a * 1.3 + seed) + 0.07 * (t - 0.45), c = Math.cos(a), s = Math.sin(a), e = 2 / 2.6; pts.push({ x: cx + Math.sign(c) * Math.abs(c) ** e * rx * g + 1.5 * s, y: cy + Math.sign(s) * Math.abs(s) ** e * ry * (g + 0.03 * Math.sin(a + seed * 2)) }); }
+    for (let i = 0; i <= 90; i++) { const t = i / 90, a = -2.25 + t * turn * 2 * Math.PI, g = 1 + 0.02 * Math.sin(a * 1.3 + seed) + 0.055 * (t - 0.4), c = Math.cos(a), s = Math.sin(a), e = 2 / 3.4; pts.push({ x: cx + Math.sign(c) * Math.abs(c) ** e * rx * g + 1.5 * s, y: cy + Math.sign(s) * Math.abs(s) ** e * ry * (g + 0.02 * Math.sin(a + seed * 2)) }); }
     return pts;
   };
   const curve = (a, b, bow = 0) => { const mx = (a.x + b.x) / 2 + bow, my = (a.y + b.y) / 2, pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40, u = 1 - t; pts.push({ x: u * u * a.x + 2 * u * t * mx + t * t * b.x, y: u * u * a.y + 2 * u * t * my + t * t * b.y }); } return pts; };
@@ -53,36 +53,43 @@
     const id = `wax${++waxId}`, line = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
     return `<mask id="${id}" maskUnits="userSpaceOnUse" x="-40" y="-40" width="3000" height="6000"><polyline points="${line}" fill="none" stroke="#fff" stroke-width="${wt * 3.4}" pathLength="1" stroke-dasharray="1.02" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="1.02" to="0" begin="indefinite" dur="${ms}ms" data-delay="${delay}" calcMode="spline" keySplines=".45 0 .3 1" keyTimes="0;1" fill="freeze"/></polyline></mask><path class="${cls}" mask="url(#${id})" d="${d}"/>`;
   }
-  // Draws every mark a screen asks for. data-loop on an element circles it (or the parts named in data-loop);
+  // Marks a screen asks for. data-loop circles an element (or the parts named in data-loop, as one loop);
   // data-strike crosses a name out; data-to="#id" draws an arrow to that place.
-  function pencil(stage, { draw = true } = {}) {
-    if (!stage) return;
-    const old = $(':scope > .wax', stage); if (old) old.remove();
+  // Reading and drawing are separate steps so a redraw measures the page once.
+  function readMarks(stage) {
     const base = stage.getBoundingClientRect(), box = (e) => { const r = e.getBoundingClientRect(); return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }; };
     const union = (es) => { const b = es.map(box), x = Math.min(...b.map((r) => r.x)), y = Math.min(...b.map((r) => r.y)); return { x, y, w: Math.max(...b.map((r) => r.x + r.w)) - x, h: Math.max(...b.map((r) => r.y + r.h)) - y }; };
-    let out = '', n = 0;
-    for (const e of $$('[data-strike]', stage)) { const t = $('.n', e) || e, r = box(t), g = document.createRange(); g.selectNodeContents(t); const w = g.getBoundingClientRect().width, y = r.y + r.h / 2 + 1; out += stroke([0, 0.25, 0.5, 0.75, 1].flatMap((q, i, a) => (i ? [0.33, 0.66, 1].map((f) => a[i - 1] + (q - a[i - 1]) * f) : [0])).map((q) => ({ x: r.x - 3 + q * (w + 7), y: y + Math.sin(q * 5 + 1) * 1.6 - q * 3 })), { wt: 2.8, seed: 3 + n, cls: 'on-strip', delay: 120 + 90 * n, ms: 240, draw }); n++; }
-    for (const e of $$('[data-loop]', stage)) { const parts = e.dataset.loop ? $$(e.dataset.loop, e) : [e]; if (!parts.length) continue; const r = union(parts); if (!r.w) continue; out += stroke(loop(r, { pad: +e.dataset.pad || 7, seed: 1 + n * 1.7 }), { delay: 160 + 200 * n, ms: 620, draw }); n++; }
-    for (const e of $$('[data-to]', stage)) {
-      const t = $(e.dataset.to, stage); if (!t) continue; const a = box(e), b = box(t), up = b.y < a.y, x = a.x + a.w * (+e.dataset.at || 0.5), from = { x, y: up ? a.y - 3 : a.y + a.h + 4 }, to = { x: b.x + b.w * (+e.dataset.at || 0.5), y: up ? b.y + b.h + 4 : b.y - 4 };
-      const pts = curve(from, to, +e.dataset.bow || 7), tip = pts[40], back = pts[33], an = Math.atan2(tip.y - back.y, tip.x - back.x), wing = (s) => { const q = an + Math.PI + s * 0.52; return [tip, { x: tip.x + 6 * Math.cos(q), y: tip.y + 6 * Math.sin(q) }, { x: tip.x + 13 * Math.cos(q), y: tip.y + 13 * Math.sin(q) }]; };
-      out += stroke(pts, { wt: 4, seed: 2 + n, delay: 140 + 220 * n, ms: 360, draw }) + stroke(wing(1), { wt: 3.8, seed: 4 + n, delay: 480 + 220 * n, ms: 110, draw }) + stroke(wing(-1), { wt: 3.8, seed: 5 + n, delay: 560 + 220 * n, ms: 110, draw }); n++;
-    }
-    if (!out) return;
-    stage.insertAdjacentHTML('beforeend', `<svg class="wax" aria-hidden="true">${out}</svg>`);
-    for (const a of $$('.wax animate', stage)) { const go = () => { try { a.beginElement(); } catch { /* the mark simply shows */ } }; const line = a.parentNode; line.setAttribute('stroke-dashoffset', '1.02'); setTimeout(go, +a.dataset.delay); }
+    const strikes = $$('[data-strike]', stage).map((e) => { const t = $('.n', e) || e, g = document.createRange(); g.selectNodeContents(t); return { ...box(t), w: g.getBoundingClientRect().width }; });
+    const loops = $$('[data-loop]', stage).map((e) => { const parts = e.dataset.loop ? $$(e.dataset.loop, e) : [e]; return parts.length ? { ...union(parts), pad: +e.dataset.pad || 7 } : null; }).filter((r) => r && r.w);
+    const arrows = $$('[data-to]', stage).map((e) => { const t = $(e.dataset.to, stage); return t && { a: box(e), b: box(t), at: +e.dataset.at || 0.5, bow: +e.dataset.bow || 7 }; }).filter(Boolean);
+    return { stage, strikes, loops, arrows };
   }
+  function drawMarks({ stage, strikes, loops, arrows }, { draw = true } = {}) {
+    const old = $(':scope > .wax', stage); let out = '', n = 0;
+    for (const r of strikes) { const y = r.y + r.h / 2 + 1; out += stroke(Array.from({ length: 13 }, (_, i) => i / 12).map((q) => ({ x: r.x - 3 + q * (r.w + 7), y: y + Math.sin(q * 5 + 1) * 1.6 - q * 3 })), { wt: 2.8, seed: 3 + n, cls: 'on-strip', delay: 100 + 90 * n, ms: 220, draw }); n++; }
+    for (const r of loops) { out += stroke(loop(r, { pad: r.pad, seed: 1 + n * 1.7 }), { delay: 160 + 180 * n, ms: 600, draw }); n++; }
+    for (const { a, b, at, bow } of arrows) {
+      const up = b.y < a.y, from = { x: a.x + a.w * at, y: up ? a.y - 3 : a.y + a.h + 4 }, to = { x: b.x + b.w * at, y: up ? b.y + b.h + 4 : b.y - 4 };
+      const pts = curve(from, to, bow), tip = pts[40], back = pts[33], an = Math.atan2(tip.y - back.y, tip.x - back.x), wing = (s) => { const q = an + Math.PI + s * 0.52; return [tip, { x: tip.x + 6 * Math.cos(q), y: tip.y + 6 * Math.sin(q) }, { x: tip.x + 13 * Math.cos(q), y: tip.y + 13 * Math.sin(q) }]; };
+      out += stroke(pts, { wt: 4, seed: 2 + n, delay: 140 + 220 * n, ms: 340, draw }) + stroke(wing(1), { wt: 3.8, seed: 4 + n, delay: 460 + 220 * n, ms: 110, draw }) + stroke(wing(-1), { wt: 3.8, seed: 5 + n, delay: 540 + 220 * n, ms: 110, draw }); n++;
+    }
+    if (old) old.remove(); if (!out) return;
+    stage.insertAdjacentHTML('beforeend', `<svg class="wax" aria-hidden="true">${out}</svg>`);
+    for (const a of $$('.wax animate', stage)) { a.parentNode.setAttribute('stroke-dashoffset', '1.02'); setTimeout(() => { try { a.beginElement(); } catch { /* the mark simply shows */ } }, +a.dataset.delay); }
+  }
+  const pencil = (stages, opt) => stages.map(readMarks).forEach((m) => drawMarks(m, opt));
 
   // ---------- motion ----------
   // Magnets that change place glide there. Only things with a data-k move; everything else just updates.
   const EASE = 'cubic-bezier(.2, .85, .25, 1)';
   function snapshot(root) { const m = new Map(); for (const e of $$('[data-k]', root)) { const r = e.getBoundingClientRect(); if (r.width) m.set(e.dataset.k, r); } return m; }
-  function glide(root, before, { hero = new Set(), dy = 0 } = {}) {
+  const readPlaces = (root) => $$('[data-k]', root).map((e) => [e, e.getBoundingClientRect()]);
+  function glide(places, before, { hero = new Set() } = {}) {
     if (calm.matches || !before.size) return;
-    for (const e of $$('[data-k]', root)) {
-      const a = before.get(e.dataset.k), b = e.getBoundingClientRect(); if (!b.width) continue;
+    for (const [e, b] of places) {
+      const a = before.get(e.dataset.k); if (!b.width) continue;
       if (!a) { e.animate([{ opacity: 0, transform: 'scale(1.05)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); continue; }
-      const x = a.left - b.left, y = a.top - b.top + dy; if (Math.abs(x) < 1 && Math.abs(y) < 1) continue;
+      const x = a.left - b.left, y = a.top - b.top; if (Math.abs(x) < 1 && Math.abs(y) < 1) continue;
       const big = hero.has(e.dataset.k), z = e.style.zIndex; if (big) e.style.zIndex = 5;
       const sx = a.width / b.width, sy = a.height / b.height, near = Math.abs(sx - 1) < 0.02 && Math.abs(sy - 1) < 0.02, s0 = near ? '' : ` scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
       const frames = big ? [{ transform: `translate(${x}px, ${y}px)${s0}`, transformOrigin: '0 0' }, { transform: `translate(${x}px, ${y - 4}px)${near ? ' scale(1.05)' : s0}`, transformOrigin: '0 0', offset: 0.16 }, { transform: 'translate(0, -3px) scale(1.05)', transformOrigin: '0 0', offset: 0.84 }, { transform: 'none', transformOrigin: '0 0' }] : [{ transform: `translate(${x}px, ${y}px)${s0}`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }];
@@ -109,5 +116,5 @@
     m.animate([{ transform: 'none' }, { transform: `translateX(${b.left - a.left}px)` }], { duration: 240, easing: EASE }).finished.then(end, end);
   }
 
-  window.UI = { $, $$, calm, desk, word, ord, pct, chance, chanceSay, n1, k, signed, list, em, dot, key, magnet, say, pencil, snapshot, glide, fly, slide };
+  window.UI = { $, $$, calm, desk, word, ord, pct, chance, chanceSay, n1, k, signed, list, em, dot, key, magnet, say, pencil, readMarks, drawMarks, snapshot, readPlaces, glide, fly, slide };
 })();

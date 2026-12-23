@@ -183,9 +183,11 @@ function derived(f) {
   const from = {
     season: `the position ranks in ${f.list.name ? `"${f.list.name}"` : 'your season list'}`,
     crowd: "the position ranks in FantasyCalc's order for this season",
-    dynasty: 'the position ranks in your dynasty list, corrected for age',
+    dynasty: `the position ranks in ${f.list.name?.startsWith('FantasyCalc') ? "FantasyCalc's dynasty order" : 'your dynasty list'}, corrected for age`,
   }[f.list.source];
   return [
+    f.after &&
+      `The season of ${f.after} is over. This is your league as it goes into ${f.after + 1}, before its rookie draft: no games, no injuries, everybody a year older.`,
     from &&
       `Points per game: ${from}, through what players at these ranks scored in 2020 to 2025${f.scored ? ', mixed with what they have scored this season' : ''}.`,
     f.own &&
@@ -214,10 +216,11 @@ function careful(f, answers, w) {
     f.list.source === 'dynasty' &&
       !f.scored &&
       'You have no list for this season. A dynasty list was right a little less often, even corrected for age.',
-    f.list.source === 'crowd' &&
-      (f.own
-        ? 'If your list is itself an average of many experts, let it count fully (ownListIs: "truth").'
-        : "FantasyCalc's order stands in for a season list of yours. How good it is has not been tested."),
+    f.own && 'If your list is itself an average of many experts, let it count fully (ownListIs: "truth").',
+    f.list.name?.startsWith('FantasyCalc') &&
+      !f.own &&
+      "FantasyCalc's order stands in for a list of yours. How good it is has not been tested.",
+    f.unused && `"${f.unused}" is a dynasty list and counts nowhere here: points need a list for this season, prices are what others pay.`,
     f.list.source === 'season' &&
       !f.own &&
       !f.listIsTruth &&

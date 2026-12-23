@@ -103,6 +103,8 @@ starts its best line-up on Sunday. A player is free in a league as often as he w
   on the REAL rosters it trailed by 0.4 [-0.0, 0.8]. No proof in either direction, so it is not worth building.
 - "Highest season value in, lowest out" is worth nothing. It collects names and drops the only backup quarterback or tight end.
 - Three claims a week instead of one: +0.07 wins [0.00, 0.13].
+- **From how many points on?** (288 team-seasons, only players nobody claimed, `results/season_home_line.json`) No limit: +0.66 wins with 8.4 moves a season. From one point: +0.64 [0.45, 0.83] with 6.0 moves.
+  From two: +0.55. From three: +0.47. In the hardest version 0.33, 0.32, 0.23 and 0.21. So Home shows him from **one point** on: a quarter of the moves saved, no win lost. Two points look tidy and cost a sixth to a third of the gain.
 - How sure? The leagues are made up. With 192 instead of 168 players held per league the weekly rule brings 3.4 points instead of 4.3. In the hardest version (the 168 most
   widely held players are gone in every league) it brings +1.7 points [0.8, 2.7] from unclaimed players alone and +3.1 [1.6, 4.5] if you win half of the fights. Filling holes
   then brings +0.10 wins instead of +0.22, and the midweek claims become more important (+0.34 [-0.03, 0.71] on top of the Sunday pickup).

@@ -2,7 +2,7 @@
 # Review 6. What does it cost to forget the yearly refresh, or to do half of it?   bash review/6/forgotten.sh   (about 2 minutes, needs the lab's data)
 # Works on copies in a temporary folder; nothing in the repository changes.
 LAB="$(cd "$(dirname "$0")/../.." && pwd)"; T="${TMPDIR:-/tmp}/r6-forgotten"; PY="${FFCC_PYTHON:-/home/user/ffcc-venv/bin/python}"; rm -rf "$T"; mkdir -p "$T"
-copy() { mkdir -p "$T/$1" && for d in shared b-valuation e-models c-picks r-real-leagues; do cp -r "$LAB/$d" "$T/$1/"; done; }
+copy() { mkdir -p "$T/$1" && for d in shared b-valuation e-models c-picks r-real-leagues; do cp -r "$LAB/$d" "$T/$1/"; done; cp "$LAB/review/6/refresh-before.sh" "$T/$1/shared/params/refresh.sh"; } # the script as it was reviewed; single parts were removed afterwards
 run() { FFCC_REFRESH="$T/$1-out" FFCC_PYTHON="$PY" sh "$T/$1/shared/params/refresh.sh" "$2" 2>&1 | grep -v 'New files'; }
 
 echo "1. A year forgotten: base.json and aging.json as they were one season ago (seasons to 2024), against today's"

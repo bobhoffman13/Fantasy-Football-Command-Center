@@ -17,7 +17,11 @@
 //                points scored so far, this week who has already played, the rest the schedule
 //   consensus    getConsensusValues(...) of this league      crowd  the same with isDynasty false
 //   pickRows     [{ name, value }]: FantasyCalc's rows for picks, js/api/fantasycalc.js drops them today
+//   lastSeason   results(rosters of league.previous_league_id): before the rookie draft they set its order
 //   kickoffs { KC: ms }, byes { KC: 10 }, now: optional; the app has neither kickoffs nor byes }
+//
+// After the last game of a season nothing can be answered for it any more. For a dynasty league the next one begins at
+// once: toLab(comingSeason(app) ?? app, ...). comingSeason() returns null while the season runs, and for redraft.
 
 import { SLOT_ELIGIBILITY, startingSlots, leaguePpg, isSuperflex } from '../shared/js/league.mjs';
 import { optimalLineup } from '../shared/js/lineup.mjs';
@@ -128,6 +132,42 @@ function calendar(app, league) {
   };
 }
 
+/**
+ * A dynasty league between its last regular-season game and the day its commissioner renews it, seen as next season
+ * before the rookie draft: nobody has played, nobody is hurt, all lists of the old season are gone, everybody is a year
+ * older. Points then come from a dynasty order. The results of the old season stay, they set the order of the next draft.
+ */
+export function comingSeason(app) {
+  const league = labLeague(app),
+    cal = calendar(app, league),
+    next = league.season + 1;
+  if (league.type !== 'dynasty' || !cal.over || Number(app.nflState?.season) > next) return null;
+  const fresh = (r) => ({ ...r, settings: { ...r.settings, wins: 0, losses: 0, ties: 0, fpts: 0, fpts_decimal: 0 } });
+  const healthy = Object.entries(app.players || {}).map(([id, p]) => [id, p?.injury_status ? { ...p, injury_status: null } : p]);
+  return {
+    ...app,
+    ahead: true,
+    league: { ...app.league, season: String(next), status: 'pre_draft' },
+    nflState: { season: String(next), season_type: 'off', week: 0, display_week: 0 },
+    rosters: app.rosters.map(fresh),
+    myRoster: app.myRoster && fresh(app.myRoster),
+    players: Object.fromEntries(healthy),
+    ...{ matchups: {}, drafts: [], draft: null, season: null, crowd: null, weekly: null, kickoffs: null },
+    lastSeason: results(app.rosters),
+  };
+}
+
+/** What a finished season says about the order of the next draft: wins, and points scored where they are equal. */
+export function results(rosters) {
+  const top = Math.max(1, ...rosters.map((r) => number(r.settings?.fpts)));
+  const teams = rosters.map(({ roster_id, settings: r }) => ({
+    rosterId: roster_id,
+    strength: number(r?.wins) + number(r?.ties) / 2 + number(r?.fpts) / top / 10,
+    games: number(r?.wins) + number(r?.losses) + number(r?.ties),
+  }));
+  return teams.some((t) => t.games) ? teams : null;
+}
+
 // schedule[week][team] = index of the opponent. Who has no game plays himself: the engine reads that as a rest.
 function scheduleOf({ app, cal, teams }) {
   const index = new Map(teams.map((t, i) => [t.rosterId, i])),
@@ -171,6 +211,16 @@ function pickList(app, dynasty) {
   if (app.season?.rows?.length) return { ...app.season, source: 'season' };
   if (app.crowd?.size) return { source: 'crowd', name: 'FantasyCalc, this season', crowd: app.crowd };
   return has ? { ...own, source: 'dynasty' } : { source: null };
+}
+
+// The market's order for the question the owner's list answers. A dynasty order stands in when there is no list for the
+// season yet, from January to July.
+function marketList(app, dynasty, list) {
+  if (list.source === 'season' && app.crowd?.size)
+    return { source: 'crowd', name: 'FantasyCalc, this season', crowd: app.crowd };
+  if (dynasty && (list.source === 'dynasty' || !list.source) && app.consensus?.size)
+    return { source: 'dynasty', name: 'FantasyCalc, dynasty', crowd: app.consensus };
+  return null;
 }
 
 // The rank inside the position is the only part of a list whose worth in points was measured, and it means the
@@ -503,9 +553,10 @@ export function toLab(app, { base, pickPrices = null, ownListIs = 'opinion' }) {
   c.list = pickList(app, dynasty);
   Object.assign(c, positionRanks(c));
   // The owner's list and its ranks stay as an opinion; the market's order takes their place.
-  const own = c.list.source === 'season' && app.crowd?.size && ownListIs === 'opinion' ? { list: c.list, ranks: c.ranks, count: c.count } : null;
-  if (own) {
-    c.list = { source: 'crowd', name: 'FantasyCalc, this season', crowd: app.crowd };
+  const market = marketList(app, dynasty, c.list),
+    own = market && c.list.source && ownListIs === 'opinion' ? { list: c.list, ranks: c.ranks, count: c.count } : null;
+  if (market && (own || !c.list.source)) {
+    c.list = market;
     Object.assign(c, positionRanks(c));
   }
   c.scored = scoredSoFar(c);
@@ -551,6 +602,7 @@ export function toLab(app, { base, pickPrices = null, ownListIs = 'opinion' }) {
   c.me = byRoster.get(app.myRoster?.roster_id) || null;
   c.plan = scheduleOf(c);
   c.pickSource = pickPriceSource(c);
+  const before = !c.draft.done && !!app.lastSeason; // the draft of this year is still to come and its order is known
 
   return {
     league,
@@ -560,7 +612,14 @@ export function toLab(app, { base, pickPrices = null, ownListIs = 'opinion' }) {
     season: league.season,
     week: Math.min(c.cal.week, c.cal.last),
     schedule: c.plan.schedule,
-    board: { league, teams: boardTeams(c), nextDraft: c.draft.next, weeksPlayed: c.cal.played, prices: c.pickSource }, // createPicks()
+    // createPicks()
+    board: {
+      league,
+      teams: before ? app.lastSeason : boardTeams(c),
+      nextDraft: c.draft.next,
+      weeksPlayed: before ? 14 : c.cal.played,
+      prices: c.pickSource,
+    },
     desk: deskOptions(c),
     weekly: weeklyOf(c),
     facts: factsOf(c), // createTradeDesk(), weekly.mjs, gate
@@ -678,6 +737,9 @@ function factsOf({
     },
     // The owner's list when it is an opinion beside the market's order.
     listIsTruth: ownListIs === 'truth',
+    after: app.ahead ? league.season - 1 : null, // seen as next season, see comingSeason()
+    // A dynasty list says nothing about this season, and as a forecast of next year's prices it was worth nothing either.
+    unused: list.source !== 'dynasty' && app.ranking?.rows?.length && app.ranking.type === 'dynasty' ? app.ranking.name || 'Your dynasty list' : null,
     own: own ? { name: own.list.name || null, players: own.ranks.size, days: own.list.uploadedAt ? (now - own.list.uploadedAt) / 864e5 : null } : null,
     prices: prices ? { players: prices.rank.size, raised: prices.raised } : null,
     pickSource: pickSource?.source || null,

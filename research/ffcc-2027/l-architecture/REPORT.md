@@ -6,8 +6,8 @@ Nothing was installed, deployed or signed up for. Nothing in the app was changed
 ## In short
 
 Keep the app as it is: a page on the phone, no server. Keep private data in private GitHub repositories. Add one free job a day that saves history.
-Set two alarms for Sunday. Delete the alert workflow. Put no language model into the app. This costs $0 a month, about 6.5 hours of care a year (ASSUMED),
-and every part can be removed again.
+Set two alarms for Sunday. Delete the alert workflow. Put no language model into the app. This costs $0 a month. Care (ASSUMED): 6.5 hours a year without the PC, 12.5 with the PC as you run it today,
+about 20 if everything in the roadmap is built (the cost reviewer's count, `review/6-cost.md`). Every part can be removed again.
 
 **Nothing in this plan needs the PC.** The PC may keep doing what it does today (after a change of one word, step 5 below).
 
@@ -88,7 +88,8 @@ The slowdown does not reach the background worker in this browser. On a phone fo
 | Your decision, the advice, the reason, declined offers | the app, one tap | phone and "notes" repository |
 
 About 7.0 MB a season (J; SYNTHETIC activity, ASSUMED rates). Completed trades, line-ups of past weeks, NFL statistics and expert lists can be fetched later; do not save them.
-The app reads `status.json` and says when the job has stopped. Never squash or force-push that repository (J).
+**The change of season does not stop it** (repaired after the cost review): a league that is not renewed yet is saved on under its old number, and one that disappears is reported for three days.
+The app notices nothing by itself. It needs one line on Home, `historyLine(status, now)` in `snapshot.mjs`: silent while all is well, otherwise "no new file since ...". Never squash or force-push that repository (J).
 - **Second best:** the phone saves whenever the app is open. No job, but gaps.
 - **What would change my mind:** the job stops silently more than twice in a season; or Sleeper forbids it. Its general terms and its API page disagree (J). That is your decision.
 
@@ -157,7 +158,7 @@ The smallest one that passes: line-ups can be set in every drill, history does n
 | Free quota used up | no change | no change | **history stops** | history stops | history and notes stop |
 | Lock-in | none | none | **none: plain files** | none | tables, access rules, sign-in |
 
-Hours: app 4, repositories 1, daily job 1.5, PC 6, backend 12, monthly file 1. A PC that runs all day only for this also uses 5 to 10 dollars of power a month (ASSUMED). By hand means about two minutes a week.
+**You run the PC today, so 12.5 is your number, not 6.5.** Hours: app 4, repositories 1, daily job 1.5, PC 6, backend 12, monthly file 1. A PC that runs all day only for this also uses 5 to 10 dollars of power a month (ASSUMED). By hand means about two minutes a week.
 So the PC costs more care than it saves. Do not repair it for this purpose alone. Loading the file by hand works without it.
 
 **Private storage compared** (prices and limits from the providers' pages, 2026-12-23):
@@ -261,7 +262,7 @@ So the PC costs more care than it saves. Do not repair it for this purpose alone
 | Waiting job with one message on Sunday | Requires an owner decision | second best; $4.99 once |
 | Alert workflow in the public repository | Not recommended | 0 of 361 runs worked; repaired, it would miss about every second Sunday |
 | Free text of a language model next to a decision | Not recommended | 32 of 36 and 20 of 22 false texts passed the gate before each repair |
-| Backend, database, push server, agent in the app | Not recommended | 16 hours of care a year against 6.5, no gain in any drill |
+| Backend, database, push server, agent in the app | Not recommended | 16 hours of care a year against 6.5 (12.5 with the PC), no gain in any drill |
 
 ## Sources (2026-12-23)
 

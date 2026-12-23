@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { toLab, check, howSure, valueAtRank, pointsAtRank, WIDER } from './adapter.mjs';
+import { toLab, check, comingSeason, results, howSure, valueAtRank, pointsAtRank, WIDER } from './adapter.mjs';
 import { CLEAR } from './gate.mjs';
 import { ignoredRules } from './scoring.mjs';
 import { sleeperApp } from './sleeper.mjs';
@@ -14,6 +14,8 @@ import { validateLeague } from '../shared/js/fixtures.mjs';
 import { deskFor } from '../d-trades/node.mjs';
 import { findTrades } from '../d-trades/trades.mjs';
 import { changes, availability } from '../i-weekly/weekly.mjs';
+import { createPicks } from '../c-picks/picks.mjs';
+import { picks } from '../b-valuation/params.mjs';
 
 const lab = (app) => toLab(app, params),
   near = (a, b, d = 0.011) => Math.abs(a - b) <= d;
@@ -437,7 +439,7 @@ const GATE = [
   [
     'no list at all',
     (a) => {
-      a.season = a.crowd = a.ranking = null;
+      a.season = a.crowd = a.ranking = a.consensus = null;
     },
     'points',
     /no ranking/,
@@ -779,4 +781,86 @@ test("the owner's list is an opinion: the market's order makes everybody's point
   assert.equal(says(x), false);
   assert.equal(says(truth), false, 'the owner chose it');
   assert.equal(says(lab({ ...app, crowd: null })), true);
+});
+
+// ---------------------------------------------------------------- after the season
+
+const finished = (change = () => {}, preset) =>
+  week9((a) => {
+    a.league.status = 'complete';
+    a.nflState = { ...a.nflState, season_type: 'post', week: 18, display_week: 18 };
+    change(a);
+  }, preset);
+
+test('a finished dynasty league goes on as next season: no games, no injuries, a year older, trades are answered', () => {
+  const app = finished(),
+    before = JSON.stringify([app.league, app.rosters, app.nflState, app.players]),
+    old = lab(app),
+    l = lab(comingSeason(app)),
+    gate = check(l);
+  assert.equal(JSON.stringify([app.league, app.rosters, app.nflState, app.players]), before, 'the app keeps its objects');
+  assert.match(check(old).answers.trades.why.join(' '), /season is over/);
+  assert.deepEqual([l.season, l.week, l.facts.after], [old.season + 1, 1, old.season]);
+  for (const q of ['points', 'season', 'future', 'picks', 'trades']) assert.ok(gate.answers[q].ok, `${q}: ${gate.answers[q].why}`);
+  for (const q of ['lineup', 'pickups', 'scratch']) assert.ok(!gate.answers[q].ok, q);
+  assert.match(gate.derived[0], /season of 2027 is over/);
+  assert.ok(old.facts.hurt > 0 && l.facts.hurt === 0);
+  for (const [i, t] of l.teams.entries()) {
+    assert.deepEqual(t.players, old.teams[i].players);
+    assert.equal(t.record.wins + t.record.losses + t.pointsFor, 0);
+    assert.deepEqual([...new Set(t.picks.map((p) => p.season))].filter((y) => y < 2028 || y > 2030), []);
+  }
+  const aged = l.universe.players.filter((p) => app.players[p.id]?.birth_date && old.universe.byId.has(p.id));
+  assert.ok(aged.length > 200 && aged.every((p) => p.age === old.universe.byId.get(p.id).age + 1));
+});
+
+test('the order of the next draft follows the results of the old season, not the roster', () => {
+  const l = lab(comingSeason(finished())),
+    board = createPicks({ params: picks, ...l.board }),
+    order = [...l.board.teams].sort((a, b) => a.strength - b.strength).map((t) => t.rosterId),
+    slot = (id) => board.evaluate({ season: 2028, round: 1, origRosterId: id }).slots.reduce((a, s) => a + s.p * s.overall, 0);
+  const wins = new Map(finished().rosters.map((r) => [r.roster_id, r.settings.wins]));
+  assert.ok(wins.get(order[0]) < wins.get(order.at(-1)));
+  assert.ok(slot(order[0]) + 5 < slot(order.at(-1)), `${slot(order[0])} and ${slot(order.at(-1))}`);
+});
+
+test('a renewed league before its draft: the old results set the order there too, and only until the draft', () => {
+  const spring = sleeperApp('dynastySfTep', { seed: 2 }).app,
+    old = finished().rosters,
+    guess = lab(spring).board,
+    l = lab({ ...spring, lastSeason: results(old) }).board,
+    later = lab({ ...week9(), lastSeason: results(old) }).board;
+  assert.equal(guess.weeksPlayed, 0);
+  assert.equal(l.weeksPlayed, 14);
+  assert.deepEqual(l.teams.map((t) => Math.floor(t.strength)), old.map((r) => r.settings.wins));
+  assert.equal(later.weeksPlayed, 8);
+  assert.equal(results(spring.rosters), null, 'nobody has played');
+});
+
+test('after the season the points come from the dynasty order of the market, the own dynasty list is an opinion', () => {
+  const app = finished(),
+    l = lab(comingSeason(app)),
+    alone = lab(comingSeason({ ...app, ranking: null })),
+    offline = lab(comingSeason({ ...app, consensus: null }));
+  assert.deepEqual([l.facts.list.source, l.facts.list.name, l.facts.own?.name], ['dynasty', 'FantasyCalc, dynasty', 'My dynasty list']);
+  assert.ok(Object.keys(l.desk.views.points).length > 200);
+  assert.deepEqual([alone.facts.list.source, alone.facts.own, alone.desk.views], ['dynasty', null, undefined]);
+  for (const p of alone.universe.players) assert.equal(p.ppg, l.universe.byId.get(p.id).ppg);
+  assert.deepEqual([offline.facts.list.name, check(offline).answers.trades.ok], ['My dynasty list', false]);
+  const D = deskFor(l, { ...l.desk, sims: 60 }),
+    found = findTrades(D, { partners: [2, 3], show: 3 });
+  assert.ok(found.length > 0);
+  for (const x of found) assert.deepEqual(D.problems(x.trade), []);
+});
+
+test('no next season while this one runs, for redraft, or for a league that was left years ago', () => {
+  assert.equal(comingSeason(week9()), null);
+  assert.equal(comingSeason(finished(() => {}, 'redraftHalf')), null);
+  assert.equal(comingSeason(finished((a) => (a.nflState.season = '2029'))), null);
+  assert.ok(comingSeason(finished((a) => (a.nflState.season = '2028'))), 'the NFL year has changed, the league is not renewed yet');
+});
+
+test('a dynasty list that is not used is named', () => {
+  assert.match(check(lab(week9())).careful.join(' '), /"My dynasty list" is a dynasty list and counts nowhere here/);
+  assert.doesNotMatch(check(lab(week9(() => {}, 'redraftHalf'))).careful.join(' '), /counts nowhere/);
 });

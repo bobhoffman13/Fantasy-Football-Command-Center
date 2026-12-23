@@ -194,3 +194,18 @@ test('the simpler version of a deal has fewer pieces, keeps both main pieces, th
   let n = 0; for (const t of L.teams.slice(0, 6)) { const d = deskFor(L, { me: t.rosterId, sims: 50 }), men = (p) => p.trade.legs.flatMap((l) => l.assets).length; for (const p of T.findTrades(d, { show: 5 })) { const q = T.simpler(d, p); if (!q) continue; n++; assert.ok(men(q) < men(p)); assert.ok(q.gain >= 0.75 * p.gain - 1e-9); assert.ok(q.level >= p.level); assert.ok(!d.problems(q.trade).length); const keys = q.trade.legs.flatMap((l) => l.assets.map(keyOf)); assert.ok(keys.includes(p.head) && keys.includes(p.mine)); } }
   assert.ok(n >= 5, `${n}`);
 });
+test('two lines for a phone: short, and nothing important is left out without a word', () => {
+  const words = (l) => l.join(' ').split(/\s+/).length, seen = { price: 0, quarterbacks: 0, notes: 0, three: 0 };
+  for (const seed of [1, 2, 4]) for (const me of [1, 5]) {
+    const d = deskFor(makeLeague('dynastySfTep', { seed }), { me, sims: 60 }), l = [...T.refine(d, T.findTrades(d)), ...T.refine(d, T.findCycles(d, { show: 1 }))];
+    for (const p of l) {
+      const s = T.describeShort(d, p), all = s.join(' '), has = (c) => p.warnings.some((w) => w.code === c), rest = p.warnings.filter((w) => !['price', 'quarterbacks'].includes(w.code)).length + (p.sides[me].utility.cuts.length ? 1 : 0) + (p.conflicts?.length ? 1 : 0) + (T.describe(d, p).some((l) => l.startsWith('Careful: ')) ? 1 : 0), paper = p.sides[me].utility.lineupPerWeek;
+      assert.equal(s.length, 2); assert.ok(words(s) <= 60 && words(s) < words(T.describe(d, p)) / 2, all); assert.doesNotMatch(all, /undefined|NaN/); assert.doesNotMatch(all, /\bchance\b|probab|likely/i);
+      const said = Number(s[1].match(/^([+-]\d+\.\d) points a week/)[1]); assert.ok(Math.abs(said - paper * (paper >= 0.5 ? d.params.arrives.value : 1)) < 0.06, 'what usually arrives, not the paper gain');
+      assert.equal(/ask for more first/.test(all), has('price')); assert.equal(/Leaves you/.test(all), has('quarterbacks')); assert.equal(/\d+ notes?\./.test(all), rest > 0); if (rest) assert.match(all, new RegExp(`${rest} note`));
+      for (const o of p.others) assert.ok(all.includes(d.team.get(o.rosterId).name)); for (const leg of p.trade.legs.filter((x) => x.from === me || x.to === me)) for (const a of leg.assets) assert.ok(all.includes(T.isPick(a) ? String(a.season) : d.who(T.keyOf(a)).name));
+      seen.price += has('price'); seen.quarterbacks += has('quarterbacks'); seen.notes += rest > 0; seen.three += p.others.length > 1;
+    }
+  }
+  for (const [k, n] of Object.entries(seen)) assert.ok(n > 0, k);
+});

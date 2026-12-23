@@ -222,6 +222,7 @@ const signed = (x, d = 1) => `${x >= 0 ? '+' : '-'}${Math.abs(x).toFixed(d)}`, w
 // Whose pick it is, always: both sides can send a 2027 1st.
 export function label(D, a) { if (isPick(a)) return `${a.origRosterId === D.me ? 'your' : `${D.team.get(a.origRosterId)?.name ?? a.origRosterId}'s`} ${a.season} ${ord(a.round)}-round pick`; const p = D.who(keyOf(a)); return `${p.name} (${p.pos}, ${p.age ? Math.floor(p.age) : '?'}${p.outWeeks || p.weeksOut ? `, out ${p.outWeeks || p.weeksOut} weeks` : ''})`; }
 const names = (D, l) => l.map((a) => label(D, a)).join(' + ');
+const titleRival = (D, p) => p.rivals?.changes.find((x) => p.others.some((o) => o.rosterId === x.rosterId) && x.before >= 1.3 / D.L.teams.length && x.change >= 0.01);
 export function describe(D, p) {
   const m = p.sides[D.me], u = m.utility, lines = [], later = D.dynasty ? m.longTerm.price12 : 0, share = D.dynasty ? later / D.profile(D.me).later : 0;
   for (const [id, s] of Object.entries(p.sides)) if (+id === D.me) lines.push(`You send ${names(D, s.gives)}.`, `You get ${names(D, s.gets)}.`);
@@ -231,9 +232,20 @@ export function describe(D, p) {
   if (u.cuts.length) lines.push(`You have to cut ${names(D, u.cuts)}.`); if (u.pickups?.length) lines.push(`Free roster spot: best pickup is ${names(D, u.pickups)}.`);
   for (const o of p.others) { const s = p.sides[o.rosterId]; lines.push(`${s.name} (${{ contend: 'contender', middle: 'middle of the league', build: 'rebuilding' }[s.mode]}) sends ${names(D, s.gives)}: ${o.words}. ${[...o.plus.map((x) => `+ ${x.text}`), ...o.minus.map((x) => `- ${x.text}`)].join('; ')}.`); }
   if (p.others.length === 1 && p.direction) lines.push(`Direction: ${p.direction.words}. Accepted trades look like this ${p.direction.often} times as often as other deals of the same value.`);
-  if (p.rivals) { const c = p.rivals.changes.find((x) => p.others.some((o) => o.rosterId === x.rosterId) && x.before >= 1.3 / D.L.teams.length && x.change >= 0.01); if (c) lines.push(`Careful: ${c.name} is a title rival and improves from ${pct(c.before)} to ${pct(c.before + c.change)}.`); }
+  const c = titleRival(D, p); if (c) lines.push(`Careful: ${c.name} is a title rival and improves from ${pct(c.before)} to ${pct(c.before + c.change)}.`);
   if (p.conflicts?.length) lines.push(`Uses the same players as proposal ${p.conflicts.join(', ')}: do only one of them, then check again.`);
   return lines;
+}
+// The same proposal in two lines for a phone; describe() and describeDeal() belong behind a tap. (The review of cost counted 148 words for one proposal and 11 minutes for a team.)
+// The price and missing quarterbacks are said here. Everything else is at least counted ("2 notes"), so nothing is hidden without a word.
+export function describeShort(D, p) {
+  const m = p.sides[D.me], u = m.utility, who = (id) => D.team.get(id)?.name ?? `Team ${id}`, brief = (l) => l.map((a) => { if (isPick(a)) return label(D, a).replace('-round pick', ''); const x = D.who(keyOf(a)); return `${x.name} (${x.pos}${x.outWeeks || x.weeksOut ? ', hurt' : ''})`; }).join(' + ');
+  const legs = p.trade.legs, first = p.others.length === 1 ? `Give ${brief(m.gives)}, get ${brief(m.gets)} (${who(p.others[0].rosterId)}).` : `${[...legs.filter((l) => l.from === D.me).map((l) => `Give ${who(l.to)} ${brief(l.assets)}`), ...legs.filter((l) => l.to === D.me).map((l) => `get ${brief(l.assets)} from ${who(l.from)}`)].join(', ')}.`;
+  const warned = p.warnings ?? [], has = (code) => warned.some((w) => w.code === code), edge = D.priceEdge(m), x = Math.exp(Math.abs(edge)).toFixed(2), qb = has('quarterbacks') ? D.passersLeft(D.me, m) : null;
+  const reason = (o) => { const s = p.sides[o.rosterId], pts = `${signed(s.utility.lineupPerWeek)} points a week`, say = { window: `${pts} for a title run`, need: pts, timeline: 'more value for next year', star: 'the best player in the deal', price: 'a good price', even: 'a fair price' }; for (const k of Object.keys(say)) if (o.plus.some((y) => y.code === k)) return say[k]; return 'little'; };
+  const notes = warned.filter((w) => !['price', 'quarterbacks'].includes(w.code)).length + (u.cuts.length ? 1 : 0) + (p.conflicts?.length ? 1 : 0) + (titleRival(D, p) ? 1 : 0), points = u.lineupPerWeek * (u.lineupPerWeek >= 0.5 ? D.params.arrives.value : 1); // what arrived of such a gain, not what the paper says
+  return [first, [`${signed(points)} points a week${D.dynasty ? `, ${signed(m.longTerm.price12, 0).replace(/\d+/, (z) => whole(+z))} next year` : ''}.`, has('price') ? `You give ${x} times the price: ask for more first.` : x === '1.00' ? 'Even at market price.' : `You ${edge > 0 ? 'get' : 'give'} ${x} times the price.`,
+    qb === null ? '' : `Leaves you ${qb || 'no'} starting quarterback${qb === 1 ? '' : 's'}.`, `They get ${p.others.map(reason).join(' and ')}.`, notes ? `${notes} note${notes > 1 ? 's' : ''}.` : ''].filter(Boolean).join(' ')];
 }
 export function describeDeal(D, d) {
   if (!d.zone) return [`No deal: ${d.why}`]; const side = (x) => `send ${names(D, x.a.assets)} for ${names(D, x.b.assets)}`, edge = (x) => (Math.abs(x.his) < 0.02 ? 'even for them' : `they ${x.his > 0 ? 'get' : 'give'} ${Math.exp(Math.abs(x.his)).toFixed(2)} times the other side`), out = [`Open with: ${side(d.open)} (${edge(d.open)}; single experts differ by about ${pct(d.open.rel)} on such a package, so this ${d.open.his >= -d.open.rel ? 'is a normal difference of opinion' : 'is low: expect a counter-offer'}).`, `Fair target: ${side(d.target)} (${edge(d.target)}).`, `Walk away beyond: ${side(d.stop)} (${edge(d.stop)})${d.alt ? `; after that your other deal for ${names(D, d.alt.trade.legs.find((l) => l.to === D.me).assets)} is better` : ''}.`];

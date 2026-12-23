@@ -4,28 +4,33 @@ Three auditors worked independently and each delivered a patch. They overlapped.
 Nothing here has been applied to the app.
 
 ```bash
-node research/ffcc-2027/a-audit/combined/prove.mjs             # both patches on a throwaway copy, all checks (about 15 s)
-node research/ffcc-2027/a-audit/combined/prove.mjs --repairs   # the first patch alone
+node research/ffcc-2027/a-audit/combined/prove.mjs             # repairs and offline on a throwaway copy, all checks (about 15 s)
+node research/ffcc-2027/a-audit/combined/prove.mjs --repairs   # the repairs alone
+node research/ffcc-2027/a-audit/combined/prove.mjs --pickups   # the repairs and the free player on Home
+bash research/ffcc-2027/a-audit/combined/steps.sh lead/next    # all release steps in order on a throwaway clone, with the test counts after each (or: main)
 ```
 
-Last proof (`results/proof.json`): app tests 215 of 215, core audit 38 of 38, decisions audit 60 of 60, platform audit 78 of 78, reviews 24 of 24.
+Last proof (2026-12-23, `results/proof.json`): app tests 215 of 215, core audit 38 of 38, decisions audit 60 of 60, platform audit 78 of 78, reviews 24 of 24.
+With the free player on Home (`results/proof-pickups.json`): 219, 38, 60, 77 and 26, none failed.
 For a repaired defect the check demands the right behaviour. For a defect that is left open it demands that the defect is still there.
 
 In a real browser (`bash research/ffcc-2027/a-audit/combined/browser.sh`, synthetic leagues, Sunday morning, a starting back has just been ruled out):
 today Home lists "Upgrade at QB" first and never names him. With the repairs the first four lines name the four starters who cannot play, and who
 replaces them. All 15 screens open without an error and without sideways scrolling, before and after. Picture: `results/before-after.jpg`.
 
-## The two patches
+## The three patches, in this order
 | Patch | What it does | Before release |
 |---|---|---|
 | `repairs.patch` | Repairs the two critical defects on Home (a starter who cannot play is named; Refresh fetches injury news), settings that got lost when a league renews, the Superflex advice without a quarterback file, wrong play-off odds, cut lists that dropped stars, trade pages, error screens, storage and rankings updates | Review and merge as usual. Look at the phone once: buttons and links grow to 44 points |
-| `offline.patch` | New `sw.js`: the app opens from the phone without a connection. A new version is saved only when all its files belong together | **Try on a real iPhone first**, it was tested in Chromium only. A new version takes over after the app has been closed. The app test names the new `VERSION` whenever a file changes. After the release run `check-release.mjs` |
+| `pickups.patch` | Redraft leagues only: Home names one free player who would start for you this week, whom he replaces, about how many points he brings and whom to drop. From one point a week on, one player a week | After the repairs. Worth about 0.4 wins a season in both redraft leagues together (SYNTHETIC rosters, REAL points). In 268 of 880 invented redraft team-weeks a free player adds two points or more; Home then names the best one in 100%, with the repairs alone in 1% (`review/6/home-pickup.mjs`) |
+| `offline.patch` | New `sw.js`: the app opens from the phone without a connection. A new version is saved only when all its files belong together | **Not in January.** Best after the leagues themselves can be opened without a connection; alone it saves about a second at the start. **Try on a real iPhone first**, it was tested in Chromium only. A new version takes over after the app has been closed. The app test names the new `VERSION` whenever a file changes. After the release run `check-release.mjs` |
 
-Apply on a branch: `git apply research/ffcc-2027/a-audit/combined/repairs.patch`, run the app's tests, then the same for `offline.patch`.
-If `js/` has moved on since commit `14422bf`, use `git apply --3way`.
+Apply on a branch with `git apply --3way research/ffcc-2027/a-audit/combined/repairs.patch`, run the app's tests, then the same for `pickups.patch`.
+`offline.patch` comes last. After it one test asks for a new `VERSION` in `sw.js` and names it, and again at every later change of a file.
 
 **In the same commit, move the tests that prove the repairs into the app:** `node research/ffcc-2027/a-audit/combined/move-tests.mjs .` writes `test/audit` and
-`test/shared` (0.3 MB, invented players only). The app then runs 415 tests in about 13 seconds instead of 215. Without this step 24 of 27 repaired files could be put back
+`test/shared` (0.3 MB, invented players only). The app then runs 415 tests in about 13 seconds instead of 213, with `pickups.patch` 421, with `offline.patch` 423.
+26 of them are marked "todo": known defects that are not repaired (23 after `offline.patch`). They do not make a run fail. Without this step 24 of 27 repaired files could be put back
 to today's version without any test failing; with it none of 30 can (`guard.mjs`). Known defects that stay open are listed at the top of `test/audit/defect.mjs`.
 
 **After the release:** `node research/ffcc-2027/a-audit/combined/check-release.mjs <address of the site>` compares the published files with the fingerprint the phones expect.

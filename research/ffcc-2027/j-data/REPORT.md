@@ -65,8 +65,24 @@ The complete inventory. Machine-readable, with fields, coverage, licences, probl
 | 24 | ffverse packages (ffscrapr, ffopportunity, ffsimulator) | Expected points for explanations | research | yes | yes | $0 | optional |
 <!-- sources:end -->
 
+**What is inside row 7, nflverse** (read from the files themselves on 2026-12-23; free, CC BY 4.0, renewed the day after the games):
+
+| File | Years | What the lab used | Limits |
+|---|---|---|---|
+| Player statistics per week | 1999 to 2026 | points in any scoring, targets, carries, passes | return touchdowns are missing from the standard points |
+| Snap counts (participation) | 2012 to 2026 | who really played; share of snaps | other player ids than the statistics; no routes run |
+| Injury reports with practice days | 2009 to 2026 | chance to play: full 94%, limited 76%, none 53% | the inactives of Sunday morning are not in it |
+| Weekly rosters and player status | 2002 to 2026 | who is on which team, reserve lists | week 1 is the first, nothing from the summer |
+| Depth charts | 2001 to 2026; per week until 2024, since August 2025 nearly every day with a time stamp | who is next in line | the format changed in 2025 |
+| Draft picks; combine | 1980 to 2026; 2000 to 2026 | rookies | |
+| Schedule, scores, kickoff times, betting lines | 1999 to 2026 | byes, defences | |
+| Contracts | deals signed 1983 to 2026 | "last year of a contract" as a hint for dynasty value | the hint added nothing (E) |
+
+**Transactions of the NFL** (signings, cuts, trades with a date) have no free, dated and licensed file that we found. The weekly roster shows the result a few days later; so does Sleeper's player list.
+**Transactions of your leagues** come from Sleeper, finished ones only.
+
 **Draft positions of past years**, legally: Fantasy Football Calculator (free with credit, back to 2007 by its own claim), the MyFantasyLeague interface (real drafts), and Underdog's own
-download files. Not KeepTradeCut copies. **Contracts** come with nflverse; the lab did not test them. **Declined offers, trade notes and past injury status** exist nowhere.
+download files. Not KeepTradeCut copies. **Contracts** come with nflverse; the last year of a contract said nothing about a player's value (E). **Declined offers, trade notes and past injury status** exist nowhere.
 
 ## 2. PlayerProfiler
 

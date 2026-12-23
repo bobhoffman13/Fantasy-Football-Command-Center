@@ -130,6 +130,24 @@ crowd already leans too much on production. What moves a rookie's value through 
 Yards per route is not public. PlayerProfiler's own combined scores have no dated history, so nobody outside can test them. Looking at today's page
 for past players would be cheating: those pages were changed after the outcome was known.
 
+### Landing spot, look-alikes, types (REAL, added on 2026-12-23, `12_landing_spot.py`)
+Question: once you know where a rookie was picked, does it help to know which team took him, or whom he resembles? 1,287 rookies, classes 2003 to 2023, one class left out at a time. The landing spot
+got a small unfair advantage: it uses the roster of week 1, so it also knows the moves of the summer.
+
+| Known besides pick and position | Starter within 3 years | Points in the first season | Return against his price |
+|---|---|---|---|
+| Work that left the team (share of last year's carries, targets or passes) | nothing | **a little:** correlation +0.13 [0.08, 0.19] beyond the rookie rank, 10 of 10 classes | nothing |
+| Strength of the veteran in front of him | nothing | a little for running backs (-0.17 [-0.30, -0.05]), not safe after counting the tests | nothing |
+| Volume, quality of the offence, another rookie at the position | nothing | nothing | nothing |
+| All five together | 0.000 [-0.007, 0.008] | | |
+| The 10, 25 or 60 most similar rookies of the past instead of the smooth curve | **worse** in all six versions (-0.003 to -0.037) | | |
+| Four types per position (size, speed, production) | -0.003 [-0.009, 0.003] | | |
+
+- **In a dynasty rookie draft ignore the landing spot.** It does not say who becomes a starter, and the price does not reward it either.
+- The first season is worth 3.7 points more [1.3, 6.2] for the third with the most open work than for the third with the least. That is a whole season, not a week.
+- "He reminds me of" is a story, not a method: look-alikes predict worse than the draft pick alone. The more traits are compared, the worse.
+- 73 tests were run for this table; about four would look like discoveries by chance.
+
 ## 5. The calendar (REAL)
 
 How much a slot's value changed, average over classes (corrected for experts who had not ranked the class).
@@ -307,6 +325,7 @@ For others: Travis Hunter is listed as a cornerback in the stat files, so `ffdat
 | Testing PlayerProfiler's own scores, target share, yards per route | Blocked by data availability | No dated history, or not public |
 | How your leagues order rookie picks (record or potential points) | Requires an owner decision | It changes how early a bad team's pick can be trusted |
 | College and athletic metrics for rookies after the draft | Not recommended | Add nothing to the draft pick, 16 classes |
+| Landing spot, historical look-alikes, prospect types in rookie rankings | Not recommended | Nothing for three years, 3.7 points in the first season; look-alikes predict worse than the pick alone |
 | Fixed tier breaks between slots | Not recommended | A smooth curve predicts better |
 | DynastyProcess pick values as prices | Not recommended | A formula, not trades |
 
@@ -321,6 +340,7 @@ $PY rookie_window.py; $PY 00_check_inputs.py; $PY 04_part4_slots.py          # c
 $PY 07_worth.py; $PY 08_window.py; $PY 06_real_drafts.py                     # sections 2, 5, 7
 $PY 05_fetch_college.py; $PY 09_prospects.py                                 # sections 3 and 4
 $PY 10_params.py; node 11_trade_slots.mjs                                    # shared/params/picks.json, sections 6 and 8
+$PY 12_landing_spot.py                                                       # section 4, landing spot, look-alikes, types (13 s, after 05)
 $PY test_picks.py; node --test picks.test.mjs; node demo.mjs                 # 11 and 21 tests, synthetic demo
 ```
 

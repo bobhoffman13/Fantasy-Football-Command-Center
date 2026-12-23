@@ -220,6 +220,9 @@ Cases 1 to 8 come from the brief, 9 to 17 are ours.
 | Injury spells | Same title odds as independent weeks | Leave out |
 | In-season learning | Correlation +0.006 [0.001, 0.011], changes the sign in 5% of trades; it does make the size of the change more honest | Use for the final check, not for search |
 
+**Measured in other reports, so not repeated here:** role changes and how stable they are ([E weekly](../e-models/weekly/REPORT.md), section 8; [E season](../e-models/season/REPORT.md), section 5), how easily a player can be sold
+([R1](../r-real-leagues/markets/REPORT.md), section 6), survival by age (E season, section 6), spread and links between players ([E weekly](../e-models/weekly/REPORT.md), sections 4 and 10).
+
 ## 11. What failed or stays open
 - No method beats the price for three-year value of the whole list. We tried 17 rules and models.
 - The points forecasts are too high: built on the redraft consensus 23% [12, 33] too high for one season and 36% [16, 57] for three. History-based forecasts are about right on average (0.97 and 1.08).

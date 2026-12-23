@@ -165,6 +165,9 @@ ranked rookies was 1.73 for 2019 to 2021 and 1.38 [1.14, 1.83] from 2022 on. So 
 ## 6. How often managers trade, and how unequal deals are
 - Trades per team and league year without startup drafts: 3.3 (2019) and 2.9 (2020), median 2. About 23% of teams never traded. The busiest fifth of teams sat in 57% of all trade seats.
 - Per team and month: May 0.54, October 0.46, November 0.39, April 0.34, September 0.31, March 0.26, February 0.20, August 0.18, June 0.16, January 0.14, July 0.11, December 0 (deadline). In the four weeks after the NFL Draft there were about twice as many trades as in the four weeks before, in all three years.
+- **How easily can a player be sold?** (`liquidity.py`, 1,402 seasons of 579 leagues with at least one trade.) In one season a given top-12 player changes hands in 13% of Superflex leagues [12, 14] and 18% of
+  1QB leagues [15, 20]. Most movement is at ranks 37 to 72 (17% and 22%), least at 121 to 200 (11% and 13%). Superflex by position: running backs 17%, receivers 17%, quarterbacks 14%, tight ends 13%.
+  So nobody is unsellable and nobody is easy: a certain star moves in one league of eight. A search needs several targets, not one.
 - Shapes: 2 for 1 28%, 1 for 1 25%, 2 for 2 13%, 3 for 2 9%, 3 for 1 8%. A pick is part of 76% of the deals, a first-round pick of 28%.
 - Any player of the top 180 has a 16% to 22% chance to be traded in a given league and year. Stars are not harder to get: top 12 17%, 13 to 24 20%.
 - Larger over smaller side, market price: median 1.33, one in four above 1.69, one in ten above 2.20, 6% above 2.5. By consensus value: 1.49, 2.36, 5.12, 23%.

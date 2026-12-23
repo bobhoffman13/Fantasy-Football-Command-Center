@@ -61,6 +61,9 @@ All constants come from 2019. All results below come from the later year. The pa
 | Reaches in rookie drafts (picks) | 3% | 25 | 4 | 1.6% [1.0, 2.2] | -63% | 0.10 | Real, far too slow |
 | Buys or sells one position in trades (8 habits) | -2 to 2% | never | 2 | -0.2 to 0.0% | -25 to -22% | 0.01 to 0.04 | **Noise** |
 
+**Risk appetite** cannot be read from a league. Nothing in the data measures it directly, and the habits that come closest (reaching in drafts, buying older or younger players, bundling) are real but show
+only after 13 to 25 events. A card that calls a rival "bold" or "careful" would be invented.
+
 The later year has 532 to 559 leagues and 4,514 to 6,696 managers, depending on the habit. "Closer" means less squared error for all later events, once three events are known.
 
 **How often somebody acts** is the strongest habit of all:

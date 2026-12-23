@@ -265,6 +265,7 @@ A stack makes a lineup wilder (spread 22.1 to 23.1). For an underdog by 10 point
 - Every input is joined by date: a game's inputs use strictly earlier games, the expert file last saved before the Sunday slate and the Friday injury report.
 - The table was rebuilt for three weeks (2019, 2023, 2025) with all later results deleted: no value changed (`harness.py check`).
 - `test_weekly.py` scrambles later results and checks that earlier predictions stay the same for the blends, the corrections, the rest-of-season models and the waiver signals.
+- Nobody drops out of the tables: a player has a row if he played, was ranked or was on the injury report. A ranked player who did not play counts with zero points, not as missing.
 - Sanity both ways: random noise added to the experts never wins, a small true signal is found.
 - The three models that use the closing betting line are marked. They are not usable on a Sunday morning.
 

@@ -1,0 +1,101 @@
+{
+ "_meta": {
+  "label": "REAL, described",
+  "script": "liquidity.py",
+  "leagues": 579,
+  "leagueSeasons": 1402,
+  "note": "leagues without a single trade in a season are not in the count, so true rates are somewhat lower"
+ },
+ "superflex": {
+  "leagueSeasons": 1096,
+  "tiers": {
+   "1-12": {
+    "tradedPerSeason": 0.131,
+    "range95": [
+     0.123,
+     0.141
+    ]
+   },
+   "13-36": {
+    "tradedPerSeason": 0.156,
+    "range95": [
+     0.144,
+     0.166
+    ]
+   },
+   "37-72": {
+    "tradedPerSeason": 0.172,
+    "range95": [
+     0.162,
+     0.184
+    ]
+   },
+   "73-120": {
+    "tradedPerSeason": 0.155,
+    "range95": [
+     0.145,
+     0.166
+    ]
+   },
+   "121-200": {
+    "tradedPerSeason": 0.105,
+    "range95": [
+     0.098,
+     0.113
+    ]
+   }
+  },
+  "positions": {
+   "QB": 0.138,
+   "RB": 0.174,
+   "WR": 0.166,
+   "TE": 0.128
+  }
+ },
+ "oneQb": {
+  "leagueSeasons": 306,
+  "tiers": {
+   "1-12": {
+    "tradedPerSeason": 0.175,
+    "range95": [
+     0.153,
+     0.199
+    ]
+   },
+   "13-36": {
+    "tradedPerSeason": 0.209,
+    "range95": [
+     0.188,
+     0.234
+    ]
+   },
+   "37-72": {
+    "tradedPerSeason": 0.218,
+    "range95": [
+     0.196,
+     0.24
+    ]
+   },
+   "73-120": {
+    "tradedPerSeason": 0.177,
+    "range95": [
+     0.16,
+     0.195
+    ]
+   },
+   "121-200": {
+    "tradedPerSeason": 0.126,
+    "range95": [
+     0.113,
+     0.139
+    ]
+   }
+  },
+  "positions": {
+   "QB": 0.112,
+   "RB": 0.226,
+   "WR": 0.209,
+   "TE": 0.16
+  }
+ }
+}

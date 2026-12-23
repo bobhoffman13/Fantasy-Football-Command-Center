@@ -465,7 +465,7 @@ running backs or receivers to draft in best ball do not carry over.
 - The Superflex list has no kickers and defences. I put them in at their 1QB rank plus 14.
 - Trades, bidding budgets and keeper prices are not part of the replay. TE premium was not replayed.
 - Real managed drafts come from one public tournament (Superflex, TE premium, 2016 to 2021). Your leagues may be tighter or looser.
-- Pick trades during the draft are priced consistently, but not tested against real trades.
+- Pick trades during the draft are priced consistently, but not tested against real trades. Moving up or down in a rookie draft: [c-picks](../c-picks/REPORT.md); at consensus value moving up never paid.
 - The tiers are only an explanation. I did not test whether they help.
 
 ## 15. How sure am I?

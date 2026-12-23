@@ -39,6 +39,8 @@ about 950 searches for an edge, so about 48 "significant" results are expected f
 |---|---|---|---|---|---|---|
 | Rookies bought in May beat veterans of the same price | Consensus a year later, 5 classes | REAL, described | 1.51 times [1.27, 1.79] Superflex; 1.24 in the class of 2025; 2027 forecast 1.11 [0.76, 1.61], the review gets 1.16. That the edge is shrinking is only a hint in Superflex ¹ | 5 classes | Medium | Do not assume it in 2027 |
 | College metrics help once the NFL draft position is known | Added to a model with draft position | REAL, tested | **Failed.** -0.003 [-0.017, 0.012]. PlayerProfiler's own scores could not be tested | | Medium | Desktop test with dated exports |
+| The team that drafts a rookie matters once the pick is known | Vacated work, veteran ahead, volume, offence, rival rookies; 21 classes, one left out at a time | REAL, tested | **Failed for three years:** 0.000 [-0.007, 0.008]. First season a little: +3.7 points in total [1.3, 6.2] between most and least open work | Knows the summer's moves, so rather too kind | High | Ignore the landing spot in dynasty drafts |
+| Look-alikes from the past or prospect types beat the plain draft-pick curve | 10, 25, 60 nearest; four types per position | REAL, tested | **Failed.** Worse in six of six versions (-0.003 to -0.037); types -0.003 | | High | No "comparable players" as a forecast |
 | Moving up in a rookie draft pays | Consensus values, drafts | REAL, described | Never at consensus value. A player ranked 4 to 6 lasts three more picks 16% of the time | | Medium | Show the price of moving |
 
 ## D. Trades (`d-trades/`)
@@ -158,10 +160,11 @@ Wins are per league and season of 14 games.
 | The prototypes handle the moment a starter is ruled out | Independent critic, by touch | EXECUTED | **No, in none of the three.** All stop before the line-ups in Sleeper are right | | High | Sleeper list stays until ticked |
 | Three honest designs give the same advice on the same trade | Same sample trade in all three | SYNTHETIC | **No.** "Send it", "too close", "offer". Differences came from an untouched slider and from which count decides | | High | One shared verdict |
 
-## Contradictions settled by a measurement
+## Added after the first reviews
 | Hypothesis | Methodology | Evidence | Result | Limitations | Confidence | Next action |
 |---|---|---|---|---|---|---|
 | Next year's firsts that change hands turn out late (F's 0.72 against C's 0.8) | Slots recovered from who drafted where; thirds by last season's record against all teams with the same record | REAL, 2,477 firsts, 559 leagues, 2019 to 2021 | **Yes.** Slot 7.2 [7.0, 7.4] when sold in summer, 8.3 [8.1, 8.5] in season; one slot later than the owner's record says, in every third | Three classes; the trade itself makes the seller better, so part of it is cause | Medium to high | Trade page: take about a tenth off a first that a rival offers |
+| Some price levels or positions cannot be sold (market liquidity) | Trades per player of a tier and league season | REAL, described, 1,402 league seasons | **No.** 11 to 17% a season in Superflex at every level, quarterbacks 14%, tight ends 13% | Leagues without any trade are not counted | Medium | Offer several targets, not one |
 
 ## Reviews (`review/`)
 | Reviewer | Claims rechecked | Confirmed | Corrected | Still open |

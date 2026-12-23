@@ -192,7 +192,7 @@
     ],
     "starSideGainsAt": {
      "0.9-1.1": 0.25,
-     "1.2-1.5": 0.67,
+     "1.2-1.5": 0.68,
      "1.7-2.3": 0.85
     },
     "trades": 1008
@@ -441,7 +441,7 @@
      "redraftSf 2-for-1 even": 0.94,
      "redraftSf 2-for-1 lopsided": 1.04,
      "redraftSf 3-for-1 even": 0.89,
-     "redraftSf 3-for-1 lopsided": 0.89
+     "redraftSf 3-for-1 lopsided": 0.88
     }
    },
    "power law": {
@@ -484,7 +484,7 @@
      "redraftHalf 3-for-1 even": 1.12,
      "redraftHalf 3-for-1 lopsided": 1.08,
      "redraftSf 2-for-1 even": 0.9,
-     "redraftSf 2-for-1 lopsided": 1,
+     "redraftSf 2-for-1 lopsided": 0.99,
      "redraftSf 3-for-1 even": 0.99,
      "redraftSf 3-for-1 lopsided": 0.98
     }

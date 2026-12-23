@@ -274,18 +274,18 @@ SYNTHETIC. The true strength of every player is known there; the finder does not
 | Dynasty, win now | Simple rule: equal price, sorted by your line-up gain | 480 | +5.8 | +5.2 [+4.7, +5.8] | 11% | 71% | 2% |
 | Dynasty, win now | Simple rule: equal price, sorted by the smaller of both gains | 480 | +1.3 | +1.4 [+0.9, +1.8] | 17% | 14% | 16% |
 | Dynasty, win now | The app's finder today | 480 | +0.2 | -0.1 [-0.5, +0.3] | 16% | 56% | 30% |
-| Redraft | **This engine** | 87 | +3.4 | +2.6 [+1.7, +3.5] | 29% | 0% | 31% |
+| Redraft | **This engine** | 87 | +3.5 | +2.6 [+1.7, +3.5] | 29% | 0% | 31% |
 | Redraft | This engine, own opinions in full | 240 | +6.1 | +1.4 [+0.5, +2.2] | 37% | 0% | 36% |
-| Redraft | This engine, consensus only | 66 | +3.6 | +3.2 [+1.7, +4.7] | 26% | 0% | 36% |
-| Redraft | Simple rule: equal price, sorted by your line-up gain | 240 | +1.7 | +3.9 [+3.2, +4.6] | 18% | 88% | 62% |
-| Redraft | Simple rule: equal price, sorted by the smaller of both gains | 240 | +1.0 | +1.4 [+0.9, +1.9] | 31% | 13% | 31% |
+| Redraft | This engine, consensus only | 66 | +3.6 | +3.1 [+1.6, +4.5] | 27% | 0% | 35% |
+| Redraft | Simple rule: equal price, sorted by your line-up gain | 240 | +1.7 | +3.8 [+3.1, +4.5] | 18% | 88% | 61% |
+| Redraft | Simple rule: equal price, sorted by the smaller of both gains | 240 | +1.1 | +1.4 [+0.8, +1.9] | 33% | 13% | 29% |
 | Redraft | The app's finder today | 240 | +0.2 | +0.1 [-0.3, +0.6] | 46% | 59% | 53% |
 
 Goal "later" in dynasty (425 proposals): +1,134 next-year value for -0.7 [-1.2, -0.3] points a week. None made you worse off in both.
 
 - **Dynasty: the promise arrives.** +5.8 promised, +5.7 [5.2, 6.2] arrived, 5% of the proposals leave you worse off. Real football is harsher (8.1: one in five), because real injuries and roles are wilder than our invented ones.
 - **The simple rule finds about as much for you, because it ignores the other side.** +5.2 points a week, but 71% of its deals are ones the partner should refuse; in truth they cost the partner 5.3 points a week.
-- **Redraft: not convincing.** Without future value a trade helps both sides only when both rosters fit badly. +3.4 promised, +2.6 [1.7, 3.5] arrived, 29% of the deals are bad for you, and the partner loses in 31%. The simple rule arrives at +3.9, but 88% of its deals should be refused.
+- **Redraft: not convincing.** Without future value a trade helps both sides only when both rosters fit badly. +3.5 promised, +2.6 [1.7, 3.5] arrived, 29% of the deals are bad for you, and the partner loses in 31%. The simple rule arrives at +3.8, but 88% of its deals should be refused.
 - **The app's finder** finds trades worth about nothing: -0.1 [-0.5, 0.3] in dynasty, +0.1 [-0.3, 0.6] in redraft.
 - "Partner should refuse" is 0% for this engine by construction: it only shows deals that make sense from the partner's own point of view. The last column is the truth the partner cannot see.
 - **Judged at prices real managers paid** (`prices: 'real'`, packages add up, no star tax): 5.2 promised, 4.9 [4.3, 5.5] arrived, 8% bad (433 proposals); the simple rule should be refused in 68%. The intervals overlap, so this test does not say which price scale is better.
@@ -373,7 +373,7 @@ The remedy is not a cleverer score. Do not send redraft proposals without your o
 | Next-year value that counts only what lasts | Ready for production integration review | REAL: 107 [89, 124] of 100 promised points arrived in 15,698 accepted trades; +732 promised and +825 [493, 1,157] arrived in August, +938 promised and +1,172 [935, 1,410] arrived before week 9 in 36 replayed leagues |
 | Any price list by rank (`list`), for the app's own values | Promising but requires further validation | Same proposals on every scale (tested); the price per rank is REAL but measured with expert ranks, dynasty only |
 | Pulling own opinions toward the consensus by a measured share, smaller inside a position | Ready for production integration review | REAL points, invented leagues: 7 seasons, promise and result agree (7.8 and 7.1); measured on workstream E's model, so measure it for your ranking |
-| Same finder in redraft leagues | Promising but requires further validation | SYNTHETIC, 40 fresh leagues: +3.4 promised, +2.6 [1.7, 3.5] arrived, 29% of the deals bad for you, the partner loses in 31%. Needs redraft prices and your own reason |
+| Same finder in redraft leagues | Promising but requires further validation | SYNTHETIC, 40 fresh leagues: +3.5 promised, +2.6 [1.7, 3.5] arrived, 29% of the deals bad for you, the partner loses in 31%. Needs redraft prices and your own reason |
 | Choosing the partner by need, record and age | Promising but requires further validation | REAL 66 out of 100, but it shows who trades with whom, not who says yes |
 | Negotiation sheet with opening, target and walk-away | Promising but requires further validation | Built from both sides' values and expert disagreement; no real negotiation to test it on |
 | Answer to an offer you receive: take it, ask for more first, change it, or no | Promising but requires further validation | REAL, one season: 4.4 points promised and 3.1 [2.2, 4.1] arrived for offers to take now; counters would have brought +1.3 [-0.3, 2.8] points more. Corrected after the football review (price, counters, trust in next year); the correction is tested, not reviewed again |

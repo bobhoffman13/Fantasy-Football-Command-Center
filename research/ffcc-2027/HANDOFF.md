@@ -104,7 +104,7 @@ Checked by `review/handoff_files.mjs`: it runs these tests in an empty folder wi
 | 2 Try-out | Nothing. Run it from the worktree | - |
 | 3 Trade check, programs | `adapter/{adapter,gate,scoring}.mjs`, `shared/js/{league,lineup,prng}.mjs`, `b-valuation/engine.mjs`, `c-picks/picks.mjs`, `d-trades/{desk,trades,answer}.mjs` (the numbers to turn stand in `PARAMS` and `OFFER`) | Python, `exp-*.mjs`, `bench*` |
 | 3 Trade check, numbers | `shared/params/{base,aging,picks}.json`, `r-real-leagues/markets/results/{market_params,pick_prices}.json`. `d-trades/node.mjs` shows how they go in | - |
-| 3 Trade check, tests | `adapter/{adapter,try}.test.mjs`, `b-valuation/engine.test.mjs`, `c-picks/picks.test.mjs`, `d-trades/{trades,answer}.test.mjs`, `shared/js/lineup.test.mjs`. They also need `adapter/{run,sleeper,try}.mjs`, `adapter/results/ranks.json`, `b-valuation/{params,scalar,trades}.mjs`, `d-trades/node.mjs`, `h-opponents/{opponents,portfolio}.mjs`, `i-weekly/{weekly,winprob}.mjs`, `shared/js/fixtures.mjs`, `shared/params/weekly_dist.json` | - |
+| 3 Trade check, tests | `adapter/{adapter,try}.test.mjs`, `b-valuation/engine.test.mjs`, `c-picks/picks.test.mjs`, `d-trades/{trades,answer}.test.mjs`, `shared/js/lineup.test.mjs`. They also need `adapter/{run,sleeper,try}.mjs`, `adapter/results/{ranks,rules}.json`, `b-valuation/{params,scalar,trades}.mjs`, `d-trades/node.mjs`, `h-opponents/{opponents,portfolio}.mjs`, `i-weekly/{weekly,winprob}.mjs`, `shared/js/fixtures.mjs`, `shared/params/weekly_dist.json` | - |
 
 Not worth copying: `maxWin`, `budget`, `check_texts`, the text gate in `explain`, `briefing`, `vault`, the draft engine's own advice, the season simulator, the bid planner.
 

@@ -43,12 +43,12 @@
   "price after forced cuts and pickups": [
    0.239,
    0.217,
-   0.26
+   0.261
   ],
   "points above replacement": [
    0.148,
    0.133,
-   0.163
+   0.164
   ],
   "lineup points of this team (not a scalar)": [
    0.009,
@@ -133,7 +133,7 @@
    "priceWrongSign": [
     0.162,
     0.14,
-    0.184
+    0.185
    ],
    "bothGainTitleOdds": [
     0.046,
@@ -160,7 +160,7 @@
    0.115
   ],
   "trades": 2500,
-  "sidesWithRealChange": 4655
+  "sidesWithRealChange": 4654
  },
  "byPriceGap": {
   "0-5%": {
@@ -237,7 +237,7 @@
     0.039
    ],
    "meanAbsTitleChange": 0.0223,
-   "sides": 1383
+   "sides": 1382
   },
   "50-100%": {
    "priceWrongSign": [

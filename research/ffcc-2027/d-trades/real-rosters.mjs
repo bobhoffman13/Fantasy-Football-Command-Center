@@ -49,7 +49,7 @@ if (import.meta.url === `file://${process.argv[1]}` && mode !== 'sum') {
   }
   writeFileSync(rest[1] ?? `${TMP}/rr${shard}.json`, JSON.stringify(rows)); console.log('done', shard, done);
 }
-if (mode === 'sum') { // the plan of this table was written down before the first look at the results
+if (import.meta.url === `file://${process.argv[1]}` && mode === 'sum') { // the plan of this table was written down before the first look at the results
   const rows = rest.flatMap((f) => JSON.parse(readFileSync(f))), lg = [...new Set(rows.map((r) => r.league))], at = new Map(lg.map((l, k) => [l, k])), rand = rng(77), q = (x, d) => +x.toFixed(d);
   const ci = (l, f, d) => { const n = new Float64Array(lg.length), s = new Float64Array(lg.length); for (const r of l) { const v = f(r); if (!Number.isFinite(v)) continue; n[at.get(r.league)]++; s[at.get(r.league)] += v; } const go = (w) => { let a = 0, b = 0; for (let i = 0; i < lg.length; i++) { a += w[i] * s[i]; b += w[i] * n[i]; } return a / b; }, m = go(new Float64Array(lg.length).fill(1)), dr = Array.from({ length: 800 }, () => { const w = new Float64Array(lg.length); for (let i = 0; i < lg.length; i++) w[Math.floor(rand() * lg.length)]++; return go(w); }).sort((a, b) => a - b); return [q(m, d), q(dr[20], d), q(dr[779], d)]; };
   const line = (l) => (l.length < 20 ? { n: l.length } : { n: l.length, leagues: new Set(l.map((r) => r.league)).size, points: { promised: ci(l, (r) => r.promised, 1), arrived: ci(l, (r) => r.arrived, 1), worseOff: ci(l, (r) => +(r.arrived < 0), 2) }, nextYear: l.some((r) => r.sf) ? { promised: ci(l.filter((r) => r.sf), (r) => r.later, 0), arrived: ci(l, (r) => r.laterReal, 0), belowZero: ci(l, (r) => (Number.isFinite(r.laterReal) ? +(r.laterReal < 0) : NaN), 2) } : null });

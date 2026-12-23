@@ -1,0 +1,72 @@
+{
+ "_meta": {"label":"REAL","script":"d-trades/real-answers.mjs","what":"both sides of the first accepted trade of weeks 2 to 9 in dynasty leagues of 2020, each asked as if the other side had just sent the offer; points a week until week 16, next-year value on the price curve of the desk, Superflex leagues only","interval":"95%, leagues resampled; one NFL season","sides":1040,"judged":814,"impossible":226,"failed":0,"msMedian":136,"msWorst":771},
+ "take, to win now": {
+  "share": [0.11,0.09,0.13],
+  "n": 88,
+  "points": {"promised":[4.4,4,4.8],"arrived":[3,2,4],"below":[0.28,0.19,0.39]},
+  "nextYear": {"promised":[231,50,411],"arrived":[69,-426,523],"below":[0.55,0.44,0.66]}
+ },
+ "take, for later only": {
+  "share": [0.22,0.19,0.24],
+  "n": 176,
+  "points": {"promised":[-1.5,-2,-1.1],"arrived":[-1.4,-2.1,-0.8],"below":[0.55,0.47,0.61]},
+  "nextYear": {"promised":[671,554,799],"arrived":[423,172,688],"below":[0.27,0.2,0.34]}
+ },
+ "change": {
+  "share": [0.17,0.14,0.2],
+  "n": 137,
+  "points": {"promised":[0.1,-0.4,0.5],"arrived":[0.3,-0.4,1.1],"below":[0.44,0.36,0.51]},
+  "nextYear": {"promised":[-246,-378,-128],"arrived":[-182,-460,52],"below":[0.59,0.51,0.67]}
+ },
+ "no": {
+  "share": [0.51,0.47,0.54],
+  "n": 413,
+  "points": {"promised":[0.1,-0.3,0.4],"arrived":[0.5,0.1,1],"below":[0.45,0.41,0.49]},
+  "nextYear": {"promised":[-220,-289,-163],"arrived":[-99,-228,34],"below":[0.53,0.49,0.56]}
+ },
+ "both sides of a trade": {"n":407,"both take":0.03,"one takes":0.58,"nobody takes":0.38},
+ "change, to win now": {
+  "the offer as it was accepted": {
+   "n": 82,
+   "points": {"promised":[1,0.3,1.7],"arrived":[1.4,0.5,2.4],"below":[0.33,0.23,0.42]},
+   "nextYear": {"promised":[-368,-594,-153],"arrived":[-227,-621,167],"below":[0.63,0.51,0.74]}
+  },
+  "first question (ask)": {
+   "n": 82,
+   "points": {"promised":[3.6,3.3,4],"arrived":[3.3,2.1,4.4],"below":[0.29,0.2,0.4]},
+   "nextYear": {"promised":[-514,-577,-447],"arrived":[-299,-706,125],"below":[0.63,0.52,0.75]}
+  },
+  "last word (settle)": {
+   "n": 82,
+   "points": {"promised":[3.4,3.2,3.7],"arrived":[2.7,1.5,3.8],"below":[0.32,0.22,0.42]},
+   "nextYear": {"promised":[-521,-587,-454],"arrived":[-360,-765,14],"below":[0.62,0.5,0.73]}
+  },
+  "ask minus the offer, points a week": [1.8,0.8,2.9],
+  "ask minus the offer, next-year value": [-60,-376,310],
+  "last word minus the offer, points a week": [1.2,0.2,2.3],
+  "last word minus the offer, next-year value": [-111,-481,244],
+  "one change is enough": 0.17
+ },
+ "change, for later": {
+  "the offer as it was accepted": {
+   "n": 55,
+   "points": {"promised":[-1.3,-2.4,-0.3],"arrived":[-1.3,-2.8,0.1],"below":[0.6,0.47,0.73]},
+   "nextYear": {"promised":[-48,-314,202],"arrived":[-111,-698,424],"below":[0.52,0.38,0.69]}
+  },
+  "first question (ask)": {
+   "n": 55,
+   "points": {"promised":[-1.8,-2.4,-1.2],"arrived":[-2.3,-4.2,-0.4],"below":[0.62,0.5,0.75]},
+   "nextYear": {"promised":[452,370,540],"arrived":[718,51,1335],"below":[0.29,0.15,0.43]}
+  },
+  "last word (settle)": {
+   "n": 55,
+   "points": {"promised":[-1.7,-2.3,-1.1],"arrived":[-2,-3.6,-0.3],"below":[0.64,0.51,0.76]},
+   "nextYear": {"promised":[363,311,421],"arrived":[594,-53,1284],"below":[0.31,0.17,0.47]}
+  },
+  "ask minus the offer, points a week": [-1,-2.7,0.6],
+  "ask minus the offer, next-year value": [633,105,1214],
+  "last word minus the offer, points a week": [-0.7,-2.2,0.9],
+  "last word minus the offer, next-year value": [539,-2,1162],
+  "one change is enough": 0.18
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "_meta": {
+  "label": "REAL players, points and prices; SYNTHETIC rosters",
+  "what": "shortest version that keeps three quarters of the paper gain, minus the long version, only proposals that have one; points a week to week 15, price scale of the desk a year later",
+  "interval": "95%, t interval over seasons"
+ },
+ "leagues": 72,
+ "share": 0.19,
+ "before": 4.9,
+ "after": 3.6,
+ "fivePieces": {
+  "long": 0.76,
+  "short": 0.59
+ },
+ "points": [
+  -0.36,
+  -0.65,
+  -0.07
+ ],
+ "nextYear": [
+  108,
+  23,
+  193
+ ],
+ "now": {
+  "of": 2227,
+  "shorter": 349,
+  "piecesBefore": 4.87,
+  "piecesAfter": 3.44,
+  "pointsPromised": -0.58,
+  "points": [
+   -0.36,
+   -0.65,
+   -0.07
+  ],
+  "nextYearPromised": 105,
+  "nextYear": [
+   108,
+   23,
+   193
+  ]
+ },
+ "later": {
+  "of": 2463,
+  "shorter": 524,
+  "piecesBefore": 4.94,
+  "piecesAfter": 3.65,
+  "pointsPromised": 0.07,
+  "points": [
+   -0.09,
+   -0.43,
+   0.26
+  ],
+  "nextYearPromised": -139,
+  "nextYear": [
+   -245,
+   -328,
+   -161
+  ]
+ }
+}

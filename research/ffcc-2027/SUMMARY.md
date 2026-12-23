@@ -14,8 +14,8 @@ Cleverer weekly forecasts, a new draft engine, artificial intelligence and a ser
 ## The ten most valuable discoveries
 1. **Home hides the one thing it must say.** In 436 test cases with a starter who could not play it named none of them. "Refresh" does not fetch injury news, although the page says "updated". Both are repaired.
 2. **Rosters decide, line-ups hardly.** Of the differences in wins in real leagues in 2020, 42% came from the players on the roster, 5% from line-up choices, about half was luck. (Real, one season)
-3. **A trade engine can keep its promises, if it is modest.** Ours promised 4.9 points a week in August and 4.9 [4.4, 5.4] arrived. (Real players of six seasons, invented rosters) In 520 real leagues of 2020 it promised 5.7 and
-   4.6 [4.4, 4.9] arrived. Managers who bought points on the same day got 3.9 from their own trades. But one trade in five still made the line-up worse, and nobody was asked whether they would have said yes.
+3. **A trade engine can keep its promises, if it is modest.** Ours promised 4.9 points a week in August and 4.9 [4.4, 5.3] arrived. (Real players of six seasons, invented rosters) In 520 real leagues of 2020 it promised 5.8 and
+   4.7 [4.5, 5.0] arrived. Managers who bought points on the same day got 3.9 from their own trades. But one trade in five still made the line-up worse, and nobody was asked whether they would have said yes.
 4. **The best trade a search finds is never as good as it looks.** Out of thousands of possible trades you always see the one with the largest error. If you trust your own opinion only as far as it has earned (24% for
    a whole position, 15% for one player against another), promise and result agree. (Real points, invented leagues)
 5. **Half of a paper gain is gone after a year, but age counts in full.** 47 [29, 61] of 100 points of price advantage were left in real trades. A veteran, though, really loses what the age table says. The trade page counts both before it shows you a number.

@@ -14,19 +14,19 @@
    "trades": 433,
    "legal": 1,
    "promisedPoints": [
-    5.18,
-    4.81,
-    5.53
+    5.16,
+    4.8,
+    5.5
    ],
    "realPoints": [
-    4.99,
-    4.38,
-    5.57
+    4.94,
+    4.34,
+    5.51
    ],
    "ownerWorseOff": [
     0.08,
-    0.04,
-    0.11
+    0.05,
+    0.12
    ],
    "ownerLosesPoints": [
     0.08,
@@ -34,19 +34,19 @@
     0.12
    ],
    "nextYearValue": [
-    -500,
-    -554,
-    -448
+    -503,
+    -559,
+    -450
    ],
    "partnerPoints": [
-    -2.34,
-    -2.97,
-    -1.76
+    -2.27,
+    -2.92,
+    -1.7
    ],
    "partnerNextYearValue": [
-    506,
-    452,
-    567
+    508,
+    455,
+    571
    ],
    "partnerWouldBeAFool": [
     0.05,
@@ -68,14 +68,14 @@
    "trades": 479,
    "legal": 1,
    "promisedPoints": [
-    7.51,
-    7.12,
-    7.93
+    7.47,
+    7.1,
+    7.88
    ],
    "realPoints": [
-    3.79,
-    3.25,
-    4.36
+    3.81,
+    3.27,
+    4.39
    ],
    "ownerWorseOff": [
     0.13,
@@ -88,17 +88,17 @@
     0.23
    ],
    "nextYearValue": [
-    -380,
+    -379,
     -428,
-    -335
+    -334
    ],
    "partnerPoints": [
-    -1.69,
-    -2.15,
-    -1.18
+    -1.72,
+    -2.22,
+    -1.19
    ],
    "partnerNextYearValue": [
-    420,
+    418,
     364,
     473
    ],
@@ -122,19 +122,19 @@
    "trades": 429,
    "legal": 1,
    "promisedPoints": [
-    5.06,
-    4.66,
-    5.44
+    5.04,
+    4.65,
+    5.43
    ],
    "realPoints": [
-    4.97,
+    4.98,
     4.47,
-    5.5
+    5.49
    ],
    "ownerWorseOff": [
     0.08,
     0.05,
-    0.11
+    0.12
    ],
    "ownerLosesPoints": [
     0.09,
@@ -142,18 +142,18 @@
     0.13
    ],
    "nextYearValue": [
-    -497,
-    -552,
-    -444
+    -501,
+    -556,
+    -446
    ],
    "partnerPoints": [
-    -2.34,
-    -3,
-    -1.73
+    -2.31,
+    -2.98,
+    -1.71
    ],
    "partnerNextYearValue": [
-    501,
-    443,
+    503,
+    442,
     564
    ],
    "partnerWouldBeAFool": [
@@ -337,17 +337,17 @@
  },
  "dynasty, goal later": {
   "trade desk": {
-   "trades": 415,
+   "trades": 414,
    "legal": 1,
    "promisedPoints": [
-    -0.8,
+    -0.79,
     -1.14,
-    -0.51
+    -0.5
    ],
    "realPoints": [
-    -0.85,
-    -1.37,
-    -0.45
+    -0.83,
+    -1.32,
+    -0.39
    ],
    "ownerWorseOff": [
     0,
@@ -360,24 +360,24 @@
     0.65
    ],
    "nextYearValue": [
-    636,
+    635,
     576,
-    694
+    696
    ],
    "partnerPoints": [
-    2.72,
+    2.69,
     2.3,
-    3.12
+    3.11
    ],
    "partnerNextYearValue": [
-    -602,
-    -652,
-    -555
+    -601,
+    -650,
+    -553
    ],
    "partnerWouldBeAFool": [
-    0.17,
+    0.16,
     0.13,
-    0.21
+    0.2
    ],
    "partnerShouldRefuse": [
     0,
@@ -394,7 +394,7 @@
    "trades": 477,
    "legal": 1,
    "promisedPoints": [
-    -0.28,
+    -0.27,
     -0.56,
     0.01
    ],
@@ -414,19 +414,19 @@
     0.77
    ],
    "nextYearValue": [
-    898,
-    838,
-    960
+    896,
+    834,
+    958
    ],
    "partnerPoints": [
     2.88,
     2.51,
-    3.26
+    3.27
    ],
    "partnerNextYearValue": [
-    -846,
-    -900,
-    -788
+    -843,
+    -895,
+    -784
    ],
    "partnerWouldBeAFool": [
     0.2,
@@ -445,16 +445,16 @@
    ]
   },
   "trade desk on consensus only": {
-   "trades": 386,
+   "trades": 385,
    "legal": 1,
    "promisedPoints": [
-    -0.85,
-    -1.22,
+    -0.84,
+    -1.2,
     -0.52
    ],
    "realPoints": [
-    -0.7,
-    -1.23,
+    -0.71,
+    -1.22,
     -0.21
    ],
    "ownerWorseOff": [
@@ -465,26 +465,26 @@
    "ownerLosesPoints": [
     0.57,
     0.51,
-    0.63
+    0.64
    ],
    "nextYearValue": [
-    635,
-    558,
-    702
+    632,
+    557,
+    699
    ],
    "partnerPoints": [
-    2.62,
-    2.18,
+    2.63,
+    2.22,
     3.08
    ],
    "partnerNextYearValue": [
-    -602,
-    -657,
-    -543
+    -599,
+    -653,
+    -541
    ],
    "partnerWouldBeAFool": [
-    0.2,
-    0.15,
+    0.19,
+    0.14,
     0.24
    ],
    "partnerShouldRefuse": [
@@ -841,8 +841,8 @@
    },
    "4 or more": {
     "trades": 275,
-    "promised": 6.32,
-    "real": 6.19,
+    "promised": 6.29,
+    "real": 6.1,
     "losesPoints": 0.04
    }
   },

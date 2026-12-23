@@ -1,0 +1,51 @@
+{
+ "_meta": {
+  "label": "REAL, one season (31 Aug to 22 Dec 2026)",
+  "days": 111,
+  "consensus_dates": 17,
+  "players_last_day": 964,
+  "interval": "95%, resampling players; one season is one season"
+ },
+ "agreement": {
+  "spearman_top200_mean": 0.922,
+  "top100_overlap_mean": 0.938,
+  "median_log_rank_difference_by_position_negative_means_dealer_higher": {
+   "QB": 0.184,
+   "RB": -0.147,
+   "WR": 0.066,
+   "TE": -0.053
+  }
+ },
+ "share_of_the_gap_closed_in_4_weeks": {
+  "pairs": 2369,
+  "players": 209,
+  "consensus_moves_toward_trade_price": {
+   "mean": 0.21,
+   "lo": 0.138,
+   "hi": 0.309
+  },
+  "trade_price_moves_toward_consensus": {
+   "mean": 0.108,
+   "lo": 0.007,
+   "hi": 0.205
+  },
+  "same_with_the_gap_measured_one_week_earlier": {
+   "why": "a one-day error in a list looks like a gap that closes; an older gap does not share that error",
+   "consensus_moves_toward_trade_price": {
+    "mean": 0.107,
+    "lo": 0.049,
+    "hi": 0.181
+   },
+   "trade_price_moves_toward_consensus": {
+    "mean": 0.078,
+    "lo": -0.028,
+    "hi": 0.167
+   }
+  }
+ },
+ "jumpiness_top200": {
+  "median_daily_change": 0.008,
+  "share_of_days_over_5_percent": 0.029,
+  "median_28_day_change": 0.075
+ }
+}

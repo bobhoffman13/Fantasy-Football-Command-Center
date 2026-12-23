@@ -1,0 +1,1542 @@
+{
+ "_meta": {
+  "label": "REAL, held-out later year",
+  "source": "Underdog Best Ball Mania 2021 (fit) and 2022 (test); Scott Fish Bowl 2016-2019 (fit), 2020-2021 (test) from dynastyprocess/data-mfl_public (CC0)",
+  "candidates": "the 24 best available by ADP at every pick of every seat, after that seat has picked; pairs of back-to-back picks are left out",
+  "intervals": "95%, whole drafts resampled"
+ },
+ "bestBall": {
+  "nextPick": {
+   "ADP only": {
+    "logLikPerPickHeldOut": -2.6821,
+    "gainOverAdpOnly": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "picks": 151200
+   },
+   "+ needs": {
+    "logLikPerPickHeldOut": -2.6288,
+    "gainOverAdpOnly": [
+     0.0533,
+     0.0521,
+     0.0545
+    ],
+    "picks": 151200
+   },
+   "+ needs + runs": {
+    "logLikPerPickHeldOut": -2.6285,
+    "gainOverAdpOnly": [
+     0.0536,
+     0.0524,
+     0.0549
+    ],
+    "picks": 151200
+   },
+   "+ needs + runs + habits": {
+    "logLikPerPickHeldOut": -2.6043,
+    "gainOverAdpOnly": [
+     0.0778,
+     0.0758,
+     0.0795
+    ],
+    "picks": 151200
+   }
+  },
+  "coefficients": {
+   "reach": [
+    -1.309,
+    0.06
+   ],
+   "log reach": [
+    -0.431,
+    0.109
+   ],
+   "fallen": [
+    -1.164,
+    0.043
+   ],
+   "log fallen": [
+    2.614,
+    0.076
+   ],
+   "no ADP": [
+    -1.602,
+    0.042
+   ],
+   "RB count above room": [
+    -0.431,
+    0.011
+   ],
+   "WR count above room": [
+    -0.21,
+    0.009
+   ],
+   "QB starters filled": [
+    0.194,
+    0.023
+   ],
+   "QB spare already": [
+    -0.835,
+    0.026
+   ],
+   "TE starter filled": [
+    0.178,
+    0.019
+   ],
+   "TE spare already": [
+    -0.835,
+    0.025
+   ],
+   "QB missing late": [
+    5.809,
+    0.279
+   ],
+   "TE missing late": [
+    5.011,
+    0.188
+   ],
+   "three in a row": [
+    0.033,
+    0.024
+   ],
+   "count in last six": [
+    0.045,
+    0.004
+   ],
+   "reach x team habit": [
+    1.378,
+    0.045
+   ]
+  },
+  "gamma": 0.5,
+  "spreadTrain": [
+   {
+    "adp": 3.0,
+    "sd": 1.0
+   },
+   {
+    "adp": 9.0,
+    "sd": 2.2
+   },
+   {
+    "adp": 18.0,
+    "sd": 3.0
+   },
+   {
+    "adp": 30.0,
+    "sd": 3.8
+   },
+   {
+    "adp": 42.0,
+    "sd": 5.1
+   },
+   {
+    "adp": 60.0,
+    "sd": 6.6
+   },
+   {
+    "adp": 84.0,
+    "sd": 7.8
+   },
+   {
+    "adp": 108.0,
+    "sd": 10.1
+   },
+   {
+    "adp": 135.0,
+    "sd": 11.3
+   },
+   {
+    "adp": 165.0,
+    "sd": 13.4
+   },
+   {
+    "adp": 183.0,
+    "sd": 14.4
+   }
+  ],
+  "spreadTest": [
+   {
+    "adp": 3.0,
+    "sd": 1.0
+   },
+   {
+    "adp": 9.0,
+    "sd": 2.1
+   },
+   {
+    "adp": 18.0,
+    "sd": 3.0
+   },
+   {
+    "adp": 30.0,
+    "sd": 3.9
+   },
+   {
+    "adp": 42.0,
+    "sd": 5.1
+   },
+   {
+    "adp": 60.0,
+    "sd": 6.4
+   },
+   {
+    "adp": 84.0,
+    "sd": 7.7
+   },
+   {
+    "adp": 108.0,
+    "sd": 8.8
+   },
+   {
+    "adp": 135.0,
+    "sd": 11.0
+   },
+   {
+    "adp": 165.0,
+    "sd": 12.7
+   },
+   {
+    "adp": 183.0,
+    "sd": 13.1
+   }
+  ],
+  "normalCurveSd": [
+   0.466,
+   0.65
+  ],
+  "survival": {
+   "rule: ADP later than my next pick": {
+    "all": {
+     "brier": 0.2393,
+     "logLoss": 1.2717,
+     "n": 3141600,
+     "drafts": 700,
+     "brierMinusNormal": [
+      0.097,
+      0.0958,
+      0.0984
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.291,
+     "logLoss": 1.5455,
+     "n": 2469663,
+     "drafts": 700,
+     "brierMinusNormal": [
+      0.1217,
+      0.1199,
+      0.1233
+     ]
+    }
+   },
+   "normal curve around ADP": {
+    "all": {
+     "brier": 0.1611,
+     "logLoss": 0.5016,
+     "n": 3141600,
+     "drafts": 700,
+     "brierMinusNormal": [
+      0.0188,
+      0.0182,
+      0.0195
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1918,
+     "logLoss": 0.5734,
+     "n": 2469663,
+     "drafts": 700,
+     "brierMinusNormal": [
+      0.0225,
+      0.0218,
+      0.0232
+     ]
+    }
+   },
+   "normal curve, given he is still there": {
+    "all": {
+     "brier": 0.1423,
+     "logLoss": 0.4399,
+     "n": 3141600,
+     "drafts": 700,
+     "brierMinusNormal": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1693,
+     "logLoss": 0.5103,
+     "n": 2469663,
+     "drafts": 700,
+     "brierMinusNormal": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "model: ADP only": {
+    "all": {
+     "brier": 0.1384,
+     "logLoss": 0.4243,
+     "n": 3141600,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.0039,
+      -0.0043,
+      -0.0035
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1669,
+     "logLoss": 0.504,
+     "n": 2469663,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.0025,
+      -0.0027,
+      -0.0022
+     ]
+    }
+   },
+   "model: + needs": {
+    "all": {
+     "brier": 0.1384,
+     "logLoss": 0.424,
+     "n": 3141600,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.0039,
+      -0.0043,
+      -0.0035
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1668,
+     "logLoss": 0.5035,
+     "n": 2469663,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.0026,
+      -0.0029,
+      -0.0022
+     ]
+    }
+   },
+   "model: + needs + runs": {
+    "all": {
+     "brier": 0.1383,
+     "logLoss": 0.4238,
+     "n": 3141600,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.004,
+      -0.0044,
+      -0.0036
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1666,
+     "logLoss": 0.5032,
+     "n": 2469663,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.0027,
+      -0.003,
+      -0.0024
+     ]
+    }
+   },
+   "model: + needs + runs + habits": {
+    "all": {
+     "brier": 0.1379,
+     "logLoss": 0.4225,
+     "n": 3141600,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.0044,
+      -0.0048,
+      -0.004
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1661,
+     "logLoss": 0.5017,
+     "n": 2469663,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.0032,
+      -0.0036,
+      -0.0029
+     ]
+    }
+   },
+   "model: + needs, learns the room": {
+    "all": {
+     "brier": 0.1387,
+     "logLoss": 0.4264,
+     "n": 3141600,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.0035,
+      -0.004,
+      -0.0031
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1671,
+     "logLoss": 0.5058,
+     "n": 2469663,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.0022,
+      -0.0026,
+      -0.0019
+     ]
+    }
+   },
+   "experts instead of ADP: + needs": {
+    "all": {
+     "brier": 0.2122,
+     "logLoss": 0.6884,
+     "n": 3141600,
+     "drafts": 700,
+     "brierMinusNormal": [
+      0.0699,
+      0.0687,
+      0.0713
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.2491,
+     "logLoss": 0.8015,
+     "n": 2469663,
+     "drafts": 700,
+     "brierMinusNormal": [
+      0.0797,
+      0.0785,
+      0.081
+     ]
+    }
+   },
+   "experts instead of ADP, learns the room": {
+    "all": {
+     "brier": 0.2055,
+     "logLoss": 0.639,
+     "n": 3141600,
+     "drafts": 700,
+     "brierMinusNormal": [
+      0.0632,
+      0.0621,
+      0.0646
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.2389,
+     "logLoss": 0.7342,
+     "n": 2469663,
+     "drafts": 700,
+     "brierMinusNormal": [
+      0.0695,
+      0.0684,
+      0.0708
+     ]
+    }
+   },
+   "boosted trees on everything": {
+    "all": {
+     "brier": 0.1382,
+     "logLoss": 0.4243,
+     "n": 3141600,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.004,
+      -0.0044,
+      -0.0037
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1658,
+     "logLoss": 0.5009,
+     "n": 2469663,
+     "drafts": 700,
+     "brierMinusNormal": [
+      -0.0035,
+      -0.0038,
+      -0.0032
+     ]
+    }
+   }
+  },
+  "reliability": [
+   {
+    "said": 0.037,
+    "happened": 0.04,
+    "n": 506951
+   },
+   {
+    "said": 0.147,
+    "happened": 0.17,
+    "n": 237808
+   },
+   {
+    "said": 0.249,
+    "happened": 0.268,
+    "n": 195553
+   },
+   {
+    "said": 0.35,
+    "happened": 0.355,
+    "n": 183706
+   },
+   {
+    "said": 0.45,
+    "happened": 0.441,
+    "n": 185775
+   },
+   {
+    "said": 0.551,
+    "happened": 0.523,
+    "n": 201734
+   },
+   {
+    "said": 0.652,
+    "happened": 0.614,
+    "n": 239618
+   },
+   {
+    "said": 0.752,
+    "happened": 0.712,
+    "n": 295454
+   },
+   {
+    "said": 0.853,
+    "happened": 0.827,
+    "n": 396161
+   },
+   {
+    "said": 0.956,
+    "happened": 0.951,
+    "n": 698840
+   }
+  ],
+  "reliabilityNormal": [
+   {
+    "said": 0.03,
+    "happened": 0.055,
+    "n": 451657
+   },
+   {
+    "said": 0.15,
+    "happened": 0.149,
+    "n": 221217
+   },
+   {
+    "said": 0.25,
+    "happened": 0.237,
+    "n": 219584
+   },
+   {
+    "said": 0.35,
+    "happened": 0.339,
+    "n": 231302
+   },
+   {
+    "said": 0.451,
+    "happened": 0.447,
+    "n": 250766
+   },
+   {
+    "said": 0.55,
+    "happened": 0.555,
+    "n": 271088
+   },
+   {
+    "said": 0.65,
+    "happened": 0.665,
+    "n": 285996
+   },
+   {
+    "said": 0.751,
+    "happened": 0.772,
+    "n": 302893
+   },
+   {
+    "said": 0.852,
+    "happened": 0.872,
+    "n": 359781
+   },
+   {
+    "said": 0.957,
+    "happened": 0.963,
+    "n": 547316
+   }
+  ],
+  "byGap": [
+   {
+    "picksBetween": "1-6",
+    "rule: ADP later than my next pick": 0.2229,
+    "normal curve, given he is still there": 0.1038,
+    "model: + needs": 0.0996,
+    "n": 856800
+   },
+   {
+    "picksBetween": "7-14",
+    "rule: ADP later than my next pick": 0.2635,
+    "normal curve, given he is still there": 0.1642,
+    "model: + needs": 0.1593,
+    "n": 1142400
+   },
+   {
+    "picksBetween": "15-22",
+    "rule: ADP later than my next pick": 0.2274,
+    "normal curve, given he is still there": 0.1493,
+    "model: + needs": 0.1466,
+    "n": 1142400
+   }
+  ],
+  "fell": [
+   {
+    "fallenBy": "0.5+ units",
+    "said": 0.282,
+    "happened": 0.287,
+    "n": 102204
+   },
+   {
+    "fallenBy": "1+ units",
+    "said": 0.336,
+    "happened": 0.317,
+    "n": 52384
+   },
+   {
+    "fallenBy": "2+ units",
+    "said": 0.601,
+    "happened": 0.668,
+    "n": 13519
+   }
+  ],
+  "draftsTrain": 500,
+  "draftsTest": 700,
+  "expertList": {
+   "type": "bo",
+   "page": "/nfl/rankings/best-ball-overall.php",
+   "snapshots": 24,
+   "ageDays": 3.0
+  },
+  "runs": {
+   "2 in a row, any position": {
+    "happened": 0.344,
+    "expected": 0.329,
+    "ratio": [
+     1.046,
+     1.037,
+     1.055
+    ],
+    "n": 99179
+   },
+   "2 in a row, QB": {
+    "happened": 0.122,
+    "expected": 0.092,
+    "ratio": [
+     1.326,
+     1.234,
+     1.422
+    ],
+    "n": 5586
+   },
+   "2 in a row, RB": {
+    "happened": 0.286,
+    "expected": 0.292,
+    "ratio": [
+     0.98,
+     0.962,
+     0.999
+    ],
+    "n": 29403
+   },
+   "2 in a row, WR": {
+    "happened": 0.414,
+    "expected": 0.392,
+    "ratio": [
+     1.057,
+     1.045,
+     1.07
+    ],
+    "n": 58123
+   },
+   "2 in a row, TE": {
+    "happened": 0.157,
+    "expected": 0.121,
+    "ratio": [
+     1.296,
+     1.222,
+     1.37
+    ],
+    "n": 6067
+   },
+   "3 in a row, any position": {
+    "happened": 0.357,
+    "expected": 0.334,
+    "ratio": [
+     1.067,
+     1.05,
+     1.081
+    ],
+    "n": 34035
+   },
+   "3 in a row, QB": {
+    "happened": 0.093,
+    "expected": 0.07,
+    "ratio": [
+     1.333,
+     1.034,
+     1.665
+    ],
+    "n": 678
+   },
+   "3 in a row, RB": {
+    "happened": 0.278,
+    "expected": 0.278,
+    "ratio": [
+     1.0,
+     0.963,
+     1.032
+    ],
+    "n": 8403
+   },
+   "3 in a row, WR": {
+    "happened": 0.399,
+    "expected": 0.37,
+    "ratio": [
+     1.079,
+     1.06,
+     1.098
+    ],
+    "n": 24005
+   },
+   "3 in a row, TE": {
+    "happened": 0.165,
+    "expected": 0.115,
+    "ratio": [
+     1.434,
+     1.218,
+     1.628
+    ],
+    "n": 949
+   },
+   "4 in a row, any position": {
+    "happened": 0.366,
+    "expected": 0.333,
+    "ratio": [
+     1.097,
+     1.071,
+     1.124
+    ],
+    "n": 12114
+   },
+   "4 in a row, RB": {
+    "happened": 0.262,
+    "expected": 0.26,
+    "ratio": [
+     1.008,
+     0.947,
+     1.071
+    ],
+    "n": 2326
+   },
+   "4 in a row, WR": {
+    "happened": 0.396,
+    "expected": 0.357,
+    "ratio": [
+     1.108,
+     1.075,
+     1.139
+    ],
+    "n": 9570
+   },
+   "4 in a row, TE": {
+    "happened": 0.2,
+    "expected": 0.1,
+    "ratio": [
+     2.001,
+     1.375,
+     2.652
+    ],
+    "n": 155
+   }
+  }
+ },
+ "managedSuperflex": {
+  "nextPick": {
+   "ADP only": {
+    "logLikPerPickHeldOut": -3.0852,
+    "gainOverAdpOnly": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "picks": 73797
+   },
+   "+ needs": {
+    "logLikPerPickHeldOut": -3.0515,
+    "gainOverAdpOnly": [
+     0.0337,
+     0.0313,
+     0.0362
+    ],
+    "picks": 73797
+   },
+   "+ needs + runs": {
+    "logLikPerPickHeldOut": -3.0496,
+    "gainOverAdpOnly": [
+     0.0356,
+     0.0331,
+     0.038
+    ],
+    "picks": 73797
+   },
+   "+ needs + runs + habits": {
+    "logLikPerPickHeldOut": -3.0333,
+    "gainOverAdpOnly": [
+     0.0519,
+     0.0489,
+     0.0554
+    ],
+    "picks": 73797
+   }
+  },
+  "coefficients": {
+   "reach": [
+    -1.676,
+    0.044
+   ],
+   "log reach": [
+    0.4,
+    0.084
+   ],
+   "fallen": [
+    -0.076,
+    0.15
+   ],
+   "log fallen": [
+    1.479,
+    0.227
+   ],
+   "no ADP": [
+    0.863,
+    0.025
+   ],
+   "RB count above room": [
+    -0.378,
+    0.014
+   ],
+   "WR count above room": [
+    -0.277,
+    0.011
+   ],
+   "QB starters filled": [
+    -0.172,
+    0.041
+   ],
+   "QB spare already": [
+    -0.454,
+    0.043
+   ],
+   "TE starter filled": [
+    0.123,
+    0.033
+   ],
+   "TE spare already": [
+    -0.317,
+    0.027
+   ],
+   "QB missing late": [
+    8.372,
+    1.524
+   ],
+   "TE missing late": [
+    7.3,
+    1.068
+   ],
+   "three in a row": [
+    0.053,
+    0.03
+   ],
+   "count in last six": [
+    0.044,
+    0.005
+   ],
+   "reach x team habit": [
+    1.222,
+    0.032
+   ]
+  },
+  "gamma": 0.6,
+  "spreadTrain": [
+   {
+    "adp": 3.0,
+    "sd": 1.3
+   },
+   {
+    "adp": 9.0,
+    "sd": 3.0
+   },
+   {
+    "adp": 17.0,
+    "sd": 4.4
+   },
+   {
+    "adp": 29.0,
+    "sd": 6.2
+   },
+   {
+    "adp": 41.0,
+    "sd": 7.8
+   },
+   {
+    "adp": 61.0,
+    "sd": 10.4
+   },
+   {
+    "adp": 84.0,
+    "sd": 12.0
+   },
+   {
+    "adp": 108.0,
+    "sd": 13.5
+   },
+   {
+    "adp": 136.0,
+    "sd": 15.9
+   },
+   {
+    "adp": 165.0,
+    "sd": 18.0
+   },
+   {
+    "adp": 198.0,
+    "sd": 20.3
+   },
+   {
+    "adp": 221.0,
+    "sd": 21.2
+   }
+  ],
+  "spreadTest": [
+   {
+    "adp": 3.0,
+    "sd": 1.4
+   },
+   {
+    "adp": 9.0,
+    "sd": 2.7
+   },
+   {
+    "adp": 18.0,
+    "sd": 4.2
+   },
+   {
+    "adp": 30.0,
+    "sd": 6.0
+   },
+   {
+    "adp": 43.0,
+    "sd": 7.9
+   },
+   {
+    "adp": 61.0,
+    "sd": 10.1
+   },
+   {
+    "adp": 84.0,
+    "sd": 11.9
+   },
+   {
+    "adp": 107.0,
+    "sd": 14.0
+   },
+   {
+    "adp": 135.0,
+    "sd": 15.6
+   },
+   {
+    "adp": 162.0,
+    "sd": 17.3
+   },
+   {
+    "adp": 197.0,
+    "sd": 19.6
+   },
+   {
+    "adp": 221.0,
+    "sd": 21.3
+   }
+  ],
+  "normalCurveSd": [
+   0.701,
+   0.639
+  ],
+  "survival": {
+   "rule: ADP later than my next pick": {
+    "all": {
+     "brier": 0.3116,
+     "logLoss": 1.6545,
+     "n": 1553200,
+     "drafts": 280,
+     "brierMinusNormal": [
+      0.1504,
+      0.1481,
+      0.1528
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.3666,
+     "logLoss": 1.9455,
+     "n": 1230322,
+     "drafts": 280,
+     "brierMinusNormal": [
+      0.1836,
+      0.1806,
+      0.1868
+     ]
+    }
+   },
+   "normal curve around ADP": {
+    "all": {
+     "brier": 0.2005,
+     "logLoss": 0.5962,
+     "n": 1553200,
+     "drafts": 280,
+     "brierMinusNormal": [
+      0.0394,
+      0.038,
+      0.0406
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.2284,
+     "logLoss": 0.6552,
+     "n": 1230322,
+     "drafts": 280,
+     "brierMinusNormal": [
+      0.0454,
+      0.0437,
+      0.0472
+     ]
+    }
+   },
+   "normal curve, given he is still there": {
+    "all": {
+     "brier": 0.1612,
+     "logLoss": 0.4871,
+     "n": 1553200,
+     "drafts": 280,
+     "brierMinusNormal": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.183,
+     "logLoss": 0.5432,
+     "n": 1230322,
+     "drafts": 280,
+     "brierMinusNormal": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "model: ADP only": {
+    "all": {
+     "brier": 0.1596,
+     "logLoss": 0.483,
+     "n": 1553200,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0015,
+      -0.0017,
+      -0.0014
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1813,
+     "logLoss": 0.539,
+     "n": 1230322,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0017,
+      -0.0019,
+      -0.0015
+     ]
+    }
+   },
+   "model: + needs": {
+    "all": {
+     "brier": 0.1584,
+     "logLoss": 0.4791,
+     "n": 1553200,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0028,
+      -0.0031,
+      -0.0025
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1802,
+     "logLoss": 0.5363,
+     "n": 1230322,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0028,
+      -0.0031,
+      -0.0024
+     ]
+    }
+   },
+   "model: + needs + runs": {
+    "all": {
+     "brier": 0.1583,
+     "logLoss": 0.4789,
+     "n": 1553200,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0029,
+      -0.0032,
+      -0.0026
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.18,
+     "logLoss": 0.5359,
+     "n": 1230322,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0029,
+      -0.0033,
+      -0.0026
+     ]
+    }
+   },
+   "model: + needs + runs + habits": {
+    "all": {
+     "brier": 0.1581,
+     "logLoss": 0.4783,
+     "n": 1553200,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0031,
+      -0.0034,
+      -0.0028
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1798,
+     "logLoss": 0.5354,
+     "n": 1230322,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0031,
+      -0.0035,
+      -0.0028
+     ]
+    }
+   },
+   "model: + needs, learns the room": {
+    "all": {
+     "brier": 0.1587,
+     "logLoss": 0.4809,
+     "n": 1553200,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0025,
+      -0.0028,
+      -0.0021
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1804,
+     "logLoss": 0.537,
+     "n": 1230322,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0026,
+      -0.003,
+      -0.0022
+     ]
+    }
+   },
+   "fitted on best ball, not adapted": {
+    "all": {
+     "brier": 0.1637,
+     "logLoss": 0.4942,
+     "n": 1553200,
+     "drafts": 280,
+     "brierMinusNormal": [
+      0.0025,
+      0.0021,
+      0.003
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1863,
+     "logLoss": 0.553,
+     "n": 1230322,
+     "drafts": 280,
+     "brierMinusNormal": [
+      0.0033,
+      0.0028,
+      0.0038
+     ]
+    }
+   },
+   "fitted on best ball, learns the room": {
+    "all": {
+     "brier": 0.1642,
+     "logLoss": 0.4968,
+     "n": 1553200,
+     "drafts": 280,
+     "brierMinusNormal": [
+      0.003,
+      0.0026,
+      0.0035
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1865,
+     "logLoss": 0.5542,
+     "n": 1230322,
+     "drafts": 280,
+     "brierMinusNormal": [
+      0.0035,
+      0.003,
+      0.004
+     ]
+    }
+   },
+   "boosted trees on everything": {
+    "all": {
+     "brier": 0.1594,
+     "logLoss": 0.4824,
+     "n": 1553200,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0018,
+      -0.0021,
+      -0.0015
+     ]
+    },
+    "closeCalls": {
+     "brier": 0.1812,
+     "logLoss": 0.5389,
+     "n": 1230322,
+     "drafts": 280,
+     "brierMinusNormal": [
+      -0.0018,
+      -0.0021,
+      -0.0015
+     ]
+    }
+   }
+  },
+  "reliability": [
+   {
+    "said": 0.037,
+    "happened": 0.039,
+    "n": 119736
+   },
+   {
+    "said": 0.15,
+    "happened": 0.144,
+    "n": 86408
+   },
+   {
+    "said": 0.251,
+    "happened": 0.243,
+    "n": 98188
+   },
+   {
+    "said": 0.352,
+    "happened": 0.347,
+    "n": 111573
+   },
+   {
+    "said": 0.451,
+    "happened": 0.452,
+    "n": 129985
+   },
+   {
+    "said": 0.552,
+    "happened": 0.554,
+    "n": 152925
+   },
+   {
+    "said": 0.651,
+    "happened": 0.654,
+    "n": 178619
+   },
+   {
+    "said": 0.751,
+    "happened": 0.75,
+    "n": 196600
+   },
+   {
+    "said": 0.852,
+    "happened": 0.851,
+    "n": 227694
+   },
+   {
+    "said": 0.947,
+    "happened": 0.946,
+    "n": 251472
+   }
+  ],
+  "reliabilityNormal": [
+   {
+    "said": 0.036,
+    "happened": 0.045,
+    "n": 106268
+   },
+   {
+    "said": 0.152,
+    "happened": 0.136,
+    "n": 76937
+   },
+   {
+    "said": 0.253,
+    "happened": 0.222,
+    "n": 92717
+   },
+   {
+    "said": 0.351,
+    "happened": 0.323,
+    "n": 113674
+   },
+   {
+    "said": 0.451,
+    "happened": 0.432,
+    "n": 142595
+   },
+   {
+    "said": 0.552,
+    "happened": 0.55,
+    "n": 173533
+   },
+   {
+    "said": 0.651,
+    "happened": 0.658,
+    "n": 192797
+   },
+   {
+    "said": 0.75,
+    "happened": 0.761,
+    "n": 202159
+   },
+   {
+    "said": 0.851,
+    "happened": 0.858,
+    "n": 222203
+   },
+   {
+    "said": 0.945,
+    "happened": 0.947,
+    "n": 230317
+   }
+  ],
+  "byGap": [
+   {
+    "picksBetween": "1-6",
+    "rule: ADP later than my next pick": 0.2932,
+    "normal curve, given he is still there": 0.1055,
+    "model: + needs": 0.1033,
+    "n": 410419
+   },
+   {
+    "picksBetween": "7-14",
+    "rule: ADP later than my next pick": 0.3278,
+    "normal curve, given he is still there": 0.1796,
+    "model: + needs": 0.1761,
+    "n": 593493
+   },
+   {
+    "picksBetween": "15-22",
+    "rule: ADP later than my next pick": 0.3076,
+    "normal curve, given he is still there": 0.1828,
+    "model: + needs": 0.1802,
+    "n": 547368
+   }
+  ],
+  "fell": [
+   {
+    "fallenBy": "0.5+ units",
+    "said": 0.341,
+    "happened": 0.34,
+    "n": 79586
+   },
+   {
+    "fallenBy": "1+ units",
+    "said": 0.3,
+    "happened": 0.316,
+    "n": 26010
+   },
+   {
+    "fallenBy": "2+ units",
+    "said": 0.229,
+    "happened": 0.233,
+    "n": 1000
+   }
+  ],
+  "draftsTrain": 275,
+  "draftsTest": 280,
+  "runs": {
+   "2 in a row, any position": {
+    "happened": 0.328,
+    "expected": 0.304,
+    "ratio": [
+     1.076,
+     1.053,
+     1.1
+    ],
+    "n": 21525
+   },
+   "2 in a row, QB": {
+    "happened": 0.273,
+    "expected": 0.182,
+    "ratio": [
+     1.503,
+     1.395,
+     1.618
+    ],
+    "n": 2499
+   },
+   "2 in a row, RB": {
+    "happened": 0.294,
+    "expected": 0.3,
+    "ratio": [
+     0.98,
+     0.945,
+     1.019
+    ],
+    "n": 6685
+   },
+   "2 in a row, WR": {
+    "happened": 0.392,
+    "expected": 0.371,
+    "ratio": [
+     1.055,
+     1.021,
+     1.084
+    ],
+    "n": 10310
+   },
+   "2 in a row, TE": {
+    "happened": 0.188,
+    "expected": 0.137,
+    "ratio": [
+     1.372,
+     1.248,
+     1.512
+    ],
+    "n": 1806
+   },
+   "3 in a row, any position": {
+    "happened": 0.34,
+    "expected": 0.31,
+    "ratio": [
+     1.098,
+     1.062,
+     1.135
+    ],
+    "n": 7045
+   },
+   "3 in a row, QB": {
+    "happened": 0.287,
+    "expected": 0.173,
+    "ratio": [
+     1.653,
+     1.444,
+     1.887
+    ],
+    "n": 684
+   },
+   "3 in a row, RB": {
+    "happened": 0.287,
+    "expected": 0.285,
+    "ratio": [
+     1.01,
+     0.937,
+     1.084
+    ],
+    "n": 1960
+   },
+   "3 in a row, WR": {
+    "happened": 0.385,
+    "expected": 0.361,
+    "ratio": [
+     1.068,
+     1.023,
+     1.121
+    ],
+    "n": 4039
+   },
+   "3 in a row, TE": {
+    "happened": 0.228,
+    "expected": 0.139,
+    "ratio": [
+     1.647,
+     1.299,
+     2.001
+    ],
+    "n": 337
+   },
+   "4 in a row, any position": {
+    "happened": 0.355,
+    "expected": 0.306,
+    "ratio": [
+     1.158,
+     1.094,
+     1.22
+    ],
+    "n": 2394
+   },
+   "4 in a row, QB": {
+    "happened": 0.286,
+    "expected": 0.134,
+    "ratio": [
+     2.137,
+     1.555,
+     2.685
+    ],
+    "n": 196
+   },
+   "4 in a row, RB": {
+    "happened": 0.292,
+    "expected": 0.266,
+    "ratio": [
+     1.097,
+     0.961,
+     1.225
+    ],
+    "n": 561
+   },
+   "4 in a row, WR": {
+    "happened": 0.39,
+    "expected": 0.352,
+    "ratio": [
+     1.108,
+     1.04,
+     1.174
+    ],
+    "n": 1556
+   }
+  }
+ }
+}

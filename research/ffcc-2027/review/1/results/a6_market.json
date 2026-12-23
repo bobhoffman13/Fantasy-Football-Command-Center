@@ -1,0 +1,215 @@
+{
+ "players only: left of a paper gain": {
+  "n": 3399,
+  "stars (effective)": 158.6194,
+  "v1": {
+   "slope": [
+    0.7742,
+    0.6404,
+    0.8681
+   ],
+   "plain ratio of sums": [
+    0.7497,
+    0.6577,
+    0.8273
+   ],
+   "winner still ahead": 0.8681,
+   "all assets kept": 0.985
+  },
+  "v6": {
+   "slope": [
+    0.5932,
+    0.375,
+    0.8074
+   ],
+   "plain ratio of sums": [
+    0.5539,
+    0.3419,
+    0.7301
+   ],
+   "winner still ahead": 0.6976,
+   "all assets kept": 0.9423
+  },
+  "v12": {
+   "slope": [
+    0.4553,
+    0.1672,
+    0.7202
+   ],
+   "plain ratio of sums": [
+    0.3574,
+    0.1364,
+    0.5937
+   ],
+   "winner still ahead": 0.6026,
+   "all assets kept": 0.8461
+  },
+  "v24": {
+   "slope": [
+    0.3449,
+    0.0815,
+    0.6497
+   ],
+   "plain ratio of sums": [
+    0.2237,
+    -0.0463,
+    0.5285
+   ],
+   "winner still ahead": 0.57,
+   "all assets kept": 0.6604
+  }
+ },
+ "all trades (their table)": {
+  "n": 15698,
+  "12": [
+   0.4712,
+   0.3096,
+   0.6159
+  ],
+  "24": [
+   0.3354,
+   0.139,
+   0.5432
+  ],
+  "by half year": {
+   "2019a": 0.584,
+   "2019b": 0.2458,
+   "2020a": 0.658,
+   "2020b": 0.3527,
+   "2021a": 0.6142
+  }
+ },
+ "two for one, Superflex": {
+  "n": 422,
+  "median ratio": [
+   0.77,
+   0.6923,
+   0.8617
+  ],
+  "same trades on the flatter curve": [
+   0.9414,
+   0.8654,
+   1.0612
+  ]
+ },
+ "two for one, 1QB": {
+  "n": 224,
+  "median ratio": [
+   0.8197,
+   0.7092,
+   0.914
+  ],
+  "same trades on the flatter curve": [
+   0.9044,
+   0.7592,
+   1.1019
+  ]
+ },
+ "next first for one player": {
+  "2020": {
+   "10 Oct-Nov": {
+    "n": 15,
+    "median rank": 67.2,
+    "mean value": 2443.0548,
+    "median value": 2148.9932,
+    "value ci (players)": [
+     1448.2498,
+     3287.6772
+    ],
+    "market curve": 1040.2965
+   },
+   "Jan-Feb": {
+    "n": 8,
+    "median rank": 42.0,
+    "mean value": 4997.0641,
+    "median value": 3882.7085,
+    "value ci (players)": [
+     3320.3129,
+     6926.9598
+    ],
+    "market curve": 2564.4108
+   },
+   "June-9 Oct": {
+    "n": 22,
+    "median rank": 61.3,
+    "mean value": 2957.2828,
+    "median value": 2470.0219,
+    "value ci (players)": [
+     2141.7303,
+     3689.3501
+    ],
+    "market curve": 1303.5137
+   },
+   "other": {
+    "n": 17,
+    "median rank": 85.1,
+    "mean value": 2331.4958,
+    "median value": 1412.8408,
+    "value ci (players)": [
+     1533.9113,
+     3390.8758
+    ],
+    "market curve": 1057.5727
+   }
+  },
+  "2021": {
+   "10 Oct-Nov": {
+    "n": 43,
+    "median rank": 54.25,
+    "mean value": 3333.4329,
+    "median value": 2910.7709,
+    "value ci (players)": [
+     2718.9425,
+     4067.2864
+    ],
+    "market curve": 1439.1002
+   },
+   "Jan-Feb": {
+    "n": 17,
+    "median rank": 48.5,
+    "mean value": 4044.4646,
+    "median value": 3330.56,
+    "value ci (players)": [
+     3003.5213,
+     5071.5729
+    ],
+    "market curve": 1823.6795
+   },
+   "June-9 Oct": {
+    "n": 34,
+    "median rank": 65.9,
+    "mean value": 2414.8789,
+    "median value": 2215.4625,
+    "value ci (players)": [
+     1893.1257,
+     2972.9423
+    ],
+    "market curve": 1061.6549
+   },
+   "other": {
+    "n": 24,
+    "median rank": 55.15,
+    "mean value": 2746.8631,
+    "median value": 2850.8966,
+    "value ci (players)": [
+     2227.0371,
+     3196.7368
+    ],
+    "market curve": 1118.2531
+   }
+  },
+  "2022": {
+   "other": {
+    "n": 20,
+    "median rank": 72.005,
+    "mean value": 1809.5936,
+    "median value": 1923.0531,
+    "value ci (players)": [
+     1301.405,
+     2375.5603
+    ],
+    "market curve": 810.013
+   }
+  }
+ }
+}

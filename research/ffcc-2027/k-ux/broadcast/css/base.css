@@ -1,0 +1,174 @@
+@font-face { font-family: Georama; src: url(../fonts/georama-latin-wdth-normal.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62.5% 150%; font-display: block; }
+
+/* ---------- Tokens ----------
+   Five league colours fill the screen and carry identity. White is where you stand. Yellow is the line to gain: the
+   move the app suggests, and nothing else. Night colours are deeper; day colours are sunlit, on white. */
+:root {
+  color-scheme: light dark;
+  --granite: light-dark(#455164, #374051);
+  --harbor: light-dark(#0770bf, #1161a7);
+  --summit: light-dark(#1c8365, #0d8657);
+  --lantern: light-dark(#9d0033, #8c0015);
+  --copper: light-dark(#c2500c, #bc5705);
+  --gain: #ffdc1f;
+  --ink: #10131a;
+  --chalk: #fff;
+  --l: var(--harbor);
+  --desk-bg: light-dark(#fff, #000);
+  --desk-text: light-dark(#10131a, #fff);
+  --plate: light-dark(#10131a, #fff);
+  --plate-text: light-dark(#fff, #10131a);
+  --shade: light-dark(rgb(4 16 40 / .17), rgb(0 0 0 / .2));
+  --bug-h: 50px;
+  --tabs-h: 46px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --desk-h: calc(var(--bug-h) + var(--tabs-h) + var(--safe-b));
+  --pad: 14px;
+  --l3-room: 94px; /* the lower third floats over the end of every page */
+  --split: 57%;
+  --wipe: cubic-bezier(.22, .8, .2, 1);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+[data-l=granite] { --l: var(--granite); }
+[data-l=harbor] { --l: var(--harbor); }
+[data-l=summit] { --l: var(--summit); }
+[data-l=lantern] { --l: var(--lantern); }
+[data-l=copper] { --l: var(--copper); }
+/* Reading surfaces are always a step of the league's own colour, never a neutral page. */
+body, [data-l] {
+  --deep: light-dark(color-mix(in oklch, var(--l) 7%, white), color-mix(in oklch, var(--l) 34%, black));
+  --deep-2: light-dark(#fff, color-mix(in oklch, var(--l) 44%, black));
+  --text: light-dark(color-mix(in oklch, var(--l) 30%, #0b0d12), #fff);
+  --soft: light-dark(color-mix(in oklch, var(--l) 55%, #20242e), color-mix(in oklch, var(--l) 22%, white));
+  --hair: light-dark(color-mix(in oklch, var(--l) 24%, white), color-mix(in oklch, var(--l) 72%, black));
+  --mark: light-dark(var(--l), #fff);
+  --mark-ink: light-dark(#fff, color-mix(in oklch, var(--l) 44%, black));
+  --track: light-dark(color-mix(in oklch, var(--l) 18%, white), color-mix(in oklch, var(--l) 80%, black));
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 180px; }
+body { font: 500 16px/1.38 Georama, system-ui, sans-serif; background: var(--deep); color: var(--text); min-height: 100dvh; padding-bottom: var(--desk-h); -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; touch-action: manipulation; }
+h1, h2, h3 { font-weight: 800; line-height: 1.04; text-wrap: balance; }
+ul, ol { list-style: none; padding: 0; }
+p { text-wrap: pretty; }
+svg { display: block; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--gain); outline-offset: -3px; box-shadow: 0 0 0 5px var(--ink) inset; }
+.fit { display: block; font-weight: 800; white-space: nowrap; line-height: .92; letter-spacing: 0; }
+.fit-plain { display: block; font-weight: 800; font-size: 28px; line-height: 1; }
+.num { font-weight: 800; font-stretch: 78%; }
+b, strong { font-weight: 750; }
+
+/* ---------- Stage: the league's colour, edge to edge ---------- */
+/* Layers inside a stage: colour 0, painted grid 1, patches that interrupt the grid behind numbers 2, light 3, type 4, pen 6.
+   The light falls on the paint but never on the type, so contrast only ever goes up. */
+.stage { position: relative; background: var(--l); color: var(--chalk); isolation: isolate; }
+.stage > * { position: relative; z-index: 4; }
+.stage > .field { z-index: auto; }
+.stage > .turf, .wall > .turf { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.patch::before { content: ''; position: absolute; inset: 0; z-index: 2; background: var(--l); }
+.patch > * { position: relative; z-index: 4; }
+/* Light: at night the rig lights the middle of the field; by day the stand throws a hard shadow across it. */
+:root { --lit: radial-gradient(130% 70% at 50% 34%, transparent 34%, rgb(0 0 0 / .3) 100%); }
+@media (prefers-color-scheme: light) { :root:not([data-theme=dark]) { --lit: linear-gradient(104deg, transparent 0 57%, rgb(3 14 38 / .15) 57.1% 100%); } }
+:root[data-theme=light] { --lit: linear-gradient(104deg, transparent 0 57%, rgb(3 14 38 / .15) 57.1% 100%); }
+.turf::after { content: ''; position: absolute; inset: 0; background: var(--lit); }
+
+.band { background: var(--deep); padding: 22px var(--pad) 26px; }
+.band + .band { border-top: 1px solid var(--hair); }
+.band.alt { background: var(--deep-2); }
+.band h2 { font-size: 23px; font-stretch: 104%; margin-bottom: 4px; }
+.band .lead { color: var(--soft); font-size: 15px; margin-bottom: 14px; max-width: 62ch; }
+.note { color: var(--soft); font-size: 14px; max-width: 62ch; }
+.strip { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; line-height: 1.2; }
+.who { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.strip > span:last-child { white-space: nowrap; }
+.mk-s { width: 18px; height: 18px; }
+.mk-l { width: 26px; height: 26px; }
+.r-name { display: grid; min-width: 0; line-height: 1.2; }
+.r-name b { font-size: 17px; font-weight: 750; font-stretch: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-name span { font-size: 14px; color: var(--soft); font-stretch: 88%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-name em { font-style: normal; font-weight: 750; color: var(--text); }
+
+/* ---------- The lower third: every screen's decision sits here, right above the thumb ---------- */
+.l3 { position: fixed; z-index: 20; left: 10px; right: 10px; bottom: calc(var(--desk-h) + 10px); display: flex; align-items: stretch; min-height: 62px; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .32)); }
+.l3-text { flex: 1 1 0; min-width: 0; background: var(--plate); color: var(--plate-text); padding: 9px 12px 10px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+.l3-text b { font-size: 17px; font-stretch: 92%; line-height: 1.12; font-weight: 800; }
+.l3-text span { font-size: 14px; font-stretch: 94%; line-height: 1.22; }
+.cap { background: var(--gain); color: var(--ink); font-weight: 800; font-size: 17px; font-stretch: 88%; line-height: 1.08; padding: 0 16px; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+.cap:active, .quiet:active { transform: translateY(1px); }
+.quiet { background: var(--plate); color: var(--plate-text); font-weight: 700; font-size: 16px; font-stretch: 90%; line-height: 1.08; padding: 0 14px; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.l3 > .quiet + .cap, .l3 > .l3-text + .quiet { border-left: 1px solid color-mix(in srgb, var(--plate-text) 26%, transparent); }
+.cap[disabled] { background: color-mix(in srgb, var(--plate-text) 22%, var(--plate)); color: var(--plate-text); cursor: default; }
+.l3 .grow { flex: 1; }
+.l3.in .l3-text, .l3.in .quiet { animation: strap .24s var(--wipe); }
+@keyframes strap { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- Desk: score bug on top, destinations below. No header anywhere; the thumb has everything ---------- */
+.desk { position: fixed; z-index: 30; inset: auto 0 0 0; height: var(--desk-h); background: var(--desk-bg); color: var(--desk-text); padding-bottom: var(--safe-b); display: grid; grid-template-rows: var(--bug-h) var(--tabs-h); view-transition-name: desk; }
+.bug { display: flex; }
+.cell { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--l); color: #fff; display: grid; justify-items: center; align-content: center; gap: 2px; transition: flex-grow .3s var(--wipe); }
+.cell + .cell { border-left: 2px solid var(--desk-bg); }
+.cell .mk { width: 15px; height: 15px; }
+.cell b { font-size: 17px; font-stretch: 80%; font-weight: 800; line-height: 1; }
+.cell-name { display: none; }
+.cell-sub { display: none; }
+.cell.on { flex-grow: 3.1; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: 8px; padding: 0 10px; box-shadow: inset 0 4px 0 #fff; }
+.cell.on .mk { width: 24px; height: 24px; grid-row: 1 / 3; }
+.cell.on .cell-name { display: block; font-size: 16px; font-weight: 800; font-stretch: 92%; line-height: 1; white-space: nowrap; align-self: end; }
+.cell.on .cell-sub { display: block; font-size: 13px; font-stretch: 84%; line-height: 1.1; white-space: nowrap; align-self: start; grid-column: 2; }
+.cell.on b { font-size: 25px; grid-column: 3; grid-row: 1 / 3; }
+/* Home: the bars stand on the bug, so the cells are equal and carry the names. */
+.desk.home .cell { flex-grow: 1; grid-template-columns: none; justify-items: center; padding: 0; column-gap: 0; box-shadow: none; }
+.desk.home .cell .mk { width: 18px; height: 18px; grid-row: auto; }
+.desk.home .cell .cell-name { display: block; font-size: 14px; font-weight: 750; font-stretch: 88%; line-height: 1; align-self: auto; }
+.desk.home .cell b, .desk.home .cell .cell-sub { display: none; }
+.desk.home .cell + .cell { border-left-color: transparent; border-left-width: 0; }
+.flag { position: absolute; right: 0; top: 0; width: 13px; height: 13px; background: var(--gain); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.cell.on .flag { width: 15px; height: 15px; }
+.cell.dim b { font-size: 14px; font-weight: 700; }
+.tabs { display: grid; grid-template-columns: repeat(7, 1fr); }
+.tab { position: relative; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-stretch: 84%; }
+.tab[aria-current] { font-weight: 850; }
+.tab[aria-current]::before { content: ''; position: absolute; left: 9px; right: 9px; top: 0; height: 4px; background: currentColor; }
+.tab sup { font-size: 13px; font-weight: 800; background: var(--gain); color: var(--ink); min-width: 17px; height: 17px; line-height: 17px; text-align: center; margin-left: 4px; font-stretch: 80%; }
+
+.toast { position: fixed; z-index: 40; left: 10px; right: 10px; bottom: calc(var(--desk-h) + 82px); background: var(--plate); color: var(--plate-text); font-size: 15px; line-height: 1.3; padding: 11px 13px; box-shadow: 0 8px 24px rgb(0 0 0 / .35); }
+.toast[hidden] { display: none; }
+
+/* ---------- The telestrator: at most one pen mark per screen, on the thing to look at ---------- */
+.pen { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 6; }
+.pen path { fill: none; stroke: var(--gain); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.pen.draw path { animation: pen .34s cubic-bezier(.4, .1, .3, 1) both; }
+.pen.draw path + path { animation-delay: .22s; animation-duration: .14s; }
+@keyframes pen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---------- The wipe: what you tapped opens to fill the screen ---------- */
+#view:focus { outline: none; box-shadow: none; }
+::view-transition { pointer-events: none; }
+::view-transition-group(desk) { animation-duration: .2s; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: open .32s var(--wipe) both; mix-blend-mode: normal; }
+@keyframes open { from { clip-path: inset(var(--from-t, 0px) var(--from-r, 0px) var(--from-b, 0px) var(--from-l, 0px)); } to { clip-path: inset(0); } }
+
+/* ---------- On a desk screen: the picture stays, the detail scrolls beside it ---------- */
+@media (min-width: 1000px) {
+  :root { --bug-h: 64px; --pad: 28px; }
+  .split { display: grid; grid-template-columns: var(--split) minmax(0, 1fr); align-items: start; }
+  .split > .stage { position: sticky; top: 0; height: calc(100dvh - var(--desk-h)); min-height: 0; overflow: hidden auto; scrollbar-width: none; }
+  .split > .detail { min-height: calc(100dvh - var(--desk-h)); background: var(--deep); }
+  .l3 { left: var(--pad); right: auto; width: calc(var(--split) - 2 * var(--pad)); bottom: calc(var(--desk-h) + 20px); min-height: 68px; }
+  .band { padding-block: 28px 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .l3.in .l3-text, .l3.in .quiet, .pen.draw path { animation: none; }
+  .cell { transition: none; }
+  ::view-transition-group(*), ::view-transition-new(*), ::view-transition-old(*) { animation: none !important; }
+}
+
+.warm { position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; contain: strict; }

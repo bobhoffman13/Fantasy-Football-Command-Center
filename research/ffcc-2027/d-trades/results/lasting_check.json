@@ -1,0 +1,458 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "Does the next-year promise of a trade come true? Which formula is honest, what do the owner's limits mean, and how wide is the band on a pure rank curve.\n-> results/lasting_check.json\n\nREAL: accepted trades of 12-team dynasty leagues, 2019 to 2021 (workstream R1; same sample, orientation and intervals as its shrinkage table), consensus value of\neverything that changed hands on the day of the trade and 12 months later. Everything is divided by the value traded on day 0.\n  gap      = value received - value given on day 0 (one side of each trade, chosen by a hash)\n  opinion  = what we know about age and picks: price x trust x (one-year multiplier - average multiplier), trust 0.65 for age and 0.5 for picks as in desk.mjs",
+  "intervals": "95%, stars of both sides and calendar quarters resampled"
+ },
+ "oneYearLater": {
+  "averageMultiplier": 0.83,
+  "groups": {
+   "all": {
+    "trades": 15698,
+    "fit": {
+     "gap": [
+      0.433,
+      0.289,
+      0.549
+     ],
+     "opinion (1 = trust is right)": [
+      1.087,
+      0.706,
+      1.613
+     ],
+     "gap alone (R1)": [
+      0.471,
+      0.289,
+      0.614
+     ]
+    },
+    "formulas": {
+     "old: keep x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       0.652,
+       0.483,
+       0.77
+      ],
+      "slope": 0.669,
+      "correlation": 0.314
+     },
+     "engine of B: ageing in full, minus 0.53 x gap": {
+      "shareOfPromiseThatArrives": [
+       0.659,
+       0.504,
+       0.85
+      ],
+      "slope": 0.663,
+      "correlation": 0.31
+     },
+     "suggested: keep x 0.47 x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       1.065,
+       0.819,
+       1.254
+      ],
+      "slope": 1.096,
+      "correlation": 0.332
+     },
+     "used now: 0.47 x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       0.985,
+       0.786,
+       1.143
+      ],
+      "slope": 1.004,
+      "correlation": 0.331
+     }
+    }
+   },
+   "players only": {
+    "trades": 3899,
+    "fit": {
+     "gap": [
+      0.402,
+      0.194,
+      0.578
+     ],
+     "opinion (1 = trust is right)": [
+      1.573,
+      0.628,
+      2.682
+     ],
+     "gap alone (R1)": [
+      0.366,
+      0.156,
+      0.539
+     ]
+    },
+    "formulas": {
+     "old: keep x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       0.568,
+       0.321,
+       0.833
+      ],
+      "slope": 0.521,
+      "correlation": 0.24
+     },
+     "engine of B: ageing in full, minus 0.53 x gap": {
+      "shareOfPromiseThatArrives": [
+       1.128,
+       0.556,
+       1.701
+      ],
+      "slope": 1.17,
+      "correlation": 0.266
+     },
+     "suggested: keep x 0.47 x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       1.131,
+       0.596,
+       1.646
+      ],
+      "slope": 1.134,
+      "correlation": 0.263
+     },
+     "used now: 0.47 x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       0.968,
+       0.526,
+       1.4
+      ],
+      "slope": 0.95,
+      "correlation": 0.258
+     }
+    }
+   },
+   "with picks": {
+    "trades": 11799,
+    "fit": {
+     "gap": [
+      0.453,
+      0.311,
+      0.564
+     ],
+     "opinion (1 = trust is right)": [
+      1.051,
+      0.743,
+      1.501
+     ],
+     "gap alone (R1)": [
+      0.518,
+      0.347,
+      0.684
+     ]
+    },
+    "formulas": {
+     "old: keep x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       0.679,
+       0.506,
+       0.839
+      ],
+      "slope": 0.71,
+      "correlation": 0.336
+     },
+     "engine of B: ageing in full, minus 0.53 x gap": {
+      "shareOfPromiseThatArrives": [
+       0.591,
+       0.445,
+       0.784
+      ],
+      "slope": 0.634,
+      "correlation": 0.328
+     },
+     "suggested: keep x 0.47 x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       1.049,
+       0.826,
+       1.298
+      ],
+      "slope": 1.09,
+      "correlation": 0.35
+     },
+     "used now: 0.47 x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       0.989,
+       0.788,
+       1.214
+      ],
+      "slope": 1.014,
+      "correlation": 0.35
+     }
+    }
+   },
+   "Superflex": {
+    "trades": 11409,
+    "fit": {
+     "gap": [
+      0.426,
+      0.283,
+      0.576
+     ],
+     "opinion (1 = trust is right)": [
+      1.137,
+      0.783,
+      1.682
+     ],
+     "gap alone (R1)": [
+      0.459,
+      0.306,
+      0.647
+     ]
+    },
+    "formulas": {
+     "old: keep x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       0.665,
+       0.513,
+       0.837
+      ],
+      "slope": 0.674,
+      "correlation": 0.319
+     },
+     "engine of B: ageing in full, minus 0.53 x gap": {
+      "shareOfPromiseThatArrives": [
+       0.692,
+       0.55,
+       0.906
+      ],
+      "slope": 0.681,
+      "correlation": 0.321
+     },
+     "suggested: keep x 0.47 x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       1.114,
+       0.869,
+       1.317
+      ],
+      "slope": 1.118,
+      "correlation": 0.34
+     },
+     "used now: 0.47 x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       1.019,
+       0.784,
+       1.218
+      ],
+      "slope": 1.022,
+      "correlation": 0.339
+     }
+    }
+   },
+   "1QB": {
+    "trades": 4289,
+    "fit": {
+     "gap": [
+      0.455,
+      0.233,
+      0.725
+     ],
+     "opinion (1 = trust is right)": [
+      0.942,
+      0.404,
+      1.545
+     ],
+     "gap alone (R1)": [
+      0.505,
+      0.257,
+      0.805
+     ]
+    },
+    "formulas": {
+     "old: keep x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       0.616,
+       0.382,
+       0.878
+      ],
+      "slope": 0.655,
+      "correlation": 0.303
+     },
+     "engine of B: ageing in full, minus 0.53 x gap": {
+      "shareOfPromiseThatArrives": [
+       0.571,
+       0.328,
+       0.842
+      ],
+      "slope": 0.611,
+      "correlation": 0.282
+     },
+     "suggested: keep x 0.47 x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       0.932,
+       0.596,
+       1.257
+      ],
+      "slope": 1.034,
+      "correlation": 0.31
+     },
+     "used now: 0.47 x gap + opinion": {
+      "shareOfPromiseThatArrives": [
+       0.891,
+       0.56,
+       1.222
+      ],
+      "slope": 0.955,
+      "correlation": 0.312
+     }
+    }
+   }
+  }
+ },
+ "bandOnRankCurve": {
+  "superflex": {
+   "all": {
+    "q25": 1.143,
+    "q50": 1.346,
+    "q75": 1.726,
+    "n": 11409
+   },
+   "players and picks": {
+    "q25": 1.134,
+    "q50": 1.321,
+    "q75": 1.676,
+    "n": 8489
+   },
+   "players only": {
+    "q25": 1.177,
+    "q50": 1.419,
+    "q75": 1.88,
+    "n": 2920
+   }
+  },
+  "oneQb": {
+   "all": {
+    "q25": 1.14,
+    "q50": 1.337,
+    "q75": 1.757,
+    "n": 4289
+   },
+   "players and picks": {
+    "q25": 1.129,
+    "q50": 1.308,
+    "q75": 1.704,
+    "n": 3310
+   },
+   "players only": {
+    "q25": 1.186,
+    "q50": 1.458,
+    "q75": 2.003,
+    "n": 979
+   }
+  }
+ },
+ "pricePerPoint": {
+  "all buyers of points": {
+   "paper value per weekly point": {
+    "n": 1220,
+    "quartiles": [
+     105.0,
+     288.0,
+     630.0
+    ],
+    "medianCi": [
+     259.0,
+     313.0
+    ]
+   },
+   "next-year value per weekly point (used now)": {
+    "n": 1141,
+    "quartiles": [
+     167.0,
+     316.0,
+     556.0
+    ],
+    "medianCi": [
+     297.0,
+     332.0
+    ]
+   },
+   "shareWithin": {
+    "120": 0.164,
+    "170": 0.256,
+    "250": 0.407,
+    "320": 0.507,
+    "560": 0.754,
+    "700": 0.819,
+    "1500": 0.96
+   },
+   "shareThatGivesUpNoNextYearValue": 0.065
+  },
+  "better record than the partner": {
+   "paper value per weekly point": {
+    "n": 717,
+    "quartiles": [
+     94.0,
+     239.0,
+     534.0
+    ],
+    "medianCi": [
+     218.0,
+     280.0
+    ]
+   },
+   "next-year value per weekly point (used now)": {
+    "n": 690,
+    "quartiles": [
+     162.0,
+     300.0,
+     500.0
+    ],
+    "medianCi": [
+     270.0,
+     323.0
+    ]
+   },
+   "shareWithin": {
+    "120": 0.177,
+    "170": 0.274,
+    "250": 0.43,
+    "320": 0.535,
+    "560": 0.787,
+    "700": 0.843,
+    "1500": 0.968
+   },
+   "shareThatGivesUpNoNextYearValue": 0.038
+  },
+  "worse record": {
+   "paper value per weekly point": {
+    "n": 239,
+    "quartiles": [
+     142.0,
+     380.0,
+     876.0
+    ],
+    "medianCi": [
+     296.0,
+     490.0
+    ]
+   },
+   "next-year value per weekly point (used now)": {
+    "n": 203,
+    "quartiles": [
+     184.0,
+     393.0,
+     718.0
+    ],
+    "medianCi": [
+     329.0,
+     491.0
+    ]
+   },
+   "shareWithin": {
+    "120": 0.148,
+    "170": 0.241,
+    "250": 0.345,
+    "320": 0.424,
+    "560": 0.626,
+    "700": 0.714,
+    "1500": 0.936
+   },
+   "shareThatGivesUpNoNextYearValue": 0.151
+  }
+ },
+ "gainInNextYearValue": {
+  "share of real trades in which one side gains at least 10% of the bigger side": 0.803,
+  "same with the old formula": 0.855
+ }
+}

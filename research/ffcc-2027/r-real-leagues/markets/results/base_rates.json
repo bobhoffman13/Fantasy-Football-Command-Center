@@ -1,0 +1,591 @@
+{
+ "_meta": {"label": "REAL", "sample": "12-team dynasty leagues without best ball, 2019 and 2020 league years, plus January to May 2021 where stated"},
+ "leagues": {"2019": 289, "2020": 569, "2021": 593},
+ "2019": {
+  "trades": 5718,
+  "startupTrades": 2343,
+  "tradesPerLeague": {"mean": 19.79, "q10": 5.0, "median": 16.0, "q90": 39.0},
+  "tradesPerTeam": {"mean": 3.298, "median": 2.0, "q90": 8.0, "shareWithNone": 0.2258},
+  "shareOfTradeSeatsHeldByBusiestFifth": 0.5799
+ },
+ "2020": {
+  "trades": 10068,
+  "startupTrades": 3241,
+  "tradesPerLeague": {"mean": 17.69, "q10": 4.0, "median": 15.0, "q90": 33.2},
+  "tradesPerTeam": {"mean": 2.949, "median": 2.0, "q90": 7.0, "shareWithNone": 0.243},
+  "shareOfTradeSeatsHeldByBusiestFifth": 0.5678
+ },
+ "tradesPerTeamByMonth": {"1": 0.1381, "2": 0.1968, "3": 0.2636, "4": 0.3409, "5": 0.5439, "6": 0.1601, "7": 0.1063, "8": 0.1777, "9": 0.3081, "10": 0.4621, "11": 0.3893, "12": 0.0},
+ "tradesPerTeamByNflWeek": {"1": 0.05635, "2": 0.07949, "3": 0.09526, "4": 0.09697, "5": 0.1154, "6": 0.068, "7": 0.1121, "8": 0.09773, "9": 0.08466, "10": 0.1139, "11": 0.09771, "12": 0.06055, "13": 0.01759},
+ "fourWeeksBeforeAndAfterNflDraft": {
+  "2019": [433, 926],
+  "2020": [1051, 2014],
+  "2021": [1121, 1972]
+ },
+ "shapes": {"1 for 2": 0.2771, "1 for 1": 0.2481, "2 for 2": 0.1308, "2 for 3": 0.09376, "1 for 3": 0.07917, "3 for 3": 0.04753, "2 for 4": 0.02695, "3 for 4": 0.02632, "1 for 4": 0.01809, "4 for 5": 0.01565, "note": "assets per side, picks count; 5 = five or more"},
+ "kinds": {"players and picks": 0.6448, "players only": 0.2335, "picks only": 0.07854, "money": 0.04322},
+ "shareWithAPick": 0.756,
+ "shareWithAFirstRoundPick": 0.283,
+ "chanceAPlayerIsTradedPerLeagueSeason": {"1-12": 0.1727, "13-24": 0.2039, "25-48": 0.2213, "49-96": 0.2164, "97-180": 0.1645},
+ "acceptedInequality": {
+  "unit": "larger side divided by smaller side",
+  "marketPrice": {
+   "all": {"n": 19979, "q25": 1.137, "q50": 1.331, "q75": 1.686, "q90": 2.2, "q95": 2.642, "shareAbove1.25": 0.5935, "shareAbove1.5": 0.3553, "shareAbove2": 0.14, "shareAbove2.5": 0.06181},
+   "players only": {"n": 4878, "q25": 1.161, "q50": 1.374, "q75": 1.777, "q90": 2.381, "q95": 2.92, "shareAbove1.25": 0.6287, "shareAbove1.5": 0.4, "shareAbove2": 0.1763, "shareAbove2.5": 0.08508},
+   "players and picks": {"n": 13460, "q25": 1.14, "q50": 1.341, "q75": 1.696, "q90": 2.206, "q95": 2.61, "shareAbove1.25": 0.6031, "shareAbove1.5": 0.3629, "shareAbove2": 0.1414, "shareAbove2.5": 0.06033},
+   "picks only": {"n": 1641, "q25": 1.076, "q50": 1.187, "q75": 1.378, "q90": 1.627, "q95": 1.776, "shareAbove1.25": 0.4095, "shareAbove1.5": 0.1609, "shareAbove2": 0.02072, "shareAbove2.5": 0.004875},
+   "1 for 1": {"n": 4817, "q25": 1.146, "q50": 1.335, "q75": 1.707, "q90": 2.235, "q95": 2.745, "shareAbove1.25": 0.6064, "shareAbove1.5": 0.3612, "shareAbove2": 0.1449, "shareAbove2.5": 0.06871},
+   "1 for 2": {"n": 5582, "q25": 1.158, "q50": 1.372, "q75": 1.737, "q90": 2.294, "q95": 2.732, "shareAbove1.25": 0.6311, "shareAbove1.5": 0.388, "shareAbove2": 0.1603, "shareAbove2.5": 0.07238},
+   "1 for 3": {"n": 1572, "q25": 1.184, "q50": 1.452, "q75": 1.869, "q90": 2.467, "q95": 2.964, "shareAbove1.25": 0.6794, "shareAbove1.5": 0.4695, "shareAbove2": 0.1997, "shareAbove2.5": 0.09288},
+   "2 for 2": {"n": 2691, "q25": 1.098, "q50": 1.254, "q75": 1.524, "q90": 1.979, "q95": 2.291, "shareAbove1.25": 0.505, "shareAbove1.5": 0.2631, "shareAbove2": 0.09699, "shareAbove2.5": 0.03605},
+   "2 for 3": {"n": 1900, "q25": 1.118, "q50": 1.282, "q75": 1.577, "q90": 2.024, "q95": 2.439, "shareAbove1.25": 0.5447, "shareAbove1.5": 0.3068, "shareAbove2": 0.1042, "shareAbove2.5": 0.04579},
+   "best asset 1-24": {"n": 4935, "q25": 1.168, "q50": 1.429, "q75": 1.874, "q90": 2.486, "q95": 3.043, "shareAbove1.25": 0.6642, "shareAbove1.5": 0.4501, "shareAbove2": 0.2053, "shareAbove2.5": 0.09747},
+   "best asset 25-60": {"n": 6120, "q25": 1.104, "q50": 1.255, "q75": 1.526, "q90": 1.967, "q95": 2.404, "shareAbove1.25": 0.5075, "shareAbove1.5": 0.2676, "shareAbove2": 0.09477, "shareAbove2.5": 0.04363},
+   "best asset 61-120": {"n": 5218, "q25": 1.141, "q50": 1.321, "q75": 1.651, "q90": 2.112, "q95": 2.528, "shareAbove1.25": 0.5876, "shareAbove1.5": 0.3381, "shareAbove2": 0.1238, "shareAbove2.5": 0.05155},
+   "best asset after 120": {"n": 3706, "q25": 1.166, "q50": 1.384, "q75": 1.746, "q90": 2.214, "q95": 2.58, "shareAbove1.25": 0.6495, "shareAbove1.5": 0.3983, "shareAbove2": 0.1506, "shareAbove2.5": 0.05882},
+   "superflex": {"n": 14607, "q25": 1.135, "q50": 1.328, "q75": 1.671, "q90": 2.159, "q95": 2.556, "shareAbove1.25": 0.5898, "shareAbove1.5": 0.3486, "shareAbove2": 0.1332, "shareAbove2.5": 0.05491},
+   "oneqb": {"n": 5372, "q25": 1.141, "q50": 1.344, "q75": 1.727, "q90": 2.324, "q95": 2.903, "shareAbove1.25": 0.6035, "shareAbove1.5": 0.3736, "shareAbove2": 0.1584, "shareAbove2.5": 0.0806}
+  },
+  "dynastyProcessValue": {
+   "all": {"n": 19979, "q25": 1.176, "q50": 1.487, "q75": 2.364, "q90": 5.122, "q95": 10.38, "shareAbove1.25": 0.6733, "shareAbove1.5": 0.4917, "shareAbove2": 0.315, "shareAbove2.5": 0.2322},
+   "players only": {"n": 4878, "q25": 1.209, "q50": 1.598, "q75": 2.78, "q90": 6.944, "q95": 18.27, "shareAbove1.25": 0.7148, "shareAbove1.5": 0.5428, "shareAbove2": 0.369, "shareAbove2.5": 0.279},
+   "players and picks": {"n": 13460, "q25": 1.187, "q50": 1.503, "q75": 2.387, "q90": 5.092, "q95": 9.893, "shareAbove1.25": 0.685, "shareAbove1.5": 0.5011, "shareAbove2": 0.3195, "shareAbove2.5": 0.235},
+   "1 for 1": {"n": 4817, "q25": 1.34, "q50": 2.02, "q75": 4.421, "q90": 14.8, "q95": 43.67, "shareAbove1.25": 0.8069, "shareAbove1.5": 0.6587, "shareAbove2": 0.504, "shareAbove2.5": 0.411},
+   "1 for 2": {"n": 5582, "q25": 1.194, "q50": 1.558, "q75": 2.497, "q90": 5.264, "q95": 9.943, "shareAbove1.25": 0.6974, "shareAbove1.5": 0.5265, "shareAbove2": 0.3354, "shareAbove2.5": 0.2497},
+   "2 for 2": {"n": 2691, "q25": 1.139, "q50": 1.366, "q75": 1.985, "q90": 3.455, "q95": 5.29, "shareAbove1.25": 0.6068, "shareAbove1.5": 0.4117, "shareAbove2": 0.2453, "shareAbove2.5": 0.1709},
+   "best asset 1-24": {"n": 4935, "q25": 1.1, "q50": 1.247, "q75": 1.561, "q90": 2.096, "q95": 2.647, "shareAbove1.25": 0.4944, "shareAbove1.5": 0.2806, "shareAbove2": 0.1169, "shareAbove2.5": 0.06018},
+   "best asset 25-60": {"n": 6120, "q25": 1.151, "q50": 1.38, "q75": 1.916, "q90": 3.3, "q95": 4.996, "shareAbove1.25": 0.6301, "shareAbove1.5": 0.417, "shareAbove2": 0.2294, "shareAbove2.5": 0.1534}
+  }
+ },
+ "valueLater": {
+  "_note": "value after h months divided by the value on the trade day, summed over traded assets; intervals over assets and quarters",
+  "next year's round 1": {
+   "n": 3332,
+   "effectiveAssets": 2.312,
+   "after1": {
+    "consensusValue": 1.06,
+    "ci": [0.9978, 1.112],
+    "marketPrice": 1.059
+   },
+   "after6": {
+    "consensusValue": 1.091,
+    "ci": [0.9172, 1.374],
+    "marketPrice": 1.11
+   },
+   "after12": {
+    "consensusValue": 1.219,
+    "ci": [1.114, 1.747],
+    "marketPrice": 1.343
+   },
+   "after24": {
+    "consensusValue": 1.528,
+    "ci": [1.331, 1.779],
+    "marketPrice": 2.005
+   }
+  },
+  "next year's rounds 2-4": {
+   "n": 10810,
+   "effectiveAssets": 5.921,
+   "after1": {
+    "consensusValue": 1.092,
+    "ci": [0.9118, 1.281],
+    "marketPrice": 1.028
+   },
+   "after6": {
+    "consensusValue": 1.313,
+    "ci": [0.6823, 2.034],
+    "marketPrice": 1.071
+   },
+   "after12": {
+    "consensusValue": 1.863,
+    "ci": [1.355, 2.597],
+    "marketPrice": 1.196
+   },
+   "after24": {
+    "consensusValue": 2.954,
+    "ci": [1.878, 6.023],
+    "marketPrice": 1.436
+   }
+  },
+  "known slot, round 1": {
+   "n": 3925,
+   "effectiveAssets": 2.477,
+   "after1": {
+    "consensusValue": 0.7276,
+    "ci": [0.4661, 1.028],
+    "marketPrice": 0.7345
+   },
+   "after6": {
+    "consensusValue": 0.769,
+    "ci": [0.5422, 0.8778],
+    "marketPrice": 0.8128
+   },
+   "after12": {
+    "consensusValue": 1.08,
+    "ci": [0.8194, 1.187],
+    "marketPrice": 1.38
+   },
+   "after24": {
+    "consensusValue": 1.084,
+    "ci": [0.8775, 1.205],
+    "marketPrice": 1.484
+   }
+  },
+  "known slot, rounds 2-4": {
+   "n": 10398,
+   "effectiveAssets": 6.871,
+   "after1": {
+    "consensusValue": 0.607,
+    "ci": [0.4534, 1.046],
+    "marketPrice": 0.8054
+   },
+   "after6": {
+    "consensusValue": 0.7323,
+    "ci": [0.6614, 1.372],
+    "marketPrice": 0.849
+   },
+   "after12": {
+    "consensusValue": 1.184,
+    "ci": [0.928, 2.67],
+    "marketPrice": 1.031
+   },
+   "after24": {
+    "consensusValue": 1.318,
+    "ci": [0.9393, 4.495],
+    "marketPrice": 1.109
+   }
+  },
+  "all players": {
+   "n": 46235,
+   "effectiveAssets": 272.4,
+   "after1": {
+    "consensusValue": 0.9842,
+    "ci": [0.9672, 0.9994],
+    "marketPrice": 0.9818
+   },
+   "after6": {
+    "consensusValue": 0.9389,
+    "ci": [0.8922, 0.997],
+    "marketPrice": 0.952
+   },
+   "after12": {
+    "consensusValue": 0.8443,
+    "ci": [0.7857, 0.9235],
+    "marketPrice": 0.87
+   },
+   "after24": {
+    "consensusValue": 0.6676,
+    "ci": [0.5881, 0.7686],
+    "marketPrice": 0.6986
+   }
+  },
+  "rookies, May to August": {
+   "n": 1882,
+   "effectiveAssets": 103.8,
+   "after1": {
+    "consensusValue": 1.142,
+    "ci": [1.04, 1.359],
+    "marketPrice": 1.098
+   },
+   "after6": {
+    "consensusValue": 1.644,
+    "ci": [1.337, 2.117],
+    "marketPrice": 1.49
+   },
+   "after12": {
+    "consensusValue": 1.934,
+    "ci": [1.437, 2.766],
+    "marketPrice": 1.848
+   },
+   "after24": {
+    "consensusValue": 1.872,
+    "ci": [1.198, 2.731],
+    "marketPrice": 2.0
+   }
+  },
+  "rookies, September to November": {
+   "n": 2921,
+   "effectiveAssets": 72.58,
+   "after1": {
+    "consensusValue": 1.162,
+    "ci": [1.062, 1.372],
+    "marketPrice": 1.107
+   },
+   "after6": {
+    "consensusValue": 1.502,
+    "ci": [1.13, 2.049],
+    "marketPrice": 1.462
+   },
+   "after12": {
+    "consensusValue": 1.469,
+    "ci": [1.103, 2.119],
+    "marketPrice": 1.538
+   },
+   "after24": {
+    "consensusValue": 1.391,
+    "ci": [0.9364, 2.149],
+    "marketPrice": 1.635
+   }
+  },
+  "second-year players": {
+   "n": 9611,
+   "effectiveAssets": 121.7,
+   "after1": {
+    "consensusValue": 1.024,
+    "ci": [0.9771, 1.059],
+    "marketPrice": 1.031
+   },
+   "after6": {
+    "consensusValue": 1.011,
+    "ci": [0.9041, 1.151],
+    "marketPrice": 1.042
+   },
+   "after12": {
+    "consensusValue": 0.9838,
+    "ci": [0.8153, 1.199],
+    "marketPrice": 1.064
+   },
+   "after24": {
+    "consensusValue": 0.876,
+    "ci": [0.6486, 1.138],
+    "marketPrice": 0.9624
+   }
+  },
+  "third year or later": {
+   "n": 31731,
+   "effectiveAssets": 196.2,
+   "after1": {
+    "consensusValue": 0.9616,
+    "ci": [0.9434, 0.9813],
+    "marketPrice": 0.9618
+   },
+   "after6": {
+    "consensusValue": 0.8746,
+    "ci": [0.8226, 0.9177],
+    "marketPrice": 0.8928
+   },
+   "after12": {
+    "consensusValue": 0.7516,
+    "ci": [0.6857, 0.8111],
+    "marketPrice": 0.7689
+   },
+   "after24": {
+    "consensusValue": 0.5515,
+    "ci": [0.4705, 0.6253],
+    "marketPrice": 0.5599
+   }
+  },
+  "players under 23": {
+   "n": 9189,
+   "effectiveAssets": 80.15,
+   "after1": {
+    "consensusValue": 1.062,
+    "ci": [1.015, 1.12],
+    "marketPrice": 1.057
+   },
+   "after6": {
+    "consensusValue": 1.172,
+    "ci": [1.01, 1.401],
+    "marketPrice": 1.194
+   },
+   "after12": {
+    "consensusValue": 1.16,
+    "ci": [0.962, 1.418],
+    "marketPrice": 1.274
+   },
+   "after24": {
+    "consensusValue": 1.004,
+    "ci": [0.7271, 1.314],
+    "marketPrice": 1.202
+   }
+  },
+  "players 23-24": {
+   "n": 13738,
+   "effectiveAssets": 115.0,
+   "after1": {
+    "consensusValue": 0.9882,
+    "ci": [0.9681, 1.013],
+    "marketPrice": 0.9867
+   },
+   "after6": {
+    "consensusValue": 0.9597,
+    "ci": [0.8882, 1.042],
+    "marketPrice": 0.9684
+   },
+   "after12": {
+    "consensusValue": 0.8806,
+    "ci": [0.7771, 0.9866],
+    "marketPrice": 0.8756
+   },
+   "after24": {
+    "consensusValue": 0.7921,
+    "ci": [0.6394, 0.9414],
+    "marketPrice": 0.7496
+   }
+  },
+  "players 25-26": {
+   "n": 10181,
+   "effectiveAssets": 89.5,
+   "after1": {
+    "consensusValue": 0.965,
+    "ci": [0.9293, 0.9985],
+    "marketPrice": 0.9585
+   },
+   "after6": {
+    "consensusValue": 0.8995,
+    "ci": [0.8117, 0.9872],
+    "marketPrice": 0.9126
+   },
+   "after12": {
+    "consensusValue": 0.8206,
+    "ci": [0.6894, 0.942],
+    "marketPrice": 0.8414
+   },
+   "after24": {
+    "consensusValue": 0.5884,
+    "ci": [0.4462, 0.7323],
+    "marketPrice": 0.5993
+   }
+  },
+  "players 27-28": {
+   "n": 6413,
+   "effectiveAssets": 52.01,
+   "after1": {
+    "consensusValue": 0.9538,
+    "ci": [0.9152, 0.9886],
+    "marketPrice": 0.9507
+   },
+   "after6": {
+    "consensusValue": 0.8209,
+    "ci": [0.7276, 0.9079],
+    "marketPrice": 0.8187
+   },
+   "after12": {
+    "consensusValue": 0.6281,
+    "ci": [0.4882, 0.7732],
+    "marketPrice": 0.6237
+   },
+   "after24": {
+    "consensusValue": 0.3716,
+    "ci": [0.2454, 0.5486],
+    "marketPrice": 0.3933
+   }
+  },
+  "players 29 and older": {
+   "n": 6693,
+   "effectiveAssets": 48.32,
+   "after1": {
+    "consensusValue": 0.9351,
+    "ci": [0.844, 0.9812],
+    "marketPrice": 0.9479
+   },
+   "after6": {
+    "consensusValue": 0.7639,
+    "ci": [0.6071, 0.8959],
+    "marketPrice": 0.8051
+   },
+   "after12": {
+    "consensusValue": 0.596,
+    "ci": [0.4368, 0.7777],
+    "marketPrice": 0.6409
+   },
+   "after24": {
+    "consensusValue": 0.387,
+    "ci": [0.2301, 0.5792],
+    "marketPrice": 0.425
+   }
+  },
+  "QB": {
+   "n": 6884,
+   "effectiveAssets": 43.13,
+   "after1": {
+    "consensusValue": 0.9703,
+    "ci": [0.9232, 1.01],
+    "marketPrice": 0.9613
+   },
+   "after6": {
+    "consensusValue": 0.9079,
+    "ci": [0.7887, 1.014],
+    "marketPrice": 0.9231
+   },
+   "after12": {
+    "consensusValue": 0.8605,
+    "ci": [0.6754, 1.016],
+    "marketPrice": 0.891
+   },
+   "after24": {
+    "consensusValue": 0.7773,
+    "ci": [0.55, 1.002],
+    "marketPrice": 0.8334
+   }
+  },
+  "RB": {
+   "n": 14539,
+   "effectiveAssets": 83.42,
+   "after1": {
+    "consensusValue": 0.9952,
+    "ci": [0.9637, 1.021],
+    "marketPrice": 0.9912
+   },
+   "after6": {
+    "consensusValue": 0.9448,
+    "ci": [0.8589, 1.02],
+    "marketPrice": 0.9714
+   },
+   "after12": {
+    "consensusValue": 0.8249,
+    "ci": [0.6927, 0.9457],
+    "marketPrice": 0.8594
+   },
+   "after24": {
+    "consensusValue": 0.5922,
+    "ci": [0.4497, 0.7323],
+    "marketPrice": 0.6054
+   }
+  },
+  "WR": {
+   "n": 18444,
+   "effectiveAssets": 102.4,
+   "after1": {
+    "consensusValue": 0.9797,
+    "ci": [0.9482, 1.005],
+    "marketPrice": 0.9803
+   },
+   "after6": {
+    "consensusValue": 0.9431,
+    "ci": [0.8531, 1.038],
+    "marketPrice": 0.9437
+   },
+   "after12": {
+    "consensusValue": 0.8489,
+    "ci": [0.7318, 1.004],
+    "marketPrice": 0.8655
+   },
+   "after24": {
+    "consensusValue": 0.6753,
+    "ci": [0.5224, 0.8497],
+    "marketPrice": 0.717
+   }
+  },
+  "TE": {
+   "n": 6368,
+   "effectiveAssets": 45.41,
+   "after1": {
+    "consensusValue": 0.9876,
+    "ci": [0.9349, 1.038],
+    "marketPrice": 0.9914
+   },
+   "after6": {
+    "consensusValue": 0.961,
+    "ci": [0.8148, 1.111],
+    "marketPrice": 0.9666
+   },
+   "after12": {
+    "consensusValue": 0.8827,
+    "ci": [0.6493, 1.119],
+    "marketPrice": 0.9
+   },
+   "after24": {
+    "consensusValue": 0.7551,
+    "ci": [0.4705, 1.077],
+    "marketPrice": 0.7644
+   }
+  },
+  "RB under 25": {
+   "n": 8645,
+   "effectiveAssets": 54.83,
+   "after1": {
+    "consensusValue": 1.012,
+    "ci": [0.976, 1.053],
+    "marketPrice": 1.008
+   },
+   "after6": {
+    "consensusValue": 1.005,
+    "ci": [0.8792, 1.127],
+    "marketPrice": 1.027
+   },
+   "after12": {
+    "consensusValue": 0.9092,
+    "ci": [0.7511, 1.053],
+    "marketPrice": 0.9414
+   },
+   "after24": {
+    "consensusValue": 0.7014,
+    "ci": [0.5162, 0.8448],
+    "marketPrice": 0.707
+   }
+  },
+  "RB 27 and older": {
+   "n": 2471,
+   "effectiveAssets": 20.09,
+   "after1": {
+    "consensusValue": 0.9375,
+    "ci": [0.8848, 1.015],
+    "marketPrice": 0.9516
+   },
+   "after6": {
+    "consensusValue": 0.6472,
+    "ci": [0.4991, 0.812],
+    "marketPrice": 0.7302
+   },
+   "after12": {
+    "consensusValue": 0.341,
+    "ci": [0.2103, 0.5061],
+    "marketPrice": 0.4831
+   },
+   "after24": {
+    "consensusValue": 0.1153,
+    "ci": [0.0189, 0.2798],
+    "marketPrice": 0.248
+   }
+  },
+  "WR under 25": {
+   "n": 8943,
+   "effectiveAssets": 56.63,
+   "after1": {
+    "consensusValue": 1.018,
+    "ci": [0.9849, 1.059],
+    "marketPrice": 1.016
+   },
+   "after6": {
+    "consensusValue": 1.078,
+    "ci": [0.9256, 1.239],
+    "marketPrice": 1.078
+   },
+   "after12": {
+    "consensusValue": 1.065,
+    "ci": [0.8542, 1.303],
+    "marketPrice": 1.087
+   },
+   "after24": {
+    "consensusValue": 1.025,
+    "ci": [0.7533, 1.357],
+    "marketPrice": 1.091
+   }
+  },
+  "WR 27 and older": {
+   "n": 5372,
+   "effectiveAssets": 35.61,
+   "after1": {
+    "consensusValue": 0.9386,
+    "ci": [0.8804, 0.9778],
+    "marketPrice": 0.9405
+   },
+   "after6": {
+    "consensusValue": 0.7692,
+    "ci": [0.6505, 0.8904],
+    "marketPrice": 0.7667
+   },
+   "after12": {
+    "consensusValue": 0.5744,
+    "ci": [0.4433, 0.794],
+    "marketPrice": 0.5804
+   },
+   "after24": {
+    "consensusValue": 0.332,
+    "ci": [0.1939, 0.5528],
+    "marketPrice": 0.3634
+   }
+  }
+ }
+}

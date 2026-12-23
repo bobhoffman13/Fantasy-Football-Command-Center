@@ -1,0 +1,151 @@
+{
+ "trades": 28782,
+ "old for young, 12 months": {
+  "n": 323,
+  "young players": 143,
+  "old players": 77,
+  "quarters": 10,
+  "on the day": [
+   -0.1468,
+   -0.3065,
+   0.0461
+  ],
+  "after": [
+   0.5434,
+   0.2659,
+   0.8533
+  ],
+  "after, quarters resampled too": [
+   0.5434,
+   0.1685,
+   1.0784
+  ],
+  "ahead": [
+   0.6687,
+   0.5038,
+   0.8272
+  ]
+ },
+ "price of the day before the trade": {
+  "n": 313,
+  "young players": 140,
+  "old players": 76,
+  "quarters": 10,
+  "on the day": [
+   -0.1927,
+   -0.3625,
+   0.0208
+  ],
+  "after": [
+   0.5445,
+   0.298,
+   0.8419
+  ],
+  "after, quarters resampled too": [
+   0.5445,
+   0.1649,
+   1.0875
+  ],
+  "ahead": [
+   0.6773,
+   0.5061,
+   0.8238
+  ]
+ },
+ "flatter curve": {
+  "n": 323,
+  "young players": 143,
+  "old players": 77,
+  "quarters": 10,
+  "on the day": [
+   -0.1419,
+   -0.2921,
+   0.0147
+  ],
+  "after": [
+   0.4435,
+   0.1821,
+   0.7509
+  ],
+  "after, quarters resampled too": [
+   0.4435,
+   0.0655,
+   0.9209
+  ],
+  "ahead": [
+   0.6656,
+   0.5066,
+   0.8281
+  ]
+ },
+ "young side is past his second year": {
+  "n": 63,
+  "young players": 36,
+  "old players": 39,
+  "quarters": 10,
+  "on the day": [
+   -0.0073,
+   -0.3554,
+   0.6955
+  ],
+  "after": [
+   0.2773,
+   -0.1053,
+   0.7869
+  ],
+  "after, quarters resampled too": [
+   0.2773,
+   -0.2728,
+   1.227
+  ],
+  "ahead": [
+   0.5714,
+   0.2649,
+   0.852
+  ]
+ },
+ "24 months": {
+  "n": 323,
+  "young players": 143,
+  "old players": 77,
+  "quarters": 10,
+  "on the day": [
+   -0.1468,
+   -0.3065,
+   0.0461
+  ],
+  "after": [
+   0.625,
+   0.2998,
+   1.0586
+  ],
+  "after, quarters resampled too": [
+   0.625,
+   0.216,
+   1.1817
+  ],
+  "ahead": [
+   0.7028,
+   0.5431,
+   0.8473
+  ]
+ },
+ "without the five young players who gained most": [
+  0.5434,
+  0.4156
+ ],
+ "by year of trade": {
+  "2019": [
+   113,
+   0.6056
+  ],
+  "2020": [
+   157,
+   0.5526
+  ],
+  "2021": [
+   53,
+   0.3677
+  ]
+ }
+}

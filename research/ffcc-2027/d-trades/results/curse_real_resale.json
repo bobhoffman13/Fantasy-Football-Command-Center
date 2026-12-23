@@ -1,0 +1,823 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "price": "expert consensus (FantasyPros via DynastyProcess), mean of the last three snapshots; outcome = the same 12 months later, players who fell off the list count 0",
+  "unit": "value points a year later (the best player is about 10,400, a middle first-round pick about 3,000), after taking out the average drift of the market",
+  "interval": "95%, calendar years resampled",
+  "reliability": "share of the promised difference that comes true (slope through zero, fitted on all years; \"used\" = only from earlier years)"
+ },
+ "1QB": {
+  "dates": 23,
+  "rows": 3968,
+  "averageKept": 0.85,
+  "opinions": {
+   "own ranking from production": {
+    "reliability": [
+     -0.022,
+     -0.054,
+     0.015
+    ],
+    "reliabilityByPosition": {
+     "QB": 0.051,
+     "RB": -0.126,
+     "WR": -0.03,
+     "TE": 0.335
+    },
+    "years": 6,
+    "bestOfN": {
+     "as promised": {
+      "1": {
+       "promised": -25,
+       "real": -42,
+       "realCI": [
+        -132,
+        56
+       ],
+       "badForOwner": 0.518,
+       "years": 6
+      },
+      "10": {
+       "promised": 2867,
+       "real": -108,
+       "realCI": [
+        -241,
+        40
+       ],
+       "badForOwner": 0.519,
+       "years": 6
+      },
+      "100": {
+       "promised": 5265,
+       "real": -122,
+       "realCI": [
+        -448,
+        252
+       ],
+       "badForOwner": 0.529,
+       "years": 6
+      }
+     },
+     "corrected with the share measured before": {
+      "1": {
+       "promised": -8,
+       "real": -56,
+       "realCI": [
+        -251,
+        58
+       ],
+       "badForOwner": 0.517,
+       "years": 5
+      },
+      "10": {
+       "promised": 426,
+       "real": 297,
+       "realCI": [
+        -241,
+        445
+       ],
+       "badForOwner": 0.449,
+       "years": 5
+      },
+      "100": {
+       "promised": 873,
+       "real": 1000,
+       "realCI": [
+        552,
+        1453
+       ],
+       "badForOwner": 0.346,
+       "years": 5
+      }
+     }
+    }
+   },
+   "age group": {
+    "reliability": [
+     0.684,
+     0.489,
+     0.836
+    ],
+    "reliabilityByPosition": {
+     "QB": -0.091,
+     "RB": 0.857,
+     "WR": 0.653,
+     "TE": -0.192
+    },
+    "years": 5,
+    "bestOfN": {
+     "as promised": {
+      "1": {
+       "promised": -20,
+       "real": 23,
+       "realCI": [
+        -70,
+        186
+       ],
+       "badForOwner": 0.518,
+       "years": 5
+      },
+      "10": {
+       "promised": 1433,
+       "real": 1214,
+       "realCI": [
+        838,
+        1525
+       ],
+       "badForOwner": 0.322,
+       "years": 5
+      },
+      "100": {
+       "promised": 3314,
+       "real": 1855,
+       "realCI": [
+        1210,
+        2697
+       ],
+       "badForOwner": 0.294,
+       "years": 5
+      }
+     },
+     "corrected with the share measured before": {
+      "1": {
+       "promised": -8,
+       "real": 52,
+       "realCI": [
+        -89,
+        177
+       ],
+       "badForOwner": 0.512,
+       "years": 3
+      },
+      "10": {
+       "promised": 1193,
+       "real": 1235,
+       "realCI": [
+        458,
+        1760
+       ],
+       "badForOwner": 0.312,
+       "years": 3
+      },
+      "100": {
+       "promised": 2646,
+       "real": 1913,
+       "realCI": [
+        511,
+        3350
+       ],
+       "badForOwner": 0.309,
+       "years": 3
+      }
+     }
+    }
+   },
+   "ageing curve of workstream B (same years, flattered)": {
+    "reliability": [
+     0.925,
+     0.734,
+     1.069
+    ],
+    "reliabilityByPosition": {
+     "QB": 0.588,
+     "RB": 0.991,
+     "WR": 0.941,
+     "TE": 0.656
+    },
+    "years": 6,
+    "bestOfN": {
+     "as promised": {
+      "1": {
+       "promised": 0,
+       "real": -108,
+       "realCI": [
+        -209,
+        -28
+       ],
+       "badForOwner": 0.513,
+       "years": 6
+      },
+      "10": {
+       "promised": 1471,
+       "real": 1532,
+       "realCI": [
+        1173,
+        1846
+       ],
+       "badForOwner": 0.293,
+       "years": 6
+      },
+      "100": {
+       "promised": 3072,
+       "real": 2546,
+       "realCI": [
+        1563,
+        3424
+       ],
+       "badForOwner": 0.226,
+       "years": 6
+      }
+     },
+     "corrected with the share measured before": {
+      "1": {
+       "promised": -5,
+       "real": -67,
+       "realCI": [
+        -211,
+        9
+       ],
+       "badForOwner": 0.504,
+       "years": 5
+      },
+      "10": {
+       "promised": 1461,
+       "real": 1560,
+       "realCI": [
+        1189,
+        1820
+       ],
+       "badForOwner": 0.28,
+       "years": 5
+      },
+      "100": {
+       "promised": 3010,
+       "real": 2462,
+       "realCI": [
+        1444,
+        3460
+       ],
+       "badForOwner": 0.237,
+       "years": 5
+      }
+     }
+    }
+   },
+   "momentum (rose in the last 3 months)": {
+    "reliability": [
+     0.313,
+     0.164,
+     0.471
+    ],
+    "reliabilityByPosition": {
+     "QB": 0.273,
+     "RB": 0.245,
+     "WR": 0.409,
+     "TE": 0.258
+    },
+    "years": 6,
+    "bestOfN": {
+     "as promised": {
+      "1": {
+       "promised": 22,
+       "real": 86,
+       "realCI": [
+        -157,
+        251
+       ],
+       "badForOwner": 0.48,
+       "years": 6
+      },
+      "10": {
+       "promised": 1663,
+       "real": 839,
+       "realCI": [
+        487,
+        1272
+       ],
+       "badForOwner": 0.375,
+       "years": 6
+      },
+      "100": {
+       "promised": 3627,
+       "real": 1735,
+       "realCI": [
+        1093,
+        2429
+       ],
+       "badForOwner": 0.314,
+       "years": 6
+      }
+     },
+     "corrected with the share measured before": {
+      "1": {
+       "promised": 21,
+       "real": 154,
+       "realCI": [
+        -343,
+        299
+       ],
+       "badForOwner": 0.458,
+       "years": 5
+      },
+      "10": {
+       "promised": 892,
+       "real": 741,
+       "realCI": [
+        489,
+        957
+       ],
+       "badForOwner": 0.377,
+       "years": 5
+      },
+      "100": {
+       "promised": 1941,
+       "real": 1550,
+       "realCI": [
+        1101,
+        2324
+       ],
+       "badForOwner": 0.299,
+       "years": 5
+      }
+     }
+    }
+   },
+   "buy the dip": {
+    "reliability": [
+     -0.313,
+     -0.489,
+     -0.162
+    ],
+    "reliabilityByPosition": {
+     "QB": -0.273,
+     "RB": -0.245,
+     "WR": -0.409,
+     "TE": -0.258
+    },
+    "years": 6,
+    "bestOfN": {
+     "as promised": {
+      "1": {
+       "promised": 12,
+       "real": -94,
+       "realCI": [
+        -214,
+        20
+       ],
+       "badForOwner": 0.506,
+       "years": 6
+      },
+      "10": {
+       "promised": 1676,
+       "real": -434,
+       "realCI": [
+        -790,
+        -155
+       ],
+       "badForOwner": 0.536,
+       "years": 6
+      },
+      "100": {
+       "promised": 3099,
+       "real": -731,
+       "realCI": [
+        -1216,
+        -303
+       ],
+       "badForOwner": 0.573,
+       "years": 6
+      }
+     },
+     "corrected with the share measured before": {
+      "1": {
+       "promised": 3,
+       "real": -90,
+       "realCI": [
+        -336,
+        43
+       ],
+       "badForOwner": 0.512,
+       "years": 5
+      },
+      "10": {
+       "promised": 425,
+       "real": 318,
+       "realCI": [
+        242,
+        465
+       ],
+       "badForOwner": 0.457,
+       "years": 5
+      },
+      "100": {
+       "promised": 881,
+       "real": 1193,
+       "realCI": [
+        835,
+        1553
+       ],
+       "badForOwner": 0.352,
+       "years": 5
+      }
+     }
+    }
+   }
+  }
+ },
+ "Superflex": {
+  "dates": 19,
+  "rows": 3420,
+  "averageKept": 0.859,
+  "opinions": {
+   "own ranking from production": {
+    "reliability": [
+     -0.042,
+     -0.09,
+     0.009
+    ],
+    "reliabilityByPosition": {
+     "QB": 0.218,
+     "RB": -0.077,
+     "WR": -0.102,
+     "TE": 0.343
+    },
+    "years": 5,
+    "bestOfN": {
+     "as promised": {
+      "1": {
+       "promised": 43,
+       "real": 13,
+       "realCI": [
+        -158,
+        213
+       ],
+       "badForOwner": 0.489,
+       "years": 5
+      },
+      "10": {
+       "promised": 3183,
+       "real": -19,
+       "realCI": [
+        -275,
+        211
+       ],
+       "badForOwner": 0.513,
+       "years": 5
+      },
+      "100": {
+       "promised": 5930,
+       "real": -86,
+       "realCI": [
+        -642,
+        321
+       ],
+       "badForOwner": 0.527,
+       "years": 5
+      }
+     },
+     "corrected with the share measured before": {
+      "1": {
+       "promised": -1,
+       "real": -110,
+       "realCI": [
+        -222,
+        207
+       ],
+       "badForOwner": 0.508,
+       "years": 4
+      },
+      "10": {
+       "promised": 432,
+       "real": 432,
+       "realCI": [
+        331,
+        600
+       ],
+       "badForOwner": 0.429,
+       "years": 4
+      },
+      "100": {
+       "promised": 877,
+       "real": 1236,
+       "realCI": [
+        866,
+        1610
+       ],
+       "badForOwner": 0.276,
+       "years": 4
+      }
+     }
+    }
+   },
+   "age group": {
+    "reliability": [
+     0.643,
+     0.398,
+     0.86
+    ],
+    "reliabilityByPosition": {
+     "QB": -0.006,
+     "RB": 1.0,
+     "WR": 0.649,
+     "TE": -0.108
+    },
+    "years": 4,
+    "bestOfN": {
+     "as promised": {
+      "1": {
+       "promised": 97,
+       "real": 111,
+       "realCI": [
+        44,
+        532
+       ],
+       "badForOwner": 0.517,
+       "years": 4
+      },
+      "10": {
+       "promised": 1234,
+       "real": 1022,
+       "realCI": [
+        716,
+        1425
+       ],
+       "badForOwner": 0.368,
+       "years": 4
+      },
+      "100": {
+       "promised": 2626,
+       "real": 1615,
+       "realCI": [
+        977,
+        2611
+       ],
+       "badForOwner": 0.322,
+       "years": 4
+      }
+     },
+     "corrected with the share measured before": {
+      "1": {
+       "promised": 134,
+       "real": 108,
+       "realCI": [
+        32,
+        210
+       ],
+       "badForOwner": 0.543,
+       "years": 2
+      },
+      "10": {
+       "promised": 1122,
+       "real": 800,
+       "realCI": [
+        488,
+        1215
+       ],
+       "badForOwner": 0.388,
+       "years": 2
+      },
+      "100": {
+       "promised": 2454,
+       "real": 953,
+       "realCI": [
+        577,
+        1455
+       ],
+       "badForOwner": 0.431,
+       "years": 2
+      }
+     }
+    }
+   },
+   "ageing curve of workstream B (same years, flattered)": {
+    "reliability": [
+     0.911,
+     0.683,
+     1.078
+    ],
+    "reliabilityByPosition": {
+     "QB": 0.743,
+     "RB": 1.008,
+     "WR": 0.981,
+     "TE": 0.73
+    },
+    "years": 5,
+    "bestOfN": {
+     "as promised": {
+      "1": {
+       "promised": 14,
+       "real": 28,
+       "realCI": [
+        -188,
+        172
+       ],
+       "badForOwner": 0.476,
+       "years": 5
+      },
+      "10": {
+       "promised": 1335,
+       "real": 1505,
+       "realCI": [
+        1114,
+        1948
+       ],
+       "badForOwner": 0.291,
+       "years": 5
+      },
+      "100": {
+       "promised": 2671,
+       "real": 2405,
+       "realCI": [
+        1581,
+        3484
+       ],
+       "badForOwner": 0.227,
+       "years": 5
+      }
+     },
+     "corrected with the share measured before": {
+      "1": {
+       "promised": 17,
+       "real": 147,
+       "realCI": [
+        59,
+        212
+       ],
+       "badForOwner": 0.477,
+       "years": 4
+      },
+      "10": {
+       "promised": 1364,
+       "real": 1269,
+       "realCI": [
+        1024,
+        1684
+       ],
+       "badForOwner": 0.323,
+       "years": 4
+      },
+      "100": {
+       "promised": 2662,
+       "real": 1936,
+       "realCI": [
+        1350,
+        3071
+       ],
+       "badForOwner": 0.274,
+       "years": 4
+      }
+     }
+    }
+   },
+   "momentum (rose in the last 3 months)": {
+    "reliability": [
+     0.263,
+     0.144,
+     0.411
+    ],
+    "reliabilityByPosition": {
+     "QB": 0.308,
+     "RB": 0.163,
+     "WR": 0.347,
+     "TE": 0.303
+    },
+    "years": 5,
+    "bestOfN": {
+     "as promised": {
+      "1": {
+       "promised": 30,
+       "real": 89,
+       "realCI": [
+        -12,
+        170
+       ],
+       "badForOwner": 0.479,
+       "years": 5
+      },
+      "10": {
+       "promised": 1542,
+       "real": 696,
+       "realCI": [
+        398,
+        994
+       ],
+       "badForOwner": 0.399,
+       "years": 5
+      },
+      "100": {
+       "promised": 3357,
+       "real": 1383,
+       "realCI": [
+        1113,
+        1660
+       ],
+       "badForOwner": 0.332,
+       "years": 5
+      }
+     },
+     "corrected with the share measured before": {
+      "1": {
+       "promised": 21,
+       "real": 72,
+       "realCI": [
+        -96,
+        157
+       ],
+       "badForOwner": 0.487,
+       "years": 4
+      },
+      "10": {
+       "promised": 716,
+       "real": 830,
+       "realCI": [
+        462,
+        1100
+       ],
+       "badForOwner": 0.395,
+       "years": 4
+      },
+      "100": {
+       "promised": 1532,
+       "real": 1533,
+       "realCI": [
+        1275,
+        2007
+       ],
+       "badForOwner": 0.3,
+       "years": 4
+      }
+     }
+    }
+   },
+   "buy the dip": {
+    "reliability": [
+     -0.263,
+     -0.39,
+     -0.153
+    ],
+    "reliabilityByPosition": {
+     "QB": -0.308,
+     "RB": -0.163,
+     "WR": -0.347,
+     "TE": -0.303
+    },
+    "years": 5,
+    "bestOfN": {
+     "as promised": {
+      "1": {
+       "promised": -18,
+       "real": -68,
+       "realCI": [
+        -154,
+        -8
+       ],
+       "badForOwner": 0.496,
+       "years": 5
+      },
+      "10": {
+       "promised": 1487,
+       "real": -305,
+       "realCI": [
+        -474,
+        -154
+       ],
+       "badForOwner": 0.524,
+       "years": 5
+      },
+      "100": {
+       "promised": 2823,
+       "real": -491,
+       "realCI": [
+        -839,
+        -131
+       ],
+       "badForOwner": 0.548,
+       "years": 5
+      }
+     },
+     "corrected with the share measured before": {
+      "1": {
+       "promised": 5,
+       "real": -81,
+       "realCI": [
+        -178,
+        159
+       ],
+       "badForOwner": 0.503,
+       "years": 4
+      },
+      "10": {
+       "promised": 398,
+       "real": 507,
+       "realCI": [
+        335,
+        890
+       ],
+       "badForOwner": 0.401,
+       "years": 4
+      },
+      "100": {
+       "promised": 864,
+       "real": 1108,
+       "realCI": [
+        940,
+        1546
+       ],
+       "badForOwner": 0.304,
+       "years": 4
+      }
+     }
+    }
+   }
+  }
+ }
+}

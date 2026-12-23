@@ -1,0 +1,36 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC data, measured in Chromium",
+  "script": "browser/offline.mjs",
+  "player_database": "synthetic, 11,000 players, 5 MB"
+ },
+ "sizes": {
+  "settings_kb": 1,
+  "profiles_kb": 40,
+  "weekly_kb": 47,
+  "player_database_kb": 5122,
+  "browser_estimate_kb": 824
+ },
+ "storage_full": {
+  "quota_bytes": 10737635328,
+  "browser_events": [
+   "request success",
+   "transaction abort (QuotaExceededError)"
+  ],
+  "upload": "answered as if saved",
+  "message_on_screen": true,
+  "low_level_result": false,
+  "shown_in_app": true,
+  "there_after_restart": false
+ },
+ "clear_all_with_second_window": {
+  "database_deleted": true,
+  "settings_deleted": true
+ },
+ "after_damaged_backup": {
+  "the_file_is": "refused",
+  "home": "works",
+  "setup": "works",
+  "lineup": "works"
+ }
+}

@@ -1,0 +1,2611 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "FantasyPros consensus ranks (DynastyProcess archive), nflverse results; aggregates only",
+  "scoring": "half-PPR, 4 points per passing touchdown, points per game played, at least 4 games",
+  "intervals": "95%, over whole seasons",
+  "projections": "no archive exists; stand-in = walk-forward forecast of e-models/season/s5_preseason.py",
+  "season2026": "weeks 1 to 15"
+ },
+ "points": {
+  "before the season": {
+   "QB": {
+    "ranks": {
+     "n": 222,
+     "bias": [
+      0.9,
+      0.52,
+      1.29
+     ],
+     "mae": [
+      2.79,
+      2.38,
+      3.2
+     ],
+     "rmse": [
+      3.4,
+      2.85,
+      3.94
+     ]
+    },
+    "everybody the same": [
+     3.52,
+     3.15,
+     3.88
+    ],
+    "bias by season": {
+     "2021": 1.09,
+     "2022": 1.04,
+     "2023": 1.48,
+     "2024": 0.62,
+     "2025": 0.71,
+     "2026": 0.49
+    },
+    "bias by rank": {
+     "1 to 12": [
+      1.65,
+      0.91,
+      2.4
+     ],
+     "13 to 36": [
+      0.63,
+      -0.15,
+      1.42
+     ],
+     "rest": [
+      0.33,
+      -2.69,
+      3.35
+     ]
+    },
+    "same players: ranks": [
+     2.76,
+     2.53,
+     2.99
+    ],
+    "same players: forecast": [
+     2.6,
+     2.38,
+     2.82
+    ],
+    "same players: forecast without ranks": [
+     2.75,
+     2.4,
+     3.1
+    ],
+    "same players: last season": [
+     3.4,
+     3.03,
+     3.78
+    ],
+    "2026, shipped curve": {
+     "n": 35,
+     "bias": 0.49,
+     "mae": 2.71,
+     "rmse": 3.3,
+     "risk in base.json": 3.11
+    },
+    "catches per game": {
+     "bias": [
+      0.01,
+      0.0,
+      0.01
+     ],
+     "rmse": [
+      0.03,
+      0.02,
+      0.05
+     ]
+    },
+    "one expert, drawn": {
+     "rmse": 3.4,
+     "times the consensus": 0.99
+    },
+    "dynasty list": {
+     "n": 221,
+     "bias": [
+      0.73,
+      0.27,
+      1.18
+     ],
+     "mae": [
+      3.09,
+      2.63,
+      3.56
+     ],
+     "rmse": [
+      3.79,
+      3.17,
+      4.4
+     ],
+     "times the season list": 1.12,
+     "with a correction for age, 2023 on": 1.04,
+     "bias by age": {
+      "under 24": [
+       1.8,
+       -0.73,
+       4.33
+      ],
+      "24 to 28": [
+       0.85,
+       -0.35,
+       2.06
+      ],
+      "over 28": [
+       0.49,
+       -0.7,
+       1.68
+      ]
+     }
+    },
+    "past the curve": {
+     "n": 122,
+     "bias": [
+      -1.2,
+      -2.96,
+      0.56
+     ],
+     "mae": [
+      4.49,
+      3.75,
+      5.22
+     ],
+     "rmse": [
+      5.46,
+      4.8,
+      6.13
+     ],
+     "times": 1.77
+    }
+   },
+   "RB": {
+    "ranks": {
+     "n": 449,
+     "bias": [
+      0.29,
+      0.04,
+      0.55
+     ],
+     "mae": [
+      2.82,
+      2.51,
+      3.12
+     ],
+     "rmse": [
+      3.46,
+      3.02,
+      3.89
+     ]
+    },
+    "everybody the same": [
+     4.22,
+     3.84,
+     4.6
+    ],
+    "bias by season": {
+     "2021": 0.06,
+     "2022": 0.54,
+     "2023": 0.35,
+     "2024": 0.52,
+     "2025": 0.35,
+     "2026": -0.06
+    },
+    "bias by rank": {
+     "1 to 12": [
+      0.52,
+      -0.84,
+      1.87
+     ],
+     "13 to 36": [
+      0.16,
+      -0.12,
+      0.44
+     ],
+     "rest": [
+      0.3,
+      -0.21,
+      0.81
+     ]
+    },
+    "same players: ranks": [
+     2.93,
+     2.59,
+     3.28
+    ],
+    "same players: forecast": [
+     2.93,
+     2.6,
+     3.26
+    ],
+    "same players: forecast without ranks": [
+     3.1,
+     2.83,
+     3.36
+    ],
+    "same players: last season": [
+     3.49,
+     3.24,
+     3.74
+    ],
+    "2026, shipped curve": {
+     "n": 76,
+     "bias": -0.06,
+     "mae": 3.11,
+     "rmse": 3.89,
+     "risk in base.json": 3.21
+    },
+    "catches per game": {
+     "bias": [
+      0.07,
+      -0.05,
+      0.18
+     ],
+     "rmse": [
+      0.96,
+      0.9,
+      1.01
+     ]
+    },
+    "one expert, drawn": {
+     "rmse": 3.58,
+     "times the consensus": 1.03
+    },
+    "dynasty list": {
+     "n": 447,
+     "bias": [
+      0.05,
+      -0.36,
+      0.46
+     ],
+     "mae": [
+      3.02,
+      2.77,
+      3.28
+     ],
+     "rmse": [
+      3.77,
+      3.42,
+      4.13
+     ],
+     "times the season list": 1.09,
+     "with a correction for age, 2023 on": 1.04,
+     "bias by age": {
+      "under 24": [
+       1.8,
+       1.05,
+       2.56
+      ],
+      "24 to 28": [
+       -0.23,
+       -0.77,
+       0.3
+      ],
+      "over 28": [
+       -1.22,
+       -1.83,
+       -0.61
+      ]
+     }
+    },
+    "past the curve": {
+     "n": 299,
+     "bias": [
+      -1.19,
+      -1.77,
+      -0.6
+     ],
+     "mae": [
+      1.72,
+      1.26,
+      2.18
+     ],
+     "rmse": [
+      2.47,
+      1.78,
+      3.17
+     ],
+     "times": 0.82
+    }
+   },
+   "WR": {
+    "ranks": {
+     "n": 572,
+     "bias": [
+      0.6,
+      0.31,
+      0.89
+     ],
+     "mae": [
+      2.35,
+      2.12,
+      2.58
+     ],
+     "rmse": [
+      2.92,
+      2.65,
+      3.19
+     ]
+    },
+    "everybody the same": [
+     3.45,
+     3.21,
+     3.7
+    ],
+    "bias by season": {
+     "2021": 0.47,
+     "2022": 0.89,
+     "2023": 0.76,
+     "2024": 0.43,
+     "2025": 0.86,
+     "2026": 0.2
+    },
+    "bias by rank": {
+     "1 to 12": [
+      0.33,
+      -0.77,
+      1.44
+     ],
+     "13 to 36": [
+      0.64,
+      0.05,
+      1.23
+     ],
+     "rest": [
+      0.63,
+      0.12,
+      1.14
+     ]
+    },
+    "same players: ranks": [
+     2.34,
+     2.15,
+     2.53
+    ],
+    "same players: forecast": [
+     2.31,
+     2.05,
+     2.58
+    ],
+    "same players: forecast without ranks": [
+     2.5,
+     2.15,
+     2.85
+    ],
+    "same players: last season": [
+     2.78,
+     2.48,
+     3.07
+    ],
+    "2026, shipped curve": {
+     "n": 93,
+     "bias": 0.2,
+     "mae": 2.31,
+     "rmse": 2.94,
+     "risk in base.json": 2.76
+    },
+    "catches per game": {
+     "bias": [
+      0.26,
+      0.17,
+      0.36
+     ],
+     "rmse": [
+      1.2,
+      1.12,
+      1.28
+     ]
+    },
+    "one expert, drawn": {
+     "rmse": 3.02,
+     "times the consensus": 1.03
+    },
+    "dynasty list": {
+     "n": 571,
+     "bias": [
+      0.38,
+      0.13,
+      0.64
+     ],
+     "mae": [
+      2.5,
+      2.21,
+      2.79
+     ],
+     "rmse": [
+      3.11,
+      2.76,
+      3.45
+     ],
+     "times the season list": 1.07,
+     "with a correction for age, 2023 on": 1.01,
+     "bias by age": {
+      "under 24": [
+       1.5,
+       0.45,
+       2.55
+      ],
+      "24 to 28": [
+       0.37,
+       -0.1,
+       0.83
+      ],
+      "over 28": [
+       -0.51,
+       -1.44,
+       0.42
+      ]
+     }
+    },
+    "past the curve": {
+     "n": 561,
+     "bias": [
+      -1.37,
+      -1.61,
+      -1.13
+     ],
+     "mae": [
+      1.8,
+      1.62,
+      1.99
+     ],
+     "rmse": [
+      2.49,
+      2.25,
+      2.72
+     ],
+     "times": 0.91
+    }
+   },
+   "TE": {
+    "ranks": {
+     "n": 235,
+     "bias": [
+      0.08,
+      -0.31,
+      0.47
+     ],
+     "mae": [
+      1.81,
+      1.57,
+      2.06
+     ],
+     "rmse": [
+      2.22,
+      1.91,
+      2.54
+     ]
+    },
+    "everybody the same": [
+     2.43,
+     2.22,
+     2.64
+    ],
+    "bias by season": {
+     "2021": -0.02,
+     "2022": 0.71,
+     "2023": 0.06,
+     "2024": 0.2,
+     "2025": -0.43,
+     "2026": -0.02
+    },
+    "bias by rank": {
+     "1 to 12": [
+      0.05,
+      -0.31,
+      0.41
+     ],
+     "13 to 36": [
+      -0.02,
+      -0.66,
+      0.63
+     ],
+     "rest": [
+      0.84,
+      -0.25,
+      1.94
+     ]
+    },
+    "same players: ranks": [
+     1.81,
+     1.66,
+     1.97
+    ],
+    "same players: forecast": [
+     1.78,
+     1.59,
+     1.97
+    ],
+    "same players: forecast without ranks": [
+     1.84,
+     1.54,
+     2.15
+    ],
+    "same players: last season": [
+     2.01,
+     1.76,
+     2.26
+    ],
+    "2026, shipped curve": {
+     "n": 38,
+     "bias": -0.02,
+     "mae": 1.64,
+     "rmse": 2.0,
+     "risk in base.json": 2.18
+    },
+    "catches per game": {
+     "bias": [
+      0.01,
+      -0.16,
+      0.19
+     ],
+     "rmse": [
+      1.02,
+      0.85,
+      1.2
+     ]
+    },
+    "one expert, drawn": {
+     "rmse": 2.3,
+     "times the consensus": 1.03
+    },
+    "dynasty list": {
+     "n": 234,
+     "bias": [
+      -0.08,
+      -0.52,
+      0.37
+     ],
+     "mae": [
+      1.97,
+      1.7,
+      2.25
+     ],
+     "rmse": [
+      2.44,
+      2.09,
+      2.79
+     ],
+     "times the season list": 1.1,
+     "with a correction for age, 2023 on": 1.07,
+     "bias by age": {
+      "under 24": [
+       1.29,
+       0.02,
+       2.56
+      ],
+      "24 to 28": [
+       0.02,
+       -0.97,
+       1.01
+      ],
+      "over 28": [
+       -1.23,
+       -1.96,
+       -0.49
+      ]
+     }
+    },
+    "past the curve": {
+     "n": 367,
+     "bias": [
+      -0.63,
+      -0.82,
+      -0.45
+     ],
+     "mae": [
+      1.16,
+      1.04,
+      1.27
+     ],
+     "rmse": [
+      1.53,
+      1.36,
+      1.71
+     ],
+     "times": 0.7
+    }
+   }
+  },
+  "dynasty list, too high by age, for the adapter": {
+   "under 24": {
+    "points": 1.43,
+    "n": 239
+   },
+   "24 to 28": {
+    "points": -0.14,
+    "n": 448
+   },
+   "over 28": {
+    "points": -1.05,
+    "n": 219
+   }
+  },
+  "during the season": {
+   "after week 4": {
+    "QB": {
+     "fresh list, preseason curve": {
+      "n": 219,
+      "bias": [
+       1.12,
+       0.35,
+       1.89
+      ],
+      "mae": [
+       3.05,
+       2.62,
+       3.47
+      ],
+      "rmse": [
+       3.86,
+       3.33,
+       4.4
+      ]
+     },
+     "fresh list, its own curve": [
+      3.01,
+      2.63,
+      3.39
+     ],
+     "August list, same players": [
+      3.04,
+      2.49,
+      3.58
+     ],
+     "fresh list, same players": [
+      3.05,
+      2.62,
+      3.47
+     ],
+     "August list and points since": [
+      2.83,
+      2.4,
+      3.26
+     ],
+     "fresh list and all points": [
+      3.02,
+      2.62,
+      3.42
+     ],
+     "August dynasty list with age": [
+      3.23,
+      2.67,
+      3.79
+     ],
+     "August dynasty list with age and points since": [
+      2.86,
+      2.45,
+      3.28
+     ],
+     "2026 only: August, and points since, fresh": [
+      2.23,
+      2.07,
+      2.48
+     ]
+    },
+    "RB": {
+     "fresh list, preseason curve": {
+      "n": 451,
+      "bias": [
+       0.31,
+       -0.09,
+       0.71
+      ],
+      "mae": [
+       2.89,
+       2.77,
+       3.01
+      ],
+      "rmse": [
+       3.58,
+       3.36,
+       3.81
+      ]
+     },
+     "fresh list, its own curve": [
+      2.93,
+      2.78,
+      3.08
+     ],
+     "August list, same players": [
+      3.22,
+      2.98,
+      3.46
+     ],
+     "fresh list, same players": [
+      2.89,
+      2.77,
+      3.01
+     ],
+     "August list and points since": [
+      2.87,
+      2.61,
+      3.14
+     ],
+     "fresh list and all points": [
+      2.86,
+      2.59,
+      3.12
+     ],
+     "August dynasty list with age": [
+      3.24,
+      3.13,
+      3.34
+     ],
+     "August dynasty list with age and points since": [
+      2.86,
+      2.61,
+      3.11
+     ],
+     "2026 only: August, and points since, fresh": [
+      3.58,
+      3.18,
+      3.06
+     ]
+    },
+    "TE": {
+     "fresh list, preseason curve": {
+      "n": 235,
+      "bias": [
+       -0.23,
+       -0.64,
+       0.18
+      ],
+      "mae": [
+       1.88,
+       1.64,
+       2.12
+      ],
+      "rmse": [
+       2.36,
+       2.01,
+       2.71
+      ]
+     },
+     "fresh list, its own curve": [
+      1.85,
+      1.63,
+      2.07
+     ],
+     "August list, same players": [
+      1.96,
+      1.69,
+      2.23
+     ],
+     "fresh list, same players": [
+      1.88,
+      1.64,
+      2.12
+     ],
+     "August list and points since": [
+      1.86,
+      1.58,
+      2.13
+     ],
+     "fresh list and all points": [
+      1.92,
+      1.63,
+      2.22
+     ],
+     "August dynasty list with age": [
+      2.08,
+      1.77,
+      2.39
+     ],
+     "August dynasty list with age and points since": [
+      1.93,
+      1.61,
+      2.25
+     ],
+     "2026 only: August, and points since, fresh": [
+      1.86,
+      1.72,
+      1.83
+     ]
+    },
+    "WR": {
+     "fresh list, preseason curve": {
+      "n": 569,
+      "bias": [
+       0.59,
+       0.17,
+       1.01
+      ],
+      "mae": [
+       2.29,
+       2.19,
+       2.39
+      ],
+      "rmse": [
+       2.86,
+       2.71,
+       3.0
+      ]
+     },
+     "fresh list, its own curve": [
+      2.27,
+      2.17,
+      2.37
+     ],
+     "August list, same players": [
+      2.59,
+      2.38,
+      2.81
+     ],
+     "fresh list, same players": [
+      2.29,
+      2.19,
+      2.39
+     ],
+     "August list and points since": [
+      2.27,
+      2.14,
+      2.41
+     ],
+     "fresh list and all points": [
+      2.27,
+      2.15,
+      2.4
+     ],
+     "August dynasty list with age": [
+      2.67,
+      2.35,
+      3.0
+     ],
+     "August dynasty list with age and points since": [
+      2.27,
+      2.07,
+      2.47
+     ],
+     "2026 only: August, and points since, fresh": [
+      2.65,
+      2.38,
+      2.3
+     ]
+    }
+   },
+   "after week 8": {
+    "QB": {
+     "fresh list, preseason curve": {
+      "n": 199,
+      "bias": [
+       1.05,
+       0.2,
+       1.9
+      ],
+      "mae": [
+       3.34,
+       3.01,
+       3.66
+      ],
+      "rmse": [
+       4.17,
+       3.88,
+       4.45
+      ]
+     },
+     "fresh list, its own curve": [
+      3.16,
+      2.94,
+      3.37
+     ],
+     "August list, same players": [
+      3.45,
+      3.24,
+      3.66
+     ],
+     "fresh list, same players": [
+      3.34,
+      3.01,
+      3.66
+     ],
+     "August list and points since": [
+      3.24,
+      2.73,
+      3.75
+     ],
+     "fresh list and all points": [
+      3.32,
+      2.65,
+      3.98
+     ],
+     "August dynasty list with age": [
+      3.6,
+      3.21,
+      3.98
+     ],
+     "August dynasty list with age and points since": [
+      3.24,
+      2.92,
+      3.57
+     ],
+     "2026 only: August, and points since, fresh": [
+      3.29,
+      3.82,
+      3.48
+     ]
+    },
+    "RB": {
+     "fresh list, preseason curve": {
+      "n": 432,
+      "bias": [
+       0.31,
+       -0.17,
+       0.78
+      ],
+      "mae": [
+       2.93,
+       2.85,
+       3.01
+      ],
+      "rmse": [
+       3.67,
+       3.43,
+       3.92
+      ]
+     },
+     "fresh list, its own curve": [
+      2.93,
+      2.85,
+      3.0
+     ],
+     "August list, same players": [
+      3.4,
+      3.13,
+      3.68
+     ],
+     "fresh list, same players": [
+      2.94,
+      2.85,
+      3.02
+     ],
+     "August list and points since": [
+      2.82,
+      2.66,
+      2.99
+     ],
+     "fresh list and all points": [
+      2.84,
+      2.68,
+      3.0
+     ],
+     "August dynasty list with age": [
+      3.42,
+      3.28,
+      3.56
+     ],
+     "August dynasty list with age and points since": [
+      2.83,
+      2.7,
+      2.96
+     ],
+     "2026 only: August, and points since, fresh": [
+      3.66,
+      2.78,
+      3.01
+     ]
+    },
+    "TE": {
+     "fresh list, preseason curve": {
+      "n": 226,
+      "bias": [
+       -0.12,
+       -0.58,
+       0.34
+      ],
+      "mae": [
+       2.06,
+       1.75,
+       2.36
+      ],
+      "rmse": [
+       2.56,
+       2.1,
+       3.01
+      ]
+     },
+     "fresh list, its own curve": [
+      2.08,
+      1.8,
+      2.36
+     ],
+     "August list, same players": [
+      2.25,
+      1.89,
+      2.61
+     ],
+     "fresh list, same players": [
+      2.06,
+      1.75,
+      2.36
+     ],
+     "August list and points since": [
+      2.06,
+      1.84,
+      2.28
+     ],
+     "fresh list and all points": [
+      2.11,
+      1.91,
+      2.32
+     ],
+     "August dynasty list with age": [
+      2.35,
+      1.96,
+      2.73
+     ],
+     "August dynasty list with age and points since": [
+      2.12,
+      1.84,
+      2.4
+     ],
+     "2026 only: August, and points since, fresh": [
+      2.18,
+      2.05,
+      1.93
+     ]
+    },
+    "WR": {
+     "fresh list, preseason curve": {
+      "n": 548,
+      "bias": [
+       0.74,
+       0.27,
+       1.21
+      ],
+      "mae": [
+       2.61,
+       2.41,
+       2.81
+      ],
+      "rmse": [
+       3.25,
+       2.97,
+       3.52
+      ]
+     },
+     "fresh list, its own curve": [
+      2.56,
+      2.34,
+      2.78
+     ],
+     "August list, same players": [
+      2.88,
+      2.65,
+      3.12
+     ],
+     "fresh list, same players": [
+      2.61,
+      2.41,
+      2.81
+     ],
+     "August list and points since": [
+      2.52,
+      2.3,
+      2.75
+     ],
+     "fresh list and all points": [
+      2.58,
+      2.38,
+      2.78
+     ],
+     "August dynasty list with age": [
+      2.94,
+      2.69,
+      3.19
+     ],
+     "August dynasty list with age and points since": [
+      2.53,
+      2.29,
+      2.77
+     ],
+     "2026 only: August, and points since, fresh": [
+      2.73,
+      2.42,
+      2.54
+     ]
+    }
+   },
+   "after week 12": {
+    "QB": {
+     "fresh list, preseason curve": {
+      "n": 174,
+      "bias": [
+       1.01,
+       -0.1,
+       2.12
+      ],
+      "mae": [
+       3.66,
+       2.98,
+       4.33
+      ],
+      "rmse": [
+       4.64,
+       3.99,
+       5.28
+      ]
+     },
+     "fresh list, its own curve": [
+      3.77,
+      3.07,
+      4.47
+     ],
+     "August list, same players": [
+      4.11,
+      3.22,
+      4.99
+     ],
+     "fresh list, same players": [
+      3.66,
+      2.98,
+      4.33
+     ],
+     "August list and points since": [
+      3.78,
+      2.65,
+      4.92
+     ],
+     "fresh list and all points": [
+      3.74,
+      2.82,
+      4.66
+     ],
+     "August dynasty list with age": [
+      4.18,
+      3.4,
+      4.97
+     ],
+     "August dynasty list with age and points since": [
+      3.84,
+      2.81,
+      4.86
+     ],
+     "2026 only: August, and points since, fresh": [
+      5.44,
+      5.69,
+      4.85
+     ]
+    },
+    "RB": {
+     "fresh list, preseason curve": {
+      "n": 389,
+      "bias": [
+       0.25,
+       -0.16,
+       0.65
+      ],
+      "mae": [
+       3.12,
+       2.86,
+       3.37
+      ],
+      "rmse": [
+       3.87,
+       3.53,
+       4.21
+      ]
+     },
+     "fresh list, its own curve": [
+      3.11,
+      2.86,
+      3.36
+     ],
+     "August list, same players": [
+      3.6,
+      3.15,
+      4.05
+     ],
+     "fresh list, same players": [
+      3.12,
+      2.88,
+      3.36
+     ],
+     "August list and points since": [
+      3.0,
+      2.86,
+      3.14
+     ],
+     "fresh list and all points": [
+      3.02,
+      2.86,
+      3.19
+     ],
+     "August dynasty list with age": [
+      3.67,
+      3.32,
+      4.02
+     ],
+     "August dynasty list with age and points since": [
+      3.02,
+      2.88,
+      3.16
+     ],
+     "2026 only: August, and points since, fresh": [
+      3.91,
+      3.15,
+      3.5
+     ]
+    },
+    "TE": {
+     "fresh list, preseason curve": {
+      "n": 198,
+      "bias": [
+       -0.3,
+       -0.66,
+       0.07
+      ],
+      "mae": [
+       2.3,
+       1.97,
+       2.64
+      ],
+      "rmse": [
+       2.84,
+       2.52,
+       3.15
+      ]
+     },
+     "fresh list, its own curve": [
+      2.33,
+      2.0,
+      2.66
+     ],
+     "August list, same players": [
+      2.57,
+      2.33,
+      2.81
+     ],
+     "fresh list, same players": [
+      2.3,
+      1.97,
+      2.64
+     ],
+     "August list and points since": [
+      2.33,
+      2.08,
+      2.57
+     ],
+     "fresh list and all points": [
+      2.29,
+      2.03,
+      2.56
+     ],
+     "August dynasty list with age": [
+      2.64,
+      2.3,
+      2.98
+     ],
+     "August dynasty list with age and points since": [
+      2.35,
+      2.1,
+      2.6
+     ],
+     "2026 only: August, and points since, fresh": [
+      2.41,
+      2.18,
+      2.36
+     ]
+    },
+    "WR": {
+     "fresh list, preseason curve": {
+      "n": 515,
+      "bias": [
+       0.58,
+       -0.04,
+       1.19
+      ],
+      "mae": [
+       2.96,
+       2.7,
+       3.21
+      ],
+      "rmse": [
+       3.64,
+       3.25,
+       4.02
+      ]
+     },
+     "fresh list, its own curve": [
+      2.94,
+      2.65,
+      3.23
+     ],
+     "August list, same players": [
+      3.36,
+      2.91,
+      3.82
+     ],
+     "fresh list, same players": [
+      2.96,
+      2.7,
+      3.21
+     ],
+     "August list and points since": [
+      2.82,
+      2.4,
+      3.24
+     ],
+     "fresh list and all points": [
+      2.82,
+      2.45,
+      3.2
+     ],
+     "August dynasty list with age": [
+      3.4,
+      2.95,
+      3.85
+     ],
+     "August dynasty list with age and points since": [
+      2.82,
+      2.42,
+      3.22
+     ],
+     "2026 only: August, and points since, fresh": [
+      3.82,
+      3.44,
+      3.34
+     ]
+    }
+   }
+  }
+ },
+ "rules": {
+  "pass_att": {
+   "QB": 33.1
+  },
+  "pass_cmp": {
+   "QB": 22.01
+  },
+  "pass_yd": {
+   "QB": 249.74,
+   "TE": 1.51
+  },
+  "pass_td": {
+   "QB": 1.8
+  },
+  "pass_int": {
+   "QB": 0.65
+  },
+  "pass_fd": {
+   "QB": 12.12
+  },
+  "pass_sack": {
+   "QB": 2.11
+  },
+  "rush_att": {
+   "QB": 5.06,
+   "RB": 14.42,
+   "TE": 0.39,
+   "WR": 0.25
+  },
+  "rush_yd": {
+   "QB": 25.53,
+   "RB": 64.64,
+   "TE": 1.98,
+   "WR": 1.46
+  },
+  "rush_td": {
+   "QB": 0.29,
+   "RB": 0.52,
+   "TE": 0.03
+  },
+  "rush_fd": {
+   "QB": 1.95,
+   "RB": 3.32
+  },
+  "rec": {
+   "RB": 2.74,
+   "TE": 4.56,
+   "WR": 5.14
+  },
+  "rec_yd": {
+   "RB": 20.81,
+   "TE": 50.84,
+   "WR": 67.28
+  },
+  "rec_td": {
+   "RB": 0.13,
+   "TE": 0.38,
+   "WR": 0.45
+  },
+  "rec_fd": {
+   "RB": 0.93,
+   "TE": 2.61,
+   "WR": 3.19
+  },
+  "pass_inc": {
+   "QB": 11.09
+  },
+  "fum_lost": {
+   "QB": 0.17,
+   "RB": 0.08,
+   "TE": 0.02,
+   "WR": 0.03
+  },
+  "fum": {
+   "QB": 0.44,
+   "RB": 0.14,
+   "TE": 0.04,
+   "WR": 0.05
+  }
+ },
+ "pairs": {
+  "same position": {
+   "0 to 1": {
+    "pairs": 4207,
+    "ranks and forecast disagree": [
+     0.101,
+     0.089,
+     0.111
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.406,
+     0.395,
+     0.418
+    ],
+    "ranks right": [
+     0.574,
+     0.557,
+     0.591
+    ],
+    "forecast right": [
+     0.575,
+     0.548,
+     0.606
+    ],
+    "forecast without ranks right": [
+     0.535,
+     0.502,
+     0.572
+    ],
+    "dynasty list right": [
+     0.529,
+     0.493,
+     0.558
+    ],
+    "dynasty list with age right": [
+     0.545,
+     0.512,
+     0.578
+    ]
+   },
+   "1 to 2": {
+    "pairs": 3646,
+    "ranks and forecast disagree": [
+     0.003,
+     0.001,
+     0.006
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.246,
+     0.227,
+     0.265
+    ],
+    "ranks right": [
+     0.644,
+     0.616,
+     0.671
+    ],
+    "forecast right": [
+     0.646,
+     0.621,
+     0.672
+    ],
+    "forecast without ranks right": [
+     0.597,
+     0.571,
+     0.623
+    ],
+    "dynasty list right": [
+     0.608,
+     0.584,
+     0.628
+    ],
+    "dynasty list with age right": [
+     0.627,
+     0.586,
+     0.669
+    ]
+   },
+   "2 to 4": {
+    "pairs": 5576,
+    "ranks and forecast disagree": [
+     0.0,
+     0.0,
+     0.001
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.134,
+     0.119,
+     0.149
+    ],
+    "ranks right": [
+     0.729,
+     0.694,
+     0.764
+    ],
+    "forecast right": [
+     0.729,
+     0.692,
+     0.767
+    ],
+    "forecast without ranks right": [
+     0.694,
+     0.657,
+     0.723
+    ],
+    "dynasty list right": [
+     0.699,
+     0.661,
+     0.735
+    ],
+    "dynasty list with age right": [
+     0.718,
+     0.676,
+     0.76
+    ]
+   },
+   "over 4": {
+    "pairs": 5149,
+    "ranks and forecast disagree": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.029,
+     0.02,
+     0.037
+    ],
+    "ranks right": [
+     0.872,
+     0.85,
+     0.895
+    ],
+    "forecast right": [
+     0.872,
+     0.85,
+     0.894
+    ],
+    "forecast without ranks right": [
+     0.86,
+     0.842,
+     0.883
+    ],
+    "dynasty list right": [
+     0.871,
+     0.849,
+     0.895
+    ],
+    "dynasty list with age right": [
+     0.872,
+     0.852,
+     0.895
+    ]
+   }
+  },
+  "RB, WR or TE against each other": {
+   "0 to 1": {
+    "pairs": 5924,
+    "ranks and forecast disagree": [
+     0.264,
+     0.242,
+     0.289
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.427,
+     0.417,
+     0.439
+    ],
+    "ranks right": [
+     0.546,
+     0.537,
+     0.555
+    ],
+    "forecast right": [
+     0.57,
+     0.544,
+     0.595
+    ],
+    "forecast without ranks right": [
+     0.54,
+     0.525,
+     0.556
+    ],
+    "dynasty list right": [
+     0.553,
+     0.534,
+     0.563
+    ],
+    "dynasty list with age right": [
+     0.559,
+     0.553,
+     0.563
+    ]
+   },
+   "1 to 2": {
+    "pairs": 5373,
+    "ranks and forecast disagree": [
+     0.023,
+     0.013,
+     0.033
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.274,
+     0.257,
+     0.291
+    ],
+    "ranks right": [
+     0.627,
+     0.608,
+     0.648
+    ],
+    "forecast right": [
+     0.63,
+     0.614,
+     0.647
+    ],
+    "forecast without ranks right": [
+     0.59,
+     0.579,
+     0.602
+    ],
+    "dynasty list right": [
+     0.594,
+     0.575,
+     0.615
+    ],
+    "dynasty list with age right": [
+     0.611,
+     0.6,
+     0.623
+    ]
+   },
+   "2 to 4": {
+    "pairs": 8116,
+    "ranks and forecast disagree": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.138,
+     0.129,
+     0.146
+    ],
+    "ranks right": [
+     0.722,
+     0.695,
+     0.748
+    ],
+    "forecast right": [
+     0.722,
+     0.696,
+     0.748
+    ],
+    "forecast without ranks right": [
+     0.685,
+     0.664,
+     0.704
+    ],
+    "dynasty list right": [
+     0.707,
+     0.685,
+     0.729
+    ],
+    "dynasty list with age right": [
+     0.716,
+     0.694,
+     0.737
+    ]
+   },
+   "over 4": {
+    "pairs": 9020,
+    "ranks and forecast disagree": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.031,
+     0.024,
+     0.038
+    ],
+    "ranks right": [
+     0.896,
+     0.88,
+     0.913
+    ],
+    "forecast right": [
+     0.896,
+     0.88,
+     0.913
+    ],
+    "forecast without ranks right": [
+     0.881,
+     0.866,
+     0.897
+    ],
+    "dynasty list right": [
+     0.892,
+     0.873,
+     0.909
+    ],
+    "dynasty list with age right": [
+     0.895,
+     0.878,
+     0.91
+    ]
+   }
+  },
+  "QB against another position": {
+   "0 to 1": {
+    "pairs": 451,
+    "ranks and forecast disagree": [
+     0.275,
+     0.232,
+     0.323
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.367,
+     0.311,
+     0.421
+    ],
+    "ranks right": [
+     0.506,
+     0.467,
+     0.549
+    ],
+    "forecast right": [
+     0.541,
+     0.456,
+     0.62
+    ],
+    "forecast without ranks right": [
+     0.529,
+     0.498,
+     0.564
+    ],
+    "dynasty list right": [
+     0.517,
+     0.451,
+     0.576
+    ],
+    "dynasty list with age right": [
+     0.514,
+     0.447,
+     0.582
+    ]
+   },
+   "1 to 2": {
+    "pairs": 459,
+    "ranks and forecast disagree": [
+     0.057,
+     0.047,
+     0.069
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.244,
+     0.204,
+     0.28
+    ],
+    "ranks right": [
+     0.619,
+     0.587,
+     0.653
+    ],
+    "forecast right": [
+     0.623,
+     0.577,
+     0.66
+    ],
+    "forecast without ranks right": [
+     0.621,
+     0.578,
+     0.668
+    ],
+    "dynasty list right": [
+     0.612,
+     0.559,
+     0.667
+    ],
+    "dynasty list with age right": [
+     0.612,
+     0.561,
+     0.671
+    ]
+   },
+   "2 to 4": {
+    "pairs": 1213,
+    "ranks and forecast disagree": [
+     0.009,
+     0.005,
+     0.014
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.11,
+     0.066,
+     0.169
+    ],
+    "ranks right": [
+     0.739,
+     0.706,
+     0.77
+    ],
+    "forecast right": [
+     0.74,
+     0.701,
+     0.776
+    ],
+    "forecast without ranks right": [
+     0.685,
+     0.636,
+     0.729
+    ],
+    "dynasty list right": [
+     0.701,
+     0.666,
+     0.734
+    ],
+    "dynasty list with age right": [
+     0.714,
+     0.687,
+     0.737
+    ]
+   },
+   "over 4": {
+    "pairs": 15110,
+    "ranks and forecast disagree": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.006,
+     0.002,
+     0.012
+    ],
+    "ranks right": [
+     0.951,
+     0.94,
+     0.962
+    ],
+    "forecast right": [
+     0.951,
+     0.94,
+     0.962
+    ],
+    "forecast without ranks right": [
+     0.947,
+     0.935,
+     0.96
+    ],
+    "dynasty list right": [
+     0.949,
+     0.939,
+     0.961
+    ],
+    "dynasty list with age right": [
+     0.95,
+     0.939,
+     0.961
+    ]
+   }
+  }
+ },
+ "trades": {
+  "Superflex": {
+   "trades": 36000,
+   "less than 0.5 points either way (nothing changes)": [
+    0.128,
+    0.125,
+    0.13
+   ],
+   "0.5 to 1": {
+    "n": 2994,
+    "ranks and forecast disagree": [
+     0.16,
+     0.134,
+     0.19
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.411,
+     0.382,
+     0.444
+    ],
+    "forecast is under half of it": [
+     0.28,
+     0.25,
+     0.319
+    ],
+    "ranks right": [
+     0.532,
+     0.511,
+     0.558
+    ],
+    "forecast right": [
+     0.537,
+     0.502,
+     0.581
+    ],
+    "forecast without ranks right": [
+     0.5,
+     0.476,
+     0.524
+    ],
+    "dynasty list right": [
+     0.493,
+     0.46,
+     0.526
+    ],
+    "dynasty list with age right": [
+     0.518,
+     0.483,
+     0.555
+    ]
+   },
+   "1 to 2": {
+    "n": 5567,
+    "ranks and forecast disagree": [
+     0.056,
+     0.041,
+     0.072
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.304,
+     0.285,
+     0.322
+    ],
+    "forecast is under half of it": [
+     0.175,
+     0.145,
+     0.21
+    ],
+    "ranks right": [
+     0.578,
+     0.565,
+     0.587
+    ],
+    "forecast right": [
+     0.576,
+     0.565,
+     0.588
+    ],
+    "forecast without ranks right": [
+     0.544,
+     0.532,
+     0.558
+    ],
+    "dynasty list right": [
+     0.537,
+     0.528,
+     0.55
+    ],
+    "dynasty list with age right": [
+     0.548,
+     0.528,
+     0.57
+    ]
+   },
+   "2 to 4": {
+    "n": 8824,
+    "ranks and forecast disagree": [
+     0.009,
+     0.004,
+     0.015
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.184,
+     0.165,
+     0.199
+    ],
+    "forecast is under half of it": [
+     0.077,
+     0.051,
+     0.108
+    ],
+    "ranks right": [
+     0.686,
+     0.667,
+     0.706
+    ],
+    "forecast right": [
+     0.683,
+     0.665,
+     0.701
+    ],
+    "forecast without ranks right": [
+     0.64,
+     0.632,
+     0.65
+    ],
+    "dynasty list right": [
+     0.64,
+     0.627,
+     0.655
+    ],
+    "dynasty list with age right": [
+     0.655,
+     0.639,
+     0.673
+    ]
+   },
+   "over 4": {
+    "n": 14022,
+    "ranks and forecast disagree": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.034,
+     0.024,
+     0.046
+    ],
+    "forecast is under half of it": [
+     0.011,
+     0.003,
+     0.02
+    ],
+    "ranks right": [
+     0.858,
+     0.843,
+     0.873
+    ],
+    "forecast right": [
+     0.858,
+     0.844,
+     0.873
+    ],
+    "forecast without ranks right": [
+     0.844,
+     0.828,
+     0.86
+    ],
+    "dynasty list right": [
+     0.85,
+     0.837,
+     0.863
+    ],
+    "dynasty list with age right": [
+     0.853,
+     0.841,
+     0.865
+    ]
+   },
+   "strength of the twelve teams, predicted against real": {
+    "correlation, ranks": [
+     0.39,
+     0.32,
+     0.46
+    ],
+    "correlation, forecast": [
+     0.39,
+     0.3,
+     0.49
+    ],
+    "correlation, dynasty list with age": [
+     0.35,
+     0.27,
+     0.42
+    ],
+    "points between teams, predicted (sd)": [
+     4.37,
+     4.02,
+     4.72
+    ],
+    "points the prediction misses (sd)": [
+     7.57,
+     6.79,
+     8.36
+    ]
+   },
+   "share of a predicted point that arrives: ranks": [
+    0.85,
+    0.79,
+    0.9
+   ],
+   "share of a predicted point that arrives: forecast": [
+    0.84,
+    0.8,
+    0.88
+   ],
+   "share of a predicted point that arrives: forecast without ranks": [
+    0.83,
+    0.8,
+    0.86
+   ],
+   "share of a predicted point that arrives: dynasty list": [
+    0.77,
+    0.7,
+    0.83
+   ],
+   "share of a predicted point that arrives: dynasty list with age": [
+    0.8,
+    0.72,
+    0.87
+   ],
+   "by shape, ranks right": {
+    "1 for 1": [
+     0.695,
+     0.676,
+     0.715
+    ],
+    "2 for 1": [
+     0.752,
+     0.738,
+     0.763
+    ],
+    "2 for 2": [
+     0.736,
+     0.716,
+     0.756
+    ]
+   },
+   "between positions, ranks right": {
+    "False": [
+     0.699,
+     0.677,
+     0.722
+    ],
+    "True": [
+     0.733,
+     0.716,
+     0.749
+    ]
+   }
+  },
+  "1QB": {
+   "trades": 36000,
+   "less than 0.5 points either way (nothing changes)": [
+    0.166,
+    0.159,
+    0.173
+   ],
+   "0.5 to 1": {
+    "n": 3080,
+    "ranks and forecast disagree": [
+     0.136,
+     0.125,
+     0.153
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.408,
+     0.386,
+     0.433
+    ],
+    "forecast is under half of it": [
+     0.258,
+     0.233,
+     0.292
+    ],
+    "ranks right": [
+     0.524,
+     0.508,
+     0.544
+    ],
+    "forecast right": [
+     0.533,
+     0.513,
+     0.558
+    ],
+    "forecast without ranks right": [
+     0.49,
+     0.461,
+     0.519
+    ],
+    "dynasty list right": [
+     0.495,
+     0.473,
+     0.515
+    ],
+    "dynasty list with age right": [
+     0.52,
+     0.498,
+     0.536
+    ]
+   },
+   "1 to 2": {
+    "n": 5861,
+    "ranks and forecast disagree": [
+     0.042,
+     0.032,
+     0.056
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.306,
+     0.286,
+     0.327
+    ],
+    "forecast is under half of it": [
+     0.167,
+     0.141,
+     0.2
+    ],
+    "ranks right": [
+     0.572,
+     0.555,
+     0.591
+    ],
+    "forecast right": [
+     0.574,
+     0.559,
+     0.589
+    ],
+    "forecast without ranks right": [
+     0.538,
+     0.518,
+     0.555
+    ],
+    "dynasty list right": [
+     0.529,
+     0.51,
+     0.548
+    ],
+    "dynasty list with age right": [
+     0.548,
+     0.529,
+     0.573
+    ]
+   },
+   "2 to 4": {
+    "n": 8943,
+    "ranks and forecast disagree": [
+     0.006,
+     0.003,
+     0.009
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.177,
+     0.166,
+     0.186
+    ],
+    "forecast is under half of it": [
+     0.064,
+     0.043,
+     0.09
+    ],
+    "ranks right": [
+     0.683,
+     0.662,
+     0.705
+    ],
+    "forecast right": [
+     0.682,
+     0.66,
+     0.704
+    ],
+    "forecast without ranks right": [
+     0.646,
+     0.634,
+     0.657
+    ],
+    "dynasty list right": [
+     0.647,
+     0.622,
+     0.672
+    ],
+    "dynasty list with age right": [
+     0.662,
+     0.642,
+     0.683
+    ]
+   },
+   "over 4": {
+    "n": 12130,
+    "ranks and forecast disagree": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ranks and a forecast without ranks disagree": [
+     0.041,
+     0.032,
+     0.052
+    ],
+    "forecast is under half of it": [
+     0.009,
+     0.003,
+     0.014
+    ],
+    "ranks right": [
+     0.864,
+     0.846,
+     0.881
+    ],
+    "forecast right": [
+     0.864,
+     0.845,
+     0.882
+    ],
+    "forecast without ranks right": [
+     0.847,
+     0.829,
+     0.863
+    ],
+    "dynasty list right": [
+     0.855,
+     0.835,
+     0.872
+    ],
+    "dynasty list with age right": [
+     0.858,
+     0.843,
+     0.873
+    ]
+   },
+   "strength of the twelve teams, predicted against real": {
+    "correlation, ranks": [
+     0.43,
+     0.29,
+     0.57
+    ],
+    "correlation, forecast": [
+     0.45,
+     0.29,
+     0.61
+    ],
+    "correlation, dynasty list with age": [
+     0.38,
+     0.22,
+     0.54
+    ],
+    "points between teams, predicted (sd)": [
+     4.45,
+     3.23,
+     5.67
+    ],
+    "points the prediction misses (sd)": [
+     7.13,
+     6.16,
+     8.1
+    ]
+   },
+   "share of a predicted point that arrives: ranks": [
+    0.88,
+    0.81,
+    0.94
+   ],
+   "share of a predicted point that arrives: forecast": [
+    0.86,
+    0.81,
+    0.92
+   ],
+   "share of a predicted point that arrives: forecast without ranks": [
+    0.86,
+    0.81,
+    0.9
+   ],
+   "share of a predicted point that arrives: dynasty list": [
+    0.81,
+    0.75,
+    0.87
+   ],
+   "share of a predicted point that arrives: dynasty list with age": [
+    0.84,
+    0.76,
+    0.92
+   ],
+   "by shape, ranks right": {
+    "1 for 1": [
+     0.674,
+     0.653,
+     0.696
+    ],
+    "2 for 1": [
+     0.752,
+     0.735,
+     0.769
+    ],
+    "2 for 2": [
+     0.722,
+     0.703,
+     0.739
+    ]
+   },
+   "between positions, ranks right": {
+    "False": [
+     0.685,
+     0.652,
+     0.712
+    ],
+    "True": [
+     0.723,
+     0.706,
+     0.741
+    ]
+   }
+  }
+ },
+ "weekly": {
+  "weeks": 94,
+  "RB, WR or TE": {
+   "0 to 1": {
+    "pairs": 61966,
+    "order changes against the experts": [
+     0.328,
+     0.318,
+     0.341
+    ],
+    "ranks right": [
+     0.523,
+     0.52,
+     0.526
+    ],
+    "experts right": [
+     0.546,
+     0.54,
+     0.552
+    ],
+    "where they differ, ranks right": [
+     0.466,
+     0.455,
+     0.476
+    ]
+   },
+   "1 to 2": {
+    "pairs": 57076,
+    "order changes against the experts": [
+     0.109,
+     0.093,
+     0.126
+    ],
+    "ranks right": [
+     0.571,
+     0.564,
+     0.577
+    ],
+    "experts right": [
+     0.574,
+     0.568,
+     0.578
+    ],
+    "where they differ, ranks right": [
+     0.488,
+     0.455,
+     0.523
+    ]
+   },
+   "2 to 4": {
+    "pairs": 90481,
+    "order changes against the experts": [
+     0.013,
+     0.01,
+     0.016
+    ],
+    "ranks right": [
+     0.628,
+     0.622,
+     0.634
+    ],
+    "experts right": [
+     0.629,
+     0.624,
+     0.633
+    ],
+    "where they differ, ranks right": [
+     0.469,
+     0.417,
+     0.509
+    ]
+   },
+   "over 4": {
+    "pairs": 129522,
+    "order changes against the experts": [
+     0.001,
+     0.0,
+     0.002
+    ],
+    "ranks right": [
+     0.737,
+     0.723,
+     0.753
+    ],
+    "experts right": [
+     0.737,
+     0.723,
+     0.754
+    ],
+    "where they differ, ranks right": [
+     0.495,
+     0.387,
+     0.547
+    ]
+   }
+  },
+  "QB against another position": {
+   "0 to 1": {
+    "pairs": 19270,
+    "order changes against the experts": [
+     0.358,
+     0.325,
+     0.407
+    ],
+    "ranks right": [
+     0.513,
+     0.506,
+     0.519
+    ],
+    "experts right": [
+     0.55,
+     0.54,
+     0.563
+    ],
+    "where they differ, ranks right": [
+     0.449,
+     0.436,
+     0.459
+    ]
+   },
+   "1 to 2": {
+    "pairs": 18733,
+    "order changes against the experts": [
+     0.17,
+     0.153,
+     0.188
+    ],
+    "ranks right": [
+     0.549,
+     0.533,
+     0.559
+    ],
+    "experts right": [
+     0.563,
+     0.552,
+     0.573
+    ],
+    "where they differ, ranks right": [
+     0.459,
+     0.438,
+     0.483
+    ]
+   },
+   "2 to 4": {
+    "pairs": 41189,
+    "order changes against the experts": [
+     0.053,
+     0.042,
+     0.064
+    ],
+    "ranks right": [
+     0.606,
+     0.584,
+     0.625
+    ],
+    "experts right": [
+     0.613,
+     0.591,
+     0.631
+    ],
+    "where they differ, ranks right": [
+     0.441,
+     0.419,
+     0.464
+    ]
+   },
+   "over 4": {
+    "pairs": 164327,
+    "order changes against the experts": [
+     0.004,
+     0.002,
+     0.005
+    ],
+    "ranks right": [
+     0.775,
+     0.764,
+     0.785
+    ],
+    "experts right": [
+     0.775,
+     0.765,
+     0.786
+    ],
+    "where they differ, ranks right": [
+     0.482,
+     0.409,
+     0.554
+    ]
+   }
+  }
+ }
+}

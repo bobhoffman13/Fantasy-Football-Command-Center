@@ -1,0 +1,831 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "test_seasons": "2022-2026, claims after weeks 1-13 (2026: 1-11)",
+  "available": "rostered in under 40% of public leagues on the Sunday before",
+  "intervals": "95% t interval over 5 seasons",
+  "note": "public redraft-style leagues; in deep dynasty leagues most of these players are already rostered"
+ },
+ "expert_file_hours_after_the_last_game": {
+  "earliest": 30.7258,
+  "median": 36.4031,
+  "latest": 38.0722
+ },
+ "starter_line_points_per_game": {
+  "QB": 15.444,
+  "RB": 8.893,
+  "WR": 7.814,
+  "TE": 7.411
+ },
+ "free_agents_per_week": 303.2295,
+ "useful_per_week": 19.5902,
+ "useful_share_of_free_agents": 0.0646,
+ "precision": {
+  "top 3": {
+   "last points": {
+    "right": {
+     "mean": 0.2988,
+     "lo": 0.2283,
+     "hi": 0.3694,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 7.8746,
+    "found_share_of_all_useful": 0.046,
+    "n": 183
+   },
+   "last usage": {
+    "right": {
+     "mean": 0.3747,
+     "lo": 0.2445,
+     "hi": 0.505,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 9.6066,
+    "found_share_of_all_useful": 0.0577,
+    "n": 183
+   },
+   "signals, logistic": {
+    "right": {
+     "mean": 0.4658,
+     "lo": 0.353,
+     "hi": 0.5786,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 10.8231,
+    "found_share_of_all_useful": 0.072,
+    "n": 183
+   },
+   "signals, boosting": {
+    "right": {
+     "mean": 0.4378,
+     "lo": 0.3152,
+     "hi": 0.5604,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 10.8097,
+    "found_share_of_all_useful": 0.0669,
+    "n": 183
+   },
+   "experts on Wednesday": {
+    "right": {
+     "mean": 0.4629,
+     "lo": 0.258,
+     "hi": 0.6678,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 10.6411,
+    "found_share_of_all_useful": 0.072,
+    "n": 183
+   },
+   "experts + signals": {
+    "right": {
+     "mean": 0.4927,
+     "lo": 0.3613,
+     "hi": 0.6242,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 11.5493,
+    "found_share_of_all_useful": 0.0762,
+    "n": 183
+   }
+  },
+  "top 10": {
+   "last points": {
+    "right": {
+     "mean": 0.264,
+     "lo": 0.2103,
+     "hi": 0.3178,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 7.0934,
+    "found_share_of_all_useful": 0.1347,
+    "n": 610
+   },
+   "last usage": {
+    "right": {
+     "mean": 0.3018,
+     "lo": 0.2376,
+     "hi": 0.366,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 7.7799,
+    "found_share_of_all_useful": 0.1548,
+    "n": 610
+   },
+   "signals, logistic": {
+    "right": {
+     "mean": 0.3569,
+     "lo": 0.281,
+     "hi": 0.4328,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 9.3411,
+    "found_share_of_all_useful": 0.1833,
+    "n": 610
+   },
+   "signals, boosting": {
+    "right": {
+     "mean": 0.3428,
+     "lo": 0.2859,
+     "hi": 0.3998,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 9.1583,
+    "found_share_of_all_useful": 0.1757,
+    "n": 610
+   },
+   "experts on Wednesday": {
+    "right": {
+     "mean": 0.3732,
+     "lo": 0.3162,
+     "hi": 0.4302,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 9.327,
+    "found_share_of_all_useful": 0.1916,
+    "n": 610
+   },
+   "experts + signals": {
+    "right": {
+     "mean": 0.357,
+     "lo": 0.2816,
+     "hi": 0.4325,
+     "seasons": 5,
+     "positive_seasons": 5
+    },
+    "points_per_game_next_4_weeks": 9.3953,
+    "found_share_of_all_useful": 0.1833,
+    "n": 610
+   }
+  }
+ },
+ "gain_vs_experts": {
+  "top 3": {
+   "last points": {
+    "right": {
+     "mean": -0.1641,
+     "lo": -0.3466,
+     "hi": 0.0184,
+     "seasons": 5,
+     "positive_seasons": 0
+    },
+    "points": {
+     "mean": -2.6935,
+     "lo": -4.6955,
+     "hi": -0.6915,
+     "seasons": 5,
+     "positive_seasons": 0
+    }
+   },
+   "last usage": {
+    "right": {
+     "mean": -0.0882,
+     "lo": -0.3227,
+     "hi": 0.1462,
+     "seasons": 5,
+     "positive_seasons": 3
+    },
+    "points": {
+     "mean": -0.9624,
+     "lo": -3.8057,
+     "hi": 1.8809,
+     "seasons": 5,
+     "positive_seasons": 2
+    }
+   },
+   "signals, logistic": {
+    "right": {
+     "mean": 0.0029,
+     "lo": -0.1532,
+     "hi": 0.159,
+     "seasons": 5,
+     "positive_seasons": 3
+    },
+    "points": {
+     "mean": 0.2155,
+     "lo": -1.5239,
+     "hi": 1.9549,
+     "seasons": 5,
+     "positive_seasons": 4
+    }
+   },
+   "signals, boosting": {
+    "right": {
+     "mean": -0.0251,
+     "lo": -0.2441,
+     "hi": 0.1939,
+     "seasons": 5,
+     "positive_seasons": 2
+    },
+    "points": {
+     "mean": 0.2924,
+     "lo": -3.5933,
+     "hi": 4.1781,
+     "seasons": 5,
+     "positive_seasons": 3
+    }
+   },
+   "experts + signals": {
+    "right": {
+     "mean": 0.0298,
+     "lo": -0.0964,
+     "hi": 0.156,
+     "seasons": 5,
+     "positive_seasons": 3
+    },
+    "points": {
+     "mean": 0.9556,
+     "lo": -1.0513,
+     "hi": 2.9624,
+     "seasons": 5,
+     "positive_seasons": 4
+    }
+   }
+  },
+  "top 10": {
+   "last points": {
+    "right": {
+     "mean": -0.1092,
+     "lo": -0.1746,
+     "hi": -0.0438,
+     "seasons": 5,
+     "positive_seasons": 0
+    },
+    "points": {
+     "mean": -2.2093,
+     "lo": -3.0071,
+     "hi": -1.4115,
+     "seasons": 5,
+     "positive_seasons": 0
+    }
+   },
+   "last usage": {
+    "right": {
+     "mean": -0.0714,
+     "lo": -0.1137,
+     "hi": -0.0292,
+     "seasons": 5,
+     "positive_seasons": 0
+    },
+    "points": {
+     "mean": -1.526,
+     "lo": -2.3227,
+     "hi": -0.7292,
+     "seasons": 5,
+     "positive_seasons": 0
+    }
+   },
+   "signals, logistic": {
+    "right": {
+     "mean": -0.0163,
+     "lo": -0.0473,
+     "hi": 0.0147,
+     "seasons": 5,
+     "positive_seasons": 2
+    },
+    "points": {
+     "mean": 0.049,
+     "lo": -0.9763,
+     "hi": 1.0744,
+     "seasons": 5,
+     "positive_seasons": 2
+    }
+   },
+   "signals, boosting": {
+    "right": {
+     "mean": -0.0304,
+     "lo": -0.0597,
+     "hi": -0.0011,
+     "seasons": 5,
+     "positive_seasons": 0
+    },
+    "points": {
+     "mean": -0.1339,
+     "lo": -1.0028,
+     "hi": 0.7349,
+     "seasons": 5,
+     "positive_seasons": 3
+    }
+   },
+   "experts + signals": {
+    "right": {
+     "mean": -0.0162,
+     "lo": -0.0497,
+     "hi": 0.0173,
+     "seasons": 5,
+     "positive_seasons": 1
+    },
+    "points": {
+     "mean": 0.0943,
+     "lo": -0.774,
+     "hi": 0.9627,
+     "seasons": 5,
+     "positive_seasons": 2
+    }
+   }
+  }
+ },
+ "deep_leagues_rostered_under_10_percent": {
+  "useful_per_week": 9.5574,
+  "precision": {
+   "top 3": {
+    "last points": {
+     "right": {
+      "mean": 0.1919,
+      "lo": 0.1307,
+      "hi": 0.2531,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 5.9957,
+     "found_share_of_all_useful": 0.06,
+     "n": 183
+    },
+    "last usage": {
+     "right": {
+      "mean": 0.2227,
+      "lo": 0.1814,
+      "hi": 0.2639,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 6.6575,
+     "found_share_of_all_useful": 0.0703,
+     "n": 183
+    },
+    "signals, logistic": {
+     "right": {
+      "mean": 0.2539,
+      "lo": 0.128,
+      "hi": 0.3798,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 7.88,
+     "found_share_of_all_useful": 0.0789,
+     "n": 183
+    },
+    "signals, boosting": {
+     "right": {
+      "mean": 0.2633,
+      "lo": 0.1624,
+      "hi": 0.3642,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 8.0584,
+     "found_share_of_all_useful": 0.0823,
+     "n": 183
+    },
+    "experts on Wednesday": {
+     "right": {
+      "mean": 0.2901,
+      "lo": 0.2458,
+      "hi": 0.3344,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 8.2472,
+     "found_share_of_all_useful": 0.0909,
+     "n": 183
+    },
+    "experts + signals": {
+     "right": {
+      "mean": 0.2868,
+      "lo": 0.1998,
+      "hi": 0.3739,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 8.302,
+     "found_share_of_all_useful": 0.0892,
+     "n": 183
+    }
+   },
+   "top 10": {
+    "last points": {
+     "right": {
+      "mean": 0.1767,
+      "lo": 0.1461,
+      "hi": 0.2073,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 5.3088,
+     "found_share_of_all_useful": 0.1852,
+     "n": 610
+    },
+    "last usage": {
+     "right": {
+      "mean": 0.2035,
+      "lo": 0.1751,
+      "hi": 0.232,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 5.8161,
+     "found_share_of_all_useful": 0.2127,
+     "n": 610
+    },
+    "signals, logistic": {
+     "right": {
+      "mean": 0.2484,
+      "lo": 0.2045,
+      "hi": 0.2923,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 7.088,
+     "found_share_of_all_useful": 0.259,
+     "n": 610
+    },
+    "signals, boosting": {
+     "right": {
+      "mean": 0.2143,
+      "lo": 0.1516,
+      "hi": 0.2771,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 6.7153,
+     "found_share_of_all_useful": 0.2247,
+     "n": 610
+    },
+    "experts on Wednesday": {
+     "right": {
+      "mean": 0.2353,
+      "lo": 0.1902,
+      "hi": 0.2804,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 6.8475,
+     "found_share_of_all_useful": 0.247,
+     "n": 610
+    },
+    "experts + signals": {
+     "right": {
+      "mean": 0.237,
+      "lo": 0.1898,
+      "hi": 0.2841,
+      "seasons": 5,
+      "positive_seasons": 5
+     },
+     "points_per_game_next_4_weeks": 7.0134,
+     "found_share_of_all_useful": 0.247,
+     "n": 610
+    }
+   }
+  },
+  "gain_vs_experts": {
+   "top 3": {
+    "last points": {
+     "right": {
+      "mean": -0.0982,
+      "lo": -0.1348,
+      "hi": -0.0615,
+      "seasons": 5,
+      "positive_seasons": 0
+     },
+     "points": {
+      "mean": -2.2388,
+      "lo": -3.396,
+      "hi": -1.0817,
+      "seasons": 5,
+      "positive_seasons": 0
+     }
+    },
+    "last usage": {
+     "right": {
+      "mean": -0.0674,
+      "lo": -0.1227,
+      "hi": -0.0121,
+      "seasons": 5,
+      "positive_seasons": 0
+     },
+     "points": {
+      "mean": -1.6015,
+      "lo": -2.7644,
+      "hi": -0.4387,
+      "seasons": 5,
+      "positive_seasons": 0
+     }
+    },
+    "signals, logistic": {
+     "right": {
+      "mean": -0.0362,
+      "lo": -0.1381,
+      "hi": 0.0657,
+      "seasons": 5,
+      "positive_seasons": 1
+     },
+     "points": {
+      "mean": -0.2792,
+      "lo": -2.6849,
+      "hi": 2.1265,
+      "seasons": 5,
+      "positive_seasons": 2
+     }
+    },
+    "signals, boosting": {
+     "right": {
+      "mean": -0.0268,
+      "lo": -0.1161,
+      "hi": 0.0625,
+      "seasons": 5,
+      "positive_seasons": 2
+     },
+     "points": {
+      "mean": -0.1707,
+      "lo": -1.438,
+      "hi": 1.0965,
+      "seasons": 5,
+      "positive_seasons": 2
+     }
+    },
+    "experts + signals": {
+     "right": {
+      "mean": -0.0033,
+      "lo": -0.0603,
+      "hi": 0.0538,
+      "seasons": 5,
+      "positive_seasons": 2
+     },
+     "points": {
+      "mean": 0.1299,
+      "lo": -1.708,
+      "hi": 1.9678,
+      "seasons": 5,
+      "positive_seasons": 3
+     }
+    }
+   },
+   "top 10": {
+    "last points": {
+     "right": {
+      "mean": -0.0586,
+      "lo": -0.0853,
+      "hi": -0.032,
+      "seasons": 5,
+      "positive_seasons": 0
+     },
+     "points": {
+      "mean": -1.5412,
+      "lo": -2.2076,
+      "hi": -0.8748,
+      "seasons": 5,
+      "positive_seasons": 0
+     }
+    },
+    "last usage": {
+     "right": {
+      "mean": -0.0318,
+      "lo": -0.0714,
+      "hi": 0.0079,
+      "seasons": 5,
+      "positive_seasons": 1
+     },
+     "points": {
+      "mean": -1.0212,
+      "lo": -1.5273,
+      "hi": -0.5151,
+      "seasons": 5,
+      "positive_seasons": 0
+     }
+    },
+    "signals, logistic": {
+     "right": {
+      "mean": 0.0131,
+      "lo": -0.0287,
+      "hi": 0.055,
+      "seasons": 5,
+      "positive_seasons": 4
+     },
+     "points": {
+      "mean": 0.2637,
+      "lo": -0.3619,
+      "hi": 0.8892,
+      "seasons": 5,
+      "positive_seasons": 4
+     }
+    },
+    "signals, boosting": {
+     "right": {
+      "mean": -0.021,
+      "lo": -0.0728,
+      "hi": 0.0309,
+      "seasons": 5,
+      "positive_seasons": 2
+     },
+     "points": {
+      "mean": -0.1305,
+      "lo": -0.3829,
+      "hi": 0.1219,
+      "seasons": 5,
+      "positive_seasons": 2
+     }
+    },
+    "experts + signals": {
+     "right": {
+      "mean": 0.0017,
+      "lo": -0.0426,
+      "hi": 0.046,
+      "seasons": 5,
+      "positive_seasons": 4
+     },
+     "points": {
+      "mean": 0.1905,
+      "lo": -0.4353,
+      "hi": 0.8163,
+      "seasons": 5,
+      "positive_seasons": 3
+     }
+    }
+   }
+  }
+ },
+ "signals": {
+  "any free agent": {
+   "fires_per_week": 303.2295,
+   "useful": {
+    "mean": 0.0644,
+    "lo": 0.0518,
+    "hi": 0.0771,
+    "seasons": 5,
+    "positive_seasons": 5
+   },
+   "points_per_game_next_4_weeks": 2.6517,
+   "n": 18497
+  },
+  "usage of a starter in his last game": {
+   "fires_per_week": 23.4918,
+   "useful": {
+    "mean": 0.2474,
+    "lo": 0.2127,
+    "hi": 0.2821,
+    "seasons": 5,
+    "positive_seasons": 5
+   },
+   "points_per_game_next_4_weeks": 6.8284,
+   "n": 1433
+  },
+  "points of a starter in his last game": {
+   "fires_per_week": 28.4918,
+   "useful": {
+    "mean": 0.2195,
+    "lo": 0.1875,
+    "hi": 0.2515,
+    "seasons": 5,
+    "positive_seasons": 5
+   },
+   "points_per_game_next_4_weeks": 6.1794,
+   "n": 1738
+  },
+  "both": {
+   "fires_per_week": 14.6885,
+   "useful": {
+    "mean": 0.2805,
+    "lo": 0.2253,
+    "hi": 0.3356,
+    "seasons": 5,
+    "positive_seasons": 5
+   },
+   "points_per_game_next_4_weeks": 7.2765,
+   "n": 896
+  },
+  "points but not usage": {
+   "fires_per_week": 5.7377,
+   "useful": {
+    "mean": 0.1068,
+    "lo": 0.076,
+    "hi": 0.1376,
+    "seasons": 5,
+    "positive_seasons": 5
+   },
+   "points_per_game_next_4_weeks": 3.5966,
+   "n": 350
+  },
+  "snap share up 25 points or more": {
+   "fires_per_week": 21.0164,
+   "useful": {
+    "mean": 0.127,
+    "lo": 0.0903,
+    "hi": 0.1637,
+    "seasons": 5,
+    "positive_seasons": 5
+   },
+   "points_per_game_next_4_weeks": 4.3044,
+   "n": 1282
+  },
+  "starter ahead of him missed or left the game": {
+   "fires_per_week": 75.1475,
+   "useful": {
+    "mean": 0.0727,
+    "lo": 0.0504,
+    "hi": 0.0951,
+    "seasons": 5,
+    "positive_seasons": 5
+   },
+   "points_per_game_next_4_weeks": 2.8356,
+   "n": 4584
+  },
+  "starter out AND his own usage jumped": {
+   "fires_per_week": 10.541,
+   "useful": {
+    "mean": 0.167,
+    "lo": 0.1089,
+    "hi": 0.2251,
+    "seasons": 5,
+    "positive_seasons": 5
+   },
+   "points_per_game_next_4_weeks": 5.0407,
+   "n": 643
+  },
+  "experts already rank him as a starter": {
+   "fires_per_week": 7.2131,
+   "useful": {
+    "mean": 0.3684,
+    "lo": 0.2612,
+    "hi": 0.4757,
+    "seasons": 5,
+    "positive_seasons": 5
+   },
+   "points_per_game_next_4_weeks": 9.1136,
+   "n": 440
+  }
+ },
+ "who_is_first": {
+  "last usage": {
+   "useful_players": 417,
+   "signals_first": 0.3285,
+   "same_week": 0.1631,
+   "experts_first": 0.2542,
+   "neither": 0.2542,
+   "mean_weeks_ahead_when_both": 0.4409
+  },
+  "signals, logistic": {
+   "useful_players": 417,
+   "signals_first": 0.2158,
+   "same_week": 0.1559,
+   "experts_first": 0.3118,
+   "neither": 0.3165,
+   "mean_weeks_ahead_when_both": -0.1667
+  },
+  "signals, boosting": {
+   "useful_players": 417,
+   "signals_first": 0.235,
+   "same_week": 0.1583,
+   "experts_first": 0.2998,
+   "neither": 0.307,
+   "mean_weeks_ahead_when_both": 0.185
+  }
+ },
+ "crowd": {
+  "sunday_before": 23.1044,
+  "wednesday": 24.9109,
+  "next_sunday": 36.793,
+  "share_over_50_percent_by_next_sunday": 0.2096,
+  "n": 229,
+  "unit": "percent of public leagues"
+ },
+ "cut_owned_percent": 40.0,
+ "params": {
+  "useful_line": {
+   "QB": 15.444,
+   "RB": 8.893,
+   "WR": 7.814,
+   "TE": 7.411
+  },
+  "precision_top10": {
+   "last points": 0.264,
+   "last usage": 0.3018,
+   "signals, logistic": 0.3569,
+   "signals, boosting": 0.3428,
+   "experts on Wednesday": 0.3732,
+   "experts + signals": 0.357
+  },
+  "signals": {
+   "any free agent": 0.0644,
+   "usage of a starter in his last game": 0.2474,
+   "points of a starter in his last game": 0.2195,
+   "both": 0.2805,
+   "points but not usage": 0.1068,
+   "snap share up 25 points or more": 0.127,
+   "starter ahead of him missed or left the game": 0.0727,
+   "starter out AND his own usage jumped": 0.167,
+   "experts already rank him as a starter": 0.3684
+  },
+  "label": "REAL, 2022-2026"
+ }
+}

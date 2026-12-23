@@ -1,0 +1,390 @@
+--- a/js/lib/league.js
++++ b/js/lib/league.js
+@@ -21,7 +21,7 @@
+   const usersById = {};
+   for (const u of users || []) usersById[u.user_id] = u;
+ 
+-  const myRoster = (rosters || []).find((r) => r.owner_id === settings.userId) || null;
++  const myRoster = (rosters || []).find((r) => r.owner_id === settings.userId || (r.co_owners || []).includes(settings.userId)) || null;
+   const { ranking, byPlayerId, diagnostic } = getRankingLookup(leagueId, players);
+   // Weekly rankings are resolved here but read ONLY by the Lineup tab. Every other
+   // view keeps using rankingLookup and is unaffected by a weekly upload.
+--- a/js/lib/lineup.js
++++ b/js/lib/lineup.js
+@@ -41,6 +41,7 @@
+ 
+ // Sort key when a weekly ranking set is driving the lineup.
+ export function weeklyRankOf(p) {
++  if (p.weekly?.proj != null) return -p.weekly.proj; // equal projections stay equal: whoever already starts keeps his spot
+   if (p.weekly?.rank != null) return p.weekly.rank;
+   return UNRANKED_WEEKLY + seasonRankOf(p);
+ }
+@@ -58,7 +59,8 @@
+   // Exact-position slots first, then flex slots.
+   const ordered = [
+     ...startingSlots.map((slot, i) => ({ slot, i })).filter((s) => !FLEX_SLOTS.has(s.slot)),
+-    ...startingSlots.map((slot, i) => ({ slot, i })).filter((s) => FLEX_SLOTS.has(s.slot)),
++    ...startingSlots.map((slot, i) => ({ slot, i })).filter((s) => FLEX_SLOTS.has(s.slot))
++      .sort((a, b) => FLEX_ELIGIBILITY[a.slot].length - FLEX_ELIGIBILITY[b.slot].length), // narrowest first
+   ];
+ 
+   const assigned = new Map(); // slotIndex -> player
+@@ -94,7 +96,17 @@
+ // player actually being replaced.
+ //
+ // bringIn / sitDown are already sorted best-first and worst-first respectively.
+-export function pairLineupChanges(bringIn, sitDown) {
++// With the slots known, follow them instead: whoever held the new starter's slot either sits or moved to another
++// slot, whose old holder either sits or moved, and so on. In an optimal lineup such a pair never loses points.
++export function pairLineupChanges(bringIn, sitDown, { starters, current } = {}) {
++  if (starters && current) {
++    const slotNow = new Map(starters.flatMap((s, i) => (s.player ? [[s.player.playerId, i]] : [])));
++    return bringIn.map((inP) => {
++      let id = current[slotNow.get(inP.playerId)];
++      while (slotNow.has(id)) id = current[slotNow.get(id)];
++      return { inP, outP: sitDown.find((p) => p.playerId === id) || null };
++    });
++  }
+   const remaining = sitDown.slice();
+   const pairs = [];
+   for (const inP of bringIn) {
+--- a/js/lib/match.js
++++ b/js/lib/match.js
+@@ -11,9 +11,16 @@
+ const SUFFIXES = new Set(['jr', 'sr', 'ii', 'iii', 'iv', 'v']);
+ const FANTASY_POS = new Set(['QB', 'RB', 'WR', 'TE', 'K', 'DEF']);
+ 
++// "Estimé" and "Estime" are the same player.
++const fold = (name) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
++
++// Gabe and Gabriel, D.J. and DeMario: yes. Jeremiyah and Jordan: no.
++const firstName = (name) => fold(name).toLowerCase().replace(/[^a-z\s]/g, '').trim().split(/\s+/)[0] || '';
++const alike = (a, b) => a.length <= 2 || b.length <= 2 || a.slice(0, 3) === b.slice(0, 3);
++
+ // Lowercase + strip apostrophes/smart quotes/periods. Tier-1 key.
+ function lowerKey(name) {
+-  return name
++  return fold(name)
+     .toLowerCase()
+     .replace(/[’'`.]/g, '')
+     .replace(/\s+/g, ' ')
+@@ -22,7 +29,7 @@
+ 
+ // Full normalization: also drop suffixes and all non-alphanumerics. Tier-2 key.
+ function fullKey(name) {
+-  const cleaned = name
++  const cleaned = fold(name)
+     .toLowerCase()
+     .replace(/[’'`]/g, '')
+     .replace(/[^a-z0-9\s]/g, ' ')
+@@ -34,7 +41,7 @@
+ 
+ // Last-resort heuristic key: first initial + last token.
+ function initialLastKey(name) {
+-  const cleaned = name
++  const cleaned = fold(name)
+     .toLowerCase()
+     .replace(/[’'`.]/g, '')
+     .replace(/[^a-z0-9\s]/g, ' ')
+@@ -87,7 +94,7 @@
+     if (meta.positions.includes('DEF')) defByTeam.set(normalizeTeam(p.team || id) || id, id);
+     const name = p.full_name || [p.first_name, p.last_name].filter(Boolean).join(' ');
+     if (!name) continue;
+-    const entry = { id, meta };
++    const entry = { id, meta, first: firstName(name) };
+     add(byLower, lowerKey(name), entry);
+     add(byFull, fullKey(name), entry);
+     add(byInitialLast, initialLastKey(name), entry);
+@@ -150,7 +157,8 @@
+   // Tier 3: first-initial + last-name, restricted to fantasy-relevant players, and only
+   // when it resolves unambiguously (don't make a wild guess on a common name).
+   const ik = initialLastKey(r.name);
+-  const ikCands = ik ? (index.byInitialLast.get(ik) || []).filter((c) => c.meta.fantasy) : [];
++  const ikCands = ik ? (index.byInitialLast.get(ik) || []).filter((c) => c.meta.fantasy
++    && (!rowPos || c.meta.positions.includes(rowPos)) && (alike(firstName(r.name), c.first) || (rowTeam && c.meta.team === rowTeam))) : [];
+   if (ikCands.length === 1) return ikCands[0].id;
+   if (ikCands.length > 1) {
+     const { id, tie } = pickBest(ikCands, rowPos, rowTeam);
+--- a/js/lib/players.js
++++ b/js/lib/players.js
+@@ -3,7 +3,7 @@
+ import { buildRankingLookup } from './match.js';
+ import { evaluateStartability } from './lineup.js';
+ import { applyTePremium } from './weekly.js';
+-import { resolveRankingForLeague, resolveWeeklyForLeague } from '../store.js';
++import { getState, resolveRankingForLeague, resolveWeeklyForLeague } from '../store.js';
+ 
+ // Memoize ranking lookups so we don't re-run fuzzy matching on every render.
+ const lookupCache = new Map(); // key -> { lookup, diagnostic }
+@@ -31,7 +31,8 @@
+ export function getWeeklyLookup(leagueId, playersMap, tePremium = 0) {
+   const resolved = resolveWeeklyForLeague(leagueId);
+   if (!resolved) return null;
+-  const weekly = resolved.source === 'default' ? applyTePremium(resolved, tePremium) : resolved;
++  const generic = resolved.source === 'default' || resolved.set.id === getState().settings.weeklyDefaultId; // same file, picked by name
++  const weekly = generic ? applyTePremium(resolved, tePremium) : resolved;
+   const key = `${weekly.set.id}:${weekly.uploadedAt}:${weekly.rows.length}:${weekly.tePremium || 0}`;
+   let entry = weeklyCache.get(key);
+   if (!entry) {
+--- a/js/lib/playoffs.js
++++ b/js/lib/playoffs.js
+@@ -103,7 +103,17 @@
+   // Weeks already reflected in the W-L records. Records (not display_week) are the source
+   // of truth: mid-week the in-progress week isn't in the record yet, so it's still "remaining".
+   const maxGames = teams.reduce((m, t) => Math.max(m, t.wins + t.losses + t.ties), 0);
+-  const completedWeeks = clamp(Math.round(maxGames / gamesPerWeek), 0, regEnd);
++  // Count real games to find the last finished week: a late league start or an odd number of teams (someone sits out
++  // every week) shifts the simple formula, which stays as the fallback when a week did not load.
++  const first = Math.max(1, Number(league?.settings?.start_week) || 1);
++  const inRecords = teams.reduce((s, t) => s + t.wins + t.losses + t.ties, 0);
++  let completedWeeks = maxGames ? clamp(first - 1 + Math.round(maxGames / gamesPerWeek), 0, regEnd) : 0;
++  for (let w = first, games = 0; inRecords && w <= regEnd; w++) {
++    const n = pairMatchups(matchupsByWeek[w]).length;
++    if (!n) break;
++    games += 2 * gamesPerWeek * n;
++    if (games === inRecords) { completedWeeks = w; break; }
++  }
+   const complete = completedWeeks >= regEnd;
+ 
+   const ids = new Set(teams.map((t) => t.rosterId));
+--- a/js/lib/playoffsim.js
++++ b/js/lib/playoffsim.js
+@@ -22,7 +22,7 @@
+   };
+ }
+ 
+-const PRIOR_WEEKS = 3;     // shrink each team's mean toward the league mean (early-season noise)
++const PRIOR_WEEKS = 6;     // shrink each team's mean toward the league mean (early-season noise)
+ const DEFAULT_MEAN = 110;
+ const DEFAULT_SD = 22;
+ const MIN_SD = 10;
+@@ -40,13 +40,13 @@
+     const pts = (model.history[t.rosterId] || []).filter((p) => p > 0);
+     const n = pts.length;
+     const raw = n ? pts.reduce((s, v) => s + v, 0) / n : leagueMean;
+-    params[t.rosterId] = { mean: (raw * n + leagueMean * PRIOR_WEEKS) / (n + PRIOR_WEEKS) };
++    params[t.rosterId] = { mean: (raw * n + leagueMean * PRIOR_WEEKS) / (n + PRIOR_WEEKS), weeks: n };
+     for (const p of pts) sq += (p - raw) ** 2;
+     dof += Math.max(0, n - 1);
+   }
+   // A pooled week-to-week SD is far more stable than per-team SDs from ~10 games.
+   const sd = dof > 0 ? Math.max(MIN_SD, Math.sqrt(sq / dof)) : DEFAULT_SD;
+-  for (const id of Object.keys(params)) params[id].sd = sd;
++  for (const id of Object.keys(params)) { params[id].sd = sd; params[id].se = sd / Math.sqrt(params[id].weeks + PRIOR_WEEKS); }
+   return { params, leagueMean, sd };
+ }
+ 
+@@ -113,11 +113,13 @@
+     for (let i = 0; i < n; i++) {
+       sim[i].wp = teams[i].wp; sim[i].pf = teams[i].pf; sim[i].pa = teams[i].pa; sim[i].i = i;
+     }
++    // How good a team really is stays uncertain after a few weeks: draw it anew for every simulated season.
++    const S = P.map((p) => ({ mean: sampleScore({ mean: p.mean, sd: p.se }, rng), sd: p.sd }));
+     const h2h = useH2h ? baseH2h.map((row) => row.map((r) => ({ ...r }))) : null;
+     firstResult.fill(0);
+ 
+     for (let wi = 0; wi < weeks.length; wi++) {
+-      for (let i = 0; i < n; i++) scores[i] = sampleScore(P[i], rng);
++      for (let i = 0; i < n; i++) scores[i] = sampleScore(S[i], rng);
+       for (const [a, b] of gamesByWeek[wi]) {
+         const sa = scores[a];
+         const sb = scores[b];
+--- a/js/lib/rollover.js
++++ b/js/lib/rollover.js
+@@ -45,6 +45,17 @@
+   return map;
+ }
+ 
++// Every loaded league takes over, once, what its previous season had and it lacks. Runs at each launch and on connect,
++// so leagues renewed late, a season typed in Setup and a failed request all end up with their settings.
++export function inheritPatch(settings, leagues) {
++  const done = settings.inheritedLeagues || [];
++  const fresh = (leagues || []).filter((l) => l.previous_league_id && !done.includes(l.league_id));
++  if (!fresh.length) return {};
++  let next = settings;
++  for (const l of fresh) next = { ...next, ...carryOverSettings(next, { [l.previous_league_id]: l.league_id }) };
++  return { ...next, inheritedLeagues: [...done, ...fresh.map((l) => l.league_id)] };
++}
++
+ // Returns a settings PATCH (only the keys that change) that copies each carried map's
+ // entry from the old league id to the new one. Never overwrites a value the new league
+ // already has, never deletes the old entries (switching back to the old season still works).
+--- a/js/main.js
++++ b/js/main.js
+@@ -2,9 +2,9 @@
+ import { div, span, btn, mount, el, toast } from './lib/dom.js';
+ import { NAV_AREAS } from './data/constants.js';
+ import { parseHash, navigate, onRoute } from './router.js';
+-import { loadPersisted, getState, setSession, subscribe } from './store.js';
++import { loadPersisted, getState, setSession, setSettings, subscribe } from './store.js';
+ import { getNflState, getLeagues, getPlayers } from './api/sleeper.js';
+-import { newerSeason, mapRenewedLeagues } from './lib/rollover.js';
++import { newerSeason, mapRenewedLeagues, inheritPatch } from './lib/rollover.js';
+ import { syncRankings, syncConfigured } from './rankingsync.js';
+ import { ensureActivityPolling } from './activity.js';
+ import { seasonTypeLabel } from './lib/format.js';
+@@ -42,6 +42,7 @@
+   if (settings.userId) {
+     try {
+       const ls = await getLeagues(settings.userId, settings.season);
++      setSettings(inheritPatch(getState().settings, ls));
+       setSession({ leagues: ls || [] });
+       getPlayers().catch(() => {});
+       ensureActivityPolling();
+--- a/js/views/home.js
++++ b/js/views/home.js
+@@ -10,7 +10,7 @@
+ import { describeWithValue } from '../lib/tradevalue.js';
+ import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+ import { recommendActions } from '../lib/actionplan.js';
+-import { carryOverSettings } from '../lib/rollover.js';
++import { inheritPatch } from '../lib/rollover.js';
+ import { sectionTitle, loadingBlock, emptyBlock, errorBlock } from './components.js';
+ 
+ // Same TE-premium approximation the Trade Finder uses, so both value TEs identically.
+@@ -399,7 +399,12 @@
+     const myIdx = standings.findIndex((s) => s.ownerId === userId);
+     const me = myIdx >= 0 ? standings[myIdx] : null;
+     const playoffSpots = league.settings?.playoff_teams || 6;
+-    const inPlayoffs = myIdx >= 0 && myIdx < playoffSpots;
++    // Division winners are seeded first (unless switched off for this league), so rank alone does not decide this.
++    const divisionOf = (s) => rosters.find((r) => r.roster_id === s.rosterId)?.settings?.division;
++    const useDivisions = league.settings?.divisions >= 2 && getState().settings.divisionModes?.[league.league_id] !== 'none';
++    const winners = new Set(useDivisions ? standings.filter((s, i) => standings.findIndex((o) => divisionOf(o) === divisionOf(s)) === i) : []);
++    const seeds = [...standings.filter((s) => winners.has(s)), ...standings.filter((s) => !winners.has(s))];
++    const inPlayoffs = !!me && seeds.indexOf(me) < playoffSpots;
+ 
+     mount(body,
+       me
+@@ -434,6 +439,8 @@
+   const fresh = ro.leagues.length - carried;
+   const detail = [
+     carried ? `${carried} of your ${currentCount} leagues renewed — their settings (dynasty/redraft, rankings, alerts, playoff options) come along.` : null,
++    carried && carried < currentCount ? `The other ${currentCount - carried} stay under the old season until they are renewed, and then get theirs too.` : null,
++    Object.keys(getState().settings.thresholds || {}).length ? 'Push alerts: export the alert file again after the switch.' : null,
+     fresh > 0 ? `${fresh} new league${fresh === 1 ? '' : 's'} to set up.` : null,
+   ].filter(Boolean).join(' ');
+   return div({ class: 'card cta rollover-card' },
+@@ -443,7 +450,7 @@
+       const { settings } = getState();
+       planInputs.clear();
+       expanded.clear();
+-      setSettings(carryOverSettings(settings, ro.idMap, ro.season));
++      setSettings({ ...inheritPatch(settings, ro.leagues), season: ro.season });
+       setSession({ leagues: ro.leagues, rollover: null });
+       toast(`Switched to ${ro.season}. You can go back under Setup → Season.`);
+       navigate('home');
+--- a/js/views/lineupview.js
++++ b/js/views/lineupview.js
+@@ -48,6 +48,8 @@
+     if (reserve.has(p.playerId)) return { ...p, startable: false, questionable: false, reason: 'IR slot' };
+     return p;
+   });
++  const starting = new Set(ctx.myRoster.starters || []);
++  players.sort((a, b) => starting.has(b.playerId) - starting.has(a.playerId)); // on a tie the current starter stays
+   const rosterPositions = ctx.league?.roster_positions || [];
+   const { starters, bench, unfilled } = optimizeLineup(players, rosterPositions,
+     weekly ? { rankOf: weeklyRankOf } : {});
+@@ -65,6 +67,13 @@
+   } else {
+     out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+   }
++  // Starters the rankings say nothing about sort last and would be benched: name them.
++  const blind = players.filter((p) => (weekly || ctx.ranking) && starting.has(p.playerId) && p.startable && (weekly ? !p.weekly : p.rank == null)
++    && p.positions.some((pos) => ['QB', 'RB', 'WR', 'TE'].includes(pos)));
++  if (blind.length) {
++    out.appendChild(div({ class: 'diag diag-warn' }, `⚠ ${weekly ? 'No projection this week' : 'Not in your rankings'}: ${blind.map((p) => p.name).join(', ')}. `
++      + `${weekly ? 'On bye, or missing from your files' : 'Missing, or spelled differently in your file'}: check before you follow the changes below.`));
++  }
+ 
+   out.appendChild(div({ class: 'note muted small' },
+     `Risk tolerance: ${RISK_MODES[riskMode].label} — ${RISK_MODES[riskMode].desc}. Change it in Setup.`));
+@@ -74,7 +83,7 @@
+       `⚠ ${unfilled.length} slot(s) could not be filled with a healthy, available player: ${unfilled.join(', ')}.`));
+   }
+ 
+-  const changes = lineupChanges(starters, players, ctx.myRoster.starters, !!weekly);
++  const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly) : null;
+   if (changes) out.appendChild(changes);
+ 
+   if (weekly || ctx.ranking) {
+@@ -119,19 +128,21 @@
+   const name = ctx.ranking?.name;
+   return div({ class: 'note muted small' },
+     name
+-      ? `Using season rankings: ${name}. Upload weekly rankings in Setup to order this lineup by weekly projections instead.`
++      ? `Using season rankings: ${name}. Upload weekly rankings in Setup to order this lineup by weekly projections instead. Byes are unknown without them.`
+       : 'No rankings loaded for this league. Assign a profile or upload weekly rankings in Setup.');
+ }
+ 
+ // Weekly rankings go stale in days, not weeks — warn loudly on a week mismatch.
+ function weekStaleness(weekly, nflState) {
+-  const current = nflState?.display_week;
++  // Sleeper's `week` moves on Tuesday, `display_week` a day later. A lineup is always for the newer one.
++  const current = Math.max(Number(nflState?.week) || 0, Number(nflState?.display_week) || 0) || null;
+   if (weekly.mixedWeeks) {
+     return div({ class: 'diag diag-warn' },
+       `⚠ This set mixes files from weeks ${weekly.mixedWeeks.join(' and ')}. `
+       + 'Replace the stale file in Setup so every position is projected for the same week.');
+   }
+-  if (current == null || weekly.week == null || Number(weekly.week) === Number(current)) return null;
++  if (weekly.week == null) return div({ class: 'diag diag-warn' }, '⚠ This file does not say which week it is for. Check it before trusting these suggestions.');
++  if (current == null || Number(weekly.week) === Number(current)) return null;
+   return div({ class: 'diag diag-warn' },
+     `⚠ These rankings are for week ${weekly.week}, but it's week ${current}. `
+     + 'Upload this week’s files in Setup before trusting these suggestions.');
+@@ -214,11 +225,11 @@
+   }
+ 
+   const key = (p) => (isWeekly ? (p.weekly?.rank ?? Infinity) : (p.rank ?? Infinity));
+-  bringIn.sort((a, b) => key(a) - key(b));
+-  sitDown.sort((a, b) => key(b) - key(a));
++  bringIn.sort((a, b) => key(a) - key(b) || 0);
++  sitDown.sort((a, b) => key(b) - key(a) || 0);
+ 
+   const rows = [];
+-  for (const { inP, outP } of pairLineupChanges(bringIn, sitDown)) {
++  for (const { inP, outP } of pairLineupChanges(bringIn, sitDown, { starters, current: currentStarters })) {
+     rows.push(div({ class: 'swap-row' },
+       div({ class: 'swap-in' }, span({ class: 'swap-tag start' }, 'START'), span({ class: 'pr-name' }, inP.name),
+         isWeekly ? projBadge(inP.weekly) : rankBadge(inP.rank)),
+--- a/js/views/setup.js
++++ b/js/views/setup.js
+@@ -6,6 +6,7 @@
+   getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, deleteWeeklySet,
+   setWeeklyDefault, WEEKLY_NONE,
+ } from '../store.js';
++import { inheritPatch } from '../lib/rollover.js';
+ import { getUser, getLeagues, getPlayers } from '../api/sleeper.js';
+ import { parseRankingsCsv, parseWeeklyRankingsCsv } from '../lib/csv.js';
+ import { mergeWeeklySet, weeklySetUpdatedAt } from '../lib/weekly.js';
+@@ -61,6 +62,7 @@
+       const user = await getUser(username);
+       const leagues = await getLeagues(user.user_id, season);
+       setSettings({ username: username.trim(), userId: user.user_id, season });
++      setSettings(inheritPatch(getState().settings, leagues));
+       setSession({ leagues: leagues || [] });
+       clearLookupCache();
+       getPlayers().catch(() => {}); // warm 3MB cache
+@@ -438,7 +440,7 @@
+       div({}, div({ class: 'seg-title' }, info.label), div({ class: 'seg-desc muted small' }, info.desc))));
+   }
+   card.appendChild(seg);
+-  card.appendChild(div({ class: 'muted small' }, 'Out / IR / PUP / Doubtful and bye-week players are never started, regardless of this setting.'));
++  card.appendChild(div({ class: 'muted small' }, 'Out / IR / PUP / Doubtful players are never started, regardless of this setting. Sleeper does not say who is on bye: load a weekly file for that.'));
+   return card;
+ }
+ 
+--- a/test/playoffsim.test.mjs
++++ b/test/playoffsim.test.mjs
+@@ -71,8 +71,8 @@
+   const model = { teams: [{ rosterId: 1 }, { rosterId: 2 }, { rosterId: 3 }], history: { 1: [150, 150, 150], 2: [90, 90, 90], 3: [] } };
+   const { params, leagueMean, sd } = buildScoreModel(model);
+   assert.equal(leagueMean, 120);
+-  assert.equal(params[1].mean, 135);
+-  assert.equal(params[2].mean, 105);
++  assert.equal(params[1].mean, 130); // 3 weeks of data, 6 weeks of prior
++  assert.equal(params[2].mean, 110);
+   assert.equal(params[3].mean, 120, 'no history -> league mean');
+   assert.equal(sd, 10, 'identical scores: pooled sd floors at MIN_SD');
+ });

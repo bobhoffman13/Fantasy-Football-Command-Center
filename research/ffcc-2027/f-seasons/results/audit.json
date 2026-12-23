@@ -1,0 +1,224 @@
+{
+ "label": "SYNTHETIC next to REAL",
+ "worlds": 90,
+ "marketPriceLater": {
+  "bought known pick, round 1": {
+   "n": 699,
+   "after12": 0.96,
+   "after24": 1.03
+  },
+  "bought known pick, round 2": {
+   "n": 299,
+   "after12": 1.04,
+   "after24": 1.1
+  },
+  "bought known pick, round 3": {
+   "n": 140,
+   "after12": 0.99,
+   "after24": 0.9
+  },
+  "bought pick 1 year ahead, round 1": {
+   "n": 630,
+   "after12": 1.74,
+   "after24": 1.73
+  },
+  "bought pick 1 year ahead, round 2": {
+   "n": 410,
+   "after12": 1.82,
+   "after24": 2.01
+  },
+  "bought pick 1 year ahead, round 3": {
+   "n": 162,
+   "after12": 1.1,
+   "after24": 0.88
+  },
+  "bought pick 2 years ahead, round 1": {
+   "n": 434,
+   "after12": 1.17,
+   "after24": 2.07
+  },
+  "bought pick 2 years ahead, round 2": {
+   "n": 248,
+   "after12": 1.18,
+   "after24": 1.86
+  },
+  "bought pick 2 years ahead, round 3": {
+   "n": 64,
+   "after12": 1.18,
+   "after24": 1.38
+  },
+  "bought pick 3 years ahead, round 1": {
+   "n": 125,
+   "after12": 1.18,
+   "after24": 1.41
+  },
+  "bought pick 3 years ahead, round 2": {
+   "n": 79,
+   "after12": 1.18,
+   "after24": 1.38
+  },
+  "bought pick 3 years ahead, round 3": {
+   "n": 6,
+   "after12": 1.18,
+   "after24": 1.38
+  },
+  "bought player old": {
+   "n": 2418,
+   "after12": 0.74,
+   "after24": 0.52
+  },
+  "bought player prime": {
+   "n": 2965,
+   "after12": 0.9,
+   "after24": 0.74
+  },
+  "bought player young": {
+   "n": 2002,
+   "after12": 1.18,
+   "after24": 1.17
+  },
+  "sold known pick, round 1": {
+   "n": 615,
+   "after12": 0.97,
+   "after24": 0.97
+  },
+  "sold known pick, round 2": {
+   "n": 512,
+   "after12": 1.12,
+   "after24": 1.27
+  },
+  "sold known pick, round 3": {
+   "n": 277,
+   "after12": 1.08,
+   "after24": 1.27
+  },
+  "sold pick 1 year ahead, round 1": {
+   "n": 578,
+   "after12": 1.59,
+   "after24": 1.67
+  },
+  "sold pick 1 year ahead, round 2": {
+   "n": 478,
+   "after12": 1.43,
+   "after24": 1.47
+  },
+  "sold pick 1 year ahead, round 3": {
+   "n": 319,
+   "after12": 1.12,
+   "after24": 1.16
+  },
+  "sold pick 2 years ahead, round 1": {
+   "n": 831,
+   "after12": 1.17,
+   "after24": 1.8
+  },
+  "sold pick 2 years ahead, round 2": {
+   "n": 625,
+   "after12": 1.18,
+   "after24": 1.54
+  },
+  "sold pick 2 years ahead, round 3": {
+   "n": 434,
+   "after12": 1.18,
+   "after24": 1.41
+  },
+  "sold pick 3 years ahead, round 1": {
+   "n": 672,
+   "after12": 1.19,
+   "after24": 1.43
+  },
+  "sold pick 3 years ahead, round 2": {
+   "n": 231,
+   "after12": 1.18,
+   "after24": 1.38
+  },
+  "sold pick 3 years ahead, round 3": {
+   "n": 207,
+   "after12": 1.18,
+   "after24": 1.38
+  },
+  "sold player old": {
+   "n": 5497,
+   "after12": 0.73,
+   "after24": 0.49
+  },
+  "sold player prime": {
+   "n": 3648,
+   "after12": 0.9,
+   "after24": 0.72
+  },
+  "sold player young": {
+   "n": 2300,
+   "after12": 1.24,
+   "after24": 1.22
+  }
+ },
+ "real": {
+  "next year's round 1": [
+   1.34,
+   2
+  ],
+  "known slot, round 1": [
+   1.38,
+   1.48
+  ],
+  "all players": [
+   0.87,
+   0.7
+  ],
+  "players under 23": [
+   1.27,
+   1.2
+  ],
+  "players 27-28": [
+   0.62,
+   0.39
+  ],
+  "players 29 and older": [
+   0.64,
+   0.42
+  ]
+ },
+ "slotOfNextYearsFirsts": {
+  "sold": 7.81,
+  "bought": 7.08
+ },
+ "perTeamAndFiveYears": {
+  "balanced": {
+   "trades": 11.7,
+   "firstsBought": 0.09,
+   "firstsSold": 5.58,
+   "paidOverReceived": 1.19
+  },
+  "compete": {
+   "trades": 23.99,
+   "firstsBought": 0.11,
+   "firstsSold": 7.51,
+   "paidOverReceived": 1.2
+  },
+  "retool": {
+   "trades": 15.74,
+   "firstsBought": 0.1,
+   "firstsSold": 5.71,
+   "paidOverReceived": 1.18
+  },
+  "rebuild": {
+   "trades": 28.27,
+   "firstsBought": 5.84,
+   "firstsSold": 7.37,
+   "paidOverReceived": 1.16
+  },
+  "picks": {
+   "trades": 25.54,
+   "firstsBought": 14.46,
+   "firstsSold": 3.31,
+   "paidOverReceived": 1.13
+  },
+  "consolidate": {
+   "trades": 16.98,
+   "firstsBought": 0.47,
+   "firstsSold": 6.56,
+   "paidOverReceived": 1.17
+  }
+ }
+}

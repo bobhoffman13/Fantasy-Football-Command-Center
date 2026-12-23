@@ -1,0 +1,130 @@
+{
+ "_meta": {
+  "label": "REAL players, expert ranks and points; SYNTHETIC rosters dealt from dated consensus; nobody else claims the free agent (upper bound)",
+  "free": "not on a roster of the league and rostered in under 15% of public leagues that morning",
+  "units": "points per team and week unless named"
+ },
+ "folklore": {
+  "rule": "projected 10 or more behind: half projection, half points at the best expert rank; 10 or more ahead: worst expert rank",
+  "shareOfMatchups": 0.3321,
+  "shareLineupsDiffer": 0.2035,
+  "winPctPointsPerMatchup": {
+   "mean": -0.0405,
+   "lo": -0.2998,
+   "hi": 0.2188,
+   "seasons": 6,
+   "positiveSeasons": 2,
+   "pooled": -0.0465,
+   "weekLo": -0.2504,
+   "weekHi": 0.152,
+   "n": 25780,
+   "weeks": 98
+  },
+  "pointsPerMatchup": {
+   "mean": -0.0759,
+   "lo": -0.2151,
+   "hi": 0.0633,
+   "seasons": 6,
+   "positiveSeasons": 1,
+   "pooled": -0.0811,
+   "weekLo": -0.2081,
+   "weekHi": 0.0419,
+   "n": 25780,
+   "weeks": 98
+  },
+  "winsPerSeason": {
+   "mean": -0.002,
+   "lo": -0.014,
+   "hi": 0.01,
+   "seasons": 6,
+   "positiveSeasons": 2,
+   "pooled": -0.0022,
+   "weekLo": -0.0116,
+   "weekHi": 0.0072,
+   "n": 77616,
+   "weeks": 98
+  }
+ },
+ "pickup": {
+  "shareOfWeeksWithAnUpgrade": 0.3217,
+  "promisedPointsPerWeek": {
+   "mean": 1.0463,
+   "lo": 0.2982,
+   "hi": 1.7944,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 1.0418,
+   "weekLo": 0.6785,
+   "weekHi": 1.58,
+   "n": 7056,
+   "weeks": 98
+  },
+  "realPointsPerWeek": {
+   "mean": 1.6117,
+   "lo": 0.6535,
+   "hi": 2.5699,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 1.624,
+   "weekLo": 1.0921,
+   "weekHi": 2.2735,
+   "n": 7056,
+   "weeks": 98
+  },
+  "secondBestPromised": {
+   "mean": 0.7765,
+   "lo": 0.0768,
+   "hi": 1.4762,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 0.7715,
+   "weekLo": 0.4402,
+   "weekHi": 1.2603,
+   "n": 7056,
+   "weeks": 98
+  },
+  "secondBestReal": {
+   "mean": 0.9866,
+   "lo": 0.1201,
+   "hi": 1.8531,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 0.9912,
+   "weekLo": 0.5652,
+   "weekHi": 1.5965,
+   "n": 7056,
+   "weeks": 98
+  }
+ },
+ "block": {
+  "promisedPointsTakenFromOpponent": {
+   "mean": 0.2698,
+   "lo": 0.1908,
+   "hi": 0.3488,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 0.2703,
+   "weekLo": 0.2185,
+   "weekHi": 0.3267,
+   "n": 7056,
+   "weeks": 98
+  },
+  "realPointsTakenFromOpponent": {
+   "mean": 0.6251,
+   "lo": 0.3665,
+   "hi": 0.8837,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 0.6328,
+   "weekLo": 0.2289,
+   "weekHi": 1.0831,
+   "n": 7056,
+   "weeks": 98
+  },
+  "median": 0.634,
+  "p90": 1.65,
+  "p99": 3.231,
+  "shareWorthOneWinPctPoint": 0.1331,
+  "slope": 1.2
+ }
+}

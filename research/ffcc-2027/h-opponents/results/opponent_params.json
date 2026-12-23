@@ -1,0 +1,33 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "fitted_on": "the earlier year of the archive (2019), ranges checked on 2020",
+  "files": [
+   "activity.json",
+   "traits.json"
+  ]
+ },
+ "trades": {
+  "k": 2,
+  "fade": 0.9,
+  "stepDays": 28,
+  "spread": 1.26
+ },
+ "pickups": {
+  "k": 1.5,
+  "fade": 0.85,
+  "stepDays": 7,
+  "spread": 2.12,
+  "lastSeason": 0.19
+ },
+ "bids": {
+  "k": 6.0,
+  "variance": 1.44,
+  "spread": 1
+ },
+ "neglect": {
+  "k": 7.5,
+  "variance": 0.089,
+  "spread": 1.42
+ }
+}

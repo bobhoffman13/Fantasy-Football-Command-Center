@@ -1,0 +1,200 @@
+// node --test "adapter/*.test.mjs"
+// The leagues are invented (sleeper.mjs) and written the way Sleeper sends them. `truth` is the league they were made
+// from: what goes in must come out. SYNTHETIC, except the last test, which compares the numbers in the code with
+// results/ranks.json (REAL).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { toLab, check, howSure, valueAtRank, pointsAtRank, WIDER } from './adapter.mjs';
+import { CLEAR } from './gate.mjs';
+import { ignoredRules } from './scoring.mjs';
+import { sleeperApp } from './sleeper.mjs';
+import { CASES, answer, params } from './run.mjs';
+import { validateLeague } from '../shared/js/fixtures.mjs';
+import { deskFor } from '../d-trades/node.mjs';
+import { findTrades } from '../d-trades/trades.mjs';
+import { changes, availability } from '../i-weekly/weekly.mjs';
+
+const lab = (app) => toLab(app, params), near = (a, b, d = 0.011) => Math.abs(a - b) <= d;
+const refused = (app, q) => { const a = check(lab(app)).answers[q]; return a.ok ? '' : a.why.join(' '); };
+const week9 = (change = () => {}, preset = 'dynastySfTep', o = {}) => { const { app } = sleeperApp(preset, { seed: 1, week: 9, ...o }); change(app); return app; };
+const plain = (l) => JSON.stringify({ ...l, universe: l.universe.players, board: l.board.teams, pick: null });
+
+// ---------------------------------------------------------------- what goes in comes out
+
+for (const [name, [preset, options]] of Object.entries(CASES)) {
+  test(`round trip: ${name}`, () => {
+    const { app, truth } = sleeperApp(preset, options), before = JSON.stringify([app.league, app.rosters, app.tradedPicks]), l = lab(app), week = options.week || 1;
+    assert.equal(JSON.stringify([app.league, app.rosters, app.tradedPicks]), before, 'the app\'s objects are not changed');
+    assert.deepEqual(validateLeague(l), [], 'the lab\'s own check of a league');
+    assert.equal(l.season, 2027); assert.equal(l.week, week); assert.equal(l.league.type, truth.L.league.type);
+    assert.equal(l.teams.length, truth.L.teams.length);
+    for (const [i, t] of l.teams.entries()) {
+      const r = app.rosters[i];
+      assert.deepEqual([...t.players].sort(), [...r.players].sort()); assert.deepEqual(t.taxi, r.taxi || []); assert.deepEqual(t.reserve, r.reserve || []);
+      assert.equal(t.record.wins, r.settings.wins); assert.ok(!t.starters.includes('0'));
+    }
+    // picks: every owner is right, no used pick, seasons are numbers
+    assert.equal(l.teams.flatMap((t) => t.picks).length, truth.picks.size);
+    for (const t of l.teams) for (const p of t.picks) { assert.equal(truth.picks.get(`${p.season}.${p.round}.${p.origRosterId}`), t.rosterId); assert.equal(typeof p.season, 'number'); }
+    // schedule: the opponent of my opponent is me
+    if (options.drawn === false) assert.equal(l.schedule, null);
+    else l.schedule.forEach((w, k) => truth.games[week + k].forEach(([a, b]) => { assert.equal(w[a - 1], b - 1); assert.equal(w[b - 1], a - 1); }));
+    // points: a list in the right order gives back exactly the points behind it
+    for (const p of l.universe.players) if (p.from === 'season') assert.ok(near(p.ppg, truth.byId.get(p.id).ppg), `${p.pos}${p.posRank}: ${p.ppg}`);
+    for (const p of l.universe.players) for (const k of ['ppg', 'recPerGame', 'sdWeek', 'seasonSd', 'pActive']) assert.ok(Number.isFinite(p[k]) && p[k] >= 0, `${p.name} ${k}`);
+  });
+
+  test(`every engine answers: ${name}`, () => {
+    const { app, truth } = sleeperApp(preset, options), o = answer(app, { sims: 150, partners: 2 }), a = o.gate.answers, P = o.lab.league.settings.playoff_teams;
+    assert.deepEqual(Object.keys(a).filter((q) => !a[q].ok).sort(), o.lab.league.type === 'dynasty' ? ['scratch'] : ['future', 'picks', 'scratch']);
+    assert.ok(near(Object.values(o.odds).reduce((s, x) => s + x.title, 0), 1, 1e-6)); assert.ok(near(Object.values(o.odds).reduce((s, x) => s + x.playoffs, 0), P, 1e-6));
+    for (const p of o.trades) { assert.deepEqual(o.desk.problems(p.trade), []); assert.ok(Number.isFinite(p.sides[o.desk.me].utility.lineupPerWeek)); }
+    assert.deepEqual(o.week.start.map((p) => p.id).sort(), truth.mistakes.benched.sort(), 'finds both mistakes in the line-up'); assert.equal(o.week.mustFix.length, 1);
+  });
+}
+
+// ---------------------------------------------------------------- two positions, prices, ranks
+
+test('RB/WR and WR/RB are the same player, a position nobody starts here is dropped', () => {
+  const { app, truth } = sleeperApp('dynastySfTep', { seed: 1, week: 9 }), l = lab(app), [a, b, c] = truth.two.map((id) => l.universe.byId.get(id).positions);
+  assert.deepEqual(a, ['RB', 'WR']); assert.deepEqual(b, ['RB', 'WR']); assert.deepEqual(c, ['WR']);
+  const linebacker = l.universe.byId.get('8001'); assert.equal(linebacker.ppg, 0); assert.equal(linebacker.from, 'cannot start here');
+  assert.ok(['K', 'DEF'].includes(linebacker.pos), 'the trade search skips him instead of taking twice as long');
+  for (const p of Object.values(app.players)) p.fantasy_positions = [...p.fantasy_positions].reverse();
+  assert.equal(plain(lab(app)), plain(l), 'the order in which Sleeper names the positions changes nothing');
+});
+
+test('only the order of FantasyCalc counts: another scale gives the same league and the same trades', () => {
+  const app = week9(), other = { ...app, consensus: new Map([...app.consensus].map(([id, c]) => [id, { ...c, value: Math.sqrt(c.value) * 90 }])) };
+  const [x, y] = [app, other].map(lab), found = [x, y].map((l) => findTrades(deskFor(l, { ...l.desk, sims: 60 }), { show: 3, partners: [2, 3] }).map((p) => p.key));
+  assert.deepEqual(y.universe.players.map((p) => p.market), x.universe.players.map((p) => p.market)); assert.ok(found[0].length); assert.deepEqual(found[1], found[0]);
+  const best = Math.max(...x.universe.players.map((p) => p.market.superflex)); assert.ok(near(best, valueAtRank(1))); // about 10,136: the lab's scale
+});
+
+test('a premium raises tight ends by 1.3 before the order is taken, and FantasyCalc\'s pick prices land between the players', () => {
+  const app = week9(), flat = structuredClone({ ...app, consensus: null, crowd: null }); flat.consensus = app.consensus; flat.league.scoring_settings.bonus_rec_te = 0;
+  const [a, b] = [lab(app), lab(flat)], te = a.universe.players.filter((p) => p.pos === 'TE' && p.market.superflex > 1500);
+  assert.ok(te.length > 3); for (const p of te) assert.ok(p.market.superflex >= b.universe.byId.get(p.id).market.superflex);
+  const price = b.board.prices.price({ format: 'superflex', season: 2028, round: 1, slots: [{ overall: 5, inRound: 5, p: 1 }], n: 12, years: 0, origRosterId: 1 });
+  // without a premium the pick stands between the two players that stand around it on FantasyCalc
+  const plainPrice = b.board.prices.price({ format: 'superflex', season: 2028, round: 1, slots: [{ overall: 5, inRound: 5, p: 1 }], n: 12, years: 0, origRosterId: 1 }), above = [...app.consensus.values()].filter((c) => c.value > 2900).length;
+  assert.ok(plainPrice < valueAtRank(above) && plainPrice > valueAtRank(above + 1)); assert.ok(price <= plainPrice, 'tight ends moved past the pick');
+});
+
+test('a row the app could not match keeps its place in the ranks', () => {
+  const app = week9(), rows = app.season.rows, at = rows.findIndex((r) => r.pos === 'RB10'), before = lab(app), next = rows.find((r) => r.pos === 'RB11');
+  app.season = { ...app.season, rows: [...rows.slice(0, at), { ...rows[at], name: 'Nobody Atall' }, ...rows.slice(at)] };
+  const id = [...app.season.byPlayerId].find(([, r]) => r === next)[0];
+  assert.equal(before.universe.byId.get(id).posRank, 11); assert.equal(lab(app).universe.byId.get(id).posRank, 12);
+});
+
+test('which list tells the points: season list, then FantasyCalc for this season, then the dynasty list with the age', () => {
+  const app = week9(), source = (a) => lab(a).facts.list.source;
+  assert.equal(source(app), 'season'); assert.equal(source({ ...app, season: null }), 'crowd');
+  const only = lab({ ...app, season: null, crowd: null }), gate = check(only); assert.equal(only.facts.list.source, 'dynasty'); assert.ok(gate.answers.trades.ok); assert.match(gate.careful.join(' '), /no list for this season/);
+  const wr = only.universe.players.filter((p) => p.pos === 'WR' && p.posRank && p.posRank <= 60), gap = (f) => { const l = wr.filter(f).map((p) => p.ppg - pointsAtRank(params.base, 'WR', p.posRank)); return l.reduce((a, b) => a + b, 0) / l.length; };
+  assert.ok(near(gap((p) => p.age <= 24), -1.4)); assert.ok(near(gap((p) => p.age > 28), 1.1)); assert.ok(near(gap((p) => p.age > 24 && p.age <= 28), 0));
+  assert.ok(only.universe.players.find((p) => p.pos === 'WR' && p.posRank).seasonSd > params.base.pos.WR.seasonPpgSd, 'derived points carry more risk');
+});
+
+// ---------------------------------------------------------------- picks, calendar, this week
+
+test('picks: the open draft decides the seasons, its order gives slots', () => {
+  const open = lab(sleeperApp('dynasty1QbTep', { seed: 2, order: true }).app), slot = (l, y, r, o) => l.teams.flatMap((t) => t.picks).find((p) => p.season === y && p.round === r && p.origRosterId === o)?.slot;
+  assert.equal(open.board.nextDraft, 2027); assert.equal(open.desk.draftDone, false); assert.equal(slot(open, 2027, 2, 3), 3); assert.equal(slot(open, 2028, 1, 3), undefined);
+  const { app } = sleeperApp('dynasty1QbTep', { seed: 2, order: true }); app.draft.type = 'snake'; assert.equal(slot(lab(app), 2027, 2, 3), 8);
+  app.draft.settings.reversal_round = 3; assert.equal(slot(lab(app), 2027, 3, 3), 8); assert.equal(slot(lab(app), 2027, 4, 3), 3);
+  const done = lab(week9()); assert.equal(done.board.nextDraft, 2028); assert.equal(done.desk.draftDone, true); assert.equal(done.facts.draft.used, 1);
+});
+
+test('the week comes from the records: median games count twice, ties half, Tuesday is not week 10 yet', () => {
+  const app = week9((a) => { a.nflState.week = a.nflState.display_week = 10; }); assert.equal(lab(app).week, 9);
+  const deep = sleeperApp('dynastySfDeep', { seed: 3, week: 9, bench: 14 }).app; assert.equal(deep.rosters[0].settings.wins + deep.rosters[0].settings.losses, 16); assert.equal(lab(deep).week, 9);
+  const tie = week9((a) => { Object.assign(a.rosters[0].settings, { wins: 3, losses: 4, ties: 1 }); }); assert.equal(lab(tie).teams[0].record.wins, 3.5);
+});
+
+test('injured reserve and TAXI in roster_positions are not roster spots; an injured player loses his weeks', () => {
+  const app = week9((a) => a.league.roster_positions.push('IR', 'IR', 'TAXI')), l = lab(app); assert.equal(l.league.roster_positions.length, 25);
+  const hurt = l.universe.byId.get(app.rosters[0].reserve[0]); assert.equal(hurt.weeksOut, 9); assert.equal(hurt.pActive, 0);
+});
+
+test('this week: who has played is locked, a bye is no option, taxi and reserve cannot start', () => {
+  const { app } = sleeperApp('dynastySfTep', { seed: 1, week: 9 }), first = lab(app).weekly, club = app.players[first.current[0]].team;
+  const w = lab(sleeperApp('dynastySfTep', { seed: 1, week: 9, begun: [club] }).app).weekly, c = changes(w), start = c.best.starters;
+  assert.ok(w.players.filter((p) => p.team === club).every((p) => !availability(p, w.now).ok)); assert.equal(start[0].player.id, w.current[0]); assert.equal(start[0].locked, true);
+  for (const p of first.players.filter((x) => x.list)) assert.equal(availability(p, first.now).ok, false);
+  const rests = first.players.filter((p) => p.proj === null && p.kickoff === null); assert.ok(rests.length); assert.ok(rests.every((p) => !changes(first).best.starters.some((s) => s.player?.id === p.id)));
+});
+
+// ---------------------------------------------------------------- the gate
+
+const drop = (rows, pos) => rows.filter((r) => !r.pos.startsWith(pos));
+const GATE = [ // what is wrong, how, which question must stay without an answer, what the owner reads
+  ['no league type', (a) => { delete a.league.settings.type; }, 'trades', /Choose it in Setup/],
+  ['a keeper league', (a) => { a.league.settings.type = 1; }, 'trades', /keeper/],
+  ['six points per passing touchdown', (a) => { a.league.scoring_settings.pass_td = 6; }, 'points', /pass_td = 6.*3\.6 points/],
+  ['a bonus for catches of running backs', (a) => { a.league.scoring_settings.bonus_rec_rb = 0.5; }, 'trades', /bonus_rec_rb/],
+  ['a bonus for long plays', (a) => { a.league.scoring_settings.rec_40p = 2; }, 'season', /rec_40p/],
+  ['a weekly file for other scoring', (a) => { a.league.scoring_settings.pass_td = 6; }, 'lineup', /scoring of this league/],
+  ['a slot for defensive players', (a) => { a.league.roster_positions.push('IDP_FLEX'); }, 'lineup', /IDP_FLEX/],
+  ['best ball', (a) => { a.league.settings.best_ball = 1; }, 'lineup', /best-ball/],
+  ['a player on two rosters', (a) => { a.rosters[1].players.push(a.rosters[0].players[0]); }, 'future', /two rosters/],
+  ['an unknown player', (a) => { a.rosters[1].players.push('77777'); }, 'trades', /77777/],
+  ['a season list without quarterbacks', (a) => { a.season.rows = drop(a.season.rows, 'QB'); }, 'trades', /too few QB \(0\)/],
+  ['names that do not match', (a) => { a.season.byPlayerId = new Map([...a.season.byPlayerId].slice(120)); }, 'points', /names do not match|too few/],
+  ['no list at all', (a) => { a.season = a.crowd = a.ranking = null; }, 'points', /no ranking/],
+  ['no market', (a) => { a.consensus = null; }, 'trades', /FantasyCalc did not answer/],
+  ['a finished regular season', (a) => { for (const r of a.rosters) { r.settings.wins = 7; r.settings.losses = 7; } }, 'season', /regular season is over/],
+  ['play-offs of the NFL', (a) => { a.nflState.season_type = 'post'; }, 'trades', /regular season is over/],
+  ['last year\'s league', (a) => { a.nflState.season = '2028'; }, 'future', /season is over/],
+  ['a week without a schedule', (a) => { a.matchups[11] = []; }, 'season', /week 11/],
+  ['a passed trade deadline', (a) => { a.league.settings.trade_deadline = 8; }, 'trades', /deadline was week 8/],
+  ['a running rookie draft', (a) => { a.league.status = 'drafting'; }, 'picks', /draft is running/],
+  ['no team of mine', (a) => { a.myRoster = null; }, 'trades', /no team/],
+  ['empty rosters', (a) => { for (const r of a.rosters) r.players = r.reserve = r.taxi = null; }, 'trades', /rosters are empty/],
+  ['no file for this week', (a) => { a.weekly = null; }, 'lineup', /no file/],
+  ['a file for another week', (a) => { a.weekly.week = 8; }, 'pickups', /week 8.*week 9/],
+  ['files for two weeks', (a) => { a.weekly.mixedWeeks = [8, 9]; }, 'lineup', /different weeks/],
+  ['a week without a quarterback file', (a) => { for (const [id, r] of a.weekly.byPlayerId) if (r.pos === 'QB') a.weekly.byPlayerId.delete(id); }, 'lineup', /no QB/],
+  ['no kickoff times', () => {}, 'scratch', /when the games start/],
+];
+for (const [name, change, question, text] of GATE) test(`refuses: ${name}`, () => { assert.match(refused(week9(change), question), text); });
+
+test('refuses only what is touched, and says so', () => {
+  const g = check(lab(week9((a) => { a.matchups[11] = []; }))); assert.equal(g.answers.season.ok, false); for (const q of ['lineup', 'points', 'future', 'picks', 'trades']) assert.ok(g.answers[q].ok, q);
+  const late = check(lab(week9((a) => { a.nflState.season_type = 'post'; }))); assert.ok(late.answers.future.ok && late.answers.picks.ok);
+  assert.ok(check(lab(week9((a) => { a.league.scoring_settings.pass_int = -2; }))).answers.trades.ok === false); // 0.65 points: too much
+  const small = check(lab(week9((a) => { a.league.scoring_settings.fum = -1; }))); assert.ok(small.answers.trades.ok); assert.match(small.careful.join(' '), /fum = -1/);
+  assert.equal(check(lab(week9((a) => { a.kickoffs = Object.fromEntries(Object.values(a.players).map((p) => [p.team, a.now + 5e8])); }))).answers.scratch.ok, true);
+  assert.equal(ignoredRules({ ...week9().league.scoring_settings, rec: 1, bonus_rec_te: 1 }).spread, 0, 'points per catch and the premium are read by the engines');
+  const old = check(lab(week9((a) => { a.season.uploadedAt -= 60 * 864e5; }))); assert.match(old.careful.join(' '), /9 weeks old/);
+});
+
+test('nothing crashes on what may be missing', () => {
+  const empty = { league: { league_id: '1', name: 'X', season: '2027', settings: {}, roster_positions: null }, rosters: [] }; assert.equal(check(lab(empty)).answers.trades.ok, false);
+  for (const key of ['players', 'users', 'usersById', 'tradedPicks', 'drafts', 'draft', 'matchups', 'consensus', 'crowd', 'pickRows', 'weekly', 'ranking', 'rankingLookup', 'diagnostic', 'season', 'nflState', 'myRoster']) {
+    for (const none of [null, undefined]) { const l = lab(week9((a) => { a[key] = none; })); check(l); assert.ok(l.teams.length === 12, key); }
+  }
+  for (const key of ['settings', 'starters', 'players', 'owner_id']) check(lab(week9((a) => { a.rosters[3][key] = null; })));
+  check(lab(week9((a) => { delete a.league.scoring_settings; }))); check(lab(week9((a) => { a.matchups[9][0].players_points = null; a.matchups[10] = null; })));
+});
+
+test('no network, no files: it runs in the browser', () => {
+  for (const f of ['adapter.mjs', 'gate.mjs', 'scoring.mjs']) { const s = readFileSync(new URL(f, import.meta.url), 'utf8'); assert.doesNotMatch(s, /from 'node:|fetch\(|XMLHttp|process\.|localStorage/); }
+});
+
+// ---------------------------------------------------------------- REAL: the numbers in the code are the numbers that were measured
+
+test('the numbers in the code come from results/ranks.json', () => {
+  const real = JSON.parse(readFileSync(new URL('results/ranks.json', import.meta.url))), T = real.trades, close = (a, b, d) => assert.ok(near(a, b, d), `${a} against ${b}`);
+  const right = (bin, who) => (T.Superflex[bin][who][0] + T['1QB'][bin][who][0]) / 2;
+  for (const [bin, x] of [['0.5 to 1', 0.7], ['1 to 2', 1.5], ['2 to 4', 3], ['over 4', 5]]) { close(howSure(x), right(bin, 'ranks right'), 0.01); close(howSure(-x, 'dynasty'), right(bin, 'dynasty list with age right'), 0.01); }
+  assert.equal(CLEAR, 2); assert.equal(howSure(0.2), 0.5);
+  const P = real.points['before the season'], shift = real.points['dynasty list, too high by age, for the adapter'];
+  close(shift['under 24'].points, 1.4, 0.06); close(shift['over 28'].points, -1.1, 0.06);
+  for (const pos of ['QB', 'RB', 'WR', 'TE']) { // the risk we hand to the engines is at least the error on seasons the curves had not seen, within 4%
+    const base = params.base.pos[pos].seasonPpgSd, o = P[pos]; assert.ok(WIDER.season * base >= 0.96 * o.ranks.rmse[0], pos); assert.ok(WIDER.dynasty * base >= 0.96 * o.ranks.rmse[0] * o['dynasty list']['with a correction for age, 2023 on'], pos);
+  }
+  close(ignoredRules({ pass_yd: 0.04, pass_td: 5, pass_int: -1, rush_yd: 0.1, rush_td: 6, rec_yd: 0.1, rec_td: 6, fum_lost: -2 }).spread, real.rules.pass_td.QB, 0.05);
+});

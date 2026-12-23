@@ -1,0 +1,190 @@
+{
+ "sf": {
+  "all": {
+   "June to December": {
+    "est": 0.28,
+    "ci": [
+     0.177,
+     0.384
+    ],
+    "n_units": 5,
+    "positive": 5,
+    "p": 0.0017,
+    "2026": 0.227
+   },
+   "twelve months": {
+    "est": 0.485,
+    "ci": [
+     0.333,
+     0.636
+    ],
+    "n_units": 5,
+    "positive": 5,
+    "p": 0.0009,
+    "2026": null
+   },
+   "season points above replacement, old minus young": {
+    "est": 20.328,
+    "ci": [
+     11.041,
+     29.614
+    ],
+    "n_units": 5,
+    "positive": 5,
+    "p": 0.0037,
+    "2026": 8.707
+   },
+   "season points, old minus young": {
+    "est": 39.438,
+    "ci": [
+     20.512,
+     58.364
+    ],
+    "n_units": 5,
+    "positive": 5,
+    "p": 0.0044,
+    "2026": 11.023
+   }
+  },
+  "past the second year": {
+   "June to December": {
+    "est": 0.114,
+    "ci": [
+     -0.007,
+     0.236
+    ],
+    "n_units": 5,
+    "positive": 4,
+    "p": 0.0591,
+    "2026": 0.338
+   },
+   "twelve months": {
+    "est": 0.27,
+    "ci": [
+     0.036,
+     0.505
+    ],
+    "n_units": 5,
+    "positive": 5,
+    "p": 0.0329,
+    "2026": null
+   },
+   "season points above replacement, old minus young": {
+    "est": 14.792,
+    "ci": [
+     -2.886,
+     32.471
+    ],
+    "n_units": 5,
+    "positive": 5,
+    "p": 0.0809,
+    "2026": -5.325
+   },
+   "season points, old minus young": {
+    "est": 31.638,
+    "ci": [
+     9.52,
+     53.757
+    ],
+    "n_units": 5,
+    "positive": 5,
+    "p": 0.0165,
+    "2026": -14.146
+   }
+  }
+ },
+ "1qb": {
+  "all": {
+   "June to December": {
+    "est": 0.238,
+    "ci": [
+     0.181,
+     0.296
+    ],
+    "n_units": 7,
+    "positive": 7,
+    "p": 0.0001,
+    "2026": 0.184
+   },
+   "twelve months": {
+    "est": 0.406,
+    "ci": [
+     0.32,
+     0.491
+    ],
+    "n_units": 7,
+    "positive": 7,
+    "p": 0.0,
+    "2026": null
+   },
+   "season points above replacement, old minus young": {
+    "est": 14.779,
+    "ci": [
+     5.799,
+     23.759
+    ],
+    "n_units": 7,
+    "positive": 7,
+    "p": 0.0069,
+    "2026": 10.676
+   },
+   "season points, old minus young": {
+    "est": 27.753,
+    "ci": [
+     9.815,
+     45.69
+    ],
+    "n_units": 7,
+    "positive": 7,
+    "p": 0.0091,
+    "2026": 10.707
+   }
+  },
+  "past the second year": {
+   "June to December": {
+    "est": 0.127,
+    "ci": [
+     -0.003,
+     0.258
+    ],
+    "n_units": 7,
+    "positive": 6,
+    "p": 0.0537,
+    "2026": 0.24
+   },
+   "twelve months": {
+    "est": 0.29,
+    "ci": [
+     0.107,
+     0.472
+    ],
+    "n_units": 7,
+    "positive": 7,
+    "p": 0.0081,
+    "2026": null
+   },
+   "season points above replacement, old minus young": {
+    "est": 10.385,
+    "ci": [
+     -5.676,
+     26.446
+    ],
+    "n_units": 7,
+    "positive": 4,
+    "p": 0.1647,
+    "2026": 1.627
+   },
+   "season points, old minus young": {
+    "est": 6.156,
+    "ci": [
+     -13.249,
+     25.56
+    ],
+    "n_units": 7,
+    "positive": 6,
+    "p": 0.4671,
+    "2026": -13.085
+   }
+  }
+ }
+}

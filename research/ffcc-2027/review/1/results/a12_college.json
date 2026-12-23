@@ -1,0 +1,45 @@
+{
+ "players tested": 1044,
+ "starters": 0.2503,
+ "college numbers found": 0.9047,
+ "pick alone against position only": {
+  "est": 0.161,
+  "ci": [
+   0.129,
+   0.192
+  ],
+  "n_units": 13,
+  "positive": 13,
+  "p": 0.0
+ },
+ "numbers without the pick": {
+  "est": 0.042,
+  "ci": [
+   0.024,
+   0.059
+  ],
+  "n_units": 13,
+  "positive": 12,
+  "p": 0.0002
+ },
+ "numbers on top of the pick, weak penalty": {
+  "est": -0.002,
+  "ci": [
+   -0.009,
+   0.005
+  ],
+  "n_units": 13,
+  "positive": 8,
+  "p": 0.5851
+ },
+ "numbers on top of the pick, strong penalty": {
+  "est": 0.001,
+  "ci": [
+   -0.002,
+   0.004
+  ],
+  "n_units": 13,
+  "positive": 9,
+  "p": 0.5924
+ }
+}

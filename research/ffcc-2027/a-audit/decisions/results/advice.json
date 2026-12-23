@@ -1,0 +1,128 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "script": "exp-advice.mjs",
+  "leagues": 20,
+  "teamWeeks": 224,
+  "note": "Synthetic leagues with the shared parameters for scoring, availability and byes. Line-up = the one left from last week. Points are this week's projections, so the best line-up is 0 lost by definition. Owner opinion = market value with 20% lognormal noise.",
+  "intervals": "resampling whole leagues"
+ },
+ "lineup": {
+  "teamWeeks": 224,
+  "withAStarterWhoCannotPlay": 0.92,
+  "deadStarters": 436,
+  "deadStartersNamedByHome": 0,
+  "pointsLostPerWeek": {
+   "leaveItAlone": 24,
+   "followHome": 21.82,
+   "followHomeCi": [
+    20.4,
+    23.16
+   ],
+   "followLineupTab": 0
+  },
+  "whenAStarterCannotPlay": {
+   "n": 206,
+   "followHome": 23.18,
+   "ci": [
+    21.91,
+    24.59
+   ],
+   "followLineupTab": 0
+  },
+  "changesNeededPerTeam": 3.02,
+  "changesShownPerTeam": 0.49,
+  "changeWorth5PointsOrMoreShown": 40,
+  "ofThoseBelowATradeIdea": 21,
+  "saysLineupIsOptimalWithADeadStarter": 0,
+  "saysLineupIsOptimal": 0
+ },
+ "holes": {
+  "teamWeeksWithASlotNobodyCanFill": 49,
+  "notOnThePlan": 25,
+  "notFirstWhenShown": 0,
+  "dynasty": {
+   "n": 7,
+   "notOnThePlan": 6
+  }
+ },
+ "homeAdds": {
+  "n": 119,
+  "shareWhoCannotPlayThisWeek": 0.387,
+  "shareWorthNothingThisWeek": 0.782,
+  "meanPointsThisWeek": 0.53,
+  "meanPointsPerWeekOverTheSeason": 0
+ },
+ "redraftWithoutLifetimeValue": {
+  "teams": 88,
+  "teamsToldTheirGroupIsLastWithValueZero": 88,
+  "shareOfAllPlanRows": 0.47
+ },
+ "tips": {
+  "n": 332,
+  "medianMarketValue": 669,
+  "topPlayerIsWorth": 10136,
+  "shareWorthUnder500": 0.425,
+  "medianEdgeInMarketPoints": 314,
+  "medianBestEdgeAvailable": 3230,
+  "edgeCapturedShare": 0.3
+ },
+ "rosterRank": {
+  "dynastyTeams": 136,
+  "movesPerTeam": 3.95,
+  "shareOfMovesThatLoseMarketValue": 0.05,
+  "superflexTeams": 136,
+  "superflexTeamsCutBelowTwoQuarterbacks": 11,
+  "thisWeeksBestLineupAfterAllMoves": {
+   "n": 224,
+   "worseByMoreThanHalfAPoint": 95,
+   "meanChange": -3.92,
+   "worst": -41.9,
+   "dynasty": {
+    "n": 136,
+    "movesPerTeam": 3.95,
+    "kickersAndDefensesBefore": 0,
+    "after": 0,
+    "addsWhoCannotPlayThisWeek": 0.44,
+    "worseByMoreThanHalfAPoint": 26,
+    "meanChange": -0.4,
+    "ci": [
+     -0.73,
+     -0.04
+    ]
+   },
+   "redraft": {
+    "n": 88,
+    "movesPerTeam": 6.59,
+    "kickersAndDefensesBefore": 2,
+    "after": 2.1,
+    "addsWhoCannotPlayThisWeek": 0.32,
+    "worseByMoreThanHalfAPoint": 69,
+    "meanChange": -9.35,
+    "ci": [
+     -12.33,
+     -6.82
+    ]
+   }
+  },
+  "lineupPointsPerWeekAfterAllMoves": 0,
+  "worstTeam": 0
+ },
+ "tradeFinderFirstSuggestion": {
+  "n": 124,
+  "medianGainPromisedByOwnValues": 0.22,
+  "medianMarketRatioAskedOfTheOtherSide": 1.05,
+  "p10p90": [
+   0.75,
+   1.36
+  ],
+  "shareWhereTheOtherSideLosesOver10Percent": 0.347,
+  "shareWhereTheOtherLineupGetsWorse": 0.452,
+  "shareWhereMyLineupGetsWorse": 0.452
+ },
+ "postures": {
+  "Rebuilding": 54,
+  "Contending": 36,
+  "On the bubble": 46
+ }
+}

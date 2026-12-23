@@ -1,0 +1,312 @@
+{
+ "_meta": {
+  "label": "proof plus SYNTHETIC",
+  "what": "random trades of 1-1, 2-1, 3-1, 2-2 players among the 18 most valuable of two random teams, price gap up to 70%; share of trade sides where the score has the other sign than the change of title odds",
+  "cells": "[mean, 95% low, high] over synthetic leagues",
+  "counted": "only sides whose title change exceeds two standard errors of the simulation",
+  "command": "node research/ffcc-2027/b-valuation/scalar.mjs"
+ },
+ "counterexample": {
+  "trade": "A gives its second quarterback (19 points) for B's second running back (15 points)",
+  "lineup": {
+   "A": [
+    26,
+    35
+   ],
+   "B": [
+    26,
+    35
+   ]
+  },
+  "title": {
+   "A": [
+    0.06710711561385543,
+    0.4292817328911075
+   ],
+   "B": [
+    0.06820711437299634,
+    0.4251238799121272
+   ]
+  },
+  "othersLose": -0.719091382816383,
+  "priceScore": {
+   "A": -400,
+   "B": 400
+  }
+ },
+ "wrongSignByScore": {
+  "price, plain sum": [
+   0.24,
+   0.219,
+   0.261
+  ],
+  "price after forced cuts and pickups": [
+   0.239,
+   0.217,
+   0.26
+  ],
+  "points above replacement": [
+   0.148,
+   0.133,
+   0.163
+  ],
+  "lineup points of this team (not a scalar)": [
+   0.009,
+   0.007,
+   0.011
+  ]
+ },
+ "byPreset": {
+  "dynastySfTep": {
+   "priceWrongSign": [
+    0.306,
+    0.279,
+    0.333
+   ],
+   "bothGainTitleOdds": [
+    0.044,
+    0.03,
+    0.058
+   ],
+   "bothLose": [
+    0.07,
+    0.045,
+    0.095
+   ],
+   "trades": 500
+  },
+  "dynastySfDeep": {
+   "priceWrongSign": [
+    0.304,
+    0.264,
+    0.343
+   ],
+   "bothGainTitleOdds": [
+    0.034,
+    0.02,
+    0.048
+   ],
+   "bothLose": [
+    0.074,
+    0.051,
+    0.097
+   ],
+   "trades": 500
+  },
+  "dynasty1QbTep": {
+   "priceWrongSign": [
+    0.259,
+    0.235,
+    0.283
+   ],
+   "bothGainTitleOdds": [
+    0.032,
+    0.017,
+    0.047
+   ],
+   "bothLose": [
+    0.078,
+    0.057,
+    0.099
+   ],
+   "trades": 500
+  },
+  "redraftHalf": {
+   "priceWrongSign": [
+    0.168,
+    0.149,
+    0.187
+   ],
+   "bothGainTitleOdds": [
+    0.026,
+    0.01,
+    0.042
+   ],
+   "bothLose": [
+    0.164,
+    0.141,
+    0.187
+   ],
+   "trades": 500
+  },
+  "redraftSf": {
+   "priceWrongSign": [
+    0.162,
+    0.14,
+    0.184
+   ],
+   "bothGainTitleOdds": [
+    0.046,
+    0.024,
+    0.068
+   ],
+   "bothLose": [
+    0.118,
+    0.096,
+    0.14
+   ],
+   "trades": 500
+  }
+ },
+ "allPresets": {
+  "bothGainTitleOdds": [
+   0.036,
+   0.029,
+   0.044
+  ],
+  "bothLose": [
+   0.101,
+   0.087,
+   0.115
+  ],
+  "trades": 2500,
+  "sidesWithRealChange": 4655
+ },
+ "byPriceGap": {
+  "0-5%": {
+   "priceWrongSign": [
+    0.543,
+    0.44,
+    0.646
+   ],
+   "aboveReplacementWrongSign": [
+    0.254,
+    0.164,
+    0.344
+   ],
+   "bothGain": [
+    0.058,
+    0.015,
+    0.101
+   ],
+   "meanAbsTitleChange": 0.0176,
+   "sides": 209
+  },
+  "5-15%": {
+   "priceWrongSign": [
+    0.395,
+    0.34,
+    0.45
+   ],
+   "aboveReplacementWrongSign": [
+    0.22,
+    0.175,
+    0.266
+   ],
+   "bothGain": [
+    0.06,
+    0.034,
+    0.087
+   ],
+   "meanAbsTitleChange": 0.0175,
+   "sides": 494
+  },
+  "15-30%": {
+   "priceWrongSign": [
+    0.339,
+    0.289,
+    0.388
+   ],
+   "aboveReplacementWrongSign": [
+    0.174,
+    0.14,
+    0.207
+   ],
+   "bothGain": [
+    0.039,
+    0.019,
+    0.059
+   ],
+   "meanAbsTitleChange": 0.0179,
+   "sides": 847
+  },
+  "30-50%": {
+   "priceWrongSign": [
+    0.208,
+    0.177,
+    0.239
+   ],
+   "aboveReplacementWrongSign": [
+    0.133,
+    0.112,
+    0.155
+   ],
+   "bothGain": [
+    0.027,
+    0.016,
+    0.039
+   ],
+   "meanAbsTitleChange": 0.0223,
+   "sides": 1383
+  },
+  "50-100%": {
+   "priceWrongSign": [
+    0.13,
+    0.107,
+    0.153
+   ],
+   "aboveReplacementWrongSign": [
+    0.101,
+    0.08,
+    0.123
+   ],
+   "bothGain": [
+    0.032,
+    0.02,
+    0.044
+   ],
+   "meanAbsTitleChange": 0.0265,
+   "sides": 1722
+  }
+ },
+ "byShape": {
+  "2-1": {
+   "priceWrongSign": [
+    0.246,
+    0.21,
+    0.283
+   ],
+   "bothGain": [
+    0.043,
+    0.023,
+    0.062
+   ]
+  },
+  "2-2": {
+   "priceWrongSign": [
+    0.248,
+    0.216,
+    0.279
+   ],
+   "bothGain": [
+    0.036,
+    0.025,
+    0.047
+   ]
+  },
+  "3-1": {
+   "priceWrongSign": [
+    0.189,
+    0.15,
+    0.228
+   ],
+   "bothGain": [
+    0.023,
+    0.009,
+    0.037
+   ]
+  },
+  "1-1": {
+   "priceWrongSign": [
+    0.266,
+    0.232,
+    0.301
+   ],
+   "bothGain": [
+    0.042,
+    0.024,
+    0.06
+   ]
+  }
+ }
+}

@@ -1,0 +1,362 @@
+{
+ "_meta": {
+  "evidence": "REAL",
+  "source": "nflverse results; FantasyPros weekly consensus via the DynastyProcess archive (games already played are removed)",
+  "seasons": "2020 to 2026 week 15",
+  "pairs": 213949,
+  "scoring": "half-PPR",
+  "rankTime": "Sunday morning",
+  "weeks": 101,
+  "limit": "Both players active. Pairs within a week overlap, so intervals resample whole seasons. Expert ranks are for full PPR."
+ },
+ "pairs": [
+  {
+   "pos": "QB",
+   "rankGap": "1-3 spots",
+   "n": 6539,
+   "meanEdge": 0.82,
+   "edgeCI": [
+    0.707,
+    0.952
+   ],
+   "sd": 10.28,
+   "higherRankedWins": 0.537,
+   "winCI": [
+    0.527,
+    0.546
+   ]
+  },
+  {
+   "pos": "QB",
+   "rankGap": "4-8",
+   "n": 8901,
+   "meanEdge": 2.31,
+   "edgeCI": [
+    2.004,
+    2.559
+   ],
+   "sd": 10.36,
+   "higherRankedWins": 0.583,
+   "winCI": [
+    0.566,
+    0.599
+   ]
+  },
+  {
+   "pos": "QB",
+   "rankGap": "9-15",
+   "n": 8304,
+   "meanEdge": 4.37,
+   "edgeCI": [
+    3.66,
+    5.156
+   ],
+   "sd": 10.48,
+   "higherRankedWins": 0.661,
+   "winCI": [
+    0.629,
+    0.694
+   ]
+  },
+  {
+   "pos": "QB",
+   "rankGap": "16+",
+   "n": 3538,
+   "meanEdge": 7.2,
+   "edgeCI": [
+    6.298,
+    8.014
+   ],
+   "sd": 10.43,
+   "higherRankedWins": 0.761,
+   "winCI": [
+    0.727,
+    0.791
+   ]
+  },
+  {
+   "pos": "RB",
+   "rankGap": "1-3 spots",
+   "n": 10024,
+   "meanEdge": 0.68,
+   "edgeCI": [
+    0.566,
+    0.798
+   ],
+   "sd": 10.17,
+   "higherRankedWins": 0.531,
+   "winCI": [
+    0.525,
+    0.538
+   ]
+  },
+  {
+   "pos": "RB",
+   "rankGap": "4-8",
+   "n": 14734,
+   "meanEdge": 1.75,
+   "edgeCI": [
+    1.494,
+    2.034
+   ],
+   "sd": 10.23,
+   "higherRankedWins": 0.573,
+   "winCI": [
+    0.561,
+    0.586
+   ]
+  },
+  {
+   "pos": "RB",
+   "rankGap": "9-15",
+   "n": 16514,
+   "meanEdge": 3.24,
+   "edgeCI": [
+    2.642,
+    3.825
+   ],
+   "sd": 10.26,
+   "higherRankedWins": 0.633,
+   "winCI": [
+    0.611,
+    0.656
+   ]
+  },
+  {
+   "pos": "RB",
+   "rankGap": "16+",
+   "n": 20524,
+   "meanEdge": 6.32,
+   "edgeCI": [
+    5.286,
+    7.377
+   ],
+   "sd": 10.67,
+   "higherRankedWins": 0.734,
+   "winCI": [
+    0.702,
+    0.768
+   ]
+  },
+  {
+   "pos": "TE",
+   "rankGap": "1-3 spots",
+   "n": 4713,
+   "meanEdge": 0.65,
+   "edgeCI": [
+    0.574,
+    0.715
+   ],
+   "sd": 8.34,
+   "higherRankedWins": 0.536,
+   "winCI": [
+    0.529,
+    0.543
+   ]
+  },
+  {
+   "pos": "TE",
+   "rankGap": "4-8",
+   "n": 5896,
+   "meanEdge": 1.78,
+   "edgeCI": [
+    1.606,
+    1.952
+   ],
+   "sd": 8.32,
+   "higherRankedWins": 0.592,
+   "winCI": [
+    0.577,
+    0.606
+   ]
+  },
+  {
+   "pos": "TE",
+   "rankGap": "9-15",
+   "n": 4125,
+   "meanEdge": 3.44,
+   "edgeCI": [
+    3.028,
+    3.903
+   ],
+   "sd": 8.65,
+   "higherRankedWins": 0.653,
+   "winCI": [
+    0.628,
+    0.679
+   ]
+  },
+  {
+   "pos": "TE",
+   "rankGap": "16+",
+   "n": 295,
+   "meanEdge": 5.36,
+   "edgeCI": [
+    4.424,
+    6.103
+   ],
+   "sd": 8.83,
+   "higherRankedWins": 0.761,
+   "winCI": [
+    0.736,
+    0.785
+   ]
+  },
+  {
+   "pos": "WR",
+   "rankGap": "1-3 spots",
+   "n": 13444,
+   "meanEdge": 0.45,
+   "edgeCI": [
+    0.407,
+    0.492
+   ],
+   "sd": 9.7,
+   "higherRankedWins": 0.516,
+   "winCI": [
+    0.514,
+    0.518
+   ]
+  },
+  {
+   "pos": "WR",
+   "rankGap": "4-8",
+   "n": 20476,
+   "meanEdge": 1.17,
+   "edgeCI": [
+    1.107,
+    1.24
+   ],
+   "sd": 9.71,
+   "higherRankedWins": 0.548,
+   "winCI": [
+    0.541,
+    0.556
+   ]
+  },
+  {
+   "pos": "WR",
+   "rankGap": "9-15",
+   "n": 24577,
+   "meanEdge": 2.11,
+   "edgeCI": [
+    1.937,
+    2.306
+   ],
+   "sd": 9.72,
+   "higherRankedWins": 0.582,
+   "winCI": [
+    0.571,
+    0.596
+   ]
+  },
+  {
+   "pos": "WR",
+   "rankGap": "16+",
+   "n": 51345,
+   "meanEdge": 4.62,
+   "edgeCI": [
+    4.241,
+    5.08
+   ],
+   "sd": 9.99,
+   "higherRankedWins": 0.679,
+   "winCI": [
+    0.666,
+    0.694
+   ]
+  },
+  {
+   "pos": "All",
+   "rankGap": "1-3 spots",
+   "n": 34720,
+   "meanEdge": 0.61,
+   "edgeCI": [
+    0.574,
+    0.655
+   ],
+   "sd": 9.78,
+   "higherRankedWins": 0.527,
+   "winCI": [
+    0.525,
+    0.529
+   ]
+  },
+  {
+   "pos": "All",
+   "rankGap": "4-8",
+   "n": 50007,
+   "meanEdge": 1.62,
+   "edgeCI": [
+    1.54,
+    1.723
+   ],
+   "sd": 9.84,
+   "higherRankedWins": 0.567,
+   "winCI": [
+    0.561,
+    0.573
+   ]
+  },
+  {
+   "pos": "All",
+   "rankGap": "9-15",
+   "n": 53520,
+   "meanEdge": 2.91,
+   "edgeCI": [
+    2.677,
+    3.167
+   ],
+   "sd": 9.97,
+   "higherRankedWins": 0.616,
+   "winCI": [
+    0.606,
+    0.627
+   ]
+  },
+  {
+   "pos": "All",
+   "rankGap": "16+",
+   "n": 75702,
+   "meanEdge": 5.21,
+   "edgeCI": [
+    4.796,
+    5.728
+   ],
+   "sd": 10.23,
+   "higherRankedWins": 0.698,
+   "winCI": [
+    0.683,
+    0.716
+   ]
+  }
+ ],
+ "needed": [
+  {
+   "trueEdgePoints": 0.25,
+   "decisions": 11994,
+   "seasonsAt5LeaguesAnd2CallsAWeek": 70.6
+  },
+  {
+   "trueEdgePoints": 0.5,
+   "decisions": 2998,
+   "seasonsAt5LeaguesAnd2CallsAWeek": 17.6
+  },
+  {
+   "trueEdgePoints": 1.0,
+   "decisions": 750,
+   "seasonsAt5LeaguesAnd2CallsAWeek": 4.4
+  },
+  {
+   "trueEdgePoints": 2.0,
+   "decisions": 187,
+   "seasonsAt5LeaguesAnd2CallsAWeek": 1.1
+  },
+  {
+   "trueEdgePoints": 3.0,
+   "decisions": 83,
+   "seasonsAt5LeaguesAnd2CallsAWeek": 0.5
+  }
+ ],
+ "sdCloseCall": 9.78
+}

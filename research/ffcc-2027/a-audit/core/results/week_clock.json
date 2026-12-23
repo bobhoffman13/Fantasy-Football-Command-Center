@@ -1,0 +1,33 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "script": "exp-week-clock.mjs",
+  "readOn": "2026-12-23",
+  "caveat": "Convenience sample of public files. Few carry a capture time, so the exact hour of the change is not known."
+ },
+ "regularSeasonSamples": 60,
+ "weekOneAheadOfDisplayWeek": 20,
+ "displayWeekAhead": 0,
+ "samplesWithCaptureTime": [
+  {
+   "easternTime": "Tuesday 6 PM",
+   "week": 16,
+   "displayWeek": 15
+  },
+  {
+   "easternTime": "Monday 12 AM",
+   "week": 10,
+   "displayWeek": 10
+  },
+  {
+   "easternTime": "Tuesday 1 PM",
+   "week": 16,
+   "displayWeek": 15
+  },
+  {
+   "easternTime": "Monday 12 PM",
+   "week": 1,
+   "displayWeek": 1
+  }
+ ]
+}

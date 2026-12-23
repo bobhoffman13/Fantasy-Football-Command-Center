@@ -1,0 +1,140 @@
+{
+ "_meta": {
+  "label": "prices REAL (page opened), amounts of text and hours ASSUMED",
+  "opened": "2026-12-23",
+  "prices": {
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "seen": "opened"
+  },
+  "weeksPerMonth": 4.35,
+  "thinkingFactor": {
+   "claude-haiku-5-5": 1,
+   "claude-sonnet-5-6": 3,
+   "claude-opus-5-6": 3
+  }
+ },
+ "usdPerMillionTokens": {
+  "claude-haiku-5-5": {
+   "in": 0.1,
+   "out": 0.5,
+   "cacheWrite": 0.125,
+   "cacheRead": 0.01,
+   "longFrom": 100000,
+   "long": {
+    "in": 0.5,
+    "out": 2.5,
+    "cacheWrite": 0.625,
+    "cacheRead": 0.05
+   }
+  },
+  "claude-sonnet-5-6": {
+   "in": 2,
+   "out": 10,
+   "cacheWrite": 2.5,
+   "cacheRead": 0.1
+  },
+  "claude-opus-5-6": {
+   "in": 4,
+   "out": 20,
+   "cacheWrite": 5,
+   "cacheRead": 0.2
+  }
+ },
+ "webSearchUsdPer1000": 10,
+ "llm": {
+  "read news pages": {
+   "assumed": "60 pages a week from a fixed list, 2,500 tokens each",
+   "usdPerMonth": {
+    "claude-haiku-5-5": 0.098,
+    "claude-sonnet-5-6": 2.739,
+    "claude-opus-5-6": 5.479
+   }
+  },
+  "reword explanations": {
+   "assumed": "40 a week",
+   "usdPerMonth": {
+    "claude-haiku-5-5": 0.031,
+    "claude-sonnet-5-6": 1.322,
+    "claude-opus-5-6": 2.644
+   }
+  },
+  "draft trade messages": {
+   "assumed": "20 a month",
+   "usdPerMonth": {
+    "claude-haiku-5-5": 0.005,
+    "claude-sonnet-5-6": 0.19,
+    "claude-opus-5-6": 0.38
+   }
+  },
+  "conversation inside the app": {
+   "assumed": "100 questions a month, each with the whole briefing",
+   "usdPerMonth": {
+    "claude-haiku-5-5": 0.105,
+    "claude-sonnet-5-6": 3.1,
+    "claude-opus-5-6": 6.2
+   }
+  },
+  "web search for every starter on Sunday": {
+   "assumed": "45 searches a Sunday, 8,000 tokens of results each",
+   "usdPerMonth": {
+    "claude-haiku-5-5": 2.128,
+    "claude-sonnet-5-6": 5.968,
+    "claude-opus-5-6": 9.979
+   }
+  },
+  "an agent that goes through five leagues every day": {
+   "assumed": "10 steps per league and day, 30,000 tokens each, nine tenths from the cache",
+   "usdPerMonth": {
+    "claude-haiku-5-5": 1.343,
+    "claude-sonnet-5-6": 37.8,
+    "claude-opus-5-6": 75.6
+   }
+  }
+ },
+ "waitingJob": {
+  "say": "a job that starts four to six hours early every Sunday and waits for the final list",
+  "minutesPerMonth": [
+   1044,
+   1565
+  ],
+  "freeMinutes": 2000
+ },
+ "parts": {
+  "app": {
+   "say": "static app on GitHub Pages",
+   "hours": 4,
+   "usd": 0,
+   "why": "check before the season, changes at Sleeper"
+  },
+  "file": {
+   "say": "monthly backup file by hand",
+   "hours": 1,
+   "usd": 0,
+   "why": "twelve times five minutes"
+  },
+  "repo": {
+   "say": "private GitHub repositories, two keys on the phone",
+   "hours": 1,
+   "usd": 0,
+   "why": "new keys once a year, one restore test"
+  },
+  "pc": {
+   "say": "home PC that fetches the ranking files",
+   "hours": 6,
+   "usd": 0,
+   "why": "sign-in expired, page changed, updates, power cuts. Electricity not counted: a PC that runs all day only for this costs about 5 to 10 dollars a month (50 W, ASSUMED)"
+  },
+  "job": {
+   "say": "one free scheduled job a day in the private repository",
+   "hours": 1.5,
+   "usd": 0,
+   "why": "a failed run now and then, one version change a year. 30 runs x 2 minutes = 60 of 2,000 free minutes a month"
+  },
+  "backend": {
+   "say": "small backend with a database",
+   "hours": 12,
+   "usd": 0,
+   "why": "access rules, keys, backups, changes by the provider, waking it up. $0 only while the free plan is enough; Supabase Pro starts at $25 a month"
+  }
+ }
+}

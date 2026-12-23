@@ -1,0 +1,775 @@
+{
+ "_meta": {
+  "label": "REAL weekly points and dated consensus ranks; SYNTHETIC rosters and schedules",
+  "seasons": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "leaguesPerSeason": 40,
+  "caveat": "Static drafted rosters set by consensus. Real leagues add trades, waivers and absent managers, so true team strength may spread more than here."
+ },
+ "teamWeekSd": 23.6,
+ "trueTeamSd": 9.8,
+ "impliedPriorWeeks": 5.8,
+ "gameWin": {
+  "n": 14400,
+  "brierApp": 0.2364,
+  "brierCoinFlip": 0.25,
+  "ciAppMinusCoin": [
+   -0.0169,
+   -0.0109
+  ],
+  "byPriorWeeks": {
+   "0": 0.2432,
+   "3": 0.2364,
+   "6": 0.2355,
+   "10": 0.2363,
+   "15": 0.2378,
+   "25": 0.2404
+  },
+  "ciPrior10MinusPrior3": [
+   -0.001,
+   0.0008
+  ],
+  "bins": [
+   {
+    "range": "0-0.1",
+    "n": 16,
+    "said": 0.084,
+    "happened": 0.438
+   },
+   {
+    "range": "0.1-0.2",
+    "n": 241,
+    "said": 0.166,
+    "happened": 0.22
+   },
+   {
+    "range": "0.2-0.3",
+    "n": 1085,
+    "said": 0.26,
+    "happened": 0.3
+   },
+   {
+    "range": "0.3-0.4",
+    "n": 2314,
+    "said": 0.354,
+    "happened": 0.38
+   },
+   {
+    "range": "0.4-0.5",
+    "n": 3428,
+    "said": 0.451,
+    "happened": 0.454
+   },
+   {
+    "range": "0.5-0.6",
+    "n": 3508,
+    "said": 0.548,
+    "happened": 0.547
+   },
+   {
+    "range": "0.6-0.7",
+    "n": 2428,
+    "said": 0.645,
+    "happened": 0.614
+   },
+   {
+    "range": "0.7-0.8",
+    "n": 1101,
+    "said": 0.74,
+    "happened": 0.681
+   },
+   {
+    "range": "0.8-0.9",
+    "n": 259,
+    "said": 0.831,
+    "happened": 0.761
+   },
+   {
+    "range": "0.9-1",
+    "n": 20,
+    "said": 0.915,
+    "happened": 0.9
+   }
+  ]
+ },
+ "playoff": {
+  "after 4 of 13 weeks": {
+   "n": 2880,
+   "brier": 0.1815,
+   "brierBaseRate": 0.25,
+   "bins": [
+    {
+     "range": "0-0.1",
+     "n": 494,
+     "said": 0.038,
+     "happened": 0.119
+    },
+    {
+     "range": "0.1-0.2",
+     "n": 296,
+     "said": 0.146,
+     "happened": 0.243
+    },
+    {
+     "range": "0.2-0.3",
+     "n": 239,
+     "said": 0.251,
+     "happened": 0.347
+    },
+    {
+     "range": "0.3-0.4",
+     "n": 228,
+     "said": 0.349,
+     "happened": 0.351
+    },
+    {
+     "range": "0.4-0.5",
+     "n": 181,
+     "said": 0.45,
+     "happened": 0.475
+    },
+    {
+     "range": "0.5-0.6",
+     "n": 212,
+     "said": 0.549,
+     "happened": 0.476
+    },
+    {
+     "range": "0.6-0.7",
+     "n": 224,
+     "said": 0.647,
+     "happened": 0.616
+    },
+    {
+     "range": "0.7-0.8",
+     "n": 208,
+     "said": 0.752,
+     "happened": 0.76
+    },
+    {
+     "range": "0.8-0.9",
+     "n": 265,
+     "said": 0.851,
+     "happened": 0.725
+    },
+    {
+     "range": "0.9-1",
+     "n": 533,
+     "said": 0.964,
+     "happened": 0.884
+    }
+   ],
+   "oneChangeAtATime": {
+    "prior 6 weeks, strength treated as known": {
+     "brier": 0.1777,
+     "ciMinusApp": [
+      -0.0054,
+      -0.0026
+     ],
+     "saidAbove90": {
+      "n": 441,
+      "said": 0.954,
+      "happened": 0.893,
+      "ciSaidMinusHappened": [
+       0.0284,
+       0.089
+      ]
+     }
+    },
+    "prior 3 weeks, unknown strength drawn": {
+     "brier": 0.1774,
+     "ciMinusApp": [
+      -0.0051,
+      -0.0031
+     ],
+     "saidAbove90": {
+      "n": 396,
+      "said": 0.953,
+      "happened": 0.896,
+      "ciSaidMinusHappened": [
+       0.0261,
+       0.0827
+      ]
+     }
+    },
+    "prior 6 weeks, unknown strength drawn": {
+     "brier": 0.1759,
+     "ciMinusApp": [
+      -0.0077,
+      -0.0038
+     ],
+     "saidAbove90": {
+      "n": 316,
+      "said": 0.947,
+      "happened": 0.921,
+      "ciSaidMinusHappened": [
+       0.0013,
+       0.0529
+      ]
+     }
+    }
+   },
+   "appSaidAbove90": {
+    "ciSaidMinusHappened": [
+     0.0433,
+     0.125
+    ],
+    "bySeason": {
+     "2021": {
+      "n": 72,
+      "said": 0.96,
+      "happened": 0.875
+     },
+     "2022": {
+      "n": 91,
+      "said": 0.962,
+      "happened": 0.945
+     },
+     "2023": {
+      "n": 90,
+      "said": 0.964,
+      "happened": 0.878
+     },
+     "2024": {
+      "n": 91,
+      "said": 0.968,
+      "happened": 0.802
+     },
+     "2025": {
+      "n": 92,
+      "said": 0.964,
+      "happened": 0.88
+     },
+     "2026": {
+      "n": 97,
+      "said": 0.965,
+      "happened": 0.918
+     }
+    }
+   },
+   "withUnknownStrength": {
+    "brier": 0.1759,
+    "ciMinusApp": [
+     -0.0077,
+     -0.0038
+    ],
+    "bins": [
+     {
+      "range": "0-0.1",
+      "n": 281,
+      "said": 0.051,
+      "happened": 0.068
+     },
+     {
+      "range": "0.1-0.2",
+      "n": 299,
+      "said": 0.153,
+      "happened": 0.177
+     },
+     {
+      "range": "0.2-0.3",
+      "n": 309,
+      "said": 0.252,
+      "happened": 0.288
+     },
+     {
+      "range": "0.3-0.4",
+      "n": 296,
+      "said": 0.35,
+      "happened": 0.351
+     },
+     {
+      "range": "0.4-0.5",
+      "n": 262,
+      "said": 0.451,
+      "happened": 0.424
+     },
+     {
+      "range": "0.5-0.6",
+      "n": 296,
+      "said": 0.55,
+      "happened": 0.544
+     },
+     {
+      "range": "0.6-0.7",
+      "n": 261,
+      "said": 0.65,
+      "happened": 0.693
+     },
+     {
+      "range": "0.7-0.8",
+      "n": 278,
+      "said": 0.75,
+      "happened": 0.719
+     },
+     {
+      "range": "0.8-0.9",
+      "n": 282,
+      "said": 0.851,
+      "happened": 0.819
+     },
+     {
+      "range": "0.9-1",
+      "n": 316,
+      "said": 0.947,
+      "happened": 0.921
+     }
+    ]
+   }
+  },
+  "after 7 of 13 weeks": {
+   "n": 2880,
+   "brier": 0.1426,
+   "brierBaseRate": 0.25,
+   "bins": [
+    {
+     "range": "0-0.1",
+     "n": 699,
+     "said": 0.028,
+     "happened": 0.084
+    },
+    {
+     "range": "0.1-0.2",
+     "n": 226,
+     "said": 0.148,
+     "happened": 0.177
+    },
+    {
+     "range": "0.2-0.3",
+     "n": 169,
+     "said": 0.244,
+     "happened": 0.302
+    },
+    {
+     "range": "0.3-0.4",
+     "n": 170,
+     "said": 0.35,
+     "happened": 0.394
+    },
+    {
+     "range": "0.4-0.5",
+     "n": 150,
+     "said": 0.446,
+     "happened": 0.407
+    },
+    {
+     "range": "0.5-0.6",
+     "n": 164,
+     "said": 0.549,
+     "happened": 0.573
+    },
+    {
+     "range": "0.6-0.7",
+     "n": 199,
+     "said": 0.65,
+     "happened": 0.598
+    },
+    {
+     "range": "0.7-0.8",
+     "n": 189,
+     "said": 0.75,
+     "happened": 0.672
+    },
+    {
+     "range": "0.8-0.9",
+     "n": 245,
+     "said": 0.852,
+     "happened": 0.816
+    },
+    {
+     "range": "0.9-1",
+     "n": 669,
+     "said": 0.971,
+     "happened": 0.93
+    }
+   ],
+   "oneChangeAtATime": {
+    "prior 6 weeks, strength treated as known": {
+     "brier": 0.1416,
+     "ciMinusApp": [
+      -0.0022,
+      0.0002
+     ],
+     "saidAbove90": {
+      "n": 622,
+      "said": 0.969,
+      "happened": 0.937,
+      "ciSaidMinusHappened": [
+       0.0177,
+       0.0455
+      ]
+     }
+    },
+    "prior 3 weeks, unknown strength drawn": {
+     "brier": 0.141,
+     "ciMinusApp": [
+      -0.0025,
+      -0.0006
+     ],
+     "saidAbove90": {
+      "n": 600,
+      "said": 0.968,
+      "happened": 0.937,
+      "ciSaidMinusHappened": [
+       0.0159,
+       0.045
+      ]
+     }
+    },
+    "prior 6 weeks, unknown strength drawn": {
+     "brier": 0.1405,
+     "ciMinusApp": [
+      -0.0041,
+      -0.0002
+     ],
+     "saidAbove90": {
+      "n": 565,
+      "said": 0.966,
+      "happened": 0.949,
+      "ciSaidMinusHappened": [
+       0.0048,
+       0.0302
+      ]
+     }
+    }
+   },
+   "appSaidAbove90": {
+    "ciSaidMinusHappened": [
+     0.0284,
+     0.0558
+    ],
+    "bySeason": {
+     "2021": {
+      "n": 109,
+      "said": 0.971,
+      "happened": 0.917
+     },
+     "2022": {
+      "n": 111,
+      "said": 0.966,
+      "happened": 0.946
+     },
+     "2023": {
+      "n": 109,
+      "said": 0.972,
+      "happened": 0.936
+     },
+     "2024": {
+      "n": 111,
+      "said": 0.972,
+      "happened": 0.91
+     },
+     "2025": {
+      "n": 107,
+      "said": 0.975,
+      "happened": 0.916
+     },
+     "2026": {
+      "n": 122,
+      "said": 0.972,
+      "happened": 0.951
+     }
+    }
+   },
+   "withUnknownStrength": {
+    "brier": 0.1405,
+    "ciMinusApp": [
+     -0.0044,
+     0.0001
+    ],
+    "bins": [
+     {
+      "range": "0-0.1",
+      "n": 587,
+      "said": 0.032,
+      "happened": 0.065
+     },
+     {
+      "range": "0.1-0.2",
+      "n": 245,
+      "said": 0.145,
+      "happened": 0.184
+     },
+     {
+      "range": "0.2-0.3",
+      "n": 210,
+      "said": 0.245,
+      "happened": 0.233
+     },
+     {
+      "range": "0.3-0.4",
+      "n": 186,
+      "said": 0.35,
+      "happened": 0.387
+     },
+     {
+      "range": "0.4-0.5",
+      "n": 184,
+      "said": 0.448,
+      "happened": 0.391
+     },
+     {
+      "range": "0.5-0.6",
+      "n": 213,
+      "said": 0.55,
+      "happened": 0.563
+     },
+     {
+      "range": "0.6-0.7",
+      "n": 205,
+      "said": 0.649,
+      "happened": 0.59
+     },
+     {
+      "range": "0.7-0.8",
+      "n": 219,
+      "said": 0.752,
+      "happened": 0.735
+     },
+     {
+      "range": "0.8-0.9",
+      "n": 266,
+      "said": 0.851,
+      "happened": 0.85
+     },
+     {
+      "range": "0.9-1",
+      "n": 565,
+      "said": 0.966,
+      "happened": 0.949
+     }
+    ]
+   }
+  },
+  "after 10 of 13 weeks": {
+   "n": 2880,
+   "brier": 0.0931,
+   "brierBaseRate": 0.25,
+   "bins": [
+    {
+     "range": "0-0.1",
+     "n": 877,
+     "said": 0.018,
+     "happened": 0.025
+    },
+    {
+     "range": "0.1-0.2",
+     "n": 184,
+     "said": 0.143,
+     "happened": 0.19
+    },
+    {
+     "range": "0.2-0.3",
+     "n": 135,
+     "said": 0.248,
+     "happened": 0.267
+    },
+    {
+     "range": "0.3-0.4",
+     "n": 118,
+     "said": 0.348,
+     "happened": 0.407
+    },
+    {
+     "range": "0.4-0.5",
+     "n": 118,
+     "said": 0.449,
+     "happened": 0.415
+    },
+    {
+     "range": "0.5-0.6",
+     "n": 115,
+     "said": 0.549,
+     "happened": 0.53
+    },
+    {
+     "range": "0.6-0.7",
+     "n": 116,
+     "said": 0.651,
+     "happened": 0.603
+    },
+    {
+     "range": "0.7-0.8",
+     "n": 176,
+     "said": 0.751,
+     "happened": 0.722
+    },
+    {
+     "range": "0.8-0.9",
+     "n": 164,
+     "said": 0.853,
+     "happened": 0.848
+    },
+    {
+     "range": "0.9-1",
+     "n": 877,
+     "said": 0.98,
+     "happened": 0.973
+    }
+   ],
+   "oneChangeAtATime": {
+    "prior 6 weeks, strength treated as known": {
+     "brier": 0.0931,
+     "ciMinusApp": [
+      -0.0004,
+      0.0004
+     ],
+     "saidAbove90": {
+      "n": 861,
+      "said": 0.98,
+      "happened": 0.976,
+      "ciSaidMinusHappened": [
+       -0.0027,
+       0.0119
+      ]
+     }
+    },
+    "prior 3 weeks, unknown strength drawn": {
+     "brier": 0.0927,
+     "ciMinusApp": [
+      -0.0009,
+      0.0001
+     ],
+     "saidAbove90": {
+      "n": 844,
+      "said": 0.981,
+      "happened": 0.98,
+      "ciSaidMinusHappened": [
+       -0.0072,
+       0.0114
+      ]
+     }
+    },
+    "prior 6 weeks, unknown strength drawn": {
+     "brier": 0.0929,
+     "ciMinusApp": [
+      -0.0008,
+      0.0005
+     ],
+     "saidAbove90": {
+      "n": 832,
+      "said": 0.981,
+      "happened": 0.978,
+      "ciSaidMinusHappened": [
+       -0.0061,
+       0.0117
+      ]
+     }
+    }
+   },
+   "appSaidAbove90": {
+    "ciSaidMinusHappened": [
+     0.0043,
+     0.0123
+    ],
+    "bySeason": {
+     "2021": {
+      "n": 139,
+      "said": 0.981,
+      "happened": 0.978
+     },
+     "2022": {
+      "n": 144,
+      "said": 0.976,
+      "happened": 0.972
+     },
+     "2023": {
+      "n": 150,
+      "said": 0.98,
+      "happened": 0.973
+     },
+     "2024": {
+      "n": 147,
+      "said": 0.981,
+      "happened": 0.973
+     },
+     "2025": {
+      "n": 135,
+      "said": 0.984,
+      "happened": 0.978
+     },
+     "2026": {
+      "n": 162,
+      "said": 0.981,
+      "happened": 0.963
+     }
+    }
+   },
+   "withUnknownStrength": {
+    "brier": 0.0929,
+    "ciMinusApp": [
+     -0.0008,
+     0.0004
+    ],
+    "bins": [
+     {
+      "range": "0-0.1",
+      "n": 848,
+      "said": 0.019,
+      "happened": 0.019
+     },
+     {
+      "range": "0.1-0.2",
+      "n": 192,
+      "said": 0.145,
+      "happened": 0.203
+     },
+     {
+      "range": "0.2-0.3",
+      "n": 138,
+      "said": 0.25,
+      "happened": 0.254
+     },
+     {
+      "range": "0.3-0.4",
+      "n": 124,
+      "said": 0.345,
+      "happened": 0.395
+     },
+     {
+      "range": "0.4-0.5",
+      "n": 128,
+      "said": 0.451,
+      "happened": 0.359
+     },
+     {
+      "range": "0.5-0.6",
+      "n": 124,
+      "said": 0.55,
+      "happened": 0.565
+     },
+     {
+      "range": "0.6-0.7",
+      "n": 127,
+      "said": 0.649,
+      "happened": 0.614
+     },
+     {
+      "range": "0.7-0.8",
+      "n": 178,
+      "said": 0.747,
+      "happened": 0.747
+     },
+     {
+      "range": "0.8-0.9",
+      "n": 189,
+      "said": 0.855,
+      "happened": 0.847
+     },
+     {
+      "range": "0.9-1",
+      "n": 832,
+      "said": 0.981,
+      "happened": 0.978
+     }
+    ]
+   }
+  }
+ }
+}

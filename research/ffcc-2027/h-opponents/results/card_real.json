@@ -1,0 +1,124 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "what": "opponents.mjs run on real leagues every 4 weeks from March 2020 to March 2021; trades: next 24 weeks, pick-ups: rest of the season, 1 = average rival",
+  "leagues": 559,
+  "intervals": "95%, leagues resampled"
+ },
+ "approach": {
+  "league_dates": 8365,
+  "first_choice_trades_in_4_weeks": [
+   0.31,
+   [
+    0.295,
+    0.322
+   ]
+  ],
+  "average_manager": [
+   0.193,
+   [
+    0.186,
+    0.199
+   ]
+  ],
+  "last_three": [
+   0.132,
+   [
+    0.127,
+    0.137
+   ]
+  ]
+ },
+ "trades": {
+  "more": {
+   "cards": 3553,
+   "card_says": 2.237,
+   "later_true": [
+    2.115,
+    [
+     2.006,
+     2.219
+    ]
+   ]
+  },
+  "about average": {
+   "cards": 40525,
+   "card_says": 0.98,
+   "later_true": [
+    0.974,
+    [
+     0.963,
+     0.984
+    ]
+   ]
+  },
+  "not enough evidence": {
+   "cards": 16659,
+   "card_says": 1.007,
+   "later_true": [
+    1.006,
+    [
+     1.003,
+     1.009
+    ]
+   ]
+  },
+  "less": {
+   "cards": 5467,
+   "card_says": 0.442,
+   "later_true": [
+    0.532,
+    [
+     0.5,
+     0.563
+    ]
+   ]
+  }
+ },
+ "pickups": {
+  "more": {
+   "cards": 2130,
+   "card_says": 2.772,
+   "later_true": [
+    3.12,
+    [
+     2.949,
+     3.272
+    ]
+   ]
+  },
+  "about average": {
+   "cards": 18642,
+   "card_says": 0.98,
+   "later_true": [
+    0.981,
+    [
+     0.969,
+     0.993
+    ]
+   ]
+  },
+  "not enough evidence": {
+   "cards": 1146,
+   "card_says": 1.163,
+   "later_true": [
+    1.095,
+    [
+     1.058,
+     1.133
+    ]
+   ]
+  },
+  "less": {
+   "cards": 4914,
+   "card_says": 0.346,
+   "later_true": [
+    0.286,
+    [
+     0.269,
+     0.304
+    ]
+   ]
+  }
+ }
+}

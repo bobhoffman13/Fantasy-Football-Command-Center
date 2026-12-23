@@ -1,0 +1,11 @@
+{
+ "format": "ffcc-proposal",
+ "version": 1,
+ "id": "p-2026-12-23-1",
+ "briefing": "b-2026-12-23-0900",
+ "decision": "lineup-2026-w16-one",
+ "kind": "question",
+ "text": "The list is not from PlayerProfiler. Do you want to load your own list first?",
+ "from": "R2D2",
+ "at": "2026-12-23T17:05:00Z"
+}

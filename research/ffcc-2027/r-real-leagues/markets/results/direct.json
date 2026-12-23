@@ -1,0 +1,226 @@
+{
+ "_meta": {"label": "REAL", "modelRank": "balance.py for the same trades, so the two columns should agree"},
+ "oneForOne": {
+  "superflex": {
+   "1.01": {"n": 4},
+   "1.02-1.03": {"n": 17},
+   "1.04-1.06": {
+    "n": 34,
+    "medianRankOfPlayer": 40.5,
+    "ci": [26.59, 61.76],
+    "q25": 25.75,
+    "q75": 56.75,
+    "modelRank": 34.57
+   },
+   "1.07-1.09": {
+    "n": 38,
+    "medianRankOfPlayer": 54.5,
+    "ci": [45.4, 71.81],
+    "q25": 46.25,
+    "q75": 67.75,
+    "modelRank": 47.63
+   },
+   "1.10-1.12": {
+    "n": 55,
+    "medianRankOfPlayer": 68.0,
+    "ci": [54.87, 87.39],
+    "q25": 53.5,
+    "q75": 86.5,
+    "modelRank": 63.19
+   },
+   "2.01-2.06": {
+    "n": 121,
+    "medianRankOfPlayer": 90.0,
+    "ci": [81.0, 111.4],
+    "q25": 78.0,
+    "q75": 122.0,
+    "modelRank": 86.3
+   },
+   "2.07-2.12": {
+    "n": 120,
+    "medianRankOfPlayer": 135.5,
+    "ci": [115.8, 150.8],
+    "q25": 107.8,
+    "q75": 175.2,
+    "modelRank": 128.0
+   },
+   "round 3": {
+    "n": 186,
+    "medianRankOfPlayer": 180.5,
+    "ci": [162.0, 201.2],
+    "q25": 147.0,
+    "q75": 222.5,
+    "modelRank": 190.9
+   },
+   "round 4": {
+    "n": 146,
+    "medianRankOfPlayer": 243.5,
+    "ci": [227.1, 262.3],
+    "q25": 211.2,
+    "q75": 287.0,
+    "modelRank": 295.4
+   },
+   "next year's round 1": {
+    "n": 170,
+    "medianRankOfPlayer": 72.0,
+    "ci": [59.87, 80.0],
+    "q25": 52.0,
+    "q75": 91.75,
+    "modelRank": 63.16
+   },
+   "next year's round 2": {
+    "n": 348,
+    "medianRankOfPlayer": 145.5,
+    "ci": [131.0, 161.0],
+    "q25": 115.0,
+    "q75": 192.0,
+    "modelRank": 154.1
+   },
+   "next year's round 3": {
+    "n": 302,
+    "medianRankOfPlayer": 212.0,
+    "ci": [189.0, 233.5],
+    "q25": 164.0,
+    "q75": 249.0,
+    "modelRank": 233.5
+   },
+   "next year's round 4": {
+    "n": 143,
+    "medianRankOfPlayer": 231.0,
+    "ci": [204.0, 253.9],
+    "q25": 194.0,
+    "q75": 287.0,
+    "modelRank": 294.5
+   }
+  },
+  "oneqb": {
+   "1.01": {"n": 4},
+   "1.02-1.03": {"n": 8},
+   "1.04-1.06": {"n": 11},
+   "1.07-1.09": {"n": 13},
+   "1.10-1.12": {
+    "n": 36,
+    "medianRankOfPlayer": 63.5,
+    "ci": [49.45, 78.1],
+    "q25": 49.75,
+    "q75": 72.25,
+    "modelRank": 56.9
+   },
+   "2.01-2.06": {
+    "n": 43,
+    "medianRankOfPlayer": 97.0,
+    "ci": [80.96, 111.1],
+    "q25": 81.5,
+    "q75": 109.5,
+    "modelRank": 81.36
+   },
+   "2.07-2.12": {
+    "n": 54,
+    "medianRankOfPlayer": 124.5,
+    "ci": [114.0, 144.0],
+    "q25": 104.5,
+    "q75": 143.2,
+    "modelRank": 114.3
+   },
+   "round 3": {
+    "n": 85,
+    "medianRankOfPlayer": 164.0,
+    "ci": [146.0, 203.0],
+    "q25": 138.0,
+    "q75": 216.0,
+    "modelRank": 161.7
+   },
+   "round 4": {
+    "n": 77,
+    "medianRankOfPlayer": 230.0,
+    "ci": [202.4, 261.8],
+    "q25": 190.0,
+    "q75": 278.0,
+    "modelRank": 254.0
+   },
+   "next year's round 1": {
+    "n": 53,
+    "medianRankOfPlayer": 61.0,
+    "ci": [46.71, 75.17],
+    "q25": 46.0,
+    "q75": 76.0,
+    "modelRank": 49.47
+   },
+   "next year's round 2": {
+    "n": 140,
+    "medianRankOfPlayer": 132.0,
+    "ci": [117.0, 149.6],
+    "q25": 102.8,
+    "q75": 174.8,
+    "modelRank": 129.7
+   },
+   "next year's round 3": {
+    "n": 126,
+    "medianRankOfPlayer": 205.5,
+    "ci": [179.5, 219.6],
+    "q25": 162.5,
+    "q75": 248.8,
+    "modelRank": 200.4
+   },
+   "next year's round 4": {
+    "n": 67,
+    "medianRankOfPlayer": 222.0,
+    "ci": [190.9, 247.8],
+    "q25": 189.5,
+    "q75": 266.0,
+    "modelRank": 243.1
+   }
+  }
+ },
+ "whenTheSingleIsTheBestAsset": {
+  "superflex": {
+   "2 for 1": {
+    "n": 484,
+    "consensusValue": {
+     "median": 0.6591,
+     "ci": [0.5986, 0.7348],
+     "q25": 0.4641,
+     "q75": 0.9008
+    },
+    "marketPrice": {
+     "median": 0.9069,
+     "ci": [0.8316, 0.9799],
+     "q25": 0.6191,
+     "q75": 1.163
+    }
+   },
+   "3 for 1": {
+    "n": 82,
+    "consensusValue": {
+     "median": 0.7602,
+     "ci": [0.6251, 0.9218],
+     "q25": 0.5673,
+     "q75": 0.9554
+    },
+    "marketPrice": {
+     "median": 0.7855,
+     "ci": [0.6803, 1.075],
+     "q25": 0.6457,
+     "q75": 1.185
+    }
+   }
+  },
+  "oneQb": {
+   "2 for 1": {
+    "n": 182,
+    "consensusValue": {
+     "median": 0.7018,
+     "ci": [0.5631, 0.8299],
+     "q25": 0.4294,
+     "q75": 0.9329
+    },
+    "marketPrice": {
+     "median": 0.8137,
+     "ci": [0.6804, 0.9993],
+     "q25": 0.5645,
+     "q75": 1.121
+    }
+   }
+  }
+ }
+}

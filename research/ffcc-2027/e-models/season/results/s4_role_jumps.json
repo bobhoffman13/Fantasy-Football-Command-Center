@@ -1,0 +1,182 @@
+{
+ "_meta": {
+  "evidence": "REAL, 2013 to 2025",
+  "jump": "share in one game minus the average of the previous 3 played games (same team)",
+  "kept": "(average of the next 4 played games minus the earlier average) / jump",
+  "interval": "95%, seasons and players resampled"
+ },
+ "RB rb_share +0.20": {
+  "all jumps": {
+   "n": 738,
+   "average_jump": 0.3125,
+   "kept_share_of_jump": [
+    0.4224,
+    0.3513,
+    0.4993
+   ],
+   "kept_more_than_half": [
+    0.4133,
+    0.3489,
+    0.477
+   ]
+  },
+  "a teammate with a bigger role was out": {
+   "n": 276,
+   "average_jump": 0.3675,
+   "kept_share_of_jump": [
+    0.3942,
+    0.2736,
+    0.5084
+   ],
+   "kept_more_than_half": [
+    0.4275,
+    0.3074,
+    0.5458
+   ]
+  },
+  "nobody ahead was out": {
+   "n": 462,
+   "average_jump": 0.2796,
+   "kept_share_of_jump": [
+    0.4446,
+    0.3584,
+    0.5432
+   ],
+   "kept_more_than_half": [
+    0.4048,
+    0.3215,
+    0.4926
+   ]
+  },
+  "two such games in a row": {
+   "n": 251,
+   "average_jump": 0.3604,
+   "kept_share_of_jump": [
+    0.5865,
+    0.4686,
+    0.7063
+   ],
+   "kept_more_than_half": [
+    0.5817,
+    0.4752,
+    0.6875
+   ]
+  }
+ },
+ "WR tgt_share +0.10": {
+  "all jumps": {
+   "n": 1098,
+   "average_jump": 0.1511,
+   "kept_share_of_jump": [
+    0.2447,
+    0.2012,
+    0.2897
+   ],
+   "kept_more_than_half": [
+    0.2495,
+    0.2068,
+    0.2964
+   ]
+  },
+  "a teammate with a bigger role was out": {
+   "n": 300,
+   "average_jump": 0.1546,
+   "kept_share_of_jump": [
+    0.3283,
+    0.2619,
+    0.3969
+   ],
+   "kept_more_than_half": [
+    0.3233,
+    0.2448,
+    0.4016
+   ]
+  },
+  "nobody ahead was out": {
+   "n": 798,
+   "average_jump": 0.1498,
+   "kept_share_of_jump": [
+    0.2122,
+    0.163,
+    0.2707
+   ],
+   "kept_more_than_half": [
+    0.2218,
+    0.1738,
+    0.276
+   ]
+  },
+  "two such games in a row": {
+   "n": 205,
+   "average_jump": 0.1599,
+   "kept_share_of_jump": [
+    0.4157,
+    0.3178,
+    0.5144
+   ],
+   "kept_more_than_half": [
+    0.4244,
+    0.3,
+    0.5481
+   ]
+  }
+ },
+ "TE tgt_share +0.08": {
+  "all jumps": {
+   "n": 573,
+   "average_jump": 0.1214,
+   "kept_share_of_jump": [
+    0.2718,
+    0.2199,
+    0.3273
+   ],
+   "kept_more_than_half": [
+    0.2723,
+    0.2164,
+    0.3246
+   ]
+  },
+  "a teammate with a bigger role was out": {
+   "n": 91,
+   "average_jump": 0.1232,
+   "kept_share_of_jump": [
+    0.3192,
+    0.1958,
+    0.4631
+   ],
+   "kept_more_than_half": [
+    0.2747,
+    0.124,
+    0.4364
+   ]
+  },
+  "nobody ahead was out": {
+   "n": 482,
+   "average_jump": 0.1211,
+   "kept_share_of_jump": [
+    0.2627,
+    0.2079,
+    0.3149
+   ],
+   "kept_more_than_half": [
+    0.2718,
+    0.214,
+    0.3314
+   ]
+  },
+  "two such games in a row": {
+   "n": 110,
+   "average_jump": 0.1325,
+   "kept_share_of_jump": [
+    0.4664,
+    0.3371,
+    0.609
+   ],
+   "kept_more_than_half": [
+    0.4636,
+    0.3109,
+    0.6311
+   ]
+  }
+ }
+}

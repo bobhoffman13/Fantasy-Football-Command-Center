@@ -1,0 +1,494 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "what": "a top-12 player for 2 or 3 players of one other team; ratio = summed price of the package / price of the star; starSideNeeds = ratio at which the title odds of the side giving the star do not change on average, otherSideCanPay = the same for the other side",
+  "cells": "[estimate, 95% low, high], leave one league out, 12 leagues per preset",
+  "prices": "dynasty: synthetic consensus price on the DynastyProcess curve; redraft: points above replacement",
+  "formulas": "error = typical distance (log scale, about percent) between fair by the formula and unchanged title odds, over preset x size x shape; settings chosen on half of the leagues and tested on the other half",
+  "command": "node research/ffcc-2027/b-valuation/consolidation.mjs"
+ },
+ "byPreset": {
+  "dynastySfTep": {
+   "2-for-1": {
+    "starSideNeeds": [
+     0.73,
+     0.69,
+     0.78
+    ],
+    "otherSideCanPay": [
+     0.65,
+     0.59,
+     0.71
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.8,
+     "1.2-1.5": 0.83,
+     "1.7-2.3": null
+    },
+    "trades": 1008
+   },
+   "3-for-1": {
+    "starSideNeeds": [
+     0.67,
+     0.62,
+     0.72
+    ],
+    "otherSideCanPay": [
+     0.48,
+     0.38,
+     0.58
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.79,
+     "1.2-1.5": 0.85,
+     "1.7-2.3": null
+    },
+    "trades": 1008
+   }
+  },
+  "dynastySfDeep": {
+   "2-for-1": {
+    "starSideNeeds": [
+     0.74,
+     0.69,
+     0.79
+    ],
+    "otherSideCanPay": [
+     0.66,
+     0.6,
+     0.72
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.69,
+     "1.2-1.5": 0.89,
+     "1.7-2.3": null
+    },
+    "trades": 1008
+   },
+   "3-for-1": {
+    "starSideNeeds": [
+     0.63,
+     0.55,
+     0.7
+    ],
+    "otherSideCanPay": [
+     0.4,
+     0.18,
+     0.62
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.77,
+     "1.2-1.5": 0.8,
+     "1.7-2.3": null
+    },
+    "trades": 1008
+   }
+  },
+  "dynasty1QbTep": {
+   "2-for-1": {
+    "starSideNeeds": [
+     0.98,
+     0.88,
+     1.08
+    ],
+    "otherSideCanPay": [
+     0.85,
+     0.79,
+     0.9
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.47,
+     "1.2-1.5": 0.66,
+     "1.7-2.3": null
+    },
+    "trades": 1008
+   },
+   "3-for-1": {
+    "starSideNeeds": [
+     0.95,
+     0.9,
+     1
+    ],
+    "otherSideCanPay": [
+     0.83,
+     0.79,
+     0.87
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.57,
+     "1.2-1.5": 0.75,
+     "1.7-2.3": 1
+    },
+    "trades": 1008
+   }
+  },
+  "redraftHalf": {
+   "2-for-1": {
+    "starSideNeeds": [
+     1.25,
+     1.19,
+     1.31
+    ],
+    "otherSideCanPay": [
+     1.05,
+     1.01,
+     1.1
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.14,
+     "1.2-1.5": 0.72,
+     "1.7-2.3": null
+    },
+    "trades": 1008
+   },
+   "3-for-1": {
+    "starSideNeeds": [
+     1.3,
+     1.27,
+     1.32
+    ],
+    "otherSideCanPay": [
+     1.02,
+     0.99,
+     1.04
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.13,
+     "1.2-1.5": 0.58,
+     "1.7-2.3": 0.86
+    },
+    "trades": 1008
+   }
+  },
+  "redraftSf": {
+   "2-for-1": {
+    "starSideNeeds": [
+     1.1,
+     1.05,
+     1.15
+    ],
+    "otherSideCanPay": [
+     1.02,
+     1,
+     1.05
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.28,
+     "1.2-1.5": 0.79,
+     "1.7-2.3": null
+    },
+    "trades": 1008
+   },
+   "3-for-1": {
+    "starSideNeeds": [
+     1.17,
+     1.12,
+     1.22
+    ],
+    "otherSideCanPay": [
+     1,
+     0.98,
+     1.03
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.25,
+     "1.2-1.5": 0.67,
+     "1.7-2.3": 0.85
+    },
+    "trades": 1008
+   }
+  }
+ },
+ "fullBench_vs_openSpots": {
+  "fullBench": {
+   "2-for-1": {
+    "starSideNeeds": [
+     0.73,
+     0.69,
+     0.78
+    ],
+    "otherSideCanPay": [
+     0.65,
+     0.59,
+     0.71
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.8,
+     "1.2-1.5": 0.83,
+     "1.7-2.3": null
+    },
+    "trades": 1008
+   },
+   "3-for-1": {
+    "starSideNeeds": [
+     0.67,
+     0.62,
+     0.72
+    ],
+    "otherSideCanPay": [
+     0.48,
+     0.38,
+     0.58
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.79,
+     "1.2-1.5": 0.85,
+     "1.7-2.3": null
+    },
+    "trades": 1008
+   }
+  },
+  "threeOpenSpots": {
+   "2-for-1": {
+    "starSideNeeds": [
+     0.73,
+     0.69,
+     0.78
+    ],
+    "otherSideCanPay": [
+     0.65,
+     0.59,
+     0.71
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.8,
+     "1.2-1.5": 0.83,
+     "1.7-2.3": null
+    },
+    "trades": 1008
+   },
+   "3-for-1": {
+    "starSideNeeds": [
+     0.67,
+     0.62,
+     0.72
+    ],
+    "otherSideCanPay": [
+     0.48,
+     0.38,
+     0.58
+    ],
+    "starSideGainsAt": {
+     "0.9-1.1": 0.79,
+     "1.2-1.5": 0.85,
+     "1.7-2.3": null
+    },
+    "trades": 1008
+   }
+  }
+ },
+ "withInSeasonLearning": {
+  "2-for-1": {
+   "starSideNeeds": [
+    0.73,
+    0.68,
+    0.78
+   ],
+   "otherSideCanPay": [
+    0.64,
+    0.58,
+    0.7
+   ],
+   "starSideGainsAt": {
+    "0.9-1.1": 0.78,
+    "1.2-1.5": 0.83,
+    "1.7-2.3": null
+   },
+   "trades": 1008
+  },
+  "3-for-1": {
+   "starSideNeeds": [
+    0.65,
+    0.59,
+    0.7
+   ],
+   "otherSideCanPay": [
+    0.44,
+    0.33,
+    0.56
+   ],
+   "starSideGainsAt": {
+    "0.9-1.1": 0.81,
+    "1.2-1.5": 0.9,
+    "1.7-2.3": null
+   },
+   "trades": 1008
+  }
+ },
+ "formulas": {
+  "dynasty": {
+   "plain sum": {
+    "bestSetting": 0,
+    "errorSameLeagues": 0.365,
+    "errorUnseenLeagues": 0.422,
+    "parity": {
+     "dynasty1QbTep 2-for-1 even": 0.98,
+     "dynasty1QbTep 2-for-1 lopsided": 0.99,
+     "dynasty1QbTep 3-for-1 even": 0.9,
+     "dynasty1QbTep 3-for-1 lopsided": 0.97,
+     "dynastySfDeep 2-for-1 even": 0.6,
+     "dynastySfDeep 2-for-1 lopsided": 0.76,
+     "dynastySfDeep 3-for-1 even": null,
+     "dynastySfDeep 3-for-1 lopsided": 0.63,
+     "dynastySfTep 2-for-1 even": 0.48,
+     "dynastySfTep 2-for-1 lopsided": 0.75,
+     "dynastySfTep 3-for-1 even": null,
+     "dynastySfTep 3-for-1 lopsided": 0.67
+    }
+   },
+   "flat tax per extra player": {
+    "bestSetting": -0.2,
+    "errorSameLeagues": 0.284,
+    "errorUnseenLeagues": 0.24,
+    "parity": {
+     "dynasty1QbTep 2-for-1 even": 1.16,
+     "dynasty1QbTep 2-for-1 lopsided": 1.23,
+     "dynasty1QbTep 3-for-1 even": null,
+     "dynasty1QbTep 3-for-1 lopsided": 1.34,
+     "dynastySfDeep 2-for-1 even": 0.64,
+     "dynastySfDeep 2-for-1 lopsided": 0.89,
+     "dynastySfDeep 3-for-1 even": null,
+     "dynastySfDeep 3-for-1 lopsided": 0.88,
+     "dynastySfTep 2-for-1 even": 0.56,
+     "dynastySfTep 2-for-1 lopsided": 0.89,
+     "dynastySfTep 3-for-1 even": null,
+     "dynastySfTep 3-for-1 lopsided": 0.92
+    }
+   },
+   "power law": {
+    "bestSetting": 0.8,
+    "errorSameLeagues": 0.304,
+    "errorUnseenLeagues": 0.272,
+    "parity": {
+     "dynasty1QbTep 2-for-1 even": 1.15,
+     "dynasty1QbTep 2-for-1 lopsided": 1.14,
+     "dynasty1QbTep 3-for-1 even": 1.19,
+     "dynasty1QbTep 3-for-1 lopsided": 1.17,
+     "dynastySfDeep 2-for-1 even": 0.64,
+     "dynastySfDeep 2-for-1 lopsided": 0.81,
+     "dynastySfDeep 3-for-1 even": null,
+     "dynastySfDeep 3-for-1 lopsided": 0.71,
+     "dynastySfTep 2-for-1 even": 0.55,
+     "dynastySfTep 2-for-1 lopsided": 0.8,
+     "dynastySfTep 3-for-1 even": null,
+     "dynastySfTep 3-for-1 lopsided": 0.75
+    }
+   },
+   "roster-spot cost": {
+    "bestSetting": -500,
+    "errorSameLeagues": 0.299,
+    "errorUnseenLeagues": 0.414,
+    "parity": {
+     "dynasty1QbTep 2-for-1 even": 1.03,
+     "dynasty1QbTep 2-for-1 lopsided": 1.03,
+     "dynasty1QbTep 3-for-1 even": 1.01,
+     "dynasty1QbTep 3-for-1 lopsided": 1.07,
+     "dynastySfDeep 2-for-1 even": 0.65,
+     "dynastySfDeep 2-for-1 lopsided": 0.8,
+     "dynastySfDeep 3-for-1 even": null,
+     "dynastySfDeep 3-for-1 lopsided": 0.72,
+     "dynastySfTep 2-for-1 even": 0.52,
+     "dynastySfTep 2-for-1 lopsided": 0.79,
+     "dynastySfTep 3-for-1 even": null,
+     "dynastySfTep 3-for-1 lopsided": 0.76
+    }
+   },
+   "premium on the best asset": {
+    "bestSetting": -0.2,
+    "errorSameLeagues": 0.279,
+    "errorUnseenLeagues": 0.353,
+    "parity": {
+     "dynasty1QbTep 2-for-1 even": 1.21,
+     "dynasty1QbTep 2-for-1 lopsided": 1.24,
+     "dynasty1QbTep 3-for-1 even": null,
+     "dynasty1QbTep 3-for-1 lopsided": 1.19,
+     "dynastySfDeep 2-for-1 even": 0.74,
+     "dynastySfDeep 2-for-1 lopsided": 0.93,
+     "dynastySfDeep 3-for-1 even": null,
+     "dynastySfDeep 3-for-1 lopsided": 0.77,
+     "dynastySfTep 2-for-1 even": 0.54,
+     "dynastySfTep 2-for-1 lopsided": 0.93,
+     "dynastySfTep 3-for-1 even": null,
+     "dynastySfTep 3-for-1 lopsided": 0.81
+    }
+   }
+  },
+  "redraft": {
+   "plain sum": {
+    "bestSetting": 0,
+    "errorSameLeagues": 0.202,
+    "errorUnseenLeagues": 0.211,
+    "parity": {
+     "redraftHalf 2-for-1 even": 1.27,
+     "redraftHalf 2-for-1 lopsided": 1.22,
+     "redraftHalf 3-for-1 even": 1.35,
+     "redraftHalf 3-for-1 lopsided": 1.28,
+     "redraftSf 2-for-1 even": 1.09,
+     "redraftSf 2-for-1 lopsided": 1.14,
+     "redraftSf 3-for-1 even": 1.19,
+     "redraftSf 3-for-1 lopsided": 1.17
+    }
+   },
+   "flat tax per extra player": {
+    "bestSetting": 0.125,
+    "errorSameLeagues": 0.082,
+    "errorUnseenLeagues": 0.085,
+    "parity": {
+     "redraftHalf 2-for-1 even": 1.11,
+     "redraftHalf 2-for-1 lopsided": 1.1,
+     "redraftHalf 3-for-1 even": 1.02,
+     "redraftHalf 3-for-1 lopsided": 0.98,
+     "redraftSf 2-for-1 even": 0.94,
+     "redraftSf 2-for-1 lopsided": 1.04,
+     "redraftSf 3-for-1 even": 0.89,
+     "redraftSf 3-for-1 lopsided": 0.89
+    }
+   },
+   "power law": {
+    "bestSetting": 1.3,
+    "errorSameLeagues": 0.071,
+    "errorUnseenLeagues": 0.073,
+    "parity": {
+     "redraftHalf 2-for-1 even": 1.08,
+     "redraftHalf 2-for-1 lopsided": 1.11,
+     "redraftHalf 3-for-1 even": 1.07,
+     "redraftHalf 3-for-1 lopsided": 1.06,
+     "redraftSf 2-for-1 even": 0.92,
+     "redraftSf 2-for-1 lopsided": 1.05,
+     "redraftSf 3-for-1 even": 0.93,
+     "redraftSf 3-for-1 lopsided": 0.97
+    }
+   },
+   "roster-spot cost": {
+    "bestSetting": 100,
+    "errorSameLeagues": 0.098,
+    "errorUnseenLeagues": 0.1,
+    "parity": {
+     "redraftHalf 2-for-1 even": 1.11,
+     "redraftHalf 2-for-1 lopsided": 1.08,
+     "redraftHalf 3-for-1 even": 1.03,
+     "redraftHalf 3-for-1 lopsided": 1,
+     "redraftSf 2-for-1 even": 0.91,
+     "redraftSf 2-for-1 lopsided": 0.98,
+     "redraftSf 3-for-1 even": 0.88,
+     "redraftSf 3-for-1 lopsided": 0.84
+    }
+   },
+   "premium on the best asset": {
+    "bestSetting": 0.2,
+    "errorSameLeagues": 0.067,
+    "errorUnseenLeagues": 0.076,
+    "parity": {
+     "redraftHalf 2-for-1 even": 1.06,
+     "redraftHalf 2-for-1 lopsided": 1.04,
+     "redraftHalf 3-for-1 even": 1.12,
+     "redraftHalf 3-for-1 lopsided": 1.08,
+     "redraftSf 2-for-1 even": 0.9,
+     "redraftSf 2-for-1 lopsided": 1,
+     "redraftSf 3-for-1 even": 0.99,
+     "redraftSf 3-for-1 lopsided": 0.98
+    }
+   }
+  }
+ }
+}

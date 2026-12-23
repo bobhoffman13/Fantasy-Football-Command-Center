@@ -1,0 +1,85 @@
+{
+ "chanceOfAYes": {
+  "label": "ASSUMED acceptance rate and spread, exact formula",
+  "offersPerManagerUntilRawRateBeatsAverage": {
+   "average 10%": {
+    "managers differ by 3 points (sd)": 101,
+    "managers differ by 5 points (sd)": 36,
+    "managers differ by 10 points (sd)": 9,
+    "managers differ by 15 points (sd)": 5
+   },
+   "average 20%": {
+    "managers differ by 3 points (sd)": 178,
+    "managers differ by 5 points (sd)": 64,
+    "managers differ by 10 points (sd)": 16,
+    "managers differ by 15 points (sd)": 8
+   },
+   "average 30%": {
+    "managers differ by 3 points (sd)": 234,
+    "managers differ by 5 points (sd)": 84,
+    "managers differ by 10 points (sd)": 21,
+    "managers differ by 15 points (sd)": 10
+   }
+  },
+  "note": "a rate pulled towards the average is never worse than the average, but with n offers it removes only n / (n + break-even) of the error"
+ },
+ "paysTooMuch": {
+  "label": "REAL",
+  "trades": 4541,
+  "managers": 3816,
+  "managersWithTwoOrMore": 2123,
+  "spreadOfOneTrade_sdLog": 0.679,
+  "betweenManagerVariance": [
+   0.029,
+   0.0177,
+   0.0428
+  ],
+  "shareOfVarianceThatIsTheManager": [
+   0.063,
+   0.038,
+   0.093
+  ],
+  "tradesUntilPersonalAverageBeatsZero": 15,
+  "atLeast": 10
+ },
+ "tradesPerManagerAndYear": {
+  "label": "REAL (r-real-leagues/behaviour)",
+  "inSeasonMean": 1.1201,
+  "beforeSeasonMean": 2.6337,
+  "inSeasonQuartiles": [
+   0.0,
+   1.0,
+   2.0
+  ]
+ },
+ "pooledModel": {
+  "label": "SYNTHETIC offers; strength of the signal REAL, average acceptance 20% ASSUMED",
+  "aucOfSignal": 0.666,
+  "offersInTheWholeLeague": {
+   "10": {
+    "modelBeatsAverage": 0.4,
+    "averageGainLogLoss": -0.0451
+   },
+   "25": {
+    "modelBeatsAverage": 0.65,
+    "averageGainLogLoss": -0.0028
+   },
+   "50": {
+    "modelBeatsAverage": 0.9,
+    "averageGainLogLoss": 0.0157
+   },
+   "100": {
+    "modelBeatsAverage": 0.97,
+    "averageGainLogLoss": 0.0206
+   },
+   "200": {
+    "modelBeatsAverage": 1.0,
+    "averageGainLogLoss": 0.023
+   },
+   "400": {
+    "modelBeatsAverage": 1.0,
+    "averageGainLogLoss": 0.0246
+   }
+  }
+ }
+}

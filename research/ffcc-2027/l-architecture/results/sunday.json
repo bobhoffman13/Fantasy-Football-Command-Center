@@ -1,0 +1,113 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "seasons": "2021-2025, regular season",
+  "source": "nflverse (CC-BY-4.0), a-audit/platform/results/exposure.json",
+  "worth_starting": "top 24 QB, 36 RB, 48 WR, 18 TE by half-PPR points per game over the previous 8 games",
+  "interval": "95%, resampling whole seasons (only five)"
+ },
+ "late_dropouts": {
+  "n": 314,
+  "startable_player_weeks": 11340,
+  "share_by_window": {
+   "before Sunday": {
+    "share": 0.111,
+    "n": 35,
+    "ci95": [
+     0.085,
+     0.145
+    ]
+   },
+   "Sunday 13:00": {
+    "share": 0.49,
+    "n": 154,
+    "ci95": [
+     0.453,
+     0.519
+    ]
+   },
+   "Sunday 16:05 and 16:25": {
+    "share": 0.239,
+    "n": 75,
+    "ci95": [
+     0.201,
+     0.282
+    ]
+   },
+   "Sunday night": {
+    "share": 0.076,
+    "n": 24,
+    "ci95": [
+     0.049,
+     0.106
+    ]
+   },
+   "Monday, Tuesday": {
+    "share": 0.07,
+    "n": 22,
+    "ci95": [
+     0.044,
+     0.097
+    ]
+   },
+   "Sunday 9:30 New York": {
+    "share": 0.013,
+    "n": 4,
+    "ci95": [
+     0.006,
+     0.018
+    ]
+   }
+  },
+  "caught_by": {
+   "one look, Sunday 85 minutes before 13:00 New York": {
+    "share": 0.49,
+    "ci95": [
+     0.453,
+     0.522
+    ]
+   },
+   "two looks, also before 16:05": {
+    "share": 0.729,
+    "ci95": [
+     0.685,
+     0.776
+    ]
+   },
+   "three looks, also before Sunday night": {
+    "share": 0.806,
+    "ci95": [
+     0.775,
+     0.842
+    ]
+   },
+   "four looks, also on Monday": {
+    "share": 0.876,
+    "ci95": [
+     0.84,
+     0.903
+    ]
+   }
+  }
+ },
+ "clever_alarm": {
+  "starters": 45,
+  "late_dropouts_per_week": 1.25,
+  "share_of_weeks_without_any": 0.349,
+  "share_of_weeks_without_any_in_the_two_sunday_afternoon_windows": 0.458,
+  "weeks": 90,
+  "assumption": "45 starting places, drop-outs independent of each other"
+ },
+ "github_schedule": {
+  "measured_gaps_minutes": {
+   "p10": 72,
+   "median": 121,
+   "p90": 263,
+   "longest": 372
+  },
+  "method": "straight lines between the measured quantiles; 361 runs in June and July 2026",
+  "chance_of_a_run_in_the_85_minutes_between_final_list_and_kickoff": 0.529,
+  "chance_with_15_minutes_left_to_react": 0.445,
+  "chance_that_no_run_starts_in_the_4_hours_before": 0.056
+ }
+}

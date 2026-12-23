@@ -1,0 +1,973 @@
+{
+ "_meta": {
+  "evidence": "REAL prices and points; friction is ASSUMED",
+  "swap": "one player for another whose price is within 10%, both worth 1000 or more, decided on the first of the month",
+  "gain": "difference of the two values after 12 months / price paid",
+  "friction": 0.1,
+  "real_premium": 0.2,
+  "interval": "t interval over league years",
+  "five": "five different players given on the same date"
+ },
+ "dsf": {
+  "old for young": {
+   "n_swaps": 996,
+   "players_given": 56,
+   "gain": {
+    "est": 0.5343,
+    "ci95": [
+     0.3344,
+     0.7343
+    ],
+    "p": 0.0018,
+    "seasons": 5,
+    "positive": 5
+   },
+   "gain_by_league_year": {
+    "2021": 0.4855,
+    "2022": 0.5175,
+    "2023": 0.2993,
+    "2024": 0.6667,
+    "2025": 0.7026
+   },
+   "gain_after_friction": 0.4343,
+   "one_swap_ahead": {
+    "est": 0.694,
+    "ci95": [
+     0.6192,
+     0.7688
+    ],
+    "p": 0.0,
+    "seasons": 5,
+    "positive": 5
+   },
+   "one_swap_ahead_after_friction": {
+    "est": 0.6335,
+    "ci95": [
+     0.5469,
+     0.7201
+    ],
+    "p": 0.0,
+    "seasons": 5,
+    "positive": 5
+   },
+   "gain_after_real_premium": 0.3343,
+   "one_swap_ahead_after_real_premium": {
+    "est": 0.5795,
+    "ci95": [
+     0.4975,
+     0.6614
+    ],
+    "p": 0.0,
+    "seasons": 5,
+    "positive": 5
+   },
+   "points_above_replacement_given_up_per_1000_value": {
+    "est": 16.1152,
+    "ci95": [
+     9.4183,
+     22.8122
+    ],
+    "p": 0.0026,
+    "seasons": 5,
+    "positive": 5
+   },
+   "five_swaps_ahead": {
+    "est": 0.8979,
+    "ci95": [
+     0.8238,
+     0.972
+    ],
+    "p": 0.0,
+    "seasons": 5,
+    "positive": 5
+   },
+   "five_swaps_ahead_after_friction": {
+    "est": 0.8311,
+    "ci95": [
+     0.7226,
+     0.9396
+    ],
+    "p": 0.0,
+    "seasons": 5,
+    "positive": 5
+   },
+   "only_1_june": {
+    "est": 0.782,
+    "ci95": [
+     0.3964,
+     1.1677
+    ],
+    "p": 0.0049,
+    "seasons": 5,
+    "positive": 5,
+    "by_league_year": {
+     "2021": 0.5113,
+     "2022": 0.825,
+     "2023": 0.4246,
+     "2024": 1.1514,
+     "2025": 0.9978
+    }
+   },
+   "only_1_september": {
+    "est": 0.6006,
+    "ci95": [
+     0.3996,
+     0.8017
+    ],
+    "p": 0.0012,
+    "seasons": 5,
+    "positive": 5,
+    "by_league_year": {
+     "2021": 0.565,
+     "2022": 0.7197,
+     "2023": 0.3542,
+     "2024": 0.5943,
+     "2025": 0.77
+    }
+   }
+  },
+  "old running back for young receiver": {
+   "n_swaps": 402,
+   "players_given": 25,
+   "gain": {
+    "est": 0.5355,
+    "ci95": [
+     0.3637,
+     0.7073
+    ],
+    "p": 0.001,
+    "seasons": 5,
+    "positive": 5
+   },
+   "gain_by_league_year": {
+    "2021": 0.6455,
+    "2022": 0.6678,
+    "2023": 0.3603,
+    "2024": 0.5857,
+    "2025": 0.4183
+   },
+   "gain_after_friction": 0.4355,
+   "one_swap_ahead": {
+    "est": 0.7623,
+    "ci95": [
+     0.6429,
+     0.8816
+    ],
+    "p": 0.0001,
+    "seasons": 5,
+    "positive": 5
+   },
+   "one_swap_ahead_after_friction": {
+    "est": 0.6849,
+    "ci95": [
+     0.5503,
+     0.8196
+    ],
+    "p": 0.0001,
+    "seasons": 5,
+    "positive": 5
+   },
+   "gain_after_real_premium": 0.3355,
+   "one_swap_ahead_after_real_premium": {
+    "est": 0.6202,
+    "ci95": [
+     0.518,
+     0.7224
+    ],
+    "p": 0.0001,
+    "seasons": 5,
+    "positive": 5
+   },
+   "points_above_replacement_given_up_per_1000_value": {
+    "est": 17.0204,
+    "ci95": [
+     1.1629,
+     32.8779
+    ],
+    "p": 0.0407,
+    "seasons": 5,
+    "positive": 4
+   },
+   "five_swaps_ahead": {
+    "est": 0.9467,
+    "ci95": [
+     0.8681,
+     1.0252
+    ],
+    "p": 0.0,
+    "seasons": 5,
+    "positive": 5
+   },
+   "five_swaps_ahead_after_friction": {
+    "est": 0.8941,
+    "ci95": [
+     0.7746,
+     1.0135
+    ],
+    "p": 0.0,
+    "seasons": 5,
+    "positive": 5
+   },
+   "only_1_june": {
+    "est": 0.6784,
+    "ci95": [
+     0.3323,
+     1.0245
+    ],
+    "p": 0.0055,
+    "seasons": 5,
+    "positive": 5,
+    "by_league_year": {
+     "2021": 0.5681,
+     "2022": 0.9747,
+     "2023": 0.548,
+     "2024": 0.9606,
+     "2025": 0.3405
+    }
+   },
+   "only_1_september": {
+    "est": 0.5404,
+    "ci95": [
+     0.1343,
+     0.9464
+    ],
+    "p": 0.0209,
+    "seasons": 5,
+    "positive": 5,
+    "by_league_year": {
+     "2021": 0.8359,
+     "2022": 0.8258,
+     "2023": 0.3753,
+     "2024": 0.063,
+     "2025": 0.6018
+    }
+   }
+  },
+  "falling for rising, same position and age group": {
+   "n_swaps": 291,
+   "players_given": 118,
+   "gain": {
+    "est": 0.1054,
+    "ci95": [
+     -0.0891,
+     0.3
+    ],
+    "p": 0.2069,
+    "seasons": 5,
+    "positive": 3
+   },
+   "gain_by_league_year": {
+    "2021": 0.3014,
+    "2022": 0.0645,
+    "2023": 0.2355,
+    "2024": -0.0533,
+    "2025": -0.021
+   },
+   "gain_after_friction": 0.0054,
+   "one_swap_ahead": {
+    "est": 0.5404,
+    "ci95": [
+     0.4624,
+     0.6184
+    ],
+    "p": 0.0,
+    "seasons": 5,
+    "positive": 5
+   },
+   "one_swap_ahead_after_friction": {
+    "est": 0.499,
+    "ci95": [
+     0.4226,
+     0.5755
+    ],
+    "p": 0.0001,
+    "seasons": 5,
+    "positive": 5
+   },
+   "gain_after_real_premium": -0.0946,
+   "one_swap_ahead_after_real_premium": {
+    "est": 0.4331,
+    "ci95": [
+     0.3329,
+     0.5334
+    ],
+    "p": 0.0003,
+    "seasons": 5,
+    "positive": 5
+   },
+   "points_above_replacement_given_up_per_1000_value": {
+    "est": -4.5919,
+    "ci95": [
+     -11.2546,
+     2.0708
+    ],
+    "p": 0.1282,
+    "seasons": 5,
+    "positive": 0
+   },
+   "five_swaps_ahead": {
+    "est": 0.6104,
+    "ci95": [
+     0.4735,
+     0.7472
+    ],
+    "p": 0.0002,
+    "seasons": 5,
+    "positive": 5
+   },
+   "five_swaps_ahead_after_friction": {
+    "est": 0.4738,
+    "ci95": [
+     0.3383,
+     0.6093
+    ],
+    "p": 0.0006,
+    "seasons": 5,
+    "positive": 5
+   },
+   "only_1_june": {
+    "est": -0.333,
+    "ci95": [
+     -1.4057,
+     0.7397
+    ],
+    "p": 0.4373,
+    "seasons": 5,
+    "positive": 2,
+    "by_league_year": {
+     "2021": -0.6798,
+     "2022": -1.6098,
+     "2023": 0.689,
+     "2024": -0.1016,
+     "2025": 0.0369
+    }
+   },
+   "only_1_september": {
+    "est": 0.2961,
+    "ci95": [
+     -0.3191,
+     0.9112
+    ],
+    "p": 0.2524,
+    "seasons": 5,
+    "positive": 4,
+    "by_league_year": {
+     "2021": -0.0839,
+     "2022": 1.1242,
+     "2023": 0.0575,
+     "2024": 0.0004,
+     "2025": 0.3821
+    }
+   }
+  },
+  "old and falling for young and rising": {
+   "n_swaps": 315,
+   "players_given": 47,
+   "gain": {
+    "est": 0.4997,
+    "ci95": [
+     0.3481,
+     0.6512
+    ],
+    "p": 0.0008,
+    "seasons": 5,
+    "positive": 5
+   },
+   "gain_by_league_year": {
+    "2021": 0.5298,
+    "2022": 0.4855,
+    "2023": 0.4661,
+    "2024": 0.3393,
+    "2025": 0.6776
+   },
+   "gain_after_friction": 0.3997,
+   "one_swap_ahead": {
+    "est": 0.662,
+    "ci95": [
+     0.5338,
+     0.7902
+    ],
+    "p": 0.0001,
+    "seasons": 5,
+    "positive": 5
+   },
+   "one_swap_ahead_after_friction": {
+    "est": 0.6184,
+    "ci95": [
+     0.4842,
+     0.7526
+    ],
+    "p": 0.0002,
+    "seasons": 5,
+    "positive": 5
+   },
+   "gain_after_real_premium": 0.2997,
+   "one_swap_ahead_after_real_premium": {
+    "est": 0.5849,
+    "ci95": [
+     0.4619,
+     0.708
+    ],
+    "p": 0.0002,
+    "seasons": 5,
+    "positive": 5
+   },
+   "points_above_replacement_given_up_per_1000_value": {
+    "est": 15.9871,
+    "ci95": [
+     4.4823,
+     27.4919
+    ],
+    "p": 0.0182,
+    "seasons": 5,
+    "positive": 5
+   },
+   "five_swaps_ahead": {
+    "est": 0.8529,
+    "ci95": [
+     0.7519,
+     0.9538
+    ],
+    "p": 0.0,
+    "seasons": 5,
+    "positive": 5
+   },
+   "five_swaps_ahead_after_friction": {
+    "est": 0.7532,
+    "ci95": [
+     0.5482,
+     0.9581
+    ],
+    "p": 0.0005,
+    "seasons": 5,
+    "positive": 5
+   },
+   "only_1_june": {
+    "est": -0.1081,
+    "ci95": [
+     -1.0226,
+     0.8065
+    ],
+    "p": 0.7319,
+    "seasons": 4,
+    "positive": 2,
+    "by_league_year": {
+     "2021": -0.1876,
+     "2022": 0.4568,
+     "2023": 0.1727,
+     "2024": -0.8741
+    }
+   },
+   "only_1_september": {
+    "est": 0.6069,
+    "ci95": [
+     0.1695,
+     1.0443
+    ],
+    "p": 0.0183,
+    "seasons": 5,
+    "positive": 5,
+    "by_league_year": {
+     "2021": 0.7088,
+     "2022": 0.8606,
+     "2023": 0.0738,
+     "2024": 0.4492,
+     "2025": 0.9421
+    }
+   }
+  }
+ },
+ "oneqb": {
+  "old for young": {
+   "n_swaps": 1297,
+   "players_given": 82,
+   "gain": {
+    "est": 0.5359,
+    "ci95": [
+     0.4137,
+     0.6582
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "gain_by_league_year": {
+    "2019": 0.6576,
+    "2020": 0.4903,
+    "2021": 0.5372,
+    "2022": 0.5248,
+    "2023": 0.2739,
+    "2024": 0.6354,
+    "2025": 0.6324
+   },
+   "gain_after_friction": 0.4359,
+   "one_swap_ahead": {
+    "est": 0.7375,
+    "ci95": [
+     0.6928,
+     0.7821
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "one_swap_ahead_after_friction": {
+    "est": 0.6716,
+    "ci95": [
+     0.627,
+     0.7161
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "gain_after_real_premium": 0.3359,
+   "one_swap_ahead_after_real_premium": {
+    "est": 0.6038,
+    "ci95": [
+     0.5548,
+     0.6527
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "points_above_replacement_given_up_per_1000_value": {
+    "est": 9.0433,
+    "ci95": [
+     2.861,
+     15.2257
+    ],
+    "p": 0.0117,
+    "seasons": 7,
+    "positive": 7
+   },
+   "five_swaps_ahead": {
+    "est": 0.9154,
+    "ci95": [
+     0.8706,
+     0.9602
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "five_swaps_ahead_after_friction": {
+    "est": 0.8485,
+    "ci95": [
+     0.7847,
+     0.9124
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "only_1_june": {
+    "est": 0.6229,
+    "ci95": [
+     0.455,
+     0.7907
+    ],
+    "p": 0.0001,
+    "seasons": 7,
+    "positive": 7,
+    "by_league_year": {
+     "2019": 0.6808,
+     "2020": 0.399,
+     "2021": 0.5378,
+     "2022": 0.7406,
+     "2023": 0.3992,
+     "2024": 0.8698,
+     "2025": 0.7327
+    }
+   },
+   "only_1_september": {
+    "est": 0.5708,
+    "ci95": [
+     0.3469,
+     0.7946
+    ],
+    "p": 0.0008,
+    "seasons": 7,
+    "positive": 7,
+    "by_league_year": {
+     "2019": 0.8048,
+     "2020": 0.8034,
+     "2021": 0.6368,
+     "2022": 0.7581,
+     "2023": 0.4729,
+     "2024": 0.2516,
+     "2025": 0.2679
+    }
+   }
+  },
+  "old running back for young receiver": {
+   "n_swaps": 614,
+   "players_given": 45,
+   "gain": {
+    "est": 0.5958,
+    "ci95": [
+     0.3905,
+     0.801
+    ],
+    "p": 0.0004,
+    "seasons": 7,
+    "positive": 7
+   },
+   "gain_by_league_year": {
+    "2019": 1.0462,
+    "2020": 0.5756,
+    "2021": 0.5618,
+    "2022": 0.6189,
+    "2023": 0.3247,
+    "2024": 0.5768,
+    "2025": 0.4663
+   },
+   "gain_after_friction": 0.4958,
+   "one_swap_ahead": {
+    "est": 0.806,
+    "ci95": [
+     0.7211,
+     0.891
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "one_swap_ahead_after_friction": {
+    "est": 0.7234,
+    "ci95": [
+     0.6338,
+     0.813
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "gain_after_real_premium": 0.3958,
+   "one_swap_ahead_after_real_premium": {
+    "est": 0.6404,
+    "ci95": [
+     0.5448,
+     0.7359
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "points_above_replacement_given_up_per_1000_value": {
+    "est": 10.2867,
+    "ci95": [
+     2.0513,
+     18.5221
+    ],
+    "p": 0.0223,
+    "seasons": 7,
+    "positive": 7
+   },
+   "five_swaps_ahead": {
+    "est": 0.9516,
+    "ci95": [
+     0.8915,
+     1.0117
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "five_swaps_ahead_after_friction": {
+    "est": 0.9011,
+    "ci95": [
+     0.8035,
+     0.9986
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "only_1_june": {
+    "est": 0.6148,
+    "ci95": [
+     0.3938,
+     0.8357
+    ],
+    "p": 0.0005,
+    "seasons": 7,
+    "positive": 7,
+    "by_league_year": {
+     "2019": 0.9233,
+     "2020": 0.379,
+     "2021": 0.3987,
+     "2022": 0.8795,
+     "2023": 0.4527,
+     "2024": 0.7898,
+     "2025": 0.4805
+    }
+   },
+   "only_1_september": {
+    "est": 0.8184,
+    "ci95": [
+     0.2922,
+     1.3446
+    ],
+    "p": 0.0089,
+    "seasons": 7,
+    "positive": 7,
+    "by_league_year": {
+     "2019": 1.6913,
+     "2020": 1.4636,
+     "2021": 0.6373,
+     "2022": 0.8969,
+     "2023": 0.2854,
+     "2024": 0.5376,
+     "2025": 0.2167
+    }
+   }
+  },
+  "falling for rising, same position and age group": {
+   "n_swaps": 447,
+   "players_given": 158,
+   "gain": {
+    "est": 0.2356,
+    "ci95": [
+     0.0599,
+     0.4113
+    ],
+    "p": 0.0168,
+    "seasons": 7,
+    "positive": 6
+   },
+   "gain_by_league_year": {
+    "2019": 0.5614,
+    "2020": 0.1891,
+    "2021": 0.2675,
+    "2022": 0.3264,
+    "2023": 0.2275,
+    "2024": -0.0644,
+    "2025": 0.1415
+   },
+   "gain_after_friction": 0.1356,
+   "one_swap_ahead": {
+    "est": 0.5964,
+    "ci95": [
+     0.5007,
+     0.6922
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "one_swap_ahead_after_friction": {
+    "est": 0.5528,
+    "ci95": [
+     0.4706,
+     0.635
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "gain_after_real_premium": 0.0356,
+   "one_swap_ahead_after_real_premium": {
+    "est": 0.4937,
+    "ci95": [
+     0.4204,
+     0.5669
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "points_above_replacement_given_up_per_1000_value": {
+    "est": -6.2138,
+    "ci95": [
+     -12.2358,
+     -0.1919
+    ],
+    "p": 0.045,
+    "seasons": 7,
+    "positive": 1
+   },
+   "five_swaps_ahead": {
+    "est": 0.7368,
+    "ci95": [
+     0.5879,
+     0.8856
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "five_swaps_ahead_after_friction": {
+    "est": 0.6218,
+    "ci95": [
+     0.4214,
+     0.8221
+    ],
+    "p": 0.0003,
+    "seasons": 7,
+    "positive": 7
+   },
+   "only_1_june": {
+    "est": -0.2441,
+    "ci95": [
+     -0.7332,
+     0.2449
+    ],
+    "p": 0.2557,
+    "seasons": 6,
+    "positive": 2,
+    "by_league_year": {
+     "2019": 0.2697,
+     "2020": -0.4789,
+     "2021": -0.4782,
+     "2022": -0.02,
+     "2023": 0.1805,
+     "2024": -0.938
+    }
+   },
+   "only_1_september": {
+    "est": 0.4881,
+    "ci95": [
+     0.0038,
+     0.9724
+    ],
+    "p": 0.0487,
+    "seasons": 7,
+    "positive": 6,
+    "by_league_year": {
+     "2019": 1.1994,
+     "2020": 0.1223,
+     "2021": -0.042,
+     "2022": 1.2378,
+     "2023": 0.2879,
+     "2024": 0.4724,
+     "2025": 0.1389
+    }
+   }
+  },
+  "old and falling for young and rising": {
+   "n_swaps": 407,
+   "players_given": 64,
+   "gain": {
+    "est": 0.6645,
+    "ci95": [
+     0.4635,
+     0.8654
+    ],
+    "p": 0.0002,
+    "seasons": 7,
+    "positive": 7
+   },
+   "gain_by_league_year": {
+    "2019": 0.8812,
+    "2020": 0.9621,
+    "2021": 0.6219,
+    "2022": 0.6871,
+    "2023": 0.3218,
+    "2024": 0.4979,
+    "2025": 0.6793
+   },
+   "gain_after_friction": 0.5645,
+   "one_swap_ahead": {
+    "est": 0.7476,
+    "ci95": [
+     0.6596,
+     0.8357
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "one_swap_ahead_after_friction": {
+    "est": 0.7145,
+    "ci95": [
+     0.6093,
+     0.8198
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "gain_after_real_premium": 0.4645,
+   "one_swap_ahead_after_real_premium": {
+    "est": 0.6646,
+    "ci95": [
+     0.568,
+     0.7613
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "points_above_replacement_given_up_per_1000_value": {
+    "est": 4.4918,
+    "ci95": [
+     -4.749,
+     13.7325
+    ],
+    "p": 0.2792,
+    "seasons": 7,
+    "positive": 5
+   },
+   "five_swaps_ahead": {
+    "est": 0.8969,
+    "ci95": [
+     0.7325,
+     1.0614
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "five_swaps_ahead_after_friction": {
+    "est": 0.8522,
+    "ci95": [
+     0.6732,
+     1.0311
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "only_1_june": {
+    "est": 0.5744,
+    "ci95": [
+     0.0568,
+     1.0921
+    ],
+    "p": 0.0349,
+    "seasons": 7,
+    "positive": 5,
+    "by_league_year": {
+     "2019": 1.0078,
+     "2020": 1.3565,
+     "2021": 0.5815,
+     "2022": 0.5484,
+     "2023": -0.0871,
+     "2024": -0.1925,
+     "2025": 0.8065
+    }
+   },
+   "only_1_september": {
+    "est": 0.6106,
+    "ci95": [
+     0.2079,
+     1.0134
+    ],
+    "p": 0.01,
+    "seasons": 7,
+    "positive": 6,
+    "by_league_year": {
+     "2019": 0.4596,
+     "2020": 1.3325,
+     "2021": 0.683,
+     "2022": 0.9378,
+     "2023": 0.553,
+     "2024": -0.0214,
+     "2025": 0.3299
+    }
+   }
+  }
+ }
+}

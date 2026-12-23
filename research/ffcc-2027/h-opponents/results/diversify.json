@@ -1,0 +1,90 @@
+{
+ "_meta": {
+  "label": "REAL conditional chances, calculated with a normal copula",
+  "columns": "number of starters two teams share in week 1, so before anything has happened",
+  "leagues": 5
+ },
+ "conditional": {
+  "0": 0.0615,
+  "1": 0.0914,
+  "2": 0.1249,
+  "3": 0.1633
+ },
+ "correlation": {
+  "0": -0.0841,
+  "1": 0.0277,
+  "2": 0.1305,
+  "3": 0.2307
+ },
+ "chance_per_league": {
+  "0.083": {
+   "expected_first_places": 0.4167,
+   "0": {
+    "at_least_one": 0.3675,
+    "sd": 0.5878,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.0
+   },
+   "1": {
+    "at_least_one": 0.3477,
+    "sd": 0.6287,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.0052
+   },
+   "2": {
+    "at_least_one": 0.3284,
+    "sd": 0.6717,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.0102
+   },
+   "3": {
+    "at_least_one": 0.3088,
+    "sd": 0.7178,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.0151
+   }
+  },
+  "0.127": {
+   "expected_first_places": 0.635,
+   "0": {
+    "at_least_one": 0.5173,
+    "sd": 0.6968,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.0
+   },
+   "1": {
+    "at_least_one": 0.485,
+    "sd": 0.7608,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.0102
+   },
+   "2": {
+    "at_least_one": 0.4557,
+    "sd": 0.8229,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.019
+   },
+   "3": {
+    "at_least_one": 0.4275,
+    "sd": 0.8859,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.0272
+   }
+  },
+  "0.177": {
+   "expected_first_places": 0.885,
+   "0": {
+    "at_least_one": 0.6549,
+    "sd": 0.7868,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.0
+   },
+   "1": {
+    "at_least_one": 0.6121,
+    "sd": 0.8753,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.0169
+   },
+   "2": {
+    "at_least_one": 0.575,
+    "sd": 0.9562,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.0305
+   },
+   "3": {
+    "at_least_one": 0.5401,
+    "sd": 1.0348,
+    "chance_per_league_you_may_lose_to_get_down_to_zero_shared": 0.0425
+   }
+  }
+ }
+}

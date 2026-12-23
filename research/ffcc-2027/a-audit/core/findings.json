@@ -1,0 +1,307 @@
+[
+ {
+  "id": "A1-01",
+  "severity": "high",
+  "status": "verified defect",
+  "title": "Season change loses league settings unless every league is renewed at the same time",
+  "consequence": "After you switch to 2027, a league that is not renewed yet disappears from the app, and when it is renewed it comes back as an unknown redraft league without ranking, alert limit and tiebreaker, and no message says so. The same happens if you type the new season in Setup, or if one request fails at launch.",
+  "evidence": [
+   "js/main.js:161 (only runs while the app is still on the old season)",
+   "js/main.js:44 (launch loads the leagues but carries nothing)",
+   "js/views/setup.js:64 (Connect carries nothing)",
+   "js/lib/rollover.js:43 (needs last season's list to have loaded)",
+   "js/views/setup.js:96 (Setup highlights a type guessed from the league name although nothing is stored, which hides the loss)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-01\" research/ffcc-2027/a-audit/core/rollover.test.mjs (three situations). Workaround today, also tested: set Setup back to 2026, restart, take the offer again.",
+  "expected": "A league takes over its settings whenever it first appears, however it was loaded.",
+  "correction": "Add inheritPatch() in js/lib/rollover.js (about 12 lines) and call it after every league load: launch, Setup > Connect, and the Switch button. Each league inherits once, so a setting cleared later stays cleared. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high (run through the real js/main.js)"
+ },
+ {
+  "id": "A1-02",
+  "severity": "medium",
+  "status": "verified defect",
+  "title": "A starter missing from the ranking file is benched and never named",
+  "consequence": "If the file spells one of your starters differently, the Lineup tab tells you to sit him; the only hint is a green \"91% matched\".",
+  "evidence": [
+   "js/views/components.js:58 (names are shown only below 80% and never on the Lineup tab)",
+   "js/lib/lineup.js:5 (missing means last)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-02\" research/ffcc-2027/a-audit/core/lineup.test.mjs",
+  "expected": "The page names your own starters that the ranking does not contain and asks you to check.",
+  "correction": "One orange line on the Lineup tab: \"Not in your rankings: <name>. Missing, or spelled differently\". Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high"
+ },
+ {
+  "id": "A1-03",
+  "severity": "high",
+  "status": "verified defect",
+  "title": "Superflex without the quarterback file: the tab benches your second quarterback",
+  "consequence": "When the flex file is there but the quarterback file is not (one failed download is enough), the tab says \"start\" an 8-point receiver and \"sit\" your second quarterback. Followed all season this costs about 8.4 points a week in superflex, 1.7 in a one-quarterback dynasty league (REAL points, SYNTHETIC rosters).",
+  "evidence": [
+   "js/lib/lineup.js:45 (a player without projection sorts below every projected one)",
+   "js/views/lineupview.js:188 (the gap is reported in a neutral grey box)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-03\" research/ffcc-2027/a-audit/core/lineup.test.mjs; cost: results/lineup_source.json, weeklyMinusFlexFileOnly",
+  "expected": "A warning that names the starters without a projection, before the START/SIT list.",
+  "correction": "The same orange line as A1-02, for weekly files: \"No projection this week: <names>. On bye, or missing from your files\". Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high for the behaviour, medium for the cost"
+ },
+ {
+  "id": "A1-04",
+  "severity": "medium",
+  "status": "verified defect",
+  "title": "A rookie Sleeper does not list yet gives his rank to a veteran with the same initial and last name",
+  "consequence": "In the weeks when your dynasty file already has the new class and Sleeper does not, unknown veterans show up as top assets in pickups and trades. In six real classes 53 of 338 top-300 rookies landed on somebody else, 28 of them on a player at another position.",
+  "evidence": [
+   "js/lib/match.js:154 (a single candidate is taken whatever his position or first name)",
+   "js/lib/match.js:171 (two rows on one player: the better rank wins, still \"matched\")"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-04\" research/ffcc-2027/a-audit/core/matching.test.mjs; counts: results/matching.json, rookiesMissing",
+  "expected": "No match is better than the wrong player: the row should be listed as unmatched.",
+  "correction": "In the last-resort step also ask for the same position, and for first names that start alike or the same team. Wrong landings fall from 53 to 7, and no correct match is lost on the two complete December files. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high for the behaviour; unknown on which day Sleeper adds a class"
+ },
+ {
+  "id": "A1-05",
+  "severity": "medium",
+  "status": "verified defect",
+  "title": "The app cannot know byes, but promises that bye-week players are never started",
+  "consequence": "Without a weekly file for the current week, a player on bye is a suggested starter. With a dynasty rank alone that is 43% of all team-weeks (77% in bye weeks) and costs about 4.9 points a week; last week's file is as bad (46%).",
+  "evidence": [
+   "js/lib/players.js:89 (Sleeper sends no such field: 0 of 421 real player objects, results/sleeper_payload_facts.json)",
+   "js/views/setup.js:441 (the promise)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-05\" research/ffcc-2027/a-audit/core/lineup.test.mjs; cost: results/lineup_source.json",
+  "expected": "Either real bye weeks, or a plain note that byes are unknown.",
+  "correction": "Now: correct the sentence in Setup and say it on the Lineup tab. Later: a small yearly table of 32 bye weeks from the public NFL schedule, used in enrichPlayer(). Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high"
+ },
+ {
+  "id": "A1-06",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "START/SIT pairs contradict themselves when a change goes through the flex slot",
+  "consequence": "The suggested lineup is right, but one line can read \"START 6.6, SIT 19.0, -12.4 more projected points\", which invites you to ignore a correct change.",
+  "evidence": [
+   "js/lib/lineup.js:102 (cause: pairs are formed by position, then \"the worst one left\", instead of by slot)",
+   "js/lib/actionplan.js:233 (Home uses the same function)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-06\" research/ffcc-2027/a-audit/core/lineup.test.mjs; frequency: results/lineup_source.json, startSitPairs",
+  "expected": "Each START names the player who really leaves the lineup for him.",
+  "correction": "Follow the slots: whoever held the slot either sits or moved to another slot, and so on. Backwards pairs fall from 844 of 13,410 weeks with two or more changes (6.3%) to 0. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high (this confirms the suspicion in docs/STATUS.md)"
+ },
+ {
+  "id": "A1-07",
+  "severity": "medium",
+  "status": "verified defect",
+  "title": "Without any ranking the tab still orders changes",
+  "consequence": "A league that has no ranking (for example after A1-01) still gets \"Changes to make: START X (NR), SIT Y (NR)\", decided by nothing but the order of the roster list.",
+  "evidence": [
+   "js/views/lineupview.js:77 (called without checking that a ranking exists)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-07\" research/ffcc-2027/a-audit/core/lineup.test.mjs",
+  "expected": "No START/SIT advice without a ranking.",
+  "correction": "Call lineupChanges() only when a weekly or season ranking applies. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high"
+ },
+ {
+  "id": "A1-08",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "Equal projections produce a swap worth \"0.0 more projected points\"",
+  "consequence": "You are asked to change a lineup for nothing, and may bench the better matchup.",
+  "evidence": [
+   "js/lib/lineup.js:44 (ranks break ties by file order)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-08\" research/ffcc-2027/a-audit/core/lineup.test.mjs",
+  "expected": "On a tie the player who already starts stays.",
+  "correction": "Order by projection and put current starters first. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high"
+ },
+ {
+  "id": "A1-09",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "TE premium disappears when the default weekly set is picked for a league by name",
+  "consequence": "Two choices that look the same in Setup (\"Default (Half PPR)\" and \"Half PPR\") give different lineups in a TE-premium league. Worth about 0.2 points a week at +0.5 and 0.6 at +1.0.",
+  "evidence": [
+   "js/lib/players.js:34 (the premium depends on how the set was chosen)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-09\" research/ffcc-2027/a-audit/core/lineup.test.mjs; value: results/weekly_scoring.json",
+  "expected": "The same file gives the same lineup.",
+  "correction": "Treat the set as generic when it is the app default, however it was picked. A separate set uploaded for one league stays untouched. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high"
+ },
+ {
+  "id": "A1-10",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "A weekly file for the wrong week can go unmentioned",
+  "consequence": "On Tuesdays Sleeper still reports last week as the week to display, so last week's file looks current. A file without a week column is never questioned.",
+  "evidence": [
+   "js/views/lineupview.js:128 (uses display_week; in 20 of 60 real in-season samples `week` was already one ahead, results/week_clock.json)",
+   "js/views/lineupview.js:134 (no week column: silent)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-10\" research/ffcc-2027/a-audit/core/lineup.test.mjs",
+  "expected": "The warning compares with the week the next lineup is for.",
+  "correction": "Use the larger of week and display_week; say so when the file has no week. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high for the behaviour, medium for the exact hour Sleeper switches"
+ },
+ {
+  "id": "A1-11",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "FLEX plus a narrower flex slot: the slot-by-slot method can miss the best lineup",
+  "consequence": "Only in leagues with FLEX and REC_FLEX or WRRB_FLEX (10 of 147 real leagues seen): 12% to 15% of weeks are not optimal, 0.2 to 0.35 points a week on average.",
+  "evidence": [
+   "js/lib/lineup.js:61 (flex slots are filled in Sleeper's order, and Sleeper lists the wide FLEX first)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-11\" research/ffcc-2027/a-audit/core/lineup.test.mjs; results/lineup_source.json, slotBySlotVersusExact; results/lineup_order.json",
+  "expected": "The lineup with the most points.",
+  "correction": "Fill the narrowest flex first (one line). Exact again for one narrow slot plus FLEX; with both narrow slots 6% of random rosters remain slightly off (0.06 points a week). Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high"
+ },
+ {
+  "id": "A1-12",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "Accents in the ranking file make a player unmatched",
+  "consequence": "A name such as \"Estimé\" is dropped from your rankings, so the player looks unranked everywhere.",
+  "evidence": [
+   "js/lib/match.js:28 (cause: é becomes a space)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-12\" research/ffcc-2027/a-audit/core/matching.test.mjs",
+  "expected": "Accents do not matter.",
+  "correction": "Fold accents before building the name keys (one line, used three times). Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high (confirms docs/STATUS.md; the weekly fixtures contain no accents, the dynasty file did)"
+ },
+ {
+  "id": "A1-13",
+  "severity": "medium",
+  "status": "verified defect",
+  "title": "Push alerts keep watching last season's leagues after the switch, while the card says alerts \"come along\"",
+  "consequence": "In 2027 the alert job still asks for the 2026 league, whose rosters no longer change. You would get no alert and no sign that the feature is dead until you export the file again.",
+  "evidence": [
+   "js/views/home.js:436 (the promise)",
+   "js/lib/alertconfig.js:44 (the exported file holds the old ids)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-13\" research/ffcc-2027/a-audit/core/rollover.test.mjs",
+  "expected": "The card reminds you to export the alert file again.",
+  "correction": "One sentence on the card when alert limits exist. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high for the ids and the text; the hosted job itself was not run"
+ },
+ {
+  "id": "A1-14",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "Playoff Race miscounts weeks in leagues that start late or have an odd number of teams",
+  "consequence": "Games already played count again in scenarios and odds, or the season never finishes. Rare: 2 of 147 real leagues start after week 1, none has an odd number of teams.",
+  "evidence": [
+   "js/lib/playoffs.js:106 (weeks = most games played by any team)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-14\" research/ffcc-2027/a-audit/core/playoffs-edge.test.mjs",
+  "expected": "The last finished week is read from the games themselves.",
+  "correction": "Count real games per week from start_week on and stop where they equal the records; keep today's formula as fallback when a week did not load. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high"
+ },
+ {
+  "id": "A1-15",
+  "severity": "medium",
+  "status": "verified defect",
+  "title": "Playoff odds are too sure of themselves early in the season",
+  "consequence": "After 4 of 13 weeks, teams shown at 90% or more (96% on average) made the playoffs 88% of the time; long shots shown at 4% made it 12% of the time. That can push you to buy or sell too early.",
+  "evidence": [
+   "js/lib/playoffsim.js:25 (the data asks for about 6)",
+   "js/lib/playoffsim.js:120 (the average of 4 games is treated as the true strength)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-15\" research/ffcc-2027/a-audit/core/playoffs-edge.test.mjs; results/playoff_calibration.json",
+  "expected": "\"90%\" means about 90%.",
+  "correction": "Prior of 6 weeks and a newly drawn team strength for every simulated season (5 lines; one app test pins the old constant and changes with it). Then 95% said, 92% happened. From week 10 on today's odds are already right. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "medium-high: REAL points, but SYNTHETIC rosters and only 6 seasons; gap 8 points, 95% interval 4.3 to 12.5"
+ },
+ {
+  "id": "A1-16",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "Home ignores divisions in the \"In playoff spot\" label",
+  "consequence": "A division leader who holds a playoff seed reads \"Outside\" on Home and \"in\" on the Playoff Race page.",
+  "evidence": [
+   "js/views/home.js:402 (rank only)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-16\" research/ffcc-2027/a-audit/core/playoffs-edge.test.mjs",
+  "expected": "Both pages agree.",
+  "correction": "Seed division winners first on Home too, unless switched off for the league. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high; matters only in division leagues (23 of 147 seen)"
+ },
+ {
+  "id": "A1-17",
+  "severity": "low",
+  "status": "verified defect",
+  "title": "Co-managers get \"No roster found\" (same defect as A2-47)",
+  "consequence": "If you are the second manager of a team, no page finds your roster.",
+  "evidence": [
+   "js/lib/league.js:24 (co_owners is not read)"
+  ],
+  "reproduction": "node --test --test-name-pattern \"A1-17\" research/ffcc-2027/a-audit/core/lineup.test.mjs",
+  "expected": "The team is found for every manager.",
+  "correction": "Also look in co_owners. Hunk in research/ffcc-2027/a-audit/core/fixes.patch; proven on a patched copy (results/fixes_proof.json).",
+  "confidence": "high; 26 of 1,186 real roster objects have a co-manager"
+ },
+ {
+  "id": "A1-18",
+  "severity": "medium",
+  "status": "missing function",
+  "title": "The app does not know kick-off times",
+  "consequence": "Once a game has started, the Lineup tab can still say \"START\" or \"SIT\" that player, although Sleeper has locked him, and the swap that is still possible is not offered.",
+  "evidence": [
+   "js/lib/lineup.js:16 (knows injury, bye and slot, nothing about time)",
+   "no kick-off, lock or schedule field is read anywhere in js/ (searched)"
+  ],
+  "reproduction": "Open the Lineup tab after Thursday's game with a Thursday player in the plan.",
+  "expected": "Started players are fixed; the rest is optimised around them.",
+  "correction": "Needs a kick-off time per team (public schedule), then two filters in the Lineup tab. Not patched here.",
+  "confidence": "high that it is missing"
+ },
+ {
+  "id": "A1-19",
+  "severity": "low",
+  "status": "missing function",
+  "title": "Scoring rules beyond TE premium are not read",
+  "consequence": "First-down, per-carry and yardage bonuses and 6-point passing TDs do not change any order.",
+  "evidence": [
+   "js/api/fantasycalc.js:42 (the only scoring rule used for the lineup)"
+  ],
+  "reproduction": "results/weekly_scoring.json",
+  "expected": "Files that match the league's scoring, or a note that they do not.",
+  "correction": "Do not build a converter for PPR or 6-point passing TDs: the measured gain is about zero (+0.01 and +0.03 points a week, both intervals include zero). First-down and per-carry leagues need a matching file; not measured.",
+  "confidence": "medium"
+ },
+ {
+  "id": "A1-20",
+  "severity": "low",
+  "status": "missing function",
+  "title": "Leagues recreated from scratch, or skipped for a whole season, cannot inherit settings",
+  "consequence": "Sleeper gives no link in those cases, so the league counts as new and must be set up by hand.",
+  "evidence": [
+   "js/lib/rollover.js:42 (one step back only)"
+  ],
+  "reproduction": "mapRenewedLeagues() with a new id and no previous_league_id",
+  "expected": "A choice \"take settings from ...\" on the league in Setup.",
+  "correction": "Only build it if it ever happens; two minutes by hand otherwise.",
+  "confidence": "high"
+ },
+ {
+  "id": "A1-21",
+  "severity": "medium",
+  "status": "verified defect",
+  "title": "Test files that need replacing first",
+  "consequence": "The details went to the owner directly and do not belong in a public file.",
+  "evidence": "The details went to the owner directly and do not belong in a public file.",
+  "reproduction": "See the private notes.",
+  "expected": "Tests run on invented numbers with the same columns.",
+  "correction": "Run `node research/ffcc-2027/a-audit/core/invented-fixtures.mjs <app folder>` on a branch. Proven on a copy: 213 of 213 app tests pass (`results/invented_fixtures.json`).",
+  "confidence": "medium: judged from the file layout and the comment in the test"
+ }
+]

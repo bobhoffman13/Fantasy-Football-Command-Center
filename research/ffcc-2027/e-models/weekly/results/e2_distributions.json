@@ -1,0 +1,935 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "test_seasons": "2021-2026 week 15, each fitted on earlier seasons (from 2020)",
+  "population": "consensus rank up to {'QB': 32, 'RB': 60, 'WR': 80, 'TE': 36}, played, game from the main slate on",
+  "scoring": "half-PPR",
+  "crps": "points, lower is better; 95% t interval over 6 seasons"
+ },
+ "n_player_weeks": 17947,
+ "methods": {
+  "normal_const": {
+   "crps": {
+    "mean": 3.5072,
+    "lo": 3.4378,
+    "hi": 3.5766,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "crps_vs_empirical": {
+    "mean": 0.0913,
+    "lo": 0.0739,
+    "hi": 0.1086,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "at_or_below": {
+    "0.1": {
+     "mean": 0.0545,
+     "lo": 0.0441,
+     "hi": 0.065,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.25": {
+     "mean": 0.2457,
+     "lo": 0.2228,
+     "hi": 0.2686,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.5": {
+     "mean": 0.5808,
+     "lo": 0.5632,
+     "hi": 0.5984,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.75": {
+     "mean": 0.7845,
+     "lo": 0.7694,
+     "hi": 0.7995,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.9": {
+     "mean": 0.8952,
+     "lo": 0.8873,
+     "hi": 0.9031,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   },
+   "inside_10_90": 0.8406,
+   "inside_25_75": 0.5389,
+   "width_10_90": 16.4679,
+   "crps_by_pos": {
+    "QB": 4.1648,
+    "RB": 3.5618,
+    "TE": 2.8523,
+    "WR": 3.5104
+   }
+  },
+  "normal_line": {
+   "crps": {
+    "mean": 3.4678,
+    "lo": 3.3945,
+    "hi": 3.5411,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "crps_vs_empirical": {
+    "mean": 0.0519,
+    "lo": 0.0346,
+    "hi": 0.0691,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "at_or_below": {
+    "0.1": {
+     "mean": 0.041,
+     "lo": 0.0349,
+     "hi": 0.0471,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.25": {
+     "mean": 0.2775,
+     "lo": 0.2569,
+     "hi": 0.2981,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.5": {
+     "mean": 0.5808,
+     "lo": 0.5632,
+     "hi": 0.5984,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.75": {
+     "mean": 0.7796,
+     "lo": 0.7649,
+     "hi": 0.7944,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.9": {
+     "mean": 0.8908,
+     "lo": 0.8831,
+     "hi": 0.8984,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   },
+   "inside_10_90": 0.8499,
+   "inside_25_75": 0.5021,
+   "width_10_90": 15.9868,
+   "crps_by_pos": {
+    "QB": 4.1626,
+    "RB": 3.5001,
+    "TE": 2.822,
+    "WR": 3.4691
+   }
+  },
+  "gamma": {
+   "crps": {
+    "mean": 3.4144,
+    "lo": 3.3461,
+    "hi": 3.4827,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "crps_vs_empirical": {
+    "mean": -0.0015,
+    "lo": -0.0073,
+    "hi": 0.0043,
+    "seasons": 6,
+    "positive_seasons": 2
+   },
+   "at_or_below": {
+    "0.1": {
+     "mean": 0.1311,
+     "lo": 0.118,
+     "hi": 0.1443,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.25": {
+     "mean": 0.2556,
+     "lo": 0.2371,
+     "hi": 0.274,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.5": {
+     "mean": 0.4871,
+     "lo": 0.4662,
+     "hi": 0.5079,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.75": {
+     "mean": 0.7328,
+     "lo": 0.7191,
+     "hi": 0.7465,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.9": {
+     "mean": 0.897,
+     "lo": 0.8897,
+     "hi": 0.9044,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   },
+   "inside_10_90": 0.7656,
+   "inside_25_75": 0.4772,
+   "width_10_90": 14.7357,
+   "crps_by_pos": {
+    "QB": 4.171,
+    "RB": 3.4235,
+    "TE": 2.7668,
+    "WR": 3.4077
+   }
+  },
+  "empirical": {
+   "crps": {
+    "mean": 3.4159,
+    "lo": 3.3522,
+    "hi": 3.4797,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "crps_vs_empirical": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "seasons": 6,
+    "positive_seasons": 0
+   },
+   "at_or_below": {
+    "0.1": {
+     "mean": 0.1161,
+     "lo": 0.1071,
+     "hi": 0.125,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.25": {
+     "mean": 0.2365,
+     "lo": 0.2172,
+     "hi": 0.2559,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.5": {
+     "mean": 0.4984,
+     "lo": 0.4726,
+     "hi": 0.5242,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.75": {
+     "mean": 0.7512,
+     "lo": 0.7333,
+     "hi": 0.7692,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.9": {
+     "mean": 0.9003,
+     "lo": 0.8908,
+     "hi": 0.9098,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   },
+   "inside_10_90": 0.7844,
+   "inside_25_75": 0.5155,
+   "width_10_90": 15.3047,
+   "crps_by_pos": {
+    "QB": 4.1577,
+    "RB": 3.4327,
+    "TE": 2.7645,
+    "WR": 3.4112
+   }
+  },
+  "local": {
+   "crps": {
+    "mean": 3.4478,
+    "lo": 3.3686,
+    "hi": 3.527,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "crps_vs_empirical": {
+    "mean": 0.0319,
+    "lo": 0.0031,
+    "hi": 0.0607,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "at_or_below": {
+    "0.1": {
+     "mean": 0.104,
+     "lo": 0.0967,
+     "hi": 0.1113,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.25": {
+     "mean": 0.2433,
+     "lo": 0.226,
+     "hi": 0.2607,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.5": {
+     "mean": 0.5018,
+     "lo": 0.4782,
+     "hi": 0.5254,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.75": {
+     "mean": 0.7503,
+     "lo": 0.7344,
+     "hi": 0.7661,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.9": {
+     "mean": 0.8986,
+     "lo": 0.8897,
+     "hi": 0.9076,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   },
+   "inside_10_90": 0.795,
+   "inside_25_75": 0.5072,
+   "width_10_90": 15.5249,
+   "crps_by_pos": {
+    "QB": 4.2196,
+    "RB": 3.4702,
+    "TE": 2.7924,
+    "WR": 3.4313
+   }
+  },
+  "quantreg": {
+   "crps": {
+    "mean": 3.4164,
+    "lo": 3.3528,
+    "hi": 3.4799,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "crps_vs_empirical": {
+    "mean": 0.0004,
+    "lo": -0.0048,
+    "hi": 0.0057,
+    "seasons": 6,
+    "positive_seasons": 3
+   },
+   "at_or_below": {
+    "0.1": {
+     "mean": 0.1079,
+     "lo": 0.0984,
+     "hi": 0.1174,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.25": {
+     "mean": 0.2357,
+     "lo": 0.218,
+     "hi": 0.2533,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.5": {
+     "mean": 0.497,
+     "lo": 0.471,
+     "hi": 0.5231,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.75": {
+     "mean": 0.7505,
+     "lo": 0.7328,
+     "hi": 0.7682,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.9": {
+     "mean": 0.9001,
+     "lo": 0.8908,
+     "hi": 0.9094,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   },
+   "inside_10_90": 0.7923,
+   "inside_25_75": 0.5155,
+   "width_10_90": 15.4561,
+   "crps_by_pos": {
+    "QB": 4.1716,
+    "RB": 3.4243,
+    "TE": 2.7736,
+    "WR": 3.4097
+   }
+  },
+  "gbm": {
+   "crps": {
+    "mean": 3.424,
+    "lo": 3.3534,
+    "hi": 3.4946,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "crps_vs_empirical": {
+    "mean": 0.008,
+    "lo": -0.0092,
+    "hi": 0.0253,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "at_or_below": {
+    "0.1": {
+     "mean": 0.1157,
+     "lo": 0.1014,
+     "hi": 0.1301,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.25": {
+     "mean": 0.2445,
+     "lo": 0.2271,
+     "hi": 0.2619,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.5": {
+     "mean": 0.4952,
+     "lo": 0.473,
+     "hi": 0.5174,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.75": {
+     "mean": 0.7451,
+     "lo": 0.7288,
+     "hi": 0.7613,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.9": {
+     "mean": 0.8913,
+     "lo": 0.8841,
+     "hi": 0.8985,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   },
+   "inside_10_90": 0.7752,
+   "inside_25_75": 0.501,
+   "width_10_90": 14.8388,
+   "crps_by_pos": {
+    "QB": 4.1878,
+    "RB": 3.4311,
+    "TE": 2.7812,
+    "WR": 3.4163
+   }
+  },
+  "own_games": {
+   "crps": {
+    "mean": 3.7221,
+    "lo": 3.6695,
+    "hi": 3.7747,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "crps_vs_empirical": {
+    "mean": 0.3061,
+    "lo": 0.2748,
+    "hi": 0.3375,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "at_or_below": {
+    "0.1": {
+     "mean": 0.1593,
+     "lo": 0.1502,
+     "hi": 0.1684,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.25": {
+     "mean": 0.2806,
+     "lo": 0.2651,
+     "hi": 0.2961,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.5": {
+     "mean": 0.4954,
+     "lo": 0.4753,
+     "hi": 0.5155,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.75": {
+     "mean": 0.7108,
+     "lo": 0.6961,
+     "hi": 0.7254,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.9": {
+     "mean": 0.8508,
+     "lo": 0.8389,
+     "hi": 0.8627,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   },
+   "inside_10_90": 0.6919,
+   "inside_25_75": 0.4304,
+   "width_10_90": 13.6475,
+   "crps_by_pos": {
+    "QB": 4.6354,
+    "RB": 3.8134,
+    "TE": 2.9606,
+    "WR": 3.6438
+   }
+  },
+  "own_misses": {
+   "crps": {
+    "mean": 3.5285,
+    "lo": 3.4612,
+    "hi": 3.5958,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "crps_vs_empirical": {
+    "mean": 0.1126,
+    "lo": 0.1084,
+    "hi": 0.1167,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "at_or_below": {
+    "0.1": {
+     "mean": 0.1723,
+     "lo": 0.1626,
+     "hi": 0.1821,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.25": {
+     "mean": 0.2818,
+     "lo": 0.2686,
+     "hi": 0.2951,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.5": {
+     "mean": 0.5068,
+     "lo": 0.4891,
+     "hi": 0.5245,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.75": {
+     "mean": 0.7321,
+     "lo": 0.7199,
+     "hi": 0.7443,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.9": {
+     "mean": 0.8673,
+     "lo": 0.8581,
+     "hi": 0.8765,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   },
+   "inside_10_90": 0.6951,
+   "inside_25_75": 0.4505,
+   "width_10_90": 13.5092,
+   "crps_by_pos": {
+    "QB": 4.29,
+    "RB": 3.5528,
+    "TE": 2.8578,
+    "WR": 3.5191
+   }
+  },
+  "experts": {
+   "crps": {
+    "mean": 4.4654,
+    "lo": 4.3661,
+    "hi": 4.5647,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "crps_vs_empirical": {
+    "mean": 1.0495,
+    "lo": 1.0059,
+    "hi": 1.0931,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "at_or_below": {
+    "0.1": {
+     "mean": 0.5146,
+     "lo": 0.5046,
+     "hi": 0.5245,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.25": {
+     "mean": 0.551,
+     "lo": 0.5365,
+     "hi": 0.5655,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.5": {
+     "mean": 0.5856,
+     "lo": 0.5699,
+     "hi": 0.6014,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.75": {
+     "mean": 0.6209,
+     "lo": 0.6061,
+     "hi": 0.6357,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.9": {
+     "mean": 0.651,
+     "lo": 0.6344,
+     "hi": 0.6676,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   },
+   "inside_10_90": 0.1365,
+   "inside_25_75": 0.0699,
+   "width_10_90": 2.3392,
+   "crps_by_pos": {
+    "QB": 5.2872,
+    "RB": 4.4682,
+    "TE": 3.6098,
+    "WR": 4.5345
+   }
+  },
+  "empirical_own_vol": {
+   "crps": {
+    "mean": 3.416,
+    "lo": 3.3521,
+    "hi": 3.4799,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "crps_vs_empirical": {
+    "mean": 0.0001,
+    "lo": -0.0006,
+    "hi": 0.0007,
+    "seasons": 6,
+    "positive_seasons": 3
+   },
+   "at_or_below": {
+    "0.1": {
+     "mean": 0.1163,
+     "lo": 0.1073,
+     "hi": 0.1253,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.25": {
+     "mean": 0.2366,
+     "lo": 0.2164,
+     "hi": 0.2568,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.5": {
+     "mean": 0.4981,
+     "lo": 0.4722,
+     "hi": 0.524,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.75": {
+     "mean": 0.7522,
+     "lo": 0.7343,
+     "hi": 0.7702,
+     "seasons": 6,
+     "positive_seasons": 6
+    },
+    "0.9": {
+     "mean": 0.9005,
+     "lo": 0.8909,
+     "hi": 0.9102,
+     "seasons": 6,
+     "positive_seasons": 6
+    }
+   },
+   "inside_10_90": 0.7844,
+   "inside_25_75": 0.5164,
+   "width_10_90": 15.3211,
+   "crps_by_pos": {
+    "QB": 4.1572,
+    "RB": 3.4332,
+    "TE": 2.7645,
+    "WR": 3.4112
+   }
+  }
+ },
+ "chosen": {
+  "QB": {
+   "method": "empirical",
+   "crps": 4.1577,
+   "crps_normal_line": 4.1626,
+   "crps_gamma": 4.171,
+   "at_or_below": {
+    "0.1": 0.0965,
+    "0.25": 0.2432,
+    "0.5": 0.5048,
+    "0.75": 0.7605,
+    "0.9": 0.905
+   },
+   "inside_10_90": 0.8086,
+   "n": 2706,
+   "seasons": "2021-2026, each from earlier seasons"
+  },
+  "RB": {
+   "method": "empirical",
+   "crps": 3.4327,
+   "crps_normal_line": 3.5001,
+   "crps_gamma": 3.4235,
+   "at_or_below": {
+    "0.1": 0.1067,
+    "0.25": 0.2359,
+    "0.5": 0.5045,
+    "0.75": 0.7472,
+    "0.9": 0.9045
+   },
+   "inside_10_90": 0.7977,
+   "n": 5171,
+   "seasons": "2021-2026, each from earlier seasons"
+  },
+  "TE": {
+   "method": "empirical",
+   "crps": 2.7645,
+   "crps_normal_line": 2.822,
+   "crps_gamma": 2.7668,
+   "at_or_below": {
+    "0.1": 0.1432,
+    "0.25": 0.2485,
+    "0.5": 0.4989,
+    "0.75": 0.7541,
+    "0.9": 0.8925
+   },
+   "inside_10_90": 0.7493,
+   "n": 3135,
+   "seasons": "2021-2026, each from earlier seasons"
+  },
+  "WR": {
+   "method": "empirical",
+   "crps": 3.4112,
+   "crps_normal_line": 3.4691,
+   "crps_gamma": 3.4077,
+   "at_or_below": {
+    "0.1": 0.1191,
+    "0.25": 0.2296,
+    "0.5": 0.4936,
+    "0.75": 0.7518,
+    "0.9": 0.8999
+   },
+   "inside_10_90": 0.7808,
+   "n": 6935,
+   "seasons": "2021-2026, each from earlier seasons"
+  }
+ },
+ "startable_only": {
+  "empirical": {
+   "at_or_below": {
+    "0.1": 0.1074,
+    "0.25": 0.2366,
+    "0.5": 0.4786,
+    "0.75": 0.7393,
+    "0.9": 0.8999
+   },
+   "inside_10_90": 0.7925
+  },
+  "normal_line": {
+   "at_or_below": {
+    "0.1": 0.0579,
+    "0.25": 0.2764,
+    "0.5": 0.5555,
+    "0.75": 0.7698,
+    "0.9": 0.8903
+   },
+   "inside_10_90": 0.8324
+  },
+  "gamma": {
+   "at_or_below": {
+    "0.1": 0.1176,
+    "0.25": 0.251,
+    "0.5": 0.4804,
+    "0.75": 0.7284,
+    "0.9": 0.8985
+   },
+   "inside_10_90": 0.7809
+  },
+  "own_games": {
+   "at_or_below": {
+    "0.1": 0.1459,
+    "0.25": 0.2753,
+    "0.5": 0.493,
+    "0.75": 0.7129,
+    "0.9": 0.8546
+   },
+   "inside_10_90": 0.7087
+  },
+  "experts": {
+   "at_or_below": {
+    "0.1": 0.4878,
+    "0.25": 0.5245,
+    "0.5": 0.5572,
+    "0.75": 0.5928,
+    "0.9": 0.6243
+   },
+   "inside_10_90": 0.1366
+  }
+ },
+ "own_volatility_pseudo_games": {
+  "2021": {
+   "QB": 1000000000.0,
+   "RB": 1000000000.0,
+   "WR": 1000000000.0,
+   "TE": 1000000000.0
+  },
+  "2022": {
+   "QB": 160,
+   "RB": 1000000000.0,
+   "WR": 80,
+   "TE": 1000000000.0
+  },
+  "2023": {
+   "QB": 160,
+   "RB": 1000000000.0,
+   "WR": 160,
+   "TE": 160
+  },
+  "2024": {
+   "QB": 80,
+   "RB": 160,
+   "WR": 160,
+   "TE": 160
+  },
+  "2025": {
+   "QB": 160,
+   "RB": 160,
+   "WR": 160,
+   "TE": 160
+  },
+  "2026": {
+   "QB": 160,
+   "RB": 1000000000.0,
+   "WR": 160,
+   "TE": 1000000000.0
+  }
+ },
+ "volatility_repeats": {
+  "odd_even_games_same_season": {
+   "pairs": 1028,
+   "r": 0.1494,
+   "r_if_pure_luck_95": [
+    -0.0485,
+    0.0644
+   ],
+   "by_pos": {
+    "QB": {
+     "r": 0.0153,
+     "pairs": 157
+    },
+    "RB": {
+     "r": 0.179,
+     "pairs": 287
+    },
+    "TE": {
+     "r": 0.1677,
+     "pairs": 185
+    },
+    "WR": {
+     "r": 0.1596,
+     "pairs": 399
+    }
+   },
+   "r_95_resampling_players": [
+    0.0887,
+    0.2067
+   ]
+  },
+  "year_to_year": {
+   "pairs": 803,
+   "r": 0.0482,
+   "r_if_pure_luck_95": [
+    -0.0714,
+    0.0705
+   ],
+   "by_pos": {
+    "QB": {
+     "r": 0.1386,
+     "pairs": 124
+    },
+    "RB": {
+     "r": -0.0297,
+     "pairs": 239
+    },
+    "TE": {
+     "r": 0.0376,
+     "pairs": 140
+    },
+    "WR": {
+     "r": 0.085,
+     "pairs": 300
+    }
+   },
+   "r_95_resampling_players": [
+    -0.0211,
+    0.1205
+   ]
+  },
+  "between_players": {
+   "players_with_25_games": 305,
+   "variance_seen": 0.0997,
+   "variance_from_luck": 0.066,
+   "share_real": 0.3381,
+   "typical_real_difference_in_spread": 0.0993
+  }
+ },
+ "player_volatility_verdict": {
+  "answer": "Do not use it. Within a season a volatile player stays slightly more volatile than luck explains, but it does not carry over to the next season and using it does not improve the range at all.",
+  "crps_change_from_using_it": {
+   "mean": 0.0001,
+   "lo": -0.0006,
+   "hi": 0.0007,
+   "positive_seasons": 3
+  },
+  "odd_even_r": 0.1494,
+  "odd_even_luck_95": [
+   -0.0485,
+   0.0644
+  ],
+  "year_to_year_r": 0.0482,
+  "typical_real_difference_in_spread": 0.0993
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "Underdog Best Ball Mania public contest data, regular season, half-PPR, 18-man rosters, 2 of 12 advance",
+  "intervals": "95%, leagues resampled",
+  "r": "correlation of results relative to the own league"
+ },
+ "2021": {
+  "entries": 2500,
+  "drafts": 500,
+  "advance_rate": 0.1628,
+  "by_shared_players_of_18": {
+   "0": {
+    "season_points_r": -0.0815,
+    "ci": [
+     -0.0923,
+     -0.0691
+    ],
+    "other_advances_if_this_one_does": 0.1313,
+    "adv_ci": [
+     0.1187,
+     0.1407
+    ],
+    "pairs": 750072
+   },
+   "1": {
+    "season_points_r": -0.0238,
+    "ci": [
+     -0.0276,
+     -0.0202
+    ],
+    "other_advances_if_this_one_does": 0.1527,
+    "adv_ci": [
+     0.1412,
+     0.1637
+    ],
+    "pairs": 1105744
+   },
+   "2": {
+    "season_points_r": 0.0379,
+    "ci": [
+     0.0326,
+     0.044
+    ],
+    "other_advances_if_this_one_does": 0.1774,
+    "adv_ci": [
+     0.1625,
+     0.1895
+    ],
+    "pairs": 776744
+   },
+   "3": {
+    "season_points_r": 0.0955,
+    "ci": [
+     0.0815,
+     0.1092
+    ],
+    "other_advances_if_this_one_does": 0.2008,
+    "adv_ci": [
+     0.1831,
+     0.2144
+    ],
+    "pairs": 345261
+   },
+   "4-5": {
+    "season_points_r": 0.1689,
+    "ci": [
+     0.1475,
+     0.19
+    ],
+    "other_advances_if_this_one_does": 0.2281,
+    "adv_ci": [
+     0.2082,
+     0.2434
+    ],
+    "pairs": 135096
+   },
+   "6-7": {
+    "season_points_r": 0.2984,
+    "ci": [
+     0.2521,
+     0.3518
+    ],
+    "other_advances_if_this_one_does": 0.2692,
+    "adv_ci": [
+     0.219,
+     0.3213
+    ],
+    "pairs": 5714
+   }
+  },
+  "by_shared_early_picks_rounds_1_to_6": {
+   "0": {
+    "season_points_r": -0.0395,
+    "ci": [
+     -0.0457,
+     -0.0337
+    ],
+    "other_advances_if_this_one_does": 0.1457,
+    "adv_ci": [
+     0.1331,
+     0.1561
+    ],
+    "pairs": 1945698
+   },
+   "1": {
+    "season_points_r": 0.0468,
+    "ci": [
+     0.0397,
+     0.0544
+    ],
+    "other_advances_if_this_one_does": 0.1822,
+    "adv_ci": [
+     0.1679,
+     0.1937
+    ],
+    "pairs": 945309
+   },
+   "2": {
+    "season_points_r": 0.1319,
+    "ci": [
+     0.1128,
+     0.1509
+    ],
+    "other_advances_if_this_one_does": 0.2187,
+    "adv_ci": [
+     0.1974,
+     0.2352
+    ],
+    "pairs": 202318
+   },
+   "3-6": {
+    "season_points_r": 0.2139,
+    "ci": [
+     0.1731,
+     0.2473
+    ],
+    "other_advances_if_this_one_does": 0.2507,
+    "adv_ci": [
+     0.2176,
+     0.2833
+    ],
+    "pairs": 25425
+   }
+  }
+ },
+ "2022": {
+  "entries": 2500,
+  "drafts": 500,
+  "advance_rate": 0.0,
+  "by_shared_players_of_18": {
+   "0": {
+    "season_points_r": -0.0864,
+    "ci": [
+     -0.0979,
+     -0.0754
+    ],
+    "other_advances_if_this_one_does": null,
+    "adv_ci": null,
+    "pairs": 740553
+   },
+   "1": {
+    "season_points_r": -0.026,
+    "ci": [
+     -0.0299,
+     -0.022
+    ],
+    "other_advances_if_this_one_does": null,
+    "adv_ci": null,
+    "pairs": 1100594
+   },
+   "2": {
+    "season_points_r": 0.0375,
+    "ci": [
+     0.0318,
+     0.0432
+    ],
+    "other_advances_if_this_one_does": null,
+    "adv_ci": null,
+    "pairs": 781104
+   },
+   "3": {
+    "season_points_r": 0.1017,
+    "ci": [
+     0.0904,
+     0.1157
+    ],
+    "other_advances_if_this_one_does": null,
+    "adv_ci": null,
+    "pairs": 351392
+   },
+   "4-5": {
+    "season_points_r": 0.1767,
+    "ci": [
+     0.1536,
+     0.2013
+    ],
+    "other_advances_if_this_one_does": null,
+    "adv_ci": null,
+    "pairs": 139060
+   },
+   "6-7": {
+    "season_points_r": 0.3588,
+    "ci": [
+     0.2912,
+     0.4467
+    ],
+    "other_advances_if_this_one_does": null,
+    "adv_ci": null,
+    "pairs": 5931
+   }
+  },
+  "by_shared_early_picks_rounds_1_to_6": {
+   "0": {
+    "season_points_r": -0.0431,
+    "ci": [
+     -0.0494,
+     -0.0366
+    ],
+    "other_advances_if_this_one_does": null,
+    "adv_ci": null,
+    "pairs": 1928473
+   },
+   "1": {
+    "season_points_r": 0.0473,
+    "ci": [
+     0.0409,
+     0.0551
+    ],
+    "other_advances_if_this_one_does": null,
+    "adv_ci": null,
+    "pairs": 955174
+   },
+   "2": {
+    "season_points_r": 0.1457,
+    "ci": [
+     0.122,
+     0.1676
+    ],
+    "other_advances_if_this_one_does": null,
+    "adv_ci": null,
+    "pairs": 207868
+   },
+   "3-6": {
+    "season_points_r": 0.2497,
+    "ci": [
+     0.2081,
+     0.3096
+    ],
+    "other_advances_if_this_one_does": null,
+    "adv_ci": null,
+    "pairs": 27235
+   }
+  }
+ }
+}

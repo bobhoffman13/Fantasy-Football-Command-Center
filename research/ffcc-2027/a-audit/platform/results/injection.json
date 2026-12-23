@@ -1,0 +1,146 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC data, measured in Chromium",
+  "script": "browser/offline.mjs",
+  "hostile_values": "HTML, script, template and prototype strings, a 140-letter word, right-to-left and stacked characters in player, team, league, manager, division, file and set names"
+ },
+ "screens_tested": 15,
+ "code_ran": false,
+ "elements_injected": 0,
+ "crash_screens": [],
+ "hostile_name_visible_as_plain_text_on": [
+  "home",
+  "commish/dues",
+  "tools/playoff",
+  "setup",
+  "leagues/lineup",
+  "leagues/matchup",
+  "leagues/freeagents",
+  "leagues/rosterrank",
+  "leagues/tradefinder",
+  "leagues/draft",
+  "leagues/targets",
+  "leagues/transactions",
+  "leagues/waivers"
+ ],
+ "sideways_scroll": {
+  "commish/dues": 750,
+  "setup": 694,
+  "leagues/transactions": 243,
+  "leagues/waivers": 625
+ },
+ "page_errors": [],
+ "strict_content_policy": {
+  "screens_tested": 15,
+  "violations": [],
+  "crash_screens": 0
+ },
+ "sideways_scroll_with_a_30_letter_word": {},
+ "per_screen": {
+  "home": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 0,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "commish/messages": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 0,
+   "crash": false,
+   "escaped_names_visible": false
+  },
+  "commish/dues": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 750,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "tools/playoff": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 0,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "tools/draft": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 0,
+   "crash": false,
+   "escaped_names_visible": false
+  },
+  "setup": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 694,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "leagues/lineup": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 0,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "leagues/matchup": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 0,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "leagues/freeagents": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 0,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "leagues/rosterrank": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 0,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "leagues/tradefinder": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 0,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "leagues/draft": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 0,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "leagues/targets": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 0,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "leagues/transactions": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 243,
+   "crash": false,
+   "escaped_names_visible": true
+  },
+  "leagues/waivers": {
+   "ran": false,
+   "injected": 0,
+   "sideways_px": 625,
+   "crash": false,
+   "escaped_names_visible": true
+  }
+ }
+}

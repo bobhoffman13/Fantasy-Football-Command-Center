@@ -1,0 +1,323 @@
+{
+ "label": "SYNTHETIC",
+ "note": "title points over hold; \"or\" lists plans within two standard errors of the best",
+ "active": {
+  "worlds": 580,
+  "seasons3": {
+   "strong": {
+    "best": "consolidate",
+    "overHold": 0.2773,
+    "or": [
+     "compete"
+    ]
+   },
+   "middle": {
+    "best": "consolidate",
+    "overHold": 0.2365,
+    "or": [
+     "compete"
+    ]
+   },
+   "weak": {
+    "best": "consolidate",
+    "overHold": 0.1886,
+    "or": [
+     "compete"
+    ]
+   }
+  },
+  "seasons5": {
+   "strong": {
+    "best": "consolidate",
+    "overHold": 0.3484,
+    "or": [
+     "rebuild"
+    ]
+   },
+   "middle": {
+    "best": "rebuild",
+    "overHold": 0.4402,
+    "or": []
+   },
+   "weak": {
+    "best": "rebuild",
+    "overHold": 0.4358,
+    "or": []
+   }
+  }
+ },
+ "passive": {
+  "worlds": 310,
+  "seasons3": {
+   "strong": {
+    "best": "consolidate",
+    "overHold": 0.2638,
+    "or": []
+   },
+   "middle": {
+    "best": "consolidate",
+    "overHold": 0.2507,
+    "or": [
+     "compete"
+    ]
+   },
+   "weak": {
+    "best": "consolidate",
+    "overHold": 0.2022,
+    "or": [
+     "compete"
+    ]
+   }
+  },
+  "seasons5": {
+   "strong": {
+    "best": "consolidate",
+    "overHold": 0.3487,
+    "or": []
+   },
+   "middle": {
+    "best": "rebuild",
+    "overHold": 0.416,
+    "or": []
+   },
+   "weak": {
+    "best": "rebuild",
+    "overHold": 0.4582,
+    "or": []
+   }
+  }
+ },
+ "crowded": {
+  "worlds": 280,
+  "seasons3": {
+   "strong": {
+    "best": "consolidate",
+    "overHold": 0.1183,
+    "or": [
+     "compete"
+    ]
+   },
+   "middle": {
+    "best": "consolidate",
+    "overHold": 0.1336,
+    "or": [
+     "compete"
+    ]
+   },
+   "weak": {
+    "best": "consolidate",
+    "overHold": 0.1037,
+    "or": [
+     "compete"
+    ]
+   }
+  },
+  "seasons5": {
+   "strong": {
+    "best": "consolidate",
+    "overHold": 0.1274,
+    "or": [
+     "balanced",
+     "compete",
+     "retool"
+    ]
+   },
+   "middle": {
+    "best": "consolidate",
+    "overHold": 0.1704,
+    "or": [
+     "compete",
+     "rebuild"
+    ]
+   },
+   "weak": {
+    "best": "rebuild",
+    "overHold": 0.1658,
+    "or": [
+     "balanced",
+     "consolidate"
+    ]
+   }
+  }
+ },
+ "growth": {
+  "worlds": 320,
+  "seasons3": {
+   "strong": {
+    "best": "compete",
+    "overHold": 0.3124,
+    "or": [
+     "consolidate"
+    ]
+   },
+   "middle": {
+    "best": "compete",
+    "overHold": 0.3057,
+    "or": []
+   },
+   "weak": {
+    "best": "compete",
+    "overHold": 0.2542,
+    "or": []
+   }
+  },
+  "seasons5": {
+   "strong": {
+    "best": "consolidate",
+    "overHold": 0.441,
+    "or": [
+     "compete"
+    ]
+   },
+   "middle": {
+    "best": "rebuild",
+    "overHold": 0.4449,
+    "or": [
+     "compete",
+     "consolidate"
+    ]
+   },
+   "weak": {
+    "best": "rebuild",
+    "overHold": 0.4991,
+    "or": []
+   }
+  }
+ },
+ "patient": {
+  "worlds": 160,
+  "seasons3": {
+   "strong": {
+    "best": "compete",
+    "overHold": 0.3427,
+    "or": []
+   },
+   "middle": {
+    "best": "compete",
+    "overHold": 0.3279,
+    "or": []
+   },
+   "weak": {
+    "best": "compete",
+    "overHold": 0.2797,
+    "or": [
+     "consolidate"
+    ]
+   }
+  },
+  "seasons5": {
+   "strong": {
+    "best": "compete",
+    "overHold": 0.4885,
+    "or": [
+     "consolidate"
+    ]
+   },
+   "middle": {
+    "best": "rebuild",
+    "overHold": 0.4138,
+    "or": [
+     "compete",
+     "consolidate"
+    ]
+   },
+   "weak": {
+    "best": "rebuild",
+    "overHold": 0.4839,
+    "or": [
+     "compete"
+    ]
+   }
+  }
+ },
+ "oldEdge": {
+  "worlds": 300,
+  "seasons3": {
+   "strong": {
+    "best": "consolidate",
+    "overHold": 0.2238,
+    "or": [
+     "compete"
+    ]
+   },
+   "middle": {
+    "best": "consolidate",
+    "overHold": 0.2264,
+    "or": [
+     "compete"
+    ]
+   },
+   "weak": {
+    "best": "consolidate",
+    "overHold": 0.1854,
+    "or": [
+     "compete"
+    ]
+   }
+  },
+  "seasons5": {
+   "strong": {
+    "best": "rebuild",
+    "overHold": 0.4015,
+    "or": []
+   },
+   "middle": {
+    "best": "rebuild",
+    "overHold": 0.4643,
+    "or": [
+     "picks"
+    ]
+   },
+   "weak": {
+    "best": "rebuild",
+    "overHold": 0.4711,
+    "or": [
+     "picks"
+    ]
+   }
+  }
+ },
+ "casual": {
+  "worlds": 300,
+  "seasons3": {
+   "strong": {
+    "best": "consolidate",
+    "overHold": 0.1908,
+    "or": [
+     "compete"
+    ]
+   },
+   "middle": {
+    "best": "consolidate",
+    "overHold": 0.1882,
+    "or": []
+   },
+   "weak": {
+    "best": "consolidate",
+    "overHold": 0.1426,
+    "or": []
+   }
+  },
+  "seasons5": {
+   "strong": {
+    "best": "consolidate",
+    "overHold": 0.2397,
+    "or": [
+     "retool"
+    ]
+   },
+   "middle": {
+    "best": "rebuild",
+    "overHold": 0.2739,
+    "or": [
+     "consolidate"
+    ]
+   },
+   "weak": {
+    "best": "rebuild",
+    "overHold": 0.2925,
+    "or": []
+   }
+  }
+ }
+}

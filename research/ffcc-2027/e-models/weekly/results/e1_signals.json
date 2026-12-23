@@ -1,0 +1,936 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "baseline": "Sunday-morning consensus points (cp)",
+  "test_seasons": "2021-2026 week 15",
+  "scoring": "half-PPR",
+  "effect": "points gained when the signal goes from its 10th to its 90th percentile (yes/no: yes minus no), after removing season and position means",
+  "intervals": "95% t interval over 6 seasons; p_holm corrects for the number of signals"
+ },
+ "signals": {
+  "team favoured (closing line)": {
+   "mean": 0.7216,
+   "lo": 0.5369,
+   "hi": 0.9063,
+   "seasons": 6,
+   "positive_seasons": 6,
+   "p": 0.0002,
+   "known_on_sunday_morning": false,
+   "by_season": {
+    "2021": 0.502,
+    "2022": 0.7823,
+    "2023": 0.8207,
+    "2024": 0.8909,
+    "2025": 0.4958,
+    "2026": 0.8379
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 0.0045
+  },
+  "team expected to score a lot (closing line)": {
+   "mean": 1.1132,
+   "lo": 0.8034,
+   "hi": 1.423,
+   "seasons": 6,
+   "positive_seasons": 6,
+   "p": 0.0002,
+   "known_on_sunday_morning": false,
+   "by_season": {
+    "2021": 0.5294,
+    "2022": 1.1766,
+    "2023": 1.177,
+    "2024": 1.3153,
+    "2025": 1.1584,
+    "2026": 1.3225
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 0.0065
+  },
+  "questionable": {
+   "mean": -0.7209,
+   "lo": -0.9394,
+   "hi": -0.5024,
+   "seasons": 6,
+   "positive_seasons": 0,
+   "p": 0.0004,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": -0.82,
+    "2022": -1.0792,
+    "2023": -0.7395,
+    "2024": -0.603,
+    "2025": -0.5489,
+    "2026": -0.5347
+   },
+   "n": 11563,
+   "n_yes": 618,
+   "p_holm": 0.0094
+  },
+  "experts disagree about him": {
+   "mean": 0.3192,
+   "lo": 0.0913,
+   "hi": 0.5471,
+   "seasons": 6,
+   "positive_seasons": 6,
+   "p": 0.0155,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.5321,
+    "2022": 0.3747,
+    "2023": 0.1105,
+    "2024": 0.209,
+    "2025": 0.0892,
+    "2026": 0.5998
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 0.3727
+  },
+  "home game": {
+   "mean": 0.4419,
+   "lo": 0.0788,
+   "hi": 0.805,
+   "seasons": 6,
+   "positive_seasons": 6,
+   "p": 0.026,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.4673,
+    "2022": 0.4686,
+    "2023": 1.0671,
+    "2024": 0.0276,
+    "2025": 0.3122,
+    "2026": 0.3084
+   },
+   "n": 11563,
+   "n_yes": 5812,
+   "p_holm": 0.5981
+  },
+  "recent form better than season": {
+   "mean": -0.3921,
+   "lo": -0.7246,
+   "hi": -0.0596,
+   "seasons": 6,
+   "positive_seasons": 1,
+   "p": 0.029,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": -0.3855,
+    "2022": -0.4696,
+    "2023": -0.1651,
+    "2024": 0.0356,
+    "2025": -0.8973,
+    "2026": -0.4706
+   },
+   "n": 11533,
+   "n_yes": null,
+   "p_holm": 0.6387
+  },
+  "questionable and no practice": {
+   "mean": -2.1237,
+   "lo": -4.0693,
+   "hi": -0.178,
+   "seasons": 6,
+   "positive_seasons": 1,
+   "p": 0.0377,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": -3.346,
+    "2022": -0.2792,
+    "2023": -3.0174,
+    "2024": -3.4788,
+    "2025": 0.7308,
+    "2026": -3.3513
+   },
+   "n": 11563,
+   "n_yes": 75,
+   "p_holm": 0.7924
+  },
+  "soft matchup (usage allowed)": {
+   "mean": 0.4325,
+   "lo": -0.0572,
+   "hi": 0.9222,
+   "seasons": 6,
+   "positive_seasons": 5,
+   "p": 0.0724,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.3547,
+    "2022": 0.6994,
+    "2023": 1.174,
+    "2024": 0.0647,
+    "2025": -0.1387,
+    "2026": 0.4408
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "own model higher than consensus": {
+   "mean": 0.6572,
+   "lo": -0.2218,
+   "hi": 1.5361,
+   "seasons": 6,
+   "positive_seasons": 4,
+   "p": 0.1126,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 1.3396,
+    "2022": 1.6437,
+    "2023": 1.1998,
+    "2024": 0.221,
+    "2025": -0.2928,
+    "2026": -0.1682
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "rostered in fewer leagues": {
+   "mean": -0.3384,
+   "lo": -0.8072,
+   "hi": 0.1305,
+   "seasons": 6,
+   "positive_seasons": 1,
+   "p": 0.1227,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.4378,
+    "2022": -0.3111,
+    "2023": -0.7494,
+    "2024": -0.7289,
+    "2025": -0.1477,
+    "2026": -0.531
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "usage vacated at his position (injuries)": {
+   "mean": 0.1613,
+   "lo": -0.0753,
+   "hi": 0.3978,
+   "seasons": 6,
+   "positive_seasons": 5,
+   "p": 0.1401,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.0444,
+    "2022": 0.0219,
+    "2023": 0.3152,
+    "2024": -0.0197,
+    "2025": 0.5523,
+    "2026": 0.0535
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "team offence strong lately": {
+   "mean": 0.2397,
+   "lo": -0.1177,
+   "hi": 0.5971,
+   "seasons": 6,
+   "positive_seasons": 3,
+   "p": 0.1453,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": -0.0369,
+    "2022": -0.0169,
+    "2023": -0.0176,
+    "2024": 0.6753,
+    "2025": 0.6607,
+    "2026": 0.1736
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "teammate at his position returns": {
+   "mean": -0.3104,
+   "lo": -0.8035,
+   "hi": 0.1826,
+   "seasons": 6,
+   "positive_seasons": 2,
+   "p": 0.1665,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": -0.4743,
+    "2022": 0.0652,
+    "2023": -0.4993,
+    "2024": -0.3028,
+    "2025": 0.345,
+    "2026": -0.9963
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "season points above expected points": {
+   "mean": -0.3081,
+   "lo": -0.8977,
+   "hi": 0.2815,
+   "seasons": 6,
+   "positive_seasons": 2,
+   "p": 0.237,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": -0.4168,
+    "2022": -0.1623,
+    "2023": 0.1407,
+    "2024": 0.2897,
+    "2025": -1.2967,
+    "2026": -0.4029
+   },
+   "n": 11065,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "soft matchup (points allowed to the position)": {
+   "mean": 0.2408,
+   "lo": -0.2565,
+   "hi": 0.7381,
+   "seasons": 6,
+   "positive_seasons": 5,
+   "p": 0.2684,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.0497,
+    "2022": 0.8089,
+    "2023": 0.7907,
+    "2024": -0.4054,
+    "2025": 0.0549,
+    "2026": 0.146
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "usage vacated on the team": {
+   "mean": 0.3228,
+   "lo": -0.4282,
+   "hi": 1.0739,
+   "seasons": 6,
+   "positive_seasons": 4,
+   "p": 0.3195,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": -0.1994,
+    "2022": 0.1269,
+    "2023": 0.2854,
+    "2024": 1.071,
+    "2025": 1.2454,
+    "2026": -0.5923
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "first game after missing one or more": {
+   "mean": -0.6149,
+   "lo": -2.0541,
+   "hi": 0.8244,
+   "seasons": 6,
+   "positive_seasons": 3,
+   "p": 0.3222,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.7334,
+    "2022": -1.2467,
+    "2023": -2.7626,
+    "2024": 0.7149,
+    "2025": -1.197,
+    "2026": 0.0689
+   },
+   "n": 11563,
+   "n_yes": 208,
+   "p_holm": 1.0
+  },
+  "extra days of rest": {
+   "mean": -0.1203,
+   "lo": -0.4205,
+   "hi": 0.1799,
+   "seasons": 6,
+   "positive_seasons": 2,
+   "p": 0.3501,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": -0.5481,
+    "2022": -0.2538,
+    "2023": -0.1356,
+    "2024": -0.1678,
+    "2025": 0.2664,
+    "2026": 0.1169
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "starting quarterback out": {
+   "mean": -0.4066,
+   "lo": -1.5,
+   "hi": 0.6869,
+   "seasons": 6,
+   "positive_seasons": 2,
+   "p": 0.3831,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": -0.717,
+    "2022": -0.3941,
+    "2023": 1.3555,
+    "2024": -1.6809,
+    "2025": -1.0423,
+    "2026": 0.0394
+   },
+   "n": 11563,
+   "n_yes": 559,
+   "p_holm": 1.0
+  },
+  "age": {
+   "mean": -0.13,
+   "lo": -0.4922,
+   "hi": 0.2322,
+   "seasons": 6,
+   "positive_seasons": 3,
+   "p": 0.3985,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.0551,
+    "2022": -0.4578,
+    "2023": 0.2959,
+    "2024": -0.2614,
+    "2025": -0.555,
+    "2026": 0.1431
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "rookie": {
+   "mean": -0.1343,
+   "lo": -0.6127,
+   "hi": 0.3442,
+   "seasons": 6,
+   "positive_seasons": 2,
+   "p": 0.5029,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.3124,
+    "2022": -0.173,
+    "2023": -0.174,
+    "2024": 0.3698,
+    "2025": -0.2525,
+    "2026": -0.8883
+   },
+   "n": 11563,
+   "n_yes": 1180,
+   "p_holm": 1.0
+  },
+  "week of the season": {
+   "mean": 0.0852,
+   "lo": -0.3663,
+   "hi": 0.5367,
+   "seasons": 6,
+   "positive_seasons": 3,
+   "p": 0.6481,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.0385,
+    "2022": -0.1753,
+    "2023": -0.1835,
+    "2024": 0.9434,
+    "2025": -0.1145,
+    "2026": 0.0026
+   },
+   "n": 11563,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "usage higher than consensus implies": {
+   "mean": 0.0753,
+   "lo": -0.3996,
+   "hi": 0.5502,
+   "seasons": 6,
+   "positive_seasons": 3,
+   "p": 0.7004,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.827,
+    "2022": 0.3527,
+    "2023": -0.2772,
+    "2024": 0.1046,
+    "2025": -0.216,
+    "2026": -0.3393
+   },
+   "n": 11533,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "last 8 games points above expected": {
+   "mean": 0.0658,
+   "lo": -0.3871,
+   "hi": 0.5188,
+   "seasons": 6,
+   "positive_seasons": 5,
+   "p": 0.724,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.1366,
+    "2022": 0.0305,
+    "2023": 0.4899,
+    "2024": 0.0681,
+    "2025": -0.7302,
+    "2026": 0.4
+   },
+   "n": 11533,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "snap share jumped in last game": {
+   "mean": 0.0687,
+   "lo": -0.5082,
+   "hi": 0.6455,
+   "seasons": 6,
+   "positive_seasons": 4,
+   "p": 0.772,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": 0.119,
+    "2022": 0.2938,
+    "2023": 0.9458,
+    "2024": -0.2799,
+    "2025": 0.0156,
+    "2026": -0.6823
+   },
+   "n": 11533,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "last game better than his form": {
+   "mean": -0.0505,
+   "lo": -0.559,
+   "hi": 0.458,
+   "seasons": 6,
+   "positive_seasons": 3,
+   "p": 0.8087,
+   "known_on_sunday_morning": true,
+   "by_season": {
+    "2021": -0.2732,
+    "2022": 0.4019,
+    "2023": 0.3128,
+    "2024": 0.3466,
+    "2025": -0.81,
+    "2026": -0.281
+   },
+   "n": 11533,
+   "n_yes": null,
+   "p_holm": 1.0
+  },
+  "wind of 15 mph or more (measured)": {
+   "mean": -0.9355,
+   "lo": -1.8663,
+   "hi": -0.0046,
+   "seasons": 5,
+   "positive_seasons": 1,
+   "p": null,
+   "known_on_sunday_morning": false,
+   "by_season": {
+    "2021": -1.7983,
+    "2022": 0.092,
+    "2023": -0.5247,
+    "2024": -0.9849,
+    "2025": -1.4615,
+    "2026": null
+   },
+   "n": 11563,
+   "n_yes": 643,
+   "p_holm": 1.0
+  }
+ },
+ "n_player_weeks": 11563,
+ "signals_tried": 27,
+ "by_position": {
+  "QB": {
+   "team expected to score a lot (closing line)": {
+    "mean": 1.9257,
+    "lo": 1.1027,
+    "hi": 2.7486,
+    "positive_seasons": 6,
+    "n": 2102,
+    "p": 0.0018
+   },
+   "rostered in fewer leagues": {
+    "mean": -1.4703,
+    "lo": -2.4647,
+    "hi": -0.4759,
+    "positive_seasons": 0,
+    "n": 2102,
+    "p": 0.0126
+   },
+   "team offence strong lately": {
+    "mean": 0.7035,
+    "lo": 0.1979,
+    "hi": 1.2092,
+    "positive_seasons": 6,
+    "n": 2102,
+    "p": 0.0159
+   },
+   "team favoured (closing line)": {
+    "mean": 1.1084,
+    "lo": 0.201,
+    "hi": 2.0157,
+    "positive_seasons": 5,
+    "n": 2102,
+    "p": 0.0257
+   },
+   "home game": {
+    "mean": 0.8738,
+    "lo": 0.1518,
+    "hi": 1.5958,
+    "positive_seasons": 6,
+    "n": 2102,
+    "p": 0.0265
+   }
+  },
+  "RB": {
+   "team favoured (closing line)": {
+    "mean": 1.0713,
+    "lo": 0.698,
+    "hi": 1.4447,
+    "positive_seasons": 6,
+    "n": 3153,
+    "p": 0.0007
+   },
+   "team expected to score a lot (closing line)": {
+    "mean": 1.3708,
+    "lo": 0.6108,
+    "hi": 2.1309,
+    "positive_seasons": 6,
+    "n": 3153,
+    "p": 0.0057
+   },
+   "experts disagree about him": {
+    "mean": 0.8544,
+    "lo": 0.2528,
+    "hi": 1.4559,
+    "positive_seasons": 5,
+    "n": 3153,
+    "p": 0.0147
+   },
+   "usage vacated at his position (injuries)": {
+    "mean": 0.3076,
+    "lo": 0.0025,
+    "hi": 0.6126,
+    "positive_seasons": 5,
+    "n": 3153,
+    "p": 0.0487
+   }
+  },
+  "TE": {
+   "own model higher than consensus": {
+    "mean": 0.9135,
+    "lo": 0.025,
+    "hi": 1.802,
+    "positive_seasons": 6,
+    "n": 1591,
+    "p": 0.0458
+   }
+  },
+  "WR": {
+   "questionable and no practice": {
+    "mean": -3.3313,
+    "lo": -4.9702,
+    "hi": -1.6924,
+    "positive_seasons": 0,
+    "n": 4717,
+    "p": 0.0034
+   },
+   "questionable": {
+    "mean": -1.0488,
+    "lo": -1.7025,
+    "hi": -0.3951,
+    "positive_seasons": 0,
+    "n": 4717,
+    "p": 0.0091
+   },
+   "last game better than his form": {
+    "mean": -0.4491,
+    "lo": -0.7396,
+    "hi": -0.1585,
+    "positive_seasons": 0,
+    "n": 4703,
+    "p": 0.0106
+   },
+   "recent form better than season": {
+    "mean": -0.622,
+    "lo": -1.0885,
+    "hi": -0.1554,
+    "positive_seasons": 0,
+    "n": 4703,
+    "p": 0.0187
+   },
+   "team favoured (closing line)": {
+    "mean": 0.3743,
+    "lo": 0.071,
+    "hi": 0.6776,
+    "positive_seasons": 6,
+    "n": 4717,
+    "p": 0.0247
+   },
+   "team expected to score a lot (closing line)": {
+    "mean": 0.73,
+    "lo": 0.0797,
+    "hi": 1.3802,
+    "positive_seasons": 6,
+    "n": 4717,
+    "p": 0.0344
+   }
+  }
+ },
+ "ablation_2021_2026": {
+  "everything": {
+   "rmse": 7.0134,
+   "rmse_change_vs_everything": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "seasons": 6,
+    "positive_seasons": 0
+   },
+   "lineup_points_vs_consensus": {
+    "mean": -0.6508,
+    "lo": -0.9702,
+    "hi": -0.3313,
+    "positive_seasons": 0
+   },
+   "blend_lineup_points_vs_consensus": {
+    "mean": 0.017,
+    "lo": -0.1321,
+    "hi": 0.1661,
+    "positive_seasons": 2
+   }
+  },
+  "without usage": {
+   "rmse": 7.0197,
+   "rmse_change_vs_everything": {
+    "mean": 0.0063,
+    "lo": 0.0018,
+    "hi": 0.0109,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "lineup_points_vs_consensus": {
+    "mean": -0.6272,
+    "lo": -0.9297,
+    "hi": -0.3246,
+    "positive_seasons": 0
+   },
+   "blend_lineup_points_vs_consensus": {
+    "mean": 0.0331,
+    "lo": -0.0954,
+    "hi": 0.1615,
+    "positive_seasons": 3
+   }
+  },
+  "without snaps": {
+   "rmse": 7.0302,
+   "rmse_change_vs_everything": {
+    "mean": 0.0168,
+    "lo": 0.0055,
+    "hi": 0.0281,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "lineup_points_vs_consensus": {
+    "mean": -0.7899,
+    "lo": -1.1238,
+    "hi": -0.456,
+    "positive_seasons": 0
+   },
+   "blend_lineup_points_vs_consensus": {
+    "mean": -0.0246,
+    "lo": -0.1742,
+    "hi": 0.125,
+    "positive_seasons": 2
+   }
+  },
+  "without xfp": {
+   "rmse": 7.0097,
+   "rmse_change_vs_everything": {
+    "mean": -0.0036,
+    "lo": -0.0117,
+    "hi": 0.0044,
+    "seasons": 6,
+    "positive_seasons": 1
+   },
+   "lineup_points_vs_consensus": {
+    "mean": -0.6119,
+    "lo": -0.9508,
+    "hi": -0.273,
+    "positive_seasons": 0
+   },
+   "blend_lineup_points_vs_consensus": {
+    "mean": 0.0077,
+    "lo": -0.1422,
+    "hi": 0.1577,
+    "positive_seasons": 2
+   }
+  },
+  "without team": {
+   "rmse": 7.019,
+   "rmse_change_vs_everything": {
+    "mean": 0.0056,
+    "lo": 0.0012,
+    "hi": 0.01,
+    "seasons": 6,
+    "positive_seasons": 5
+   },
+   "lineup_points_vs_consensus": {
+    "mean": -0.6508,
+    "lo": -0.9943,
+    "hi": -0.3073,
+    "positive_seasons": 0
+   },
+   "blend_lineup_points_vs_consensus": {
+    "mean": 0.0115,
+    "lo": -0.1023,
+    "hi": 0.1252,
+    "positive_seasons": 3
+   }
+  },
+  "without opp": {
+   "rmse": 7.0355,
+   "rmse_change_vs_everything": {
+    "mean": 0.0221,
+    "lo": 0.0071,
+    "hi": 0.0371,
+    "seasons": 6,
+    "positive_seasons": 5
+   },
+   "lineup_points_vs_consensus": {
+    "mean": -0.7399,
+    "lo": -1.0404,
+    "hi": -0.4393,
+    "positive_seasons": 0
+   },
+   "blend_lineup_points_vs_consensus": {
+    "mean": -0.0467,
+    "lo": -0.1646,
+    "hi": 0.0711,
+    "positive_seasons": 2
+   }
+  },
+  "without injury": {
+   "rmse": 7.0368,
+   "rmse_change_vs_everything": {
+    "mean": 0.0234,
+    "lo": 0.017,
+    "hi": 0.0299,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "lineup_points_vs_consensus": {
+    "mean": -0.7451,
+    "lo": -1.1338,
+    "hi": -0.3564,
+    "positive_seasons": 0
+   },
+   "blend_lineup_points_vs_consensus": {
+    "mean": 0.0549,
+    "lo": -0.0896,
+    "hi": 0.1993,
+    "positive_seasons": 3
+   }
+  },
+  "without bio": {
+   "rmse": 7.0122,
+   "rmse_change_vs_everything": {
+    "mean": -0.0012,
+    "lo": -0.0036,
+    "hi": 0.0012,
+    "seasons": 6,
+    "positive_seasons": 2
+   },
+   "lineup_points_vs_consensus": {
+    "mean": -0.6277,
+    "lo": -0.9365,
+    "hi": -0.3189,
+    "positive_seasons": 0
+   },
+   "blend_lineup_points_vs_consensus": {
+    "mean": 0.0198,
+    "lo": -0.1002,
+    "hi": 0.1399,
+    "positive_seasons": 2
+   }
+  },
+  "without usage, snaps and expected points": {
+   "rmse": 7.0401,
+   "rmse_change_vs_everything": {
+    "mean": 0.0268,
+    "lo": 0.0072,
+    "hi": 0.0464,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "lineup_points_vs_consensus": {
+    "mean": -0.9207,
+    "lo": -1.3687,
+    "hi": -0.4727,
+    "positive_seasons": 0
+   },
+   "blend_lineup_points_vs_consensus": {
+    "mean": -0.0096,
+    "lo": -0.2087,
+    "hi": 0.1895,
+    "positive_seasons": 3
+   }
+  },
+  "without own points history": {
+   "rmse": 7.0149,
+   "rmse_change_vs_everything": {
+    "mean": 0.0015,
+    "lo": -0.0127,
+    "hi": 0.0158,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "lineup_points_vs_consensus": {
+    "mean": -0.7122,
+    "lo": -1.0219,
+    "hi": -0.4024,
+    "positive_seasons": 0
+   },
+   "blend_lineup_points_vs_consensus": {
+    "mean": 0.0246,
+    "lo": -0.1023,
+    "hi": 0.1515,
+    "positive_seasons": 3
+   }
+  },
+  "without preseason expectation": {
+   "rmse": 7.029,
+   "rmse_change_vs_everything": {
+    "mean": 0.0157,
+    "lo": 0.0038,
+    "hi": 0.0275,
+    "seasons": 6,
+    "positive_seasons": 5
+   },
+   "lineup_points_vs_consensus": {
+    "mean": -0.7679,
+    "lo": -1.1012,
+    "hi": -0.4346,
+    "positive_seasons": 0
+   },
+   "blend_lineup_points_vs_consensus": {
+    "mean": -0.0107,
+    "lo": -0.1591,
+    "hi": 0.1378,
+    "positive_seasons": 3
+   }
+  }
+ }
+}

@@ -1,0 +1,409 @@
+{
+ "_meta": {"label": "REAL", "ratio": "summed value of the many side / value of the few side on the day before the trade", "orientation": "by number of players, not by value", "intervals": "multiway bootstrap over star player and month"},
+ "superflex": {
+  "balancedSteepness": {"c": 12.0, "a": 1.333, "se": 0.04736, "n": 907},
+  "dynastyProcessCurve": {
+   "shapes": {
+    "2 for 1": {
+     "n": 615,
+     "stars": 201,
+     "effectiveStars": 130.6,
+     "median": 0.7773,
+     "ci": [0.709, 0.8503],
+     "q10": 0.2862,
+     "q25": 0.5346,
+     "q75": 1.13,
+     "q90": 2.018,
+     "meanLog": -0.238,
+     "sdLog": 0.9041
+    },
+    "3 for 1": {
+     "n": 99,
+     "stars": 66,
+     "effectiveStars": 50.26,
+     "median": 0.8302,
+     "ci": [0.6701, 1.029],
+     "q10": 0.3737,
+     "q25": 0.6073,
+     "q75": 1.106,
+     "q90": 2.175,
+     "meanLog": -0.1247,
+     "sdLog": 0.958
+    },
+    "4 for 1": {"n": 10},
+    "3 for 2": {
+     "n": 193,
+     "stars": 102,
+     "effectiveStars": 69.89,
+     "median": 0.9454,
+     "ci": [0.7653, 1.067],
+     "q10": 0.4606,
+     "q25": 0.6777,
+     "q75": 1.215,
+     "q90": 1.549,
+     "meanLog": -0.08635,
+     "sdLog": 0.7216
+    },
+    "4 for 2": {"n": 23}
+   },
+   "twoForOneByStarRank": {
+    "1-6": {"n": 32},
+    "7-12": {"n": 33},
+    "13-24": {
+     "n": 70,
+     "stars": 29,
+     "effectiveStars": 17.88,
+     "median": 0.6912,
+     "ci": [0.5492, 0.9184],
+     "q10": 0.3813,
+     "q25": 0.505,
+     "q75": 1.009,
+     "q90": 1.239,
+     "meanLog": -0.3954,
+     "sdLog": 0.5009
+    },
+    "25-48": {
+     "n": 119,
+     "stars": 57,
+     "effectiveStars": 37.76,
+     "median": 0.7008,
+     "ci": [0.5812, 0.8116],
+     "q10": 0.2876,
+     "q25": 0.5121,
+     "q75": 0.9745,
+     "q90": 1.238,
+     "meanLog": -0.4337,
+     "sdLog": 0.6158
+    },
+    "49-96": {
+     "n": 191,
+     "stars": 95,
+     "effectiveStars": 66.94,
+     "median": 0.7639,
+     "ci": [0.6412, 0.9816],
+     "q10": 0.2319,
+     "q25": 0.5091,
+     "q75": 1.178,
+     "q90": 1.744,
+     "meanLog": -0.3312,
+     "sdLog": 0.7739
+    },
+    "97-180": {
+     "n": 139,
+     "stars": 91,
+     "effectiveStars": 71.3,
+     "median": 0.8962,
+     "ci": [0.6569, 1.217],
+     "q10": 0.2553,
+     "q25": 0.5492,
+     "q75": 1.609,
+     "q90": 3.194,
+     "meanLog": -0.1034,
+     "sdLog": 0.9355
+    }
+   },
+   "threeForOneByStarRank": {
+    "1-6": {"n": 7},
+    "7-12": {"n": 9},
+    "13-24": {"n": 20},
+    "25-48": {"n": 27},
+    "49-96": {"n": 20},
+    "97-180": {"n": 13}
+   },
+   "oneForOne": {"n": 1578, "sdLog": 1.927, "medianLargerOverSmaller": 2.02, "q75LargerOverSmaller": 4.586, "q90LargerOverSmaller": 19.74},
+   "orientation": {"allTrades_largerOverSmaller": 1.598, "twoForOne_byCount": 0.7773, "twoForOne_onlyIfSingleIsBestAsset": 0.6591, "twoForOne_onlyIfSingleSideWorthMore": 0.6061, "shareWhereSingleIsBestAsset": 0.787, "simulatedArtefact_singleIsBestAsset": 0.5577, "n": 615},
+   "varianceShares": {"total": 3.713, "perPlayerQuarterCovariance": 1.432, "shareFromPlayers": 0.7717, "playerQuartersWithRepeats": 777}
+  },
+  "marketCurve": {
+   "shapes": {
+    "2 for 1": {
+     "n": 615,
+     "stars": 201,
+     "effectiveStars": 130.6,
+     "median": 1.019,
+     "ci": [0.9238, 1.145],
+     "q10": 0.4854,
+     "q25": 0.706,
+     "q75": 1.445,
+     "q90": 1.988,
+     "meanLog": 0.006762,
+     "sdLog": 0.5612
+    },
+    "3 for 1": {
+     "n": 99,
+     "stars": 66,
+     "effectiveStars": 50.26,
+     "median": 0.9631,
+     "ci": [0.7432, 1.412],
+     "q10": 0.5185,
+     "q25": 0.6742,
+     "q75": 1.564,
+     "q90": 2.507,
+     "meanLog": 0.07011,
+     "sdLog": 0.6137
+    },
+    "4 for 1": {"n": 10},
+    "3 for 2": {
+     "n": 193,
+     "stars": 102,
+     "effectiveStars": 69.89,
+     "median": 0.942,
+     "ci": [0.8057, 1.154],
+     "q10": 0.4929,
+     "q25": 0.6614,
+     "q75": 1.357,
+     "q90": 1.724,
+     "meanLog": -0.04275,
+     "sdLog": 0.5282
+    },
+    "4 for 2": {"n": 23}
+   },
+   "twoForOneByStarRank": {
+    "1-6": {"n": 32},
+    "7-12": {"n": 33},
+    "13-24": {
+     "n": 70,
+     "stars": 29,
+     "effectiveStars": 17.88,
+     "median": 0.6229,
+     "ci": [0.5242, 0.8355],
+     "q10": 0.3816,
+     "q25": 0.4953,
+     "q75": 0.8892,
+     "q90": 1.285,
+     "meanLog": -0.3994,
+     "sdLog": 0.4759
+    },
+    "25-48": {
+     "n": 119,
+     "stars": 57,
+     "effectiveStars": 37.76,
+     "median": 0.8479,
+     "ci": [0.733, 0.931],
+     "q10": 0.5453,
+     "q25": 0.6524,
+     "q75": 1.034,
+     "q90": 1.284,
+     "meanLog": -0.1761,
+     "sdLog": 0.3771
+    },
+    "49-96": {
+     "n": 191,
+     "stars": 95,
+     "effectiveStars": 66.94,
+     "median": 1.106,
+     "ci": [1.018, 1.249],
+     "q10": 0.7028,
+     "q25": 0.9211,
+     "q75": 1.409,
+     "q90": 1.842,
+     "meanLog": 0.1338,
+     "sdLog": 0.3896
+    },
+    "97-180": {
+     "n": 139,
+     "stars": 91,
+     "effectiveStars": 71.3,
+     "median": 1.427,
+     "ci": [1.275, 1.555],
+     "q10": 0.9661,
+     "q25": 1.195,
+     "q75": 1.709,
+     "q90": 2.431,
+     "meanLog": 0.3904,
+     "sdLog": 0.3515
+    }
+   },
+   "threeForOneByStarRank": {
+    "1-6": {"n": 7},
+    "7-12": {"n": 9},
+    "13-24": {"n": 20},
+    "25-48": {"n": 27},
+    "49-96": {"n": 20},
+    "97-180": {"n": 13}
+   },
+   "oneForOne": {"n": 1578, "sdLog": 0.6302, "medianLargerOverSmaller": 1.421, "q75LargerOverSmaller": 1.949, "q90LargerOverSmaller": 2.763},
+   "orientation": {"allTrades_largerOverSmaller": 1.404, "twoForOne_byCount": 1.019, "twoForOne_onlyIfSingleIsBestAsset": 0.9068, "twoForOne_onlyIfSingleSideWorthMore": 0.6976, "shareWhereSingleIsBestAsset": 0.787, "simulatedArtefact_singleIsBestAsset": 0.8427, "n": 615},
+   "varianceShares": {"total": 0.3972, "perPlayerQuarterCovariance": 0.1567, "shareFromPlayers": 0.789, "playerQuartersWithRepeats": 777}
+  }
+ },
+ "oneqb": {
+  "balancedSteepness": {"c": 12.0, "a": 1.498, "se": 0.098, "n": 320},
+  "dynastyProcessCurve": {
+   "shapes": {
+    "2 for 1": {
+     "n": 235,
+     "stars": 135,
+     "effectiveStars": 94.4,
+     "median": 0.8533,
+     "ci": [0.7209, 0.9478],
+     "q10": 0.2698,
+     "q25": 0.5291,
+     "q75": 1.208,
+     "q90": 2.406,
+     "meanLog": -0.1822,
+     "sdLog": 0.9421
+    },
+    "3 for 1": {"n": 33},
+    "4 for 1": {"n": 2},
+    "3 for 2": {
+     "n": 52,
+     "stars": 40,
+     "effectiveStars": 31.44,
+     "median": 0.9823,
+     "ci": [0.7146, 1.121],
+     "q10": 0.4497,
+     "q25": 0.6589,
+     "q75": 1.126,
+     "q90": 2.827,
+     "meanLog": 0.007636,
+     "sdLog": 0.6714
+    },
+    "4 for 2": {"n": 4}
+   },
+   "twoForOneByStarRank": {
+    "1-6": {"n": 10},
+    "7-12": {"n": 17},
+    "13-24": {"n": 27},
+    "25-48": {
+     "n": 45,
+     "stars": 26,
+     "effectiveStars": 19.29,
+     "median": 0.9145,
+     "ci": [0.5703, 1.135],
+     "q10": 0.3179,
+     "q25": 0.5421,
+     "q75": 1.141,
+     "q90": 1.483,
+     "meanLog": -0.2949,
+     "sdLog": 0.5986
+    },
+    "49-96": {
+     "n": 68,
+     "stars": 42,
+     "effectiveStars": 34.51,
+     "median": 0.8028,
+     "ci": [0.5238, 1.07],
+     "q10": 0.2689,
+     "q25": 0.464,
+     "q75": 1.191,
+     "q90": 1.644,
+     "meanLog": -0.334,
+     "sdLog": 0.7217
+    },
+    "97-180": {
+     "n": 53,
+     "stars": 44,
+     "effectiveStars": 37.45,
+     "median": 0.8043,
+     "ci": [0.5618, 1.048],
+     "q10": 0.2304,
+     "q25": 0.4354,
+     "q75": 1.547,
+     "q90": 3.318,
+     "meanLog": -0.2179,
+     "sdLog": 1.045
+    }
+   },
+   "threeForOneByStarRank": {
+    "1-6": {"n": 5},
+    "7-12": {"n": 2},
+    "13-24": {"n": 3},
+    "25-48": {"n": 9},
+    "49-96": {"n": 9},
+    "97-180": {"n": 4}
+   },
+   "oneForOne": {"n": 603, "sdLog": 1.688, "medianLargerOverSmaller": 1.883, "q75LargerOverSmaller": 4.079, "q90LargerOverSmaller": 17.35},
+   "orientation": {"allTrades_largerOverSmaller": 1.561, "twoForOne_byCount": 0.8533, "twoForOne_onlyIfSingleIsBestAsset": 0.7018, "twoForOne_onlyIfSingleSideWorthMore": 0.6018, "shareWhereSingleIsBestAsset": 0.7745, "simulatedArtefact_singleIsBestAsset": 0.5539, "n": 235},
+   "varianceShares": {"total": 2.85, "perPlayerQuarterCovariance": 0.563, "shareFromPlayers": 0.3951, "playerQuartersWithRepeats": 229}
+  },
+  "marketCurve": {
+   "shapes": {
+    "2 for 1": {
+     "n": 235,
+     "stars": 135,
+     "effectiveStars": 94.4,
+     "median": 1.019,
+     "ci": [0.8586, 1.157],
+     "q10": 0.4187,
+     "q25": 0.6617,
+     "q75": 1.412,
+     "q90": 2.033,
+     "meanLog": -0.03991,
+     "sdLog": 0.6199
+    },
+    "3 for 1": {"n": 33},
+    "4 for 1": {"n": 2},
+    "3 for 2": {
+     "n": 52,
+     "stars": 40,
+     "effectiveStars": 31.44,
+     "median": 0.9147,
+     "ci": [0.6283, 1.405],
+     "q10": 0.457,
+     "q25": 0.6054,
+     "q75": 1.412,
+     "q90": 2.567,
+     "meanLog": -0.03931,
+     "sdLog": 0.6243
+    },
+    "4 for 2": {"n": 4}
+   },
+   "twoForOneByStarRank": {
+    "1-6": {"n": 10},
+    "7-12": {"n": 17},
+    "13-24": {"n": 27},
+    "25-48": {
+     "n": 45,
+     "stars": 26,
+     "effectiveStars": 19.29,
+     "median": 0.9313,
+     "ci": [0.6698, 1.193],
+     "q10": 0.4807,
+     "q25": 0.6586,
+     "q75": 1.211,
+     "q90": 1.475,
+     "meanLog": -0.1365,
+     "sdLog": 0.4119
+    },
+    "49-96": {
+     "n": 68,
+     "stars": 42,
+     "effectiveStars": 34.51,
+     "median": 1.092,
+     "ci": [0.7723, 1.261],
+     "q10": 0.6253,
+     "q25": 0.7671,
+     "q75": 1.399,
+     "q90": 1.732,
+     "meanLog": 0.05047,
+     "sdLog": 0.4235
+    },
+    "97-180": {
+     "n": 53,
+     "stars": 44,
+     "effectiveStars": 37.45,
+     "median": 1.277,
+     "ci": [1.1, 1.544],
+     "q10": 0.9042,
+     "q25": 1.072,
+     "q75": 1.663,
+     "q90": 2.738,
+     "meanLog": 0.3307,
+     "sdLog": 0.4279
+    }
+   },
+   "threeForOneByStarRank": {
+    "1-6": {"n": 5},
+    "7-12": {"n": 2},
+    "13-24": {"n": 3},
+    "25-48": {"n": 9},
+    "49-96": {"n": 9},
+    "97-180": {"n": 4}
+   },
+   "oneForOne": {"n": 603, "sdLog": 0.6438, "medianLargerOverSmaller": 1.438, "q75LargerOverSmaller": 1.98, "q90LargerOverSmaller": 2.938},
+   "orientation": {"allTrades_largerOverSmaller": 1.439, "twoForOne_byCount": 1.019, "twoForOne_onlyIfSingleIsBestAsset": 0.8137, "twoForOne_onlyIfSingleSideWorthMore": 0.66, "shareWhereSingleIsBestAsset": 0.7745, "simulatedArtefact_singleIsBestAsset": 0.777, "n": 235},
+   "varianceShares": {"total": 0.4144, "perPlayerQuarterCovariance": 0.1021, "shareFromPlayers": 0.4928, "playerQuartersWithRepeats": 229}
+  }
+ }
+}

@@ -1,0 +1,442 @@
+{
+ "_meta": {
+  "label": "REAL classes and later values, simulated rooms",
+  "teams": 12,
+  "rounds": 4,
+  "rooms": 30,
+  "unit": "class",
+  "caution": "the NFL draft check was found on these same classes, so its gain here is not independent evidence"
+ },
+ "formats": {
+  "sf": {
+   "sameAsTopOfListWithoutCheck": 0.937,
+   "strategies": {
+    "consensus, best available": {
+     "afterOneYear": {
+      "mean": 0,
+      "interval": [
+       0,
+       0
+      ],
+      "classesBetter": 0,
+      "classes": 5,
+      "byClass": {
+       "2021": 0,
+       "2022": 0,
+       "2023": 0,
+       "2024": 0,
+       "2025": 0
+      }
+     },
+     "afterTwoYears": {
+      "mean": 0,
+      "interval": [
+       0,
+       0
+      ],
+      "classesBetter": 0,
+      "classes": 4,
+      "byClass": {
+       "2021": 0,
+       "2022": 0,
+       "2023": 0,
+       "2024": 0
+      }
+     }
+    },
+    "engine": {
+     "afterOneYear": {
+      "mean": 0.0218,
+      "interval": [
+       -0.0096,
+       0.0532
+      ],
+      "classesBetter": 5,
+      "classes": 5,
+      "byClass": {
+       "2021": 0.014,
+       "2022": 0,
+       "2023": 0.064,
+       "2024": 0.026,
+       "2025": 0.005
+      }
+     },
+     "afterTwoYears": {
+      "mean": -0.0069,
+      "interval": [
+       -0.078,
+       0.0642
+      ],
+      "classesBetter": 1,
+      "classes": 4,
+      "byClass": {
+       "2021": -0.03,
+       "2022": -0.032,
+       "2023": 0.06,
+       "2024": -0.027
+      }
+     }
+    },
+    "engine without the NFL draft check": {
+     "afterOneYear": {
+      "mean": 0.0134,
+      "interval": [
+       -0.012,
+       0.0389
+      ],
+      "classesBetter": 4,
+      "classes": 5,
+      "byClass": {
+       "2021": 0.013,
+       "2022": 0.002,
+       "2023": 0.049,
+       "2024": -0.001,
+       "2025": 0.005
+      }
+     },
+     "afterTwoYears": {
+      "mean": -0.0098,
+      "interval": [
+       -0.074,
+       0.0545
+      ],
+      "classesBetter": 1,
+      "classes": 4,
+      "byClass": {
+       "2021": -0.016,
+       "2022": -0.031,
+       "2023": 0.049,
+       "2024": -0.041
+      }
+     }
+    },
+    "a hole first (one fixed position), then best available": {
+     "afterOneYear": {
+      "mean": -0.1768,
+      "interval": [
+       -0.2941,
+       -0.0595
+      ],
+      "classesBetter": 0,
+      "classes": 5,
+      "byClass": {
+       "2021": -0.101,
+       "2022": -0.288,
+       "2023": -0.243,
+       "2024": -0.19,
+       "2025": -0.062
+      }
+     },
+     "afterTwoYears": {
+      "mean": -0.1675,
+      "interval": [
+       -0.3153,
+       -0.0197
+      ],
+      "classesBetter": 0,
+      "classes": 4,
+      "byClass": {
+       "2021": -0.098,
+       "2022": -0.078,
+       "2023": -0.26,
+       "2024": -0.234
+      }
+     }
+    },
+    "position by position (a different one every round)": {
+     "afterOneYear": {
+      "mean": -0.3081,
+      "interval": [
+       -0.4167,
+       -0.1995
+      ],
+      "classesBetter": 0,
+      "classes": 5,
+      "byClass": {
+       "2021": -0.269,
+       "2022": -0.41,
+       "2023": -0.292,
+       "2024": -0.377,
+       "2025": -0.191
+      }
+     },
+     "afterTwoYears": {
+      "mean": -0.2807,
+      "interval": [
+       -0.4208,
+       -0.1406
+      ],
+      "classesBetter": 0,
+      "classes": 4,
+      "byClass": {
+       "2021": -0.235,
+       "2022": -0.19,
+       "2023": -0.305,
+       "2024": -0.392
+      }
+     }
+    },
+    "NFL draft order": {
+     "afterOneYear": {
+      "mean": -0.1097,
+      "interval": [
+       -0.278,
+       0.0586
+      ],
+      "classesBetter": 1,
+      "classes": 5,
+      "byClass": {
+       "2021": -0.341,
+       "2022": -0.093,
+       "2023": 0.001,
+       "2024": -0.024,
+       "2025": -0.091
+      }
+     },
+     "afterTwoYears": {
+      "mean": -0.1735,
+      "interval": [
+       -0.5363,
+       0.1893
+      ],
+      "classesBetter": 1,
+      "classes": 4,
+      "byClass": {
+       "2021": -0.459,
+       "2022": -0.228,
+       "2023": -0.086,
+       "2024": 0.079
+      }
+     }
+    }
+   }
+  },
+  "oneqb": {
+   "sameAsTopOfListWithoutCheck": 0.874,
+   "strategies": {
+    "consensus, best available": {
+     "afterOneYear": {
+      "mean": 0,
+      "interval": [
+       0,
+       0
+      ],
+      "classesBetter": 0,
+      "classes": 7,
+      "byClass": {
+       "2019": 0,
+       "2020": 0,
+       "2021": 0,
+       "2022": 0,
+       "2023": 0,
+       "2024": 0,
+       "2025": 0
+      }
+     },
+     "afterTwoYears": {
+      "mean": 0,
+      "interval": [
+       0,
+       0
+      ],
+      "classesBetter": 0,
+      "classes": 6,
+      "byClass": {
+       "2019": 0,
+       "2020": 0,
+       "2021": 0,
+       "2022": 0,
+       "2023": 0,
+       "2024": 0
+      }
+     }
+    },
+    "engine": {
+     "afterOneYear": {
+      "mean": 0.0163,
+      "interval": [
+       -0.0381,
+       0.0708
+      ],
+      "classesBetter": 3,
+      "classes": 7,
+      "byClass": {
+       "2019": -0.07,
+       "2020": 0.08,
+       "2021": 0.05,
+       "2022": -0.007,
+       "2023": -0.021,
+       "2024": -0.009,
+       "2025": 0.091
+      }
+     },
+     "afterTwoYears": {
+      "mean": -0.0174,
+      "interval": [
+       -0.061,
+       0.0263
+      ],
+      "classesBetter": 1,
+      "classes": 6,
+      "byClass": {
+       "2019": -0.079,
+       "2020": 0.042,
+       "2021": -0.003,
+       "2022": -0.047,
+       "2023": -0.004,
+       "2024": -0.011
+      }
+     }
+    },
+    "engine without the NFL draft check": {
+     "afterOneYear": {
+      "mean": 0.0178,
+      "interval": [
+       -0.0365,
+       0.072
+      ],
+      "classesBetter": 5,
+      "classes": 7,
+      "byClass": {
+       "2019": -0.075,
+       "2020": 0.075,
+       "2021": 0.051,
+       "2022": 0.002,
+       "2023": 0.005,
+       "2024": -0.024,
+       "2025": 0.091
+      }
+     },
+     "afterTwoYears": {
+      "mean": -0.0166,
+      "interval": [
+       -0.0651,
+       0.0319
+      ],
+      "classesBetter": 3,
+      "classes": 6,
+      "byClass": {
+       "2019": -0.086,
+       "2020": 0.036,
+       "2021": 0.009,
+       "2022": -0.058,
+       "2023": 0.012,
+       "2024": -0.013
+      }
+     }
+    },
+    "a hole first (one fixed position), then best available": {
+     "afterOneYear": {
+      "mean": -0.2519,
+      "interval": [
+       -0.3135,
+       -0.1903
+      ],
+      "classesBetter": 0,
+      "classes": 7,
+      "byClass": {
+       "2019": -0.22,
+       "2020": -0.249,
+       "2021": -0.279,
+       "2022": -0.387,
+       "2023": -0.198,
+       "2024": -0.193,
+       "2025": -0.238
+      }
+     },
+     "afterTwoYears": {
+      "mean": -0.2007,
+      "interval": [
+       -0.2775,
+       -0.124
+      ],
+      "classesBetter": 0,
+      "classes": 6,
+      "byClass": {
+       "2019": -0.146,
+       "2020": -0.207,
+       "2021": -0.215,
+       "2022": -0.135,
+       "2023": -0.335,
+       "2024": -0.166
+      }
+     }
+    },
+    "position by position (a different one every round)": {
+     "afterOneYear": {
+      "mean": -0.3708,
+      "interval": [
+       -0.4565,
+       -0.2851
+      ],
+      "classesBetter": 0,
+      "classes": 7,
+      "byClass": {
+       "2019": -0.294,
+       "2020": -0.389,
+       "2021": -0.373,
+       "2022": -0.559,
+       "2023": -0.307,
+       "2024": -0.38,
+       "2025": -0.294
+      }
+     },
+     "afterTwoYears": {
+      "mean": -0.3128,
+      "interval": [
+       -0.4234,
+       -0.2023
+      ],
+      "classesBetter": 0,
+      "classes": 6,
+      "byClass": {
+       "2019": -0.209,
+       "2020": -0.353,
+       "2021": -0.26,
+       "2022": -0.213,
+       "2023": -0.479,
+       "2024": -0.364
+      }
+     }
+    },
+    "NFL draft order": {
+     "afterOneYear": {
+      "mean": -0.4048,
+      "interval": [
+       -0.5853,
+       -0.2242
+      ],
+      "classesBetter": 0,
+      "classes": 7,
+      "byClass": {
+       "2019": -0.308,
+       "2020": -0.544,
+       "2021": -0.729,
+       "2022": -0.155,
+       "2023": -0.456,
+       "2024": -0.233,
+       "2025": -0.408
+      }
+     },
+     "afterTwoYears": {
+      "mean": -0.3182,
+      "interval": [
+       -0.674,
+       0.0376
+      ],
+      "classesBetter": 1,
+      "classes": 6,
+      "byClass": {
+       "2019": -0.246,
+       "2020": -0.367,
+       "2021": -0.661,
+       "2022": -0.28,
+       "2023": -0.63,
+       "2024": 0.275
+      }
+     }
+    }
+   }
+  }
+ }
+}

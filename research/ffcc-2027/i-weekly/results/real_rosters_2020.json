@@ -1,0 +1,392 @@
+{
+ "_meta": {
+  "label": "REAL rosters, players and points, 2020 weeks 2 to 13",
+  "units": "points per week above the roster of week 1, never changed",
+  "wins": "counted against the other eleven real rosters every week, times 14",
+  "note": "one season"
+ },
+ "startingPoints": {
+  "mean": 117.2318,
+  "lo": 113.1386,
+  "hi": 120.7558,
+  "leagues": 452,
+  "weeks": 12,
+  "teamWeeks": 65052
+ },
+ "emptySlots": {
+  "mean": 0.0169,
+  "lo": 0.0104,
+  "hi": 0.0237,
+  "leagues": 452,
+  "weeks": 12,
+  "teamWeeks": 65052
+ },
+ "rules": {
+  "real moves of the manager": {
+   "pointsPerWeek": {
+    "mean": 0.6554,
+    "lo": 0.283,
+    "hi": 1.0246,
+    "leagues": 452,
+    "weeks": 12,
+    "teamWeeks": 65052
+   },
+   "winsPer14Games": {
+    "mean": 0.1046,
+    "lo": 0.0445,
+    "hi": 0.1618,
+    "leagues": 452,
+    "weeks": 12,
+    "teamWeeks": 65052
+   },
+   "weeks8to13": {
+    "mean": 0.6647,
+    "lo": 0.0887,
+    "hi": 1.0806,
+    "leagues": 452,
+    "weeks": 6,
+    "teamWeeks": 32526
+   },
+   "movesPerSeason": null
+  },
+  "one claim a week, this roster, no other team got him": {
+   "pointsPerWeek": {
+    "mean": -0.1328,
+    "lo": -0.6877,
+    "hi": 0.4169,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "winsPer14Games": {
+    "mean": -0.0269,
+    "lo": -0.1136,
+    "hi": 0.0629,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "weeks8to13": {
+    "mean": -0.6313,
+    "lo": -1.4501,
+    "hi": 0.3702,
+    "leagues": 76,
+    "weeks": 6,
+    "teamWeeks": 5472
+   },
+   "movesPerSeason": 10.6513
+  },
+  "one claim a week, this roster, first at every player": {
+   "pointsPerWeek": {
+    "mean": 1.3659,
+    "lo": -0.1172,
+    "hi": 3.2044,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "winsPer14Games": {
+    "mean": 0.2202,
+    "lo": -0.0212,
+    "hi": 0.5004,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "weeks8to13": {
+    "mean": 0.2061,
+    "lo": -1.7069,
+    "hi": 2.3475,
+    "leagues": 76,
+    "weeks": 6,
+    "teamWeeks": 5472
+   },
+   "movesPerSeason": 10.9408
+  },
+  "one claim a week, same position only, no other team got him": {
+   "pointsPerWeek": {
+    "mean": -0.267,
+    "lo": -0.8179,
+    "hi": 0.274,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "winsPer14Games": {
+    "mean": -0.0395,
+    "lo": -0.1236,
+    "hi": 0.0421,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "weeks8to13": {
+    "mean": -0.7926,
+    "lo": -1.5529,
+    "hi": 0.1758,
+    "leagues": 76,
+    "weeks": 6,
+    "teamWeeks": 5472
+   },
+   "movesPerSeason": 11.9978
+  },
+  "only holes": {
+   "pointsPerWeek": {
+    "mean": 0.0522,
+    "lo": -0.0157,
+    "hi": 0.1256,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "winsPer14Games": {
+    "mean": 0.0086,
+    "lo": -0.0042,
+    "hi": 0.0204,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "weeks8to13": {
+    "mean": 0.0502,
+    "lo": -0.0765,
+    "hi": 0.195,
+    "leagues": 76,
+    "weeks": 6,
+    "teamWeeks": 5472
+   },
+   "movesPerSeason": 0.1491
+  },
+  "like the app now, season list, no other team got him": {
+   "pointsPerWeek": {
+    "mean": -0.0725,
+    "lo": -0.3113,
+    "hi": 0.1544,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "winsPer14Games": {
+    "mean": -0.0166,
+    "lo": -0.0542,
+    "hi": 0.023,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "weeks8to13": {
+    "mean": -0.2981,
+    "lo": -0.6161,
+    "hi": 0.0204,
+    "leagues": 76,
+    "weeks": 6,
+    "teamWeeks": 5472
+   },
+   "movesPerSeason": 1.3476
+  },
+  "like the app now, list of the week, no other team got him": {
+   "pointsPerWeek": {
+    "mean": 0.2265,
+    "lo": -0.1842,
+    "hi": 0.7176,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "winsPer14Games": {
+    "mean": 0.0309,
+    "lo": -0.0377,
+    "hi": 0.119,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "weeks8to13": {
+    "mean": 0.0927,
+    "lo": -0.6077,
+    "hi": 0.9093,
+    "leagues": 76,
+    "weeks": 6,
+    "teamWeeks": 5472
+   },
+   "movesPerSeason": 3.0965
+  },
+  "like the app now, list of the week, only players on none of the twelve rosters": {
+   "pointsPerWeek": {
+    "mean": -0.0321,
+    "lo": -0.408,
+    "hi": 0.369,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "winsPer14Games": {
+    "mean": -0.0124,
+    "lo": -0.0759,
+    "hi": 0.0643,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "weeks8to13": {
+    "mean": -0.1798,
+    "lo": -0.8554,
+    "hi": 0.5842,
+    "leagues": 76,
+    "weeks": 6,
+    "teamWeeks": 5472
+   },
+   "movesPerSeason": 2.8695
+  }
+ },
+ "sundayRentalOnTopOfRealMoves": {
+  "pointsPerWeek": {
+   "mean": 0.0352,
+   "lo": -0.1806,
+   "hi": 0.2527,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  },
+  "promised": {
+   "mean": 0.4364,
+   "lo": 0.3014,
+   "hi": 0.5776,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  },
+  "winsPer14Games": {
+   "mean": 0.006,
+   "lo": -0.0342,
+   "hi": 0.0448,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  },
+  "shareOfWeeksUsed": {
+   "mean": 0.226,
+   "lo": 0.1674,
+   "hi": 0.2804,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  },
+  "weeks8to13": {
+   "mean": -0.0883,
+   "lo": -0.4197,
+   "hi": 0.2421,
+   "leagues": 76,
+   "weeks": 6,
+   "teamWeeks": 5472
+  }
+ },
+ "sundayPickupMinusRealManager": {
+  "pointsPerWeek": {
+   "mean": -0.5781,
+   "lo": -1.0035,
+   "hi": -0.1907,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  },
+  "winsPer14Games": {
+   "mean": -0.0827,
+   "lo": -0.1503,
+   "hi": -0.0178,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  }
+ },
+ "engineMinusRealManager": {
+  "pointsPerWeek": {
+   "mean": -0.9373,
+   "lo": -1.5573,
+   "hi": -0.4259,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  },
+  "winsPer14Games": {
+   "mean": -0.1405,
+   "lo": -0.235,
+   "hi": -0.0493,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  }
+ },
+ "alwaysFirstMinusNobodyElse": {
+  "pointsPerWeek": {
+   "mean": 1.4987,
+   "lo": 0.3509,
+   "hi": 2.9736,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  },
+  "winsPer14Games": {
+   "mean": 0.2471,
+   "lo": 0.0625,
+   "hi": 0.4874,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  }
+ },
+ "thisRosterMinusSamePosition": {
+  "pointsPerWeek": {
+   "mean": 0.1342,
+   "lo": -0.177,
+   "hi": 0.4512,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  },
+  "winsPer14Games": {
+   "mean": 0.0126,
+   "lo": -0.0465,
+   "hi": 0.074,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  }
+ },
+ "thisRosterMinusLikeTheApp": {
+  "pointsPerWeek": {
+   "mean": -0.0603,
+   "lo": -0.5834,
+   "hi": 0.3691,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  },
+  "winsPer14Games": {
+   "mean": -0.0102,
+   "lo": -0.0837,
+   "hi": 0.0598,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  }
+ },
+ "thisRosterMinusLikeTheAppThisWeek": {
+  "pointsPerWeek": {
+   "mean": -0.3593,
+   "lo": -0.7976,
+   "hi": 0.021,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  },
+  "winsPer14Games": {
+   "mean": -0.0577,
+   "lo": -0.1397,
+   "hi": 0.0084,
+   "leagues": 76,
+   "weeks": 12,
+   "teamWeeks": 10944
+  }
+ }
+}

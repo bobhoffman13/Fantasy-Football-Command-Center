@@ -1,0 +1,8 @@
+[{"go":"home","wait":1700},{"tap":".dock .btn","wait":1900},{"tap":"#toast button","wait":900},
+ {"tap":".jobs .job","wait":1500},{"scroll":380,"wait":1000},{"tap":".dock .btn","wait":1400},
+ {"go":"team","wait":900},{"tap":"#ledge [data-id='syn-d1']","wait":1200},{"tap":".open.want","wait":1300},
+ {"tap":"#steps [data-id='first']","wait":1200},{"tap":"#steps [data-id='alone']","wait":1000},
+ {"go":"draft","wait":1200},{"tap":".dock .btn","wait":3700},{"tap":".dock [data-act='skip']","wait":1500},
+ {"go":"lineup","wait":800},{"tap":"[data-act='spot']","wait":1300},
+ {"go":"team","wait":600},{"tap":".strip[data-id='p053']","wait":1500},{"tap":"#board .lamp","wait":1200},
+ {"go":"home","wait":600},{"tap":"[data-act='scene'][data-id='scratch']","wait":2300}]

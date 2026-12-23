@@ -1,0 +1,1302 @@
+{
+ "_meta": {
+  "evidence": "REAL, walk forward, test seasons 2010 to 2024 (one-year), to 2023 and 2022 for two and three years",
+  "useful": {
+   "QB": 32,
+   "RB": 48,
+   "WR": 72,
+   "TE": 24
+  },
+  "n": 5191,
+  "interval": "t interval, one number per season",
+  "gain": "log loss of the position average minus log loss of the method, x 1000 (higher is better)"
+ },
+ "horizons": {
+  "1y": {
+   "n": 2898,
+   "seasons": 15,
+   "share_still_useful": 0.6677,
+   "methods": {
+    "position": {
+     "log_loss": 0.6344,
+     "gain_x1000": {
+      "est": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0,
+      "seasons": 15,
+      "positive": 0
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -82.057,
+      "ci95": [
+       -98.0724,
+       -66.0417
+      ],
+      "p": 0.0,
+      "seasons": 15,
+      "positive": 0
+     },
+     "observed_minus_predicted": -0.0041,
+     "calibration_slope": 0.8133
+    },
+    "position, age": {
+     "log_loss": 0.6315,
+     "gain_x1000": {
+      "est": 2.9001,
+      "ci95": [
+       -1.3716,
+       7.1718
+      ],
+      "p": 0.1674,
+      "seasons": 15,
+      "positive": 9
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -79.1569,
+      "ci95": [
+       -95.4597,
+       -62.8541
+      ],
+      "p": 0.0,
+      "seasons": 15,
+      "positive": 0
+     },
+     "observed_minus_predicted": -0.0122,
+     "calibration_slope": 0.8293
+    },
+    "position, level": {
+     "log_loss": 0.5539,
+     "gain_x1000": {
+      "est": 80.5542,
+      "ci95": [
+       66.3008,
+       94.8075
+      ],
+      "p": 0.0,
+      "seasons": 15,
+      "positive": 15
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -1.5029,
+      "ci95": [
+       -6.4659,
+       3.4601
+      ],
+      "p": 0.5265,
+      "seasons": 15,
+      "positive": 7
+     },
+     "observed_minus_predicted": -0.0029,
+     "calibration_slope": 1.0969
+    },
+    "position, age group, level": {
+     "log_loss": 0.5524,
+     "gain_x1000": {
+      "est": 82.057,
+      "ci95": [
+       66.0417,
+       98.0724
+      ],
+      "p": 0.0,
+      "seasons": 15,
+      "positive": 15
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0,
+      "seasons": 15,
+      "positive": 0
+     },
+     "observed_minus_predicted": -0.0037,
+     "calibration_slope": 1.2625
+    },
+    "regression: age and level": {
+     "log_loss": 0.5408,
+     "gain_x1000": {
+      "est": 93.6234,
+      "ci95": [
+       75.0905,
+       112.1564
+      ],
+      "p": 0.0,
+      "seasons": 15,
+      "positive": 15
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 11.5664,
+      "ci95": [
+       4.2901,
+       18.8427
+      ],
+      "p": 0.0042,
+      "seasons": 15,
+      "positive": 12
+     },
+     "observed_minus_predicted": -0.0137,
+     "calibration_slope": 1.0601
+    },
+    "regression: age, level, history, draft pick": {
+     "log_loss": 0.5146,
+     "gain_x1000": {
+      "est": 119.8112,
+      "ci95": [
+       98.1851,
+       141.4373
+      ],
+      "p": 0.0,
+      "seasons": 15,
+      "positive": 15
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 37.7541,
+      "ci95": [
+       28.065,
+       47.4432
+      ],
+      "p": 0.0,
+      "seasons": 15,
+      "positive": 15
+     },
+     "observed_minus_predicted": -0.0157,
+     "calibration_slope": 1.0772
+    },
+    "boosted trees, same inputs": {
+     "log_loss": 0.5126,
+     "gain_x1000": {
+      "est": 121.8553,
+      "ci95": [
+       100.5357,
+       143.1748
+      ],
+      "p": 0.0,
+      "seasons": 15,
+      "positive": 15
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 39.7982,
+      "ci95": [
+       30.6999,
+       48.8965
+      ],
+      "p": 0.0,
+      "seasons": 15,
+      "positive": 15
+     },
+     "observed_minus_predicted": -0.0138,
+     "calibration_slope": 1.0808
+    },
+    "table of workstream B by age (saw all years)": {
+     "log_loss": 0.6253,
+     "gain_x1000": {
+      "est": 9.1896,
+      "ci95": [
+       5.448,
+       12.9313
+      ],
+      "p": 0.0001,
+      "seasons": 15,
+      "positive": 13
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -72.8674,
+      "ci95": [
+       -87.8354,
+       -57.8994
+      ],
+      "p": 0.0,
+      "seasons": 15,
+      "positive": 0
+     },
+     "observed_minus_predicted": -0.0099,
+     "calibration_slope": 1.4315
+    },
+    "table of workstream B by age and tier (saw all years)": {
+     "log_loss": 0.5685,
+     "gain_x1000": {
+      "est": 65.9711,
+      "ci95": [
+       44.7304,
+       87.2119
+      ],
+      "p": 0.0,
+      "seasons": 15,
+      "positive": 15
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -16.0859,
+      "ci95": [
+       -24.6087,
+       -7.5631
+      ],
+      "p": 0.0012,
+      "seasons": 15,
+      "positive": 3
+     },
+     "observed_minus_predicted": -0.0785,
+     "calibration_slope": 0.9911
+    }
+   }
+  },
+  "2y": {
+   "n": 2702,
+   "seasons": 14,
+   "share_still_useful": 0.5474,
+   "methods": {
+    "position": {
+     "log_loss": 0.6865,
+     "gain_x1000": {
+      "est": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0,
+      "seasons": 14,
+      "positive": 0
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -91.0689,
+      "ci95": [
+       -108.2554,
+       -73.8823
+      ],
+      "p": 0.0,
+      "seasons": 14,
+      "positive": 0
+     },
+     "observed_minus_predicted": -0.0058,
+     "calibration_slope": 0.9535
+    },
+    "position, age": {
+     "log_loss": 0.6781,
+     "gain_x1000": {
+      "est": 8.4458,
+      "ci95": [
+       1.7801,
+       15.1115
+      ],
+      "p": 0.0169,
+      "seasons": 14,
+      "positive": 12
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -82.6231,
+      "ci95": [
+       -96.8663,
+       -68.3799
+      ],
+      "p": 0.0,
+      "seasons": 14,
+      "positive": 0
+     },
+     "observed_minus_predicted": -0.0231,
+     "calibration_slope": 0.9936
+    },
+    "position, level": {
+     "log_loss": 0.6078,
+     "gain_x1000": {
+      "est": 78.7417,
+      "ci95": [
+       64.668,
+       92.8155
+      ],
+      "p": 0.0,
+      "seasons": 14,
+      "positive": 14
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -12.3272,
+      "ci95": [
+       -21.3016,
+       -3.3528
+      ],
+      "p": 0.0109,
+      "seasons": 14,
+      "positive": 2
+     },
+     "observed_minus_predicted": -0.0054,
+     "calibration_slope": 1.1593
+    },
+    "position, age group, level": {
+     "log_loss": 0.5954,
+     "gain_x1000": {
+      "est": 91.0689,
+      "ci95": [
+       73.8823,
+       108.2554
+      ],
+      "p": 0.0,
+      "seasons": 14,
+      "positive": 14
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0,
+      "seasons": 14,
+      "positive": 0
+     },
+     "observed_minus_predicted": -0.0116,
+     "calibration_slope": 1.3314
+    },
+    "regression: age and level": {
+     "log_loss": 0.5884,
+     "gain_x1000": {
+      "est": 98.1645,
+      "ci95": [
+       76.8098,
+       119.5192
+      ],
+      "p": 0.0,
+      "seasons": 14,
+      "positive": 14
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 7.0956,
+      "ci95": [
+       -4.7034,
+       18.8946
+      ],
+      "p": 0.2165,
+      "seasons": 14,
+      "positive": 8
+     },
+     "observed_minus_predicted": -0.0227,
+     "calibration_slope": 1.0426
+    },
+    "regression: age, level, history, draft pick": {
+     "log_loss": 0.5692,
+     "gain_x1000": {
+      "est": 117.2969,
+      "ci95": [
+       93.2194,
+       141.3744
+      ],
+      "p": 0.0,
+      "seasons": 14,
+      "positive": 14
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 26.228,
+      "ci95": [
+       10.3389,
+       42.1172
+      ],
+      "p": 0.0034,
+      "seasons": 14,
+      "positive": 11
+     },
+     "observed_minus_predicted": -0.0228,
+     "calibration_slope": 1.0437
+    },
+    "boosted trees, same inputs": {
+     "log_loss": 0.5637,
+     "gain_x1000": {
+      "est": 122.8528,
+      "ci95": [
+       99.9058,
+       145.7999
+      ],
+      "p": 0.0,
+      "seasons": 14,
+      "positive": 14
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 31.784,
+      "ci95": [
+       17.764,
+       45.8039
+      ],
+      "p": 0.0003,
+      "seasons": 14,
+      "positive": 13
+     },
+     "observed_minus_predicted": -0.0209,
+     "calibration_slope": 1.0662
+    },
+    "one-year age table compounded": {
+     "log_loss": 0.6942,
+     "gain_x1000": {
+      "est": -7.728,
+      "ci95": [
+       -12.3464,
+       -3.1096
+      ],
+      "p": 0.0031,
+      "seasons": 14,
+      "positive": 1
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -98.7969,
+      "ci95": [
+       -117.0412,
+       -80.5525
+      ],
+      "p": 0.0,
+      "seasons": 14,
+      "positive": 0
+     },
+     "observed_minus_predicted": 0.0884,
+     "calibration_slope": 1.1896
+    }
+   }
+  },
+  "3y": {
+   "n": 2512,
+   "seasons": 13,
+   "share_still_useful": 0.4451,
+   "methods": {
+    "position": {
+     "log_loss": 0.682,
+     "gain_x1000": {
+      "est": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0,
+      "seasons": 13,
+      "positive": 0
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -87.9099,
+      "ci95": [
+       -105.1442,
+       -70.6755
+      ],
+      "p": 0.0,
+      "seasons": 13,
+      "positive": 0
+     },
+     "observed_minus_predicted": -0.0076,
+     "calibration_slope": 1.2926
+    },
+    "position, age": {
+     "log_loss": 0.6679,
+     "gain_x1000": {
+      "est": 14.1102,
+      "ci95": [
+       5.3734,
+       22.847
+      ],
+      "p": 0.0042,
+      "seasons": 13,
+      "positive": 11
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -73.7996,
+      "ci95": [
+       -85.3207,
+       -62.2786
+      ],
+      "p": 0.0,
+      "seasons": 13,
+      "positive": 0
+     },
+     "observed_minus_predicted": -0.0288,
+     "calibration_slope": 1.2292
+    },
+    "position, level": {
+     "log_loss": 0.6147,
+     "gain_x1000": {
+      "est": 67.2645,
+      "ci95": [
+       54.6321,
+       79.8969
+      ],
+      "p": 0.0,
+      "seasons": 13,
+      "positive": 13
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -20.6454,
+      "ci95": [
+       -32.5667,
+       -8.7241
+      ],
+      "p": 0.0027,
+      "seasons": 13,
+      "positive": 2
+     },
+     "observed_minus_predicted": -0.0067,
+     "calibration_slope": 1.2109
+    },
+    "position, age group, level": {
+     "log_loss": 0.5941,
+     "gain_x1000": {
+      "est": 87.9099,
+      "ci95": [
+       70.6755,
+       105.1442
+      ],
+      "p": 0.0,
+      "seasons": 13,
+      "positive": 13
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0,
+      "seasons": 13,
+      "positive": 0
+     },
+     "observed_minus_predicted": -0.0156,
+     "calibration_slope": 1.3616
+    },
+    "regression: age and level": {
+     "log_loss": 0.5898,
+     "gain_x1000": {
+      "est": 92.1657,
+      "ci95": [
+       66.3853,
+       117.9461
+      ],
+      "p": 0.0,
+      "seasons": 13,
+      "positive": 13
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 4.2559,
+      "ci95": [
+       -8.4491,
+       16.9608
+      ],
+      "p": 0.4795,
+      "seasons": 13,
+      "positive": 7
+     },
+     "observed_minus_predicted": -0.0311,
+     "calibration_slope": 0.9989
+    },
+    "regression: age, level, history, draft pick": {
+     "log_loss": 0.5753,
+     "gain_x1000": {
+      "est": 106.6493,
+      "ci95": [
+       79.1078,
+       134.1907
+      ],
+      "p": 0.0,
+      "seasons": 13,
+      "positive": 13
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 18.7394,
+      "ci95": [
+       2.6402,
+       34.8386
+      ],
+      "p": 0.0261,
+      "seasons": 13,
+      "positive": 10
+     },
+     "observed_minus_predicted": -0.0295,
+     "calibration_slope": 0.9749
+    },
+    "boosted trees, same inputs": {
+     "log_loss": 0.5692,
+     "gain_x1000": {
+      "est": 112.763,
+      "ci95": [
+       87.9289,
+       137.5971
+      ],
+      "p": 0.0,
+      "seasons": 13,
+      "positive": 13
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": 24.8531,
+      "ci95": [
+       9.6116,
+       40.0947
+      ],
+      "p": 0.004,
+      "seasons": 13,
+      "positive": 11
+     },
+     "observed_minus_predicted": -0.0271,
+     "calibration_slope": 1.0425
+    },
+    "one-year age table compounded": {
+     "log_loss": 0.7163,
+     "gain_x1000": {
+      "est": -34.3151,
+      "ci95": [
+       -40.3501,
+       -28.2801
+      ],
+      "p": 0.0,
+      "seasons": 13,
+      "positive": 0
+     },
+     "gain_over_age_group_level_table_x1000": {
+      "est": -122.225,
+      "ci95": [
+       -142.2825,
+       -102.1675
+      ],
+      "p": 0.0,
+      "seasons": 13,
+      "positive": 0
+     },
+     "observed_minus_predicted": 0.1367,
+     "calibration_slope": 1.1974
+    }
+   }
+  }
+ },
+ "table_1999_2025": {
+  "reading": "share still useful after 1, 2, 3 years; age groups QB young < 26, old 33+, RB young < 24, old 26+, WR young < 25, old 29+, TE young < 25, old 30+; level = position rank as a share of the useful list",
+  "cells": {
+   "QB young, top quarter": {
+    "n": 82,
+    "1y": 0.9481,
+    "2y": 0.9067,
+    "3y": 0.8194
+   },
+   "QB young, second quarter": {
+    "n": 64,
+    "1y": 0.8254,
+    "2y": 0.75,
+    "3y": 0.7593
+   },
+   "QB young, rest": {
+    "n": 162,
+    "1y": 0.5871,
+    "2y": 0.4662,
+    "3y": 0.4214
+   },
+   "QB prime, top quarter": {
+    "n": 127,
+    "1y": 0.9268,
+    "2y": 0.8632,
+    "3y": 0.8018
+   },
+   "QB prime, second quarter": {
+    "n": 134,
+    "1y": 0.848,
+    "2y": 0.6917,
+    "3y": 0.6525
+   },
+   "QB prime, rest": {
+    "n": 184,
+    "1y": 0.5056,
+    "2y": 0.4489,
+    "3y": 0.3412
+   },
+   "QB old, top quarter": {
+    "n": 52,
+    "1y": 0.9608,
+    "2y": 0.7059,
+    "3y": 0.58
+   },
+   "QB old, second quarter": {
+    "n": 51,
+    "1y": 0.7059,
+    "2y": 0.5102,
+    "3y": 0.4468
+   },
+   "QB old, rest": {
+    "n": 75,
+    "1y": 0.4167,
+    "2y": 0.2388,
+    "3y": 0.1667
+   },
+   "RB young, top quarter": {
+    "n": 103,
+    "1y": 0.9495,
+    "2y": 0.8646,
+    "3y": 0.7778
+   },
+   "RB young, second quarter": {
+    "n": 93,
+    "1y": 0.75,
+    "2y": 0.6,
+    "3y": 0.506
+   },
+   "RB young, rest": {
+    "n": 177,
+    "1y": 0.5429,
+    "2y": 0.5058,
+    "3y": 0.4337
+   },
+   "RB prime, top quarter": {
+    "n": 113,
+    "1y": 0.9083,
+    "2y": 0.8365,
+    "3y": 0.7426
+   },
+   "RB prime, second quarter": {
+    "n": 83,
+    "1y": 0.7722,
+    "2y": 0.5921,
+    "3y": 0.4648
+   },
+   "RB prime, rest": {
+    "n": 205,
+    "1y": 0.4694,
+    "2y": 0.3607,
+    "3y": 0.2647
+   },
+   "RB old, top quarter": {
+    "n": 178,
+    "1y": 0.8382,
+    "2y": 0.6647,
+    "3y": 0.4591
+   },
+   "RB old, second quarter": {
+    "n": 161,
+    "1y": 0.6883,
+    "2y": 0.4765,
+    "3y": 0.3014
+   },
+   "RB old, rest": {
+    "n": 308,
+    "1y": 0.3636,
+    "2y": 0.2308,
+    "3y": 0.1536
+   },
+   "WR young, top quarter": {
+    "n": 160,
+    "1y": 0.9007,
+    "2y": 0.8944,
+    "3y": 0.8444
+   },
+   "WR young, second quarter": {
+    "n": 181,
+    "1y": 0.858,
+    "2y": 0.7679,
+    "3y": 0.717
+   },
+   "WR young, rest": {
+    "n": 399,
+    "1y": 0.6148,
+    "2y": 0.5294,
+    "3y": 0.4214
+   },
+   "WR prime, top quarter": {
+    "n": 251,
+    "1y": 0.9333,
+    "2y": 0.8777,
+    "3y": 0.7838
+   },
+   "WR prime, second quarter": {
+    "n": 205,
+    "1y": 0.7282,
+    "2y": 0.5947,
+    "3y": 0.462
+   },
+   "WR prime, rest": {
+    "n": 412,
+    "1y": 0.4838,
+    "2y": 0.3523,
+    "3y": 0.2332
+   },
+   "WR old, top quarter": {
+    "n": 151,
+    "1y": 0.9122,
+    "2y": 0.7808,
+    "3y": 0.5571
+   },
+   "WR old, second quarter": {
+    "n": 148,
+    "1y": 0.7517,
+    "2y": 0.4604,
+    "3y": 0.2985
+   },
+   "WR old, rest": {
+    "n": 210,
+    "1y": 0.3695,
+    "2y": 0.196,
+    "3y": 0.1436
+   },
+   "TE young, top quarter": {
+    "n": 49,
+    "1y": 0.8636,
+    "2y": 0.8333,
+    "3y": 0.7073
+   },
+   "TE young, second quarter": {
+    "n": 59,
+    "1y": 0.7719,
+    "2y": 0.7636,
+    "3y": 0.5882
+   },
+   "TE young, rest": {
+    "n": 100,
+    "1y": 0.6042,
+    "2y": 0.5326,
+    "3y": 0.5341
+   },
+   "TE prime, top quarter": {
+    "n": 100,
+    "1y": 0.8788,
+    "2y": 0.8021,
+    "3y": 0.6923
+   },
+   "TE prime, second quarter": {
+    "n": 94,
+    "1y": 0.7333,
+    "2y": 0.5057,
+    "3y": 0.3721
+   },
+   "TE prime, rest": {
+    "n": 191,
+    "1y": 0.4731,
+    "2y": 0.3182,
+    "3y": 0.2412
+   },
+   "TE old, top quarter": {
+    "n": 47,
+    "1y": 0.8182,
+    "2y": 0.7561,
+    "3y": 0.6
+   },
+   "TE old, second quarter": {
+    "n": 29,
+    "1y": 0.6429,
+    "2y": 0.2963,
+    "3y": 0.1923
+   },
+   "TE old, rest": {
+    "n": 53,
+    "1y": 0.3137,
+    "2y": 0.1373,
+    "3y": 0.0625
+   }
+  }
+ },
+ "against_b_survival": {
+  "by_age": {
+   "QB": {
+    "22": {
+     "ours": 0.7632,
+     "b": 0.752,
+     "n": 38
+    },
+    "23": {
+     "ours": 0.7826,
+     "b": 0.745,
+     "n": 69
+    },
+    "24": {
+     "ours": 0.7865,
+     "b": 0.739,
+     "n": 89
+    },
+    "25": {
+     "ours": 0.6092,
+     "b": 0.733,
+     "n": 87
+    },
+    "26": {
+     "ours": 0.7746,
+     "b": 0.73,
+     "n": 71
+    },
+    "27": {
+     "ours": 0.7887,
+     "b": 0.727,
+     "n": 71
+    },
+    "28": {
+     "ours": 0.6712,
+     "b": 0.724,
+     "n": 73
+    },
+    "29": {
+     "ours": 0.7258,
+     "b": 0.721,
+     "n": 62
+    },
+    "30": {
+     "ours": 0.7368,
+     "b": 0.718,
+     "n": 57
+    },
+    "31": {
+     "ours": 0.7115,
+     "b": 0.714,
+     "n": 52
+    },
+    "32": {
+     "ours": 0.6429,
+     "b": 0.709,
+     "n": 42
+    },
+    "33": {
+     "ours": 0.8378,
+     "b": 0.702,
+     "n": 37
+    },
+    "34": {
+     "ours": 0.5833,
+     "b": 0.692,
+     "n": 36
+    }
+   },
+   "RB": {
+    "21": {
+     "ours": 0.7255,
+     "b": 0.691,
+     "n": 51
+    },
+    "22": {
+     "ours": 0.6905,
+     "b": 0.685,
+     "n": 126
+    },
+    "23": {
+     "ours": 0.7065,
+     "b": 0.677,
+     "n": 184
+    },
+    "24": {
+     "ours": 0.6537,
+     "b": 0.668,
+     "n": 205
+    },
+    "25": {
+     "ours": 0.6592,
+     "b": 0.657,
+     "n": 179
+    },
+    "26": {
+     "ours": 0.6601,
+     "b": 0.643,
+     "n": 153
+    },
+    "27": {
+     "ours": 0.6403,
+     "b": 0.626,
+     "n": 139
+    },
+    "28": {
+     "ours": 0.5229,
+     "b": 0.604,
+     "n": 109
+    },
+    "29": {
+     "ours": 0.5658,
+     "b": 0.58,
+     "n": 76
+    },
+    "30": {
+     "ours": 0.5962,
+     "b": 0.553,
+     "n": 52
+    },
+    "31": {
+     "ours": 0.4043,
+     "b": 0.523,
+     "n": 47
+    }
+   },
+   "WR": {
+    "21": {
+     "ours": 0.8226,
+     "b": 0.784,
+     "n": 62
+    },
+    "22": {
+     "ours": 0.7961,
+     "b": 0.748,
+     "n": 152
+    },
+    "23": {
+     "ours": 0.687,
+     "b": 0.718,
+     "n": 246
+    },
+    "24": {
+     "ours": 0.7273,
+     "b": 0.702,
+     "n": 242
+    },
+    "25": {
+     "ours": 0.6667,
+     "b": 0.685,
+     "n": 246
+    },
+    "26": {
+     "ours": 0.6826,
+     "b": 0.67,
+     "n": 230
+    },
+    "27": {
+     "ours": 0.6275,
+     "b": 0.664,
+     "n": 204
+    },
+    "28": {
+     "ours": 0.7115,
+     "b": 0.675,
+     "n": 156
+    },
+    "29": {
+     "ours": 0.6765,
+     "b": 0.681,
+     "n": 136
+    },
+    "30": {
+     "ours": 0.6604,
+     "b": 0.68,
+     "n": 106
+    },
+    "31": {
+     "ours": 0.7215,
+     "b": 0.685,
+     "n": 79
+    },
+    "32": {
+     "ours": 0.6667,
+     "b": 0.671,
+     "n": 60
+    },
+    "33": {
+     "ours": 0.6136,
+     "b": 0.63,
+     "n": 44
+    },
+    "34": {
+     "ours": 0.5667,
+     "b": 0.574,
+     "n": 30
+    }
+   },
+   "TE": {
+    "22": {
+     "ours": 0.6579,
+     "b": 0.708,
+     "n": 38
+    },
+    "23": {
+     "ours": 0.7377,
+     "b": 0.705,
+     "n": 61
+    },
+    "24": {
+     "ours": 0.7024,
+     "b": 0.699,
+     "n": 84
+    },
+    "25": {
+     "ours": 0.7209,
+     "b": 0.688,
+     "n": 86
+    },
+    "26": {
+     "ours": 0.6667,
+     "b": 0.671,
+     "n": 81
+    },
+    "27": {
+     "ours": 0.6923,
+     "b": 0.65,
+     "n": 78
+    },
+    "28": {
+     "ours": 0.5753,
+     "b": 0.625,
+     "n": 73
+    },
+    "29": {
+     "ours": 0.5088,
+     "b": 0.603,
+     "n": 57
+    },
+    "30": {
+     "ours": 0.6111,
+     "b": 0.587,
+     "n": 36
+    }
+   }
+  },
+  "mean_absolute_difference": 0.0314,
+  "largest": [
+   {
+    "pos": "QB",
+    "age": 33,
+    "difference": 0.1358,
+    "n": 37
+   },
+   {
+    "pos": "QB",
+    "age": 25,
+    "difference": 0.1238,
+    "n": 87
+   },
+   {
+    "pos": "RB",
+    "age": 31,
+    "difference": 0.1187,
+    "n": 47
+   }
+  ]
+ },
+ "value_after_12_months_per_1_paid": {
+  "reading": "sum of values a year later / sum of prices, decisions every month; b = workstream B valueRetentionMean applied to the same rows (its ages count on 1 September, its page is Superflex)",
+  "dsf": {
+   "QB_old": {
+    "n": 305,
+    "ours": 0.5733,
+    "b": 0.5736,
+    "relative_to_same_price": null
+   },
+   "QB_prime": {
+    "n": 680,
+    "ours": 0.9162,
+    "b": 0.9131,
+    "relative_to_same_price": null
+   },
+   "QB_young": {
+    "n": 850,
+    "ours": 1.0088,
+    "b": 1.0141,
+    "relative_to_same_price": null
+   },
+   "RB_old": {
+    "n": 817,
+    "ours": 0.5912,
+    "b": 0.6107,
+    "relative_to_same_price": null
+   },
+   "RB_prime": {
+    "n": 776,
+    "ours": 0.7556,
+    "b": 0.7651,
+    "relative_to_same_price": null
+   },
+   "RB_young": {
+    "n": 792,
+    "ours": 0.8527,
+    "b": 0.8816,
+    "relative_to_same_price": null
+   },
+   "TE_old": {
+    "n": 135,
+    "ours": 0.6406,
+    "b": 0.5404,
+    "relative_to_same_price": null
+   },
+   "TE_prime": {
+    "n": 455,
+    "ours": 0.7584,
+    "b": 0.7307,
+    "relative_to_same_price": null
+   },
+   "TE_young": {
+    "n": 347,
+    "ours": 0.9696,
+    "b": 0.9749,
+    "relative_to_same_price": null
+   },
+   "WR_old": {
+    "n": 490,
+    "ours": 0.4911,
+    "b": 0.5449,
+    "relative_to_same_price": null
+   },
+   "WR_prime": {
+    "n": 1206,
+    "ours": 0.7715,
+    "b": 0.778,
+    "relative_to_same_price": null
+   },
+   "WR_young": {
+    "n": 1481,
+    "ours": 1.0108,
+    "b": 1.012,
+    "relative_to_same_price": null
+   }
+  },
+  "oneqb": {
+   "QB_old": {
+    "n": 175,
+    "ours": 0.5342,
+    "b": 0.5644,
+    "relative_to_same_price": null
+   },
+   "QB_prime": {
+    "n": 640,
+    "ours": 0.9262,
+    "b": 0.9121,
+    "relative_to_same_price": null
+   },
+   "QB_young": {
+    "n": 855,
+    "ours": 1.0451,
+    "b": 1.013,
+    "relative_to_same_price": null
+   },
+   "RB_old": {
+    "n": 1141,
+    "ours": 0.5617,
+    "b": 0.6096,
+    "relative_to_same_price": null
+   },
+   "RB_prime": {
+    "n": 1199,
+    "ours": 0.8076,
+    "b": 0.7676,
+    "relative_to_same_price": null
+   },
+   "RB_young": {
+    "n": 1294,
+    "ours": 0.8737,
+    "b": 0.8811,
+    "relative_to_same_price": null
+   },
+   "TE_old": {
+    "n": 174,
+    "ours": 0.7404,
+    "b": 0.5427,
+    "relative_to_same_price": null
+   },
+   "TE_prime": {
+    "n": 699,
+    "ours": 0.7575,
+    "b": 0.7427,
+    "relative_to_same_price": null
+   },
+   "TE_young": {
+    "n": 532,
+    "ours": 0.9985,
+    "b": 0.9663,
+    "relative_to_same_price": null
+   },
+   "WR_old": {
+    "n": 697,
+    "ours": 0.4604,
+    "b": 0.5348,
+    "relative_to_same_price": null
+   },
+   "WR_prime": {
+    "n": 1863,
+    "ours": 0.7916,
+    "b": 0.7733,
+    "relative_to_same_price": null
+   },
+   "WR_young": {
+    "n": 2204,
+    "ours": 1.01,
+    "b": 1.0133,
+    "relative_to_same_price": null
+   }
+  }
+ }
+}

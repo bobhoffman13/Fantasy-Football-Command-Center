@@ -1,0 +1,81 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "recorded api.sleeper.app transaction responses in public GitHub repositories, read on 2026-12-23",
+  "files_with_transactions": 684,
+  "repositories": 41,
+  "transactions": 22969,
+  "years": {
+   "2018": 33,
+   "2019": 382,
+   "2021": 1264,
+   "2022": 3174,
+   "2023": 2939,
+   "2024": 3748,
+   "2025": 6161,
+   "2026": 5268
+  }
+ },
+ "type_status": {
+  "free_agent/complete": 11286,
+  "waiver/complete": 6339,
+  "waiver/failed": 3362,
+  "trade/complete": 1068,
+  "commissioner/complete": 914
+ },
+ "waiver": {
+  "claims": 9701,
+  "failed": 3362,
+  "failed_share": 0.347,
+  "failed_with_bid": 0.835,
+  "failed_from_2024_on": 2483,
+  "failed_with_bid_from_2024_on": 1973,
+  "notes_top": [
+   [
+    "This player was claimed by another owner.",
+    2267
+   ],
+   [
+    "Unfortunately, your roster will have too many players after this transaction.",
+    1038
+   ],
+   [
+    "You are over the budget for this transaction.",
+    22
+   ],
+   [
+    "One of the players you are trying to drop has already started playing.",
+    20
+   ],
+   [
+    "no note",
+    8
+   ],
+   [
+    "redacted",
+    6
+   ]
+  ],
+  "sources_with_failed_claims": 34,
+  "median_number_of_rosters_with_failed_claims_per_source": 8.0
+ },
+ "fields": {
+  "creator_present": 0.9997,
+  "creator_present_failed_claims": 0.9991,
+  "trade_consenters_present": 1.0,
+  "leg_min_max": [
+   0,
+   17
+  ]
+ },
+ "contested": {
+  "n": 1033,
+  "sources": 30,
+  "median_winning_bid": 10,
+  "median_runner_up": 3,
+  "runner_up_share_of_winner_median": 0.36,
+  "share_paid_more_than_twice_runner_up": 0.472,
+  "uncontested_with_positive_bid_share": 0.606,
+  "uncontested_n": 4267
+ }
+}

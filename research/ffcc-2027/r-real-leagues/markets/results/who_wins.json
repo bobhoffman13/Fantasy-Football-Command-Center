@@ -1,0 +1,2508 @@
+{
+ "_meta": {"label": "REAL", "intervals": "multiway bootstrap over best asset of side A, best asset of side B and calendar quarter", "sample": "no best-ball leagues; larger side worth at least 500 consensus points (about rank 130)", "unit": "share of the consensus value traded on day 0", "effect": "later lead (share of the value traded) of the side whose package consists entirely of this kind of asset, against a side with none; other kinds held equal. Not adjusted for the price paid", "atEqualConsensusPrice": "same, but at an equal consensus price on the trade day", "lookAlikes": "same regression on re-paired sides", "plain": "trades where the two sides differ by more than 0.3 in the share of value"},
+ "all": {
+  "n": 15698,
+  "y12": {
+   "picks": {
+    "effect": 0.2017,
+    "ci": [0.108, 0.3062],
+    "lookAlikes": 0.253,
+    "atEqualConsensusPrice": 0.2172
+   },
+   "first or second NFL year": {
+    "effect": 0.1152,
+    "ci": [0.04129, 0.2124],
+    "lookAlikes": 0.1921,
+    "atEqualConsensusPrice": 0.1462
+   },
+   "other, 24 or less": {
+    "effect": 0.0406,
+    "ci": [-0.03104, 0.09961],
+    "lookAlikes": 0.06929,
+    "atEqualConsensusPrice": 0.05083
+   },
+   "old (29 or more)": {
+    "effect": -0.08337,
+    "ci": [-0.1763, 0.01348],
+    "lookAlikes": -0.1179,
+    "atEqualConsensusPrice": -0.08032
+   },
+   "QB": {
+    "effect": -0.1362,
+    "ci": [-0.2382, -0.04572],
+    "lookAlikes": -0.01356,
+    "atEqualConsensusPrice": -0.08678
+   },
+   "RB": {
+    "effect": -0.06502,
+    "ci": [-0.1394, 0.01691],
+    "lookAlikes": -0.04278,
+    "atEqualConsensusPrice": -0.06192
+   },
+   "TE": {
+    "effect": -0.1372,
+    "ci": [-0.2563, -0.01882],
+    "lookAlikes": -0.04419,
+    "atEqualConsensusPrice": -0.08626
+   },
+   "rising (8 weeks)": {
+    "effect": 0.03369,
+    "ci": [-0.02378, 0.1023],
+    "lookAlikes": 0.07917,
+    "atEqualConsensusPrice": 0.04453
+   },
+   "falling (8 weeks)": {
+    "effect": -0.06445,
+    "ci": [-0.1641, 0.04198],
+    "lookAlikes": -0.05906,
+    "atEqualConsensusPrice": -0.06804
+   },
+   "injured (in season)": {
+    "effect": 0.0509,
+    "ci": [-0.2078, 0.1606],
+    "lookAlikes": 0.05475,
+    "atEqualConsensusPrice": 0.0261
+   },
+   "has the best single asset": {
+    "effect": 0.1131,
+    "ci": [0.08243, 0.1494],
+    "lookAlikes": 0.152,
+    "atEqualConsensusPrice": 0.009707
+   }
+  },
+  "y24": {
+   "picks": {
+    "effect": 0.458,
+    "ci": [0.3322, 0.6419],
+    "lookAlikes": 0.5016,
+    "atEqualConsensusPrice": 0.4721
+   },
+   "first or second NFL year": {
+    "effect": 0.2045,
+    "ci": [0.1073, 0.2952],
+    "lookAlikes": 0.2708,
+    "atEqualConsensusPrice": 0.2326
+   },
+   "other, 24 or less": {
+    "effect": 0.1248,
+    "ci": [0.03348, 0.215],
+    "lookAlikes": 0.1344,
+    "atEqualConsensusPrice": 0.1341
+   },
+   "old (29 or more)": {
+    "effect": -0.1278,
+    "ci": [-0.2524, 0.00481],
+    "lookAlikes": -0.1622,
+    "atEqualConsensusPrice": -0.125
+   },
+   "QB": {
+    "effect": -0.08702,
+    "ci": [-0.271, 0.06111],
+    "lookAlikes": 0.06009,
+    "atEqualConsensusPrice": -0.04213
+   },
+   "RB": {
+    "effect": -0.1697,
+    "ci": [-0.2678, -0.0785],
+    "lookAlikes": -0.126,
+    "atEqualConsensusPrice": -0.1669
+   },
+   "TE": {
+    "effect": -0.1223,
+    "ci": [-0.2869, 0.04588],
+    "lookAlikes": -0.002251,
+    "atEqualConsensusPrice": -0.07603
+   },
+   "rising (8 weeks)": {
+    "effect": -0.002946,
+    "ci": [-0.08814, 0.09491],
+    "lookAlikes": 0.04473,
+    "atEqualConsensusPrice": 0.006893
+   },
+   "falling (8 weeks)": {
+    "effect": -0.02833,
+    "ci": [-0.1329, 0.05965],
+    "lookAlikes": -0.02779,
+    "atEqualConsensusPrice": -0.03158
+   },
+   "injured (in season)": {
+    "effect": 0.1526,
+    "ci": [-0.4057, 0.3506],
+    "lookAlikes": 0.1357,
+    "atEqualConsensusPrice": 0.1301
+   },
+   "has the best single asset": {
+    "effect": 0.09228,
+    "ci": [0.05114, 0.1565],
+    "lookAlikes": 0.1288,
+    "atEqualConsensusPrice": -0.001591
+   }
+  },
+  "own12": {
+   "picks": {
+    "effect": -0.3874,
+    "ci": [-0.517, -0.2531],
+    "lookAlikes": -0.3598,
+    "atEqualConsensusPrice": -0.3777
+   },
+   "first or second NFL year": {
+    "effect": -0.1259,
+    "ci": [-0.1783, -0.06939],
+    "lookAlikes": -0.07909,
+    "atEqualConsensusPrice": -0.1069
+   },
+   "other, 24 or less": {
+    "effect": -0.08288,
+    "ci": [-0.1558, -0.004479],
+    "lookAlikes": -0.07276,
+    "atEqualConsensusPrice": -0.07661
+   },
+   "old (29 or more)": {
+    "effect": 0.04156,
+    "ci": [-0.05347, 0.133],
+    "lookAlikes": 0.00751,
+    "atEqualConsensusPrice": 0.04334
+   },
+   "QB": {
+    "effect": -0.09511,
+    "ci": [-0.1578, -0.02051],
+    "lookAlikes": -0.04943,
+    "atEqualConsensusPrice": -0.06446
+   },
+   "RB": {
+    "effect": -0.03512,
+    "ci": [-0.1168, 0.0345],
+    "lookAlikes": -0.04855,
+    "atEqualConsensusPrice": -0.03316
+   },
+   "TE": {
+    "effect": -0.0617,
+    "ci": [-0.1536, 0.02122],
+    "lookAlikes": 0.002735,
+    "atEqualConsensusPrice": -0.03003
+   },
+   "rising (8 weeks)": {
+    "effect": 0.01591,
+    "ci": [-0.04503, 0.06827],
+    "lookAlikes": 0.02047,
+    "atEqualConsensusPrice": 0.02267
+   },
+   "falling (8 weeks)": {
+    "effect": -0.04828,
+    "ci": [-0.1075, 0.03222],
+    "lookAlikes": -0.04257,
+    "atEqualConsensusPrice": -0.0505
+   },
+   "injured (in season)": {
+    "effect": -0.1355,
+    "ci": [-0.2364, 0.3026],
+    "lookAlikes": -0.1369,
+    "atEqualConsensusPrice": -0.1504
+   },
+   "has the best single asset": {
+    "effect": -0.02685,
+    "ci": [-0.05229, 6.089e-05],
+    "lookAlikes": 0.001568,
+    "atEqualConsensusPrice": -0.09101
+   }
+  },
+  "own24": {
+   "picks": {
+    "effect": -0.1931,
+    "ci": [-0.2621, -0.1316],
+    "lookAlikes": -0.1547,
+    "atEqualConsensusPrice": -0.1832
+   },
+   "first or second NFL year": {
+    "effect": -0.08731,
+    "ci": [-0.1336, -0.03266],
+    "lookAlikes": -0.03601,
+    "atEqualConsensusPrice": -0.06789
+   },
+   "other, 24 or less": {
+    "effect": -0.01222,
+    "ci": [-0.08592, 0.05442],
+    "lookAlikes": 0.006602,
+    "atEqualConsensusPrice": -0.005798
+   },
+   "old (29 or more)": {
+    "effect": 0.03429,
+    "ci": [-0.03582, 0.1139],
+    "lookAlikes": 0.0129,
+    "atEqualConsensusPrice": 0.03611
+   },
+   "QB": {
+    "effect": -0.1065,
+    "ci": [-0.1627, -0.03564],
+    "lookAlikes": -0.05103,
+    "atEqualConsensusPrice": -0.07502
+   },
+   "RB": {
+    "effect": -0.07061,
+    "ci": [-0.1369, -0.007328],
+    "lookAlikes": -0.06678,
+    "atEqualConsensusPrice": -0.0686
+   },
+   "TE": {
+    "effect": -0.05138,
+    "ci": [-0.1369, 0.03508],
+    "lookAlikes": 0.01739,
+    "atEqualConsensusPrice": -0.01889
+   },
+   "rising (8 weeks)": {
+    "effect": 0.02312,
+    "ci": [-0.04046, 0.07438],
+    "lookAlikes": 0.02838,
+    "atEqualConsensusPrice": 0.03005
+   },
+   "falling (8 weeks)": {
+    "effect": -0.0114,
+    "ci": [-0.06941, 0.04748],
+    "lookAlikes": -0.01243,
+    "atEqualConsensusPrice": -0.01368
+   },
+   "injured (in season)": {
+    "effect": -0.06649,
+    "ci": [-0.1988, 0.2974],
+    "lookAlikes": -0.05488,
+    "atEqualConsensusPrice": -0.0818
+   },
+   "has the best single asset": {
+    "effect": -0.0151,
+    "ci": [-0.03575, 0.01214],
+    "lookAlikes": 0.01395,
+    "atEqualConsensusPrice": -0.0809
+   }
+  },
+  "half24": {
+   "picks": {
+    "effect": -0.1667,
+    "ci": [-0.2292, -0.1025],
+    "lookAlikes": -0.1287,
+    "atEqualConsensusPrice": -0.1568
+   },
+   "first or second NFL year": {
+    "effect": -0.07776,
+    "ci": [-0.1259, -0.02373],
+    "lookAlikes": -0.02758,
+    "atEqualConsensusPrice": -0.05842
+   },
+   "other, 24 or less": {
+    "effect": -0.01624,
+    "ci": [-0.09227, 0.0516],
+    "lookAlikes": 0.003492,
+    "atEqualConsensusPrice": -0.009845
+   },
+   "old (29 or more)": {
+    "effect": 0.0398,
+    "ci": [-0.02862, 0.1186],
+    "lookAlikes": 0.01768,
+    "atEqualConsensusPrice": 0.04161
+   },
+   "QB": {
+    "effect": -0.05824,
+    "ci": [-0.1154, 0.01292],
+    "lookAlikes": -0.0009828,
+    "atEqualConsensusPrice": -0.02695
+   },
+   "RB": {
+    "effect": -0.04234,
+    "ci": [-0.1006, 0.01899],
+    "lookAlikes": -0.03693,
+    "atEqualConsensusPrice": -0.04033
+   },
+   "TE": {
+    "effect": -0.03997,
+    "ci": [-0.1211, 0.04681],
+    "lookAlikes": 0.02882,
+    "atEqualConsensusPrice": -0.007631
+   },
+   "rising (8 weeks)": {
+    "effect": 0.02295,
+    "ci": [-0.03766, 0.07153],
+    "lookAlikes": 0.02761,
+    "atEqualConsensusPrice": 0.02985
+   },
+   "falling (8 weeks)": {
+    "effect": -0.007676,
+    "ci": [-0.06683, 0.04993],
+    "lookAlikes": -0.00999,
+    "atEqualConsensusPrice": -0.009945
+   },
+   "injured (in season)": {
+    "effect": -0.07026,
+    "ci": [-0.2005, 0.3376],
+    "lookAlikes": -0.0591,
+    "atEqualConsensusPrice": -0.08549
+   },
+   "has the best single asset": {
+    "effect": -0.0146,
+    "ci": [-0.03494, 0.01161],
+    "lookAlikes": 0.01405,
+    "atEqualConsensusPrice": -0.0801
+   }
+  },
+  "plain": {
+   "picks": {
+    "trades": 6959,
+    "effectiveAssets": 56.2,
+    "ahead12": 0.6215,
+    "ahead24": 0.6873,
+    "ahead24Ci": [0.6561, 0.7296],
+    "pointsAhead24": 0.4241,
+    "paperGain": -0.0392,
+    "gain12": 0.1702,
+    "gain24": 0.3736,
+    "gain24Ci": [0.2911, 0.4711]
+   },
+   "first or second NFL year": {
+    "trades": 5287,
+    "effectiveAssets": 60.38,
+    "ahead12": 0.5103,
+    "ahead24": 0.5264,
+    "ahead24Ci": [0.4849, 0.5711],
+    "pointsAhead24": 0.4774,
+    "paperGain": -0.1018,
+    "gain12": 0.02008,
+    "gain24": 0.03024,
+    "gain24Ci": [-0.04221, 0.1005]
+   },
+   "other, 24 or less": {
+    "trades": 4383,
+    "effectiveAssets": 54.0,
+    "ahead12": 0.4821,
+    "ahead24": 0.5097,
+    "ahead24Ci": [0.4599, 0.5538],
+    "pointsAhead24": 0.5185,
+    "paperGain": 0.04141,
+    "gain12": -0.03219,
+    "gain24": -0.06036,
+    "gain24Ci": [-0.1577, -0.0006555]
+   },
+   "old (29 or more)": {
+    "trades": 2665,
+    "effectiveAssets": 55.42,
+    "ahead12": 0.3617,
+    "ahead24": 0.3186,
+    "ahead24Ci": [0.2695, 0.3615],
+    "pointsAhead24": 0.5742,
+    "paperGain": -0.005843,
+    "gain12": -0.1896,
+    "gain24": -0.3056,
+    "gain24Ci": [-0.3967, -0.2362]
+   },
+   "QB": {
+    "trades": 2872,
+    "effectiveAssets": 59.26,
+    "ahead12": 0.4095,
+    "ahead24": 0.4171,
+    "ahead24Ci": [0.3568, 0.4567],
+    "pointsAhead24": 0.496,
+    "paperGain": -0.07159,
+    "gain12": -0.1601,
+    "gain24": -0.1895,
+    "gain24Ci": [-0.3568, -0.09357]
+   },
+   "RB": {
+    "trades": 5752,
+    "effectiveAssets": 56.36,
+    "ahead12": 0.4518,
+    "ahead24": 0.392,
+    "ahead24Ci": [0.3584, 0.4219],
+    "pointsAhead24": 0.5074,
+    "paperGain": 0.04984,
+    "gain12": -0.0611,
+    "gain24": -0.2122,
+    "gain24Ci": [-0.2788, -0.1588]
+   },
+   "TE": {
+    "trades": 1873,
+    "effectiveAssets": 60.09,
+    "ahead12": 0.4154,
+    "ahead24": 0.4485,
+    "ahead24Ci": [0.3849, 0.5094],
+    "pointsAhead24": 0.5405,
+    "paperGain": -0.1051,
+    "gain12": -0.1594,
+    "gain24": -0.1921,
+    "gain24Ci": [-0.3294, -0.04994]
+   },
+   "rising (8 weeks)": {
+    "trades": 4379,
+    "effectiveAssets": 63.16,
+    "ahead12": 0.4873,
+    "ahead24": 0.4716,
+    "ahead24Ci": [0.4306, 0.5301],
+    "pointsAhead24": 0.538,
+    "paperGain": -0.07493,
+    "gain12": -0.0234,
+    "gain24": -0.09837,
+    "gain24Ci": [-0.1576, -0.01567]
+   },
+   "falling (8 weeks)": {
+    "trades": 4540,
+    "effectiveAssets": 54.7,
+    "ahead12": 0.4101,
+    "ahead24": 0.428,
+    "ahead24Ci": [0.3838, 0.4703],
+    "pointsAhead24": 0.5288,
+    "paperGain": -0.007142,
+    "gain12": -0.1446,
+    "gain24": -0.1815,
+    "gain24Ci": [-0.2793, -0.08767]
+   },
+   "injured (in season)": {
+    "trades": 533,
+    "effectiveAssets": 54.75,
+    "ahead12": 0.5553,
+    "ahead24": 0.5816,
+    "ahead24Ci": [0.3824, 0.6921],
+    "pointsAhead24": 0.468,
+    "paperGain": 0.09533,
+    "gain12": 0.05003,
+    "gain24": 0.1179,
+    "gain24Ci": [-0.1627, 0.2769]
+   },
+   "has the best single asset": {
+    "trades": 15634,
+    "effectiveAssets": 57.76,
+    "ahead12": 0.5525,
+    "ahead24": 0.5103,
+    "ahead24Ci": [0.48, 0.5302],
+    "pointsAhead24": 0.5016,
+    "paperGain": 0.2105,
+    "gain12": 0.08567,
+    "gain24": 0.03206,
+    "gain24Ci": [-0.02483, 0.0701]
+   },
+   "more assets": {
+    "trades": 9499,
+    "effectiveAssets": 58.49,
+    "ahead12": 0.5288,
+    "ahead24": 0.5826,
+    "ahead24Ci": [0.5446, 0.6184],
+    "pointsAhead24": 0.5425,
+    "paperGain": -0.07091,
+    "gain12": 0.02324,
+    "gain24": 0.1208,
+    "gain24Ci": [0.06257, 0.1966]
+   },
+   "x": {
+    "trades": 12812,
+    "effectiveAssets": 57.34,
+    "ahead12": 0.5952,
+    "ahead24": 0.5486,
+    "ahead24Ci": [0.5106, 0.5748],
+    "pointsAhead24": 0.5455,
+    "paperGain": 0.2813,
+    "gain12": 0.1327,
+    "gain24": 0.08479,
+    "gain24Ci": [0.01766, 0.1421]
+   }
+  }
+ },
+ "superflex": {
+  "n": 11409,
+  "y12": {
+   "picks": {
+    "effect": 0.2213,
+    "ci": [0.1227, 0.3057],
+    "lookAlikes": 0.2872,
+    "atEqualConsensusPrice": 0.2472
+   },
+   "first or second NFL year": {
+    "effect": 0.1222,
+    "ci": [0.03654, 0.2265],
+    "lookAlikes": 0.1958,
+    "atEqualConsensusPrice": 0.1541
+   },
+   "other, 24 or less": {
+    "effect": 0.01575,
+    "ci": [-0.07052, 0.112],
+    "lookAlikes": 0.04399,
+    "atEqualConsensusPrice": 0.02776
+   },
+   "old (29 or more)": {
+    "effect": -0.07903,
+    "ci": [-0.1539, 0.01414],
+    "lookAlikes": -0.1226,
+    "atEqualConsensusPrice": -0.07679
+   },
+   "QB": {
+    "effect": -0.1392,
+    "ci": [-0.2607, -0.06198],
+    "lookAlikes": -0.01488,
+    "atEqualConsensusPrice": -0.08671
+   },
+   "RB": {
+    "effect": -0.06342,
+    "ci": [-0.1573, 0.0163],
+    "lookAlikes": -0.04253,
+    "atEqualConsensusPrice": -0.06215
+   },
+   "TE": {
+    "effect": -0.1891,
+    "ci": [-0.3344, -0.05606],
+    "lookAlikes": -0.06071,
+    "atEqualConsensusPrice": -0.1224
+   },
+   "rising (8 weeks)": {
+    "effect": 0.02947,
+    "ci": [-0.04927, 0.1314],
+    "lookAlikes": 0.07976,
+    "atEqualConsensusPrice": 0.03996
+   },
+   "falling (8 weeks)": {
+    "effect": -0.05449,
+    "ci": [-0.1408, 0.03809],
+    "lookAlikes": -0.05212,
+    "atEqualConsensusPrice": -0.05614
+   },
+   "injured (in season)": {
+    "effect": 0.06008,
+    "ci": [-0.3447, 0.1642],
+    "lookAlikes": 0.06144,
+    "atEqualConsensusPrice": 0.03627
+   },
+   "has the best single asset": {
+    "effect": 0.1156,
+    "ci": [0.07215, 0.1443],
+    "lookAlikes": 0.1589,
+    "atEqualConsensusPrice": 0.01116
+   }
+  },
+  "y24": {
+   "picks": {
+    "effect": 0.4825,
+    "ci": [0.34, 0.6724],
+    "lookAlikes": 0.5253,
+    "atEqualConsensusPrice": 0.5059
+   },
+   "first or second NFL year": {
+    "effect": 0.2192,
+    "ci": [0.1124, 0.3219],
+    "lookAlikes": 0.2717,
+    "atEqualConsensusPrice": 0.2479
+   },
+   "other, 24 or less": {
+    "effect": 0.1055,
+    "ci": [-0.006413, 0.1868],
+    "lookAlikes": 0.1191,
+    "atEqualConsensusPrice": 0.1164
+   },
+   "old (29 or more)": {
+    "effect": -0.1221,
+    "ci": [-0.2494, -0.007127],
+    "lookAlikes": -0.1641,
+    "atEqualConsensusPrice": -0.1201
+   },
+   "QB": {
+    "effect": -0.08995,
+    "ci": [-0.2561, 0.04258],
+    "lookAlikes": 0.04185,
+    "atEqualConsensusPrice": -0.04265
+   },
+   "RB": {
+    "effect": -0.1947,
+    "ci": [-0.3301, -0.09017],
+    "lookAlikes": -0.143,
+    "atEqualConsensusPrice": -0.1936
+   },
+   "TE": {
+    "effect": -0.1732,
+    "ci": [-0.4462, 0.04584],
+    "lookAlikes": -0.04053,
+    "atEqualConsensusPrice": -0.113
+   },
+   "rising (8 weeks)": {
+    "effect": 0.001811,
+    "ci": [-0.09342, 0.1257],
+    "lookAlikes": 0.05129,
+    "atEqualConsensusPrice": 0.01127
+   },
+   "falling (8 weeks)": {
+    "effect": -0.008039,
+    "ci": [-0.1225, 0.07494],
+    "lookAlikes": -0.005239,
+    "atEqualConsensusPrice": -0.009529
+   },
+   "injured (in season)": {
+    "effect": 0.1566,
+    "ci": [-0.4013, 0.3438],
+    "lookAlikes": 0.1474,
+    "atEqualConsensusPrice": 0.1351
+   },
+   "has the best single asset": {
+    "effect": 0.09205,
+    "ci": [0.02027, 0.1375],
+    "lookAlikes": 0.1325,
+    "atEqualConsensusPrice": -0.002187
+   }
+  },
+  "own12": {
+   "picks": {
+    "effect": -0.3901,
+    "ci": [-0.5119, -0.2761],
+    "lookAlikes": -0.357,
+    "atEqualConsensusPrice": -0.3739
+   },
+   "first or second NFL year": {
+    "effect": -0.1185,
+    "ci": [-0.1812, -0.06909],
+    "lookAlikes": -0.07486,
+    "atEqualConsensusPrice": -0.09883
+   },
+   "other, 24 or less": {
+    "effect": -0.08377,
+    "ci": [-0.1867, -0.006722],
+    "lookAlikes": -0.06649,
+    "atEqualConsensusPrice": -0.07642
+   },
+   "old (29 or more)": {
+    "effect": 0.06121,
+    "ci": [-0.07214, 0.1654],
+    "lookAlikes": 0.01818,
+    "atEqualConsensusPrice": 0.06253
+   },
+   "QB": {
+    "effect": -0.1409,
+    "ci": [-0.2278, -0.0466],
+    "lookAlikes": -0.08765,
+    "atEqualConsensusPrice": -0.108
+   },
+   "RB": {
+    "effect": -0.0327,
+    "ci": [-0.09949, 0.05315],
+    "lookAlikes": -0.04371,
+    "atEqualConsensusPrice": -0.03184
+   },
+   "TE": {
+    "effect": -0.0756,
+    "ci": [-0.1498, -0.001968],
+    "lookAlikes": 0.01675,
+    "atEqualConsensusPrice": -0.03373
+   },
+   "rising (8 weeks)": {
+    "effect": 0.009173,
+    "ci": [-0.0527, 0.07576],
+    "lookAlikes": 0.01497,
+    "atEqualConsensusPrice": 0.01549
+   },
+   "falling (8 weeks)": {
+    "effect": -0.05695,
+    "ci": [-0.1133, 0.002639],
+    "lookAlikes": -0.0481,
+    "atEqualConsensusPrice": -0.05821
+   },
+   "injured (in season)": {
+    "effect": -0.1521,
+    "ci": [-1.154, 0.02311],
+    "lookAlikes": -0.1491,
+    "atEqualConsensusPrice": -0.1669
+   },
+   "has the best single asset": {
+    "effect": -0.0284,
+    "ci": [-0.05696, 0.003528],
+    "lookAlikes": -0.001743,
+    "atEqualConsensusPrice": -0.094
+   }
+  },
+  "own24": {
+   "picks": {
+    "effect": -0.1941,
+    "ci": [-0.2803, -0.1239],
+    "lookAlikes": -0.1533,
+    "atEqualConsensusPrice": -0.1783
+   },
+   "first or second NFL year": {
+    "effect": -0.08059,
+    "ci": [-0.1531, -0.02837],
+    "lookAlikes": -0.03808,
+    "atEqualConsensusPrice": -0.0614
+   },
+   "other, 24 or less": {
+    "effect": -0.0133,
+    "ci": [-0.1008, 0.0492],
+    "lookAlikes": 0.01099,
+    "atEqualConsensusPrice": -0.006117
+   },
+   "old (29 or more)": {
+    "effect": 0.05057,
+    "ci": [-0.04394, 0.1283],
+    "lookAlikes": 0.02238,
+    "atEqualConsensusPrice": 0.05186
+   },
+   "QB": {
+    "effect": -0.1536,
+    "ci": [-0.2248, -0.06685],
+    "lookAlikes": -0.09673,
+    "atEqualConsensusPrice": -0.1214
+   },
+   "RB": {
+    "effect": -0.06551,
+    "ci": [-0.1206, -0.002857],
+    "lookAlikes": -0.05853,
+    "atEqualConsensusPrice": -0.06467
+   },
+   "TE": {
+    "effect": -0.0617,
+    "ci": [-0.1345, 0.02897],
+    "lookAlikes": 0.02715,
+    "atEqualConsensusPrice": -0.02078
+   },
+   "rising (8 weeks)": {
+    "effect": 0.01519,
+    "ci": [-0.03656, 0.09538],
+    "lookAlikes": 0.023,
+    "atEqualConsensusPrice": 0.02137
+   },
+   "falling (8 weeks)": {
+    "effect": -0.01533,
+    "ci": [-0.0791, 0.04321],
+    "lookAlikes": -0.01453,
+    "atEqualConsensusPrice": -0.01656
+   },
+   "injured (in season)": {
+    "effect": -0.08103,
+    "ci": [-1.074, 0.05377],
+    "lookAlikes": -0.06686,
+    "atEqualConsensusPrice": -0.09555
+   },
+   "has the best single asset": {
+    "effect": -0.01659,
+    "ci": [-0.04044, 0.01018],
+    "lookAlikes": 0.01078,
+    "atEqualConsensusPrice": -0.08071
+   }
+  },
+  "half24": {
+   "picks": {
+    "effect": -0.1698,
+    "ci": [-0.2458, -0.1021],
+    "lookAlikes": -0.129,
+    "atEqualConsensusPrice": -0.1541
+   },
+   "first or second NFL year": {
+    "effect": -0.07088,
+    "ci": [-0.1427, -0.0196],
+    "lookAlikes": -0.02976,
+    "atEqualConsensusPrice": -0.05194
+   },
+   "other, 24 or less": {
+    "effect": -0.01743,
+    "ci": [-0.1104, 0.04999],
+    "lookAlikes": 0.007999,
+    "atEqualConsensusPrice": -0.01035
+   },
+   "old (29 or more)": {
+    "effect": 0.05632,
+    "ci": [-0.03573, 0.1357],
+    "lookAlikes": 0.02678,
+    "atEqualConsensusPrice": 0.05759
+   },
+   "QB": {
+    "effect": -0.1058,
+    "ci": [-0.1746, -0.01925],
+    "lookAlikes": -0.04687,
+    "atEqualConsensusPrice": -0.07399
+   },
+   "RB": {
+    "effect": -0.03631,
+    "ci": [-0.09078, 0.02622],
+    "lookAlikes": -0.02797,
+    "atEqualConsensusPrice": -0.03548
+   },
+   "TE": {
+    "effect": -0.06312,
+    "ci": [-0.1344, 0.03034],
+    "lookAlikes": 0.02576,
+    "atEqualConsensusPrice": -0.02273
+   },
+   "rising (8 weeks)": {
+    "effect": 0.01457,
+    "ci": [-0.03727, 0.09885],
+    "lookAlikes": 0.02167,
+    "atEqualConsensusPrice": 0.02066
+   },
+   "falling (8 weeks)": {
+    "effect": -0.0123,
+    "ci": [-0.0772, 0.04732],
+    "lookAlikes": -0.01263,
+    "atEqualConsensusPrice": -0.01352
+   },
+   "injured (in season)": {
+    "effect": -0.08395,
+    "ci": [-1.154, 0.04785],
+    "lookAlikes": -0.07303,
+    "atEqualConsensusPrice": -0.09828
+   },
+   "has the best single asset": {
+    "effect": -0.01565,
+    "ci": [-0.03997, 0.01223],
+    "lookAlikes": 0.0113,
+    "atEqualConsensusPrice": -0.07894
+   }
+  },
+  "plain": {
+   "picks": {
+    "trades": 4911,
+    "effectiveAssets": 53.86,
+    "ahead12": 0.6355,
+    "ahead24": 0.6995,
+    "ahead24Ci": [0.6591, 0.7471],
+    "pointsAhead24": 0.4264,
+    "paperGain": -0.05248,
+    "gain12": 0.1892,
+    "gain24": 0.3969,
+    "gain24Ci": [0.3108, 0.5551]
+   },
+   "first or second NFL year": {
+    "trades": 3966,
+    "effectiveAssets": 59.5,
+    "ahead12": 0.5146,
+    "ahead24": 0.5303,
+    "ahead24Ci": [0.4852, 0.5722],
+    "pointsAhead24": 0.48,
+    "paperGain": -0.1005,
+    "gain12": 0.02926,
+    "gain24": 0.0489,
+    "gain24Ci": [-0.04047, 0.1356]
+   },
+   "other, 24 or less": {
+    "trades": 3171,
+    "effectiveAssets": 51.68,
+    "ahead12": 0.479,
+    "ahead24": 0.5036,
+    "ahead24Ci": [0.4426, 0.5536],
+    "pointsAhead24": 0.5154,
+    "paperGain": 0.05165,
+    "gain12": -0.04856,
+    "gain24": -0.07548,
+    "gain24Ci": [-0.2023, 0.005629]
+   },
+   "old (29 or more)": {
+    "trades": 1982,
+    "effectiveAssets": 54.49,
+    "ahead12": 0.3577,
+    "ahead24": 0.3199,
+    "ahead24Ci": [0.2505, 0.3875],
+    "pointsAhead24": 0.5675,
+    "paperGain": -0.00782,
+    "gain12": -0.1927,
+    "gain24": -0.3004,
+    "gain24Ci": [-0.3962, -0.1935]
+   },
+   "QB": {
+    "trades": 2483,
+    "effectiveAssets": 56.12,
+    "ahead12": 0.4043,
+    "ahead24": 0.4144,
+    "ahead24Ci": [0.3549, 0.4657],
+    "pointsAhead24": 0.4693,
+    "paperGain": -0.06157,
+    "gain12": -0.1606,
+    "gain24": -0.1871,
+    "gain24Ci": [-0.3184, -0.09942]
+   },
+   "RB": {
+    "trades": 4088,
+    "effectiveAssets": 56.23,
+    "ahead12": 0.4621,
+    "ahead24": 0.3904,
+    "ahead24Ci": [0.3475, 0.4291],
+    "pointsAhead24": 0.5172,
+    "paperGain": 0.06551,
+    "gain12": -0.05442,
+    "gain24": -0.2226,
+    "gain24Ci": [-0.3158, -0.1621]
+   },
+   "TE": {
+    "trades": 1346,
+    "effectiveAssets": 61.56,
+    "ahead12": 0.3848,
+    "ahead24": 0.4324,
+    "ahead24Ci": [0.3561, 0.5043],
+    "pointsAhead24": 0.5361,
+    "paperGain": -0.1305,
+    "gain12": -0.2032,
+    "gain24": -0.2253,
+    "gain24Ci": [-0.3711, -0.04348]
+   },
+   "rising (8 weeks)": {
+    "trades": 3257,
+    "effectiveAssets": 60.79,
+    "ahead12": 0.475,
+    "ahead24": 0.4621,
+    "ahead24Ci": [0.419, 0.538],
+    "pointsAhead24": 0.5342,
+    "paperGain": -0.07304,
+    "gain12": -0.03029,
+    "gain24": -0.09454,
+    "gain24Ci": [-0.1857, 0.00691]
+   },
+   "falling (8 weeks)": {
+    "trades": 3374,
+    "effectiveAssets": 53.69,
+    "ahead12": 0.4173,
+    "ahead24": 0.4366,
+    "ahead24Ci": [0.3925, 0.4829],
+    "pointsAhead24": 0.5249,
+    "paperGain": -0.003897,
+    "gain12": -0.1403,
+    "gain24": -0.1717,
+    "gain24Ci": [-0.3113, -0.0682]
+   },
+   "injured (in season)": {
+    "trades": 407,
+    "effectiveAssets": 60.52,
+    "ahead12": 0.5749,
+    "ahead24": 0.6069,
+    "ahead24Ci": [0.373, 1.0],
+    "pointsAhead24": 0.457,
+    "paperGain": 0.09536,
+    "gain12": 0.07235,
+    "gain24": 0.1475,
+    "gain24Ci": [-0.2776, 0.3124]
+   },
+   "has the best single asset": {
+    "trades": 11363,
+    "effectiveAssets": 56.38,
+    "ahead12": 0.5511,
+    "ahead24": 0.5088,
+    "ahead24Ci": [0.4802, 0.535],
+    "pointsAhead24": 0.5015,
+    "paperGain": 0.2168,
+    "gain12": 0.08512,
+    "gain24": 0.02575,
+    "gain24Ci": [-0.03799, 0.07855]
+   },
+   "more assets": {
+    "trades": 6899,
+    "effectiveAssets": 57.04,
+    "ahead12": 0.5359,
+    "ahead24": 0.5888,
+    "ahead24Ci": [0.5606, 0.6403],
+    "pointsAhead24": 0.5504,
+    "paperGain": -0.07723,
+    "gain12": 0.03174,
+    "gain24": 0.1273,
+    "gain24Ci": [0.05889, 0.2203]
+   },
+   "x": {
+    "trades": 9373,
+    "effectiveAssets": 55.3,
+    "ahead12": 0.5942,
+    "ahead24": 0.5407,
+    "ahead24Ci": [0.5023, 0.5674],
+    "pointsAhead24": 0.5439,
+    "paperGain": 0.2849,
+    "gain12": 0.1339,
+    "gain24": 0.07378,
+    "gain24Ci": [-0.001792, 0.1338]
+   }
+  }
+ },
+ "oneqb": {
+  "n": 4289,
+  "y12": {
+   "picks": {
+    "effect": 0.155,
+    "ci": [-0.02895, 0.2574],
+    "lookAlikes": 0.1737,
+    "atEqualConsensusPrice": 0.1475
+   },
+   "first or second NFL year": {
+    "effect": 0.09274,
+    "ci": [-0.01077, 0.2307],
+    "lookAlikes": 0.1816,
+    "atEqualConsensusPrice": 0.1239
+   },
+   "other, 24 or less": {
+    "effect": 0.1036,
+    "ci": [-0.008817, 0.2212],
+    "lookAlikes": 0.1355,
+    "atEqualConsensusPrice": 0.1094
+   },
+   "old (29 or more)": {
+    "effect": -0.1088,
+    "ci": [-0.3023, 0.01229],
+    "lookAlikes": -0.1107,
+    "atEqualConsensusPrice": -0.1041
+   },
+   "QB": {
+    "effect": -0.1071,
+    "ci": [-0.3853, 0.07289],
+    "lookAlikes": 0.02859,
+    "atEqualConsensusPrice": -0.05552
+   },
+   "RB": {
+    "effect": -0.07514,
+    "ci": [-0.2027, 0.03818],
+    "lookAlikes": -0.04885,
+    "atEqualConsensusPrice": -0.06664
+   },
+   "TE": {
+    "effect": 0.006216,
+    "ci": [-0.187, 0.1964],
+    "lookAlikes": 0.008838,
+    "atEqualConsensusPrice": 0.0148
+   },
+   "rising (8 weeks)": {
+    "effect": 0.04157,
+    "ci": [-0.1321, 0.1954],
+    "lookAlikes": 0.08571,
+    "atEqualConsensusPrice": 0.05401
+   },
+   "falling (8 weeks)": {
+    "effect": -0.08323,
+    "ci": [-0.219, 0.04595],
+    "lookAlikes": -0.07031,
+    "atEqualConsensusPrice": -0.09239
+   },
+   "injured (in season)": {
+    "effect": 0.008503,
+    "ci": [-0.3159, 0.2376],
+    "lookAlikes": 0.02447,
+    "atEqualConsensusPrice": -0.02386
+   },
+   "has the best single asset": {
+    "effect": 0.1084,
+    "ci": [0.05495, 0.1677],
+    "lookAlikes": 0.1374,
+    "atEqualConsensusPrice": 0.007407
+   }
+  },
+  "y24": {
+   "picks": {
+    "effect": 0.3985,
+    "ci": [0.168, 0.5366],
+    "lookAlikes": 0.4449,
+    "atEqualConsensusPrice": 0.3914
+   },
+   "first or second NFL year": {
+    "effect": 0.1583,
+    "ci": [0.01098, 0.3435],
+    "lookAlikes": 0.2655,
+    "atEqualConsensusPrice": 0.188
+   },
+   "other, 24 or less": {
+    "effect": 0.1708,
+    "ci": [0.02692, 0.3009],
+    "lookAlikes": 0.1688,
+    "atEqualConsensusPrice": 0.1764
+   },
+   "old (29 or more)": {
+    "effect": -0.1546,
+    "ci": [-0.4201, -0.005853],
+    "lookAlikes": -0.1617,
+    "atEqualConsensusPrice": -0.1501
+   },
+   "QB": {
+    "effect": -0.08659,
+    "ci": [-0.6685, 0.3838],
+    "lookAlikes": 0.1701,
+    "atEqualConsensusPrice": -0.03742
+   },
+   "RB": {
+    "effect": -0.1145,
+    "ci": [-0.2646, 0.02766],
+    "lookAlikes": -0.08724,
+    "atEqualConsensusPrice": -0.1064
+   },
+   "TE": {
+    "effect": 0.01414,
+    "ci": [-0.241, 0.2871],
+    "lookAlikes": 0.1073,
+    "atEqualConsensusPrice": 0.02233
+   },
+   "rising (8 weeks)": {
+    "effect": -0.02001,
+    "ci": [-0.1844, 0.1686],
+    "lookAlikes": 0.03429,
+    "atEqualConsensusPrice": -0.008131
+   },
+   "falling (8 weeks)": {
+    "effect": -0.07922,
+    "ci": [-0.2519, 0.05095],
+    "lookAlikes": -0.08614,
+    "atEqualConsensusPrice": -0.08795
+   },
+   "injured (in season)": {
+    "effect": 0.1248,
+    "ci": [-0.3171, 0.4502],
+    "lookAlikes": 0.07983,
+    "atEqualConsensusPrice": 0.09389
+   },
+   "has the best single asset": {
+    "effect": 0.0948,
+    "ci": [0.006421, 0.1696],
+    "lookAlikes": 0.1229,
+    "atEqualConsensusPrice": -0.001556
+   }
+  },
+  "own12": {
+   "picks": {
+    "effect": -0.3772,
+    "ci": [-0.5127, -0.2517],
+    "lookAlikes": -0.357,
+    "atEqualConsensusPrice": -0.3816
+   },
+   "first or second NFL year": {
+    "effect": -0.1437,
+    "ci": [-0.2612, -0.02294],
+    "lookAlikes": -0.08884,
+    "atEqualConsensusPrice": -0.1249
+   },
+   "other, 24 or less": {
+    "effect": -0.0835,
+    "ci": [-0.2345, 0.02101],
+    "lookAlikes": -0.09569,
+    "atEqualConsensusPrice": -0.07985
+   },
+   "old (29 or more)": {
+    "effect": -0.00863,
+    "ci": [-0.1434, 0.1674],
+    "lookAlikes": -0.01106,
+    "atEqualConsensusPrice": -0.006284
+   },
+   "QB": {
+    "effect": 0.1766,
+    "ci": [-0.008136, 0.3541],
+    "lookAlikes": 0.2311,
+    "atEqualConsensusPrice": 0.2071
+   },
+   "RB": {
+    "effect": -0.04283,
+    "ci": [-0.1621, 0.04727],
+    "lookAlikes": -0.05814,
+    "atEqualConsensusPrice": -0.03779
+   },
+   "TE": {
+    "effect": -0.01831,
+    "ci": [-0.1965, 0.1118],
+    "lookAlikes": -0.03034,
+    "atEqualConsensusPrice": -0.01327
+   },
+   "rising (8 weeks)": {
+    "effect": 0.03735,
+    "ci": [-0.09467, 0.1257],
+    "lookAlikes": 0.04641,
+    "atEqualConsensusPrice": 0.04594
+   },
+   "falling (8 weeks)": {
+    "effect": -0.01212,
+    "ci": [-0.1252, 0.139],
+    "lookAlikes": -0.01149,
+    "atEqualConsensusPrice": -0.01704
+   },
+   "injured (in season)": {
+    "effect": -0.09771,
+    "ci": [-0.2863, 0.1892],
+    "lookAlikes": -0.113,
+    "atEqualConsensusPrice": -0.1155
+   },
+   "has the best single asset": {
+    "effect": -0.01697,
+    "ci": [-0.0542, 0.02744],
+    "lookAlikes": 0.02107,
+    "atEqualConsensusPrice": -0.0782
+   }
+  },
+  "own24": {
+   "picks": {
+    "effect": -0.1862,
+    "ci": [-0.2733, -0.08536],
+    "lookAlikes": -0.1474,
+    "atEqualConsensusPrice": -0.1912
+   },
+   "first or second NFL year": {
+    "effect": -0.1029,
+    "ci": [-0.1955, -0.004002],
+    "lookAlikes": -0.02561,
+    "atEqualConsensusPrice": -0.08135
+   },
+   "other, 24 or less": {
+    "effect": -0.01334,
+    "ci": [-0.1476, 0.081],
+    "lookAlikes": -0.01239,
+    "atEqualConsensusPrice": -0.009127
+   },
+   "old (29 or more)": {
+    "effect": -0.006485,
+    "ci": [-0.1619, 0.1295],
+    "lookAlikes": 0.0001875,
+    "atEqualConsensusPrice": -0.00378
+   },
+   "QB": {
+    "effect": 0.1824,
+    "ci": [0.02121, 0.3431],
+    "lookAlikes": 0.2834,
+    "atEqualConsensusPrice": 0.2176
+   },
+   "RB": {
+    "effect": -0.08362,
+    "ci": [-0.197, 0.01079],
+    "lookAlikes": -0.08559,
+    "atEqualConsensusPrice": -0.07782
+   },
+   "TE": {
+    "effect": -0.01831,
+    "ci": [-0.2033, 0.112],
+    "lookAlikes": -0.004324,
+    "atEqualConsensusPrice": -0.0125
+   },
+   "rising (8 weeks)": {
+    "effect": 0.0483,
+    "ci": [-0.09349, 0.122],
+    "lookAlikes": 0.05702,
+    "atEqualConsensusPrice": 0.05821
+   },
+   "falling (8 weeks)": {
+    "effect": 0.01104,
+    "ci": [-0.08728, 0.1343],
+    "lookAlikes": 0.009451,
+    "atEqualConsensusPrice": 0.005365
+   },
+   "injured (in season)": {
+    "effect": -0.03829,
+    "ci": [-0.275, 0.2198],
+    "lookAlikes": -0.0388,
+    "atEqualConsensusPrice": -0.05881
+   },
+   "has the best single asset": {
+    "effect": -0.00511,
+    "ci": [-0.04638, 0.04426],
+    "lookAlikes": 0.0341,
+    "atEqualConsensusPrice": -0.0757
+   }
+  },
+  "half24": {
+   "picks": {
+    "effect": -0.156,
+    "ci": [-0.2417, -0.04942],
+    "lookAlikes": -0.1182,
+    "atEqualConsensusPrice": -0.161
+   },
+   "first or second NFL year": {
+    "effect": -0.09523,
+    "ci": [-0.1838, 0.002742],
+    "lookAlikes": -0.01801,
+    "atEqualConsensusPrice": -0.07378
+   },
+   "other, 24 or less": {
+    "effect": -0.0173,
+    "ci": [-0.1481, 0.07848],
+    "lookAlikes": -0.0163,
+    "atEqualConsensusPrice": -0.01312
+   },
+   "old (29 or more)": {
+    "effect": -0.003055,
+    "ci": [-0.1633, 0.1314],
+    "lookAlikes": 0.00364,
+    "atEqualConsensusPrice": -0.0003674
+   },
+   "QB": {
+    "effect": 0.2279,
+    "ci": [0.0658, 0.3829],
+    "lookAlikes": 0.3311,
+    "atEqualConsensusPrice": 0.2629
+   },
+   "RB": {
+    "effect": -0.05793,
+    "ci": [-0.1651, 0.02917],
+    "lookAlikes": -0.05746,
+    "atEqualConsensusPrice": -0.05216
+   },
+   "TE": {
+    "effect": 0.0277,
+    "ci": [-0.1572, 0.1556],
+    "lookAlikes": 0.04359,
+    "atEqualConsensusPrice": 0.03347
+   },
+   "rising (8 weeks)": {
+    "effect": 0.04876,
+    "ci": [-0.08853, 0.1237],
+    "lookAlikes": 0.05758,
+    "atEqualConsensusPrice": 0.0586
+   },
+   "falling (8 weeks)": {
+    "effect": 0.01723,
+    "ci": [-0.08116, 0.1333],
+    "lookAlikes": 0.01344,
+    "atEqualConsensusPrice": 0.01159
+   },
+   "injured (in season)": {
+    "effect": -0.04455,
+    "ci": [-0.2526, 0.343],
+    "lookAlikes": -0.03694,
+    "atEqualConsensusPrice": -0.06494
+   },
+   "has the best single asset": {
+    "effect": -0.006629,
+    "ci": [-0.04631, 0.04215],
+    "lookAlikes": 0.03232,
+    "atEqualConsensusPrice": -0.07676
+   }
+  },
+  "plain": {
+   "picks": {
+    "trades": 2048,
+    "effectiveAssets": 58.11,
+    "ahead12": 0.5879,
+    "ahead24": 0.6582,
+    "ahead24Ci": [0.5965, 0.709],
+    "pointsAhead24": 0.4184,
+    "paperGain": -0.007371,
+    "gain12": 0.1246,
+    "gain24": 0.3179,
+    "gain24Ci": [0.2006, 0.4517]
+   },
+   "first or second NFL year": {
+    "trades": 1321,
+    "effectiveAssets": 58.26,
+    "ahead12": 0.4974,
+    "ahead24": 0.5148,
+    "ahead24Ci": [0.4438, 0.5759],
+    "pointsAhead24": 0.4696,
+    "paperGain": -0.1055,
+    "gain12": -0.00746,
+    "gain24": -0.0258,
+    "gain24Ci": [-0.178, 0.1241]
+   },
+   "other, 24 or less": {
+    "trades": 1212,
+    "effectiveAssets": 56.23,
+    "ahead12": 0.4901,
+    "ahead24": 0.5256,
+    "ahead24Ci": [0.4513, 0.6032],
+    "pointsAhead24": 0.5269,
+    "paperGain": 0.01463,
+    "gain12": 0.01064,
+    "gain24": -0.02081,
+    "gain24Ci": [-0.1257, 0.09681]
+   },
+   "old (29 or more)": {
+    "trades": 683,
+    "effectiveAssets": 50.37,
+    "ahead12": 0.3734,
+    "ahead24": 0.3148,
+    "ahead24Ci": [0.2216, 0.4042],
+    "pointsAhead24": 0.5938,
+    "paperGain": -0.0001075,
+    "gain12": -0.1804,
+    "gain24": -0.3208,
+    "gain24Ci": [-0.5492, -0.1543]
+   },
+   "QB": {
+    "trades": 389,
+    "effectiveAssets": 67.16,
+    "ahead12": 0.4422,
+    "ahead24": 0.4344,
+    "ahead24Ci": [0.3016, 0.5715],
+    "pointsAhead24": 0.6693,
+    "paperGain": -0.1356,
+    "gain12": -0.157,
+    "gain24": -0.2046,
+    "gain24Ci": [-0.5533, 0.104]
+   },
+   "RB": {
+    "trades": 1664,
+    "effectiveAssets": 53.01,
+    "ahead12": 0.4267,
+    "ahead24": 0.396,
+    "ahead24Ci": [0.3335, 0.4546],
+    "pointsAhead24": 0.4834,
+    "paperGain": 0.01136,
+    "gain12": -0.07751,
+    "gain24": -0.1864,
+    "gain24Ci": [-0.2914, -0.06665]
+   },
+   "TE": {
+    "trades": 527,
+    "effectiveAssets": 49.98,
+    "ahead12": 0.4934,
+    "ahead24": 0.4896,
+    "ahead24Ci": [0.386, 0.6133],
+    "pointsAhead24": 0.5517,
+    "paperGain": -0.04035,
+    "gain12": -0.04733,
+    "gain24": -0.1073,
+    "gain24Ci": [-0.3462, 0.101]
+   },
+   "rising (8 weeks)": {
+    "trades": 1122,
+    "effectiveAssets": 65.42,
+    "ahead12": 0.5232,
+    "ahead24": 0.4991,
+    "ahead24Ci": [0.4338, 0.5784],
+    "pointsAhead24": 0.5491,
+    "paperGain": -0.08043,
+    "gain12": -0.0034,
+    "gain24": -0.1095,
+    "gain24Ci": [-0.2645, 0.05733]
+   },
+   "falling (8 weeks)": {
+    "trades": 1166,
+    "effectiveAssets": 52.69,
+    "ahead12": 0.3894,
+    "ahead24": 0.4031,
+    "ahead24Ci": [0.3316, 0.4873],
+    "pointsAhead24": 0.5402,
+    "paperGain": -0.01653,
+    "gain12": -0.1572,
+    "gain24": -0.2099,
+    "gain24Ci": [-0.3581, -0.04396]
+   },
+   "injured (in season)": {
+    "trades": 126,
+    "effectiveAssets": 31.13,
+    "ahead12": 0.4921,
+    "ahead24": 0.5,
+    "ahead24Ci": [0.08929, 1.0],
+    "pointsAhead24": 0.504,
+    "paperGain": 0.09522,
+    "gain12": -0.02207,
+    "gain24": 0.02249,
+    "gain24Ci": [-0.3568, 0.3442]
+   },
+   "has the best single asset": {
+    "trades": 4271,
+    "effectiveAssets": 58.67,
+    "ahead12": 0.5563,
+    "ahead24": 0.5142,
+    "ahead24Ci": [0.4741, 0.5587],
+    "pointsAhead24": 0.5019,
+    "paperGain": 0.1935,
+    "gain12": 0.08711,
+    "gain24": 0.04885,
+    "gain24Ci": [-0.03269, 0.117]
+   },
+   "more assets": {
+    "trades": 2600,
+    "effectiveAssets": 58.93,
+    "ahead12": 0.51,
+    "ahead24": 0.5662,
+    "ahead24Ci": [0.5146, 0.6237],
+    "pointsAhead24": 0.5217,
+    "paperGain": -0.05414,
+    "gain12": 0.0006858,
+    "gain24": 0.1034,
+    "gain24Ci": [0.001713, 0.2109]
+   },
+   "x": {
+    "trades": 3439,
+    "effectiveAssets": 60.08,
+    "ahead12": 0.5981,
+    "ahead24": 0.5702,
+    "ahead24Ci": [0.5189, 0.6245],
+    "pointsAhead24": 0.5501,
+    "paperGain": 0.2713,
+    "gain12": 0.1294,
+    "gain24": 0.1148,
+    "gain24Ci": [0.01414, 0.2016]
+   }
+  }
+ },
+ "before March 2020": {
+  "n": 4328,
+  "y12": {
+   "picks": {
+    "effect": 0.1903,
+    "ci": [0.02583, 0.3637],
+    "lookAlikes": 0.2053,
+    "atEqualConsensusPrice": 0.1993
+   },
+   "first or second NFL year": {
+    "effect": 0.1803,
+    "ci": [0.01834, 0.2791],
+    "lookAlikes": 0.2429,
+    "atEqualConsensusPrice": 0.1996
+   },
+   "other, 24 or less": {
+    "effect": 0.1433,
+    "ci": [0.006992, 0.2454],
+    "lookAlikes": 0.1316,
+    "atEqualConsensusPrice": 0.1469
+   },
+   "old (29 or more)": {
+    "effect": -0.1085,
+    "ci": [-0.2683, 0.04947],
+    "lookAlikes": -0.1804,
+    "atEqualConsensusPrice": -0.1225
+   },
+   "QB": {
+    "effect": -0.1701,
+    "ci": [-0.3567, 0.06896],
+    "lookAlikes": -0.01404,
+    "atEqualConsensusPrice": -0.1158
+   },
+   "RB": {
+    "effect": -0.2073,
+    "ci": [-0.3017, -0.06345],
+    "lookAlikes": -0.1769,
+    "atEqualConsensusPrice": -0.2028
+   },
+   "TE": {
+    "effect": -0.1492,
+    "ci": [-0.337, 0.02776],
+    "lookAlikes": -0.04203,
+    "atEqualConsensusPrice": -0.1143
+   },
+   "rising (8 weeks)": {
+    "effect": 0.05638,
+    "ci": [-0.07764, 0.2485],
+    "lookAlikes": 0.16,
+    "atEqualConsensusPrice": 0.07568
+   },
+   "falling (8 weeks)": {
+    "effect": -0.03204,
+    "ci": [-0.1776, 0.1755],
+    "lookAlikes": -0.03335,
+    "atEqualConsensusPrice": -0.04685
+   },
+   "injured (in season)": {
+    "effect": -0.1392,
+    "ci": [-0.3354, 0.1058],
+    "lookAlikes": -0.1612,
+    "atEqualConsensusPrice": -0.192
+   },
+   "has the best single asset": {
+    "effect": 0.1249,
+    "ci": [0.06124, 0.1699],
+    "lookAlikes": 0.175,
+    "atEqualConsensusPrice": 0.01812
+   }
+  },
+  "y24": {
+   "picks": {
+    "effect": 0.4927,
+    "ci": [0.2734, 0.7122],
+    "lookAlikes": 0.548,
+    "atEqualConsensusPrice": 0.4985
+   },
+   "first or second NFL year": {
+    "effect": 0.1746,
+    "ci": [-0.01625, 0.3719],
+    "lookAlikes": 0.2397,
+    "atEqualConsensusPrice": 0.1871
+   },
+   "other, 24 or less": {
+    "effect": 0.1426,
+    "ci": [-0.1234, 0.3881],
+    "lookAlikes": 0.1237,
+    "atEqualConsensusPrice": 0.1449
+   },
+   "old (29 or more)": {
+    "effect": -0.112,
+    "ci": [-0.3081, 0.06631],
+    "lookAlikes": -0.2023,
+    "atEqualConsensusPrice": -0.121
+   },
+   "QB": {
+    "effect": -0.3621,
+    "ci": [-0.6233, 0.00767],
+    "lookAlikes": -0.01498,
+    "atEqualConsensusPrice": -0.3271
+   },
+   "RB": {
+    "effect": -0.2561,
+    "ci": [-0.3985, -0.09303],
+    "lookAlikes": -0.1895,
+    "atEqualConsensusPrice": -0.2532
+   },
+   "TE": {
+    "effect": -0.1225,
+    "ci": [-0.4005, 0.08554],
+    "lookAlikes": 0.0201,
+    "atEqualConsensusPrice": -0.1001
+   },
+   "rising (8 weeks)": {
+    "effect": 0.02305,
+    "ci": [-0.1558, 0.2447],
+    "lookAlikes": 0.1331,
+    "atEqualConsensusPrice": 0.03547
+   },
+   "falling (8 weeks)": {
+    "effect": -0.06573,
+    "ci": [-0.283, 0.1359],
+    "lookAlikes": -0.05767,
+    "atEqualConsensusPrice": -0.07527
+   },
+   "injured (in season)": {
+    "effect": -0.0994,
+    "ci": [-0.8755, 0.1596],
+    "lookAlikes": -0.07713,
+    "atEqualConsensusPrice": -0.1334
+   },
+   "has the best single asset": {
+    "effect": 0.07044,
+    "ci": [-0.01116, 0.1392],
+    "lookAlikes": 0.1307,
+    "atEqualConsensusPrice": 0.001738
+   }
+  },
+  "own12": {
+   "picks": {
+    "effect": -0.4316,
+    "ci": [-0.6245, -0.2779],
+    "lookAlikes": -0.4419,
+    "atEqualConsensusPrice": -0.4269
+   },
+   "first or second NFL year": {
+    "effect": -0.106,
+    "ci": [-0.2098, 0.01223],
+    "lookAlikes": -0.08442,
+    "atEqualConsensusPrice": -0.09561
+   },
+   "other, 24 or less": {
+    "effect": -0.01801,
+    "ci": [-0.1296, 0.08532],
+    "lookAlikes": -0.03803,
+    "atEqualConsensusPrice": -0.01611
+   },
+   "old (29 or more)": {
+    "effect": -0.04201,
+    "ci": [-0.209, 0.1603],
+    "lookAlikes": -0.1168,
+    "atEqualConsensusPrice": -0.04954
+   },
+   "QB": {
+    "effect": -0.04129,
+    "ci": [-0.1815, 0.1319],
+    "lookAlikes": -0.01385,
+    "atEqualConsensusPrice": -0.01226
+   },
+   "RB": {
+    "effect": -0.02074,
+    "ci": [-0.1595, 0.09047],
+    "lookAlikes": -0.03662,
+    "atEqualConsensusPrice": -0.01852
+   },
+   "TE": {
+    "effect": -0.06676,
+    "ci": [-0.2148, 0.06308],
+    "lookAlikes": 0.03239,
+    "atEqualConsensusPrice": -0.04831
+   },
+   "rising (8 weeks)": {
+    "effect": 0.01449,
+    "ci": [-0.07978, 0.1312],
+    "lookAlikes": 0.06608,
+    "atEqualConsensusPrice": 0.02496
+   },
+   "falling (8 weeks)": {
+    "effect": -0.01207,
+    "ci": [-0.1636, 0.13],
+    "lookAlikes": 0.007385,
+    "atEqualConsensusPrice": -0.01993
+   },
+   "injured (in season)": {
+    "effect": -0.1299,
+    "ci": [-0.9048, 0.4056],
+    "lookAlikes": -0.07485,
+    "atEqualConsensusPrice": -0.1568
+   },
+   "has the best single asset": {
+    "effect": -0.01714,
+    "ci": [-0.07007, 0.03404],
+    "lookAlikes": 0.01049,
+    "atEqualConsensusPrice": -0.07387
+   }
+  },
+  "own24": {
+   "picks": {
+    "effect": -0.202,
+    "ci": [-0.3048, -0.08211],
+    "lookAlikes": -0.1903,
+    "atEqualConsensusPrice": -0.197
+   },
+   "first or second NFL year": {
+    "effect": -0.1068,
+    "ci": [-0.1963, -0.005554],
+    "lookAlikes": -0.06234,
+    "atEqualConsensusPrice": -0.09605
+   },
+   "other, 24 or less": {
+    "effect": 0.005271,
+    "ci": [-0.08844, 0.1219],
+    "lookAlikes": 0.001928,
+    "atEqualConsensusPrice": 0.007241
+   },
+   "old (29 or more)": {
+    "effect": -0.01455,
+    "ci": [-0.1483, 0.1051],
+    "lookAlikes": -0.08026,
+    "atEqualConsensusPrice": -0.02234
+   },
+   "QB": {
+    "effect": -0.1066,
+    "ci": [-0.2253, 0.07286],
+    "lookAlikes": -0.03315,
+    "atEqualConsensusPrice": -0.07656
+   },
+   "RB": {
+    "effect": -0.1132,
+    "ci": [-0.2298, -0.02097],
+    "lookAlikes": -0.1236,
+    "atEqualConsensusPrice": -0.1109
+   },
+   "TE": {
+    "effect": -0.09721,
+    "ci": [-0.2625, 0.05704],
+    "lookAlikes": -0.02203,
+    "atEqualConsensusPrice": -0.07814
+   },
+   "rising (8 weeks)": {
+    "effect": 0.03889,
+    "ci": [-0.03613, 0.1502],
+    "lookAlikes": 0.0779,
+    "atEqualConsensusPrice": 0.04971
+   },
+   "falling (8 weeks)": {
+    "effect": 0.01569,
+    "ci": [-0.1109, 0.134],
+    "lookAlikes": 0.005336,
+    "atEqualConsensusPrice": 0.007561
+   },
+   "injured (in season)": {
+    "effect": -0.0999,
+    "ci": [-1.067, 0.3481],
+    "lookAlikes": -0.03276,
+    "atEqualConsensusPrice": -0.1277
+   },
+   "has the best single asset": {
+    "effect": -0.006622,
+    "ci": [-0.05722, 0.03956],
+    "lookAlikes": 0.01964,
+    "atEqualConsensusPrice": -0.06527
+   }
+  },
+  "half24": {
+   "picks": {
+    "effect": -0.1582,
+    "ci": [-0.2598, -0.04364],
+    "lookAlikes": -0.1474,
+    "atEqualConsensusPrice": -0.1533
+   },
+   "first or second NFL year": {
+    "effect": -0.09456,
+    "ci": [-0.1807, 0.001102],
+    "lookAlikes": -0.0513,
+    "atEqualConsensusPrice": -0.08399
+   },
+   "other, 24 or less": {
+    "effect": 0.001807,
+    "ci": [-0.09532, 0.1176],
+    "lookAlikes": -0.002124,
+    "atEqualConsensusPrice": 0.00375
+   },
+   "old (29 or more)": {
+    "effect": -0.006011,
+    "ci": [-0.1398, 0.1119],
+    "lookAlikes": -0.07172,
+    "atEqualConsensusPrice": -0.01369
+   },
+   "QB": {
+    "effect": -0.05861,
+    "ci": [-0.175, 0.1161],
+    "lookAlikes": 0.01698,
+    "atEqualConsensusPrice": -0.029
+   },
+   "RB": {
+    "effect": -0.08821,
+    "ci": [-0.2032, 0.002279],
+    "lookAlikes": -0.09555,
+    "atEqualConsensusPrice": -0.08595
+   },
+   "TE": {
+    "effect": -0.06491,
+    "ci": [-0.2219, 0.07869],
+    "lookAlikes": 0.01136,
+    "atEqualConsensusPrice": -0.04609
+   },
+   "rising (8 weeks)": {
+    "effect": 0.04119,
+    "ci": [-0.03609, 0.1603],
+    "lookAlikes": 0.0798,
+    "atEqualConsensusPrice": 0.05187
+   },
+   "falling (8 weeks)": {
+    "effect": 0.02115,
+    "ci": [-0.1088, 0.1384],
+    "lookAlikes": 0.01251,
+    "atEqualConsensusPrice": 0.01313
+   },
+   "injured (in season)": {
+    "effect": -0.1041,
+    "ci": [-1.17, 0.366],
+    "lookAlikes": -0.0291,
+    "atEqualConsensusPrice": -0.1316
+   },
+   "has the best single asset": {
+    "effect": -0.006217,
+    "ci": [-0.0583, 0.04217],
+    "lookAlikes": 0.01944,
+    "atEqualConsensusPrice": -0.06408
+   }
+  },
+  "plain": {
+   "picks": {
+    "trades": 1844,
+    "effectiveAssets": 39.05,
+    "ahead12": 0.6274,
+    "ahead24": 0.6947,
+    "ahead24Ci": [0.6375, 0.7695],
+    "pointsAhead24": 0.4334,
+    "paperGain": -0.06176,
+    "gain12": 0.1629,
+    "gain24": 0.4507,
+    "gain24Ci": [0.3035, 0.6127]
+   },
+   "first or second NFL year": {
+    "trades": 1571,
+    "effectiveAssets": 43.25,
+    "ahead12": 0.513,
+    "ahead24": 0.5169,
+    "ahead24Ci": [0.434, 0.5937],
+    "pointsAhead24": 0.4624,
+    "paperGain": -0.1226,
+    "gain12": 0.0423,
+    "gain24": 0.00557,
+    "gain24Ci": [-0.1359, 0.1447]
+   },
+   "other, 24 or less": {
+    "trades": 1301,
+    "effectiveAssets": 40.05,
+    "ahead12": 0.5004,
+    "ahead24": 0.5042,
+    "ahead24Ci": [0.4351, 0.5742],
+    "pointsAhead24": 0.5365,
+    "paperGain": 0.05322,
+    "gain12": 0.02084,
+    "gain24": -0.06153,
+    "gain24Ci": [-0.2636, 0.1205]
+   },
+   "old (29 or more)": {
+    "trades": 964,
+    "effectiveAssets": 48.03,
+    "ahead12": 0.3506,
+    "ahead24": 0.3361,
+    "ahead24Ci": [0.2369, 0.4308],
+    "pointsAhead24": 0.5296,
+    "paperGain": 0.07231,
+    "gain12": -0.1798,
+    "gain24": -0.2963,
+    "gain24Ci": [-0.4772, -0.1669]
+   },
+   "QB": {
+    "trades": 651,
+    "effectiveAssets": 42.86,
+    "ahead12": 0.4163,
+    "ahead24": 0.3856,
+    "ahead24Ci": [0.2993, 0.531],
+    "pointsAhead24": 0.4792,
+    "paperGain": -0.09079,
+    "gain12": -0.1473,
+    "gain24": -0.3706,
+    "gain24Ci": [-0.6745, -0.09481]
+   },
+   "RB": {
+    "trades": 1716,
+    "effectiveAssets": 42.86,
+    "ahead12": 0.4038,
+    "ahead24": 0.3887,
+    "ahead24Ci": [0.3237, 0.4462],
+    "pointsAhead24": 0.4778,
+    "paperGain": 0.05371,
+    "gain12": -0.1165,
+    "gain24": -0.2418,
+    "gain24Ci": [-0.3878, -0.1149]
+   },
+   "TE": {
+    "trades": 561,
+    "effectiveAssets": 44.92,
+    "ahead12": 0.451,
+    "ahead24": 0.4652,
+    "ahead24Ci": [0.3604, 0.566],
+    "pointsAhead24": 0.4929,
+    "paperGain": -0.09987,
+    "gain12": -0.101,
+    "gain24": -0.09867,
+    "gain24Ci": [-0.362, 0.1522]
+   },
+   "rising (8 weeks)": {
+    "trades": 1185,
+    "effectiveAssets": 46.17,
+    "ahead12": 0.497,
+    "ahead24": 0.5004,
+    "ahead24Ci": [0.4295, 0.5814],
+    "pointsAhead24": 0.5453,
+    "paperGain": -0.1263,
+    "gain12": -0.01556,
+    "gain24": -0.08582,
+    "gain24Ci": [-0.2997, 0.06093]
+   },
+   "falling (8 weeks)": {
+    "trades": 996,
+    "effectiveAssets": 40.89,
+    "ahead12": 0.4066,
+    "ahead24": 0.4147,
+    "ahead24Ci": [0.3168, 0.481],
+    "pointsAhead24": 0.5156,
+    "paperGain": 0.02134,
+    "gain12": -0.1105,
+    "gain24": -0.1965,
+    "gain24Ci": [-0.3805, -0.06887]
+   },
+   "injured (in season)": {
+    "trades": 141,
+    "effectiveAssets": 35.95,
+    "ahead12": 0.4539,
+    "ahead24": 0.461,
+    "ahead24Ci": [0.0, 1.0],
+    "pointsAhead24": 0.4357,
+    "paperGain": 0.121,
+    "gain12": -0.06326,
+    "gain24": -0.07099,
+    "gain24Ci": [-0.3071, 0.211]
+   },
+   "has the best single asset": {
+    "trades": 4302,
+    "effectiveAssets": 43.76,
+    "ahead12": 0.5346,
+    "ahead24": 0.4788,
+    "ahead24Ci": [0.4205, 0.5218],
+    "pointsAhead24": 0.5016,
+    "paperGain": 0.2444,
+    "gain12": 0.07331,
+    "gain24": -0.01608,
+    "gain24Ci": [-0.1114, 0.09593]
+   },
+   "more assets": {
+    "trades": 2556,
+    "effectiveAssets": 41.19,
+    "ahead12": 0.5368,
+    "ahead24": 0.6037,
+    "ahead24Ci": [0.5458, 0.676],
+    "pointsAhead24": 0.5331,
+    "paperGain": -0.08386,
+    "gain12": 0.03396,
+    "gain24": 0.1869,
+    "gain24Ci": [0.06727, 0.3028]
+   },
+   "x": {
+    "trades": 3656,
+    "effectiveAssets": 44.71,
+    "ahead12": 0.5574,
+    "ahead24": 0.5129,
+    "ahead24Ci": [0.4535, 0.5779],
+    "pointsAhead24": 0.5393,
+    "paperGain": 0.3128,
+    "gain12": 0.1033,
+    "gain24": 0.0293,
+    "gain24Ci": [-0.09638, 0.1652]
+   }
+  }
+ },
+ "from March 2020": {
+  "n": 11370,
+  "y12": {
+   "picks": {
+    "effect": 0.2075,
+    "ci": [0.1102, 0.3129],
+    "lookAlikes": 0.2691,
+    "atEqualConsensusPrice": 0.2267
+   },
+   "first or second NFL year": {
+    "effect": 0.09794,
+    "ci": [-0.00647, 0.2114],
+    "lookAlikes": 0.1805,
+    "atEqualConsensusPrice": 0.1368
+   },
+   "other, 24 or less": {
+    "effect": 0.007826,
+    "ci": [-0.04304, 0.08069],
+    "lookAlikes": 0.04936,
+    "atEqualConsensusPrice": 0.02189
+   },
+   "old (29 or more)": {
+    "effect": -0.05859,
+    "ci": [-0.1311, 0.02374],
+    "lookAlikes": -0.07825,
+    "atEqualConsensusPrice": -0.03906
+   },
+   "QB": {
+    "effect": -0.1237,
+    "ci": [-0.2095, -0.02935],
+    "lookAlikes": -0.0146,
+    "atEqualConsensusPrice": -0.07659
+   },
+   "RB": {
+    "effect": -0.01178,
+    "ci": [-0.0931, 0.05031],
+    "lookAlikes": 0.008204,
+    "atEqualConsensusPrice": -0.008413
+   },
+   "TE": {
+    "effect": -0.1407,
+    "ci": [-0.2912, -0.009974],
+    "lookAlikes": -0.04885,
+    "atEqualConsensusPrice": -0.0805
+   },
+   "rising (8 weeks)": {
+    "effect": 0.02052,
+    "ci": [-0.04282, 0.1031],
+    "lookAlikes": 0.04562,
+    "atEqualConsensusPrice": 0.02547
+   },
+   "falling (8 weeks)": {
+    "effect": -0.07649,
+    "ci": [-0.2249, 0.007765],
+    "lookAlikes": -0.06982,
+    "atEqualConsensusPrice": -0.07718
+   },
+   "injured (in season)": {
+    "effect": 0.1073,
+    "ci": [0.0, 0.1679],
+    "lookAlikes": 0.1,
+    "atEqualConsensusPrice": 0.09279
+   },
+   "has the best single asset": {
+    "effect": 0.1103,
+    "ci": [0.07549, 0.1548],
+    "lookAlikes": 0.1455,
+    "atEqualConsensusPrice": 0.006039
+   }
+  },
+  "y24": {
+   "picks": {
+    "effect": 0.4523,
+    "ci": [0.2929, 0.6585],
+    "lookAlikes": 0.4875,
+    "atEqualConsensusPrice": 0.4721
+   },
+   "first or second NFL year": {
+    "effect": 0.227,
+    "ci": [0.09155, 0.3586],
+    "lookAlikes": 0.2887,
+    "atEqualConsensusPrice": 0.2671
+   },
+   "other, 24 or less": {
+    "effect": 0.1182,
+    "ci": [0.02498, 0.1832],
+    "lookAlikes": 0.1366,
+    "atEqualConsensusPrice": 0.1327
+   },
+   "old (29 or more)": {
+    "effect": -0.1246,
+    "ci": [-0.2396, 0.02405],
+    "lookAlikes": -0.134,
+    "atEqualConsensusPrice": -0.1044
+   },
+   "QB": {
+    "effect": -0.0008139,
+    "ci": [-0.1404, 0.1348],
+    "lookAlikes": 0.08402,
+    "atEqualConsensusPrice": 0.04791
+   },
+   "RB": {
+    "effect": -0.1299,
+    "ci": [-0.2474, -0.0366],
+    "lookAlikes": -0.09652,
+    "atEqualConsensusPrice": -0.1265
+   },
+   "TE": {
+    "effect": -0.1177,
+    "ci": [-0.3933, 0.01631],
+    "lookAlikes": -0.007392,
+    "atEqualConsensusPrice": -0.05548
+   },
+   "rising (8 weeks)": {
+    "effect": -0.02258,
+    "ci": [-0.1176, 0.09441],
+    "lookAlikes": 0.005176,
+    "atEqualConsensusPrice": -0.01746
+   },
+   "falling (8 weeks)": {
+    "effect": -0.02819,
+    "ci": [-0.1766, 0.06516],
+    "lookAlikes": -0.0313,
+    "atEqualConsensusPrice": -0.0289
+   },
+   "injured (in season)": {
+    "effect": 0.2392,
+    "ci": [0.0, 0.4203],
+    "lookAlikes": 0.1851,
+    "atEqualConsensusPrice": 0.2242
+   },
+   "has the best single asset": {
+    "effect": 0.1015,
+    "ci": [0.0632, 0.1663],
+    "lookAlikes": 0.1302,
+    "atEqualConsensusPrice": -0.006212
+   }
+  },
+  "own12": {
+   "picks": {
+    "effect": -0.3752,
+    "ci": [-0.5752, -0.2169],
+    "lookAlikes": -0.3378,
+    "atEqualConsensusPrice": -0.3624
+   },
+   "first or second NFL year": {
+    "effect": -0.1351,
+    "ci": [-0.2063, -0.08666],
+    "lookAlikes": -0.07765,
+    "atEqualConsensusPrice": -0.1103
+   },
+   "other, 24 or less": {
+    "effect": -0.1096,
+    "ci": [-0.1934, -0.02577],
+    "lookAlikes": -0.08863,
+    "atEqualConsensusPrice": -0.1006
+   },
+   "old (29 or more)": {
+    "effect": 0.09023,
+    "ci": [-0.0246, 0.1758],
+    "lookAlikes": 0.08088,
+    "atEqualConsensusPrice": 0.1029
+   },
+   "QB": {
+    "effect": -0.1171,
+    "ci": [-0.1928, -0.03461],
+    "lookAlikes": -0.07181,
+    "atEqualConsensusPrice": -0.08648
+   },
+   "RB": {
+    "effect": -0.04738,
+    "ci": [-0.1491, 0.03729],
+    "lookAlikes": -0.05849,
+    "atEqualConsensusPrice": -0.04501
+   },
+   "TE": {
+    "effect": -0.06831,
+    "ci": [-0.171, 0.03764],
+    "lookAlikes": -0.01577,
+    "atEqualConsensusPrice": -0.02888
+   },
+   "rising (8 weeks)": {
+    "effect": 0.01728,
+    "ci": [-0.04181, 0.0963],
+    "lookAlikes": 0.004368,
+    "atEqualConsensusPrice": 0.02045
+   },
+   "falling (8 weeks)": {
+    "effect": -0.05485,
+    "ci": [-0.1209, -0.004777],
+    "lookAlikes": -0.05565,
+    "atEqualConsensusPrice": -0.05525
+   },
+   "injured (in season)": {
+    "effect": -0.1308,
+    "ci": [-0.1994, 0.0],
+    "lookAlikes": -0.1419,
+    "atEqualConsensusPrice": -0.1403
+   },
+   "has the best single asset": {
+    "effect": -0.0296,
+    "ci": [-0.06835, 0.005424],
+    "lookAlikes": -0.0004695,
+    "atEqualConsensusPrice": -0.09756
+   }
+  },
+  "own24": {
+   "picks": {
+    "effect": -0.1888,
+    "ci": [-0.2773, -0.0966],
+    "lookAlikes": -0.1417,
+    "atEqualConsensusPrice": -0.1757
+   },
+   "first or second NFL year": {
+    "effect": -0.07563,
+    "ci": [-0.1367, -0.02215],
+    "lookAlikes": -0.02268,
+    "atEqualConsensusPrice": -0.05001
+   },
+   "other, 24 or less": {
+    "effect": -0.01656,
+    "ci": [-0.09401, 0.05922],
+    "lookAlikes": 0.01106,
+    "atEqualConsensusPrice": -0.007233
+   },
+   "old (29 or more)": {
+    "effect": 0.06233,
+    "ci": [-0.0163, 0.1276],
+    "lookAlikes": 0.06652,
+    "atEqualConsensusPrice": 0.07536
+   },
+   "QB": {
+    "effect": -0.1066,
+    "ci": [-0.1726, -0.03466],
+    "lookAlikes": -0.06162,
+    "atEqualConsensusPrice": -0.07505
+   },
+   "RB": {
+    "effect": -0.05358,
+    "ci": [-0.152, 0.005279],
+    "lookAlikes": -0.04431,
+    "atEqualConsensusPrice": -0.05114
+   },
+   "TE": {
+    "effect": -0.03286,
+    "ci": [-0.1404, 0.05768],
+    "lookAlikes": 0.03019,
+    "atEqualConsensusPrice": 0.007731
+   },
+   "rising (8 weeks)": {
+    "effect": 0.01339,
+    "ci": [-0.0554, 0.07885],
+    "lookAlikes": 0.006852,
+    "atEqualConsensusPrice": 0.01665
+   },
+   "falling (8 weeks)": {
+    "effect": -0.02121,
+    "ci": [-0.08085, 0.04575],
+    "lookAlikes": -0.01987,
+    "atEqualConsensusPrice": -0.02162
+   },
+   "injured (in season)": {
+    "effect": -0.05244,
+    "ci": [-0.1152, 0.004557],
+    "lookAlikes": -0.05814,
+    "atEqualConsensusPrice": -0.06224
+   },
+   "has the best single asset": {
+    "effect": -0.01721,
+    "ci": [-0.0406, 0.0129],
+    "lookAlikes": 0.01338,
+    "atEqualConsensusPrice": -0.08719
+   }
+  },
+  "half24": {
+   "picks": {
+    "effect": -0.1696,
+    "ci": [-0.2575, -0.08358],
+    "lookAlikes": -0.1223,
+    "atEqualConsensusPrice": -0.1565
+   },
+   "first or second NFL year": {
+    "effect": -0.0675,
+    "ci": [-0.1317, -0.01606],
+    "lookAlikes": -0.01589,
+    "atEqualConsensusPrice": -0.04189
+   },
+   "other, 24 or less": {
+    "effect": -0.02073,
+    "ci": [-0.1043, 0.05626],
+    "lookAlikes": 0.008107,
+    "atEqualConsensusPrice": -0.01141
+   },
+   "old (29 or more)": {
+    "effect": 0.06809,
+    "ci": [-0.009496, 0.1274],
+    "lookAlikes": 0.07031,
+    "atEqualConsensusPrice": 0.08112
+   },
+   "QB": {
+    "effect": -0.05951,
+    "ci": [-0.13, 0.0111],
+    "lookAlikes": -0.01198,
+    "atEqualConsensusPrice": -0.02798
+   },
+   "RB": {
+    "effect": -0.02382,
+    "ci": [-0.1132, 0.02886],
+    "lookAlikes": -0.0134,
+    "atEqualConsensusPrice": -0.02139
+   },
+   "TE": {
+    "effect": -0.03085,
+    "ci": [-0.1403, 0.05484],
+    "lookAlikes": 0.03294,
+    "atEqualConsensusPrice": 0.009724
+   },
+   "rising (8 weeks)": {
+    "effect": 0.01158,
+    "ci": [-0.05909, 0.07758],
+    "lookAlikes": 0.004537,
+    "atEqualConsensusPrice": 0.01484
+   },
+   "falling (8 weeks)": {
+    "effect": -0.01974,
+    "ci": [-0.08229, 0.04308],
+    "lookAlikes": -0.02012,
+    "atEqualConsensusPrice": -0.02015
+   },
+   "injured (in season)": {
+    "effect": -0.05714,
+    "ci": [-0.1205, 0.001261],
+    "lookAlikes": -0.06555,
+    "atEqualConsensusPrice": -0.06694
+   },
+   "has the best single asset": {
+    "effect": -0.01664,
+    "ci": [-0.04044, 0.01439],
+    "lookAlikes": 0.01369,
+    "atEqualConsensusPrice": -0.0866
+   }
+  },
+  "plain": {
+   "picks": {
+    "trades": 5115,
+    "effectiveAssets": 64.09,
+    "ahead12": 0.6194,
+    "ahead24": 0.6847,
+    "ahead24Ci": [0.6548, 0.735],
+    "pointsAhead24": 0.4207,
+    "paperGain": -0.03107,
+    "gain12": 0.1728,
+    "gain24": 0.3459,
+    "gain24Ci": [0.2464, 0.4977]
+   },
+   "first or second NFL year": {
+    "trades": 3716,
+    "effectiveAssets": 68.6,
+    "ahead12": 0.5091,
+    "ahead24": 0.5304,
+    "ahead24Ci": [0.4828, 0.5794],
+    "pointsAhead24": 0.4838,
+    "paperGain": -0.09294,
+    "gain12": 0.01069,
+    "gain24": 0.04067,
+    "gain24Ci": [-0.06293, 0.1413]
+   },
+   "other, 24 or less": {
+    "trades": 3082,
+    "effectiveAssets": 60.41,
+    "ahead12": 0.4744,
+    "ahead24": 0.512,
+    "ahead24Ci": [0.4536, 0.5777],
+    "pointsAhead24": 0.5109,
+    "paperGain": 0.03643,
+    "gain12": -0.05457,
+    "gain24": -0.05986,
+    "gain24Ci": [-0.1366, -0.006212]
+   },
+   "old (29 or more)": {
+    "trades": 1701,
+    "effectiveAssets": 57.73,
+    "ahead12": 0.368,
+    "ahead24": 0.3086,
+    "ahead24Ci": [0.2329, 0.3727],
+    "pointsAhead24": 0.5998,
+    "paperGain": -0.05014,
+    "gain12": -0.1951,
+    "gain24": -0.3109,
+    "gain24Ci": [-0.4328, -0.2188]
+   },
+   "QB": {
+    "trades": 2221,
+    "effectiveAssets": 63.47,
+    "ahead12": 0.4075,
+    "ahead24": 0.4264,
+    "ahead24Ci": [0.3704, 0.4933],
+    "pointsAhead24": 0.5009,
+    "paperGain": -0.06596,
+    "gain12": -0.1638,
+    "gain24": -0.1364,
+    "gain24Ci": [-0.2599, -0.02606]
+   },
+   "RB": {
+    "trades": 4036,
+    "effectiveAssets": 62.75,
+    "ahead12": 0.4722,
+    "ahead24": 0.3935,
+    "ahead24Ci": [0.3481, 0.4477],
+    "pointsAhead24": 0.5201,
+    "paperGain": 0.0482,
+    "gain12": -0.03754,
+    "gain24": -0.1996,
+    "gain24Ci": [-0.2829, -0.1359]
+   },
+   "TE": {
+    "trades": 1312,
+    "effectiveAssets": 65.54,
+    "ahead12": 0.4002,
+    "ahead24": 0.4413,
+    "ahead24Ci": [0.3686, 0.5083],
+    "pointsAhead24": 0.5609,
+    "paperGain": -0.1074,
+    "gain12": -0.1843,
+    "gain24": -0.232,
+    "gain24Ci": [-0.3835, -0.0734]
+   },
+   "rising (8 weeks)": {
+    "trades": 3194,
+    "effectiveAssets": 69.45,
+    "ahead12": 0.4837,
+    "ahead24": 0.4609,
+    "ahead24Ci": [0.4123, 0.5126],
+    "pointsAhead24": 0.5353,
+    "paperGain": -0.05589,
+    "gain12": -0.02631,
+    "gain24": -0.103,
+    "gain24Ci": [-0.1853, -0.01855]
+   },
+   "falling (8 weeks)": {
+    "trades": 3544,
+    "effectiveAssets": 58.56,
+    "ahead12": 0.4111,
+    "ahead24": 0.4317,
+    "ahead24Ci": [0.3691, 0.4798],
+    "pointsAhead24": 0.5326,
+    "paperGain": -0.01515,
+    "gain12": -0.1542,
+    "gain24": -0.1773,
+    "gain24Ci": [-0.302, -0.08016]
+   },
+   "injured (in season)": {
+    "trades": 392,
+    "effectiveAssets": 57.47,
+    "ahead12": 0.5918,
+    "ahead24": 0.625,
+    "ahead24Ci": [0.533, 0.702],
+    "pointsAhead24": 0.4796,
+    "paperGain": 0.0861,
+    "gain12": 0.09078,
+    "gain24": 0.1859,
+    "gain24Ci": [0.05642, 0.3483]
+   },
+   "has the best single asset": {
+    "trades": 11332,
+    "effectiveAssets": 63.85,
+    "ahead12": 0.5593,
+    "ahead24": 0.5222,
+    "ahead24Ci": [0.4971, 0.5476],
+    "pointsAhead24": 0.5016,
+    "paperGain": 0.1976,
+    "gain12": 0.09036,
+    "gain24": 0.05034,
+    "gain24Ci": [0.01142, 0.08917]
+   },
+   "more assets": {
+    "trades": 6943,
+    "effectiveAssets": 66.35,
+    "ahead12": 0.5259,
+    "ahead24": 0.5748,
+    "ahead24Ci": [0.5408, 0.6086],
+    "pointsAhead24": 0.546,
+    "paperGain": -0.06614,
+    "gain12": 0.01929,
+    "gain24": 0.09646,
+    "gain24Ci": [0.0219, 0.1866]
+   },
+   "x": {
+    "trades": 9156,
+    "effectiveAssets": 62.95,
+    "ahead12": 0.6103,
+    "ahead24": 0.5629,
+    "ahead24Ci": [0.5373, 0.5873],
+    "pointsAhead24": 0.5481,
+    "paperGain": 0.2687,
+    "gain12": 0.1444,
+    "gain24": 0.1069,
+    "gain24Ci": [0.05628, 0.1742]
+   }
+  }
+ }
+}

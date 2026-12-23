@@ -1,0 +1,49 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC, texts written by the author of the gate",
+  "free": "any wording, checked word by word",
+  "strict": "only whole sentences that plain code would have written itself"
+ },
+ "free_gate_before_each_repair": {
+  "note": "counted on 2026-12-23, before the holes were closed; cannot be repeated with the final code",
+  "first set, written before the first run": "2 of 67 false texts got through",
+  "second set, an attack written with the code in hand": "32 of 36 got through",
+  "third set, a second attack on the repaired code (only texts expected to get through)": "20 of 22 got through",
+  "automatic falsifications of true texts": "0 of 311 got through, already in the first run"
+ },
+ "free_gate_now": [
+  {
+   "set": 1,
+   "false_texts": 67,
+   "got_through": 0,
+   "true_texts": 22,
+   "true_texts_rejected": 11,
+   "automatic_falsifications": 311,
+   "falsifications_through": 0
+  },
+  {
+   "set": 2,
+   "false_texts": 36,
+   "got_through": 0,
+   "true_texts": 0,
+   "true_texts_rejected": 0,
+   "automatic_falsifications": 151,
+   "falsifications_through": 0
+  },
+  {
+   "set": 3,
+   "false_texts": 22,
+   "got_through": 0,
+   "true_texts": 0,
+   "true_texts_rejected": 0,
+   "automatic_falsifications": 151,
+   "falsifications_through": 0
+  }
+ ],
+ "strict_gate": {
+  "false_texts": 125,
+  "got_through": 0,
+  "true_texts": 22,
+  "true_texts_rejected": 19
+ }
+}

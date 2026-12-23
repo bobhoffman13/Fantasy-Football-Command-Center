@@ -1,0 +1,2897 @@
+{
+ "_meta": {
+  "owner": "R1 markets",
+  "evidence": "REAL",
+  "source": "Real accepted trades and winning bids of about 700 paying 12-team dynasty leagues (full PPR, about three quarters of the trades in Superflex leagues, about half with TE premium), February 2019 to May 2021; expert consensus of the day before each trade",
+  "written_by": "r-real-leagues/markets/export.py",
+  "trades": 21602,
+  "method": "Prices that make the two sides of real trades equal (balance.py). rank = consensus rank of the average player a pick is traded for; consensusValue = DynastyProcess value of that rank; marketPrice = same on the market curve, where packages add up",
+  "intervals": "known slots: lowest to highest of the three classes including sampling error; next year: 95 percent, leagues resampled, two cycles only",
+  "caveats": ["Only accepted trades are recorded. Nothing here says how often an offer is refused.", "The operator could reverse trades above about 2.5 times on a trade calculator, so the most unequal deals are partly missing.", "Superflex consensus before January 2021 is a stand-in: the 1QB page with quarterbacks inserted the way Superflex experts ranked them in 2021.", "Only three rookie classes (2019 to 2021) were traded with known slots, and only two complete yearly cycles of next year picks.", "Full PPR, not half PPR. Managers may have changed since 2021.", "Nothing is known about picks two or three years ahead: those leagues could not trade them."]
+ },
+ "superflex": {
+  "knownSlot": [
+   {
+    "slot": 1,
+    "label": "1.01",
+    "janToMar": {
+     "rank": 21.6,
+     "consensusValue": 6255,
+     "consensusValueRange": [5078, 7182],
+     "marketPrice": 2820
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 22.72,
+     "consensusValue": 6094,
+     "consensusValueRange": [4902, 7066],
+     "marketPrice": 2700
+    },
+    "afterNflDraft": {
+     "rank": 17.32,
+     "consensusValue": 6916,
+     "consensusValueRange": [5790, 7888],
+     "marketPrice": 3382
+    }
+   },
+   {
+    "slot": 2,
+    "label": "1.02",
+    "janToMar": {
+     "rank": 25.25,
+     "consensusValue": 5743,
+     "consensusValueRange": [4634, 6601],
+     "marketPrice": 2458
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 26.5,
+     "consensusValue": 5576,
+     "consensusValueRange": [4422, 6464],
+     "marketPrice": 2352
+    },
+    "afterNflDraft": {
+     "rank": 20.49,
+     "consensusValue": 6419,
+     "consensusValueRange": [5334, 7318],
+     "marketPrice": 2949
+    }
+   },
+   {
+    "slot": 3,
+    "label": "1.03",
+    "janToMar": {
+     "rank": 29.26,
+     "consensusValue": 5227,
+     "consensusValueRange": [4171, 6011],
+     "marketPrice": 2145
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 30.65,
+     "consensusValue": 5060,
+     "consensusValueRange": [3980, 5872],
+     "marketPrice": 2052
+    },
+    "afterNflDraft": {
+     "rank": 24.01,
+     "consensusValue": 5912,
+     "consensusValueRange": [4845, 6742],
+     "marketPrice": 2572
+    }
+   },
+   {
+    "slot": 4,
+    "label": "1.04",
+    "janToMar": {
+     "rank": 33.57,
+     "consensusValue": 4726,
+     "consensusValueRange": [3718, 5448],
+     "marketPrice": 1879
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 35.12,
+     "consensusValue": 4556,
+     "consensusValueRange": [3548, 5309],
+     "marketPrice": 1797
+    },
+    "afterNflDraft": {
+     "rank": 27.77,
+     "consensusValue": 5413,
+     "consensusValueRange": [4402, 6182],
+     "marketPrice": 2252
+    }
+   },
+   {
+    "slot": 5,
+    "label": "1.05",
+    "janToMar": {
+     "rank": 38.06,
+     "consensusValue": 4253,
+     "consensusValueRange": [3284, 4914],
+     "marketPrice": 1657
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 39.79,
+     "consensusValue": 4085,
+     "consensusValueRange": [3134, 4767],
+     "marketPrice": 1584
+    },
+    "afterNflDraft": {
+     "rank": 31.67,
+     "consensusValue": 4940,
+     "consensusValueRange": [3970, 5656],
+     "marketPrice": 1988
+    }
+   },
+   {
+    "slot": 6,
+    "label": "1.06",
+    "janToMar": {
+     "rank": 42.76,
+     "consensusValue": 3810,
+     "consensusValueRange": [2894, 4412],
+     "marketPrice": 1471
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 44.58,
+     "consensusValue": 3651,
+     "consensusValueRange": [2755, 4260],
+     "marketPrice": 1408
+    },
+    "afterNflDraft": {
+     "rank": 35.77,
+     "consensusValue": 4488,
+     "consensusValueRange": [3565, 5150],
+     "marketPrice": 1764
+    }
+   },
+   {
+    "slot": 7,
+    "label": "1.07",
+    "janToMar": {
+     "rank": 47.59,
+     "consensusValue": 3402,
+     "consensusValueRange": [2538, 3943],
+     "marketPrice": 1314
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 49.58,
+     "consensusValue": 3248,
+     "consensusValueRange": [2405, 3798],
+     "marketPrice": 1258
+    },
+    "afterNflDraft": {
+     "rank": 40.0,
+     "consensusValue": 4065,
+     "consensusValueRange": [3186, 4678],
+     "marketPrice": 1576
+    }
+   },
+   {
+    "slot": 8,
+    "label": "1.08",
+    "janToMar": {
+     "rank": 52.58,
+     "consensusValue": 3027,
+     "consensusValueRange": [2215, 3515],
+     "marketPrice": 1180
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 54.74,
+     "consensusValue": 2878,
+     "consensusValueRange": [2089, 3378],
+     "marketPrice": 1130
+    },
+    "afterNflDraft": {
+     "rank": 44.32,
+     "consensusValue": 3673,
+     "consensusValueRange": [2833, 4230],
+     "marketPrice": 1417
+    }
+   },
+   {
+    "slot": 9,
+    "label": "1.09",
+    "janToMar": {
+     "rank": 57.7,
+     "consensusValue": 2685,
+     "consensusValueRange": [1929, 3141],
+     "marketPrice": 1066
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 60.06,
+     "consensusValue": 2540,
+     "consensusValueRange": [1807, 2997],
+     "marketPrice": 1020
+    },
+    "afterNflDraft": {
+     "rank": 48.82,
+     "consensusValue": 3306,
+     "consensusValueRange": [2514, 3815],
+     "marketPrice": 1279
+    }
+   },
+   {
+    "slot": 10,
+    "label": "1.10",
+    "janToMar": {
+     "rank": 62.99,
+     "consensusValue": 2372,
+     "consensusValueRange": [1672, 2814],
+     "marketPrice": 967.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 65.55,
+     "consensusValue": 2234,
+     "consensusValueRange": [1559, 2678],
+     "marketPrice": 924.9
+    },
+    "afterNflDraft": {
+     "rank": 53.44,
+     "consensusValue": 2966,
+     "consensusValueRange": [2221, 3474],
+     "marketPrice": 1160
+    }
+   },
+   {
+    "slot": 11,
+    "label": "1.11",
+    "janToMar": {
+     "rank": 68.42,
+     "consensusValue": 2088,
+     "consensusValueRange": [1443, 2520],
+     "marketPrice": 881.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 71.17,
+     "consensusValue": 1958,
+     "consensusValueRange": [1339, 2388],
+     "marketPrice": 842.5
+    },
+    "afterNflDraft": {
+     "rank": 58.2,
+     "consensusValue": 2653,
+     "consensusValueRange": [1957, 3156],
+     "marketPrice": 1056
+    }
+   },
+   {
+    "slot": 12,
+    "label": "1.12",
+    "janToMar": {
+     "rank": 74.0,
+     "consensusValue": 1832,
+     "consensusValueRange": [1242, 2247],
+     "marketPrice": 805.7
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 76.93,
+     "consensusValue": 1711,
+     "consensusValueRange": [1147, 2124],
+     "marketPrice": 770.6
+    },
+    "afterNflDraft": {
+     "rank": 63.02,
+     "consensusValue": 2370,
+     "consensusValueRange": [1720, 2860],
+     "marketPrice": 966.6
+    }
+   },
+   {
+    "slot": 13,
+    "label": "2.01",
+    "janToMar": {
+     "rank": 79.73,
+     "consensusValue": 1602,
+     "consensusValueRange": [1064, 1998],
+     "marketPrice": 739.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 82.84,
+     "consensusValue": 1490,
+     "consensusValueRange": [978.0, 1880],
+     "marketPrice": 707.2
+    },
+    "afterNflDraft": {
+     "rank": 68.01,
+     "consensusValue": 2109,
+     "consensusValueRange": [1505, 2586],
+     "marketPrice": 887.1
+    }
+   },
+   {
+    "slot": 14,
+    "label": "2.02",
+    "janToMar": {
+     "rank": 85.58,
+     "consensusValue": 1397,
+     "consensusValueRange": [909.5, 1778],
+     "marketPrice": 680.9
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 88.86,
+     "consensusValue": 1294,
+     "consensusValueRange": [830.1, 1661],
+     "marketPrice": 651.5
+    },
+    "afterNflDraft": {
+     "rank": 73.13,
+     "consensusValue": 1870,
+     "consensusValueRange": [1314, 2327],
+     "marketPrice": 816.7
+    }
+   },
+   {
+    "slot": 15,
+    "label": "2.03",
+    "janToMar": {
+     "rank": 91.56,
+     "consensusValue": 1214,
+     "consensusValueRange": [775.5, 1574],
+     "marketPrice": 629.0
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 95.08,
+     "consensusValue": 1118,
+     "consensusValueRange": [702.9, 1463],
+     "marketPrice": 601.6
+    },
+    "afterNflDraft": {
+     "rank": 78.39,
+     "consensusValue": 1653,
+     "consensusValueRange": [1142, 2089],
+     "marketPrice": 754.0
+    }
+   },
+   {
+    "slot": 16,
+    "label": "2.04",
+    "janToMar": {
+     "rank": 97.71,
+     "consensusValue": 1051,
+     "consensusValueRange": [658.2, 1393],
+     "marketPrice": 582.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 101.4,
+     "consensusValue": 963.6,
+     "consensusValueRange": [592.4, 1283],
+     "marketPrice": 557.1
+    },
+    "afterNflDraft": {
+     "rank": 83.74,
+     "consensusValue": 1459,
+     "consensusValueRange": [991.8, 1867],
+     "marketPrice": 698.4
+    }
+   },
+   {
+    "slot": 17,
+    "label": "2.05",
+    "janToMar": {
+     "rank": 104.0,
+     "consensusValue": 906.7,
+     "consensusValueRange": [557.3, 1230],
+     "marketPrice": 540.5
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 107.9,
+     "consensusValue": 827.9,
+     "consensusValueRange": [496.9, 1126],
+     "marketPrice": 517.3
+    },
+    "afterNflDraft": {
+     "rank": 89.19,
+     "consensusValue": 1284,
+     "consensusValueRange": [857.7, 1672],
+     "marketPrice": 648.7
+    }
+   },
+   {
+    "slot": 18,
+    "label": "2.06",
+    "janToMar": {
+     "rank": 110.4,
+     "consensusValue": 780.2,
+     "consensusValueRange": [469.7, 1082],
+     "marketPrice": 503.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 114.6,
+     "consensusValue": 708.4,
+     "consensusValueRange": [415.8, 980.3],
+     "marketPrice": 481.4
+    },
+    "afterNflDraft": {
+     "rank": 94.84,
+     "consensusValue": 1125,
+     "consensusValueRange": [738.3, 1491],
+     "marketPrice": 603.4
+    }
+   },
+   {
+    "slot": 19,
+    "label": "2.07",
+    "janToMar": {
+     "rank": 117.0,
+     "consensusValue": 669.2,
+     "consensusValueRange": [395.0, 948.7],
+     "marketPrice": 469.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 121.3,
+     "consensusValue": 604.4,
+     "consensusValueRange": [346.4, 855.7],
+     "marketPrice": 449.1
+    },
+    "afterNflDraft": {
+     "rank": 100.6,
+     "consensusValue": 983.6,
+     "consensusValueRange": [635.5, 1326],
+     "marketPrice": 562.9
+    }
+   },
+   {
+    "slot": 20,
+    "label": "2.08",
+    "janToMar": {
+     "rank": 123.7,
+     "consensusValue": 571.8,
+     "consensusValueRange": [330.5, 832.0],
+     "marketPrice": 438.7
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 128.3,
+     "consensusValue": 513.6,
+     "consensusValueRange": [287.9, 743.5],
+     "marketPrice": 419.7
+    },
+    "afterNflDraft": {
+     "rank": 106.4,
+     "consensusValue": 857.6,
+     "consensusValueRange": [544.4, 1180],
+     "marketPrice": 526.1
+    }
+   },
+   {
+    "slot": 21,
+    "label": "2.09",
+    "janToMar": {
+     "rank": 130.6,
+     "consensusValue": 487.1,
+     "consensusValueRange": [275.3, 726.3],
+     "marketPrice": 410.8
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 135.4,
+     "consensusValue": 435.1,
+     "consensusValueRange": [238.1, 644.5],
+     "marketPrice": 393.0
+    },
+    "afterNflDraft": {
+     "rank": 112.4,
+     "consensusValue": 746.0,
+     "consensusValueRange": [465.3, 1044],
+     "marketPrice": 492.8
+    }
+   },
+   {
+    "slot": 22,
+    "label": "2.10",
+    "janToMar": {
+     "rank": 137.6,
+     "consensusValue": 413.3,
+     "consensusValueRange": [229.3, 632.5],
+     "marketPrice": 385.3
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 142.6,
+     "consensusValue": 366.9,
+     "consensusValueRange": [196.5, 556.0],
+     "marketPrice": 368.6
+    },
+    "afterNflDraft": {
+     "rank": 118.5,
+     "consensusValue": 646.0,
+     "consensusValueRange": [395.9, 924.5],
+     "marketPrice": 462.1
+    }
+   },
+   {
+    "slot": 23,
+    "label": "2.11",
+    "janToMar": {
+     "rank": 144.7,
+     "consensusValue": 349.6,
+     "consensusValueRange": [189.7, 549.6],
+     "marketPrice": 362.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 150.0,
+     "consensusValue": 308.9,
+     "consensusValueRange": [161.0, 479.7],
+     "marketPrice": 346.5
+    },
+    "afterNflDraft": {
+     "rank": 124.7,
+     "consensusValue": 558.9,
+     "consensusValueRange": [335.2, 818.5],
+     "marketPrice": 434.5
+    }
+   },
+   {
+    "slot": 24,
+    "label": "2.12",
+    "janToMar": {
+     "rank": 151.9,
+     "consensusValue": 295.0,
+     "consensusValueRange": [156.5, 476.4],
+     "marketPrice": 340.9
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 157.5,
+     "consensusValue": 259.1,
+     "consensusValueRange": [131.9, 412.0],
+     "marketPrice": 326.2
+    },
+    "afterNflDraft": {
+     "rank": 131.1,
+     "consensusValue": 481.3,
+     "consensusValueRange": [283.2, 721.2],
+     "marketPrice": 408.9
+    }
+   },
+   {
+    "slot": 25,
+    "label": "3.01",
+    "janToMar": {
+     "rank": 159.4,
+     "consensusValue": 247.6,
+     "consensusValueRange": [128.9, 411.0],
+     "marketPrice": 321.3
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 165.2,
+     "consensusValue": 216.5,
+     "consensusValueRange": [107.3, 353.8],
+     "marketPrice": 307.5
+    },
+    "afterNflDraft": {
+     "rank": 137.6,
+     "consensusValue": 413.2,
+     "consensusValueRange": [238.7, 634.0],
+     "marketPrice": 385.3
+    }
+   },
+   {
+    "slot": 26,
+    "label": "3.02",
+    "janToMar": {
+     "rank": 167.0,
+     "consensusValue": 207.5,
+     "consensusValueRange": [105.6, 354.6],
+     "marketPrice": 303.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 173.0,
+     "consensusValue": 180.0,
+     "consensusValueRange": [87.14, 302.4],
+     "marketPrice": 290.1
+    },
+    "afterNflDraft": {
+     "rank": 144.2,
+     "consensusValue": 354.2,
+     "consensusValueRange": [200.2, 557.3],
+     "marketPrice": 363.8
+    }
+   },
+   {
+    "slot": 27,
+    "label": "3.03",
+    "janToMar": {
+     "rank": 174.7,
+     "consensusValue": 173.1,
+     "consensusValueRange": [86.33, 304.5],
+     "marketPrice": 286.7
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 181.0,
+     "consensusValue": 149.5,
+     "consensusValueRange": [70.57, 257.8],
+     "marketPrice": 274.4
+    },
+    "afterNflDraft": {
+     "rank": 150.9,
+     "consensusValue": 302.4,
+     "consensusValueRange": [167.5, 487.7],
+     "marketPrice": 343.9
+    }
+   },
+   {
+    "slot": 28,
+    "label": "3.04",
+    "janToMar": {
+     "rank": 182.5,
+     "consensusValue": 144.1,
+     "consensusValueRange": [70.24, 261.5],
+     "marketPrice": 271.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 189.1,
+     "consensusValue": 123.5,
+     "consensusValueRange": [56.76, 219.4],
+     "marketPrice": 259.7
+    },
+    "afterNflDraft": {
+     "rank": 157.7,
+     "consensusValue": 257.6,
+     "consensusValueRange": [139.6, 426.7],
+     "marketPrice": 325.5
+    }
+   },
+   {
+    "slot": 29,
+    "label": "3.05",
+    "janToMar": {
+     "rank": 190.6,
+     "consensusValue": 119.3,
+     "consensusValueRange": [57.02, 223.0],
+     "marketPrice": 257.2
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 197.5,
+     "consensusValue": 101.6,
+     "consensusValueRange": [45.54, 186.2],
+     "marketPrice": 246.0
+    },
+    "afterNflDraft": {
+     "rank": 164.7,
+     "consensusValue": 218.6,
+     "consensusValueRange": [116.0, 372.5],
+     "marketPrice": 308.5
+    }
+   },
+   {
+    "slot": 30,
+    "label": "3.06",
+    "janToMar": {
+     "rank": 198.7,
+     "consensusValue": 98.63,
+     "consensusValueRange": [46.07, 189.7],
+     "marketPrice": 244.0
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 205.8,
+     "consensusValue": 83.5,
+     "consensusValueRange": [36.45, 157.6],
+     "marketPrice": 233.5
+    },
+    "afterNflDraft": {
+     "rank": 171.8,
+     "consensusValue": 185.1,
+     "consensusValueRange": [96.15, 324.4],
+     "marketPrice": 292.7
+    }
+   },
+   {
+    "slot": 31,
+    "label": "3.07",
+    "janToMar": {
+     "rank": 207.0,
+     "consensusValue": 81.2,
+     "consensusValueRange": [36.97, 161.0],
+     "marketPrice": 231.8
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 214.5,
+     "consensusValue": 68.21,
+     "consensusValueRange": [29.04, 132.9],
+     "marketPrice": 221.7
+    },
+    "afterNflDraft": {
+     "rank": 179.1,
+     "consensusValue": 156.1,
+     "consensusValueRange": [79.35, 281.8],
+     "marketPrice": 277.9
+    }
+   },
+   {
+    "slot": 32,
+    "label": "3.08",
+    "janToMar": {
+     "rank": 215.5,
+     "consensusValue": 66.63,
+     "consensusValueRange": [29.59, 136.3],
+     "marketPrice": 220.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 223.2,
+     "consensusValue": 55.63,
+     "consensusValueRange": [23.03, 111.7],
+     "marketPrice": 210.8
+    },
+    "afterNflDraft": {
+     "rank": 186.5,
+     "consensusValue": 131.4,
+     "consensusValueRange": [65.32, 244.3],
+     "marketPrice": 264.3
+    }
+   },
+   {
+    "slot": 33,
+    "label": "3.09",
+    "janToMar": {
+     "rank": 224.0,
+     "consensusValue": 54.48,
+     "consensusValueRange": [23.63, 114.9],
+     "marketPrice": 209.7
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 232.1,
+     "consensusValue": 45.16,
+     "consensusValueRange": [18.18, 93.71],
+     "marketPrice": 200.6
+    },
+    "afterNflDraft": {
+     "rank": 193.9,
+     "consensusValue": 110.3,
+     "consensusValueRange": [53.65, 211.3],
+     "marketPrice": 251.6
+    }
+   },
+   {
+    "slot": 34,
+    "label": "3.10",
+    "janToMar": {
+     "rank": 232.8,
+     "consensusValue": 44.4,
+     "consensusValueRange": [18.78, 96.83],
+     "marketPrice": 199.8
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 241.1,
+     "consensusValue": 36.55,
+     "consensusValueRange": [14.31, 78.24],
+     "marketPrice": 191.1
+    },
+    "afterNflDraft": {
+     "rank": 201.6,
+     "consensusValue": 92.26,
+     "consensusValueRange": [43.86, 182.3],
+     "marketPrice": 239.7
+    }
+   },
+   {
+    "slot": 35,
+    "label": "3.11",
+    "janToMar": {
+     "rank": 241.7,
+     "consensusValue": 36.05,
+     "consensusValueRange": [14.82, 81.23],
+     "marketPrice": 190.5
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 250.2,
+     "consensusValue": 29.49,
+     "consensusValueRange": [11.22, 65.48],
+     "marketPrice": 182.3
+    },
+    "afterNflDraft": {
+     "rank": 209.3,
+     "consensusValue": 76.91,
+     "consensusValueRange": [35.77, 156.9],
+     "marketPrice": 228.5
+    }
+   },
+   {
+    "slot": 36,
+    "label": "3.12",
+    "janToMar": {
+     "rank": 250.7,
+     "consensusValue": 29.15,
+     "consensusValueRange": [11.65, 67.98],
+     "marketPrice": 181.8
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 259.6,
+     "consensusValue": 23.68,
+     "consensusValueRange": [8.771, 54.54],
+     "marketPrice": 174.0
+    },
+    "afterNflDraft": {
+     "rank": 217.2,
+     "consensusValue": 63.91,
+     "consensusValueRange": [29.04, 134.7],
+     "marketPrice": 218.1
+    }
+   },
+   {
+    "slot": 37,
+    "label": "4.01",
+    "janToMar": {
+     "rank": 259.9,
+     "consensusValue": 23.52,
+     "consensusValueRange": [9.127, 56.76],
+     "marketPrice": 173.7
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 269.1,
+     "consensusValue": 18.96,
+     "consensusValueRange": [6.858, 45.43],
+     "marketPrice": 166.2
+    },
+    "afterNflDraft": {
+     "rank": 225.2,
+     "consensusValue": 52.98,
+     "consensusValueRange": [23.52, 115.2],
+     "marketPrice": 208.3
+    }
+   },
+   {
+    "slot": 38,
+    "label": "4.02",
+    "janToMar": {
+     "rank": 269.3,
+     "consensusValue": 18.89,
+     "consensusValueRange": [7.12, 47.28],
+     "marketPrice": 166.0
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 278.8,
+     "consensusValue": 15.12,
+     "consensusValueRange": [5.337, 37.67],
+     "marketPrice": 158.9
+    },
+    "afterNflDraft": {
+     "rank": 233.4,
+     "consensusValue": 43.8,
+     "consensusValueRange": [18.96, 98.43],
+     "marketPrice": 199.2
+    }
+   },
+   {
+    "slot": 39,
+    "label": "4.03",
+    "janToMar": {
+     "rank": 278.7,
+     "consensusValue": 15.13,
+     "consensusValueRange": [5.528, 39.2],
+     "marketPrice": 158.9
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 288.5,
+     "consensusValue": 12.02,
+     "consensusValueRange": [4.144, 31.15],
+     "marketPrice": 152.0
+    },
+    "afterNflDraft": {
+     "rank": 241.7,
+     "consensusValue": 36.03,
+     "consensusValueRange": [15.25, 83.74],
+     "marketPrice": 190.5
+    }
+   },
+   {
+    "slot": 40,
+    "label": "4.04",
+    "janToMar": {
+     "rank": 288.4,
+     "consensusValue": 12.07,
+     "consensusValueRange": [4.272, 32.5],
+     "marketPrice": 152.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 298.5,
+     "consensusValue": 9.511,
+     "consensusValueRange": [3.202, 25.65],
+     "marketPrice": 145.5
+    },
+    "afterNflDraft": {
+     "rank": 250.1,
+     "consensusValue": 29.6,
+     "consensusValueRange": [12.23, 71.24],
+     "marketPrice": 182.4
+    }
+   },
+   {
+    "slot": 41,
+    "label": "4.05",
+    "janToMar": {
+     "rank": 298.2,
+     "consensusValue": 9.595,
+     "consensusValueRange": [3.294, 26.82],
+     "marketPrice": 145.7
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 308.6,
+     "consensusValue": 7.509,
+     "consensusValueRange": [2.463, 21.12],
+     "marketPrice": 139.4
+    },
+    "afterNflDraft": {
+     "rank": 258.6,
+     "consensusValue": 24.24,
+     "consensusValueRange": [9.769, 60.32],
+     "marketPrice": 174.8
+    }
+   },
+   {
+    "slot": 42,
+    "label": "4.06",
+    "janToMar": {
+     "rank": 308.1,
+     "consensusValue": 7.604,
+     "consensusValueRange": [2.528, 22.13],
+     "marketPrice": 139.8
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 318.9,
+     "consensusValue": 5.897,
+     "consensusValueRange": [1.89, 17.34],
+     "marketPrice": 133.7
+    },
+    "afterNflDraft": {
+     "rank": 267.3,
+     "consensusValue": 19.78,
+     "consensusValueRange": [7.764, 51.08],
+     "marketPrice": 167.6
+    }
+   },
+   {
+    "slot": 43,
+    "label": "4.07",
+    "janToMar": {
+     "rank": 318.2,
+     "consensusValue": 5.999,
+     "consensusValueRange": [1.931, 18.22],
+     "marketPrice": 134.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 329.4,
+     "consensusValue": 4.619,
+     "consensusValueRange": [1.444, 14.18],
+     "marketPrice": 128.3
+    },
+    "afterNflDraft": {
+     "rank": 276.1,
+     "consensusValue": 16.09,
+     "consensusValueRange": [6.157, 43.05],
+     "marketPrice": 160.8
+    }
+   },
+   {
+    "slot": 44,
+    "label": "4.08",
+    "janToMar": {
+     "rank": 328.4,
+     "consensusValue": 4.722,
+     "consensusValueRange": [1.468, 14.96],
+     "marketPrice": 128.7
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 339.9,
+     "consensusValue": 3.605,
+     "consensusValueRange": [1.098, 11.56],
+     "marketPrice": 123.1
+    },
+    "afterNflDraft": {
+     "rank": 285.0,
+     "consensusValue": 13.05,
+     "consensusValueRange": [4.86, 36.19],
+     "marketPrice": 154.4
+    }
+   },
+   {
+    "slot": 45,
+    "label": "4.09",
+    "janToMar": {
+     "rank": 338.8,
+     "consensusValue": 3.699,
+     "consensusValueRange": [1.113, 12.26],
+     "marketPrice": 123.7
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 350.7,
+     "consensusValue": 2.802,
+     "consensusValueRange": [0.8286, 9.409],
+     "marketPrice": 118.3
+    },
+    "afterNflDraft": {
+     "rank": 294.1,
+     "consensusValue": 10.55,
+     "consensusValueRange": [3.818, 30.43],
+     "marketPrice": 148.3
+    }
+   },
+   {
+    "slot": 46,
+    "label": "4.10",
+    "janToMar": {
+     "rank": 349.4,
+     "consensusValue": 2.892,
+     "consensusValueRange": [0.8403, 10.02],
+     "marketPrice": 118.9
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 361.6,
+     "consensusValue": 2.172,
+     "consensusValueRange": [0.6226, 7.638],
+     "marketPrice": 113.7
+    },
+    "afterNflDraft": {
+     "rank": 303.3,
+     "consensusValue": 8.506,
+     "consensusValueRange": [2.992, 25.47],
+     "marketPrice": 142.6
+    }
+   },
+   {
+    "slot": 47,
+    "label": "4.11",
+    "janToMar": {
+     "rank": 360.1,
+     "consensusValue": 2.248,
+     "consensusValueRange": [0.6314, 8.156],
+     "marketPrice": 114.3
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 372.7,
+     "consensusValue": 1.674,
+     "consensusValueRange": [0.4667, 6.171],
+     "marketPrice": 109.4
+    },
+    "afterNflDraft": {
+     "rank": 312.7,
+     "consensusValue": 6.831,
+     "consensusValueRange": [2.34, 21.26],
+     "marketPrice": 137.1
+    }
+   },
+   {
+    "slot": 48,
+    "label": "4.12",
+    "janToMar": {
+     "rank": 371.0,
+     "consensusValue": 1.743,
+     "consensusValueRange": [0.4722, 6.636],
+     "marketPrice": 110.0
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 383.9,
+     "consensusValue": 1.288,
+     "consensusValueRange": [0.3482, 4.987],
+     "marketPrice": 105.3
+    },
+    "afterNflDraft": {
+     "rank": 322.1,
+     "consensusValue": 5.474,
+     "consensusValueRange": [1.821, 17.71],
+     "marketPrice": 132.0
+    }
+   }
+  ],
+  "nextYear": {
+   "1": [
+    {
+     "period": "January, February of the draft year",
+     "monthsToNflDraft": 3.2,
+     "rank": 41.9,
+     "consensusValue": 3888,
+     "consensusValueCi": [3666, 4103],
+     "marketPrice": 1502
+    },
+    {
+     "period": "10 October to end of November",
+     "monthsToNflDraft": 5.5,
+     "rank": 57.6,
+     "consensusValue": 2691,
+     "consensusValueCi": [2473, 2935],
+     "marketPrice": 1068
+    },
+    {
+     "period": "10 August to 9 October",
+     "monthsToNflDraft": 7.5,
+     "rank": 68.9,
+     "consensusValue": 2065,
+     "consensusValueCi": [1854, 2268],
+     "marketPrice": 874.2
+    },
+    {
+     "period": "10 June to 9 August",
+     "monthsToNflDraft": 9.5,
+     "rank": 70.0,
+     "consensusValue": 2013,
+     "consensusValueCi": [1798, 2284],
+     "marketPrice": 858.6
+    },
+    {
+     "period": "10 April to 9 June, a year ahead",
+     "monthsToNflDraft": 11.5,
+     "rank": 61.2,
+     "consensusValue": 2473,
+     "consensusValueCi": [2394, 2592],
+     "marketPrice": 998.8
+    },
+    {
+     "period": "before 10 April, a year ahead",
+     "monthsToNflDraft": 13.3,
+     "rank": 73.3,
+     "consensusValue": 1863,
+     "consensusValueCi": [1740, 2046],
+     "marketPrice": 814.6
+    }
+   ],
+   "2": [
+    {
+     "period": "January, February of the draft year",
+     "monthsToNflDraft": 3.2,
+     "rank": 117.5,
+     "consensusValue": 661.3,
+     "consensusValueCi": [570.6, 766.5],
+     "marketPrice": 466.9
+    },
+    {
+     "period": "10 October to end of November",
+     "monthsToNflDraft": 5.5,
+     "rank": 152.9,
+     "consensusValue": 288.5,
+     "consensusValueCi": [258.4, 333.6],
+     "marketPrice": 338.3
+    },
+    {
+     "period": "10 August to 9 October",
+     "monthsToNflDraft": 7.5,
+     "rank": 167.4,
+     "consensusValue": 205.4,
+     "consensusValueCi": [173.5, 243.2],
+     "marketPrice": 302.4
+    },
+    {
+     "period": "10 June to 9 August",
+     "monthsToNflDraft": 9.5,
+     "rank": 154.5,
+     "consensusValue": 277.9,
+     "consensusValueCi": [232.0, 339.2],
+     "marketPrice": 334.0
+    },
+    {
+     "period": "10 April to 9 June, a year ahead",
+     "monthsToNflDraft": 11.5,
+     "rank": 126.8,
+     "consensusValue": 531.8,
+     "consensusValueCi": [490.0, 591.0],
+     "marketPrice": 425.7
+    },
+    {
+     "period": "before 10 April, a year ahead",
+     "monthsToNflDraft": 13.3,
+     "rank": 156.4,
+     "consensusValue": 265.8,
+     "consensusValueCi": [215.3, 317.6],
+     "marketPrice": 329.0
+    }
+   ],
+   "3": [
+    {
+     "period": "January, February of the draft year",
+     "monthsToNflDraft": 3.2,
+     "rank": 179.3,
+     "consensusValue": 155.4,
+     "consensusValueCi": [128.9, 197.9],
+     "marketPrice": 277.6
+    },
+    {
+     "period": "10 October to end of November",
+     "monthsToNflDraft": 5.5,
+     "rank": 231.7,
+     "consensusValue": 45.54,
+     "consensusValueCi": [37.31, 52.9],
+     "marketPrice": 201.0
+    },
+    {
+     "period": "10 August to 9 October",
+     "monthsToNflDraft": 7.5,
+     "rank": 253.1,
+     "consensusValue": 27.58,
+     "consensusValueCi": [20.77, 35.03],
+     "marketPrice": 179.7
+    },
+    {
+     "period": "10 June to 9 August",
+     "monthsToNflDraft": 9.5,
+     "rank": 234.0,
+     "consensusValue": 43.15,
+     "consensusValueCi": [32.96, 59.9],
+     "marketPrice": 198.5
+    },
+    {
+     "period": "10 April to 9 June, a year ahead",
+     "monthsToNflDraft": 11.5,
+     "rank": 193.2,
+     "consensusValue": 112.2,
+     "consensusValueCi": [97.29, 128.9],
+     "marketPrice": 252.8
+    },
+    {
+     "period": "before 10 April, a year ahead",
+     "monthsToNflDraft": 13.3,
+     "rank": 236.8,
+     "consensusValue": 40.41,
+     "consensusValueCi": [29.45, 53.15],
+     "marketPrice": 195.5
+    }
+   ],
+   "4": [
+    {
+     "period": "January, February of the draft year",
+     "monthsToNflDraft": 3.2,
+     "rank": 228.6,
+     "consensusValue": 48.97,
+     "consensusValueCi": [35.44, 66.87],
+     "marketPrice": 204.5
+    },
+    {
+     "period": "10 October to end of November",
+     "monthsToNflDraft": 5.5,
+     "rank": 294.5,
+     "consensusValue": 10.46,
+     "consensusValueCi": [7.103, 13.59],
+     "marketPrice": 148.1
+    },
+    {
+     "period": "10 August to 9 October",
+     "monthsToNflDraft": 7.5,
+     "rank": 321.5,
+     "consensusValue": 5.554,
+     "consensusValueCi": [3.436, 8.061],
+     "marketPrice": 132.3
+    },
+    {
+     "period": "10 June to 9 August",
+     "monthsToNflDraft": 9.5,
+     "rank": 297.4,
+     "consensusValue": 9.769,
+     "consensusValueCi": [5.917, 14.96],
+     "marketPrice": 146.2
+    },
+    {
+     "period": "10 April to 9 June, a year ahead",
+     "monthsToNflDraft": 11.5,
+     "rank": 246.1,
+     "consensusValue": 32.5,
+     "consensusValueCi": [25.53, 39.56],
+     "marketPrice": 186.2
+    },
+    {
+     "period": "before 10 April, a year ahead",
+     "monthsToNflDraft": 13.3,
+     "rank": 301.0,
+     "consensusValue": 8.978,
+     "consensusValueCi": [5.944, 13.09],
+     "marketPrice": 144.0
+    }
+   ]
+  },
+  "nextYearOverThisYear": {
+   "_note": "Price of next year's round just after the NFL Draft divided by the average known slot of the same round at that time. The app's formula says 0.8, picks.json assumed 0.85.",
+   "1": {
+    "marketPrice": 0.536,
+    "consensusValue": 0.5587,
+    "byClass": {"2019": 0.6651, "2020": 0.5018, "2021": 0.4607}
+   },
+   "2": {
+    "marketPrice": 0.7002,
+    "consensusValue": 0.4634,
+    "byClass": {"2019": 0.823, "2020": 0.6207, "2021": 0.6717}
+   },
+   "3": {
+    "marketPrice": 0.8667,
+    "consensusValue": 0.5701,
+    "byClass": {"2019": 0.9946, "2020": 0.7501, "2021": 0.8727}
+   },
+   "4": {
+    "marketPrice": 1.118,
+    "consensusValue": 1.461,
+    "byClass": {"2019": 1.263, "2020": 0.9525, "2021": 1.163}
+   }
+  },
+  "directCheck": {
+   "1.01": {"n": 4},
+   "1.02-1.03": {"n": 17},
+   "1.04-1.06": {
+    "n": 34,
+    "medianRankOfPlayer": 40.5,
+    "ci": [26.59, 61.76],
+    "q25": 25.75,
+    "q75": 56.75,
+    "modelRank": 34.57
+   },
+   "1.07-1.09": {
+    "n": 38,
+    "medianRankOfPlayer": 54.5,
+    "ci": [45.4, 71.81],
+    "q25": 46.25,
+    "q75": 67.75,
+    "modelRank": 47.63
+   },
+   "1.10-1.12": {
+    "n": 55,
+    "medianRankOfPlayer": 68.0,
+    "ci": [54.87, 87.39],
+    "q25": 53.5,
+    "q75": 86.5,
+    "modelRank": 63.19
+   },
+   "2.01-2.06": {
+    "n": 121,
+    "medianRankOfPlayer": 90.0,
+    "ci": [81.0, 111.4],
+    "q25": 78.0,
+    "q75": 122.0,
+    "modelRank": 86.3
+   },
+   "2.07-2.12": {
+    "n": 120,
+    "medianRankOfPlayer": 135.5,
+    "ci": [115.8, 150.8],
+    "q25": 107.8,
+    "q75": 175.2,
+    "modelRank": 128.0
+   },
+   "round 3": {
+    "n": 186,
+    "medianRankOfPlayer": 180.5,
+    "ci": [162.0, 201.2],
+    "q25": 147.0,
+    "q75": 222.5,
+    "modelRank": 190.9
+   },
+   "round 4": {
+    "n": 146,
+    "medianRankOfPlayer": 243.5,
+    "ci": [227.1, 262.3],
+    "q25": 211.2,
+    "q75": 287.0,
+    "modelRank": 295.4
+   },
+   "next year's round 1": {
+    "n": 170,
+    "medianRankOfPlayer": 72.0,
+    "ci": [59.87, 80.0],
+    "q25": 52.0,
+    "q75": 91.75,
+    "modelRank": 63.16
+   },
+   "next year's round 2": {
+    "n": 348,
+    "medianRankOfPlayer": 145.5,
+    "ci": [131.0, 161.0],
+    "q25": 115.0,
+    "q75": 192.0,
+    "modelRank": 154.1
+   },
+   "next year's round 3": {
+    "n": 302,
+    "medianRankOfPlayer": 212.0,
+    "ci": [189.0, 233.5],
+    "q25": 164.0,
+    "q75": 249.0,
+    "modelRank": 233.5
+   },
+   "next year's round 4": {
+    "n": 143,
+    "medianRankOfPlayer": 231.0,
+    "ci": [204.0, 253.9],
+    "q25": 194.0,
+    "q75": 287.0,
+    "modelRank": 294.5
+   }
+  },
+  "oldTable": {
+   "1.01": {"picksJsonMarketPrice": 7231, "thisFileAfterNflDraft": 6916},
+   "1.03": {"picksJsonMarketPrice": 4897, "thisFileAfterNflDraft": 5912},
+   "1.06": {"picksJsonMarketPrice": 2789, "thisFileAfterNflDraft": 4488},
+   "1.09": {"picksJsonMarketPrice": 1630, "thisFileAfterNflDraft": 3306},
+   "1.12": {"picksJsonMarketPrice": 977, "thisFileAfterNflDraft": 2370},
+   "2.06": {"picksJsonMarketPrice": 379, "thisFileAfterNflDraft": 1125},
+   "2.12": {"picksJsonMarketPrice": 162, "thisFileAfterNflDraft": 481.3},
+   "3.12": {"picksJsonMarketPrice": 40, "thisFileAfterNflDraft": 63.91},
+   "4.12": {"picksJsonMarketPrice": 15, "thisFileAfterNflDraft": 5.474}
+  }
+ },
+ "oneQb": {
+  "knownSlot": [
+   {
+    "slot": 1,
+    "label": "1.01",
+    "janToMar": {
+     "rank": 18.91,
+     "consensusValue": 6663,
+     "consensusValueRange": [5817, 7353],
+     "marketPrice": 2733
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 22.0,
+     "consensusValue": 6197,
+     "consensusValueRange": [5384, 6951],
+     "marketPrice": 2369
+    },
+    "afterNflDraft": {
+     "rank": 16.32,
+     "consensusValue": 7080,
+     "consensusValueRange": [6241, 7833],
+     "marketPrice": 3116
+    }
+   },
+   {
+    "slot": 2,
+    "label": "1.02",
+    "janToMar": {
+     "rank": 21.98,
+     "consensusValue": 6200,
+     "consensusValueRange": [5409, 6790],
+     "marketPrice": 2371
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 25.37,
+     "consensusValue": 5726,
+     "consensusValueRange": [4972, 6374],
+     "marketPrice": 2056
+    },
+    "afterNflDraft": {
+     "rank": 19.15,
+     "consensusValue": 6624,
+     "consensusValueRange": [5831, 7336],
+     "marketPrice": 2701
+    }
+   },
+   {
+    "slot": 3,
+    "label": "1.03",
+    "janToMar": {
+     "rank": 25.41,
+     "consensusValue": 5720,
+     "consensusValueRange": [4972, 6270],
+     "marketPrice": 2053
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 29.14,
+     "consensusValue": 5242,
+     "consensusValueRange": [4527, 5817],
+     "marketPrice": 1781
+    },
+    "afterNflDraft": {
+     "rank": 22.29,
+     "consensusValue": 6155,
+     "consensusValueRange": [5397, 6822],
+     "marketPrice": 2339
+    }
+   },
+   {
+    "slot": 4,
+    "label": "1.04",
+    "janToMar": {
+     "rank": 29.08,
+     "consensusValue": 5250,
+     "consensusValueRange": [4538, 5763],
+     "marketPrice": 1784
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 33.14,
+     "consensusValue": 4773,
+     "consensusValueRange": [4093, 5297],
+     "marketPrice": 1549
+    },
+    "afterNflDraft": {
+     "rank": 25.62,
+     "consensusValue": 5693,
+     "consensusValueRange": [4972, 6314],
+     "marketPrice": 2036
+    }
+   },
+   {
+    "slot": 5,
+    "label": "1.05",
+    "janToMar": {
+     "rank": 32.88,
+     "consensusValue": 4803,
+     "consensusValueRange": [4122, 5334],
+     "marketPrice": 1563
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 37.34,
+     "consensusValue": 4326,
+     "consensusValueRange": [3675, 4789],
+     "marketPrice": 1356
+    },
+    "afterNflDraft": {
+     "rank": 29.12,
+     "consensusValue": 5245,
+     "consensusValueRange": [4538, 5831],
+     "marketPrice": 1782
+    }
+   },
+   {
+    "slot": 6,
+    "label": "1.06",
+    "janToMar": {
+     "rank": 36.84,
+     "consensusValue": 4377,
+     "consensusValueRange": [3727, 4914],
+     "marketPrice": 1377
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 41.67,
+     "consensusValue": 3909,
+     "consensusValueRange": [3284, 4381],
+     "marketPrice": 1196
+    },
+    "afterNflDraft": {
+     "rank": 32.75,
+     "consensusValue": 4817,
+     "consensusValueRange": [4132, 5372],
+     "marketPrice": 1570
+    }
+   },
+   {
+    "slot": 7,
+    "label": "1.07",
+    "janToMar": {
+     "rank": 40.94,
+     "consensusValue": 3976,
+     "consensusValueRange": [3354, 4527],
+     "marketPrice": 1220
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 46.16,
+     "consensusValue": 3518,
+     "consensusValueRange": [2928, 3989],
+     "marketPrice": 1060
+    },
+    "afterNflDraft": {
+     "rank": 36.52,
+     "consensusValue": 4410,
+     "consensusValueRange": [3753, 4914],
+     "marketPrice": 1391
+    }
+   },
+   {
+    "slot": 8,
+    "label": "1.08",
+    "janToMar": {
+     "rank": 45.17,
+     "consensusValue": 3601,
+     "consensusValueRange": [3011, 4151],
+     "marketPrice": 1088
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 50.79,
+     "consensusValue": 3156,
+     "consensusValueRange": [2592, 3624],
+     "marketPrice": 944.9
+    },
+    "afterNflDraft": {
+     "rank": 40.38,
+     "consensusValue": 4029,
+     "consensusValueRange": [3394, 4495],
+     "marketPrice": 1240
+    }
+   },
+   {
+    "slot": 9,
+    "label": "1.09",
+    "janToMar": {
+     "rank": 49.53,
+     "consensusValue": 3251,
+     "consensusValueRange": [2697, 3798],
+     "marketPrice": 974.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 55.62,
+     "consensusValue": 2819,
+     "consensusValueRange": [2289, 3276],
+     "marketPrice": 845.7
+    },
+    "afterNflDraft": {
+     "rank": 44.38,
+     "consensusValue": 3668,
+     "consensusValueRange": [3054, 4112],
+     "marketPrice": 1111
+    }
+   },
+   {
+    "slot": 10,
+    "label": "1.10",
+    "janToMar": {
+     "rank": 53.96,
+     "consensusValue": 2930,
+     "consensusValueRange": [2405, 3466],
+     "marketPrice": 877.8
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 60.49,
+     "consensusValue": 2515,
+     "consensusValueRange": [2017, 2955],
+     "marketPrice": 762.1
+    },
+    "afterNflDraft": {
+     "rank": 48.44,
+     "consensusValue": 3335,
+     "consensusValueRange": [2748, 3771],
+     "marketPrice": 1001
+    }
+   },
+   {
+    "slot": 11,
+    "label": "1.11",
+    "janToMar": {
+     "rank": 58.56,
+     "consensusValue": 2631,
+     "consensusValueRange": [2144, 3148],
+     "marketPrice": 793.5
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 65.52,
+     "consensusValue": 2235,
+     "consensusValueRange": [1773, 2660],
+     "marketPrice": 689.2
+    },
+    "afterNflDraft": {
+     "rank": 52.6,
+     "consensusValue": 3025,
+     "consensusValueRange": [2462, 3450],
+     "marketPrice": 905.6
+    }
+   },
+   {
+    "slot": 12,
+    "label": "1.12",
+    "janToMar": {
+     "rank": 63.25,
+     "consensusValue": 2357,
+     "consensusValueRange": [1902, 2860],
+     "marketPrice": 720.5
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 70.71,
+     "consensusValue": 1979,
+     "consensusValueRange": [1555, 2388],
+     "marketPrice": 625.4
+    },
+    "afterNflDraft": {
+     "rank": 56.9,
+     "consensusValue": 2736,
+     "consensusValueRange": [2205, 3141],
+     "marketPrice": 822.3
+    }
+   },
+   {
+    "slot": 13,
+    "label": "2.01",
+    "janToMar": {
+     "rank": 68.05,
+     "consensusValue": 2107,
+     "consensusValueRange": [1684, 2586],
+     "marketPrice": 656.8
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 75.97,
+     "consensusValue": 1750,
+     "consensusValueRange": [1361, 2144],
+     "marketPrice": 570.2
+    },
+    "afterNflDraft": {
+     "rank": 61.33,
+     "consensusValue": 2466,
+     "consensusValueRange": [1971, 2860],
+     "marketPrice": 749.1
+    }
+   },
+   {
+    "slot": 14,
+    "label": "2.02",
+    "janToMar": {
+     "rank": 72.94,
+     "consensusValue": 1878,
+     "consensusValueRange": [1488, 2333],
+     "marketPrice": 601.0
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 81.37,
+     "consensusValue": 1542,
+     "consensusValueRange": [1185, 1916],
+     "marketPrice": 521.6
+    },
+    "afterNflDraft": {
+     "rank": 65.82,
+     "consensusValue": 2219,
+     "consensusValueRange": [1753, 2592],
+     "marketPrice": 685.2
+    }
+   },
+   {
+    "slot": 15,
+    "label": "2.03",
+    "janToMar": {
+     "rank": 78.01,
+     "consensusValue": 1668,
+     "consensusValueRange": [1308, 2099],
+     "marketPrice": 551.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 86.86,
+     "consensusValue": 1356,
+     "consensusValueRange": [1027, 1708],
+     "marketPrice": 478.8
+    },
+    "afterNflDraft": {
+     "rank": 70.41,
+     "consensusValue": 1993,
+     "consensusValueRange": [1559, 2355],
+     "marketPrice": 628.8
+    }
+   },
+   {
+    "slot": 16,
+    "label": "2.04",
+    "janToMar": {
+     "rank": 83.1,
+     "consensusValue": 1481,
+     "consensusValueRange": [1150, 1885],
+     "marketPrice": 507.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 92.52,
+     "consensusValue": 1187,
+     "consensusValueRange": [888.4, 1519],
+     "marketPrice": 440.5
+    },
+    "afterNflDraft": {
+     "rank": 75.11,
+     "consensusValue": 1785,
+     "consensusValueRange": [1383, 2134],
+     "marketPrice": 578.7
+    }
+   },
+   {
+    "slot": 17,
+    "label": "2.05",
+    "janToMar": {
+     "rank": 88.36,
+     "consensusValue": 1309,
+     "consensusValueRange": [1004, 1688],
+     "marketPrice": 468.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 98.28,
+     "consensusValue": 1037,
+     "consensusValueRange": [764.7, 1348],
+     "marketPrice": 406.5
+    },
+    "afterNflDraft": {
+     "rank": 79.91,
+     "consensusValue": 1596,
+     "consensusValueRange": [1225, 1934],
+     "marketPrice": 534.1
+    }
+   },
+   {
+    "slot": 18,
+    "label": "2.06",
+    "janToMar": {
+     "rank": 93.72,
+     "consensusValue": 1154,
+     "consensusValueRange": [874.0, 1505],
+     "marketPrice": 433.0
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 104.2,
+     "consensusValue": 903.7,
+     "consensusValueRange": [656.7, 1196],
+     "marketPrice": 376.0
+    },
+    "afterNflDraft": {
+     "rank": 84.83,
+     "consensusValue": 1422,
+     "consensusValueRange": [1079, 1745],
+     "marketPrice": 493.9
+    }
+   },
+   {
+    "slot": 19,
+    "label": "2.07",
+    "janToMar": {
+     "rank": 99.21,
+     "consensusValue": 1015,
+     "consensusValueRange": [759.3, 1342],
+     "marketPrice": 401.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 110.2,
+     "consensusValue": 785.3,
+     "consensusValueRange": [561.3, 1057],
+     "marketPrice": 348.7
+    },
+    "afterNflDraft": {
+     "rank": 89.86,
+     "consensusValue": 1264,
+     "consensusValueRange": [950.9, 1574],
+     "marketPrice": 457.8
+    }
+   },
+   {
+    "slot": 20,
+    "label": "2.08",
+    "janToMar": {
+     "rank": 104.8,
+     "consensusValue": 891.1,
+     "consensusValueRange": [658.2, 1191],
+     "marketPrice": 373.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 116.3,
+     "consensusValue": 679.8,
+     "consensusValueRange": [478.6, 931.0],
+     "marketPrice": 323.9
+    },
+    "afterNflDraft": {
+     "rank": 94.95,
+     "consensusValue": 1122,
+     "consensusValueRange": [834.0, 1416],
+     "marketPrice": 425.6
+    }
+   },
+   {
+    "slot": 21,
+    "label": "2.09",
+    "janToMar": {
+     "rank": 110.5,
+     "consensusValue": 779.8,
+     "consensusValueRange": [567.9, 1059],
+     "marketPrice": 347.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 122.5,
+     "consensusValue": 587.5,
+     "consensusValueRange": [407.2, 818.5],
+     "marketPrice": 301.7
+    },
+    "afterNflDraft": {
+     "rank": 100.2,
+     "consensusValue": 992.3,
+     "consensusValueRange": [728.0, 1271],
+     "marketPrice": 396.2
+    }
+   },
+   {
+    "slot": 22,
+    "label": "2.10",
+    "janToMar": {
+     "rank": 116.3,
+     "consensusValue": 680.9,
+     "consensusValueRange": [488.8, 942.0],
+     "marketPrice": 324.2
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 128.9,
+     "consensusValue": 505.8,
+     "consensusValueRange": [345.6, 717.8],
+     "marketPrice": 281.5
+    },
+    "afterNflDraft": {
+     "rank": 105.5,
+     "consensusValue": 875.9,
+     "consensusValueRange": [634.0, 1139],
+     "marketPrice": 369.6
+    }
+   },
+   {
+    "slot": 23,
+    "label": "2.11",
+    "janToMar": {
+     "rank": 122.2,
+     "consensusValue": 592.1,
+     "consensusValueRange": [419.8, 837.9],
+     "marketPrice": 302.9
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 135.5,
+     "consensusValue": 434.1,
+     "consensusValueRange": [292.6, 628.1],
+     "marketPrice": 263.0
+    },
+    "afterNflDraft": {
+     "rank": 110.9,
+     "consensusValue": 771.9,
+     "consensusValueRange": [549.6, 1020],
+     "marketPrice": 345.6
+    }
+   },
+   {
+    "slot": 24,
+    "label": "2.12",
+    "janToMar": {
+     "rank": 128.2,
+     "consensusValue": 514.6,
+     "consensusValueRange": [359.6, 741.8],
+     "marketPrice": 283.7
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 142.1,
+     "consensusValue": 372.0,
+     "consensusValueRange": [247.2, 547.0],
+     "marketPrice": 246.3
+    },
+    "afterNflDraft": {
+     "rank": 116.4,
+     "consensusValue": 678.2,
+     "consensusValueRange": [475.3, 909.5],
+     "marketPrice": 323.5
+    }
+   },
+   {
+    "slot": 25,
+    "label": "3.01",
+    "janToMar": {
+     "rank": 134.4,
+     "consensusValue": 445.4,
+     "consensusValueRange": [307.4, 656.7],
+     "marketPrice": 266.0
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 148.8,
+     "consensusValue": 317.5,
+     "consensusValueRange": [208.3, 476.4],
+     "marketPrice": 231.0
+    },
+    "afterNflDraft": {
+     "rank": 122.1,
+     "consensusValue": 594.4,
+     "consensusValueRange": [410.0, 810.8],
+     "marketPrice": 303.4
+    }
+   },
+   {
+    "slot": 26,
+    "label": "3.02",
+    "janToMar": {
+     "rank": 140.6,
+     "consensusValue": 385.0,
+     "consensusValueRange": [261.5, 578.6],
+     "marketPrice": 249.9
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 155.7,
+     "consensusValue": 270.2,
+     "consensusValueRange": [174.8, 413.9],
+     "marketPrice": 216.9
+    },
+    "afterNflDraft": {
+     "rank": 127.8,
+     "consensusValue": 519.8,
+     "consensusValueRange": [352.9, 721.2],
+     "marketPrice": 285.0
+    }
+   },
+   {
+    "slot": 27,
+    "label": "3.03",
+    "janToMar": {
+     "rank": 147.0,
+     "consensusValue": 331.4,
+     "consensusValueRange": [221.9, 509.9],
+     "marketPrice": 235.0
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 162.7,
+     "consensusValue": 229.4,
+     "consensusValueRange": [146.3, 357.9],
+     "marketPrice": 204.1
+    },
+    "afterNflDraft": {
+     "rank": 133.6,
+     "consensusValue": 453.2,
+     "consensusValueRange": [303.8, 641.5],
+     "marketPrice": 268.0
+    }
+   },
+   {
+    "slot": 28,
+    "label": "3.04",
+    "janToMar": {
+     "rank": 153.5,
+     "consensusValue": 284.5,
+     "consensusValueRange": [188.8, 448.2],
+     "marketPrice": 221.3
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 169.8,
+     "consensusValue": 194.1,
+     "consensusValueRange": [122.1, 309.5],
+     "marketPrice": 192.2
+    },
+    "afterNflDraft": {
+     "rank": 139.6,
+     "consensusValue": 394.4,
+     "consensusValueRange": [260.3, 570.6],
+     "marketPrice": 252.5
+    }
+   },
+   {
+    "slot": 29,
+    "label": "3.05",
+    "janToMar": {
+     "rank": 160.0,
+     "consensusValue": 244.1,
+     "consensusValueRange": [160.2, 392.2],
+     "marketPrice": 208.8
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 177.1,
+     "consensusValue": 163.8,
+     "consensusValueRange": [101.5, 266.4],
+     "marketPrice": 181.3
+    },
+    "afterNflDraft": {
+     "rank": 145.6,
+     "consensusValue": 342.5,
+     "consensusValueRange": [222.5, 505.1],
+     "marketPrice": 238.1
+    }
+   },
+   {
+    "slot": 30,
+    "label": "3.06",
+    "janToMar": {
+     "rank": 166.8,
+     "consensusValue": 208.6,
+     "consensusValueRange": [135.7, 343.2],
+     "marketPrice": 197.2
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 184.5,
+     "consensusValue": 137.7,
+     "consensusValueRange": [84.33, 228.8],
+     "marketPrice": 171.1
+    },
+    "afterNflDraft": {
+     "rank": 151.7,
+     "consensusValue": 296.7,
+     "consensusValueRange": [189.7, 447.2],
+     "marketPrice": 224.9
+    }
+   },
+   {
+    "slot": 31,
+    "label": "3.07",
+    "janToMar": {
+     "rank": 173.6,
+     "consensusValue": 177.8,
+     "consensusValueRange": [114.4, 299.6],
+     "marketPrice": 186.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 191.9,
+     "consensusValue": 115.7,
+     "consensusValueRange": [69.59, 196.5],
+     "marketPrice": 161.9
+    },
+    "afterNflDraft": {
+     "rank": 158.0,
+     "consensusValue": 256.1,
+     "consensusValueRange": [161.4, 395.0],
+     "marketPrice": 212.6
+    }
+   },
+   {
+    "slot": 32,
+    "label": "3.08",
+    "janToMar": {
+     "rank": 180.5,
+     "consensusValue": 151.0,
+     "consensusValueRange": [96.38, 261.5],
+     "marketPrice": 176.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 199.6,
+     "consensusValue": 96.68,
+     "consensusValueRange": [56.76, 168.7],
+     "marketPrice": 153.2
+    },
+    "afterNflDraft": {
+     "rank": 164.4,
+     "consensusValue": 220.6,
+     "consensusValueRange": [136.6, 348.0],
+     "marketPrice": 201.2
+    }
+   },
+   {
+    "slot": 33,
+    "label": "3.09",
+    "janToMar": {
+     "rank": 187.6,
+     "consensusValue": 128.0,
+     "consensusValueRange": [80.85, 227.2],
+     "marketPrice": 167.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 207.3,
+     "consensusValue": 80.67,
+     "consensusValueRange": [46.18, 144.5],
+     "marketPrice": 145.2
+    },
+    "afterNflDraft": {
+     "rank": 170.8,
+     "consensusValue": 189.8,
+     "consensusValueRange": [115.7, 305.9],
+     "marketPrice": 190.7
+    }
+   },
+   {
+    "slot": 34,
+    "label": "3.10",
+    "janToMar": {
+     "rank": 194.7,
+     "consensusValue": 108.3,
+     "consensusValueRange": [67.82, 196.9],
+     "marketPrice": 158.6
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 215.1,
+     "consensusValue": 67.12,
+     "consensusValueRange": [37.4, 123.8],
+     "marketPrice": 137.7
+    },
+    "afterNflDraft": {
+     "rank": 177.4,
+     "consensusValue": 162.6,
+     "consensusValueRange": [97.06, 268.3],
+     "marketPrice": 180.8
+    }
+   },
+   {
+    "slot": 35,
+    "label": "3.11",
+    "janToMar": {
+     "rank": 202.0,
+     "consensusValue": 91.26,
+     "consensusValueRange": [56.36, 170.7],
+     "marketPrice": 150.5
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 223.2,
+     "consensusValue": 55.57,
+     "consensusValueRange": [30.36, 105.6],
+     "marketPrice": 130.7
+    },
+    "afterNflDraft": {
+     "rank": 184.1,
+     "consensusValue": 139.1,
+     "consensusValueRange": [81.04, 235.3],
+     "marketPrice": 171.7
+    }
+   },
+   {
+    "slot": 36,
+    "label": "3.12",
+    "janToMar": {
+     "rank": 209.4,
+     "consensusValue": 76.75,
+     "consensusValueRange": [46.4, 148.0],
+     "marketPrice": 143.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 231.3,
+     "consensusValue": 45.98,
+     "consensusValueRange": [24.53, 90.05],
+     "marketPrice": 124.2
+    },
+    "afterNflDraft": {
+     "rank": 190.8,
+     "consensusValue": 118.7,
+     "consensusValueRange": [67.66, 205.9],
+     "marketPrice": 163.2
+    }
+   },
+   {
+    "slot": 37,
+    "label": "4.01",
+    "janToMar": {
+     "rank": 216.9,
+     "consensusValue": 64.35,
+     "consensusValueRange": [38.11, 128.3],
+     "marketPrice": 136.1
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 239.6,
+     "consensusValue": 37.87,
+     "consensusValueRange": [19.77, 76.43],
+     "marketPrice": 118.2
+    },
+    "afterNflDraft": {
+     "rank": 197.7,
+     "consensusValue": 101.0,
+     "consensusValueRange": [56.49, 179.7],
+     "marketPrice": 155.2
+    }
+   },
+   {
+    "slot": 38,
+    "label": "4.02",
+    "janToMar": {
+     "rank": 224.5,
+     "consensusValue": 53.87,
+     "consensusValueRange": [31.01, 110.9],
+     "marketPrice": 129.6
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 248.0,
+     "consensusValue": 31.11,
+     "consensusValueRange": [15.9, 64.87],
+     "marketPrice": 112.5
+    },
+    "afterNflDraft": {
+     "rank": 204.7,
+     "consensusValue": 85.75,
+     "consensusValueRange": [46.95, 156.5],
+     "marketPrice": 147.8
+    }
+   },
+   {
+    "slot": 39,
+    "label": "4.03",
+    "janToMar": {
+     "rank": 232.3,
+     "consensusValue": 44.93,
+     "consensusValueRange": [25.11, 95.7],
+     "marketPrice": 123.5
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 256.4,
+     "consensusValue": 25.5,
+     "consensusValueRange": [12.73, 54.92],
+     "marketPrice": 107.2
+    },
+    "afterNflDraft": {
+     "rank": 211.7,
+     "consensusValue": 72.69,
+     "consensusValueRange": [39.01, 136.6],
+     "marketPrice": 140.9
+    }
+   },
+   {
+    "slot": 40,
+    "label": "4.04",
+    "janToMar": {
+     "rank": 240.2,
+     "consensusValue": 37.35,
+     "consensusValueRange": [20.24, 82.38],
+     "marketPrice": 117.8
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 265.1,
+     "consensusValue": 20.82,
+     "consensusValueRange": [10.17, 46.29],
+     "marketPrice": 102.2
+    },
+    "afterNflDraft": {
+     "rank": 219.0,
+     "consensusValue": 61.38,
+     "consensusValueRange": [32.19, 118.7],
+     "marketPrice": 134.3
+    }
+   },
+   {
+    "slot": 41,
+    "label": "4.05",
+    "janToMar": {
+     "rank": 248.1,
+     "consensusValue": 30.97,
+     "consensusValueRange": [16.28, 70.74],
+     "marketPrice": 112.4
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 273.9,
+     "consensusValue": 16.95,
+     "consensusValueRange": [8.08, 39.01],
+     "marketPrice": 97.57
+    },
+    "afterNflDraft": {
+     "rank": 226.2,
+     "consensusValue": 51.74,
+     "consensusValueRange": [26.44, 103.2],
+     "marketPrice": 128.2
+    }
+   },
+   {
+    "slot": 42,
+    "label": "4.06",
+    "janToMar": {
+     "rank": 256.2,
+     "consensusValue": 25.63,
+     "consensusValueRange": [13.0, 60.75],
+     "marketPrice": 107.3
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 282.8,
+     "consensusValue": 13.77,
+     "consensusValueRange": [6.377, 32.8],
+     "marketPrice": 93.2
+    },
+    "afterNflDraft": {
+     "rank": 233.7,
+     "consensusValue": 43.48,
+     "consensusValueRange": [21.67, 89.42],
+     "marketPrice": 122.4
+    }
+   },
+   {
+    "slot": 43,
+    "label": "4.07",
+    "janToMar": {
+     "rank": 264.5,
+     "consensusValue": 21.14,
+     "consensusValueRange": [10.38, 51.92],
+     "marketPrice": 102.6
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 291.8,
+     "consensusValue": 11.14,
+     "consensusValueRange": [5.022, 27.52],
+     "marketPrice": 89.09
+    },
+    "afterNflDraft": {
+     "rank": 241.2,
+     "consensusValue": 36.43,
+     "consensusValueRange": [17.67, 77.51],
+     "marketPrice": 117.0
+    }
+   },
+   {
+    "slot": 44,
+    "label": "4.08",
+    "janToMar": {
+     "rank": 272.8,
+     "consensusValue": 17.4,
+     "consensusValueRange": [8.233, 44.38],
+     "marketPrice": 98.14
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 300.9,
+     "consensusValue": 8.993,
+     "consensusValueRange": [3.926, 23.08],
+     "marketPrice": 85.21
+    },
+    "afterNflDraft": {
+     "rank": 248.8,
+     "consensusValue": 30.5,
+     "consensusValueRange": [14.38, 66.87],
+     "marketPrice": 112.0
+    }
+   },
+   {
+    "slot": 45,
+    "label": "4.09",
+    "janToMar": {
+     "rank": 281.2,
+     "consensusValue": 14.27,
+     "consensusValueRange": [6.559, 37.84],
+     "marketPrice": 93.94
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 310.2,
+     "consensusValue": 7.235,
+     "consensusValueRange": [3.07, 19.32],
+     "marketPrice": 81.56
+    },
+    "afterNflDraft": {
+     "rank": 256.6,
+     "consensusValue": 25.41,
+     "consensusValueRange": [11.67, 57.69],
+     "marketPrice": 107.1
+    }
+   },
+   {
+    "slot": 46,
+    "label": "4.10",
+    "janToMar": {
+     "rank": 289.8,
+     "consensusValue": 11.68,
+     "consensusValueRange": [5.213, 32.12],
+     "marketPrice": 89.98
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 319.6,
+     "consensusValue": 5.803,
+     "consensusValueRange": [2.384, 16.13],
+     "marketPrice": 78.12
+    },
+    "afterNflDraft": {
+     "rank": 264.4,
+     "consensusValue": 21.14,
+     "consensusValueRange": [9.431, 49.66],
+     "marketPrice": 102.6
+    }
+   },
+   {
+    "slot": 47,
+    "label": "4.11",
+    "janToMar": {
+     "rank": 298.5,
+     "consensusValue": 9.522,
+     "consensusValueRange": [4.125, 27.2],
+     "marketPrice": 86.22
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 329.2,
+     "consensusValue": 4.64,
+     "consensusValueRange": [1.847, 13.43],
+     "marketPrice": 74.87
+    },
+    "afterNflDraft": {
+     "rank": 272.4,
+     "consensusValue": 17.55,
+     "consensusValueRange": [7.602, 42.75],
+     "marketPrice": 98.34
+    }
+   },
+   {
+    "slot": 48,
+    "label": "4.12",
+    "janToMar": {
+     "rank": 307.3,
+     "consensusValue": 7.751,
+     "consensusValueRange": [3.263, 22.92],
+     "marketPrice": 82.69
+    },
+    "last4WeeksBeforeNflDraft": {
+     "rank": 338.8,
+     "consensusValue": 3.701,
+     "consensusValueRange": [1.427, 11.19],
+     "marketPrice": 71.8
+    },
+    "afterNflDraft": {
+     "rank": 280.4,
+     "consensusValue": 14.53,
+     "consensusValueRange": [6.114, 36.62],
+     "marketPrice": 94.31
+    }
+   }
+  ],
+  "nextYear": {
+   "1": [
+    {
+     "period": "January, February of the draft year",
+     "monthsToNflDraft": 3.2,
+     "rank": 33.9,
+     "consensusValue": 4689,
+     "consensusValueCi": [4402, 4902],
+     "marketPrice": 1511
+    },
+    {
+     "period": "10 October to end of November",
+     "monthsToNflDraft": 5.5,
+     "rank": 45.7,
+     "consensusValue": 3556,
+     "consensusValueCi": [3261, 3798],
+     "marketPrice": 1073
+    },
+    {
+     "period": "10 August to 9 October",
+     "monthsToNflDraft": 7.5,
+     "rank": 53.9,
+     "consensusValue": 2935,
+     "consensusValueCi": [2635, 3186],
+     "marketPrice": 879.0
+    },
+    {
+     "period": "10 June to 9 August",
+     "monthsToNflDraft": 9.5,
+     "rank": 54.7,
+     "consensusValue": 2880,
+     "consensusValueCi": [2592, 3201],
+     "marketPrice": 863.3
+    },
+    {
+     "period": "10 April to 9 June, a year ahead",
+     "monthsToNflDraft": 11.5,
+     "rank": 48.3,
+     "consensusValue": 3346,
+     "consensusValueCi": [3171, 3515],
+     "marketPrice": 1004
+    },
+    {
+     "period": "before 10 April, a year ahead",
+     "monthsToNflDraft": 13.3,
+     "rank": 57.1,
+     "consensusValue": 2723,
+     "consensusValueCi": [2562, 2955],
+     "marketPrice": 818.7
+    }
+   ],
+   "2": [
+    {
+     "period": "January, February of the draft year",
+     "monthsToNflDraft": 3.2,
+     "rank": 101.5,
+     "consensusValue": 962.1,
+     "consensusValueCi": [835.9, 1089],
+     "marketPrice": 389.3
+    },
+    {
+     "period": "10 October to end of November",
+     "monthsToNflDraft": 5.5,
+     "rank": 128.8,
+     "consensusValue": 507.5,
+     "consensusValueCi": [428.7, 575.9],
+     "marketPrice": 281.9
+    },
+    {
+     "period": "10 August to 9 October",
+     "monthsToNflDraft": 7.5,
+     "rank": 139.8,
+     "consensusValue": 392.2,
+     "consensusValueCi": [314.7, 468.6],
+     "marketPrice": 251.8
+    },
+    {
+     "period": "10 June to 9 August",
+     "monthsToNflDraft": 9.5,
+     "rank": 130.0,
+     "consensusValue": 493.4,
+     "consensusValueCi": [406.2, 595.1],
+     "marketPrice": 278.3
+    },
+    {
+     "period": "10 April to 9 June, a year ahead",
+     "monthsToNflDraft": 11.5,
+     "rank": 108.8,
+     "consensusValue": 810.8,
+     "consensusValueCi": [728.0, 894.7],
+     "marketPrice": 354.6
+    },
+    {
+     "period": "before 10 April, a year ahead",
+     "monthsToNflDraft": 13.3,
+     "rank": 131.5,
+     "consensusValue": 476.4,
+     "consensusValueCi": [392.2, 570.6],
+     "marketPrice": 274.0
+    }
+   ],
+   "3": [
+    {
+     "period": "January, February of the draft year",
+     "monthsToNflDraft": 3.2,
+     "rank": 159.3,
+     "consensusValue": 248.4,
+     "consensusValueCi": [199.7, 305.2],
+     "marketPrice": 210.1
+    },
+    {
+     "period": "10 October to end of November",
+     "monthsToNflDraft": 5.5,
+     "rank": 200.4,
+     "consensusValue": 94.81,
+     "consensusValueCi": [74.13, 113.6],
+     "marketPrice": 152.3
+    },
+    {
+     "period": "10 August to 9 October",
+     "monthsToNflDraft": 7.5,
+     "rank": 217.0,
+     "consensusValue": 64.26,
+     "consensusValueCi": [47.5, 85.12],
+     "marketPrice": 136.0
+    },
+    {
+     "period": "10 June to 9 August",
+     "monthsToNflDraft": 9.5,
+     "rank": 202.2,
+     "consensusValue": 90.89,
+     "consensusValueCi": [69.1, 111.2],
+     "marketPrice": 150.4
+    },
+    {
+     "period": "10 April to 9 June, a year ahead",
+     "monthsToNflDraft": 11.5,
+     "rank": 170.3,
+     "consensusValue": 191.9,
+     "consensusValueCi": [162.9, 231.5],
+     "marketPrice": 191.4
+    },
+    {
+     "period": "before 10 April, a year ahead",
+     "monthsToNflDraft": 13.3,
+     "rank": 204.4,
+     "consensusValue": 86.33,
+     "consensusValueCi": [63.07, 117.9],
+     "marketPrice": 148.1
+    }
+   ],
+   "4": [
+    {
+     "period": "January, February of the draft year",
+     "monthsToNflDraft": 3.2,
+     "rank": 193.6,
+     "consensusValue": 111.2,
+     "consensusValueCi": [80.85, 164.0],
+     "marketPrice": 159.9
+    },
+    {
+     "period": "10 October to end of November",
+     "monthsToNflDraft": 5.5,
+     "rank": 243.1,
+     "consensusValue": 34.86,
+     "consensusValueCi": [24.13, 51.68],
+     "marketPrice": 115.7
+    },
+    {
+     "period": "10 August to 9 October",
+     "monthsToNflDraft": 7.5,
+     "rank": 263.0,
+     "consensusValue": 21.87,
+     "consensusValueCi": [14.62, 33.9],
+     "marketPrice": 103.4
+    },
+    {
+     "period": "10 June to 9 August",
+     "monthsToNflDraft": 9.5,
+     "rank": 245.2,
+     "consensusValue": 33.19,
+     "consensusValueCi": [22.03, 48.17],
+     "marketPrice": 114.3
+    },
+    {
+     "period": "10 April to 9 June, a year ahead",
+     "monthsToNflDraft": 11.5,
+     "rank": 206.9,
+     "consensusValue": 81.42,
+     "consensusValueCi": [58.92, 117.3],
+     "marketPrice": 145.5
+    },
+    {
+     "period": "before 10 April, a year ahead",
+     "monthsToNflDraft": 13.3,
+     "rank": 247.9,
+     "consensusValue": 31.15,
+     "consensusValueCi": [20.1, 49.08],
+     "marketPrice": 112.5
+    }
+   ]
+  },
+  "nextYearOverThisYear": {
+   "_note": "Price of next year's round just after the NFL Draft divided by the average known slot of the same round at that time. The app's formula says 0.8, picks.json assumed 0.85.",
+   "1": {
+    "marketPrice": 0.6021,
+    "consensusValue": 0.7067,
+    "byClass": {"2019": 0.6887, "2020": 0.5685, "2021": 0.5572}
+   },
+   "2": {
+    "marketPrice": 0.7106,
+    "consensusValue": 0.5662,
+    "byClass": {"2019": 0.7872, "2020": 0.6498, "2021": 0.7015}
+   },
+   "3": {
+    "marketPrice": 0.8534,
+    "consensusValue": 0.6245,
+    "byClass": {"2019": 0.9319, "2020": 0.7693, "2021": 0.8668}
+   },
+   "4": {
+    "marketPrice": 1.196,
+    "consensusValue": 1.74,
+    "byClass": {"2019": 1.294, "2020": 1.068, "2021": 1.238}
+   }
+  },
+  "directCheck": {
+   "1.01": {"n": 4},
+   "1.02-1.03": {"n": 8},
+   "1.04-1.06": {"n": 11},
+   "1.07-1.09": {"n": 13},
+   "1.10-1.12": {
+    "n": 36,
+    "medianRankOfPlayer": 63.5,
+    "ci": [49.45, 78.1],
+    "q25": 49.75,
+    "q75": 72.25,
+    "modelRank": 56.9
+   },
+   "2.01-2.06": {
+    "n": 43,
+    "medianRankOfPlayer": 97.0,
+    "ci": [80.96, 111.1],
+    "q25": 81.5,
+    "q75": 109.5,
+    "modelRank": 81.36
+   },
+   "2.07-2.12": {
+    "n": 54,
+    "medianRankOfPlayer": 124.5,
+    "ci": [114.0, 144.0],
+    "q25": 104.5,
+    "q75": 143.2,
+    "modelRank": 114.3
+   },
+   "round 3": {
+    "n": 85,
+    "medianRankOfPlayer": 164.0,
+    "ci": [146.0, 203.0],
+    "q25": 138.0,
+    "q75": 216.0,
+    "modelRank": 161.7
+   },
+   "round 4": {
+    "n": 77,
+    "medianRankOfPlayer": 230.0,
+    "ci": [202.4, 261.8],
+    "q25": 190.0,
+    "q75": 278.0,
+    "modelRank": 254.0
+   },
+   "next year's round 1": {
+    "n": 53,
+    "medianRankOfPlayer": 61.0,
+    "ci": [46.71, 75.17],
+    "q25": 46.0,
+    "q75": 76.0,
+    "modelRank": 49.47
+   },
+   "next year's round 2": {
+    "n": 140,
+    "medianRankOfPlayer": 132.0,
+    "ci": [117.0, 149.6],
+    "q25": 102.8,
+    "q75": 174.8,
+    "modelRank": 129.7
+   },
+   "next year's round 3": {
+    "n": 126,
+    "medianRankOfPlayer": 205.5,
+    "ci": [179.5, 219.6],
+    "q25": 162.5,
+    "q75": 248.8,
+    "modelRank": 200.4
+   },
+   "next year's round 4": {
+    "n": 67,
+    "medianRankOfPlayer": 222.0,
+    "ci": [190.9, 247.8],
+    "q25": 189.5,
+    "q75": 266.0,
+    "modelRank": 243.1
+   }
+  },
+  "oldTable": {
+   "1.01": {"picksJsonMarketPrice": 6175, "thisFileAfterNflDraft": 7080},
+   "1.03": {"picksJsonMarketPrice": 4424, "thisFileAfterNflDraft": 6155},
+   "1.06": {"picksJsonMarketPrice": 2432, "thisFileAfterNflDraft": 4817},
+   "1.09": {"picksJsonMarketPrice": 1376, "thisFileAfterNflDraft": 3668},
+   "1.12": {"picksJsonMarketPrice": 802, "thisFileAfterNflDraft": 2736},
+   "2.06": {"picksJsonMarketPrice": 296, "thisFileAfterNflDraft": 1422},
+   "2.12": {"picksJsonMarketPrice": 122, "thisFileAfterNflDraft": 678.2},
+   "3.12": {"picksJsonMarketPrice": 28, "thisFileAfterNflDraft": 118.7},
+   "4.12": {"picksJsonMarketPrice": 10, "thisFileAfterNflDraft": 14.53}
+  }
+ },
+ "originalOwner": {
+  "_note": "Price of a first-round pick of the next draft when its original owner is the best team instead of the worst",
+  "seasonFinished": {
+   "factor": 0.5655,
+   "ci": [0.5039, 0.6638],
+   "trades": 478
+  },
+  "duringTheSeason": {
+   "factor": 0.7751,
+   "ci": [0.6781, 0.9308],
+   "trades": 1242
+  },
+  "marchToAugust": {
+   "factor": 0.9035,
+   "ci": [0.7927, 1.02],
+   "trades": 767
+  }
+ },
+ "yearlyCycle": {
+  "reference": "10 April to 9 June, a year ahead",
+  "unit": "price of a first-round pick of the next draft divided by its price in the reference period",
+  "draft 2020": {
+   "January, February of the draft year": {
+    "index": 1.35,
+    "ci": [1.203, 1.479],
+    "assets": 173
+   },
+   "10 October to end of November": {
+    "index": 1.12,
+    "ci": [0.9781, 1.292],
+    "assets": 290
+   },
+   "10 August to 9 October": {
+    "index": 0.8982,
+    "ci": [0.7772, 1.041],
+    "assets": 196
+   },
+   "10 June to 9 August": {
+    "index": 0.9069,
+    "ci": [0.7982, 0.9865],
+    "assets": 133
+   },
+   "before 10 April, a year ahead": {
+    "index": 0.7477,
+    "ci": [0.697, 0.8214],
+    "assets": 103
+   },
+   "January-February over June-October": {
+    "factor": 1.496,
+    "ci": [1.32, 1.669]
+   }
+  },
+  "draft 2021": {
+   "January, February of the draft year": {
+    "index": 1.483,
+    "ci": [1.387, 1.618],
+    "assets": 336
+   },
+   "10 October to end of November": {
+    "index": 0.9816,
+    "ci": [0.8959, 1.056],
+    "assets": 587
+   },
+   "10 August to 9 October": {
+    "index": 0.821,
+    "ci": [0.7586, 0.8851],
+    "assets": 402
+   },
+   "10 June to 9 August": {
+    "index": 0.7858,
+    "ci": [0.7268, 0.893],
+    "assets": 141
+   },
+   "before 10 April, a year ahead": {
+    "index": 0.8043,
+    "ci": [0.7492, 0.877],
+    "assets": 145
+   },
+   "January-February over June-October": {
+    "factor": 1.847,
+    "ci": [1.681, 1.973]
+   }
+  }
+ },
+ "checkedOn2021": {
+  "tradesWithPicks2021": 5414,
+  "thisWork_trainedBefore2021": {
+   "medianAbsLog": 0.254,
+   "meanAbsLog": 0.327,
+   "meanWorseThanThisWork": 0.0,
+   "ci": [0.0, 0.0],
+   "pickSideOverPlayerSide_median": 1.076,
+   "pickSideCi": [1.042, 1.123],
+   "nPicksForPlayers": 1375
+  },
+  "picksJson_marketPrice": {
+   "medianAbsLog": 0.3273,
+   "meanAbsLog": 0.3931,
+   "meanWorseThanThisWork": 0.0662,
+   "ci": [0.0593, 0.0727],
+   "pickSideOverPlayerSide_median": 0.7837,
+   "pickSideCi": [0.7659, 0.8051],
+   "nPicksForPlayers": 1375
+  },
+  "picksJson_expectedValue": {
+   "medianAbsLog": 0.3142,
+   "meanAbsLog": 0.3791,
+   "meanWorseThanThisWork": 0.0522,
+   "ci": [0.0465, 0.0572],
+   "pickSideOverPlayerSide_median": 0.8924,
+   "pickSideCi": [0.8768, 0.9202],
+   "nPicksForPlayers": 1375
+  },
+  "consensusAtDraft_and_0.8_a_year": {
+   "medianAbsLog": 0.3262,
+   "meanAbsLog": 0.3902,
+   "meanWorseThanThisWork": 0.0632,
+   "ci": [0.0571, 0.0693],
+   "pickSideOverPlayerSide_median": 0.8554,
+   "pickSideCi": [0.8342, 0.8802],
+   "nPicksForPlayers": 1375
+  }
+ }
+}

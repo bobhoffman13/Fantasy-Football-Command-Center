@@ -1,0 +1,356 @@
+{
+ "_meta": {"label": "REAL"},
+ "curve": {
+  "superflex": {
+   "steepnessFromBefore2021": 1.316,
+   "nBefore": 615,
+   "manyOverFew2021_balancedCurve": {
+    "median": 1.014,
+    "ci": [0.8992, 1.175],
+    "n": 292
+   },
+   "manyOverFew2021_dynastyProcess": {
+    "median": 0.7739,
+    "ci": [0.6854, 0.901],
+    "n": 292
+   },
+   "heldOutLeagues": {
+    "n": 6784,
+    "pairwise": 0.7511,
+    "top1of20": 0.157,
+    "dpPairwise": 0.7442,
+    "dpTop1of20": 0.1592,
+    "bitsVsDp": 0.2058,
+    "ci": [0.1817, 0.2271]
+   },
+   "testOn2021": {
+    "n": 1840,
+    "pairwise": 0.7613,
+    "top1of20": 0.1609,
+    "dpPairwise": 0.7562,
+    "dpTop1of20": 0.1734,
+    "bitsVsDp": 0.2171,
+    "ci": [0.1838, 0.2508]
+   }
+  },
+  "oneqb": {
+   "steepnessFromBefore2021": 1.431,
+   "nBefore": 270,
+   "manyOverFew2021_balancedCurve": {
+    "median": 1.132,
+    "ci": [0.8392, 1.506],
+    "n": 50
+   },
+   "manyOverFew2021_dynastyProcess": {
+    "median": 0.9252,
+    "ci": [0.7811, 1.237],
+    "n": 50
+   },
+   "heldOutLeagues": {
+    "n": 2170,
+    "pairwise": 0.755,
+    "top1of20": 0.1654,
+    "dpPairwise": 0.7472,
+    "dpTop1of20": 0.1664,
+    "bitsVsDp": 0.2249,
+    "ci": [0.1864, 0.268]
+   },
+   "testOn2021": {
+    "n": 346,
+    "pairwise": 0.7892,
+    "top1of20": 0.1879,
+    "dpPairwise": 0.7803,
+    "dpTop1of20": 0.1618,
+    "bitsVsDp": 0.2074,
+    "ci": [0.1349, 0.2716]
+   }
+  }
+ },
+ "pickPricesOn2021": {
+  "tradesWithPicks2021": 5414,
+  "thisWork_trainedBefore2021": {
+   "medianAbsLog": 0.254,
+   "meanAbsLog": 0.327,
+   "meanWorseThanThisWork": 0.0,
+   "ci": [0.0, 0.0],
+   "pickSideOverPlayerSide_median": 1.076,
+   "pickSideCi": [1.042, 1.123],
+   "nPicksForPlayers": 1375
+  },
+  "picksJson_marketPrice": {
+   "medianAbsLog": 0.3273,
+   "meanAbsLog": 0.3931,
+   "meanWorseThanThisWork": 0.06616,
+   "ci": [0.05933, 0.07268],
+   "pickSideOverPlayerSide_median": 0.7837,
+   "pickSideCi": [0.7659, 0.8051],
+   "nPicksForPlayers": 1375
+  },
+  "picksJson_expectedValue": {
+   "medianAbsLog": 0.3142,
+   "meanAbsLog": 0.3791,
+   "meanWorseThanThisWork": 0.05215,
+   "ci": [0.04654, 0.05721],
+   "pickSideOverPlayerSide_median": 0.8924,
+   "pickSideCi": [0.8768, 0.9202],
+   "nPicksForPlayers": 1375
+  },
+  "consensusAtDraft_and_0.8_a_year": {
+   "medianAbsLog": 0.3262,
+   "meanAbsLog": 0.3902,
+   "meanWorseThanThisWork": 0.06317,
+   "ci": [0.05707, 0.06932],
+   "pickSideOverPlayerSide_median": 0.8554,
+   "pickSideCi": [0.8342, 0.8802],
+   "nPicksForPlayers": 1375
+  },
+  "labelEffects_before2021_and_2021": {
+   "QB, Superflex": [0.1897, 0.1892],
+   "QB, 1QB": [0.3804, 0.2868],
+   "TE, TE premium": [0.4315, 0.3479],
+   "TE, no premium": [0.1827, 0.002206],
+   "RB": [0.09439, -0.102],
+   "per year of age above 26": [0.02261, 0.00973],
+   "unranked player": [0.8954, 0.4866],
+   "rookie, May to August": [0.5136, 0.8901],
+   "rookie, September to November": [0.381, 0.0],
+   "second year, January to April": [0.3609, 0.3198],
+   "second year, May to November": [0.2153, 0.2689]
+  }
+ },
+ "nextYearPicksCycle": {
+  "reference": "10 April to 9 June, a year ahead",
+  "unit": "price of a first-round pick of the next draft divided by its price in the reference period",
+  "draft 2020": {
+   "January, February of the draft year": {
+    "index": 1.35,
+    "ci": [1.203, 1.479],
+    "assets": 173
+   },
+   "10 October to end of November": {
+    "index": 1.12,
+    "ci": [0.9781, 1.292],
+    "assets": 290
+   },
+   "10 August to 9 October": {
+    "index": 0.8982,
+    "ci": [0.7772, 1.041],
+    "assets": 196
+   },
+   "10 June to 9 August": {
+    "index": 0.9069,
+    "ci": [0.7982, 0.9865],
+    "assets": 133
+   },
+   "before 10 April, a year ahead": {
+    "index": 0.7477,
+    "ci": [0.697, 0.8214],
+    "assets": 103
+   },
+   "January-February over June-October": {
+    "factor": 1.496,
+    "ci": [1.32, 1.669]
+   }
+  },
+  "draft 2021": {
+   "January, February of the draft year": {
+    "index": 1.483,
+    "ci": [1.387, 1.618],
+    "assets": 336
+   },
+   "10 October to end of November": {
+    "index": 0.9816,
+    "ci": [0.8959, 1.056],
+    "assets": 587
+   },
+   "10 August to 9 October": {
+    "index": 0.821,
+    "ci": [0.7586, 0.8851],
+    "assets": 402
+   },
+   "10 June to 9 August": {
+    "index": 0.7858,
+    "ci": [0.7268, 0.893],
+    "assets": 141
+   },
+   "before 10 April, a year ahead": {
+    "index": 0.8043,
+    "ci": [0.7492, 0.877],
+    "assets": 145
+   },
+   "January-February over June-October": {
+    "factor": 1.847,
+    "ci": [1.681, 1.973]
+   }
+  }
+ },
+ "whoWinsWithPicks": {
+  "consensusScale": {
+   "6 months": {
+    "known slot, round 1": {
+     "effect": -0.0813,
+     "ci": [-0.1464, -5.304e-06]
+    },
+    "known slot, later rounds": {
+     "effect": -0.07218,
+     "ci": [-0.1529, 0.04601]
+    },
+    "next year's round 1": {
+     "effect": 0.1648,
+     "ci": [0.04789, 0.2973]
+    },
+    "next year's later rounds": {
+     "effect": -0.09264,
+     "ci": [-0.2441, 0.1285]
+    },
+    "all picks": {
+     "effect": 0.004966,
+     "ci": [-0.09561, 0.1485],
+     "withoutDraftOf": {"2019": 0.01522, "2020": -0.01247, "2021": 0.0149, "2022": 0.006809}
+    }
+   },
+   "12 months": {
+    "known slot, round 1": {
+     "effect": 0.1599,
+     "ci": [0.0741, 0.2642]
+    },
+    "known slot, later rounds": {
+     "effect": 0.1934,
+     "ci": [0.01231, 0.449]
+    },
+    "next year's round 1": {
+     "effect": 0.2659,
+     "ci": [0.1918, 0.3844]
+    },
+    "next year's later rounds": {
+     "effect": 0.1479,
+     "ci": [-0.04621, 0.3377]
+    },
+    "all picks": {
+     "effect": 0.2017,
+     "ci": [0.1202, 0.2978],
+     "withoutDraftOf": {"2019": 0.2083, "2020": 0.1655, "2021": 0.257, "2022": 0.191}
+    }
+   },
+   "24 months": {
+    "known slot, round 1": {
+     "effect": 0.3059,
+     "ci": [0.1997, 0.4141]
+    },
+    "known slot, later rounds": {
+     "effect": 0.3628,
+     "ci": [0.135, 0.628]
+    },
+    "next year's round 1": {
+     "effect": 0.5677,
+     "ci": [0.4136, 0.7013]
+    },
+    "next year's later rounds": {
+     "effect": 0.6109,
+     "ci": [0.2825, 0.933]
+    },
+    "all picks": {
+     "effect": 0.458,
+     "ci": [0.2969, 0.6287],
+     "withoutDraftOf": {"2019": 0.4766, "2020": 0.4147, "2021": 0.5124, "2022": 0.4582}
+    }
+   }
+  },
+  "marketCurveScale": {
+   "6 months": {
+    "known slot, round 1": {
+     "effect": -0.1119,
+     "ci": [-0.1613, -0.03601]
+    },
+    "known slot, later rounds": {
+     "effect": -0.01468,
+     "ci": [-0.06903, 0.07212]
+    },
+    "next year's round 1": {
+     "effect": 0.0858,
+     "ci": [-0.01315, 0.1968]
+    },
+    "next year's later rounds": {
+     "effect": 0.07032,
+     "ci": [-0.02306, 0.219]
+    },
+    "all picks": {
+     "effect": 0.003655,
+     "ci": [-0.0794, 0.1432],
+     "withoutDraftOf": {"2019": 0.01286, "2020": 0.0006045, "2021": 0.008851, "2022": 0.00479}
+    }
+   },
+   "12 months": {
+    "known slot, round 1": {
+     "effect": 0.2005,
+     "ci": [0.0652, 0.3321]
+    },
+    "known slot, later rounds": {
+     "effect": 0.1149,
+     "ci": [-0.007929, 0.2579]
+    },
+    "next year's round 1": {
+     "effect": 0.2137,
+     "ci": [0.1385, 0.3084]
+    },
+    "next year's later rounds": {
+     "effect": 0.1752,
+     "ci": [0.07722, 0.2843]
+    },
+    "all picks": {
+     "effect": 0.1814,
+     "ci": [0.1187, 0.2605],
+     "withoutDraftOf": {"2019": 0.1909, "2020": 0.1794, "2021": 0.1917, "2022": 0.1723}
+    }
+   },
+   "24 months": {
+    "known slot, round 1": {
+     "effect": 0.3893,
+     "ci": [0.2505, 0.568]
+    },
+    "known slot, later rounds": {
+     "effect": 0.2853,
+     "ci": [0.1221, 0.4513]
+    },
+    "next year's round 1": {
+     "effect": 0.6835,
+     "ci": [0.4769, 0.8865]
+    },
+    "next year's later rounds": {
+     "effect": 0.4026,
+     "ci": [0.2672, 0.5561]
+    },
+    "all picks": {
+     "effect": 0.4578,
+     "ci": [0.3126, 0.6346],
+     "withoutDraftOf": {"2019": 0.4732, "2020": 0.4237, "2021": 0.4756, "2022": 0.4609}
+    }
+   }
+  },
+  "influence": {
+   "survives6": {
+    "all": 0.5525,
+    "withoutOneQuarter": [0.5347, 0.5779],
+    "withoutOneOf15MostTradedStars": [0.5507, 0.5541],
+    "withoutOneOf20BusiestLeagues": [0.5491, 0.5545]
+   },
+   "survives12": {
+    "all": 0.4712,
+    "withoutOneQuarter": [0.4375, 0.5021],
+    "withoutOneOf15MostTradedStars": [0.4647, 0.4741],
+    "withoutOneOf20BusiestLeagues": [0.4692, 0.4743]
+   },
+   "survives24": {
+    "all": 0.3354,
+    "withoutOneQuarter": [0.2928, 0.3855],
+    "withoutOneOf15MostTradedStars": [0.3303, 0.3397],
+    "withoutOneOf20BusiestLeagues": [0.3316, 0.3412]
+   }
+  },
+  "orientation": {
+   "x": {"mean": -0.0012, "se": 0.002538},
+   "y12": {"mean": -0.003253, "se": 0.005326},
+   "y24": {"mean": -0.003959, "se": 0.007655}
+  }
+ }
+}

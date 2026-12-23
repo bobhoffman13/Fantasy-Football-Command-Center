@@ -1,0 +1,20 @@
+{
+ "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "worldMs": 24.02,
+ "leagueSeasonMs": {
+  "hold": 1.6,
+  "balanced": 2.79,
+  "compete": 4.17,
+  "retool": 3.66,
+  "rebuild": 6.32,
+  "picks": 5.49,
+  "consolidate": 4.84
+ },
+ "sevenPlansFiveSeasonsMs": 144.33,
+ "forOneTeam": {
+  "worlds": 480,
+  "secondsHere": 80.81,
+  "secondsOnPhoneFourTimesSlower": 323.23
+ },
+ "memoryMB": 71.42
+}

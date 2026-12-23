@@ -1,0 +1,152 @@
+{
+ "_meta": {
+  "evidence": "REAL",
+  "what": "data checks behind every other result"
+ },
+ "curves_points_at_rank_1_6_12_18_24_30_36": {
+  "std_QB": [
+   24.7,
+   21.2,
+   18.5,
+   16.0,
+   12.9,
+   8.7,
+   1.6
+  ],
+  "std_RB": [
+   19.8,
+   16.4,
+   14.9,
+   13.0,
+   11.8,
+   10.2,
+   8.2
+  ],
+  "std_WR": [
+   20.7,
+   16.7,
+   14.6,
+   13.8,
+   12.9,
+   11.9,
+   10.5
+  ],
+  "std_TE": [
+   14.5,
+   11.3,
+   9.0,
+   8.1,
+   6.8,
+   4.5,
+   4.1
+  ],
+  "tep_QB": [
+   24.7,
+   21.2,
+   18.5,
+   16.0,
+   12.9,
+   8.7,
+   1.6
+  ],
+  "tep_RB": [
+   19.8,
+   16.4,
+   14.9,
+   13.0,
+   11.8,
+   10.2,
+   8.2
+  ],
+  "tep_WR": [
+   20.7,
+   16.7,
+   14.6,
+   13.8,
+   12.9,
+   11.9,
+   10.5
+  ],
+  "tep_TE": [
+   20.2,
+   15.8,
+   12.4,
+   11.4,
+   9.4,
+   6.4,
+   5.9
+  ],
+  "r16_QB": [
+   23.2,
+   19.8,
+   17.5,
+   15.7,
+   13.3,
+   9.0,
+   1.8
+  ],
+  "r16_RB": [
+   19.9,
+   16.4,
+   15.0,
+   13.0,
+   11.8,
+   10.2,
+   8.2
+  ],
+  "r16_WR": [
+   20.7,
+   16.7,
+   14.6,
+   13.9,
+   13.0,
+   11.9,
+   10.5
+  ],
+  "r16_TE": [
+   14.6,
+   11.3,
+   9.0,
+   8.1,
+   6.8,
+   4.5,
+   4.2
+  ]
+ },
+ "2019": {
+  "leagues": 316,
+  "team_weeks": 49296,
+  "rebuilt_best_equals_archive": 0.9967,
+  "rebuilt_lower_when_different": 0.2061,
+  "mean_abs_difference_all": 0.0253,
+  "line_up_size_as_required": 0.9971,
+  "position_differs_from_id_file": 0.0115,
+  "started_did_not_play": {
+   "out or doubtful": 2342,
+   "inactive on the day": 2305,
+   "active, no snap or unknown": 995,
+   "bye": 734,
+   "reserve or cut": 347
+  },
+  "starts": 476262,
+  "started_unmatched_id": 0.0
+ },
+ "2020": {
+  "leagues": 586,
+  "team_weeks": 91416,
+  "rebuilt_best_equals_archive": 0.9852,
+  "rebuilt_lower_when_different": 0.0288,
+  "mean_abs_difference_all": 0.136,
+  "line_up_size_as_required": 0.9977,
+  "position_differs_from_id_file": 0.0126,
+  "started_did_not_play": {
+   "inactive on the day": 4440,
+   "out or doubtful": 3290,
+   "reserve or cut": 1731,
+   "active, no snap or unknown": 1424,
+   "bye": 746
+  },
+  "starts": 898170,
+  "started_unmatched_id": 0.0
+ }
+}

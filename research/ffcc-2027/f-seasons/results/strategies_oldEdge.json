@@ -1,0 +1,1414 @@
+{
+ "label": "SYNTHETIC",
+ "scenario": "oldEdge",
+ "worlds": 300,
+ "starts": {
+  "strong": {
+   "hold": {
+    "titleByYear": [
+     0.154,
+     0.1197,
+     0.1119,
+     0.0854,
+     0.0732
+    ],
+    "playoffsByYear": [
+     0.7153,
+     0.6335,
+     0.5533,
+     0.5265,
+     0.4901
+    ],
+    "worstYearPlayoffs": 0.2681,
+    "dayOneRankYear1": 3.07,
+    "titles3": 0.3857,
+    "titles5": 0.5443,
+    "playoffs3": 1.9021,
+    "playoffs5": 2.9188,
+    "low5": 1.3093,
+    "wins5": 7.4809,
+    "champion5": 0.4433,
+    "competitive5": 3.1133,
+    "assets3": 1.0144,
+    "assets5": 0.994,
+    "trades": 0
+   },
+   "balanced": {
+    "titleByYear": [
+     0.1988,
+     0.1854,
+     0.1429,
+     0.0942,
+     0.0724
+    ],
+    "playoffsByYear": [
+     0.7681,
+     0.7415,
+     0.6469,
+     0.5669,
+     0.4743
+    ],
+    "worstYearPlayoffs": 0.3031,
+    "dayOneRankYear1": 2.4367,
+    "titles3": 0.5271,
+    "titles3VsHold": [
+     0.1414,
+     0.0145
+    ],
+    "titles5": 0.6936,
+    "titles5VsHold": [
+     0.1493,
+     0.02
+    ],
+    "playoffs3": 2.1565,
+    "playoffs3VsHold": [
+     0.2544,
+     0.0235
+    ],
+    "playoffs5": 3.1978,
+    "playoffs5VsHold": [
+     0.279,
+     0.041
+    ],
+    "low5": 1.0536,
+    "low5VsHold": [
+     -0.2557,
+     0.037
+    ],
+    "wins5": 7.8131,
+    "wins5VsHold": [
+     0.3322,
+     0.0459
+    ],
+    "champion5": 0.6,
+    "champion5VsHold": [
+     0.1567,
+     0.0497
+    ],
+    "competitive5": 3.4667,
+    "competitive5VsHold": [
+     0.3533,
+     0.068
+    ],
+    "assets3": 0.8258,
+    "assets3VsHold": [
+     -0.1886,
+     0.0115
+    ],
+    "assets5": 0.6602,
+    "assets5VsHold": [
+     -0.3338,
+     0.013
+    ],
+    "trades": 11.2133,
+    "tradesVsHold": [
+     11.2133,
+     0.0899
+    ]
+   },
+   "compete": {
+    "titleByYear": [
+     0.2365,
+     0.2093,
+     0.1549,
+     0.0944,
+     0.0531
+    ],
+    "playoffsByYear": [
+     0.8418,
+     0.801,
+     0.6804,
+     0.5558,
+     0.3976
+    ],
+    "worstYearPlayoffs": 0.2914,
+    "dayOneRankYear1": 1.8967,
+    "titles3": 0.6007,
+    "titles3VsHold": [
+     0.215,
+     0.0174
+    ],
+    "titles5": 0.7482,
+    "titles5VsHold": [
+     0.2039,
+     0.023
+    ],
+    "playoffs3": 2.3232,
+    "playoffs3VsHold": [
+     0.4211,
+     0.0278
+    ],
+    "playoffs5": 3.2767,
+    "playoffs5VsHold": [
+     0.3579,
+     0.0473
+    ],
+    "low5": 1.0275,
+    "low5VsHold": [
+     -0.2818,
+     0.0422
+    ],
+    "wins5": 7.9148,
+    "wins5VsHold": [
+     0.4339,
+     0.0531
+    ],
+    "champion5": 0.7267,
+    "champion5VsHold": [
+     0.2833,
+     0.0541
+    ],
+    "competitive5": 3.5767,
+    "competitive5VsHold": [
+     0.4633,
+     0.0746
+    ],
+    "assets3": 0.6325,
+    "assets3VsHold": [
+     -0.382,
+     0.0117
+    ],
+    "assets5": 0.4529,
+    "assets5VsHold": [
+     -0.541,
+     0.0122
+    ],
+    "trades": 23.1433,
+    "tradesVsHold": [
+     23.1433,
+     0.1478
+    ]
+   },
+   "retool": {
+    "titleByYear": [
+     0.2094,
+     0.1932,
+     0.1415,
+     0.1172,
+     0.0883
+    ],
+    "playoffsByYear": [
+     0.8057,
+     0.7765,
+     0.6785,
+     0.6317,
+     0.5672
+    ],
+    "worstYearPlayoffs": 0.3806,
+    "dayOneRankYear1": 2.0233,
+    "titles3": 0.5442,
+    "titles3VsHold": [
+     0.1585,
+     0.0159
+    ],
+    "titles5": 0.7497,
+    "titles5VsHold": [
+     0.2054,
+     0.0223
+    ],
+    "playoffs3": 2.2607,
+    "playoffs3VsHold": [
+     0.3586,
+     0.0252
+    ],
+    "playoffs5": 3.4596,
+    "playoffs5VsHold": [
+     0.5408,
+     0.0437
+    ],
+    "low5": 0.8554,
+    "low5VsHold": [
+     -0.4539,
+     0.0395
+    ],
+    "wins5": 8.1218,
+    "wins5VsHold": [
+     0.6409,
+     0.0495
+    ],
+    "champion5": 0.6933,
+    "champion5VsHold": [
+     0.25,
+     0.052
+    ],
+    "competitive5": 3.78,
+    "competitive5VsHold": [
+     0.6667,
+     0.0704
+    ],
+    "assets3": 0.8249,
+    "assets3VsHold": [
+     -0.1895,
+     0.0124
+    ],
+    "assets5": 0.6913,
+    "assets5VsHold": [
+     -0.3027,
+     0.0147
+    ],
+    "trades": 15.1167,
+    "tradesVsHold": [
+     15.1167,
+     0.1348
+    ]
+   },
+   "rebuild": {
+    "titleByYear": [
+     0.0264,
+     0.0543,
+     0.2797,
+     0.3151,
+     0.2703
+    ],
+    "playoffsByYear": [
+     0.2971,
+     0.3718,
+     0.8468,
+     0.9094,
+     0.8593
+    ],
+    "worstYearPlayoffs": 0.1849,
+    "dayOneRankYear1": 9,
+    "titles3": 0.3604,
+    "titles3VsHold": [
+     -0.0253,
+     0.0191
+    ],
+    "titles5": 0.9458,
+    "titles5VsHold": [
+     0.4015,
+     0.0326
+    ],
+    "playoffs3": 1.5157,
+    "playoffs3VsHold": [
+     -0.3864,
+     0.0367
+    ],
+    "playoffs5": 3.2844,
+    "playoffs5VsHold": [
+     0.3657,
+     0.0575
+    ],
+    "low5": 1.1718,
+    "low5VsHold": [
+     -0.1375,
+     0.0496
+    ],
+    "wins5": 8.0911,
+    "wins5VsHold": [
+     0.6102,
+     0.0708
+    ],
+    "champion5": 1.0133,
+    "champion5VsHold": [
+     0.57,
+     0.0633
+    ],
+    "competitive5": 3.4467,
+    "competitive5VsHold": [
+     0.3333,
+     0.0852
+    ],
+    "assets3": 1.3383,
+    "assets3VsHold": [
+     0.3239,
+     0.018
+    ],
+    "assets5": 0.8822,
+    "assets5VsHold": [
+     -0.1118,
+     0.0183
+    ],
+    "trades": 28.5433,
+    "tradesVsHold": [
+     28.5433,
+     0.1625
+    ]
+   },
+   "picks": {
+    "titleByYear": [
+     0.0217,
+     0.0275,
+     0.0651,
+     0.3089,
+     0.434
+    ],
+    "playoffsByYear": [
+     0.2386,
+     0.2629,
+     0.4421,
+     0.871,
+     0.9561
+    ],
+    "worstYearPlayoffs": 0.0964,
+    "dayOneRankYear1": 9.7433,
+    "titles3": 0.1143,
+    "titles3VsHold": [
+     -0.2714,
+     0.0171
+    ],
+    "titles5": 0.8572,
+    "titles5VsHold": [
+     0.3129,
+     0.0289
+    ],
+    "playoffs3": 0.9436,
+    "playoffs3VsHold": [
+     -0.9585,
+     0.0398
+    ],
+    "playoffs5": 2.7707,
+    "playoffs5VsHold": [
+     -0.1481,
+     0.0571
+    ],
+    "low5": 1.685,
+    "low5VsHold": [
+     0.3757,
+     0.053
+    ],
+    "wins5": 7.5388,
+    "wins5VsHold": [
+     0.0579,
+     0.0711
+    ],
+    "champion5": 0.8067,
+    "champion5VsHold": [
+     0.3633,
+     0.0556
+    ],
+    "competitive5": 2.8067,
+    "competitive5VsHold": [
+     -0.3067,
+     0.0811
+    ],
+    "assets3": 1.8547,
+    "assets3VsHold": [
+     0.8402,
+     0.0191
+    ],
+    "assets5": 1.6648,
+    "assets5VsHold": [
+     0.6708,
+     0.023
+    ],
+    "trades": 25.4767,
+    "tradesVsHold": [
+     25.4767,
+     0.0632
+    ]
+   },
+   "consolidate": {
+    "titleByYear": [
+     0.2299,
+     0.2121,
+     0.1675,
+     0.1139,
+     0.0646
+    ],
+    "playoffsByYear": [
+     0.8301,
+     0.799,
+     0.6954,
+     0.6069,
+     0.4481
+    ],
+    "worstYearPlayoffs": 0.3339,
+    "dayOneRankYear1": 1.8267,
+    "titles3": 0.6094,
+    "titles3VsHold": [
+     0.2238,
+     0.0171
+    ],
+    "titles5": 0.7879,
+    "titles5VsHold": [
+     0.2436,
+     0.0234
+    ],
+    "playoffs3": 2.3246,
+    "playoffs3VsHold": [
+     0.4225,
+     0.0266
+    ],
+    "playoffs5": 3.3796,
+    "playoffs5VsHold": [
+     0.4608,
+     0.0465
+    ],
+    "low5": 0.9397,
+    "low5VsHold": [
+     -0.3696,
+     0.0421
+    ],
+    "wins5": 8.0638,
+    "wins5VsHold": [
+     0.5829,
+     0.0523
+    ],
+    "champion5": 0.7733,
+    "champion5VsHold": [
+     0.33,
+     0.0545
+    ],
+    "competitive5": 3.6533,
+    "competitive5VsHold": [
+     0.54,
+     0.0769
+    ],
+    "assets3": 0.7264,
+    "assets3VsHold": [
+     -0.288,
+     0.0123
+    ],
+    "assets5": 0.5322,
+    "assets5VsHold": [
+     -0.4618,
+     0.0137
+    ],
+    "trades": 16.4533,
+    "tradesVsHold": [
+     16.4533,
+     0.1231
+    ]
+   }
+  },
+  "middle": {
+   "hold": {
+    "titleByYear": [
+     0.0654,
+     0.0697,
+     0.075,
+     0.0696,
+     0.0725
+    ],
+    "playoffsByYear": [
+     0.5087,
+     0.4919,
+     0.4853,
+     0.4513,
+     0.4796
+    ],
+    "worstYearPlayoffs": 0.1893,
+    "dayOneRankYear1": 6.4067,
+    "titles3": 0.2101,
+    "titles5": 0.3522,
+    "playoffs3": 1.486,
+    "playoffs5": 2.4168,
+    "low5": 1.7061,
+    "wins5": 6.9078,
+    "champion5": 0.3067,
+    "competitive5": 2.4967,
+    "assets3": 1.001,
+    "assets5": 1.0087,
+    "trades": 0
+   },
+   "balanced": {
+    "titleByYear": [
+     0.1111,
+     0.1101,
+     0.0947,
+     0.0879,
+     0.0649
+    ],
+    "playoffsByYear": [
+     0.6207,
+     0.6131,
+     0.5706,
+     0.4925,
+     0.4403
+    ],
+    "worstYearPlayoffs": 0.2256,
+    "dayOneRankYear1": 4.8167,
+    "titles3": 0.316,
+    "titles3VsHold": [
+     0.1058,
+     0.0119
+    ],
+    "titles5": 0.4688,
+    "titles5VsHold": [
+     0.1165,
+     0.0176
+    ],
+    "playoffs3": 1.8043,
+    "playoffs3VsHold": [
+     0.3183,
+     0.0271
+    ],
+    "playoffs5": 2.7371,
+    "playoffs5VsHold": [
+     0.3203,
+     0.0442
+    ],
+    "low5": 1.4329,
+    "low5VsHold": [
+     -0.2732,
+     0.041
+    ],
+    "wins5": 7.2626,
+    "wins5VsHold": [
+     0.3549,
+     0.0466
+    ],
+    "champion5": 0.4433,
+    "champion5VsHold": [
+     0.1367,
+     0.0467
+    ],
+    "competitive5": 2.8867,
+    "competitive5VsHold": [
+     0.39,
+     0.0726
+    ],
+    "assets3": 0.7748,
+    "assets3VsHold": [
+     -0.2262,
+     0.0106
+    ],
+    "assets5": 0.6809,
+    "assets5VsHold": [
+     -0.3278,
+     0.013
+    ],
+    "trades": 11.46,
+    "tradesVsHold": [
+     11.46,
+     0.0933
+    ]
+   },
+   "compete": {
+    "titleByYear": [
+     0.151,
+     0.1388,
+     0.1231,
+     0.0697,
+     0.0443
+    ],
+    "playoffsByYear": [
+     0.7068,
+     0.6907,
+     0.6188,
+     0.4571,
+     0.3683
+    ],
+    "worstYearPlayoffs": 0.2204,
+    "dayOneRankYear1": 3.6567,
+    "titles3": 0.4128,
+    "titles3VsHold": [
+     0.2026,
+     0.0153
+    ],
+    "titles5": 0.5268,
+    "titles5VsHold": [
+     0.1746,
+     0.0206
+    ],
+    "playoffs3": 2.0162,
+    "playoffs3VsHold": [
+     0.5303,
+     0.032
+    ],
+    "playoffs5": 2.8417,
+    "playoffs5VsHold": [
+     0.4249,
+     0.053
+    ],
+    "low5": 1.355,
+    "low5VsHold": [
+     -0.3511,
+     0.05
+    ],
+    "wins5": 7.3652,
+    "wins5VsHold": [
+     0.4574,
+     0.0586
+    ],
+    "champion5": 0.4867,
+    "champion5VsHold": [
+     0.18,
+     0.0463
+    ],
+    "competitive5": 3.0367,
+    "competitive5VsHold": [
+     0.54,
+     0.0822
+    ],
+    "assets3": 0.5921,
+    "assets3VsHold": [
+     -0.4088,
+     0.0116
+    ],
+    "assets5": 0.435,
+    "assets5VsHold": [
+     -0.5737,
+     0.0127
+    ],
+    "trades": 23.2333,
+    "tradesVsHold": [
+     23.2333,
+     0.1557
+    ]
+   },
+   "retool": {
+    "titleByYear": [
+     0.1168,
+     0.1228,
+     0.1151,
+     0.0865,
+     0.0688
+    ],
+    "playoffsByYear": [
+     0.6597,
+     0.6606,
+     0.6192,
+     0.5283,
+     0.5271
+    ],
+    "worstYearPlayoffs": 0.2875,
+    "dayOneRankYear1": 3.9967,
+    "titles3": 0.3547,
+    "titles3VsHold": [
+     0.1446,
+     0.0133
+    ],
+    "titles5": 0.51,
+    "titles5VsHold": [
+     0.1578,
+     0.0189
+    ],
+    "playoffs3": 1.9394,
+    "playoffs3VsHold": [
+     0.4535,
+     0.0283
+    ],
+    "playoffs5": 2.9949,
+    "playoffs5VsHold": [
+     0.5781,
+     0.0456
+    ],
+    "low5": 1.1883,
+    "low5VsHold": [
+     -0.5178,
+     0.0432
+    ],
+    "wins5": 7.5729,
+    "wins5VsHold": [
+     0.6651,
+     0.0499
+    ],
+    "champion5": 0.5233,
+    "champion5VsHold": [
+     0.2167,
+     0.0478
+    ],
+    "competitive5": 3.1867,
+    "competitive5VsHold": [
+     0.69,
+     0.075
+    ],
+    "assets3": 0.7739,
+    "assets3VsHold": [
+     -0.2271,
+     0.0116
+    ],
+    "assets5": 0.6706,
+    "assets5VsHold": [
+     -0.3381,
+     0.0133
+    ],
+    "trades": 15.8867,
+    "tradesVsHold": [
+     15.8867,
+     0.1351
+    ]
+   },
+   "rebuild": {
+    "titleByYear": [
+     0.0125,
+     0.0319,
+     0.2406,
+     0.2938,
+     0.2378
+    ],
+    "playoffsByYear": [
+     0.1838,
+     0.3313,
+     0.816,
+     0.8821,
+     0.8432
+    ],
+    "worstYearPlayoffs": 0.111,
+    "dayOneRankYear1": 10.6,
+    "titles3": 0.285,
+    "titles3VsHold": [
+     0.0749,
+     0.0157
+    ],
+    "titles5": 0.8165,
+    "titles5VsHold": [
+     0.4643,
+     0.0282
+    ],
+    "playoffs3": 1.331,
+    "playoffs3VsHold": [
+     -0.155,
+     0.0384
+    ],
+    "playoffs5": 3.0562,
+    "playoffs5VsHold": [
+     0.6394,
+     0.0572
+    ],
+    "low5": 1.3833,
+    "low5VsHold": [
+     -0.3228,
+     0.0518
+    ],
+    "wins5": 7.7476,
+    "wins5VsHold": [
+     0.8399,
+     0.0664
+    ],
+    "champion5": 0.7933,
+    "champion5VsHold": [
+     0.4867,
+     0.056
+    ],
+    "competitive5": 3.1567,
+    "competitive5VsHold": [
+     0.66,
+     0.0882
+    ],
+    "assets3": 1.2653,
+    "assets3VsHold": [
+     0.2643,
+     0.0177
+    ],
+    "assets5": 0.8502,
+    "assets5VsHold": [
+     -0.1586,
+     0.0162
+    ],
+    "trades": 27.79,
+    "tradesVsHold": [
+     27.79,
+     0.1765
+    ]
+   },
+   "picks": {
+    "titleByYear": [
+     0.0093,
+     0.0167,
+     0.0526,
+     0.2926,
+     0.3956
+    ],
+    "playoffsByYear": [
+     0.139,
+     0.1942,
+     0.4036,
+     0.8425,
+     0.9364
+    ],
+    "worstYearPlayoffs": 0.0568,
+    "dayOneRankYear1": 11.0633,
+    "titles3": 0.0786,
+    "titles3VsHold": [
+     -0.1315,
+     0.0127
+    ],
+    "titles5": 0.7668,
+    "titles5VsHold": [
+     0.4146,
+     0.0256
+    ],
+    "playoffs3": 0.7368,
+    "playoffs3VsHold": [
+     -0.7492,
+     0.0408
+    ],
+    "playoffs5": 2.5157,
+    "playoffs5VsHold": [
+     0.0989,
+     0.0575
+    ],
+    "low5": 1.9661,
+    "low5VsHold": [
+     0.26,
+     0.0537
+    ],
+    "wins5": 7.1174,
+    "wins5VsHold": [
+     0.2097,
+     0.0694
+    ],
+    "champion5": 0.76,
+    "champion5VsHold": [
+     0.4533,
+     0.0487
+    ],
+    "competitive5": 2.5133,
+    "competitive5VsHold": [
+     0.0167,
+     0.0848
+    ],
+    "assets3": 1.8008,
+    "assets3VsHold": [
+     0.7998,
+     0.0201
+    ],
+    "assets5": 1.6251,
+    "assets5VsHold": [
+     0.6164,
+     0.0233
+    ],
+    "trades": 25.46,
+    "tradesVsHold": [
+     25.46,
+     0.0709
+    ]
+   },
+   "consolidate": {
+    "titleByYear": [
+     0.1414,
+     0.1625,
+     0.1326,
+     0.0954,
+     0.0589
+    ],
+    "playoffsByYear": [
+     0.6937,
+     0.7154,
+     0.6549,
+     0.5124,
+     0.4226
+    ],
+    "worstYearPlayoffs": 0.2756,
+    "dayOneRankYear1": 3.6367,
+    "titles3": 0.4365,
+    "titles3VsHold": [
+     0.2264,
+     0.0149
+    ],
+    "titles5": 0.5908,
+    "titles5VsHold": [
+     0.2386,
+     0.0209
+    ],
+    "playoffs3": 2.064,
+    "playoffs3VsHold": [
+     0.5781,
+     0.0284
+    ],
+    "playoffs5": 2.999,
+    "playoffs5VsHold": [
+     0.5822,
+     0.0457
+    ],
+    "low5": 1.2281,
+    "low5VsHold": [
+     -0.4781,
+     0.0425
+    ],
+    "wins5": 7.5707,
+    "wins5VsHold": [
+     0.6629,
+     0.05
+    ],
+    "champion5": 0.62,
+    "champion5VsHold": [
+     0.3133,
+     0.05
+    ],
+    "competitive5": 3.2033,
+    "competitive5VsHold": [
+     0.7067,
+     0.0753
+    ],
+    "assets3": 0.7033,
+    "assets3VsHold": [
+     -0.2976,
+     0.0107
+    ],
+    "assets5": 0.538,
+    "assets5VsHold": [
+     -0.4708,
+     0.0134
+    ],
+    "trades": 16.9067,
+    "tradesVsHold": [
+     16.9067,
+     0.111
+    ]
+   }
+  },
+  "weak": {
+   "hold": {
+    "titleByYear": [
+     0.0283,
+     0.0463,
+     0.0571,
+     0.0539,
+     0.0743
+    ],
+    "playoffsByYear": [
+     0.2826,
+     0.3672,
+     0.4397,
+     0.4353,
+     0.4812
+    ],
+    "worstYearPlayoffs": 0.115,
+    "dayOneRankYear1": 9.8667,
+    "titles3": 0.1317,
+    "titles5": 0.2599,
+    "playoffs3": 1.0896,
+    "playoffs5": 2.0061,
+    "low5": 2.1126,
+    "wins5": 6.445,
+    "champion5": 0.2833,
+    "competitive5": 1.9533,
+    "assets3": 1.0154,
+    "assets5": 1.0396,
+    "trades": 0
+   },
+   "balanced": {
+    "titleByYear": [
+     0.0596,
+     0.0899,
+     0.0861,
+     0.0775,
+     0.0717
+    ],
+    "playoffsByYear": [
+     0.4043,
+     0.5108,
+     0.5388,
+     0.4958,
+     0.4569
+    ],
+    "worstYearPlayoffs": 0.1711,
+    "dayOneRankYear1": 8.0967,
+    "titles3": 0.2356,
+    "titles3VsHold": [
+     0.1039,
+     0.0114
+    ],
+    "titles5": 0.3847,
+    "titles5VsHold": [
+     0.1249,
+     0.0178
+    ],
+    "playoffs3": 1.4539,
+    "playoffs3VsHold": [
+     0.3643,
+     0.028
+    ],
+    "playoffs5": 2.4067,
+    "playoffs5VsHold": [
+     0.4006,
+     0.048
+    ],
+    "low5": 1.7144,
+    "low5VsHold": [
+     -0.3982,
+     0.046
+    ],
+    "wins5": 6.887,
+    "wins5VsHold": [
+     0.442,
+     0.0508
+    ],
+    "champion5": 0.3533,
+    "champion5VsHold": [
+     0.07,
+     0.0447
+    ],
+    "competitive5": 2.49,
+    "competitive5VsHold": [
+     0.5367,
+     0.0773
+    ],
+    "assets3": 0.7901,
+    "assets3VsHold": [
+     -0.2253,
+     0.012
+    ],
+    "assets5": 0.7021,
+    "assets5VsHold": [
+     -0.3375,
+     0.0141
+    ],
+    "trades": 11.9167,
+    "tradesVsHold": [
+     11.9167,
+     0.087
+    ]
+   },
+   "compete": {
+    "titleByYear": [
+     0.0921,
+     0.1217,
+     0.0876,
+     0.0568,
+     0.0503
+    ],
+    "playoffsByYear": [
+     0.536,
+     0.6103,
+     0.5447,
+     0.4114,
+     0.316
+    ],
+    "worstYearPlayoffs": 0.1639,
+    "dayOneRankYear1": 6.6733,
+    "titles3": 0.3014,
+    "titles3VsHold": [
+     0.1697,
+     0.0135
+    ],
+    "titles5": 0.4085,
+    "titles5VsHold": [
+     0.1486,
+     0.0198
+    ],
+    "playoffs3": 1.691,
+    "playoffs3VsHold": [
+     0.6014,
+     0.0341
+    ],
+    "playoffs5": 2.4183,
+    "playoffs5VsHold": [
+     0.4122,
+     0.0564
+    ],
+    "low5": 1.7285,
+    "low5VsHold": [
+     -0.3842,
+     0.0528
+    ],
+    "wins5": 6.8962,
+    "wins5VsHold": [
+     0.4511,
+     0.0604
+    ],
+    "champion5": 0.3467,
+    "champion5VsHold": [
+     0.0633,
+     0.0422
+    ],
+    "competitive5": 2.5633,
+    "competitive5VsHold": [
+     0.61,
+     0.0898
+    ],
+    "assets3": 0.5657,
+    "assets3VsHold": [
+     -0.4497,
+     0.0119
+    ],
+    "assets5": 0.4301,
+    "assets5VsHold": [
+     -0.6095,
+     0.0135
+    ],
+    "trades": 23.6867,
+    "tradesVsHold": [
+     23.6867,
+     0.1473
+    ]
+   },
+   "retool": {
+    "titleByYear": [
+     0.0719,
+     0.0975,
+     0.0858,
+     0.0696,
+     0.0724
+    ],
+    "playoffsByYear": [
+     0.4861,
+     0.5668,
+     0.5481,
+     0.4982,
+     0.4694
+    ],
+    "worstYearPlayoffs": 0.2026,
+    "dayOneRankYear1": 6.9233,
+    "titles3": 0.2553,
+    "titles3VsHold": [
+     0.1236,
+     0.0133
+    ],
+    "titles5": 0.3972,
+    "titles5VsHold": [
+     0.1374,
+     0.0193
+    ],
+    "playoffs3": 1.601,
+    "playoffs3VsHold": [
+     0.5114,
+     0.0314
+    ],
+    "playoffs5": 2.5686,
+    "playoffs5VsHold": [
+     0.5625,
+     0.0537
+    ],
+    "low5": 1.53,
+    "low5VsHold": [
+     -0.5826,
+     0.0505
+    ],
+    "wins5": 7.1103,
+    "wins5VsHold": [
+     0.6653,
+     0.0567
+    ],
+    "champion5": 0.38,
+    "champion5VsHold": [
+     0.0967,
+     0.0438
+    ],
+    "competitive5": 2.68,
+    "competitive5VsHold": [
+     0.7267,
+     0.087
+    ],
+    "assets3": 0.7368,
+    "assets3VsHold": [
+     -0.2786,
+     0.0117
+    ],
+    "assets5": 0.6595,
+    "assets5VsHold": [
+     -0.3801,
+     0.0148
+    ],
+    "trades": 16.7167,
+    "tradesVsHold": [
+     16.7167,
+     0.1407
+    ]
+   },
+   "rebuild": {
+    "titleByYear": [
+     0.0031,
+     0.0286,
+     0.2122,
+     0.2614,
+     0.2257
+    ],
+    "playoffsByYear": [
+     0.0924,
+     0.2643,
+     0.7828,
+     0.8649,
+     0.819
+    ],
+    "worstYearPlayoffs": 0.0635,
+    "dayOneRankYear1": 11.42,
+    "titles3": 0.2439,
+    "titles3VsHold": [
+     0.1122,
+     0.0134
+    ],
+    "titles5": 0.731,
+    "titles5VsHold": [
+     0.4711,
+     0.0258
+    ],
+    "playoffs3": 1.1394,
+    "playoffs3VsHold": [
+     0.0499,
+     0.0341
+    ],
+    "playoffs5": 2.8233,
+    "playoffs5VsHold": [
+     0.8172,
+     0.0534
+    ],
+    "low5": 1.6442,
+    "low5VsHold": [
+     -0.4685,
+     0.0511
+    ],
+    "wins5": 7.3442,
+    "wins5VsHold": [
+     0.8991,
+     0.0639
+    ],
+    "champion5": 0.6767,
+    "champion5VsHold": [
+     0.3933,
+     0.0534
+    ],
+    "competitive5": 2.9367,
+    "competitive5VsHold": [
+     0.9833,
+     0.0827
+    ],
+    "assets3": 1.2065,
+    "assets3VsHold": [
+     0.1911,
+     0.0163
+    ],
+    "assets5": 0.846,
+    "assets5VsHold": [
+     -0.1937,
+     0.0166
+    ],
+    "trades": 27.62,
+    "tradesVsHold": [
+     27.62,
+     0.1669
+    ]
+   },
+   "picks": {
+    "titleByYear": [
+     0.0035,
+     0.0143,
+     0.055,
+     0.2547,
+     0.3764
+    ],
+    "playoffsByYear": [
+     0.0519,
+     0.1588,
+     0.361,
+     0.8257,
+     0.9246
+    ],
+    "worstYearPlayoffs": 0.0264,
+    "dayOneRankYear1": 11.77,
+    "titles3": 0.0728,
+    "titles3VsHold": [
+     -0.0589,
+     0.0109
+    ],
+    "titles5": 0.7039,
+    "titles5VsHold": [
+     0.444,
+     0.0259
+    ],
+    "playoffs3": 0.5717,
+    "playoffs3VsHold": [
+     -0.5179,
+     0.0361
+    ],
+    "playoffs5": 2.3219,
+    "playoffs5VsHold": [
+     0.3158,
+     0.0555
+    ],
+    "low5": 2.2318,
+    "low5VsHold": [
+     0.1192,
+     0.0559
+    ],
+    "wins5": 6.6891,
+    "wins5VsHold": [
+     0.2441,
+     0.0727
+    ],
+    "champion5": 0.66,
+    "champion5VsHold": [
+     0.3767,
+     0.052
+    ],
+    "competitive5": 2.35,
+    "competitive5VsHold": [
+     0.3967,
+     0.0815
+    ],
+    "assets3": 1.7308,
+    "assets3VsHold": [
+     0.7155,
+     0.0193
+    ],
+    "assets5": 1.5659,
+    "assets5VsHold": [
+     0.5263,
+     0.022
+    ],
+    "trades": 25.4467,
+    "tradesVsHold": [
+     25.4467,
+     0.07
+    ]
+   },
+   "consolidate": {
+    "titleByYear": [
+     0.071,
+     0.1272,
+     0.1189,
+     0.074,
+     0.0692
+    ],
+    "playoffsByYear": [
+     0.48,
+     0.6218,
+     0.6076,
+     0.4836,
+     0.4257
+    ],
+    "worstYearPlayoffs": 0.1999,
+    "dayOneRankYear1": 6.9833,
+    "titles3": 0.3171,
+    "titles3VsHold": [
+     0.1854,
+     0.0141
+    ],
+    "titles5": 0.4603,
+    "titles5VsHold": [
+     0.2004,
+     0.0211
+    ],
+    "playoffs3": 1.7094,
+    "playoffs3VsHold": [
+     0.6199,
+     0.0304
+    ],
+    "playoffs5": 2.6187,
+    "playoffs5VsHold": [
+     0.6126,
+     0.0526
+    ],
+    "low5": 1.5071,
+    "low5VsHold": [
+     -0.6056,
+     0.0499
+    ],
+    "wins5": 7.1513,
+    "wins5VsHold": [
+     0.7063,
+     0.0571
+    ],
+    "champion5": 0.44,
+    "champion5VsHold": [
+     0.1567,
+     0.046
+    ],
+    "competitive5": 2.7433,
+    "competitive5VsHold": [
+     0.79,
+     0.0842
+    ],
+    "assets3": 0.6845,
+    "assets3VsHold": [
+     -0.3309,
+     0.012
+    ],
+    "assets5": 0.5339,
+    "assets5VsHold": [
+     -0.5057,
+     0.0137
+    ],
+    "trades": 17.2867,
+    "tradesVsHold": [
+     17.2867,
+     0.1115
+    ]
+   }
+  }
+ }
+}

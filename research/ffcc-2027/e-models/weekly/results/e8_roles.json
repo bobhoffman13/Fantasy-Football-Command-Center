@@ -1,0 +1,1069 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "base": "average of the 4 games before",
+  "future": "average of the 3 games after",
+  "intervals": "95% t interval over 13 seasons"
+ },
+ "stability": {
+  "QB expected points": {
+   "mean": 0.4387,
+   "lo": 0.3702,
+   "hi": 0.5072,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 2976
+  },
+  "QB points": {
+   "mean": 0.3789,
+   "lo": 0.3313,
+   "hi": 0.4264,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 2971
+  },
+  "RB target share": {
+   "mean": 0.4899,
+   "lo": 0.4125,
+   "hi": 0.5674,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 3195
+  },
+  "RB carry share": {
+   "mean": 0.7086,
+   "lo": 0.6678,
+   "hi": 0.7495,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 4785
+  },
+  "RB snap share": {
+   "mean": 0.6677,
+   "lo": 0.624,
+   "hi": 0.7115,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 4533
+  },
+  "RB expected points": {
+   "mean": 0.666,
+   "lo": 0.6304,
+   "hi": 0.7015,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 5646
+  },
+  "RB points": {
+   "mean": 0.5741,
+   "lo": 0.5293,
+   "hi": 0.6188,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 5489
+  },
+  "WR target share": {
+   "mean": 0.7008,
+   "lo": 0.6756,
+   "hi": 0.726,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 9163
+  },
+  "WR snap share": {
+   "mean": 0.7165,
+   "lo": 0.692,
+   "hi": 0.7409,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 10165
+  },
+  "WR expected points": {
+   "mean": 0.6631,
+   "lo": 0.633,
+   "hi": 0.6932,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 8882
+  },
+  "WR points": {
+   "mean": 0.5408,
+   "lo": 0.514,
+   "hi": 0.5676,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 8560
+  },
+  "TE target share": {
+   "mean": 0.6462,
+   "lo": 0.6218,
+   "hi": 0.6706,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 3525
+  },
+  "TE snap share": {
+   "mean": 0.7804,
+   "lo": 0.7636,
+   "hi": 0.7972,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 5897
+  },
+  "TE expected points": {
+   "mean": 0.5621,
+   "lo": 0.5239,
+   "hi": 0.6002,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 3329
+  },
+  "TE points": {
+   "mean": 0.4796,
+   "lo": 0.4275,
+   "hi": 0.5317,
+   "seasons": 13,
+   "positive_seasons": 13,
+   "n": 3250
+  }
+ },
+ "belief_in_a_change": {
+  "WR target share": {
+   "1 game": {
+    "believe": {
+     "mean": 0.2252,
+     "lo": 0.2115,
+     "hi": 0.2389,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 11871,
+    "share_kept_after_jump_of_0.1": {
+     "mean": 0.2342,
+     "lo": 0.2089,
+     "hi": 0.2595,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 1565
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.2788,
+     "lo": 0.2056,
+     "hi": 0.352,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 388
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.2154,
+     "lo": 0.1859,
+     "hi": 0.2449,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 1177
+    },
+    "share_kept_after_drop": {
+     "mean": 0.3226,
+     "lo": 0.3,
+     "hi": 0.3453,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 1264
+    }
+   },
+   "2 games": {
+    "believe": {
+     "mean": 0.3798,
+     "lo": 0.3581,
+     "hi": 0.4016,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 10260,
+    "share_kept_after_jump_of_0.1": {
+     "mean": 0.4128,
+     "lo": 0.3615,
+     "hi": 0.4642,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 855
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.4445,
+     "lo": 0.3492,
+     "hi": 0.5399,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 307
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.3829,
+     "lo": 0.3355,
+     "hi": 0.4303,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 548
+    },
+    "share_kept_after_drop": {
+     "mean": 0.4951,
+     "lo": 0.4726,
+     "hi": 0.5176,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 653
+    }
+   },
+   "3 games": {
+    "believe": {
+     "mean": 0.4946,
+     "lo": 0.4656,
+     "hi": 0.5237,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 8788,
+    "share_kept_after_jump_of_0.1": {
+     "mean": 0.518,
+     "lo": 0.4659,
+     "hi": 0.5701,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 563
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.5489,
+     "lo": 0.4666,
+     "hi": 0.6312,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 272
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.4605,
+     "lo": 0.3939,
+     "hi": 0.5271,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 291
+    },
+    "share_kept_after_drop": {
+     "mean": 0.6008,
+     "lo": 0.5601,
+     "hi": 0.6415,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 416
+    }
+   }
+  },
+  "TE target share": {
+   "1 game": {
+    "believe": {
+     "mean": 0.2149,
+     "lo": 0.1972,
+     "hi": 0.2326,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 5036,
+    "share_kept_after_jump_of_0.08": {
+     "mean": 0.2241,
+     "lo": 0.1987,
+     "hi": 0.2494,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 903
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.3296,
+     "lo": 0.2358,
+     "hi": 0.4235,
+     "seasons": 10,
+     "positive_seasons": 10,
+     "n": 80
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.2124,
+     "lo": 0.1878,
+     "hi": 0.237,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 823
+    },
+    "share_kept_after_drop": {
+     "mean": 0.2925,
+     "lo": 0.2592,
+     "hi": 0.3257,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 617
+    }
+   },
+   "2 games": {
+    "believe": {
+     "mean": 0.3615,
+     "lo": 0.332,
+     "hi": 0.391,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 4254,
+    "share_kept_after_jump_of_0.08": {
+     "mean": 0.369,
+     "lo": 0.3106,
+     "hi": 0.4274,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 475
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.4234,
+     "lo": 0.2702,
+     "hi": 0.5765,
+     "seasons": 9,
+     "positive_seasons": 9,
+     "n": 78
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.3526,
+     "lo": 0.2997,
+     "hi": 0.4056,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 397
+    },
+    "share_kept_after_drop": {
+     "mean": 0.5019,
+     "lo": 0.4361,
+     "hi": 0.5676,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 317
+    }
+   },
+   "3 games": {
+    "believe": {
+     "mean": 0.4635,
+     "lo": 0.4298,
+     "hi": 0.4972,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 3607,
+    "share_kept_after_jump_of_0.08": {
+     "mean": 0.4609,
+     "lo": 0.3907,
+     "hi": 0.5312,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 333
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.4966,
+     "lo": 0.2991,
+     "hi": 0.6942,
+     "seasons": 7,
+     "positive_seasons": 7,
+     "n": 74
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.4474,
+     "lo": 0.3686,
+     "hi": 0.5263,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 259
+    },
+    "share_kept_after_drop": {
+     "mean": 0.5498,
+     "lo": 0.4691,
+     "hi": 0.6305,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 219
+    }
+   }
+  },
+  "RB carry share": {
+   "1 game": {
+    "believe": {
+     "mean": 0.3948,
+     "lo": 0.3552,
+     "hi": 0.4344,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 6276,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.4129,
+     "lo": 0.347,
+     "hi": 0.4788,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 898
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.4626,
+     "lo": 0.3564,
+     "hi": 0.5688,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 254
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.3933,
+     "lo": 0.3313,
+     "hi": 0.4553,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 644
+    },
+    "share_kept_after_drop": {
+     "mean": 0.455,
+     "lo": 0.4124,
+     "hi": 0.4977,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 708
+    }
+   },
+   "2 games": {
+    "believe": {
+     "mean": 0.5529,
+     "lo": 0.5037,
+     "hi": 0.6021,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 5412,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.613,
+     "lo": 0.5235,
+     "hi": 0.7025,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 606
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.6091,
+     "lo": 0.5152,
+     "hi": 0.7031,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 274
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.6179,
+     "lo": 0.5174,
+     "hi": 0.7183,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 332
+    },
+    "share_kept_after_drop": {
+     "mean": 0.639,
+     "lo": 0.5584,
+     "hi": 0.7196,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 444
+    }
+   },
+   "3 games": {
+    "believe": {
+     "mean": 0.6308,
+     "lo": 0.5822,
+     "hi": 0.6794,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 4601,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.6935,
+     "lo": 0.6073,
+     "hi": 0.7797,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 514
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.6506,
+     "lo": 0.5587,
+     "hi": 0.7425,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 283
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.759,
+     "lo": 0.6305,
+     "hi": 0.8876,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 231
+    },
+    "share_kept_after_drop": {
+     "mean": 0.7327,
+     "lo": 0.6346,
+     "hi": 0.8309,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 311
+    }
+   }
+  },
+  "RB target share": {
+   "1 game": {
+    "believe": {
+     "mean": 0.1686,
+     "lo": 0.1438,
+     "hi": 0.1934,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 4931,
+    "share_kept_after_jump_of_0.06": {
+     "mean": 0.1606,
+     "lo": 0.1215,
+     "hi": 0.1997,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 1273
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.2306,
+     "lo": 0.1527,
+     "hi": 0.3085,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 198
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.1419,
+     "lo": 0.1047,
+     "hi": 0.179,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 1075
+    },
+    "share_kept_after_drop": {
+     "mean": 0.3745,
+     "lo": 0.3345,
+     "hi": 0.4146,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 947
+    }
+   },
+   "2 games": {
+    "believe": {
+     "mean": 0.2926,
+     "lo": 0.2631,
+     "hi": 0.3221,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 4139,
+    "share_kept_after_jump_of_0.06": {
+     "mean": 0.3137,
+     "lo": 0.2642,
+     "hi": 0.3631,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 731
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.3455,
+     "lo": 0.2219,
+     "hi": 0.4691,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 188
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.2916,
+     "lo": 0.255,
+     "hi": 0.3282,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 543
+    },
+    "share_kept_after_drop": {
+     "mean": 0.5226,
+     "lo": 0.4725,
+     "hi": 0.5728,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 609
+    }
+   },
+   "3 games": {
+    "believe": {
+     "mean": 0.3816,
+     "lo": 0.3421,
+     "hi": 0.4211,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 3488,
+    "share_kept_after_jump_of_0.06": {
+     "mean": 0.3965,
+     "lo": 0.3235,
+     "hi": 0.4695,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 485
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.3978,
+     "lo": 0.2287,
+     "hi": 0.5669,
+     "seasons": 12,
+     "positive_seasons": 10,
+     "n": 151
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.3686,
+     "lo": 0.2806,
+     "hi": 0.4566,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 334
+    },
+    "share_kept_after_drop": {
+     "mean": 0.6291,
+     "lo": 0.5713,
+     "hi": 0.687,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 442
+    }
+   }
+  },
+  "WR snap share": {
+   "1 game": {
+    "believe": {
+     "mean": 0.4308,
+     "lo": 0.413,
+     "hi": 0.4487,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 12714,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.5212,
+     "lo": 0.4747,
+     "hi": 0.5678,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 1639
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.4943,
+     "lo": 0.4121,
+     "hi": 0.5766,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 574
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.5377,
+     "lo": 0.4938,
+     "hi": 0.5817,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 1065
+    },
+    "share_kept_after_drop": {
+     "mean": 0.4633,
+     "lo": 0.4317,
+     "hi": 0.4949,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 1329
+    }
+   },
+   "2 games": {
+    "believe": {
+     "mean": 0.5849,
+     "lo": 0.564,
+     "hi": 0.6058,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 11094,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.675,
+     "lo": 0.6369,
+     "hi": 0.713,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 1254
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.6665,
+     "lo": 0.6039,
+     "hi": 0.7291,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 610
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.68,
+     "lo": 0.6138,
+     "hi": 0.7462,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 644
+    },
+    "share_kept_after_drop": {
+     "mean": 0.6001,
+     "lo": 0.5524,
+     "hi": 0.6478,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 1002
+    }
+   },
+   "3 games": {
+    "believe": {
+     "mean": 0.6783,
+     "lo": 0.6482,
+     "hi": 0.7085,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 9500,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.7816,
+     "lo": 0.7371,
+     "hi": 0.8261,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 1008
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.7577,
+     "lo": 0.6979,
+     "hi": 0.8176,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 579
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.8071,
+     "lo": 0.7316,
+     "hi": 0.8826,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 429
+    },
+    "share_kept_after_drop": {
+     "mean": 0.7066,
+     "lo": 0.6618,
+     "hi": 0.7514,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 823
+    }
+   }
+  },
+  "TE snap share": {
+   "1 game": {
+    "believe": {
+     "mean": 0.4001,
+     "lo": 0.3687,
+     "hi": 0.4315,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 7635,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.4569,
+     "lo": 0.4114,
+     "hi": 0.5023,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 873
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.4524,
+     "lo": 0.364,
+     "hi": 0.5409,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 183
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.4555,
+     "lo": 0.4059,
+     "hi": 0.5052,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 690
+    },
+    "share_kept_after_drop": {
+     "mean": 0.4541,
+     "lo": 0.4072,
+     "hi": 0.5011,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 642
+    }
+   },
+   "2 games": {
+    "believe": {
+     "mean": 0.5518,
+     "lo": 0.5209,
+     "hi": 0.5828,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 6621,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.6315,
+     "lo": 0.5809,
+     "hi": 0.6822,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 578
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.6302,
+     "lo": 0.5637,
+     "hi": 0.6967,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 202
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.6285,
+     "lo": 0.5703,
+     "hi": 0.6867,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 376
+    },
+    "share_kept_after_drop": {
+     "mean": 0.5865,
+     "lo": 0.5161,
+     "hi": 0.6568,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 456
+    }
+   },
+   "3 games": {
+    "believe": {
+     "mean": 0.6505,
+     "lo": 0.6168,
+     "hi": 0.6841,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 5712,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.7654,
+     "lo": 0.6897,
+     "hi": 0.8411,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 477
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.7415,
+     "lo": 0.6414,
+     "hi": 0.8416,
+     "seasons": 12,
+     "positive_seasons": 12,
+     "n": 211
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.777,
+     "lo": 0.7033,
+     "hi": 0.8506,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 266
+    },
+    "share_kept_after_drop": {
+     "mean": 0.6857,
+     "lo": 0.5926,
+     "hi": 0.7787,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 344
+    }
+   }
+  },
+  "RB snap share": {
+   "1 game": {
+    "believe": {
+     "mean": 0.3908,
+     "lo": 0.356,
+     "hi": 0.4256,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 6223,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.4355,
+     "lo": 0.3738,
+     "hi": 0.4973,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 857
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.4449,
+     "lo": 0.367,
+     "hi": 0.5228,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 272
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.432,
+     "lo": 0.3668,
+     "hi": 0.4971,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 585
+    },
+    "share_kept_after_drop": {
+     "mean": 0.4812,
+     "lo": 0.4332,
+     "hi": 0.5292,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 609
+    }
+   },
+   "2 games": {
+    "believe": {
+     "mean": 0.537,
+     "lo": 0.494,
+     "hi": 0.58,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 5331,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.6171,
+     "lo": 0.548,
+     "hi": 0.6861,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 579
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.5901,
+     "lo": 0.5012,
+     "hi": 0.6789,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 288
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.6384,
+     "lo": 0.5611,
+     "hi": 0.7158,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 291
+    },
+    "share_kept_after_drop": {
+     "mean": 0.649,
+     "lo": 0.587,
+     "hi": 0.711,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 409
+    }
+   },
+   "3 games": {
+    "believe": {
+     "mean": 0.6133,
+     "lo": 0.5689,
+     "hi": 0.6577,
+     "seasons": 13,
+     "positive_seasons": 13
+    },
+    "n": 4537,
+    "share_kept_after_jump_of_0.2": {
+     "mean": 0.6702,
+     "lo": 0.5867,
+     "hi": 0.7538,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 469
+    },
+    "jump_while_teammate_out": {
+     "mean": 0.6381,
+     "lo": 0.5349,
+     "hi": 0.7412,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 284
+    },
+    "jump_with_everybody_healthy": {
+     "mean": 0.7302,
+     "lo": 0.6123,
+     "hi": 0.8482,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 185
+    },
+    "share_kept_after_drop": {
+     "mean": 0.7248,
+     "lo": 0.6355,
+     "hi": 0.8142,
+     "seasons": 13,
+     "positive_seasons": 13,
+     "n": 318
+    }
+   }
+  }
+ },
+ "params": {
+  "believe": {
+   "WR target share": {
+    "1 game": 0.2252,
+    "2 games": 0.3798,
+    "3 games": 0.4946
+   },
+   "TE target share": {
+    "1 game": 0.2149,
+    "2 games": 0.3615,
+    "3 games": 0.4635
+   },
+   "RB carry share": {
+    "1 game": 0.3948,
+    "2 games": 0.5529,
+    "3 games": 0.6308
+   },
+   "RB target share": {
+    "1 game": 0.1686,
+    "2 games": 0.2926,
+    "3 games": 0.3816
+   },
+   "WR snap share": {
+    "1 game": 0.4308,
+    "2 games": 0.5849,
+    "3 games": 0.6783
+   },
+   "TE snap share": {
+    "1 game": 0.4001,
+    "2 games": 0.5518,
+    "3 games": 0.6505
+   },
+   "RB snap share": {
+    "1 game": 0.3908,
+    "2 games": 0.537,
+    "3 games": 0.6133
+   }
+  },
+  "how": "new expectation = old share + believe * (share since the change - old share)",
+  "label": "REAL, 2014-2026"
+ }
+}

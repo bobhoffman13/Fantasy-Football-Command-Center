@@ -1,0 +1,105 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC data, measured in Chromium",
+  "script": "browser/refresh.mjs",
+  "leagues": 5,
+  "clock": "starts 2026-12-20T15:00:00Z, moved by the script",
+  "note": "Players in the fixtures are recorded names with invented numbers."
+ },
+ "ruled_out_on_sunday": {
+  "starter_was_recommended": true,
+  "after_4_hours_and_coming_back": "still recommended",
+  "home_refresh": {
+   "says": "Updated 0s ago",
+   "sources": "Based on your “Smoke Rankings” rankings, public market values (FantasyCalc), live NFL data (injuries, depth chart, age, byes).",
+   "player_requests": 0,
+   "roster_requests": 0
+  },
+  "home_refresh_again_at_once": {
+   "says": "Updated 0s ago",
+   "requests": 0
+  },
+  "lineup_after_refresh": "still recommended",
+  "lineup_shows_age_of_injury_data": false,
+  "lineup_has_refresh_button": false,
+  "after_closing_and_reopening_the_app": "still recommended",
+  "after_24_hours": "benched"
+ },
+ "kept_alive_into_the_next_week": {
+  "requests_on_coming_back": {
+   "/league/<league>/transactions/15": 5
+  },
+  "header_on_coming_back": "Week 15",
+  "header_after_moving_around": "Week 15",
+  "warns_that_rankings_are_for_an_older_week": false,
+  "matchup_week_shown": "Week 15",
+  "header_after_restart": "Week 16",
+  "warns_after_restart": true
+ },
+ "new_rankings_arrive_on_an_open_screen": {
+  "toast_on_home": "Rankings updated: weekly QB",
+  "footer_promises": "Rebuilds automatically when your rankings change.",
+  "open_plan_changed": false,
+  "plan_changed_after_leaving_and_returning": false,
+  "plan_changed_after_refresh": true,
+  "advice_that_was_missing": "Start Cam Miller over Sam Darnold",
+  "lineup_qb_before": "Cam Miller",
+  "toast_on_lineup": "Rankings updated: weekly QB",
+  "lineup_qb_on_the_open_screen": "Cam Miller",
+  "lineup_qb_after_leaving_and_returning": "Sam Darnold"
+ },
+ "start_when_league_list_fails_503": {
+  "after_3_seconds": "screen shown",
+  "home": {
+   "leagues_shown": "0",
+   "any_error_or_retry": false
+  },
+  "leagues_screen": "Connect your account in Setup to see your leagues.",
+  "setup_says": "Connected as smoketest · 0 leagues",
+  "recovers_without_restart": false,
+  "recovers_with_restart": true
+ },
+ "start_when_league_list_fails_429_too_many_requests": {
+  "after_3_seconds": "screen shown",
+  "home": {
+   "leagues_shown": "0",
+   "any_error_or_retry": false
+  },
+  "leagues_screen": "Connect your account in Setup to see your leagues.",
+  "setup_says": "Connected as smoketest · 0 leagues",
+  "recovers_without_restart": false,
+  "recovers_with_restart": true
+ },
+ "start_when_league_list_fails_connection_dropped": {
+  "after_3_seconds": "screen shown",
+  "home": {
+   "leagues_shown": "0",
+   "any_error_or_retry": false
+  },
+  "leagues_screen": "Connect your account in Setup to see your leagues.",
+  "setup_says": "Connected as smoketest · 0 leagues",
+  "recovers_without_restart": false,
+  "recovers_with_restart": true
+ },
+ "start_when_league_list_fails_never_answers": {
+  "after_3_seconds": "empty screen, no spinner, no message",
+  "after_15_seconds": "still empty"
+ },
+ "one_of_five_leagues_fails": {
+  "cards": [
+   "8-6 4th of 12 In playoff spot",
+   "6-8 7th of 10 Outside",
+   "⚠ Sleeper API error (503). Try again shortly.",
+   "8-6 4th of 12 In playoff spot",
+   "6-8 7th of 10 Outside"
+  ],
+  "retry_offered": false,
+  "after_recovery_and_returning": "8-6 4th of 12 In playoff spot"
+ },
+ "fast_switching": {
+  "lineup_belongs_to_last_choice": true,
+  "slots": 8,
+  "last_tab_wins": true,
+  "page_errors": []
+ }
+}

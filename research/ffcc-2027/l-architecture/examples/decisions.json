@@ -1,0 +1,11 @@
+{
+  "lineup": { "id": "lineup-2026-w16-one", "kind": "lineup", "league": "League One", "do": { "take": ["Luca Vostrikova"], "instead": ["Rook Abernale"], "slot": "FLEX" }, "by": "2026-12-27T18:00:00Z", "byText": "Sunday 10:00 AM", "confidence": "medium",
+    "facts": [{ "of": "Luca Vostrikova", "what": "projection", "value": 14.2 }, { "of": "Rook Abernale", "what": "projection", "value": 11.8 }, { "of": null, "what": "gain", "value": 2.4 }, { "of": "Luca Vostrikova", "what": "chance", "value": 58 }, { "of": "Rook Abernale", "what": "status", "value": "questionable" }],
+    "warnings": ["The final list of inactive players comes at 8:30 AM."] },
+  "waiver": { "id": "waiver-2026-w16-two", "kind": "waiver", "league": "League Two", "do": { "take": ["Vance Wrenfield"], "instead": ["Kesh Hollinswood"] }, "by": "2026-12-30T08:00:00Z", "byText": "Wednesday 12:00 AM", "confidence": "low",
+    "facts": [{ "of": "Vance Wrenfield", "what": "bid", "value": 12 }, { "of": null, "what": "left", "value": 61 }, { "of": null, "what": "gain", "value": 1.9 }], "warnings": [] },
+  "trade": { "id": "trade-2026-12-23-three", "kind": "trade", "league": "League Three", "do": { "take": ["Deshan Umberfield"], "instead": ["Luca Vostrikova", "Rook Abernale"], "with": "Team C" }, "by": null, "byText": null, "confidence": "low",
+    "facts": [{ "of": null, "what": "giveValue", "value": 5480 }, { "of": null, "what": "getValue", "value": 5900 }, { "of": "Team C", "what": "accept", "value": 35 }], "warnings": ["Dynasty rankings are 21 days old."] },
+  "draft": { "id": "draft-2027-p29-four", "kind": "draft", "league": "League Four", "do": { "take": ["Kesh Hollinswood"], "instead": [] }, "by": null, "byText": null, "confidence": "medium",
+    "facts": [{ "of": "Kesh Hollinswood", "what": "rank", "value": 31 }, { "of": "Kesh Hollinswood", "what": "gone", "value": 70 }], "warnings": [] }
+}

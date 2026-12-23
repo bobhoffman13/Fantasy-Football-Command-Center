@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ffcc-briefing-1",
+  "title": "What the app tells an assistant (R2D2). Read only. Version 1.",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "version", "id", "madeAt", "validUntil", "inputs", "decisions"],
+  "properties": {
+    "format": { "const": "ffcc-briefing" }, "version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^b-[a-z0-9-]{8,40}$" },
+    "madeAt": { "$ref": "#/$defs/time" }, "validUntil": { "$ref": "#/$defs/time" },
+    "inputs": { "type": "array", "maxItems": 12, "items": { "type": "object", "additionalProperties": false, "required": ["what", "verdict", "says"],
+      "properties": { "what": { "$ref": "#/$defs/short" }, "verdict": { "enum": ["use", "warn", "fallback", "refuse"] }, "says": { "$ref": "#/$defs/text" } } } },
+    "decisions": { "type": "array", "maxItems": 25, "items": { "$ref": "#/$defs/decision" } }
+  },
+  "$defs": {
+    "time": { "type": "string", "format": "date-time" },
+    "short": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+    "decision": { "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "league", "headline", "why", "by", "confidence", "warnings", "options"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]{4,60}$" }, "kind": { "enum": ["lineup", "waiver", "trade", "draft"] }, "league": { "$ref": "#/$defs/short" },
+        "headline": { "$ref": "#/$defs/text" }, "why": { "$ref": "#/$defs/text" },
+        "by": { "anyOf": [{ "$ref": "#/$defs/time" }, { "type": "null" }] },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "warnings": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/text" } },
+        "options": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "type": "object", "additionalProperties": false, "required": ["id", "text"], "properties": { "id": { "type": "string", "pattern": "^[a-z0-9-]{1,20}$" }, "text": { "$ref": "#/$defs/text" } } } }
+      } }
+  }
+}

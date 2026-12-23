@@ -1,0 +1,28 @@
+/** Speed, memory and size.   node research/ffcc-2027/g-draft/bench.mjs [--browser]     -> results/speed.json
+ *  Runs the same page code in Node and, with --browser, in Chromium with the processor slowed 1, 4 and 6 times (Playwright). */
+
+export async function measure(base, read, repeats = 15) {
+  const M = await import(`${base}draft.mjs`), { makeMock } = await import(`${base}mock.mjs`), curves = (await read('params/curves.json'))['2026'], room = (await read('params/room.json')).managed, out = {}, q = (a, p) => { a.sort((x, y) => x - y); return +a[Math.min(a.length - 1, Math.floor(p * a.length))].toFixed(1); };
+  const SF = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'SUPER_FLEX', 'K', 'DEF'];
+  for (const [name, o] of [['12 teams, 1QB', {}], ['12 teams, Superflex', { slots: SF }]]) {
+    const mocks = [0, 30, 75, 130, 170].map((n) => makeMock({ ...o, seat: 8, curves, room, upTo: n })), r = (out[name] = {});
+    for (const [label, opt] of [['depth 0', { depth: 0 }], ['depth 1', { depth: 1 }], ['depth 2', { depth: 2 }], ['depth 3', { depth: 3 }], ['whole draft', { depth: 'all' }]]) { const t = []; for (let k = 0; k < repeats; k++) for (const m of mocks) { const a = performance.now(); M.advise(M.readDraft(m), m.board, { room, ...opt }); const b = performance.now(); if (k > 1) t.push(b - a); } r[label] = { medianMs: q(t, 0.5), p95Ms: q(t, 0.95), worstMs: q(t, 1) }; }
+    const t = []; for (let k = 0; k < 5; k++) { const a = performance.now(); M.makeBoard(mocks[0].list, { league: mocks[0].league, curves }); t.push(performance.now() - a); } r['build the board (once a day)'] = { medianMs: q(t, 0.5) }; const s = []; for (let k = 0; k < 4; k++) { const m = mocks[2], st = M.readDraft(m), a = performance.now(); M.suggestTrades(st, m.board, { room, reach: 4 }); s.push(performance.now() - a); } r['pick trades (on request)'] = { medianMs: q(s, 0.5) };
+  }
+  return out;
+}
+if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('bench.mjs')) {   // Node only from here: the browser loads this file too
+  const [{ createServer }, { readFileSync, writeFileSync, existsSync }, { createRequire }, { extname, join, normalize }, { fileURLToPath }, { gzipSync }, { loadavg }] = await Promise.all(['http', 'fs', 'module', 'path', 'url', 'zlib', 'os'].map((m) => import(`node:${m}`)));
+  const HERE = new URL('.', import.meta.url), ROOT = fileURLToPath(new URL('../../../', import.meta.url)), F = new URL('results/speed.json', HERE), out = existsSync(F) ? JSON.parse(readFileSync(F)) : {}, get = (u) => JSON.parse(readFileSync(new URL(u, HERE)));
+  out._meta = { label: 'measured on a shared cloud machine (other work running), so real numbers are lower', date: new Date().toISOString().slice(0, 10), node: process.version }; const kb = (s) => ({ kB: +(s.length / 1024).toFixed(1), gzipKB: +(gzipSync(s).length / 1024).toFixed(1) });
+  if (!process.argv.includes('--browser')) { global.gc?.(); const h0 = process.memoryUsage().heapUsed; out.node = { load: +loadavg()[0].toFixed(1), ...(await measure(HERE.href, get)) }; out.node.heapGrowthMB = +((process.memoryUsage().heapUsed - h0) / 1048576).toFixed(1); }
+  const { makePlayers } = await import('./mock.mjs'), c = get('params/curves.json')['2026']; out.size = { engine: kb(readFileSync(new URL('draft.mjs', HERE))), 'player list (312 players)': kb(JSON.stringify(makePlayers())), 'value curves of one season': kb(JSON.stringify(c)), 'room model': kb(readFileSync(new URL('params/room.json', HERE))) };
+  if (process.argv.includes('--browser')) {
+    const req = createRequire(import.meta.url); let pw; try { pw = req('playwright'); } catch { pw = req(`${process.execPath.replace(/bin\/node$/, '')}lib/node_modules/playwright`); }
+    const type = { '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.html': 'text/html' }, srv = createServer((rq, rs) => { const p = join(ROOT, normalize(decodeURIComponent(rq.url.split('?')[0]))); if (rq.url === '/blank') { rs.setHeader('content-type', 'text/html'); rs.end('<!doctype html><title>bench</title>'); return; } if (!p.startsWith(ROOT) || !existsSync(p)) { rs.statusCode = 404; rs.end(); return; } rs.setHeader('content-type', type[extname(p)] || 'text/plain'); rs.end(readFileSync(p)); }); await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${srv.address().port}`, b = await pw.chromium.launch(), page = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(), cdp = await page.context().newCDPSession(page); await page.goto(`${url}/blank`); out.chromium = { version: b.version() };
+    for (const rate of [1, 4, 6]) { await cdp.send('Emulation.setCPUThrottlingRate', { rate }); const r = await page.evaluate(async (base) => { const { measure } = await import(`${base}bench.mjs`); return measure(base, async (u) => (await fetch(base + u)).json(), 5); }, `${url}/research/ffcc-2027/g-draft/`); out.chromium[`slowed ${rate}x`] = { load: +loadavg()[0].toFixed(1), ...r }; }
+    await cdp.send('HeapProfiler.collectGarbage'); out.chromium.heapMB = +((await cdp.send('Runtime.getHeapUsage')).usedSize / 1048576).toFixed(1); await b.close(); srv.close();
+  }
+  writeFileSync(F, JSON.stringify(out, null, 1)); for (const [k, v] of Object.entries(process.argv.includes('--browser') ? out.chromium : { node: out.node })) if (typeof v === 'object') for (const [n, r] of Object.entries(v)) if (typeof r === 'object') console.log(k, '|', n, '|', Object.entries(r).map(([d, x]) => `${d} ${x.medianMs}${x.p95Ms ? `/${x.p95Ms}` : ''}`).join(', ')); console.log(out.size, out.chromium?.heapMB, out.node?.heapGrowthMB);
+}

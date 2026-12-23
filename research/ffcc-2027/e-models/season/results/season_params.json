@@ -1,0 +1,657 @@
+{
+ "_meta": {
+  "evidence": "REAL unless marked",
+  "source": "nflverse, ffverse ffopportunity, FantasyPros consensus pages archived by DynastyProcess",
+  "report": "e-models/season/REPORT.md",
+  "refresh": "once a year, in February"
+ },
+ "value_change": {
+  "reading": "relative_12m = value won over players at the same price after 12 months, share of the price; kept_12m = value left per 1.00 paid",
+  "age_groups": {
+   "QB": {
+    "young_below": 26,
+    "old_from": 33
+   },
+   "RB": {
+    "young_below": 24,
+    "old_from": 26
+   },
+   "WR": {
+    "young_below": 25,
+    "old_from": 29
+   },
+   "TE": {
+    "young_below": 25,
+    "old_from": 30
+   }
+  },
+  "superflex": {
+   "QB_old": {
+    "relative_12m": -0.2685,
+    "ci95": [
+     -0.4187,
+     -0.1182
+    ],
+    "kept_12m": 0.5716
+   },
+   "QB_prime": {
+    "relative_12m": 0.0379,
+    "ci95": [
+     -0.0304,
+     0.1062
+    ],
+    "kept_12m": 0.9178
+   },
+   "QB_young": {
+    "relative_12m": 0.1522,
+    "ci95": [
+     0.0572,
+     0.2472
+    ],
+    "kept_12m": 1.009
+   },
+   "RB_old": {
+    "relative_12m": -0.2416,
+    "ci95": [
+     -0.3247,
+     -0.1585
+    ],
+    "kept_12m": 0.5902
+   },
+   "RB_prime": {
+    "relative_12m": -0.0487,
+    "ci95": [
+     -0.2388,
+     0.1413
+    ],
+    "kept_12m": 0.7567
+   },
+   "RB_young": {
+    "relative_12m": -0.0026,
+    "ci95": [
+     -0.0834,
+     0.0781
+    ],
+    "kept_12m": 0.8536
+   },
+   "TE_old": {
+    "relative_12m": -0.1969,
+    "ci95": [
+     -0.472,
+     0.0782
+    ],
+    "kept_12m": 0.6401
+   },
+   "TE_prime": {
+    "relative_12m": -0.0901,
+    "ci95": [
+     -0.1585,
+     -0.0216
+    ],
+    "kept_12m": 0.7547
+   },
+   "TE_young": {
+    "relative_12m": 0.1188,
+    "ci95": [
+     -0.0711,
+     0.3087
+    ],
+    "kept_12m": 0.9696
+   },
+   "WR_old": {
+    "relative_12m": -0.3804,
+    "ci95": [
+     -0.5605,
+     -0.2004
+    ],
+    "kept_12m": 0.4896
+   },
+   "WR_prime": {
+    "relative_12m": -0.0677,
+    "ci95": [
+     -0.1513,
+     0.0159
+    ],
+    "kept_12m": 0.7709
+   },
+   "WR_young": {
+    "relative_12m": 0.167,
+    "ci95": [
+     0.0586,
+     0.2755
+    ],
+    "kept_12m": 1.0123
+   }
+  },
+  "one_qb": {
+   "QB_old": {
+    "relative_12m": -0.4214,
+    "ci95": [
+     -0.6798,
+     -0.1629
+    ],
+    "kept_12m": 0.5214
+   },
+   "QB_prime": {
+    "relative_12m": 0.0305,
+    "ci95": [
+     -0.1655,
+     0.2265
+    ],
+    "kept_12m": 0.9275
+   },
+   "QB_young": {
+    "relative_12m": 0.193,
+    "ci95": [
+     0.1167,
+     0.2692
+    ],
+    "kept_12m": 1.0423
+   },
+   "RB_old": {
+    "relative_12m": -0.2831,
+    "ci95": [
+     -0.4084,
+     -0.1578
+    ],
+    "kept_12m": 0.561
+   },
+   "RB_prime": {
+    "relative_12m": -0.0019,
+    "ci95": [
+     -0.1119,
+     0.1082
+    ],
+    "kept_12m": 0.8094
+   },
+   "RB_young": {
+    "relative_12m": 0.0289,
+    "ci95": [
+     -0.0203,
+     0.0781
+    ],
+    "kept_12m": 0.8736
+   },
+   "TE_old": {
+    "relative_12m": -0.0682,
+    "ci95": [
+     -0.3105,
+     0.1742
+    ],
+    "kept_12m": 0.7389
+   },
+   "TE_prime": {
+    "relative_12m": -0.063,
+    "ci95": [
+     -0.1189,
+     -0.0072
+    ],
+    "kept_12m": 0.7565
+   },
+   "TE_young": {
+    "relative_12m": 0.1589,
+    "ci95": [
+     0.038,
+     0.2798
+    ],
+    "kept_12m": 1.0023
+   },
+   "WR_old": {
+    "relative_12m": -0.3959,
+    "ci95": [
+     -0.5091,
+     -0.2828
+    ],
+    "kept_12m": 0.4589
+   },
+   "WR_prime": {
+    "relative_12m": -0.0425,
+    "ci95": [
+     -0.0956,
+     0.0106
+    ],
+    "kept_12m": 0.7915
+   },
+   "WR_young": {
+    "relative_12m": 0.1863,
+    "ci95": [
+     0.0822,
+     0.2904
+    ],
+    "kept_12m": 1.0144
+   }
+  },
+  "share_of_the_loss_of_older_players_from_september_to_february": {
+   "superflex": 0.7594,
+   "one_qb": 0.7493
+  }
+ },
+ "still_useful": {
+  "reading": "probability = 1 / (1 + exp(-(intercept + sum of coefficient x input))), asked after a season in which he was useful",
+  "useful": {
+   "QB": 32,
+   "RB": 48,
+   "WR": 72,
+   "TE": 24
+  },
+  "coefficients": {
+   "QB": {
+    "1y": {
+     "intercept": -1.3126,
+     "mid": -0.0574,
+     "young": -0.0326,
+     "old": -0.1156,
+     "lev": -0.0089,
+     "levmid": -0.1771,
+     "u_prev": 0.3714,
+     "gps": 3.3165,
+     "lpick": -0.0945,
+     "lpick_y": -0.0754,
+     "new": 1.3395,
+     "ppgr": 0.9893,
+     "n": 897
+    },
+    "2y": {
+     "intercept": -1.7636,
+     "mid": -0.1068,
+     "young": -0.0681,
+     "old": -0.0232,
+     "lev": -0.0536,
+     "levmid": 0.0695,
+     "u_prev": 0.6667,
+     "gps": 2.5471,
+     "lpick": -0.0727,
+     "lpick_y": -0.1536,
+     "new": 1.0766,
+     "ppgr": 0.7521,
+     "n": 863
+    },
+    "3y": {
+     "intercept": -2.2776,
+     "mid": -0.0923,
+     "young": -0.0607,
+     "old": -0.0997,
+     "lev": -0.2791,
+     "levmid": 0.053,
+     "u_prev": 0.5112,
+     "gps": 2.582,
+     "lpick": -0.0695,
+     "lpick_y": -0.1019,
+     "new": 0.9214,
+     "ppgr": 0.4457,
+     "n": 828
+    }
+   },
+   "RB": {
+    "1y": {
+     "intercept": -0.5104,
+     "mid": -0.1406,
+     "young": -0.0041,
+     "old": 0.0131,
+     "lev": -0.1006,
+     "levmid": 0.1109,
+     "u_prev": 0.401,
+     "gps": 2.5415,
+     "lpick": -0.259,
+     "lpick_y": 0.0001,
+     "new": -0.0318,
+     "ppgr": 0.909,
+     "n": 1370
+    },
+    "2y": {
+     "intercept": -0.5846,
+     "mid": -0.0942,
+     "young": 0.1257,
+     "old": -0.0938,
+     "lev": -0.2603,
+     "levmid": 0.2038,
+     "u_prev": 0.4029,
+     "gps": 1.6581,
+     "lpick": -0.2723,
+     "lpick_y": -0.0108,
+     "new": 0.2274,
+     "ppgr": 0.5017,
+     "n": 1318
+    },
+    "3y": {
+     "intercept": -0.6106,
+     "mid": -0.1328,
+     "young": 0.1699,
+     "old": -0.0757,
+     "lev": -0.2431,
+     "levmid": 0.2743,
+     "u_prev": 0.3874,
+     "gps": 1.0079,
+     "lpick": -0.2695,
+     "lpick_y": -0.0078,
+     "new": 0.0699,
+     "ppgr": 0.3992,
+     "n": 1266
+    }
+   },
+   "WR": {
+    "1y": {
+     "intercept": -0.4419,
+     "mid": -0.0525,
+     "young": 0.1663,
+     "old": -0.1713,
+     "lev": 0.5131,
+     "levmid": -0.3384,
+     "u_prev": 0.4103,
+     "gps": 2.6579,
+     "lpick": -0.1576,
+     "lpick_y": 0.0354,
+     "new": 0.3528,
+     "ppgr": 1.5468,
+     "n": 2038
+    },
+    "2y": {
+     "intercept": -1.2474,
+     "mid": -0.1361,
+     "young": 0.1599,
+     "old": -0.1889,
+     "lev": -0.1428,
+     "levmid": -0.3522,
+     "u_prev": 0.2666,
+     "gps": 2.0418,
+     "lpick": -0.1292,
+     "lpick_y": -0.0075,
+     "new": 0.4857,
+     "ppgr": 0.9325,
+     "n": 1956
+    },
+    "3y": {
+     "intercept": -1.6276,
+     "mid": -0.1321,
+     "young": 0.2229,
+     "old": -0.1489,
+     "lev": 0.1048,
+     "levmid": -0.0022,
+     "u_prev": 0.1283,
+     "gps": 2.1027,
+     "lpick": -0.1027,
+     "lpick_y": -0.0657,
+     "new": 0.4016,
+     "ppgr": 1.0302,
+     "n": 1879
+    }
+   },
+   "TE": {
+    "1y": {
+     "intercept": -1.2724,
+     "mid": -0.1173,
+     "young": -0.1687,
+     "old": -0.0431,
+     "lev": -0.497,
+     "levmid": -0.0059,
+     "u_prev": 0.2927,
+     "gps": 2.7092,
+     "lpick": -0.206,
+     "lpick_y": -0.0239,
+     "new": 1.0806,
+     "ppgr": 0.5968,
+     "n": 695
+    },
+    "2y": {
+     "intercept": -2.1451,
+     "mid": -0.2651,
+     "young": -0.1512,
+     "old": 0.0575,
+     "lev": -0.8612,
+     "levmid": -0.2229,
+     "u_prev": 0.4501,
+     "gps": 2.016,
+     "lpick": -0.162,
+     "lpick_y": 0.0088,
+     "new": 0.7232,
+     "ppgr": 0.3177,
+     "n": 667
+    },
+    "3y": {
+     "intercept": -2.2974,
+     "mid": -0.2816,
+     "young": -0.0687,
+     "old": -0.0983,
+     "lev": -0.5133,
+     "levmid": -0.3692,
+     "u_prev": 0.2972,
+     "gps": 2.4112,
+     "lpick": -0.2325,
+     "lpick_y": 0.0012,
+     "new": 0.8888,
+     "ppgr": 0.5455,
+     "n": 641
+    }
+   }
+  },
+  "inputs": {
+   "mid": "age minus the middle of the prime years",
+   "young": "years below the young limit",
+   "old": "years above the old limit",
+   "lev": "log(better of his two position ranks, points and points per game with 6+ games, / list length)",
+   "levmid": "lev x mid / 5",
+   "u_prev": "1 if he was useful the season before too",
+   "gps": "games / 17",
+   "lpick": "log(draft pick), undrafted 262",
+   "lpick_y": "lpick in his first three seasons, else 0",
+   "new": "1 if it was his first season",
+   "ppgr": "points per game, z-score among useful players of his position that season"
+  },
+  "age": "completed years on 1 September of the season just played",
+  "examples": {
+   "evidence": "SYNTHETIC inputs",
+   "rows": [
+    {
+     "pos": "RB",
+     "age": 27,
+     "rank": 5,
+     "useful_the_year_before": true,
+     "games": 16,
+     "draft_pick": 40,
+     "nfl_season": 5,
+     "ppg_z": 1.2,
+     "1y": 0.907,
+     "2y": 0.75,
+     "3y": 0.5426
+    },
+    {
+     "pos": "RB",
+     "age": 27,
+     "rank": 40,
+     "useful_the_year_before": true,
+     "games": 14,
+     "draft_pick": 40,
+     "nfl_season": 5,
+     "ppg_z": -0.8,
+     "1y": 0.5108,
+     "2y": 0.3842,
+     "3y": 0.2643
+    },
+    {
+     "pos": "WR",
+     "age": 22,
+     "rank": 20,
+     "useful_the_year_before": false,
+     "games": 17,
+     "draft_pick": 12,
+     "nfl_season": 1,
+     "ppg_z": 0.3,
+     "1y": 0.9168,
+     "2y": 0.8921,
+     "3y": 0.8765
+    },
+    {
+     "pos": "QB",
+     "age": 35,
+     "rank": 6,
+     "useful_the_year_before": true,
+     "games": 17,
+     "draft_pick": 1,
+     "nfl_season": 13,
+     "ppg_z": 0.9,
+     "1y": 0.9552,
+     "2y": 0.8108,
+     "3y": 0.7067
+    },
+    {
+     "pos": "TE",
+     "age": 24,
+     "rank": 10,
+     "useful_the_year_before": true,
+     "games": 15,
+     "draft_pick": 60,
+     "nfl_season": 3,
+     "ppg_z": 0.2,
+     "1y": 0.7794,
+     "2y": 0.7138,
+     "3y": 0.6057
+    }
+   ]
+  }
+ },
+ "season_so_far": {
+  "reading": "forecast = c + g/(g+k) x ((1-s) x expected points per game + s x points per game - c), c = usual points of his preseason rank, g = games played",
+  "QB": {
+   "k": 14.0,
+   "s": 0.9
+  },
+  "RB": {
+   "k": 5.5,
+   "s": 0.8
+  },
+  "WR": {
+   "k": 7.0,
+   "s": 0.7
+  },
+  "TE": {
+   "k": 10.0,
+   "s": 0.6
+  }
+ },
+ "multiplier_for_own_opinion": {
+  "redraft_linear": 0.1511,
+  "redraft_trees": 0.2336,
+  "dynasty_12m_linear": {
+   "superflex": 0.7775,
+   "one_qb": 0.8157
+  }
+ },
+ "base_rates": {
+  "breakout": {
+   "QB up to 25% outside": {
+    "n": 21,
+    "rate": 0.4286
+   },
+   "QB 25 to 50%": {
+    "n": 21,
+    "rate": 0.4286
+   },
+   "QB 50 to 100%": {
+    "n": 42,
+    "rate": 0.2381
+   },
+   "QB more than double": {
+    "n": 112,
+    "rate": 0.0625
+   },
+   "RB up to 25% outside": {
+    "n": 42,
+    "rate": 0.3333
+   },
+   "RB 25 to 50%": {
+    "n": 42,
+    "rate": 0.2619
+   },
+   "RB 50 to 100%": {
+    "n": 84,
+    "rate": 0.1786
+   },
+   "RB more than double": {
+    "n": 224,
+    "rate": 0.0357
+   },
+   "TE up to 25% outside": {
+    "n": 21,
+    "rate": 0.3333
+   },
+   "TE 25 to 50%": {
+    "n": 21,
+    "rate": 0.2857
+   },
+   "TE 50 to 100%": {
+    "n": 42,
+    "rate": 0.1429
+   },
+   "TE more than double": {
+    "n": 112,
+    "rate": 0.1161
+   },
+   "WR up to 25% outside": {
+    "n": 42,
+    "rate": 0.3333
+   },
+   "WR 25 to 50%": {
+    "n": 42,
+    "rate": 0.2143
+   },
+   "WR 50 to 100%": {
+    "n": 84,
+    "rate": 0.2024
+   },
+   "WR more than double": {
+    "n": 364,
+    "rate": 0.0604
+   }
+  },
+  "collapse": {
+   "QB top quarter": {
+    "n": 21,
+    "rate": 0.1429
+   },
+   "QB second quarter": {
+    "n": 21,
+    "rate": 0.2381
+   },
+   "QB lower half": {
+    "n": 42,
+    "rate": 0.3095
+   },
+   "RB top quarter": {
+    "n": 42,
+    "rate": 0.119
+   },
+   "RB second quarter": {
+    "n": 42,
+    "rate": 0.119
+   },
+   "RB lower half": {
+    "n": 84,
+    "rate": 0.25
+   },
+   "TE top quarter": {
+    "n": 21,
+    "rate": 0.0952
+   },
+   "TE second quarter": {
+    "n": 21,
+    "rate": 0.381
+   },
+   "TE lower half": {
+    "n": 42,
+    "rate": 0.381
+   },
+   "WR top quarter": {
+    "n": 42,
+    "rate": 0.2143
+   },
+   "WR second quarter": {
+    "n": 42,
+    "rate": 0.1667
+   },
+   "WR lower half": {
+    "n": 84,
+    "rate": 0.2976
+   }
+  }
+ }
+}

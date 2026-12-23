@@ -1,0 +1,130 @@
+// Run: node --test research/ffcc-2027/d-trades/trades.test.mjs   (synthetic leagues only)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { makeLeague, validateLeague } from '../shared/js/fixtures.mjs';
+import { startingSlots, leaguePpg } from '../shared/js/league.mjs';
+import { deskFor } from './node.mjs';
+import * as T from './trades.mjs';
+
+const { keyOf, twoTeam, sidesOf } = T, codes = (l) => l.map((x) => x.code), league = (k = 'dynastySfTep', seed = 4) => makeLeague(k, { seed });
+const L = league(), D = deskFor(L, { me: 1, sims: 400 }), price = (a) => D.worth(a).price, roster = (id, pos) => D.team.get(id).players.map(D.who).filter((p) => !pos || p.pos === pos).sort((a, b) => price(b.id) - price(a.id)).map((p) => p.id);
+const found = T.findTrades(D, { show: 8 });
+
+test('every proposal is legal, passes the owner\'s goal test and gives the partner a reason', () => {
+  assert.ok(found.length >= 5);
+  for (const p of found) {
+    assert.deepEqual(D.problems(p.trade), []); assert.ok(p.level >= 2); assert.ok(p.gain > 0); const n = p.trade.legs.map((l) => l.assets.length); assert.ok(n[0] >= 1 && n[1] >= 1 && n[0] <= 3 && n[1] <= 3 && n[0] + n[1] <= 5);
+    const L2 = T.applyTrade(L, p.trade, D), own = T.ownersOf(L2.teams); assert.equal(own.size + L2.freeAgents.length, T.ownersOf(L.teams).size + L.freeAgents.length, 'no asset is lost or doubled');
+    for (const t of L2.teams) assert.ok(t.players.length - t.taxi.length - t.reserve.length <= D.limit, 'roster limit holds after cuts');
+  }
+});
+test('the four quantities stay apart and market value is zero-sum before cuts and pickups', () => {
+  for (const p of found) { const s = Object.values(p.sides); assert.ok(Math.abs(s.reduce((x, e) => x + e.market.get - e.market.give, 0)) < 1e-6); for (const e of s) for (const k of ['market', 'production', 'utility', 'longTerm']) assert.ok(e[k]); assert.ok(!('total' in s[0]) && !('score' in s[0])); }
+});
+test('quick level and worded level are the same thing', () => {
+  for (const p of found) for (const e of Object.values(p.sides)) { const w = D.plausibility(e), star = e.givesBest && e.pieces.gets > 1 ? -1 : e.getsBest && e.pieces.gives > 1 ? 1 : 0, cut = e.utility.cuts.reduce((s, c) => s + price(c), 0); const b = D.levelOf(D.priceEdge(e), e.utility.lineupPerWeek, e.longTerm.price12, Math.max(e.market.get, e.market.give), e.mode, star, cut, D.profile(e.rosterId).later); assert.equal(b & 3, w.level); assert.equal(w.words, D.WORDS[w.level]); }
+});
+test('star for a bundle of depth: the manager who owns the star should refuse', () => {
+  const star = roster(2)[0], junk = roster(1).slice(-14, -11), t = twoTeam(1, 2, junk, [star]), e = D.evaluate(t, { method: 'linear' }); assert.equal(D.plausibility(e[2]).level, 0); assert.equal(D.judge(t, 'now'), null); assert.ok(!found.some((p) => p.trade.legs.some((l) => l.to === 1 && l.assets.includes(star)) && D.priceEdge(p.sides[p.partner]) < -Math.log(D.params.maxRatio.value)));
+});
+test('a trade that leaves a team without a legal line-up is stopped', () => {
+  const R = league('redraftHalf', 4), d = deskFor(R, { me: 1, sims: 200 }), def = R.teams[1].players.filter((x) => d.who(x).pos === 'DEF'), wr = R.teams[0].players.find((x) => d.who(x).pos === 'WR'); assert.ok(codes(d.problems(twoTeam(1, 2, [wr], def))).includes('no-lineup'));
+  const qbs = roster(3, 'QB'), wrs = roster(1, 'WR').slice(0, 3), few = { ...L, freeAgents: L.freeAgents.filter((x) => L.universe.byId.get(x).pos !== 'QB') }, d2 = deskFor(few, { me: 1, sims: 200 }); if (qbs.length <= 3) assert.ok(codes(d2.problems(twoTeam(1, 3, wrs.slice(0, qbs.length), qbs))).includes('no-lineup'));
+});
+test('ownership: traded picks, wrong owners, doubled assets, unknown assets', () => {
+  const pick = L.teams[2].picks[0], mine = roster(1)[3]; assert.deepEqual(codes(D.problems(twoTeam(1, 2, [mine], [pick]))), ['pick-gone']);
+  assert.deepEqual(codes(D.problems(twoTeam(1, 2, [mine], [roster(3)[2]]))), ['not-owner']); assert.ok(codes(D.problems(twoTeam(1, 2, [mine, mine], [roster(2)[2]]))).includes('twice')); assert.ok(codes(D.problems(twoTeam(1, 2, [mine], [L.freeAgents[0]]))).includes('not-owner'));
+  assert.ok(codes(D.problems(twoTeam(1, 2, [mine], ['nobody']))).includes('no-player')); assert.ok(codes(D.problems(twoTeam(1, 2, [mine], [{ season: 2040, round: 1, origRosterId: 2 }]))).includes('pick-unknown')); assert.ok(codes(D.problems(twoTeam(1, 1, [mine], [roster(1)[4]]))).includes('shape')); assert.ok(codes(D.problems({ legs: [{ from: 1, to: 2, assets: [mine] }] })).includes('shape'));
+});
+test('the deadline, switched-off trading and used picks are respected', () => {
+  const t = twoTeam(1, 2, [roster(1)[3]], [roster(2)[3]]), at = (set, o) => codes(deskFor({ ...L, league: { ...L.league, settings: { ...L.league.settings, ...set } } }, { me: 1, sims: 50, ...o }).problems(t));
+  assert.deepEqual(at({ trade_deadline: 11 }, { week: 12 }), ['deadline']); assert.deepEqual(at({ trade_deadline: 11 }, { week: 11 }), []); assert.deepEqual(at({ trade_deadline: 99 }, { week: 15 }), []); assert.deepEqual(at({ trade_deadline: 0 }, { week: 15 }), []); assert.deepEqual(at({ trade_deadline: 11 }, { week: 12, inSeason: false }), []); assert.deepEqual(at({ disable_trades: 1 }, {}), ['trades-off']);
+  const p = L.teams[1].picks.find((x) => x.season === L.season) ?? { ...L.teams[1].picks[0] }, d = deskFor(L, { me: 1, sims: 50, draftDone: true }); if (p.season === L.season) assert.ok(codes(d.problems(twoTeam(1, 2, [roster(1)[3]], [p]))).includes('pick-used'));
+  assert.ok(codes(deskFor(league('redraftHalf'), { me: 1, sims: 50 }).problems(twoTeam(1, 2, [league('redraftHalf').teams[0].players[0]], [{ season: 2027, round: 1, origRosterId: 2 }]))).includes('no-picks'));
+});
+test('the same player in two proposals: marked as either-or, and the second is dead after the first', () => {
+  const list = T.refine(D, found.slice(0, 5)), a = list.findIndex((p) => p.conflicts.length); assert.ok(a >= 0); const p = list[a], q = list[p.conflicts[0] - 1], L2 = T.applyTrade(L, p.trade, D); assert.ok(T.stillValid(L2, q.trade, D.opts).length > 0); assert.deepEqual(T.stillValid(L, q.trade, D.opts), []);
+});
+test('full rosters: forced cuts are named, charged and never silently ignored', () => {
+  const t = twoTeam(1, 2, [roster(1)[2]], roster(2).slice(8, 11)), e = D.evaluate(t, { method: 'linear' }), free = D.limit - D.playable(D.team.get(1)).length; assert.ok(e[1].utility.cuts.length >= Math.max(0, 2 - free)); const cut = e[1].utility.cuts.reduce((s, c) => s + price(c), 0); assert.ok(e[1].market.net <= e[1].market.get - e[1].market.give - cut + 1e-6 + e[1].utility.pickups.reduce((s, c) => s + price(c), 0));
+});
+test('injured reserve and taxi: hidden players take an active spot, and an illegal roster is reported first', () => {
+  const t2 = L.teams.find((t) => t.taxi.length && t.rosterId !== 1); if (t2) { const x = t2.taxi[0], t = twoTeam(1, t2.rosterId, [roster(1)[6]], [x]); assert.ok(!codes(D.problems(t)).includes('not-owner')); assert.ok(D.engine.rosterAfter(1, { add: [x], drop: [roster(1)[6]] }).ids.includes(x)); }
+  const over = { ...L, teams: L.teams.map((t) => (t.rosterId === 2 ? { ...t, reserve: t.players.slice(0, 9) } : t)) }; assert.ok(codes(deskFor(over, { me: 1, sims: 50 }).problems(twoTeam(1, 2, [roster(1)[3]], [roster(2)[9]]))).includes('illegal-now'));
+});
+test('a rebuilder is not told that veterans for his future are a good idea', () => {
+  const d = deskFor(L, { me: 1, sims: 200, modes: { 2: 'build' } }), old = roster(1).map(d.who).filter((p) => p.age >= 29).sort((a, b) => price(b.id) - price(a.id))[0]; if (!old) return;
+  const picks = L.teams[1].picks.filter((p) => p.round === 1), near = [...picks, ...roster(2).filter((x) => d.who(x).age <= 24)].sort((a, b) => Math.abs(price(a) - price(old.id)) - Math.abs(price(b) - price(old.id)))[0], e = d.evaluate(twoTeam(1, 2, [old.id], [near]), { method: 'linear' }); if (price(near) >= price(old.id)) assert.ok(d.plausibility(e[2]).level <= 1);
+});
+test('a stronger title rival is reported', () => {
+  const r = D.rivals(found[0].trade); assert.equal(r.changes.length, L.teams.length - 1); assert.ok(r.changes.every((c, i, l) => !i || l[i - 1].before >= c.before)); const total = r.changes.reduce((s, c) => s + c.change, 0) + D.evaluate(found[0].trade)[1].utility.title; assert.ok(Math.abs(total) < 0.02, 'title chances of the league still add up to one');
+});
+test('three-team cycles: every team gains and nothing is created', () => {
+  for (const c of T.findCycles(D, { show: 3 })) { assert.equal(c.trade.legs.length, 3); assert.deepEqual(D.problems(c.trade), []); assert.ok(c.others.every((o) => o.level >= 2)); assert.equal(sidesOf(c.trade).size, 3); }
+});
+test('a sequence is conditional: the second step dies if the first did not happen', () => {
+  for (const s of T.findSequences(D, found.slice(0, 2), { tries: 2 })) { assert.ok(s.first.gain > 0); const after = T.applyTrade(L, s.first.trade, D); assert.deepEqual(s.check(after), []); if (s.why.startsWith('uses')) assert.ok(s.check(L).length > 0); }
+});
+test('negotiation: the ladder runs from the owner\'s side to the partner\'s side and every step is legal', () => {
+  let zones = 0;
+  for (const [i, p] of found.slice(0, 6).entries()) { const n = T.negotiate(D, p, { others: found.slice(i + 1) }); if (!n.zone) { assert.ok(n.why); continue; } zones++; for (const x of [n.open, n.target, n.stop, n.more, n.other].filter(Boolean)) assert.deepEqual(D.problems(x.trade), []); assert.ok(n.open.his <= n.target.his + 1e-9 && n.target.his <= n.stop.his + 1e-9, 'each step gives him more'); assert.ok(n.open.keep >= n.target.keep - 1e-6 || n.open.his <= n.target.his); assert.ok(n.target.level >= 2 && n.stop.level >= 2); }
+  assert.ok(zones >= 1);
+});
+test('own projections count only as far as they are trusted, and never change what the partner is assumed to think', () => {
+  const x = roster(2, 'WR')[1], t = twoTeam(1, 2, [roster(1, 'QB')[1]], [x]), go = (k) => { const own = { [x]: D.who(x).ppg + 6 }, d = deskFor(L, { me: 1, sims: 50, views: { points: own }, params: { trust: { points: k, within: k } } }); return d.evaluate(t, { method: 'linear' }); }, [a, b, c] = [go(0), go(0.3), go(1)];
+  assert.ok(Math.abs(a[1].opinion) < 1e-9); assert.ok(b[1].opinion > 0 && c[1].opinion > b[1].opinion); assert.ok(Math.abs(a[2].utility.lineupPerWeek - c[2].utility.lineupPerWeek) < 1e-9);
+});
+test('one weight for a whole position, a smaller one for the order inside it', () => {
+  const wr = L.universe.players.filter((p) => p.pos === 'WR'), x = roster(1, 'WR')[0];
+  assert.ok(D.params.trust.value.within < D.params.trust.value.points); const one = { ...Object.fromEntries(wr.map((p) => [p.id, p.ppg])), [x]: D.who(x).ppg + 6 }, all = Object.fromEntries(wr.map((p) => [p.id, p.ppg + 6]));
+  const shift = (own) => { const d = deskFor(L, { me: 1, sims: 50, views: { points: own } }); return d.view(x).ppg - D.who(x).ppg; }, T1 = D.params.trust.value;
+  assert.ok(Math.abs(shift(all) - 6 * T1.points) < 1e-9, 'all receivers higher: the weight of the position'); assert.ok(Math.abs(shift(one) - 6 * T1.within) < 0.1, 'one receiver higher: the weight inside the position');
+});
+test('direction of a trade: points flowing to the better team are the usual case, the reverse is not', () => {
+  const ids = L.teams.map((t) => t.rosterId).sort((a, b) => D.pace(b) - D.pace(a)), side = (id, x) => ({ rosterId: id, utility: { lineupPerWeek: x } }), good = D.direction({ a: side(ids[0], 3), b: side(ids.at(-1), -3) }), bad = D.direction({ a: side(ids[0], -3), b: side(ids.at(-1), 3) }); assert.ok(good.often > 1 && bad.often < 1); assert.equal(D.pace(ids[0]), 1); assert.equal(D.pace(ids.at(-1)), 0);
+  const R = { ...L, teams: L.teams.map((t) => ({ ...t, record: { ...t.record, wins: t.rosterId === 3 ? 7 : 2 } })) }, d = deskFor(R, { me: 1, week: 9, sims: 50 }); assert.ok(d.pace(3) > 0.8 && d.pace(4) < 0.3, 'the record counts once enough weeks are played');
+});
+test('parameters can be replaced and keep their source label', () => {
+  const d = deskFor(L, { me: 1, sims: 50, params: { maxRatio: { value: 1.1, label: 'REAL', source: 'test' }, minPoints: 2 } }); assert.equal(d.params.maxRatio.value, 1.1); assert.equal(d.params.maxRatio.label, 'REAL'); assert.equal(d.params.minPoints.label, 'CALLER'); assert.ok(T.findTrades(d, { goals: ['now'], partners: [2, 3, 4] }).every((p) => p.gain >= 2 && d.priceEdge(p.sides[p.partner]) >= -Math.log(1.1) - 1e-9));
+});
+test('the quick line-up is exact when everybody always plays', async () => {
+  const { optimalLineup } = await import('../shared/js/lineup.mjs'); const slots = startingSlots(L.league), kinds = ['QB', 'RB', 'WR', 'TE'], q = T.quickLineup(slots.filter((s) => !['K', 'DEF'].includes(s)), kinds.map((k) => [k]));
+  for (const t of L.teams) { const pl = t.players.map(D.who).filter((p) => kinds.includes(p.pos)).sort((a, b) => leaguePpg(b, L.league) - leaguePpg(a, L.league)), base = { n: pl.length, v: pl.map((p) => leaguePpg(p, L.league)), s: pl.map(() => 1), k: pl.map((p) => kinds.indexOf(p.pos)) }; assert.ok(Math.abs(q(base, null, []) - optimalLineup(pl, slots.filter((s) => !['K', 'DEF'].includes(s)), (p) => leaguePpg(p, L.league)).total) < 1e-6); }
+});
+test('the fixtures themselves are legal leagues', () => { for (const k of ['dynastySfTep', 'redraftHalf']) assert.ok(validateLeague(league(k)) !== false); });
+
+test('real prices: packages add up, picks and players on one scale, consensus untouched', async () => {
+  const { realPrices, isPick } = await import('./desk.mjs'), { deskFor } = await import('./node.mjs'), { makeLeague } = await import('../shared/js/fixtures.mjs');
+  const m = { priceCurve: { c: 12, a: { superflex: 1.333, oneQb: 1.498 } }, labelFactors: { averageTradedPlayer: { superflex: 1.2, oneQb: 1.18 }, 'QB, Superflex': { factor: 1.22 } }, acceptedInequality: { marketPrice: { 'players and picks': { q25: 1.14, q50: 1.34 } } } };
+  const L = makeLeague('dynastySfTep', { seed: 3 }), r = realPrices(m, L.league), wr = { pos: 'WR', age: 24 }; assert.equal(Math.round(r.realPrice(10376, wr)), 10000); assert.ok(r.realPrice(5000, wr) < 5000 && r.realPrice(500, wr) > r.realPrice(400, wr)); assert.equal(r.realPrice(0, null), 0);
+  const A = deskFor(L, { me: 1, sims: 50 }), B = deskFor(L, { me: 1, sims: 50, realPrice: r.realPrice, params: r.params }), pick = A.assetsOf(A.team.get(1)).find(isPick), v = A.worth(pick).price; assert.ok(v > 0); assert.ok(Math.abs(B.worth(pick).price - r.realPrice(v, null)) < 1e-6); assert.ok(Math.abs(B.worth(pick).later / B.worth(pick).price - A.worth(pick).later / A.worth(pick).price) < 1e-6); assert.ok(B.params.perPoint.value.contend < A.params.perPoint.value.contend); assert.equal(B.params.maxRatio.value ?? B.params.maxRatio, 1.34);
+});
+const plain = { trust: { age: 0, picks: 0 } }, twoSides = (d, t) => { const e = d.evaluate(t, { method: 'linear' }); return Object.values(e).filter((x) => x.rosterId); };
+test('a price gap counts only as far as it lasts, for both sides, on every price scale; roster totals stay full', async () => {
+  const { MARKET } = await import('../b-valuation/engine.mjs'); assert.equal(D.params.lasting.value, MARKET.lasting[0], 'one source for the share'); assert.equal(D.params.lasting.label, 'REAL');
+  const w = roster(1, 'WR'), v = roster(2, 'WR'), t = twoTeam(1, 2, [w[1]], [v[0]]);
+  for (const prices of [undefined, 'real']) { const d = deskFor(L, { me: 1, sims: 50, prices, params: plain }), gap = d.worth(v[0]).price - d.worth(w[1]).price; for (const e of twoSides(d, t)) assert.ok(Math.abs(e.longTerm.price12 - (e.rosterId === 1 ? 1 : -1) * d.params.lasting.value * gap) < 1e-6); }
+  const [a, b] = [0.2, 0.9].map((k) => deskFor(L, { me: 1, sims: 50, params: { ...plain, lasting: k } })); assert.ok(Math.abs(a.profile(1).later - b.profile(1).later) < 1e-6, 'what a team owns does not depend on it'); assert.ok(Math.abs(b.evaluate(t)[1].longTerm.price12 / a.evaluate(t)[1].longTerm.price12 - 4.5) < 1e-6);
+  const off = (a) => (D.worth(a).later - D.worth(a).gap) / D.worth(a).price; assert.ok(Math.abs(off(w[1]) - off(v[0])) < 1e-9 && off(w[1]) > 0.3, 'only the price part shrinks, by the same share for everybody; what we know about age and picks stays whole');
+});
+test('the search and the exact check use the same next-year value; a forced cut costs all of it', () => {
+  for (const p of found) for (const e of Object.values(p.sides)) { const get = p.trade.legs.filter((l) => l.to === e.rosterId).flatMap((l) => l.assets), give = p.trade.legs.filter((l) => l.from === e.rosterId).flatMap((l) => l.assets), me = e.rosterId === 1, g = (a) => D.worth(a)[me ? 'gapMine' : 'gap'], l = (a) => D.worth(a)[me ? 'laterMine' : 'later']; assert.ok(Math.abs(e.longTerm.price12 - (get.reduce((s, a) => s + g(a), 0) - give.reduce((s, a) => s + g(a), 0) - e.utility.cuts.reduce((s, a) => s + l(a), 0) + (e.utility.pickups ?? []).reduce((s, a) => s + l(a), 0))) < 1e-6); }
+});
+test('any price list: only the order counts, not the scale; no star factor on the rank curve', () => {
+  const sf = (p) => p.market.superflex, rated = L.universe.players.filter((p) => sf(p) > 0).sort((a, b) => sf(b) - sf(a)), A = Object.fromEntries(rated.map((p) => [p.id, sf(p)])), B = Object.fromEntries(rated.map((p) => [p.id, 3 + 40 * Math.log(1 + sf(p))])), C = [...new Set(rated.map((p) => p.id))];
+  const go = (list) => { const d = deskFor(L, { me: 1, sims: 50, list }); return { d, text: T.findTrades(d, { show: 6 }).map((p) => JSON.stringify([p.trade, +p.gain.toFixed(6)])) }; }, a = go(A), b = go(B); assert.ok(a.text.length >= 4); assert.deepEqual(a.text, b.text);
+  const ties = rated.some((p, i) => i && sf(p) === sf(rated[i - 1])); if (!ties) assert.deepEqual(go(C).text, a.text); assert.equal(a.d.params.starPremium.value.superflex[2], 1);
+  const top = rated[0].id, r10 = rated[9].id; assert.ok(Math.abs(a.d.worth(top).price - 10000) < 1e-6); assert.ok(Math.abs(a.d.worth(r10).price - 10000 * (22 / 13) ** -1.333) < 1e-6);
+  const swapped = [...C]; [swapped[0], swapped[9]] = [swapped[9], swapped[0]]; const s = deskFor(L, { me: 1, sims: 50, list: swapped }); assert.ok(Math.abs(s.worth(r10).price - 10000) < 1e-6, 'another order gives other prices');
+  const pick = L.teams[1].picks[0], own = deskFor(L, { me: 1, sims: 50, list: { ...A, [`${pick.season}.${pick.round}`]: sf(rated[4]) + 1e-6 } }); assert.ok(Math.abs(own.worth(pick).price - 10000 * (17 / 13) ** -1.333) < 1, 'a pick in the list takes its place there'); assert.ok(a.d.worth(pick).price > 0, 'a pick that is not in the list keeps its usual place');
+});
+test('nothing is converted twice: the engine sees plain consensus prices, the desk puts players and picks through the price model once', async () => {
+  const { realPrices } = await import('./desk.mjs'), { market } = await import('./node.mjs'), rp = realPrices(market, L.league).realPrice, d = deskFor(L, { me: 1, sims: 50, prices: 'real' }), pick = L.teams[1].picks[0], x = roster(2, 'WR')[0];
+  assert.ok(Math.abs(d.worth(pick).price - rp(D.worth(pick).engine.market.value)) < 1e-6); assert.ok(Math.abs(d.worth(x).price - rp(D.who(x).market.superflex, D.who(x))) < 1e-6);
+});
+test('a pick board of c-picks can be passed in: its price counts today, the growth of the pick is kept', async () => {
+  const { readFileSync } = await import('node:fs'), { createPicks, pricesFromTrades } = await import('../c-picks/picks.mjs'), { picks } = await import('../b-valuation/params.mjs'), m = JSON.parse(readFileSync(new URL('../r-real-leagues/markets/results/pick_prices.json', import.meta.url)));
+  const at = (now) => { const b = createPicks({ params: picks, league: L.league, teams: L.teams, nextDraft: L.season + 1, prices: pricesFromTrades(m, { now }) }); return { b, d: deskFor(L, { me: 1, sims: 50, pickValue: b.pickValue }) }; }, first = L.teams[1].picks.find((p) => p.round === 1 && p.season === L.season + 1), autumn = at(`${L.season}-10-15`), spring = at(`${L.season + 1}-04-15`);
+  for (const { b, d } of [autumn, spring]) { assert.ok(Math.abs(d.worth(first).price - b.pickValue(first).price) < 1e-6); assert.ok(Math.abs(d.worth(first).engine.longTerm.price12 - D.worth(first).engine.longTerm.price12) < 1e-6); }
+  assert.ok(spring.d.worth(first).price > 1.15 * autumn.d.worth(first).price, 'the same pick costs more just before the draft'); assert.ok(T.findTrades(spring.d, { show: 3 }).length > 0);
+});

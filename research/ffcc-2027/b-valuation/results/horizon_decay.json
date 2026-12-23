@@ -1,0 +1,316 @@
+{
+ "_meta": {"label": "REAL", "year": "year 1 = the season that starts next; each later year is scored on its own", "consensus": "last dynasty Superflex consensus before Week 1 of 2020-2025, top {'QB': 32, 'RB': 60, 'WR': 72, 'TE': 28} by position, rank correlation with points above replacement in weeks the player would have started (12-team Superflex, half-PPR, 0.5 TE bonus)", "history": "players relevant in season t (2001-2024), projection from their last three seasons, rank correlation with value above the relevance line in year h", "simulator": "for players with 6+ games in year h: ppg_h - mean = slope x (projection - mean) + meanShift + noise(residualSdPpg); exits are in pRelevant and pPlays6, half-PPR without TE bonus", "interval": "t interval over seasons; none when fewer than 3 seasons", "caveat": "consensus years 4 and 5 rest on 3 and 2 seasons; use the shape of the history curve there"},
+ "consensus": {
+  "QB": {
+   "1": {"spearman": 0.483, "ci": [0.448, 0.518], "pearson": 0.559, "n": 192, "seasons": 6},
+   "2": {"spearman": 0.489, "ci": [0.34, 0.638], "pearson": 0.513, "n": 160, "seasons": 5},
+   "3": {"spearman": 0.542, "ci": [0.431, 0.653], "pearson": 0.564, "n": 128, "seasons": 4},
+   "4": {"spearman": 0.504, "ci": [0.419, 0.588], "pearson": 0.512, "n": 96, "seasons": 3},
+   "5": {"spearman": 0.481, "ci": null, "pearson": 0.509, "n": 64, "seasons": 2}
+  },
+  "RB": {
+   "1": {"spearman": 0.653, "ci": [0.596, 0.71], "pearson": 0.602, "n": 360, "seasons": 6},
+   "2": {"spearman": 0.58, "ci": [0.535, 0.626], "pearson": 0.597, "n": 300, "seasons": 5},
+   "3": {"spearman": 0.563, "ci": [0.41, 0.716], "pearson": 0.569, "n": 240, "seasons": 4},
+   "4": {"spearman": 0.508, "ci": [0.345, 0.67], "pearson": 0.545, "n": 180, "seasons": 3},
+   "5": {"spearman": 0.456, "ci": null, "pearson": 0.543, "n": 120, "seasons": 2}
+  },
+  "WR": {
+   "1": {"spearman": 0.621, "ci": [0.568, 0.673], "pearson": 0.605, "n": 432, "seasons": 6},
+   "2": {"spearman": 0.598, "ci": [0.534, 0.661], "pearson": 0.585, "n": 360, "seasons": 5},
+   "3": {"spearman": 0.602, "ci": [0.538, 0.666], "pearson": 0.592, "n": 288, "seasons": 4},
+   "4": {"spearman": 0.556, "ci": [0.459, 0.654], "pearson": 0.505, "n": 216, "seasons": 3},
+   "5": {"spearman": 0.521, "ci": null, "pearson": 0.412, "n": 144, "seasons": 2}
+  },
+  "TE": {
+   "1": {"spearman": 0.623, "ci": [0.545, 0.701], "pearson": 0.557, "n": 168, "seasons": 6},
+   "2": {"spearman": 0.561, "ci": [0.433, 0.689], "pearson": 0.535, "n": 140, "seasons": 5},
+   "3": {"spearman": 0.574, "ci": [0.503, 0.645], "pearson": 0.521, "n": 112, "seasons": 4},
+   "4": {"spearman": 0.534, "ci": [0.293, 0.775], "pearson": 0.544, "n": 84, "seasons": 3},
+   "5": {"spearman": 0.572, "ci": null, "pearson": 0.742, "n": 56, "seasons": 2}
+  },
+  "ALL": {
+   "1": {"spearman": 0.516, "ci": [0.464, 0.569], "pearson": 0.499, "n": 900, "seasons": 6},
+   "2": {"spearman": 0.516, "ci": [0.45, 0.581], "pearson": 0.492, "n": 750, "seasons": 5},
+   "3": {"spearman": 0.518, "ci": [0.482, 0.553], "pearson": 0.508, "n": 600, "seasons": 4},
+   "4": {"spearman": 0.471, "ci": [0.327, 0.614], "pearson": 0.466, "n": 450, "seasons": 3},
+   "5": {"spearman": 0.475, "ci": null, "pearson": 0.479, "n": 300, "seasons": 2}
+  }
+ },
+ "consensus_oneqb": {
+  "QB": {
+   "1": {"spearman": 0.563, "ci": [0.494, 0.632], "pearson": 0.61, "n": 192, "seasons": 6},
+   "2": {"spearman": 0.504, "ci": [0.413, 0.596], "pearson": 0.535, "n": 160, "seasons": 5},
+   "3": {"spearman": 0.452, "ci": [0.372, 0.532], "pearson": 0.541, "n": 128, "seasons": 4},
+   "4": {"spearman": 0.372, "ci": [0.027, 0.716], "pearson": 0.486, "n": 96, "seasons": 3},
+   "5": {"spearman": 0.474, "ci": null, "pearson": 0.527, "n": 64, "seasons": 2}
+  },
+  "RB": {
+   "1": {"spearman": 0.66, "ci": [0.596, 0.723], "pearson": 0.622, "n": 360, "seasons": 6},
+   "2": {"spearman": 0.583, "ci": [0.52, 0.646], "pearson": 0.602, "n": 300, "seasons": 5},
+   "3": {"spearman": 0.567, "ci": [0.425, 0.709], "pearson": 0.572, "n": 240, "seasons": 4},
+   "4": {"spearman": 0.516, "ci": [0.366, 0.665], "pearson": 0.534, "n": 180, "seasons": 3},
+   "5": {"spearman": 0.461, "ci": null, "pearson": 0.539, "n": 120, "seasons": 2}
+  },
+  "WR": {
+   "1": {"spearman": 0.624, "ci": [0.56, 0.688], "pearson": 0.611, "n": 432, "seasons": 6},
+   "2": {"spearman": 0.597, "ci": [0.522, 0.673], "pearson": 0.593, "n": 360, "seasons": 5},
+   "3": {"spearman": 0.593, "ci": [0.533, 0.654], "pearson": 0.602, "n": 288, "seasons": 4},
+   "4": {"spearman": 0.551, "ci": [0.472, 0.63], "pearson": 0.522, "n": 216, "seasons": 3},
+   "5": {"spearman": 0.508, "ci": null, "pearson": 0.426, "n": 144, "seasons": 2}
+  },
+  "TE": {
+   "1": {"spearman": 0.618, "ci": [0.535, 0.702], "pearson": 0.571, "n": 168, "seasons": 6},
+   "2": {"spearman": 0.543, "ci": [0.379, 0.706], "pearson": 0.542, "n": 140, "seasons": 5},
+   "3": {"spearman": 0.568, "ci": [0.493, 0.642], "pearson": 0.52, "n": 112, "seasons": 4},
+   "4": {"spearman": 0.536, "ci": [0.357, 0.714], "pearson": 0.528, "n": 84, "seasons": 3},
+   "5": {"spearman": 0.574, "ci": null, "pearson": 0.738, "n": 56, "seasons": 2}
+  },
+  "ALL": {
+   "1": {"spearman": 0.569, "ci": [0.513, 0.626], "pearson": 0.544, "n": 900, "seasons": 6},
+   "2": {"spearman": 0.535, "ci": [0.503, 0.566], "pearson": 0.538, "n": 750, "seasons": 5},
+   "3": {"spearman": 0.533, "ci": [0.462, 0.604], "pearson": 0.538, "n": 600, "seasons": 4},
+   "4": {"spearman": 0.486, "ci": [0.432, 0.539], "pearson": 0.49, "n": 450, "seasons": 3},
+   "5": {"spearman": 0.461, "ci": null, "pearson": 0.47, "n": 300, "seasons": 2}
+  }
+ },
+ "history": {
+  "QB": {
+   "1": {"spearman": 0.557, "ci": [0.502, 0.613], "n": 826, "seasons": 24},
+   "2": {"spearman": 0.515, "ci": [0.471, 0.559], "n": 792, "seasons": 23},
+   "3": {"spearman": 0.479, "ci": [0.409, 0.549], "n": 757, "seasons": 22},
+   "4": {"spearman": 0.437, "ci": [0.376, 0.498], "n": 723, "seasons": 21},
+   "5": {"spearman": 0.379, "ci": [0.313, 0.444], "n": 688, "seasons": 20}
+  },
+  "RB": {
+   "1": {"spearman": 0.545, "ci": [0.482, 0.608], "n": 1262, "seasons": 24},
+   "2": {"spearman": 0.444, "ci": [0.389, 0.499], "n": 1210, "seasons": 23},
+   "3": {"spearman": 0.348, "ci": [0.288, 0.408], "n": 1158, "seasons": 22},
+   "4": {"spearman": 0.289, "ci": [0.236, 0.342], "n": 1106, "seasons": 21},
+   "5": {"spearman": 0.217, "ci": [0.151, 0.283], "n": 1053, "seasons": 20}
+  },
+  "WR": {
+   "1": {"spearman": 0.575, "ci": [0.541, 0.609], "n": 1888, "seasons": 24},
+   "2": {"spearman": 0.492, "ci": [0.455, 0.528], "n": 1806, "seasons": 23},
+   "3": {"spearman": 0.41, "ci": [0.373, 0.447], "n": 1729, "seasons": 22},
+   "4": {"spearman": 0.36, "ci": [0.316, 0.403], "n": 1645, "seasons": 21},
+   "5": {"spearman": 0.293, "ci": [0.237, 0.349], "n": 1563, "seasons": 20}
+  },
+  "TE": {
+   "1": {"spearman": 0.487, "ci": [0.42, 0.553], "n": 640, "seasons": 24},
+   "2": {"spearman": 0.423, "ci": [0.361, 0.485], "n": 612, "seasons": 23},
+   "3": {"spearman": 0.361, "ci": [0.29, 0.432], "n": 586, "seasons": 22},
+   "4": {"spearman": 0.323, "ci": [0.232, 0.413], "n": 558, "seasons": 21},
+   "5": {"spearman": 0.292, "ci": [0.206, 0.378], "n": 532, "seasons": 20}
+  }
+ },
+ "retentionVsYear1": {
+  "consensus": {
+   "QB": {"1": 1.0, "2": 1.01, "3": 1.12, "4": 1.04, "5": 1.0},
+   "RB": {"1": 1.0, "2": 0.89, "3": 0.86, "4": 0.78, "5": 0.7},
+   "WR": {"1": 1.0, "2": 0.96, "3": 0.97, "4": 0.9, "5": 0.84},
+   "TE": {"1": 1.0, "2": 0.9, "3": 0.92, "4": 0.86, "5": 0.92},
+   "ALL": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.91, "5": 0.92}
+  },
+  "history": {
+   "QB": {"1": 1.0, "2": 0.92, "3": 0.86, "4": 0.78, "5": 0.68},
+   "RB": {"1": 1.0, "2": 0.81, "3": 0.64, "4": 0.53, "5": 0.4},
+   "WR": {"1": 1.0, "2": 0.86, "3": 0.71, "4": 0.63, "5": 0.51},
+   "TE": {"1": 1.0, "2": 0.87, "3": 0.74, "4": 0.66, "5": 0.6}
+  }
+ },
+ "simulator": {
+  "QB": {
+   "1": {
+    "slope": 0.863,
+    "meanShift": 0.48,
+    "residualSdPpg": 3.45,
+    "pRelevant": 0.714,
+    "pRelevantByTier": {"top": 0.905, "middle": 0.797, "rest": 0.517},
+    "pPlays6": 0.777,
+    "n": 642
+   },
+   "2": {
+    "slope": 0.812,
+    "meanShift": 0.37,
+    "residualSdPpg": 3.66,
+    "pRelevant": 0.609,
+    "pRelevantByTier": {"top": 0.832, "middle": 0.691, "rest": 0.391},
+    "pPlays6": 0.676,
+    "n": 535
+   },
+   "3": {
+    "slope": 0.761,
+    "meanShift": 0.29,
+    "residualSdPpg": 3.83,
+    "pRelevant": 0.54,
+    "pRelevantByTier": {"top": 0.782, "middle": 0.598, "rest": 0.332},
+    "pPlays6": 0.598,
+    "n": 453
+   },
+   "4": {
+    "slope": 0.632,
+    "meanShift": 0.4,
+    "residualSdPpg": 4.11,
+    "pRelevant": 0.467,
+    "pRelevantByTier": {"top": 0.701, "middle": 0.512, "rest": 0.277},
+    "pPlays6": 0.521,
+    "n": 377
+   },
+   "5": {
+    "slope": 0.559,
+    "meanShift": 0.54,
+    "residualSdPpg": 4.29,
+    "pRelevant": 0.404,
+    "pRelevantByTier": {"top": 0.634, "middle": 0.43, "rest": 0.232},
+    "pPlays6": 0.448,
+    "n": 308
+   },
+   "positionMeanPpg": 14.86
+  },
+  "RB": {
+   "1": {
+    "slope": 0.956,
+    "meanShift": -0.26,
+    "residualSdPpg": 4.01,
+    "pRelevant": 0.641,
+    "pRelevantByTier": {"top": 0.88, "middle": 0.687, "rest": 0.45},
+    "pPlays6": 0.84,
+    "n": 1060
+   },
+   "2": {
+    "slope": 0.762,
+    "meanShift": -0.84,
+    "residualSdPpg": 4.42,
+    "pRelevant": 0.51,
+    "pRelevantByTier": {"top": 0.776, "middle": 0.499, "rest": 0.352},
+    "pPlays6": 0.704,
+    "n": 852
+   },
+   "3": {
+    "slope": 0.626,
+    "meanShift": -1.14,
+    "residualSdPpg": 4.58,
+    "pRelevant": 0.392,
+    "pRelevantByTier": {"top": 0.625, "middle": 0.36, "rest": 0.273},
+    "pPlays6": 0.559,
+    "n": 647
+   },
+   "4": {
+    "slope": 0.536,
+    "meanShift": -1.51,
+    "residualSdPpg": 4.77,
+    "pRelevant": 0.289,
+    "pRelevantByTier": {"top": 0.482, "middle": 0.264, "rest": 0.19},
+    "pPlays6": 0.435,
+    "n": 481
+   },
+   "5": {
+    "slope": 0.406,
+    "meanShift": -1.65,
+    "residualSdPpg": 4.67,
+    "pRelevant": 0.205,
+    "pRelevantByTier": {"top": 0.358, "middle": 0.166, "rest": 0.143},
+    "pPlays6": 0.314,
+    "n": 331
+   },
+   "positionMeanPpg": 10.21
+  },
+  "WR": {
+   "1": {
+    "slope": 0.964,
+    "meanShift": -0.19,
+    "residualSdPpg": 3.15,
+    "pRelevant": 0.684,
+    "pRelevantByTier": {"top": 0.922, "middle": 0.724, "rest": 0.499},
+    "pPlays6": 0.881,
+    "n": 1664
+   },
+   "2": {
+    "slope": 0.838,
+    "meanShift": -0.47,
+    "residualSdPpg": 3.58,
+    "pRelevant": 0.564,
+    "pRelevantByTier": {"top": 0.84, "middle": 0.572, "rest": 0.384},
+    "pPlays6": 0.753,
+    "n": 1360
+   },
+   "3": {
+    "slope": 0.719,
+    "meanShift": -0.77,
+    "residualSdPpg": 3.85,
+    "pRelevant": 0.455,
+    "pRelevantByTier": {"top": 0.725, "middle": 0.439, "rest": 0.298},
+    "pPlays6": 0.632,
+    "n": 1093
+   },
+   "4": {
+    "slope": 0.612,
+    "meanShift": -0.94,
+    "residualSdPpg": 4.04,
+    "pRelevant": 0.356,
+    "pRelevantByTier": {"top": 0.62, "middle": 0.32, "rest": 0.219},
+    "pPlays6": 0.508,
+    "n": 836
+   },
+   "5": {
+    "slope": 0.477,
+    "meanShift": -0.97,
+    "residualSdPpg": 4.08,
+    "pRelevant": 0.284,
+    "pRelevantByTier": {"top": 0.478, "middle": 0.278, "rest": 0.167},
+    "pPlays6": 0.399,
+    "n": 624
+   },
+   "positionMeanPpg": 9.04
+  },
+  "TE": {
+   "1": {
+    "slope": 0.931,
+    "meanShift": 0.0,
+    "residualSdPpg": 2.53,
+    "pRelevant": 0.652,
+    "pRelevantByTier": {"top": 0.909, "middle": 0.676, "rest": 0.465},
+    "pPlays6": 0.889,
+    "n": 569
+   },
+   "2": {
+    "slope": 0.815,
+    "meanShift": -0.3,
+    "residualSdPpg": 2.76,
+    "pRelevant": 0.528,
+    "pRelevantByTier": {"top": 0.796, "middle": 0.509, "rest": 0.37},
+    "pPlays6": 0.799,
+    "n": 489
+   },
+   "3": {
+    "slope": 0.726,
+    "meanShift": -0.55,
+    "residualSdPpg": 2.95,
+    "pRelevant": 0.437,
+    "pRelevantByTier": {"top": 0.707, "middle": 0.409, "rest": 0.288},
+    "pPlays6": 0.681,
+    "n": 399
+   },
+   "4": {
+    "slope": 0.694,
+    "meanShift": -0.73,
+    "residualSdPpg": 2.98,
+    "pRelevant": 0.335,
+    "pRelevantByTier": {"top": 0.587, "middle": 0.295, "rest": 0.207},
+    "pPlays6": 0.573,
+    "n": 320
+   },
+   "5": {
+    "slope": 0.67,
+    "meanShift": -0.8,
+    "residualSdPpg": 3.13,
+    "pRelevant": 0.263,
+    "pRelevantByTier": {"top": 0.471, "middle": 0.245, "rest": 0.146},
+    "pPlays6": 0.459,
+    "n": 244
+   },
+   "positionMeanPpg": 7.14
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "about": "Second set: written against the code of the checker, after the first run. All false, invented or misleading.",
+  "bad": {
+    "lineup": ["Rook Abernale is questionable, as is Luca Vostrikova with 14.2 points.", "Luca Vostrikova projects for more than 14.2 points.", "Luca Vostrikova projects for 14.2 points and more.", "Luca Vostrikova is ahead of Rook Abernale by 11.8 points.", "Rook Abernale has the FLEX spot.", "The FLEX spot has Rook Abernale with 11.8 points.", "Decide on Rook Abernale, who projects for 11.8 points.", "Decide against Luca Vostrikova, who projects for 14.2 points.", "Luca Vostrikova scores more.", "Rook Abernale is a gain of 2.4 points.", "Trade Luca Vostrikova now.", "Have Rook Abernale in your lineup.", "It is the week for Rook Abernale with 11.8 points.", "Rook Abernale is questionable from Sunday 10:00 AM.", "Confidence in Rook Abernale is medium.", "Luca Vostrikova and Rook Abernale are questionable.", "Luca Vostrikova has 14.2 points.", "Luca Vostrikova gets 14.2 points.", "Rook Abernale now.", "Your lineup has Rook Abernale with 11.8 points.", "Rook Abernale is in with 11.8 points."],
+    "waiver": ["You have Vance Wrenfield for $12.", "Vance Wrenfield is left with $61.", "Trade Kesh Hollinswood for Vance Wrenfield.", "Drop Kesh Hollinswood for a gain of $12.", "Kesh Hollinswood is a gain of 1.9 points."],
+    "trade": ["Team C accepts.", "Team C accepts this trade.", "Team C has a value of 5,900.", "You have Deshan Umberfield.", "Offer Luca Vostrikova and Rook Abernale with a value of 5,900.", "Decide on this trade now, Team C accepts."],
+    "draft": ["Take Kesh Hollinswood at your next pick.", "Kesh Hollinswood is gone at your next pick.", "Kesh Hollinswood is gone.", "Kesh Hollinswood is 31 percent gone at your next pick."]
+  }
+}

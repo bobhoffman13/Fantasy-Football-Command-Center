@@ -1,0 +1,1043 @@
+Proposed corrections for the platform audit. NOT applied to the app: the owner's desktop lead decides.
+Tested in a throwaway copy by corrections.sh: all tests of the app pass, and the 28 defects listed there are gone.
+Apply from the repository root on a branch: git apply research/ffcc-2027/a-audit/platform/corrections.patch
+After any later change to the app's files, test/sw.test.mjs tells the new VERSION for sw.js.
+
+diff --git a/css/styles.css b/css/styles.css
+index 6e93416..bfc53cc 100644
+--- a/css/styles.css
++++ b/css/styles.css
+@@ -16,7 +16,7 @@
+   --strong: #3a7afe;
+   --solid: #2ecc71;
+   --depth: #8d97b8;
+-  --low: #5a637f;
++  --low: #98a1c0;
+   --radius: 14px;
+   --tap: 44px;
+   --safe-top: env(safe-area-inset-top, 0px);
+@@ -26,6 +26,7 @@
+ * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+ html, body { margin: 0; padding: 0; height: 100%; }
+ body {
++  overflow-wrap: anywhere;
+   background: var(--bg);
+   color: var(--text);
+   font: 15px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+@@ -43,14 +44,14 @@ body {
+ }
+ .app-title { font-weight: 700; font-size: 16px; letter-spacing: .2px; }
+ .header-right { display: flex; align-items: center; gap: 10px; }
+-.header-sleeper { min-height: 32px; padding: 6px 11px; font-size: 12px; background: var(--surface-2); }
++.header-sleeper { min-height: 44px; padding: 6px 11px; font-size: 12px; background: var(--surface-2); }
+ .header-status { font-size: 12px; color: var(--muted); }
+ .hs-season { background: var(--surface-2); padding: 4px 10px; border-radius: 20px; }
+ 
+ /* Offline banner */
+ .offline-banner {
+   background: var(--warn); color: #1a1206; text-align: center;
+-  font-size: 13px; font-weight: 600; padding: 6px 12px;
++  font-size: 13px; font-weight: 600; padding: calc(6px + var(--safe-top)) 12px 6px;
+ }
+ 
+ /* Content */
+@@ -69,14 +70,14 @@ body {
+ .nav-btn {
+   position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+   background: none; border: none; color: var(--muted); padding: 8px 4px 6px;
+-  font-size: 11px; min-height: var(--tap); cursor: pointer;
++  font-size: 12px; min-height: var(--tap); cursor: pointer;
+ }
+ .nav-btn.active { color: var(--text); }
+ .nav-btn.active .nav-icon { transform: translateY(-1px); filter: drop-shadow(0 2px 6px rgba(58,122,254,.5)); }
+ .nav-icon { font-size: 20px; }
+ .nav-badge {
+   position: absolute; top: 4px; right: 50%; transform: translateX(18px);
+-  background: var(--bad); color: #fff; font-size: 10px; font-weight: 700;
++  background: var(--bad); color: #fff; font-size: 12px; font-weight: 700;
+   min-width: 16px; height: 16px; line-height: 16px; border-radius: 9px; padding: 0 4px;
+ }
+ 
+@@ -106,7 +107,7 @@ body {
+ .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+ .btn-primary:active { background: var(--primary-press); }
+ .btn-danger { background: #3a1620; border-color: #6e2638; color: #ff9d9d; }
+-.btn-sm { padding: 7px 10px; min-height: 36px; font-size: 13px; }
++.btn-sm { padding: 7px 10px; min-height: 44px; font-size: 13px; }
+ a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+ .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+ .btn-row.wrap { flex-wrap: wrap; }
+@@ -133,7 +134,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .subnav-tab {
+   flex: 0 0 auto; background: var(--surface); color: var(--muted);
+   border: 1px solid var(--border); border-radius: 20px; padding: 8px 14px;
+-  font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; min-height: 38px;
++  font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; min-height: 44px;
+ }
+ .subnav-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+ 
+@@ -162,7 +163,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ 
+ /* Badges & pills */
+ .badge {
+-  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px;
++  display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 7px;
+   border-radius: 7px; background: var(--surface-2); white-space: nowrap;
+ }
+ .badge.tier-elite { background: rgba(176,107,255,.2); color: var(--elite); }
+@@ -175,8 +176,8 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .badge.inj-q { background: rgba(255,182,72,.2); color: var(--warn); }
+ .badge.bye { background: rgba(255,182,72,.16); color: var(--warn); }
+ .badge.starter { background: rgba(58,122,254,.25); color: #cdddff; }
+-.pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 12px; background: var(--surface-2); color: var(--muted); }
+-.pill-sm { font-size: 10px; padding: 1px 7px; }
++.pill { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 12px; background: var(--surface-2); color: var(--muted); }
++.pill-sm { font-size: 12px; padding: 1px 7px; }
+ .pill-commish { background: rgba(176,107,255,.18); color: var(--elite); }
+ .pill-good { background: rgba(46,204,113,.18); color: var(--good); }
+ .pill-bad { background: rgba(255,93,93,.16); color: var(--bad); }
+@@ -189,7 +190,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .diag-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 600; }
+ .diag-warn-tag { color: var(--warn); }
+ .diag-unmatched { margin-top: 6px; font-size: 12px; }
+-.diag-hint { margin-top: 4px; font-size: 11px; opacity: .8; }
++.diag-hint { margin-top: 4px; font-size: 12px; opacity: .8; }
+ 
+ /* Loading / error / empty */
+ .loading { display: flex; align-items: center; gap: 10px; padding: 24px; color: var(--muted); justify-content: center; }
+@@ -211,7 +212,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+ .card.stat { padding: 12px 6px; text-align: center; margin: 0; }
+ .stat-n { font-size: 24px; font-weight: 800; }
+-.stat-label { font-size: 11px; color: var(--muted); }
++.stat-label { font-size: 12px; color: var(--muted); }
+ .quicknav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+ .quicknav-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 12px; font-weight: 600; cursor: pointer; min-height: var(--tap); }
+ 
+@@ -221,7 +222,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .team-score.winning { background: rgba(46,204,113,.1); border: 1px solid rgba(46,204,113,.3); }
+ .ts-name { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .ts-pts { font-size: 30px; font-weight: 800; }
+-.ts-flag { font-size: 11px; color: var(--good); font-weight: 600; }
++.ts-flag { font-size: 12px; color: var(--good); font-weight: 600; }
+ .vs { align-self: center; color: var(--muted); font-size: 13px; }
+ .note { margin: 8px 0; }
+ .lineup-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@@ -259,7 +260,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+   justify-content: space-between; align-items: center; gap: 8px;
+ }
+ .lc-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+-.lc-caret { flex: 0 0 12px; color: var(--muted); font-size: 11px; }
++.lc-caret { flex: 0 0 12px; color: var(--muted); font-size: 12px; }
+ .lc-toggle .lc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .lc-plan:empty { display: none; }
+ .lc-plan { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+@@ -292,7 +293,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .plan-x {
+   flex: 0 0 auto; background: none; border: none; color: var(--muted); cursor: pointer;
+   font-size: 15px; line-height: 1; padding: 6px; margin: -4px -4px 0 0; border-radius: 8px;
+-  min-width: 32px; min-height: 32px;
++  min-width: 44px; min-height: 44px;
+ }
+ .plan-x:hover, .plan-x:active { color: var(--bad); background: var(--surface-2); }
+ 
+@@ -310,13 +311,13 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ 
+ /* Commish */
+ .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+-.chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); border-radius: 16px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; min-height: 36px; }
++.chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); border-radius: 16px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; min-height: 44px; }
+ .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+ .unfilled-warn { margin: 10px 0; }
+ .totals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+ .total-cell { text-align: center; background: var(--surface-2); border-radius: 10px; padding: 10px 4px; }
+ .tc-big { font-size: 20px; font-weight: 800; }
+-.tc-label { font-size: 11px; color: var(--muted); }
++.tc-label { font-size: 12px; color: var(--muted); }
+ .dues-row.paid { opacity: .65; }
+ .dues-row.paid .dues-name { text-decoration: line-through; }
+ .dues-name { font-weight: 600; }
+@@ -358,7 +359,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .needs-team:last-of-type { border-bottom: none; }
+ .needs-team.me { background: rgba(58,122,254,.10); border-radius: 8px; padding-left: 8px; padding-right: 8px; }
+ .needs-team-head { display: flex; align-items: center; gap: 8px; }
+-.playoff-line { text-align: center; color: var(--warn); font-size: 11px; font-weight: 700; padding: 6px 0; letter-spacing: .5px; }
++.playoff-line { text-align: center; color: var(--warn); font-size: 12px; font-weight: 700; padding: 6px 0; letter-spacing: .5px; }
+ 
+ /* Setup */
+ .league-config { padding: 12px 0; border-bottom: 1px solid var(--border); }
+@@ -367,7 +368,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .lc-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+ .segmented { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+ .segmented.vertical { flex-direction: column; width: 100%; }
+-.seg { background: none; border: none; color: var(--muted); padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px; text-align: left; border-bottom: 1px solid transparent; }
++.seg { background: none; border: none; color: var(--muted); padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 44px; text-align: left; border-bottom: 1px solid transparent; }
+ .segmented.vertical .seg { border-bottom: 1px solid var(--border); }
+ .segmented.vertical .seg:last-child { border-bottom: none; }
+ .seg.active { background: var(--primary); color: #fff; }
+@@ -407,7 +408,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .tf-stat-num { font-size: 20px; font-weight: 800; color: var(--text); }
+ .tf-stat-num.pos { color: var(--good); }
+ .tf-stat-num.neg { color: var(--bad); }
+-.tf-stat-label { font-size: 11px; color: var(--muted); }
++.tf-stat-label { font-size: 12px; color: var(--muted); }
+ .tf-controls-row { display: flex; gap: 12px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+ .tf-controls-row .select { max-width: 130px; }
+ .tf-results { margin-top: 10px; }
+@@ -415,7 +416,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .tf-count { padding: 6px 2px; }
+ .tf-gain { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; line-height: 1.1; margin-left: auto; }
+ .tf-gain-num { font-size: 14px; font-weight: 800; color: var(--good); }
+-.tf-gain-label { font-size: 10px; }
++.tf-gain-label { font-size: 12px; }
+ .badge.arb-buy { background: rgba(46,204,113,.2); color: var(--good); }
+ .badge.arb-sell { background: rgba(255,182,72,.2); color: var(--warn); }
+ .badge.arb-premium { background: rgba(255,93,93,.16); color: var(--bad); }
+@@ -509,7 +510,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .swap-row:last-child { border-bottom: 0; }
+ .swap-in, .swap-out { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+ .swap-tag {
+-  font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
++  font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+   padding: 2px 6px; border-radius: 6px; min-width: 42px; text-align: center;
+ }
+ .swap-tag.start { background: var(--good); color: #06240f; }
+@@ -527,7 +528,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .rr-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+ .rr-controls .select { width: auto; min-width: 80px; }
+ .rr-stack { flex: 0 0 28px; text-align: right; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+-.rr-fa-tag { color: var(--primary); font-size: 11px; letter-spacing: .04em; }
++.rr-fa-tag { color: var(--primary); font-size: 12px; letter-spacing: .04em; }
+ .player-row.rr-row-fa { background: linear-gradient(90deg, rgba(58,122,254,.10), transparent); margin: 0 -6px; padding-left: 6px; padding-right: 6px; border-radius: 8px; }
+ .player-row.rr-row-cut .pr-name { color: var(--bad); }
+ .badge.rr-cut { background: rgba(255,93,93,.2); color: var(--bad); }
+@@ -548,3 +549,8 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .big-game.gotw { background: rgba(255,182,72,.08); border-radius: 10px; padding: 10px; border-bottom: none; margin-bottom: 6px; }
+ .big-game-tag { font-size: 12px; font-weight: 800; color: var(--warn); letter-spacing: .3px; }
+ .big-game-teams { font-weight: 700; }
++
++.section-title { overflow-wrap: normal; } /* fixed words stay whole */
++/* A phone on its side: keep clear of the notch. */
++body, .app-nav { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
++@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+diff --git a/js/api/sleeper.js b/js/api/sleeper.js
+index 58d7ad7..1428c8d 100644
+--- a/js/api/sleeper.js
++++ b/js/api/sleeper.js
+@@ -22,7 +22,7 @@ export class ApiError extends Error {
+ }
+ 
+ // Core GET with dedup + short cache. cacheMs=0 disables caching.
+-async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {}) {
++async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeoutMs = 10000 } = {}) {
+   const url = `${BASE}${path}`;
+ 
+   const cached = memCache.get(url);
+@@ -38,7 +38,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {})
+   const promise = (async () => {
+     let res;
+     try {
+-      res = await fetch(url, { headers: { Accept: 'application/json' } });
++      res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(timeoutMs) });
+     } catch (err) {
+       if (cached) return cached.data;
+       throw new ApiError('Network error reaching Sleeper. Check your connection.', { offline: true });
+@@ -48,6 +48,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {})
+       throw new ApiError('Not found.', { status: 404 });
+     }
+     if (!res.ok) {
++      if (cached && (res.status === 429 || res.status >= 500)) return cached.data;
+       throw new ApiError(`Sleeper API error (${res.status}). Try again shortly.`, { status: res.status });
+     }
+     let data;
+@@ -178,12 +179,24 @@ export async function getPlayers({ force = false, onProgress } = {}) {
+   }
+   if (onProgress) onProgress('Downloading NFL player database (~3MB)…');
+   // Bypass the short GET cache; this is large and self-cached.
+-  const data = await get('/players/nfl', { cacheMs: 0 });
++  let data;
++  try {
++    data = await get('/players/nfl', { cacheMs: 0, timeoutMs: 60000 });
++  } catch (e) { // an old copy is better than none; playersFetchedAt() tells its age
++    const old = playersMem || await idbGet('playerCache');
++    if (!old?.data) throw e;
++    playersMem = old;
++    return old.data;
++  }
+   playersMem = { data, fetchedAt: Date.now() };
+   idbSet('playerCache', playersMem); // fire and forget
+   return data;
+ }
+ 
++export function playersFetchedAt() {
++  return playersMem?.fetchedAt || 0;
++}
++
+ export function getCachedPlayersSync() {
+   return playersMem?.data || null;
+ }
+diff --git a/js/lib/idb.js b/js/lib/idb.js
+index 39afedd..513604a 100644
+--- a/js/lib/idb.js
++++ b/js/lib/idb.js
+@@ -19,21 +19,35 @@ function openDb() {
+       const db = req.result;
+       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+     };
+-    req.onsuccess = () => resolve(req.result);
++    req.onsuccess = () => {
++      const db = req.result;
++      db.onclose = () => { dbPromise = null; };
++      db.onversionchange = () => { db.close(); dbPromise = null; }; // lets another window delete or upgrade it
++      resolve(db);
++    };
+     req.onerror = () => reject(req.error);
+   });
+   return dbPromise;
+ }
+ 
++// iOS closes the databases of apps in the background: try once more on a new connection.
++async function withDb(work) {
++  try {
++    return await work(await openDb());
++  } catch {
++    dbPromise = null;
++    return work(await openDb());
++  }
++}
++
+ export async function idbGet(key) {
+   try {
+-    const db = await openDb();
+-    return await new Promise((resolve, reject) => {
++    return await withDb((db) => new Promise((resolve, reject) => {
+       const tx = db.transaction(STORE, 'readonly');
+       const req = tx.objectStore(STORE).get(key);
+       req.onsuccess = () => resolve(req.result ?? null);
+       req.onerror = () => reject(req.error);
+-    });
++    }));
+   } catch {
+     return null;
+   }
+@@ -41,13 +55,12 @@ export async function idbGet(key) {
+ 
+ export async function idbSet(key, value) {
+   try {
+-    const db = await openDb();
+-    return await new Promise((resolve, reject) => {
++    return await withDb((db) => new Promise((resolve, reject) => {
+       const tx = db.transaction(STORE, 'readwrite');
+       tx.objectStore(STORE).put(value, key);
+       tx.oncomplete = () => resolve(true);
+-      tx.onerror = () => reject(tx.error);
+-    });
++      tx.onerror = tx.onabort = () => reject(tx.error); // a full disk only aborts
++    }));
+   } catch {
+     return false;
+   }
+diff --git a/js/lib/match.js b/js/lib/match.js
+index dc4f9c9..05c439f 100644
+--- a/js/lib/match.js
++++ b/js/lib/match.js
+@@ -161,8 +161,15 @@ export function matchName(row, index) {
+ 
+ // Match an entire ranking profile against Sleeper players.
+ // Returns a Map(player_id -> {rank, name, pos, team, score}) and a diagnostic.
++const indexes = new WeakMap(); // playersMap -> its index: the same players serve every rankings file
++function indexOf(playersMap) {
++  if (!playersMap) return buildPlayerIndex(playersMap);
++  if (!indexes.has(playersMap)) indexes.set(playersMap, buildPlayerIndex(playersMap));
++  return indexes.get(playersMap);
++}
++
+ export function buildRankingLookup(rankingRows, playersMap) {
+-  const index = buildPlayerIndex(playersMap);
++  const index = indexOf(playersMap);
+   const byPlayerId = new Map();
+   const unmatched = [];
+   for (const row of rankingRows) {
+diff --git a/js/main.js b/js/main.js
+index f5d22b8..9cf4e86 100644
+--- a/js/main.js
++++ b/js/main.js
+@@ -2,7 +2,7 @@
+ import { div, span, btn, mount, el, toast } from './lib/dom.js';
+ import { NAV_AREAS } from './data/constants.js';
+ import { parseHash, navigate, onRoute } from './router.js';
+-import { loadPersisted, getState, setSession, subscribe } from './store.js';
++import { loadPersisted, NOT_SAVED, getState, setSession, subscribe } from './store.js';
+ import { getNflState, getLeagues, getPlayers } from './api/sleeper.js';
+ import { newerSeason, mapRenewedLeagues } from './lib/rollover.js';
+ import { syncRankings, syncConfigured } from './rankingsync.js';
+@@ -20,9 +20,14 @@ const AREA_VIEWS = { home, leagues, commish, tools, setup };
+ 
+ let contentEl, navEl, bannerEl, headerStatusEl;
+ let currentCleanup = null;
++let loadedAt = 0;     // when the week and the leagues were last asked for
++let loadError = null; // why the last try failed
++const RELOAD_AFTER_MS = 10 * 60 * 1000;
++const KEEP_SCROLL = Symbol('keep scroll');
+ 
+ async function boot() {
+   buildShell();
++  mount(contentEl, loadingScreen());
+   await loadPersisted();
+   requestPersistentStorage(); // best-effort: keep storage durable (fire and forget)
+ 
+@@ -31,27 +36,19 @@ async function boot() {
+   window.addEventListener('offline', () => { setSession({ online: false }); paintBanner(); });
+   paintBanner();
+ 
+-  // NFL state (with calendar fallback inside the API client).
+-  try {
+-    const nfl = await getNflState();
+-    setSession({ nflState: nfl });
+-  } catch { /* non-fatal */ }
+-
+-  // Restore session if previously connected.
+-  const { settings } = getState();
+-  if (settings.userId) {
+-    try {
+-      const ls = await getLeagues(settings.userId, settings.season);
+-      setSession({ leagues: ls || [] });
+-      getPlayers().catch(() => {});
+-      ensureActivityPolling();
+-    } catch { /* show whatever we can; views handle errors */ }
+-    checkNewSeason(); // fire and forget: Home offers the switch when it's ready
+-  }
++  await loadAccount();
++  if (getState().settings.userId) checkNewSeason(); // fire and forget: Home offers the switch when it's ready
+ 
+   // Automatic rankings from the owner's private repo: on launch and when returning to the app.
+   autoSync();
+-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') autoSync(); });
++  // iOS keeps the app alive for days: after a while away, ask for the week and the leagues again.
++  document.addEventListener('visibilitychange', async () => {
++    if (document.visibilityState !== 'visible') return;
++    autoSync();
++    if (Date.now() - loadedAt < RELOAD_AFTER_MS) return;
++    await loadAccount();
++    if (parseHash().area !== 'setup') renderRoute(KEEP_SCROLL);
++  });
+ 
+   // Routing.
+   onRoute(renderRoute);
+@@ -62,12 +59,39 @@ async function boot() {
+   // Keep activity badge + header live, scoped to their channels only.
+   subscribe('activity', paintNav);
+   subscribe(['nflState'], paintHeaderStatus);
++  subscribe('notSaved', paintBanner);
+   // Re-render nav highlight + current view when the league set changes (e.g. connect).
+   subscribe(['leagues'], () => { paintNav(); });
+   // Changing the global active league re-renders the current route so league pages reload.
+   subscribe('globalLeague', renderRoute);
+ }
+ 
++async function loadAccount() {
++  const { settings } = getState();
++  const [nfl, ls] = await Promise.allSettled([getNflState(), settings.userId ? getLeagues(settings.userId, settings.season) : null]);
++  loadedAt = Date.now();
++  if (nfl.status === 'fulfilled') setSession({ nflState: nfl.value });
++  if (!settings.userId) return;
++  loadError = ls.status === 'rejected' ? (ls.reason?.message || 'Sleeper did not answer.') : null;
++  if (loadError) return;
++  setSession({ leagues: ls.value || [] });
++  getPlayers().catch(() => {});
++  ensureActivityPolling();
++}
++
++const loadingScreen = () => div({ class: 'loading' }, div({ class: 'spinner' }), span({}, 'Loading your leagues…'));
++
++function loadErrorScreen() {
++  return div({ class: 'recovery' },
++    div({ class: 'recovery-title' }, '⚠ Your leagues could not be loaded'),
++    div({ class: 'recovery-msg muted' }, loadError),
++    div({ class: 'btn-row' }, btn({ class: 'btn btn-primary', onclick: async () => {
++      mount(contentEl, loadingScreen());
++      await loadAccount();
++      renderRoute();
++    } }, 'Try again')));
++}
++
+ function buildShell() {
+   const app = document.getElementById('app');
+   bannerEl = div({ class: 'offline-banner', style: { display: 'none' } });
+@@ -86,9 +110,9 @@ function buildShell() {
+ }
+ 
+ function paintBanner() {
+-  const online = getState().session.online;
+-  bannerEl.style.display = online ? 'none' : 'block';
+-  if (!online) bannerEl.textContent = '⚠ Offline — showing cached data where available.';
++  const { online, notSaved } = getState().session;
++  bannerEl.style.display = online && !notSaved ? 'none' : 'block';
++  bannerEl.textContent = !online ? '⚠ Offline — showing cached data where available.' : notSaved ? `⚠ ${NOT_SAVED}` : '';
+ }
+ 
+ function paintHeaderStatus() {
+@@ -115,19 +139,20 @@ function paintNav() {
+ }
+ 
+ // Error boundary around each route render.
+-function renderRoute() {
++function renderRoute(how) {
+   const { area, sub } = parseHash();
+   paintNav();
+   if (currentCleanup) { try { currentCleanup(); } catch {} currentCleanup = null; }
+   const view = AREA_VIEWS[area] || home;
+   try {
++    if (loadError && !getState().session.leagues.length && area !== 'setup') { mount(contentEl, loadErrorScreen()); return; }
+     const cleanup = view.render(contentEl, sub);
+     if (typeof cleanup === 'function') currentCleanup = cleanup;
+   } catch (err) {
+     console.error('Render error:', err);
+     mount(contentEl, recoveryScreen(err));
+   }
+-  contentEl.scrollTop = 0;
++  if (how !== KEEP_SCROLL) window.scrollTo?.(0, 0);
+ }
+ 
+ function recoveryScreen(err) {
+@@ -174,5 +199,8 @@ async function checkNewSeason() {
+ async function autoSync() {
+   if (!syncConfigured()) return;
+   const r = await syncRankings();
+-  if (r.applied?.length) toast(r.message, 'success');
++  if (r.applied?.length) {
++    toast(r.message, 'success');
++    if (parseHash().area === 'leagues') renderRoute(KEEP_SCROLL); // Home listens for new rankings itself
++  } else if (r.error) toast(r.message, 'error');
+ }
+diff --git a/js/rankingsync.js b/js/rankingsync.js
+index 94a9d92..542985c 100644
+--- a/js/rankingsync.js
++++ b/js/rankingsync.js
+@@ -5,7 +5,7 @@
+ // The token is a fine-grained, read-only token for that one repo. It is stored under its
+ // own localStorage key, NOT in settings, so backups and the alert config never contain it.
+ 
+-import { getState, setSettings, getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, getProfiles, addProfile, updateProfile } from './store.js';
++import { getState, NOT_SAVED, setSettings, getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, getProfiles, addProfile, updateProfile } from './store.js';
+ import { parseWeeklyRankingsCsv, parseRankingsCsv } from './lib/csv.js';
+ import { clearLookupCache } from './lib/players.js';
+ import { changedFiles, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied, supersededFiles } from './lib/autosync.js';
+@@ -30,6 +30,7 @@ async function fetchRepoFile(repo, path, token) {
+     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.raw+json' },
+     cache: 'no-store',
+   });
++  if (res.status === 429 || (res.status === 403 && /rate limit/i.test(await res.text()))) throw new Error('GitHub’s hourly limit is reached. Try again later.');
+   if (res.status === 401 || res.status === 403) throw new Error('GitHub refused the token (expired, or no read access to the repo).');
+   if (res.status === 404) throw new Error(`Not found in ${repo}: ${path} (wrong repo name, or no access).`);
+   if (!res.ok) throw new Error(`GitHub error ${res.status}.`);
+@@ -51,11 +52,16 @@ export function syncRankings({ force = false } = {}) {
+     let result;
+     try {
+       const manifest = JSON.parse(await fetchRepoFile(cfg.repo, 'manifest.json', token));
+-      const todo = changedFiles(manifest, cfg.applied || {});
++      // A file counts as applied only while the list it went into is still on this phone.
++      const set = weeklyTarget(cfg, getWeeklySets(), settings.weeklyDefaultId);
++      const there = { weekly: !!getWeeklySets().find((x) => x.id === set)?.files?.length, dynasty: !!dynastyTarget(cfg, getProfiles()) };
++      const known = Object.fromEntries(Object.entries(cfg.applied || {}).filter(([path]) => there[path.split('/')[0]]));
++      const todo = changedFiles(manifest, known);
+       const applied = [];
+-      const appliedHashes = { ...(cfg.applied || {}) };
++      const appliedHashes = { ...known };
+       for (const f of todo) {
+         const text = await fetchRepoFile(cfg.repo, f.path, token);
++        const uploadedAt = Date.parse(f.savedAt) || Date.now(); // the age of the rankings, not of the download
+         if (f.kind === 'weekly') {
+           const parsed = parseWeeklyRankingsCsv(text);
+           if (parsed.error || !parsed.rows.length) throw new Error(`${f.path}: ${parsed.error || 'no rows'}`);
+@@ -68,29 +74,32 @@ export function syncRankings({ force = false } = {}) {
+           }
+           const current = getWeeklySets().find((x) => x.id === setId);
+           for (const id of supersededFiles(current?.files, parsed.rows, label)) await removeWeeklyFile(setId, id);
+-          await addWeeklyFile(setId, { label, rows: parsed.rows, week: parsed.week ?? null });
++          await addWeeklyFile(setId, { label, rows: parsed.rows, week: parsed.week ?? null, uploadedAt });
+           applied.push({ kind: 'weekly', label });
+         } else {
+           const parsed = parseRankingsCsv(text);
+           if (parsed.error || !parsed.rows.length) throw new Error(`${f.path}: ${parsed.error || 'no rows'}`);
+           const profileId = dynastyTarget(getState().settings.autoRankings, getProfiles());
+           if (profileId) {
+-            await updateProfile(profileId, { rows: parsed.rows, uploadedAt: Date.now() });
++            await updateProfile(profileId, { rows: parsed.rows, uploadedAt });
+           } else {
+-            const p = await addProfile({ name: 'PlayerProfiler Dynasty (automatic)', type: 'dynasty', rows: parsed.rows });
++            const p = await addProfile({ name: 'PlayerProfiler Dynasty (automatic)', type: 'dynasty', rows: parsed.rows, uploadedAt });
+             setSettings({ autoRankings: { ...getState().settings.autoRankings, dynastyProfileId: p.id } });
+           }
+           applied.push({ kind: 'dynasty', label: 'dynasty' });
+         }
++        if (getState().session.notSaved) throw new Error(NOT_SAVED);
+         appliedHashes[f.path] = f.sha256; // per file: a later failure doesn't redo this one
+         setSettings({ autoRankings: { ...getState().settings.autoRankings, applied: appliedHashes } });
+       }
+       if (applied.length) clearLookupCache();
+-      result = { applied, message: describeApplied(applied), manifestUpdatedAt: manifest.updatedAt || null };
++      const days = Math.floor((now - Date.parse(manifest.updatedAt)) / 86400000); // NaN without a date
++      const old = days >= 2 ? `. Nothing new from the PC for ${days} days` : '';
++      result = { applied, message: describeApplied(applied) + old, manifestUpdatedAt: manifest.updatedAt || null };
+     } catch (e) {
+       result = { applied: [], error: true, message: e?.message || 'Rankings sync failed.' };
+     }
+-    setSettings({ autoRankings: { ...getState().settings.autoRankings, lastCheck: now, lastResult: { at: now, ...result } } });
++    setSettings({ autoRankings: { ...getState().settings.autoRankings, lastCheck: result.error ? cfg.lastCheck || 0 : now, lastResult: { at: now, ...result } } });
+     return result;
+   })();
+   return running.finally(() => { running = null; });
+diff --git a/js/store.js b/js/store.js
+index e02129d..2c05e20 100644
+--- a/js/store.js
++++ b/js/store.js
+@@ -251,8 +251,21 @@ function pruneSnoozes(now = Date.now()) {
+ 
+ // --- profiles (IndexedDB-backed) ---
+ 
++// The app goes on without storage, but it says so (js/main.js shows it on every screen).
++export const NOT_SAVED = 'Not saved: the storage on this device is full or blocked. Your rankings will be gone after a restart.';
++
+ async function persistProfiles() {
+-  await idbSet(PROFILES_IDB_KEY, state.profiles);
++  setSession({ notSaved: !(await idbSet(PROFILES_IDB_KEY, state.profiles)) });
++}
++
++// Your own choice first, then Sleeper's (0 redraft, 1 keeper, 2 dynasty), then the league's name.
++export function leagueTypeOf(leagueId) {
++  const own = state.settings.leagueTypes[leagueId];
++  if (own) return own;
++  const league = state.session.leagues.find((l) => l.league_id === leagueId);
++  const type = league?.settings?.type;
++  if (type != null) return Number(type) === 0 ? 'redraft' : 'dynasty';
++  return /(dynasty|keeper)/i.test(league?.name || '') ? 'dynasty' : 'redraft';
+ }
+ 
+ export function getProfiles() {
+@@ -263,8 +276,8 @@ export function getProfileById(id) {
+   return state.profiles.find((p) => p.id === id) || null;
+ }
+ 
+-export async function addProfile({ name, type, rows }) {
+-  const profile = { id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, name, type, rows, uploadedAt: Date.now() };
++export async function addProfile({ name, type, rows, uploadedAt = Date.now() }) {
++  const profile = { id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, name, type, rows, uploadedAt };
+   state.profiles = [...state.profiles, profile];
+   await persistProfiles();
+   emit('profiles');
+@@ -308,7 +321,7 @@ export async function deleteProfile(id) {
+ export const WEEKLY_NONE = 'none';
+ 
+ async function persistWeeklySets() {
+-  await idbSet(WEEKLY_IDB_KEY, state.weeklySets);
++  setSession({ notSaved: !(await idbSet(WEEKLY_IDB_KEY, state.weeklySets)) });
+ }
+ 
+ export function getWeeklySets() {
+@@ -352,8 +365,8 @@ function effectiveLabel(f) {
+   return positions.length ? positions.join('/') : f.label;
+ }
+ 
+-export async function addWeeklyFile(setId, { label, rows, week }) {
+-  const entry = { id: newId('f'), label, week: week ?? null, rows, uploadedAt: Date.now() };
++export async function addWeeklyFile(setId, { label, rows, week, uploadedAt = Date.now() }) {
++  const entry = { id: newId('f'), label, week: week ?? null, rows, uploadedAt };
+   state.weeklySets = state.weeklySets.map((s) => {
+     if (s.id !== setId) return s;
+     const kept = (s.files || []).filter((f) => f.label !== label && effectiveLabel(f) !== label);
+@@ -459,10 +472,20 @@ export function markActivitySeen() {
+ 
+ // --- boot / load ---
+ 
++// Settings of the wrong kind (a damaged backup) would crash Home and Setup at every start.
++function checkedSettings(saved) {
++  const kind = (v) => (Array.isArray(v) ? 'list' : v === null ? 'nothing' : typeof v);
++  const defaults = defaultSettings(), good = { ...saved }, bad = [];
++  for (const [key, value] of Object.entries(defaults)) {
++    if (key in good && value !== null && kind(good[key]) !== kind(value)) { bad.push(key); delete good[key]; }
++  }
++  return { good, bad };
++}
++
+ export async function loadPersisted() {
+   try {
+     const raw = localStorage.getItem(SETTINGS_KEY);
+-    if (raw) state.settings = { ...defaultSettings(), ...JSON.parse(raw) };
++    if (raw) state.settings = { ...defaultSettings(), ...checkedSettings(JSON.parse(raw)).good };
+   } catch { /* ignore corrupt settings */ }
+   try {
+     const profiles = await idbGet(PROFILES_IDB_KEY);
+@@ -512,7 +535,13 @@ export async function importBackup(data) {
+   if (!data || data.app !== 'ffcc' || !data.settings || typeof data.settings !== 'object') {
+     throw new Error('That doesn’t look like an FFCC backup file.');
+   }
+-  state.settings = { ...defaultSettings(), ...data.settings };
++  if (Number(data.version || 1) > 1) throw new Error('This backup was made by a newer version of the app.');
++  const { good, bad } = checkedSettings(data.settings);
++  const lists = [...(data.profiles || []), ...(data.weeklySets || []).flatMap((s) => s?.files || [null])];
++  if (bad.length || lists.some((l) => !Array.isArray(l?.rows))) throw new Error('This backup file is damaged. Nothing was changed.');
++  state.settings = { ...defaultSettings(), ...good };
++  // What this phone has downloaded is not in the file: ask again.
++  state.settings.autoRankings = { ...state.settings.autoRankings, applied: {}, lastCheck: 0, lastResult: null };
+   persistSettings();
+   state.profiles = Array.isArray(data.profiles) ? data.profiles : [];
+   await persistProfiles();
+@@ -542,7 +571,7 @@ export function resolveRankingForLeague(leagueId) {
+     const p = getProfileById(profileId);
+     if (p) return { source: 'profile', name: p.name, type: p.type, rows: p.rows, uploadedAt: p.uploadedAt };
+   }
+-  const type = s.leagueTypes[leagueId] || 'redraft';
++  const type = leagueTypeOf(leagueId);
+   const legacy = s.legacyRankings[type];
+   if (legacy && legacy.rows) {
+     return { source: 'legacy', name: `Legacy ${type}`, type, rows: legacy.rows, uploadedAt: legacy.uploadedAt };
+diff --git a/js/views/home.js b/js/views/home.js
+index 97841d1..633bed2 100644
+--- a/js/views/home.js
++++ b/js/views/home.js
+@@ -1,10 +1,10 @@
+ // HOME / Dashboard
+ import { div, span, btn, mount, toast } from '../lib/dom.js';
+-import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount } from '../store.js';
++import { getState, leagueTypeOf, getProfiles, setGlobalLeague, setSettings, setSession, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount } from '../store.js';
+ import { navigate } from '../router.js';
+ import { seasonTypeLabel, daysSince, relativeTime } from '../lib/format.js';
+ import { STALE_DAYS, SNOOZE_LIMIT } from '../data/constants.js';
+-import { getRosters, getLeagueUsers } from '../api/sleeper.js';
++import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, clearMemCache } from '../api/sleeper.js';
+ import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds } from '../lib/league.js';
+ import { enrichPlayer } from '../lib/players.js';
+ import { describeWithValue } from '../lib/tradevalue.js';
+@@ -32,7 +32,7 @@ let storeSubscribed = false;
+ // risk tolerance (affects which players are startable). Deliberately narrow — it must NOT
+ // include 'snoozes' or 'forSale', which fire on every tap inside the plan itself and are
+ // already handled by a direct repaint, not a rebuild.
+-const INVALIDATING_CHANNELS = ['profiles', 'assignments', 'leagueTypes', 'legacyRankings', 'riskMode'];
++const INVALIDATING_CHANNELS = ['profiles', 'assignments', 'leagueTypes', 'legacyRankings', 'riskMode', 'weekly', 'weeklyDefaultId', 'weeklyAssignments'];
+ 
+ function invalidatePlans() {
+   planInputs.clear();
+@@ -64,7 +64,7 @@ export function render(container) {
+     return;
+   }
+ 
+-  const dynasty = leagues.filter((l) => settings.leagueTypes[l.league_id] === 'dynasty').length;
++  const dynasty = leagues.filter((l) => leagueTypeOf(l.league_id) === 'dynasty').length;
+   const redraft = leagues.length - dynasty;
+   const commish = leagues.filter((l) => settings.commishFlags[l.league_id]).length;
+ 
+@@ -145,7 +145,7 @@ export function render(container) {
+ 
+ function leagueCard(league, settings) {
+   const id = league.league_id;
+-  const isDynasty = settings.leagueTypes[id] === 'dynasty';
++  const isDynasty = leagueTypeOf(id) === 'dynasty';
+   const planHost = div({ class: 'lc-plan' });
+   const caret = span({ class: 'lc-caret' }, expanded.has(id) ? '▾' : '▸');
+   planHosts.set(id, { host: planHost, league });
+@@ -196,7 +196,7 @@ function leagueCard(league, settings) {
+ // action — recomputes the plan locally instead of hitting the network again.
+ async function openPlan(host, league) {
+   const id = league.league_id;
+-  const isDynasty = getState().settings.leagueTypes[id] === 'dynasty';
++  const isDynasty = leagueTypeOf(id) === 'dynasty';
+   if (planInputs.has(id)) { paintPlan(host, league); return; }
+ 
+   mount(host, loadingBlock('Building your action plan…'));
+@@ -274,9 +274,13 @@ async function buildPlanInput(league, isDynasty) {
+ 
+ // Force a rebuild of one league's plan, bypassing the cache — powers the manual
+ // Refresh control (live scores/injuries/rosters otherwise only update on reload).
+-function forceRefresh(host, league) {
++// Rosters every time; the player list (5 MB, injuries) when it is older than 10 minutes.
++async function forceRefresh(host, league) {
++  mount(host, loadingBlock('Asking Sleeper for rosters and injuries…'));
++  clearMemCache();
++  if (Date.now() - playersFetchedAt() > 10 * 60 * 1000) await getPlayers({ force: true }).catch(() => {});
+   planInputs.delete(league.league_id);
+-  openPlan(host, league);
++  await openPlan(host, league);
+ }
+ 
+ function paintPlan(host, league) {
+@@ -363,7 +367,7 @@ function planFooter(input, league, host, repaint) {
+   const sources = [
+     input.hasRankings ? `your “${input.rankingName}” rankings` : null,
+     input.consensus ? 'public market values (FantasyCalc)' : null,
+-    'live NFL data (injuries, depth chart, age, byes)',
++    `NFL data loaded ${relativeTime(playersFetchedAt())} (injuries, depth chart, age, byes)`,
+   ].filter(Boolean);
+ 
+   const hidden = snoozedCount(leagueId);
+diff --git a/js/views/lineupview.js b/js/views/lineupview.js
+index 6461b3f..9ffa83d 100644
+--- a/js/views/lineupview.js
++++ b/js/views/lineupview.js
+@@ -7,7 +7,7 @@ import { div, span, el, mount, toast } from '../lib/dom.js';
+ import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
+ import { enrichRoster, enrichPlayer, weeklyRosterCoverage, clearLookupCache } from '../lib/players.js';
+ import { optimizeLineup, weeklyRankOf, pairLineupChanges, findPickupUpgrades, dropCandidate } from '../lib/lineup.js';
+-import { getState, getActiveLeagueId, getWeeklySets, addWeeklyFile } from '../store.js';
++import { getState, leagueTypeOf, getActiveLeagueId, getWeeklySets, addWeeklyFile } from '../store.js';
+ import { inferDefense } from '../lib/csv.js';
+ import { RISK_MODES } from '../data/constants.js';
+ import { daysSince } from '../lib/format.js';
+@@ -277,7 +277,7 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds) {
+   ].filter(Boolean).join(' · ');
+ 
+   const card = div({ class: 'card' }, sectionTitle('Pickup upgrades', sub));
+-  const leagueType = getState().settings.leagueTypes?.[ctx.league?.league_id];
++  const leagueType = leagueTypeOf(ctx.league?.league_id);
+   if (!isWeekly && leagueType === 'dynasty') {
+     card.appendChild(div({ class: 'muted small pickup-note' },
+       'Heads up: these use your dynasty rankings (long-term value), not this week’s outlook. Upload weekly rankings in Setup for start/sit-accurate pickups.'));
+diff --git a/js/views/rosterrank.js b/js/views/rosterrank.js
+index 97200e0..f520e41 100644
+--- a/js/views/rosterrank.js
++++ b/js/views/rosterrank.js
+@@ -7,7 +7,7 @@ import { div, span, el, btn, mount } from '../lib/dom.js';
+ import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
+ import { enrichPlayer, enrichRoster } from '../lib/players.js';
+ import { buildCutBoard, sideBySide, primaryPos, rankKey } from '../lib/rosterrank.js';
+-import { getState, getActiveLeagueId } from '../store.js';
++import { getState, leagueTypeOf, getActiveLeagueId } from '../store.js';
+ import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, emptyBlock, sectionTitle } from './components.js';
+ 
+ const local = { mode: 'roster', pos: 'ALL' };
+@@ -62,7 +62,7 @@ async function load(leagueId) {
+ 
+ function sourceNote(ctx, leagueId) {
+   const r = ctx.ranking;
+-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
++  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
+   const mismatch = isDynasty && r.type && r.type !== 'dynasty';
+   return div({ class: mismatch ? 'diag diag-warn' : 'note muted small' },
+     `Ranked by ${r.name}${r.type && !r.name.toLowerCase().includes(r.type) ? ` (${r.type})` : ''}.`,
+diff --git a/js/views/setup.js b/js/views/setup.js
+index 31f9150..9040a94 100644
+--- a/js/views/setup.js
++++ b/js/views/setup.js
+@@ -1,6 +1,6 @@
+ // SETUP / Settings
+ import { div, span, btn, el, mount, toast } from '../lib/dom.js';
+-import {
++import { leagueTypeOf,
+   getState, setSettings, setSession, updateMap, getProfiles, addProfile, updateProfile, deleteProfile,
+   clearAllData, exportBackup, importBackup,
+   getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, deleteWeeklySet,
+@@ -93,7 +93,7 @@ function leagueConfigSection(settings, session, rerender) {
+ 
+   for (const l of session.leagues) {
+     const lid = l.league_id;
+-    const type = settings.leagueTypes[lid] || (/(dynasty|keeper)/i.test(l.name) ? 'dynasty' : 'redraft');
++    const type = leagueTypeOf(lid);
+ 
+     // Type segmented control
+     const typeCtl = div({ class: 'segmented' },
+diff --git a/js/views/targets.js b/js/views/targets.js
+index 1adbb56..2aaa2fe 100644
+--- a/js/views/targets.js
++++ b/js/views/targets.js
+@@ -14,7 +14,7 @@ import { div, span, el, btn, mount } from '../lib/dom.js';
+ import { navigate } from '../router.js';
+ import { loadLeagueContext, ownerDisplayName, rosteredPlayerIds } from '../lib/league.js';
+ import { playerName, playerPositions } from '../lib/players.js';
+-import { getState, getActiveLeagueId, getTargets, addTarget, removeTarget, isForSale } from '../store.js';
++import { getState, leagueTypeOf, getActiveLeagueId, getTargets, addTarget, removeTarget, isForSale } from '../store.js';
+ import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+ import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
+ import { asyncRegion, matchDiagnostic, rankBadge, emptyBlock, sectionTitle } from './components.js';
+@@ -47,7 +47,7 @@ function fmtVal(v) {
+ 
+ async function load(leagueId) {
+   const ctx = await loadLeagueContext(leagueId);
+-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
++  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
+   const consensus = await getConsensusValues(leagueToConsensusParams(ctx.league, isDynasty));
+   const teFactor = 1 + getTePremium(ctx.league) * TE_BUMP_PER_POINT;
+ 
+diff --git a/js/views/tradefinder.js b/js/views/tradefinder.js
+index 6b4e426..861a1f8 100644
+--- a/js/views/tradefinder.js
++++ b/js/views/tradefinder.js
+@@ -11,7 +11,7 @@
+ 
+ import { div, span, el, btn, mount } from '../lib/dom.js';
+ import { loadLeagueContext, ownerDisplayName } from '../lib/league.js';
+-import { getState, getActiveLeagueId, isForSale, toggleForSale } from '../store.js';
++import { getState, leagueTypeOf, getActiveLeagueId, isForSale, toggleForSale } from '../store.js';
+ import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+ import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
+ import { asyncRegion, matchDiagnostic, rankBadge, emptyBlock, sectionTitle } from './components.js';
+@@ -69,7 +69,7 @@ function sellToggle(p) {
+ 
+ async function load(leagueId) {
+   const ctx = await loadLeagueContext(leagueId);
+-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
++  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
+   const params = leagueToConsensusParams(ctx.league, isDynasty);
+   const consensus = await getConsensusValues(params); // null on failure — optional
+   const tePremium = getTePremium(ctx.league);
+diff --git a/sw.js b/sw.js
+index edaf976..2b8e35f 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,52 +1,92 @@
+-// Service worker for Fantasy Football Command Center.
+-//
+-// Strategy: NETWORK-FIRST for same-origin app files. When online, every file is
+-// fetched fresh from the network in the same load, so you can never get a stale
+-// mix of old + new ES modules (the cause of post-deploy white screens). A copy
+-// is cached so the app still launches OFFLINE, falling back to the last good
+-// version. Cross-origin requests (the Sleeper API) are left untouched — the app
+-// manages its own API caching/offline handling.
+-
+-const CACHE = 'ffcc-v1';
+-const CORE = ['./', './index.html', './app.webmanifest', './css/styles.css', './js/main.js'];
++// The app on the phone. Every version is saved completely before it is used, then answered from the phone:
++// it starts at once on any signal, and old and new files never mix. A new version is saved in the background and
++// takes over when the app has been closed (no skipWaiting: that would change files under a running app).
++// VERSION is the fingerprint of the files; test/sw.test.mjs tells the new value.
++const VERSION = '6a84074c7e4f';
++const FILES = [
++  './',
++  './index.html',
++  './app.webmanifest',
++  './css/styles.css',
++  './js/activity.js',
++  './js/api/fantasycalc.js',
++  './js/api/sleeper.js',
++  './js/data/constants.js',
++  './js/data/templates.js',
++  './js/lib/actionplan.js',
++  './js/lib/alertconfig.js',
++  './js/lib/autosync.js',
++  './js/lib/csv.js',
++  './js/lib/dom.js',
++  './js/lib/draftstrategy.js',
++  './js/lib/format.js',
++  './js/lib/idb.js',
++  './js/lib/league.js',
++  './js/lib/lineup.js',
++  './js/lib/match.js',
++  './js/lib/maxflow.js',
++  './js/lib/players.js',
++  './js/lib/playoffinsights.js',
++  './js/lib/playoffmsg.js',
++  './js/lib/playoffs.js',
++  './js/lib/playoffsim.js',
++  './js/lib/rollover.js',
++  './js/lib/rosterrank.js',
++  './js/lib/teams.js',
++  './js/lib/tradevalue.js',
++  './js/lib/weekly.js',
++  './js/main.js',
++  './js/rankingsync.js',
++  './js/router.js',
++  './js/store.js',
++  './js/views/commish.js',
++  './js/views/components.js',
++  './js/views/draft.js',
++  './js/views/freeagents.js',
++  './js/views/home.js',
++  './js/views/leagues.js',
++  './js/views/lineupview.js',
++  './js/views/matchup.js',
++  './js/views/overview.js',
++  './js/views/playoffrace.js',
++  './js/views/rosterrank.js',
++  './js/views/setup.js',
++  './js/views/targets.js',
++  './js/views/tools.js',
++  './js/views/tradefinder.js',
++  './js/views/waivers.js',
++];
++const CACHE = `ffcc-${VERSION}`;
+ 
+ self.addEventListener('install', (event) => {
+-  self.skipWaiting(); // activate the new worker immediately
+-  event.waitUntil(
+-    caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))),
+-  );
++  event.waitUntil((async () => {
++    const cache = await caches.open(CACHE);
++    await Promise.all(FILES.map(async (file) => {
++      const res = await fetch(file, { cache: 'reload' });
++      if (!res.ok) throw new Error(`${file}: ${res.status}`); // incomplete: keep the old version
++      await cache.put(file, res);
++    }));
++  })());
+ });
+ 
+ self.addEventListener('activate', (event) => {
+   event.waitUntil((async () => {
+-    const keys = await caches.keys();
+-    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+-    await self.clients.claim(); // take control of open pages right away
++    for (const name of await caches.keys()) if (name !== CACHE) await caches.delete(name);
+   })());
+ });
+ 
+ self.addEventListener('fetch', (event) => {
+   const req = event.request;
+-  if (req.method !== 'GET') return;
+-  const url = new URL(req.url);
+-  if (url.origin !== self.location.origin) return; // let Sleeper API calls pass through
+-
++  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return; // APIs are the app's business
+   event.respondWith((async () => {
++    const saved = await (await caches.open(CACHE)).match(req, { ignoreSearch: true });
++    if (saved) return saved;
+     try {
+-      const fresh = await fetch(req);
+-      if (fresh && fresh.ok) {
+-        const cache = await caches.open(CACHE);
+-        cache.put(req, fresh.clone());
+-      }
+-      return fresh;
+-    } catch {
+-      const cached = await caches.match(req);
+-      if (cached) return cached;
+-      if (req.mode === 'navigate') {
+-        const shell = await caches.match('./index.html');
+-        if (shell) return shell;
+-      }
+-      throw new Error('offline and not cached');
++      return await fetch(req, { cache: 'no-cache' });
++    } catch (err) {
++      const shell = req.mode === 'navigate' && await caches.match('./index.html');
++      if (shell) return shell;
++      throw err;
+     }
+   })());
+ });
+diff --git a/test/sw.test.mjs b/test/sw.test.mjs
+new file mode 100644
+index 0000000..5d6229b
+--- /dev/null
++++ b/test/sw.test.mjs
+@@ -0,0 +1,23 @@
++// sw.js saves complete versions: its list must hold every module, and its version must change with every file.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import { readFileSync } from 'node:fs';
++import { dirname, join } from 'node:path';
++
++const ROOT = new URL('..', import.meta.url).pathname;
++const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
++const files = [...sw.match(/const FILES = \[([^\]]*)\]/)[1].matchAll(/'\.\/([^']*)'/g)].map((m) => m[1]).filter(Boolean);
++
++test('sw.js lists every module the app loads', () => {
++  const seen = new Set();
++  const walk = (f) => { if (seen.has(f)) return; seen.add(f); for (const m of readFileSync(join(ROOT, f), 'utf8').matchAll(/^\s*(?:import|export)\b[^'"]*?from\s+['"](\.[^'"]+)['"]/gm)) walk(join(dirname(f), m[1])); };
++  walk('js/main.js');
++  assert.deepEqual(files.filter((f) => f.endsWith('.js')).sort(), [...seen].sort());
++});
++
++test('sw.js has a new version when a file changed', () => {
++  const hash = createHash('sha256'); for (const f of files) hash.update(readFileSync(join(ROOT, f)));
++  const want = hash.digest('hex').slice(0, 12);
++  assert.equal(sw.match(/VERSION = '([^']*)'/)[1], want, `set VERSION in sw.js to '${want}'`);
++});

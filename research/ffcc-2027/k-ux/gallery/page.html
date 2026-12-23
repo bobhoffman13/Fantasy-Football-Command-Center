@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three looks for the command center</title>
+<meta name="claude:search" content="Compare three phone designs for the fantasy football command center: War Room, Broadcast and Desk. Eight moments side by side, videos, and a way to pick a favorite for each.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#fff, #0c0c0e); --ink: light-dark(#121214, #f3f3f5); --dim: light-dark(#5b5b62, #a2a2ab); --line: light-dark(#dcdce1, #2b2b31);
+    --raise: light-dark(#f1f1f4, #1a1a1e); --act: light-dark(#121214, #f3f3f5); --on: light-dark(#fff, #0c0c0e); --yes: light-dark(#0b6b3a, #6fdca0);
+    --pad: max(20px, env(safe-area-inset-left)); --slide: min(76vw, 330px); }
+  :root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; } html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  h1, h2, h3, p, ul, figure { margin: 0; } button, a.btn { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--yes); outline-offset: 2px; border-radius: 6px; }
+  .hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  header { padding: calc(14px + env(safe-area-inset-top)) var(--pad) 6px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+  h1 { font-size: 26px; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; } header p { color: var(--dim); font-size: 15px; margin-top: 6px; max-width: 46ch; }
+  .theme { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); background: none; border-radius: 22px; font-size: 15px; }
+
+  .moments { position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; gap: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: env(safe-area-inset-top) calc(var(--pad) - 12px) 0; }
+  .moments button { flex: none; min-height: 48px; padding: 0 12px; border: 0; background: none; color: var(--dim); border-bottom: 3px solid transparent; white-space: nowrap; }
+  .moments button[aria-pressed=true] { color: var(--ink); font-weight: 650; border-color: currentColor; } .moments .done::after { content: ' ✓'; color: var(--yes); }
+  .ask { padding: 16px var(--pad) 12px; } .ask h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+
+  .track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 0 calc(50vw - var(--slide) / 2) 4px; scrollbar-width: none; touch-action: pan-x pan-y; }
+  .track::-webkit-scrollbar, .moments::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 var(--slide); scroll-snap-align: center; } .shot { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 26px; }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; border-radius: 26px; background: var(--raise); box-shadow: 0 0 0 1px var(--line); }
+  .slide h3 { font-size: 19px; margin-top: 14px; } .slide h3 .on { color: var(--yes); font-weight: 600; font-size: 15px; margin-left: 6px; } .slide p { color: var(--dim); font-size: 15.5px; line-height: 1.45; margin-top: 2px; }
+  .names { display: flex; justify-content: center; gap: 6px; padding: 0 var(--pad) 12px; }
+  .names button { min-height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 22px; background: none; color: var(--dim); font-size: 15px; } .names button[aria-current=true] { border-color: currentColor; color: var(--ink); font-weight: 600; }
+  .own { display: none; gap: 10px; margin-top: 12px; }
+
+  .bar { position: fixed; inset: auto 0 0; z-index: 4; display: flex; gap: 10px; padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 16px; text-align: center; } .btn.main { background: var(--act); color: var(--on); border-color: var(--act); flex: 1; }
+
+  main > section { padding: 44px var(--pad) 0; max-width: 1180px; margin: 0 auto; } main > section > h2 { font-size: 23px; letter-spacing: -.015em; line-height: 1.2; } main > section > p { max-width: 62ch; margin-top: 8px; }
+  .picks { list-style: none; padding: 0; margin-top: 12px; max-width: 460px; } .picks li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); } .picks span { color: var(--dim); }
+  .films { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 16px; } .films video { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; border-radius: 18px; background: var(--raise); } .films figcaption { font-size: 15px; color: var(--dim); margin-top: 6px; }
+  .three { display: grid; gap: 28px; margin-top: 18px; } .three h3 { font-size: 19px; } .three p { margin-top: 6px; } .three .weak { color: var(--dim); }
+  .fine { color: var(--dim); font-size: 15px; }
+  @media (prefers-reduced-motion: no-preference) { .track, .moments { scroll-behavior: smooth; } }
+  @media (min-width: 1000px) {
+    body { padding-bottom: 60px; } header, .ask { max-width: 1180px; margin: 0 auto; } header { padding-top: 32px; } h1 { font-size: 34px; } .moments { justify-content: center; }
+    .track { justify-content: center; gap: 36px; padding: 0 24px; overflow: visible; } .slide { flex-basis: 330px; } .names, .bar { display: none; } .own { display: flex; } .three { grid-template-columns: repeat(3, 1fr); } .films { max-width: 900px; }
+  }
+</style>
+</head>
+<body>
+<header><div><h1>Three looks for your command center</h1><p>The same five invented leagues in each. Swipe to compare, tap a picture to try it.</p></div><button class="theme" type="button"></button></header>
+<nav class="moments" aria-label="Moment to compare"></nav>
+<div class="ask" aria-live="polite"><h2></h2></div>
+<section aria-roledescription="carousel" aria-label="The three designs">
+  <nav class="names" aria-label="Choose a design"></nav>
+  <div class="track" tabindex="0" role="group" aria-label="Designs"></div>
+  <p class="hid" role="status" aria-live="polite"></p>
+</section>
+<main>
+  <section id="picks"><h2>Your picks</h2><p>Mixing is fine. Copy the list and paste it into our chat.</p><ul class="picks"></ul><p><button class="btn" type="button" data-copy>Copy my picks</button></p></section>
+  <section><h2>Watch them move</h2><div class="films"></div></section>
+  <section><h2>How they differ</h2><div class="three"></div></section>
+  <!--REVIEW-->
+  <section><h2>What is real here</h2><p class="fine">Players, teams, managers and results are invented. Buttons change only the sample. The designs were tested in an emulated iPhone, not yet on a real one.</p></section>
+</main>
+<div class="bar"><a class="btn" data-open>Try it</a><button class="btn main" type="button" data-pick></button></div>
+<script type="application/json" id="data">/*DATA*/</script>
+<script type="module">
+const D = JSON.parse(document.getElementById('data').textContent), $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], root = document.documentElement;
+const KEEP = 'ffcc-gallery', read = () => { try { return JSON.parse(localStorage.getItem(KEEP)) || {}; } catch { return {}; } }, S = { q: 0, i: 0, picks: {}, ...read() };
+const save = () => { try { localStorage.setItem(KEEP, JSON.stringify(S)); } catch { /* private window */ } };
+const night = matchMedia('(prefers-color-scheme: dark)'), dark = () => (S.theme || (night.matches ? 'dark' : 'light')) === 'dark', wide = matchMedia('(min-width: 1000px)');
+const M = D.moments, C = D.designs, track = $('.track'), pic = (c, m) => `gallery/img/${c.id}-${m.id}-${dark() ? 'dark' : 'light'}.webp`, href = (c, m) => (c.link || `${c.id}/index.html`) + (c.link ? '' : `#${m.id === 'hurt' ? 'home' : m.id}`);
+
+$('.moments').innerHTML = M.map((m, k) => `<button type="button" data-q="${k}">${m.name}</button>`).join('');
+$('.names').innerHTML = C.map((c, k) => `<button type="button" data-i="${k}">${c.name}</button>`).join('');
+track.innerHTML = C.map((c, k) => `<article class="slide" role="group" aria-roledescription="slide" aria-label="${c.name}, ${k + 1} of ${C.length}"><a class="shot" data-open="${k}"><img width="390" height="844" alt=""></a><h3>${c.name}<span class="on"></span></h3><p></p><div class="own"><a class="btn" data-open="${k}">Try it</a><button class="btn main" type="button" data-pick="${k}"></button></div></article>`).join('');
+$('.films').innerHTML = C.map((c) => `<figure><video controls playsinline muted loading="lazy" preload="none" width="390" height="844" src="gallery/${c.id}.mp4" aria-label="${c.name}, a short walk through the screens"></video><figcaption>${c.name}</figcaption></figure>`).join('');
+$('.three').innerHTML = C.map((c) => `<div><h3>${c.name}</h3><p>${c.idea}</p><p>${c.best}</p><p class="weak">${c.weak}</p></div>`).join('');
+
+function draw() {
+  const m = M[S.q], n = Object.keys(S.picks).length; root.dataset.theme = S.theme || ''; if (!S.theme) delete root.dataset.theme;
+  $('.theme').textContent = dark() ? 'Light' : 'Dark'; $('.theme').setAttribute('aria-label', dark() ? 'Show the light version' : 'Show the dark version');
+  $('.ask h2').textContent = m.ask;
+  $$('[data-q]').forEach((b, k) => { b.setAttribute('aria-pressed', k === S.q); b.classList.toggle('done', !!S.picks[M[k].id]); });
+  $$('.slide').forEach((el, k) => { const c = C[k], mine = S.picks[m.id] === c.id, i = $('img', el), src = pic(c, m); if (i.getAttribute('src') !== src) i.src = src; i.alt = `${c.name}: ${m.name}. ${m.how[c.id]}`; $('p', el).textContent = m.how[c.id]; $('.on', el).textContent = mine ? '✓ your pick' : ''; $('[data-pick]', el).textContent = mine ? 'Picked' : `Pick for ${m.short}`; });
+  $$('.films video').forEach((v, k) => { v.poster = `gallery/img/${C[k].id}-home-dark.webp`; });
+  $$('[data-open]').forEach((a) => { const c = C[a.dataset.open || S.i]; a.href = href(c, m); if (c.link) { a.target = '_blank'; a.rel = 'noopener'; } });
+  $('.picks').innerHTML = M.map((x) => `<li><span>${x.name}</span><b>${C.find((c) => c.id === S.picks[x.id])?.name ?? 'open'}</b></li>`).join('');
+  here(); save();
+}
+function here() { // what depends on the design in the middle of the screen
+  const m = M[S.q], c = C[S.i], mine = S.picks[m.id] === c.id, left = M.findIndex((x) => !S.picks[x.id]), bar = $('.bar [data-pick]');
+  $$('.names button').forEach((b, k) => b.setAttribute('aria-current', k === S.i)); $('.bar [data-open]').href = href(c, m);
+  bar.textContent = !mine ? `Pick ${c.name} for ${m.short}` : left < 0 ? 'Copy my picks' : `Next: ${M[left].name}`; bar.dataset.then = !mine ? 'pick' : left < 0 ? 'copy' : 'next';
+}
+function show(k, smooth = true) { S.i = k; const el = $$('.slide')[k]; track.scrollTo({ left: el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2, behavior: smooth ? undefined : 'instant' }); here(); save(); }
+function moment(k) { S.q = k; draw(); const b = $$('[data-q]')[k], n = $('.moments'); n.scrollTo({ left: b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2 }); const top = $('.moments').offsetTop; if (scrollY > top) scrollTo({ top }); }
+function pick(k) { const m = M[S.q]; if (S.picks[m.id] === C[k].id && wide.matches) delete S.picks[m.id]; else S.picks[m.id] = C[k].id; draw(); }
+async function copy() {
+  const text = 'My picks: ' + (M.filter((m) => S.picks[m.id]).map((m) => `${m.name} ${C.find((c) => c.id === S.picks[m.id]).name}`).join(', ') || 'none yet') + '.', b = $$('[data-copy], .bar [data-pick]');
+  try { await navigator.clipboard.writeText(text); for (const x of b) x.textContent = 'Copied'; } catch { const t = Object.assign(document.createElement('textarea'), { value: text, readOnly: true, className: 'fine' }); t.style.cssText = 'width:100%;margin-top:12px;font:inherit'; $('#picks textarea')?.remove(); $('#picks').append(t); t.select(); $('#picks').scrollIntoView(); }
+  setTimeout(() => { $('[data-copy]').textContent = 'Copy my picks'; here(); }, 1800);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.q) moment(+b.dataset.q); else if (b.dataset.i) show(+b.dataset.i); else if (b.className === 'theme') { S.theme = dark() ? 'light' : 'dark'; draw(); } else if ('copy' in b.dataset) copy();
+  else if (b.dataset.pick) pick(+b.dataset.pick); else if ('pick' in b.dataset) ({ pick: () => pick(S.i), next: () => moment(M.findIndex((x) => !S.picks[x.id])), copy })[b.dataset.then]();
+});
+const settled = () => { const mid = track.scrollLeft + track.clientWidth / 2, k = $$('.slide').reduce((a, el, j, all) => (Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid) < Math.abs(all[a].offsetLeft + all[a].offsetWidth / 2 - mid) ? j : a), 0); if (wide.matches || k === S.i) return; S.i = k; here(); save(); $('[role=status]').textContent = `${C[k].name}, ${k + 1} of ${C.length}`; };
+let t; if ('onscrollend' in track) track.addEventListener('scrollend', settled); else track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(settled, 120); });
+night.addEventListener('change', draw); wide.addEventListener('change', draw); if (!M[S.q]) S.q = 0; if (!C[S.i]) S.i = 0; draw(); show(S.i, false);
+</script>
+</body>
+</html>

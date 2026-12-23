@@ -1,0 +1,100 @@
+{
+ "format": "ffcc-briefing",
+ "version": 1,
+ "id": "b-2026-12-23-0900",
+ "madeAt": "2026-12-23T17:00:00.000Z",
+ "validUntil": "2026-12-24T17:00:00.000Z",
+ "inputs": [
+  {
+   "what": "weekly",
+   "verdict": "fallback",
+   "says": "weekly projections: Public expert list, week 16, as of Tue, Dec 22, 9:00 PM (12 hours ago). PlayerProfiler not used: made for week 15, not for week 16"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "lineup-2026-w16-one",
+   "kind": "lineup",
+   "league": "League One",
+   "headline": "Start Luca Vostrikova instead of Rook Abernale in the FLEX spot.",
+   "why": "Luca Vostrikova projects for 14.2 points, Rook Abernale for 11.8. That is a gain of 2.4 points. The chance that Luca Vostrikova scores more is 58 percent. Rook Abernale is listed as questionable. Confidence is medium.",
+   "by": "2026-12-27T18:00:00Z",
+   "confidence": "medium",
+   "warnings": [
+    "The final list of inactive players comes at 8:30 AM."
+   ],
+   "options": [
+    {
+     "id": "advice",
+     "text": "Start Luca Vostrikova instead of Rook Abernale in the FLEX spot."
+    },
+    {
+     "id": "nothing",
+     "text": "Change nothing."
+    }
+   ]
+  },
+  {
+   "id": "waiver-2026-w16-two",
+   "kind": "waiver",
+   "league": "League Two",
+   "headline": "Bid $12 on Vance Wrenfield and drop Kesh Hollinswood.",
+   "why": "That is a gain of 1.9 points. You have $61 left. Confidence is low.",
+   "by": "2026-12-30T08:00:00Z",
+   "confidence": "low",
+   "warnings": [],
+   "options": [
+    {
+     "id": "advice",
+     "text": "Bid $12 on Vance Wrenfield and drop Kesh Hollinswood."
+    },
+    {
+     "id": "nothing",
+     "text": "Change nothing."
+    }
+   ]
+  },
+  {
+   "id": "trade-2026-12-23-three",
+   "kind": "trade",
+   "league": "League Three",
+   "headline": "Offer Luca Vostrikova and Rook Abernale to Team C for Deshan Umberfield.",
+   "why": "You give a value of 5,480 and get 5,900. The chance that Team C accepts is 35 percent. Confidence is low.",
+   "by": null,
+   "confidence": "low",
+   "warnings": [
+    "Dynasty rankings are 21 days old."
+   ],
+   "options": [
+    {
+     "id": "advice",
+     "text": "Offer Luca Vostrikova and Rook Abernale to Team C for Deshan Umberfield."
+    },
+    {
+     "id": "nothing",
+     "text": "Change nothing."
+    }
+   ]
+  },
+  {
+   "id": "draft-2027-p29-four",
+   "kind": "draft",
+   "league": "League Four",
+   "headline": "Take Kesh Hollinswood now.",
+   "why": "Kesh Hollinswood is ranked 31 on your list. The chance that Kesh Hollinswood is gone at your next pick is 70 percent. Confidence is medium.",
+   "by": null,
+   "confidence": "medium",
+   "warnings": [],
+   "options": [
+    {
+     "id": "advice",
+     "text": "Take Kesh Hollinswood now."
+    },
+    {
+     "id": "nothing",
+     "text": "Change nothing."
+    }
+   ]
+  }
+ ]
+}

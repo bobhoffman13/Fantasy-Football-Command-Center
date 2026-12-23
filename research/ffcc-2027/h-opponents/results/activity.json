@@ -1,0 +1,904 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "DynastyProcess MFL archive (CC0), 12-team dynasty leagues without best ball",
+  "intervals": "95%, leagues resampled (people resampled for the other-leagues test)",
+  "comparisons": "share of squared error removed against the average rival of the same league in the same weeks"
+ },
+ "pick-ups": {
+  "train_year": 2019,
+  "test_year": 2020,
+  "k_expected_events": 1.5,
+  "fade_per_week": 0.85,
+  "shrunk_vs_league": [
+   0.2238,
+   [
+    0.2074,
+    0.2395
+   ]
+  ],
+  "raw_vs_league": [
+   0.0506,
+   [
+    0.0194,
+    0.0801
+   ]
+  ],
+  "after_weeks": {
+   "1": {
+    "shrunk": [
+     0.0615,
+     [
+      0.0319,
+      0.0899
+     ]
+    ],
+    "raw": [
+     -1.0958,
+     [
+      -1.3155,
+      -0.9007
+     ]
+    ]
+   },
+   "2": {
+    "shrunk": [
+     0.1147,
+     [
+      0.0853,
+      0.1435
+     ]
+    ],
+    "raw": [
+     -0.298,
+     [
+      -0.3866,
+      -0.2168
+     ]
+    ]
+   },
+   "3": {
+    "shrunk": [
+     0.1883,
+     [
+      0.1592,
+      0.2136
+     ]
+    ],
+    "raw": [
+     0.0648,
+     [
+      0.0045,
+      0.1137
+     ]
+    ]
+   },
+   "5": {
+    "shrunk": [
+     0.2032,
+     [
+      0.1757,
+      0.2295
+     ]
+    ],
+    "raw": [
+     0.1589,
+     [
+      0.1199,
+      0.1961
+     ]
+    ]
+   },
+   "8": {
+    "shrunk": [
+     0.3024,
+     [
+      0.2735,
+      0.3289
+     ]
+    ],
+    "raw": [
+     0.2867,
+     [
+      0.2451,
+      0.3227
+     ]
+    ]
+   }
+  },
+  "same_season": {
+   "2019": {
+    "half_r": 0.7669,
+    "ci": [
+     0.7422,
+     0.7869
+    ],
+    "full_season_share_of_person": 0.868
+   },
+   "2020": {
+    "half_r": 0.8002,
+    "ci": [
+     0.7869,
+     0.8122
+    ],
+    "full_season_share_of_person": 0.889
+   }
+  },
+  "expected_events_by_week_4": 3.1217,
+  "calibration": {
+   "nothing seen": {
+    "n": 7625,
+    "seen_ratio": 0.019,
+    "card_says": 0.2912,
+    "later_true_ratio": 0.2272,
+    "ci": [
+     0.211,
+     0.2453
+    ]
+   },
+   "under half": {
+    "n": 15465,
+    "seen_ratio": 0.2979,
+    "card_says": 0.4801,
+    "later_true_ratio": 0.4117,
+    "ci": [
+     0.3966,
+     0.4262
+    ]
+   },
+   "half to 1.5 times": {
+    "n": 26404,
+    "seen_ratio": 0.9222,
+    "card_says": 0.9429,
+    "later_true_ratio": 0.9017,
+    "ci": [
+     0.8858,
+     0.9177
+    ]
+   },
+   "1.5 to 3 times": {
+    "n": 12308,
+    "seen_ratio": 2.0515,
+    "card_says": 1.7379,
+    "later_true_ratio": 1.8438,
+    "ci": [
+     1.8083,
+     1.877
+    ]
+   },
+   "3 times and more": {
+    "n": 3251,
+    "seen_ratio": 4.2528,
+    "card_says": 3.1893,
+    "later_true_ratio": 3.8999,
+    "ci": [
+     3.6932,
+     4.106
+    ]
+   }
+  },
+  "little_evidence": {
+   "0 seen": {
+    "n": 1886,
+    "raw_ratio": 0.0,
+    "card_says": 0.6638,
+    "later_true_ratio": 0.7447,
+    "ci": [
+     0.7062,
+     0.7851
+    ]
+   },
+   "1 seen": {
+    "n": 1096,
+    "raw_ratio": 1.3054,
+    "card_says": 1.1063,
+    "later_true_ratio": 1.1093,
+    "ci": [
+     1.0476,
+     1.1742
+    ]
+   },
+   "2 seen": {
+    "n": 636,
+    "raw_ratio": 2.6606,
+    "card_says": 1.5563,
+    "later_true_ratio": 1.4133,
+    "ci": [
+     1.2946,
+     1.53
+    ]
+   },
+   "3 or more seen": {
+    "n": 611,
+    "raw_ratio": 5.0631,
+    "card_says": 2.3551,
+    "later_true_ratio": 2.0067,
+    "ci": [
+     1.8505,
+     2.1734
+    ]
+   }
+  },
+  "range": {
+   "claimed_spread_needed": 2.1208,
+   "ci": [
+    1.9226,
+    2.3128
+   ],
+   "clumping_phi": 1.2867,
+   "steps_ahead": 6
+  },
+  "leagues": [
+   285,
+   559
+  ]
+ },
+ "trades": {
+  "unit": "4 weeks",
+  "train": "Apr 2019 to Feb 2020",
+  "test": "Feb 2020 to May 2021",
+  "k_expected_events": 2,
+  "fade_per_4_weeks": 0.9,
+  "shrunk_vs_league": [
+   0.0927,
+   [
+    0.0763,
+    0.1113
+   ]
+  ],
+  "raw_vs_league": [
+   -0.3175,
+   [
+    -0.3857,
+    -0.2526
+   ]
+  ],
+  "by_expected": {
+   "0-1": {
+    "shrunk": [
+     0.0368,
+     [
+      0.0152,
+      0.0594
+     ]
+    ],
+    "raw": [
+     -1.5972,
+     [
+      -1.8446,
+      -1.384
+     ]
+    ]
+   },
+   "1-2": {
+    "shrunk": [
+     0.0686,
+     [
+      0.0478,
+      0.0937
+     ]
+    ],
+    "raw": [
+     -0.1705,
+     [
+      -0.2344,
+      -0.1063
+     ]
+    ]
+   },
+   "2-4": {
+    "shrunk": [
+     0.1083,
+     [
+      0.0855,
+      0.1306
+     ]
+    ],
+    "raw": [
+     0.0159,
+     [
+      -0.0219,
+      0.0591
+     ]
+    ]
+   },
+   "4-99": {
+    "shrunk": [
+     0.1644,
+     [
+      0.1131,
+      0.2229
+     ]
+    ],
+    "raw": [
+     0.1053,
+     [
+      0.0436,
+      0.173
+     ]
+    ]
+   }
+  },
+  "same_season": {
+   "half_r": 0.456,
+   "ci": [
+    0.4153,
+    0.4971
+   ],
+   "full_season_share_of_person": 0.6264
+  },
+  "calibration": {
+   "nothing seen": {
+    "n": 2653,
+    "seen_ratio": 0.0478,
+    "card_says": 0.4336,
+    "later_true_ratio": 0.468,
+    "ci": [
+     0.4257,
+     0.5131
+    ]
+   },
+   "under half": {
+    "n": 5707,
+    "seen_ratio": 0.3235,
+    "card_says": 0.5672,
+    "later_true_ratio": 0.5781,
+    "ci": [
+     0.5481,
+     0.6137
+    ]
+   },
+   "half to 1.5 times": {
+    "n": 11470,
+    "seen_ratio": 0.9276,
+    "card_says": 0.9539,
+    "later_true_ratio": 0.9528,
+    "ci": [
+     0.9291,
+     0.9762
+    ]
+   },
+   "1.5 to 3 times": {
+    "n": 4332,
+    "seen_ratio": 2.0121,
+    "card_says": 1.6174,
+    "later_true_ratio": 1.5674,
+    "ci": [
+     1.5107,
+     1.6248
+    ]
+   },
+   "3 times and more": {
+    "n": 739,
+    "seen_ratio": 3.8161,
+    "card_says": 2.682,
+    "later_true_ratio": 2.8025,
+    "ci": [
+     2.5527,
+     3.0442
+    ]
+   }
+  },
+  "little_evidence": {
+   "0 seen": {
+    "n": 6000,
+    "raw_ratio": 0.0,
+    "card_says": 0.8061,
+    "later_true_ratio": 0.7619,
+    "ci": [
+     0.735,
+     0.7901
+    ]
+   },
+   "1 seen": {
+    "n": 3028,
+    "raw_ratio": 1.3537,
+    "card_says": 1.0825,
+    "later_true_ratio": 1.1013,
+    "ci": [
+     1.039,
+     1.1706
+    ]
+   },
+   "2 seen": {
+    "n": 1482,
+    "raw_ratio": 2.1876,
+    "card_says": 1.3044,
+    "later_true_ratio": 1.3697,
+    "ci": [
+     1.2659,
+     1.4733
+    ]
+   },
+   "3 or more seen": {
+    "n": 1540,
+    "raw_ratio": 3.5861,
+    "card_says": 1.7192,
+    "later_true_ratio": 1.7375,
+    "ci": [
+     1.6151,
+     1.8714
+    ]
+   }
+  },
+  "range": {
+   "claimed_spread_needed": 1.2607,
+   "ci": [
+    1.0341,
+    1.4974
+   ],
+   "clumping_phi": 1.1473,
+   "steps_ahead": 6
+  },
+  "trades_per_manager_and_year": 3.0827,
+  "leagues": 558
+ },
+ "who_trades_next_4_weeks": {
+  "no information": {
+   "auc": [
+    0.4905,
+    [
+     0.4835,
+     0.4978
+    ]
+   ],
+   "first_choice_trades": [
+    0.1968,
+    [
+     0.1856,
+     0.2076
+    ]
+   ],
+   "first_three_trade": [
+    0.1968,
+    [
+     0.1889,
+     0.2048
+    ]
+   ],
+   "last_three_trade": [
+    0.2076,
+    [
+     0.1998,
+     0.2163
+    ]
+   ],
+   "average_manager_trades": [
+    0.2026,
+    [
+     0.1955,
+     0.2099
+    ]
+   ],
+   "league_months": 6006,
+   "league_months_auc": 3630
+  },
+  "count of all past trades": {
+   "auc": [
+    0.6368,
+    [
+     0.6285,
+     0.6443
+    ]
+   ],
+   "first_choice_trades": [
+    0.33,
+    [
+     0.3154,
+     0.3465
+    ]
+   ],
+   "first_three_trade": [
+    0.2847,
+    [
+     0.2725,
+     0.2966
+    ]
+   ],
+   "last_three_trade": [
+    0.1388,
+    [
+     0.1327,
+     0.145
+    ]
+   ],
+   "average_manager_trades": [
+    0.2026,
+    [
+     0.1955,
+     0.2099
+    ]
+   ],
+   "league_months": 6006,
+   "league_months_auc": 3630
+  },
+  "count, old ones fading (0.85 per 4 weeks)": {
+   "auc": [
+    0.6436,
+    [
+     0.6357,
+     0.6509
+    ]
+   ],
+   "first_choice_trades": [
+    0.342,
+    [
+     0.327,
+     0.3579
+    ]
+   ],
+   "first_three_trade": [
+    0.2922,
+    [
+     0.2805,
+     0.3037
+    ]
+   ],
+   "last_three_trade": [
+    0.1396,
+    [
+     0.1332,
+     0.1461
+    ]
+   ],
+   "average_manager_trades": [
+    0.2026,
+    [
+     0.1955,
+     0.2099
+    ]
+   ],
+   "league_months": 6006,
+   "league_months_auc": 3630
+  },
+  "most recent trader first": {
+   "auc": [
+    0.6064,
+    [
+     0.5987,
+     0.6141
+    ]
+   ],
+   "first_choice_trades": [
+    0.2676,
+    [
+     0.2567,
+     0.2798
+    ]
+   ],
+   "first_three_trade": [
+    0.2599,
+    [
+     0.2504,
+     0.2696
+    ]
+   ],
+   "last_three_trade": [
+    0.1445,
+    [
+     0.1381,
+     0.1511
+    ]
+   ],
+   "average_manager_trades": [
+    0.2026,
+    [
+     0.1955,
+     0.2099
+    ]
+   ],
+   "league_months": 6006,
+   "league_months_auc": 3630
+  },
+  "pick-ups of the last months only": {
+   "auc": [
+    0.5776,
+    [
+     0.5694,
+     0.5862
+    ]
+   ],
+   "first_choice_trades": [
+    0.2636,
+    [
+     0.2506,
+     0.278
+    ]
+   ],
+   "first_three_trade": [
+    0.2468,
+    [
+     0.2368,
+     0.2575
+    ]
+   ],
+   "last_three_trade": [
+    0.1615,
+    [
+     0.1535,
+     0.1697
+    ]
+   ],
+   "average_manager_trades": [
+    0.2026,
+    [
+     0.1955,
+     0.2099
+    ]
+   ],
+   "league_months": 6006,
+   "league_months_auc": 3630
+  },
+  "all four together (logistic)": {
+   "auc": [
+    0.6493,
+    [
+     0.641,
+     0.6567
+    ]
+   ],
+   "first_choice_trades": [
+    0.3363,
+    [
+     0.3213,
+     0.3528
+    ]
+   ],
+   "first_three_trade": [
+    0.2953,
+    [
+     0.2834,
+     0.307
+    ]
+   ],
+   "last_three_trade": [
+    0.1328,
+    [
+     0.1263,
+     0.1393
+    ]
+   ],
+   "average_manager_trades": [
+    0.2026,
+    [
+     0.1955,
+     0.2099
+    ]
+   ],
+   "league_months": 6006,
+   "league_months_auc": 3630
+  }
+ },
+ "favourite_partner": {
+  "n": 44595,
+  "next_partner_is_last_partner": [
+   0.1566,
+   [
+    0.1517,
+    0.1623
+   ]
+  ],
+  "expected_from_activity": 0.1366,
+  "times_more_than_expected": [
+   1.1459,
+   [
+    1.1137,
+    1.179
+   ]
+  ],
+  "auc_activity": [
+   0.638,
+   [
+    0.6327,
+    0.6424
+   ]
+  ],
+  "auc_pair": [
+   0.6279,
+   [
+    0.6224,
+    0.6328
+   ]
+  ],
+  "auc_mix3": [
+   0.6279,
+   [
+    0.6224,
+    0.6328
+   ]
+  ],
+  "auc_mix10": [
+   0.6312,
+   [
+    0.6257,
+    0.6363
+   ]
+  ],
+  "auc_mix30": [
+   0.638,
+   [
+    0.6326,
+    0.6429
+   ]
+  ],
+  "ll3": [
+   -0.2411,
+   [
+    -0.2503,
+    -0.2324
+   ]
+  ],
+  "ll10": [
+   -0.0659,
+   [
+    -0.0709,
+    -0.0611
+   ]
+  ],
+  "ll30": [
+   -0.0114,
+   [
+    -0.0139,
+    -0.0089
+   ]
+  ]
+ },
+ "new_name_on_the_team": {
+  "share_of_teams_with_new_name_2020_2021": [
+   0.2213,
+   0.1487
+  ],
+  "pick-ups 2019 to 2020": {
+   "same name": {
+    "n": 2608,
+    "r": 0.5581,
+    "last_year_record_vs_league_average": [
+     0.3401,
+     [
+      0.3021,
+      0.3829
+     ]
+    ]
+   },
+   "new name": {
+    "n": 741,
+    "r": 0.5071,
+    "last_year_record_vs_league_average": [
+     0.2717,
+     [
+      0.1658,
+      0.392
+     ]
+    ]
+   },
+   "clearly another person": {
+    "n": 17,
+    "r": 0.3778
+   },
+   "clearly the same person renamed": {
+    "n": 22,
+    "r": 0.3626
+   }
+  },
+  "trades 2019 to 2020": {
+   "same name": {
+    "n": 2590,
+    "r": 0.3842,
+    "last_year_record_vs_league_average": [
+     0.2082,
+     [
+      0.1249,
+      0.2762
+     ]
+    ]
+   },
+   "new name": {
+    "n": 736,
+    "r": 0.2971,
+    "last_year_record_vs_league_average": [
+     0.0591,
+     [
+      -0.018,
+      0.1316
+     ]
+    ]
+   },
+   "clearly another person": {
+    "n": 17,
+    "r": 0.1051
+   },
+   "clearly the same person renamed": {
+    "n": 22,
+    "r": 0.1237
+   }
+  },
+  "trades 2020 to spring 2021": {
+   "same name": {
+    "n": 4586,
+    "r": 0.263,
+    "last_year_record_vs_league_average": [
+     0.1201,
+     [
+      0.067,
+      0.1662
+     ]
+    ]
+   },
+   "new name": {
+    "n": 806,
+    "r": 0.1127,
+    "last_year_record_vs_league_average": [
+     -0.1227,
+     [
+      -0.2215,
+      -0.0129
+     ]
+    ]
+   },
+   "clearly another person": {
+    "n": 21,
+    "r": -0.0185
+   },
+   "clearly the same person renamed": {
+    "n": 16,
+    "r": -0.0841
+   }
+  },
+  "k_across_years_pick_ups": 8,
+  "detect_new_name_from_behaviour": {
+   "4 weeks": {
+    "auc_from_pick_ups": 0.5477,
+    "ci": [
+     0.5231,
+     0.5723
+    ]
+   },
+   "8 weeks": {
+    "auc_from_pick_ups": 0.5542,
+    "ci": [
+     0.5251,
+     0.584
+    ]
+   },
+   "13 weeks": {
+    "auc_from_pick_ups": 0.5536,
+    "ci": [
+     0.5278,
+     0.5826
+    ]
+   }
+  }
+ },
+ "same_person_other_leagues": {
+  "people": 337,
+  "teams": 1746,
+  "pick_ups_first_half_here_vs_second_half_here_r2": [
+   0.4171,
+   [
+    0.3548,
+    0.4731
+   ]
+  ],
+  "other_leagues_first_half_vs_second_half_here_r2": [
+   0.2206,
+   [
+    0.1655,
+    0.2722
+   ]
+  ],
+  "both_r2": [
+   0.4242,
+   [
+    0.3631,
+    0.48
+   ]
+  ],
+  "trades_here_vs_other_leagues_r": [
+   0.4416,
+   [
+    0.3591,
+    0.5069
+   ]
+  ]
+ }
+}

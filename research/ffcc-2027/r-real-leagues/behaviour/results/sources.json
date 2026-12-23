@@ -1,0 +1,899 @@
+{
+ "_meta": {
+  "evidence": "REAL",
+  "seasons": "2020 with weekly consensus; both seasons again with a no-expert expectation",
+  "interval": "95%, leagues resampled",
+  "what": "Questions 2 and 4 (REAL): what separates good teams from bad ones, and what do active managers gain?\n\nEvery team-week is split into parts that add up exactly to the points scored:\n  day-1 roster (preseason expert ranks) + outlook of that roster since then (breakouts, injuries, as weekly experts saw them)\n  + in-season moves (best line-up of the real roster minus best line-up of the frozen week-1 roster, in expected points)\n  + luck against the weekly expectation (consensus line-up, scored minus expected) + own line-up choices (actual minus consensus line-up).\nA part's share of the differences between teams = its covariance with the season result divided by the variance of the result; the shares add to 1.",
+  "parts_add_up_error": 0.0
+ },
+ "decomposition_2020": {
+  "points": {
+   "day-1 roster": {
+    "share": 0.2607,
+    "ci": [
+     0.2479,
+     0.2735
+    ]
+   },
+   "roster outlook since day 1": {
+    "share": 0.3682,
+    "ci": [
+     0.3553,
+     0.3806
+    ]
+   },
+   "in-season moves": {
+    "share": 0.0792,
+    "ci": [
+     0.0701,
+     0.0885
+    ]
+   },
+   "scoring luck": {
+    "share": 0.2235,
+    "ci": [
+     0.2142,
+     0.2339
+    ]
+   },
+   "own line-up choices": {
+    "share": 0.0685,
+    "ci": [
+     0.0623,
+     0.0744
+    ]
+   }
+  },
+  "head-to-head wins": {
+   "day-1 roster": {
+    "share": 0.1722,
+    "ci": [
+     0.1612,
+     0.1827
+    ]
+   },
+   "roster outlook since day 1": {
+    "share": 0.245,
+    "ci": [
+     0.2348,
+     0.2555
+    ]
+   },
+   "in-season moves": {
+    "share": 0.0607,
+    "ci": [
+     0.0541,
+     0.0679
+    ]
+   },
+   "scoring luck": {
+    "share": 0.1458,
+    "ci": [
+     0.1378,
+     0.1541
+    ]
+   },
+   "own line-up choices": {
+    "share": 0.0468,
+    "ci": [
+     0.0418,
+     0.0516
+    ]
+   },
+   "points not turned into all-play": {
+    "share": 0.0273,
+    "ci": [
+     0.0214,
+     0.0332
+    ]
+   },
+   "schedule luck": {
+    "share": 0.3023,
+    "ci": [
+     0.2916,
+     0.3127
+    ]
+   }
+  },
+  "sd_between_teams_points_per_week": {
+   "day-1 roster": 7.8685,
+   "roster outlook since day 1": 9.2582,
+   "in-season moves": 3.8788,
+   "scoring luck": 6.4644,
+   "own line-up choices": 3.6641,
+   "A": 15.4103
+  },
+  "preseason_rank_scale": 0.4593,
+  "teams": 6792
+ },
+ "do_the_parts_repeat_within_the_season": {
+  "roster outlook since day 1": {
+   "half_season_r": 0.9037,
+   "full_season_reliability": 0.9494
+  },
+  "in-season moves": {
+   "half_season_r": 0.9059,
+   "full_season_reliability": 0.9506
+  },
+  "scoring luck": {
+   "half_season_r": -0.0655,
+   "full_season_reliability": 0.0
+  },
+  "own line-up choices": {
+   "half_season_r": 0.1666,
+   "full_season_reliability": 0.2856
+  }
+ },
+ "decomposition_no_experts_2019": {
+  "points": {
+   "day-1 roster": {
+    "share": 0.3172,
+    "ci": [
+     0.2963,
+     0.3368
+    ]
+   },
+   "roster outlook since day 1": {
+    "share": 0.3675,
+    "ci": [
+     0.3541,
+     0.3813
+    ]
+   },
+   "in-season moves": {
+    "share": 0.0516,
+    "ci": [
+     0.0426,
+     0.0613
+    ]
+   },
+   "scoring luck": {
+    "share": 0.2249,
+    "ci": [
+     0.2108,
+     0.24
+    ]
+   },
+   "own line-up choices": {
+    "share": 0.0388,
+    "ci": [
+     0.0283,
+     0.0498
+    ]
+   }
+  },
+  "head-to-head wins": {
+   "day-1 roster": {
+    "share": 0.1916,
+    "ci": [
+     0.1746,
+     0.2082
+    ]
+   },
+   "roster outlook since day 1": {
+    "share": 0.2323,
+    "ci": [
+     0.221,
+     0.2431
+    ]
+   },
+   "in-season moves": {
+    "share": 0.039,
+    "ci": [
+     0.0329,
+     0.0456
+    ]
+   },
+   "scoring luck": {
+    "share": 0.1451,
+    "ci": [
+     0.1345,
+     0.1565
+    ]
+   },
+   "own line-up choices": {
+    "share": 0.0282,
+    "ci": [
+     0.0198,
+     0.0365
+    ]
+   },
+   "points not turned into all-play": {
+    "share": 0.0306,
+    "ci": [
+     0.0222,
+     0.0387
+    ]
+   },
+   "schedule luck": {
+    "share": 0.3332,
+    "ci": [
+     0.3176,
+     0.3486
+    ]
+   }
+  },
+  "sd_between_teams_points_per_week": {
+   "day-1 roster": 8.0412,
+   "roster outlook since day 1": 7.1302,
+   "in-season moves": 2.7796,
+   "scoring luck": 6.8567,
+   "own line-up choices": 4.4956,
+   "A": 14.2777
+  },
+  "preseason_rank_scale": 0.7629,
+  "teams": 3480
+ },
+ "decomposition_no_experts_2020": {
+  "points": {
+   "day-1 roster": {
+    "share": 0.2607,
+    "ci": [
+     0.2479,
+     0.2735
+    ]
+   },
+   "roster outlook since day 1": {
+    "share": 0.4705,
+    "ci": [
+     0.4614,
+     0.4801
+    ]
+   },
+   "in-season moves": {
+    "share": 0.0831,
+    "ci": [
+     0.0742,
+     0.0932
+    ]
+   },
+   "scoring luck": {
+    "share": 0.1352,
+    "ci": [
+     0.1198,
+     0.1516
+    ]
+   },
+   "own line-up choices": {
+    "share": 0.0505,
+    "ci": [
+     0.0407,
+     0.0603
+    ]
+   }
+  },
+  "head-to-head wins": {
+   "day-1 roster": {
+    "share": 0.1722,
+    "ci": [
+     0.1612,
+     0.1827
+    ]
+   },
+   "roster outlook since day 1": {
+    "share": 0.3124,
+    "ci": [
+     0.3039,
+     0.3214
+    ]
+   },
+   "in-season moves": {
+    "share": 0.0627,
+    "ci": [
+     0.056,
+     0.0705
+    ]
+   },
+   "scoring luck": {
+    "share": 0.0865,
+    "ci": [
+     0.0737,
+     0.0992
+    ]
+   },
+   "own line-up choices": {
+    "share": 0.0367,
+    "ci": [
+     0.0293,
+     0.044
+    ]
+   },
+   "points not turned into all-play": {
+    "share": 0.0273,
+    "ci": [
+     0.0214,
+     0.0332
+    ]
+   },
+   "schedule luck": {
+    "share": 0.3023,
+    "ci": [
+     0.2916,
+     0.3127
+    ]
+   }
+  },
+  "sd_between_teams_points_per_week": {
+   "day-1 roster": 7.8685,
+   "roster outlook since day 1": 8.8102,
+   "in-season moves": 3.8512,
+   "scoring luck": 9.797,
+   "own line-up choices": 6.133,
+   "A": 15.4103
+  },
+  "preseason_rank_scale": 0.4593,
+  "teams": 6792
+ },
+ "do_the_parts_repeat_next_year": {
+  "day-1 roster": {
+   "r": 0.5127,
+   "ci": [
+    0.4796,
+    0.5442
+   ],
+   "n": 3300,
+   "leagues": 275
+  },
+  "roster outlook since day 1": {
+   "r": 0.2732,
+   "ci": [
+    0.2413,
+    0.3065
+   ],
+   "n": 3300,
+   "leagues": 275
+  },
+  "in-season moves": {
+   "r": 0.0362,
+   "ci": [
+    -0.0061,
+    0.0754
+   ],
+   "n": 3300,
+   "leagues": 275
+  },
+  "scoring luck": {
+   "r": -0.0123,
+   "ci": [
+    -0.0465,
+    0.0212
+   ],
+   "n": 3300,
+   "leagues": 275
+  },
+  "own line-up choices": {
+   "r": 0.0413,
+   "ci": [
+    0.0033,
+    0.0785
+   ],
+   "n": 3300,
+   "leagues": 275
+  }
+ },
+ "decomposition_2020_by_league_type": {
+  "std 1QB": {
+   "teams": 1272,
+   "points": {
+    "day-1 roster": 0.2677,
+    "roster outlook since day 1": 0.3884,
+    "in-season moves": 0.0701,
+    "scoring luck": 0.1982,
+    "own line-up choices": 0.0756
+   },
+   "head-to-head wins": {
+    "day-1 roster": 0.1786,
+    "roster outlook since day 1": 0.2697,
+    "in-season moves": 0.054,
+    "scoring luck": 0.1367,
+    "own line-up choices": 0.049,
+    "points not turned into all-play": 0.0273,
+    "schedule luck": 0.2847
+   }
+  },
+  "std superflex": {
+   "teams": 1428,
+   "points": {
+    "day-1 roster": 0.339,
+    "roster outlook since day 1": 0.301,
+    "in-season moves": 0.0855,
+    "scoring luck": 0.2146,
+    "own line-up choices": 0.0598
+   },
+   "head-to-head wins": {
+    "day-1 roster": 0.2294,
+    "roster outlook since day 1": 0.2084,
+    "in-season moves": 0.0683,
+    "scoring luck": 0.1443,
+    "own line-up choices": 0.0418,
+    "points not turned into all-play": 0.0263,
+    "schedule luck": 0.2816
+   }
+  },
+  "tep superflex": {
+   "teams": 4092,
+   "points": {
+    "day-1 roster": 0.2322,
+    "roster outlook since day 1": 0.3835,
+    "in-season moves": 0.0795,
+    "scoring luck": 0.235,
+    "own line-up choices": 0.0697
+   },
+   "head-to-head wins": {
+    "day-1 roster": 0.1519,
+    "roster outlook since day 1": 0.2475,
+    "in-season moves": 0.06,
+    "scoring luck": 0.1495,
+    "own line-up choices": 0.048,
+    "points not turned into all-play": 0.0267,
+    "schedule luck": 0.3163
+   }
+  }
+ },
+ "players_kept_from_week_13_of_2019_to_week_1_of_2020": {
+  "16-man rosters": {
+   "share": 0.5778,
+   "leagues": 20
+  },
+  "deep rosters": {
+   "share": 0.6399,
+   "leagues": 275
+  }
+ },
+ "keeper_leagues_with_16_man_rosters_2020": {
+  "leagues": 20,
+  "in_season_moves_points_per_week": 4.1127,
+  "ci": [
+   2.4323,
+   5.9379
+  ],
+  "weeks_10_to_13": 6.2847,
+  "pick_ups_per_team": 17.625,
+  "decomposition": {
+   "points": {
+    "day-1 roster": {
+     "share": 0.2846,
+     "ci": [
+      0.243,
+      0.3266
+     ]
+    },
+    "roster outlook since day 1": {
+     "share": 0.3584,
+     "ci": [
+      0.2992,
+      0.4141
+     ]
+    },
+    "in-season moves": {
+     "share": 0.0095,
+     "ci": [
+      -0.0306,
+      0.0574
+     ]
+    },
+    "scoring luck": {
+     "share": 0.3018,
+     "ci": [
+      0.2555,
+      0.3514
+     ]
+    },
+    "own line-up choices": {
+     "share": 0.0457,
+     "ci": [
+      0.0239,
+      0.0638
+     ]
+    }
+   },
+   "head-to-head wins": {
+    "day-1 roster": {
+     "share": 0.1818,
+     "ci": [
+      0.1505,
+      0.2066
+     ]
+    },
+    "roster outlook since day 1": {
+     "share": 0.2234,
+     "ci": [
+      0.1738,
+      0.2784
+     ]
+    },
+    "in-season moves": {
+     "share": 0.0106,
+     "ci": [
+      -0.0281,
+      0.0582
+     ]
+    },
+    "scoring luck": {
+     "share": 0.182,
+     "ci": [
+      0.1407,
+      0.2247
+     ]
+    },
+    "own line-up choices": {
+     "share": 0.0329,
+     "ci": [
+      0.0204,
+      0.046
+     ]
+    },
+    "points not turned into all-play": {
+     "share": 0.0192,
+     "ci": [
+      -0.0028,
+      0.0418
+     ]
+    },
+    "schedule luck": {
+     "share": 0.3501,
+     "ci": [
+      0.2876,
+      0.4137
+     ]
+    }
+   },
+   "sd_between_teams_points_per_week": {
+    "day-1 roster": 7.5039,
+    "roster outlook since day 1": 8.6106,
+    "in-season moves": 4.4652,
+    "scoring luck": 6.1469,
+    "own line-up choices": 2.8177,
+    "A": 14.0657
+   },
+   "preseason_rank_scale": 0.5114,
+   "teams": 240
+  }
+ },
+ "where_points_come_from_2020": {
+  "all": {
+   "held since before the archive": 0.1956,
+   "pick-up, before the season": 0.0335,
+   "pick-up, this season": 0.0402,
+   "rookie draft": 0.0529,
+   "startup draft": 0.5191,
+   "trade, before the season": 0.1215,
+   "trade, this season": 0.0371
+  },
+  "leagues with a 2019 record": {
+   "held since before the archive": 0.2011,
+   "pick-up, before the season": 0.0522,
+   "pick-up, this season": 0.0402,
+   "rookie draft": 0.1105,
+   "startup draft": 0.3339,
+   "trade, before the season": 0.22,
+   "trade, this season": 0.0422
+  },
+  "leagues new in 2020": {
+   "held since before the archive": 0.1906,
+   "pick-up, before the season": 0.0163,
+   "pick-up, this season": 0.0403,
+   "startup draft": 0.6896,
+   "trade, before the season": 0.0309,
+   "trade, this season": 0.0323
+  },
+  "weeks 10 to 13": {
+   "held since before the archive": 0.1835,
+   "pick-up, before the season": 0.0338,
+   "pick-up, this season": 0.0583,
+   "rookie draft": 0.0581,
+   "startup draft": 0.4904,
+   "trade, before the season": 0.1102,
+   "trade, this season": 0.0657
+  },
+  "best quarter of teams": {
+   "held since before the archive": 0.2031,
+   "pick-up, before the season": 0.0321,
+   "pick-up, this season": 0.0317,
+   "rookie draft": 0.0421,
+   "startup draft": 0.5048,
+   "trade, before the season": 0.1415,
+   "trade, this season": 0.0445
+  },
+  "worst quarter of teams": {
+   "held since before the archive": 0.1797,
+   "pick-up, before the season": 0.0384,
+   "pick-up, this season": 0.0517,
+   "rookie draft": 0.0744,
+   "startup draft": 0.4956,
+   "trade, before the season": 0.1211,
+   "trade, this season": 0.0391
+  }
+ },
+ "activity_2020": {
+  "in_season_moves_points_per_week": {
+   "real": 0.7581,
+   "ci": [
+    0.3552,
+    1.2099
+   ],
+   "expected_by_experts": 1.3412,
+   "real_by_week": [
+    0.0,
+    0.2031,
+    0.6975,
+    0.8432,
+    0.669,
+    2.4769,
+    0.0839,
+    0.7974,
+    0.9942,
+    0.7939,
+    1.5579,
+    -0.0798,
+    0.818
+   ],
+   "real_weeks_10_to_13": 0.7725
+  },
+  "by_pick_ups_in_league": {
+   "least active quarter": {
+    "pick_ups": 2.1254,
+    "points_per_week_from_moves": 0.5177,
+    "expected": 0.6174,
+    "all_play": 0.4769,
+    "preseason_strength": 0.3901
+   },
+   "middle half": {
+    "pick_ups": 8.6478,
+    "points_per_week_from_moves": 0.8361,
+    "expected": 1.4648,
+    "all_play": 0.5041,
+    "preseason_strength": 0.439
+   },
+   "most active quarter": {
+    "pick_ups": 22.4476,
+    "points_per_week_from_moves": 0.8424,
+    "expected": 1.8177,
+    "all_play": 0.5149,
+    "preseason_strength": -1.2681
+   }
+  },
+  "by_in_season_trades": {
+   "none": {
+    "teams": 3212,
+    "points_per_week_from_moves": 0.7623,
+    "all_play": 0.5026
+   },
+   "one or two": {
+    "teams": 2600,
+    "points_per_week_from_moves": 1.0617,
+    "all_play": 0.5055
+   },
+   "three or more": {
+    "teams": 980,
+    "points_per_week_from_moves": -0.0613,
+    "all_play": 0.4769
+   }
+  },
+  "wins_per_14_games_same_season": {
+   "unit": "all-play wins per 14 games for one standard deviation more; league averages removed",
+   "no controls": {
+    "n": 3540,
+    "r2_within_league": 0.0241,
+    "ladd": {
+     "per_sd": 0.298,
+     "ci": [
+      0.2179,
+      0.3781
+     ],
+     "one_sd": 0.8228
+    },
+    "trades_season": {
+     "per_sd": -0.2849,
+     "ci": [
+      -0.3655,
+      -0.2042
+     ],
+     "one_sd": 1.4461
+    },
+    "trades_pre": {
+     "per_sd": -0.0637,
+     "ci": [
+      -0.15,
+      0.0225
+     ],
+     "one_sd": 2.4527
+    }
+   },
+   "with last year and preseason roster": {
+    "n": 3540,
+    "r2_within_league": 0.3838,
+    "ladd": {
+     "per_sd": 0.0303,
+     "ci": [
+      -0.0404,
+      0.1009
+     ],
+     "one_sd": 0.8228
+    },
+    "trades_season": {
+     "per_sd": -0.2106,
+     "ci": [
+      -0.2843,
+      -0.137
+     ],
+     "one_sd": 1.4461
+    },
+    "trades_pre": {
+     "per_sd": 0.1774,
+     "ci": [
+      0.105,
+      0.2499
+     ],
+     "one_sd": 2.4527
+    },
+    "holes": {
+     "per_sd": -0.6921,
+     "ci": [
+      -0.7674,
+      -0.6168
+     ],
+     "one_sd": 1.3874
+    },
+    "pre_z": {
+     "per_sd": 1.0468,
+     "ci": [
+      0.9725,
+      1.121
+     ],
+     "one_sd": 16.0092
+    },
+    "ap_19": {
+     "per_sd": 0.1741,
+     "ci": [
+      0.0919,
+      0.2564
+     ],
+     "one_sd": 0.1464
+    }
+   }
+  },
+  "last_years_habits_and_this_years_wins": {
+   "n": 3540,
+   "r2_within_league": 0.295,
+   "ladd_19": {
+    "per_sd": 0.149,
+    "ci": [
+     0.0706,
+     0.2275
+    ],
+    "one_sd": 0.8133
+   },
+   "trades_season_19": {
+    "per_sd": -0.0116,
+    "ci": [
+     -0.0851,
+     0.0619
+    ],
+    "one_sd": 1.3895
+   },
+   "trades_pre_19": {
+    "per_sd": 0.0787,
+    "ci": [
+     0.0037,
+     0.1537
+    ],
+    "one_sd": 3.05
+   },
+   "holes_19": {
+    "per_sd": -0.1145,
+    "ci": [
+     -0.1903,
+     -0.0387
+    ],
+    "one_sd": 1.7093
+   },
+   "eff_19": {
+    "per_sd": -0.0403,
+    "ci": [
+     -0.107,
+     0.0264
+    ],
+    "one_sd": 0.034
+   },
+   "pre_z": {
+    "per_sd": 1.131,
+    "ci": [
+     1.0467,
+     1.2153
+    ],
+    "one_sd": 16.0092
+   },
+   "ap_19": {
+    "per_sd": 0.1346,
+    "ci": [
+     0.0369,
+     0.2324
+    ],
+    "one_sd": 0.1464
+   }
+  },
+  "early_activity_later_wins": {
+   "only result so far and preseason roster": {
+    "n": 6792,
+    "r2_within_league": 0.3287,
+    "add4": {
+     "per_sd": 0.0815,
+     "ci": [
+      0.0306,
+      0.1325
+     ],
+     "one_sd": 0.7238
+    },
+    "tr4": {
+     "per_sd": -0.018,
+     "ci": [
+      -0.0661,
+      0.03
+     ],
+     "one_sd": 0.6222
+    },
+    "ap_early": {
+     "per_sd": 1.1121,
+     "ci": [
+      1.0581,
+      1.1661
+     ],
+     "one_sd": 0.2
+    },
+    "pre_z": {
+     "per_sd": 0.3559,
+     "ci": [
+      0.3004,
+      0.4114
+     ],
+     "one_sd": 17.1317
+    }
+   },
+   "also roster strength after week 4": {
+    "n": 6792,
+    "r2_within_league": 0.3663,
+    "add4": {
+     "per_sd": 0.0834,
+     "ci": [
+      0.0329,
+      0.1338
+     ],
+     "one_sd": 0.7238
+    },
+    "tr4": {
+     "per_sd": -0.0173,
+     "ci": [
+      -0.065,
+      0.0305
+     ],
+     "one_sd": 0.6222
+    },
+    "ap_early": {
+     "per_sd": 0.6934,
+     "ci": [
+      0.6245,
+      0.7623
+     ],
+     "one_sd": 0.2
+    },
+    "pre_z": {
+     "per_sd": 0.2075,
+     "ci": [
+      0.1509,
+      0.2641
+     ],
+     "one_sd": 17.1317
+    },
+    "EF4": {
+     "per_sd": 0.6836,
+     "ci": [
+      0.6144,
+      0.7527
+     ],
+     "one_sd": 14.6482
+    }
+   }
+  }
+ }
+}

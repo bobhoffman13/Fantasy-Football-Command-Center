@@ -1,0 +1,63 @@
+{
+ "label": "SYNTHETIC",
+ "teams": 192,
+ "futuresPerTeam": 10,
+ "seasons3": {
+  "gainOverHold": {
+   "alwaysTheSame": [
+    "consolidate",
+    0.2643,
+    0.0073
+   ],
+   "simpleRule": [
+    0.2643,
+    0.0073
+   ],
+   "simulationForThisTeam": [
+    0.2379,
+    0.0085
+   ],
+   "simulationHalfTrusted": [
+    0.2622,
+    0.0078
+   ]
+  },
+  "topTwo": [
+   "consolidate",
+   "compete"
+  ],
+  "meanDifference": 0.0169,
+  "trueSpreadBetweenTeams": 0.0403,
+  "gainOfPerfectKnowledge": 0.009,
+  "futuresNeededForOneTeam": 156
+ },
+ "seasons5": {
+  "gainOverHold": {
+   "alwaysTheSame": [
+    "rebuild",
+    0.436,
+    0.0143
+   ],
+   "simpleRule": [
+    0.4378,
+    0.0126
+   ],
+   "simulationForThisTeam": [
+    0.4026,
+    0.0146
+   ],
+   "simulationHalfTrusted": [
+    0.4409,
+    0.0131
+   ]
+  },
+  "topTwo": [
+   "rebuild",
+   "consolidate"
+  ],
+  "meanDifference": 0.0969,
+  "trueSpreadBetweenTeams": 0.1498,
+  "gainOfPerfectKnowledge": 0.0234,
+  "futuresNeededForOneTeam": 49
+ }
+}

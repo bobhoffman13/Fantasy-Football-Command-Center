@@ -1,0 +1,975 @@
+{
+ "_meta": {
+  "evidence": "REAL",
+  "unit": "one draft class",
+  "lambda_": {
+   "sf_1y": 12.55,
+   "sf_2y": 13.07,
+   "sf_3y": 13.45,
+   "oneqb_1y": 16.05,
+   "oneqb_2y": 17.35,
+   "oneqb_3y": 18.35
+  },
+  "n_note": "Superflex 2021-2025 (5 classes), 1QB 2019-2025 (7 classes)",
+  "caveat": "Prices are expert consensus turned into value, not trades. The real-league trade prices are in r-real-leagues/markets/."
+ },
+ "sf": {
+  "edge_by_class": {
+   "against all established players": {
+    "2021": 0.597,
+    "2022": 0.4495,
+    "2023": 0.403,
+    "2024": 0.3845,
+    "2025": 0.2113
+   },
+   "against year 2 to 4 players": {
+    "2021": 0.4659,
+    "2022": 0.3297,
+    "2023": 0.3389,
+    "2024": 0.4298,
+    "2025": 0.08679
+   },
+   "published price, not corrected for late experts": {
+    "2021": 0.6488,
+    "2022": 0.4854,
+    "2023": 0.4393,
+    "2024": 0.4121,
+    "2025": 0.225
+   },
+   "two years": {
+    "2021": 0.6659,
+    "2022": 0.5121,
+    "2023": 0.3273,
+    "2024": 0.2071
+   },
+   "three years": {
+    "2021": 0.4832,
+    "2022": 0.3761,
+    "2023": 0.3724
+   }
+  },
+  "edge": {
+   "against all established players": {
+    "classes": 5,
+    "ratio": 1.505,
+    "ci95": [
+     1.268,
+     1.788
+    ],
+    "positive": 5
+   },
+   "against year 2 to 4 players": {
+    "classes": 5,
+    "ratio": 1.391,
+    "ci95": [
+     1.158,
+     1.672
+    ],
+    "positive": 5
+   },
+   "published price, not corrected for late experts": {
+    "classes": 5,
+    "ratio": 1.556,
+    "ci95": [
+     1.288,
+     1.88
+    ],
+    "positive": 5
+   },
+   "two years": {
+    "classes": 4,
+    "ratio": 1.534,
+    "ci95": [
+     1.112,
+     2.116
+    ],
+    "positive": 4
+   },
+   "three years": {
+    "classes": 3,
+    "ratio": 1.508,
+    "ci95": [
+     1.29,
+     1.763
+    ],
+    "positive": 3
+   }
+  },
+  "edge_by_slot_group": {
+   "1-3": {
+    "classes": 5,
+    "ratio": 1.421,
+    "ci95": [
+     1.071,
+     1.885
+    ],
+    "positive": 5
+   },
+   "4-8": {
+    "classes": 5,
+    "ratio": 1.384,
+    "ci95": [
+     0.8847,
+     2.164
+    ],
+    "positive": 4
+   },
+   "9-12": {
+    "classes": 5,
+    "ratio": 1.569,
+    "ci95": [
+     1.047,
+     2.352
+    ],
+    "positive": 5
+   },
+   "13-24": {
+    "classes": 5,
+    "ratio": 1.683,
+    "ci95": [
+     1.477,
+     1.918
+    ],
+    "positive": 5
+   },
+   "25-36": {
+    "classes": 5,
+    "ratio": 1.151,
+    "ci95": [
+     0.5873,
+     2.257
+    ],
+    "positive": 3
+   }
+  },
+  "trend": {
+   "per_year": -0.08365,
+   "ci95": [
+    -0.1314,
+    -0.0359
+   ],
+   "p": 0.01139,
+   "line_for_2027": 0.07446,
+   "range_for_2027": [
+    -0.1782,
+    0.3272
+   ]
+  },
+  "forward_test": {
+   "no edge (price is right)": {
+    "tests": 3,
+    "rmse": 0.3439
+   },
+   "average of all earlier classes": {
+    "tests": 3,
+    "rmse": 0.1687
+   },
+   "half that average": {
+    "tests": 3,
+    "rmse": 0.1165
+   },
+   "last class again": {
+    "tests": 3,
+    "rmse": 0.1041
+   },
+   "line through earlier classes": {
+    "tests": 3,
+    "rmse": 0.09898
+   }
+  },
+  "trend_against_year2to4": {
+   "per_year": -0.06582,
+   "ci95": [
+    -0.1882,
+    0.05652
+   ],
+   "p": 0.1854,
+   "line_for_2027": 0.06693,
+   "range_for_2027": [
+    -0.5804,
+    0.7143
+   ]
+  },
+  "share_from_points": {
+   "1y": {
+    "1-3": 0.08345,
+    "4-12": 0.07314,
+    "13-24": 0.08384,
+    "1-24": 0.07879
+   },
+   "2y": {
+    "1-3": 0.1947,
+    "4-12": 0.1641,
+    "13-24": 0.2172,
+    "1-24": 0.1838
+   },
+   "3y": {
+    "1-3": 0.3516,
+    "4-12": 0.3208,
+    "13-24": 0.3798,
+    "1-24": 0.3423
+   }
+  },
+  "slot_chart_or_live_price": {
+   "rmse": {
+    "slot chart": 2103.2,
+    "price of the actual player": 2022.3,
+    "both (average)": 2038.3
+   },
+   "gain_of_live_price_by_class": [
+    -90.01,
+    177.1,
+    -16.68,
+    271.7,
+    51.49
+   ],
+   "gain": {
+    "mean": 78.72,
+    "n": 5,
+    "boot": [
+     -32.38,
+     195.1
+    ],
+    "t": [
+     -102.5,
+     260.0
+    ]
+   }
+  },
+  "made_of": {
+   "rookies": {
+    "n": 120,
+    "median_rank_before": 100.5,
+    "median_rank_after": 75.48,
+    "share_that_gained_value": 0.525,
+    "median_value_ratio": 1.03,
+    "average_value_ratio": 1.412,
+    "share_of_final_value_in_best_tenth": 0.3203,
+    "return_with_production": 1.532
+   },
+   "year 2 to 4 players, same price range": {
+    "n": 337,
+    "median_rank_before": 72.32,
+    "median_rank_after": 89.1,
+    "share_that_gained_value": 0.3353,
+    "median_value_ratio": 0.7512,
+    "average_value_ratio": 0.8945,
+    "share_of_final_value_in_best_tenth": 0.331,
+    "return_with_production": 1.047
+   }
+  },
+  "value_scale": {
+   "exponential 0.01": {
+    "classes": 5,
+    "ratio": 1.197,
+    "ci95": [
+     1.093,
+     1.311
+    ],
+    "positive": 5,
+    "by_class": {
+     "2021": 1.313,
+     "2022": 1.24,
+     "2023": 1.215,
+     "2024": 1.143,
+     "2025": 1.088
+    },
+    "trend": {
+     "per_year": -0.04584,
+     "ci95": [
+      -0.05676,
+      -0.03491
+     ],
+     "p": 0.000907,
+     "line_for_2027": -0.00343,
+     "range_for_2027": [
+      -0.06121,
+      0.05436
+     ]
+    }
+   },
+   "exponential 0.015": {
+    "classes": 5,
+    "ratio": 1.315,
+    "ci95": [
+     1.162,
+     1.488
+    ],
+    "positive": 5,
+    "by_class": {
+     "2021": 1.5,
+     "2022": 1.367,
+     "2023": 1.322,
+     "2024": 1.268,
+     "2025": 1.144
+    },
+    "trend": {
+     "per_year": -0.06171,
+     "ci95": [
+      -0.08442,
+      -0.039
+     ],
+     "p": 0.003251,
+     "line_for_2027": 0.02696,
+     "range_for_2027": [
+      -0.09319,
+      0.1471
+     ]
+    }
+   },
+   "exponential 0.02343": {
+    "classes": 5,
+    "ratio": 1.505,
+    "ci95": [
+     1.255,
+     1.804
+    ],
+    "positive": 5,
+    "by_class": {
+     "2021": 1.835,
+     "2022": 1.558,
+     "2023": 1.481,
+     "2024": 1.496,
+     "2025": 1.219
+    },
+    "trend": {
+     "per_year": -0.086,
+     "ci95": [
+      -0.1482,
+      -0.02376
+     ],
+     "p": 0.0218,
+     "line_for_2027": 0.06472,
+     "range_for_2027": [
+      -0.2646,
+      0.3941
+     ]
+    }
+   },
+   "exponential 0.03": {
+    "classes": 5,
+    "ratio": 1.635,
+    "ci95": [
+     1.3,
+     2.057
+    ],
+    "positive": 5,
+    "by_class": {
+     "2021": 2.105,
+     "2022": 1.679,
+     "2023": 1.586,
+     "2024": 1.664,
+     "2025": 1.253
+    },
+    "trend": {
+     "per_year": -0.1047,
+     "ci95": [
+      -0.2002,
+      -0.00915
+     ],
+     "p": 0.03984,
+     "line_for_2027": 0.07295,
+     "range_for_2027": [
+      -0.4325,
+      0.5784
+     ]
+    }
+   },
+   "real trades 2019-2021": {
+    "classes": 5,
+    "ratio": 1.458,
+    "ci95": [
+     1.161,
+     1.831
+    ],
+    "positive": 5,
+    "by_class": {
+     "2021": 1.829,
+     "2022": 1.38,
+     "2023": 1.438,
+     "2024": 1.618,
+     "2025": 1.121
+    },
+    "trend": {
+     "per_year": -0.08201,
+     "ci95": [
+      -0.2326,
+      0.06856
+     ],
+     "p": 0.1815,
+     "line_for_2027": 0.04904,
+     "range_for_2027": [
+      -0.7477,
+      0.8458
+     ]
+    }
+   }
+  },
+  "until_december": {
+   "2021": {
+    "until": "2021-12-17",
+    "rookies": 1.473,
+    "year2to4_same_price": 0.9959,
+    "edge": 0.3913
+   },
+   "2022": {
+    "until": "2022-12-16",
+    "rookies": 1.585,
+    "year2to4_same_price": 1.133,
+    "edge": 0.3363
+   },
+   "2023": {
+    "until": "2023-12-15",
+    "rookies": 1.348,
+    "year2to4_same_price": 0.8556,
+    "edge": 0.4543
+   },
+   "2024": {
+    "until": "2024-12-13",
+    "rookies": 1.242,
+    "year2to4_same_price": 0.9177,
+    "edge": 0.3025
+   },
+   "2025": {
+    "until": "2025-12-19",
+    "rookies": 1.214,
+    "year2to4_same_price": 1.009,
+    "edge": 0.1845
+   },
+   "2026": {
+    "until": "2026-12-18",
+    "rookies": 1.21,
+    "year2to4_same_price": 1.175,
+    "edge": 0.0295
+   }
+  },
+  "until_december_trend": {
+   "per_year": -0.06903,
+   "ci95": [
+    -0.131,
+    -0.007069
+   ],
+   "p": 0.03646,
+   "line_for_2027": 0.04146,
+   "range_for_2027": [
+    -0.3127,
+    0.3956
+   ]
+  },
+  "december_predicts_full_year": 0.7206
+ },
+ "oneqb": {
+  "edge_by_class": {
+   "against all established players": {
+    "2019": 0.6953,
+    "2020": 0.5347,
+    "2021": 0.6788,
+    "2022": 0.4803,
+    "2023": 0.4786,
+    "2024": 0.2266,
+    "2025": 0.09178
+   },
+   "against year 2 to 4 players": {
+    "2019": 0.4176,
+    "2020": 0.4851,
+    "2021": 0.5408,
+    "2022": 0.399,
+    "2023": 0.4046,
+    "2024": 0.2378,
+    "2025": -0.01019
+   },
+   "published price, not corrected for late experts": {
+    "2019": 0.8859,
+    "2020": 0.6056,
+    "2021": 0.7317,
+    "2022": 0.5192,
+    "2023": 0.496,
+    "2024": 0.26,
+    "2025": 0.1257
+   },
+   "two years": {
+    "2019": 0.8481,
+    "2020": 0.6888,
+    "2021": 0.7349,
+    "2022": 0.5644,
+    "2023": 0.5302,
+    "2024": -0.05805
+   },
+   "three years": {
+    "2019": 1.018,
+    "2020": 0.5991,
+    "2021": 0.5994,
+    "2022": 0.4361,
+    "2023": 0.6125
+   }
+  },
+  "edge": {
+   "against all established players": {
+    "classes": 7,
+    "ratio": 1.576,
+    "ci95": [
+     1.282,
+     1.938
+    ],
+    "positive": 7
+   },
+   "against year 2 to 4 players": {
+    "classes": 7,
+    "ratio": 1.424,
+    "ci95": [
+     1.199,
+     1.691
+    ],
+    "positive": 6
+   },
+   "published price, not corrected for late experts": {
+    "classes": 7,
+    "ratio": 1.678,
+    "ci95": [
+     1.318,
+     2.137
+    ],
+    "positive": 7
+   },
+   "two years": {
+    "classes": 6,
+    "ratio": 1.736,
+    "ci95": [
+     1.24,
+     2.429
+    ],
+    "positive": 5
+   },
+   "three years": {
+    "classes": 5,
+    "ratio": 1.921,
+    "ci95": [
+     1.468,
+     2.514
+    ],
+    "positive": 5
+   }
+  },
+  "edge_by_slot_group": {
+   "1-3": {
+    "classes": 7,
+    "ratio": 1.403,
+    "ci95": [
+     1.033,
+     1.907
+    ],
+    "positive": 6
+   },
+   "4-8": {
+    "classes": 7,
+    "ratio": 1.678,
+    "ci95": [
+     1.362,
+     2.067
+    ],
+    "positive": 7
+   },
+   "9-12": {
+    "classes": 7,
+    "ratio": 1.55,
+    "ci95": [
+     1.072,
+     2.24
+    ],
+    "positive": 6
+   },
+   "13-24": {
+    "classes": 7,
+    "ratio": 1.522,
+    "ci95": [
+     0.8916,
+     2.597
+    ],
+    "positive": 6
+   },
+   "25-36": {
+    "classes": 7,
+    "ratio": 1.286,
+    "ci95": [
+     0.5498,
+     3.007
+    ],
+    "positive": 5
+   }
+  },
+  "trend": {
+   "per_year": -0.09382,
+   "ci95": [
+    -0.1438,
+    -0.0438
+   ],
+   "p": 0.004792,
+   "line_for_2027": -0.01394,
+   "range_for_2027": [
+    -0.3916,
+    0.3637
+   ]
+  },
+  "forward_test": {
+   "no edge (price is right)": {
+    "tests": 5,
+    "rmse": 0.4428
+   },
+   "average of all earlier classes": {
+    "tests": 5,
+    "rmse": 0.2617
+   },
+   "half that average": {
+    "tests": 5,
+    "rmse": 0.2134
+   },
+   "last class again": {
+    "tests": 5,
+    "rmse": 0.1684
+   },
+   "line through earlier classes": {
+    "tests": 5,
+    "rmse": 0.132
+   }
+  },
+  "trend_against_year2to4": {
+   "per_year": -0.06836,
+   "ci95": [
+    -0.1283,
+    -0.008468
+   ],
+   "p": 0.03248,
+   "line_for_2027": 0.01174,
+   "range_for_2027": [
+    -0.4404,
+    0.4639
+   ]
+  },
+  "share_from_points": {
+   "1y": {
+    "1-3": 0.09471,
+    "4-12": 0.07628,
+    "13-24": 0.0844,
+    "1-24": 0.08388
+   },
+   "2y": {
+    "1-3": 0.2225,
+    "4-12": 0.1809,
+    "13-24": 0.2064,
+    "1-24": 0.2002
+   },
+   "3y": {
+    "1-3": 0.3636,
+    "4-12": 0.3346,
+    "13-24": 0.3667,
+    "1-24": 0.3523
+   }
+  },
+  "slot_chart_or_live_price": {
+   "rmse": {
+    "slot chart": 2165.6,
+    "price of the actual player": 2134.4,
+    "both (average)": 2105.9
+   },
+   "gain_of_live_price_by_class": [
+    77.77,
+    230.4,
+    -131.1,
+    -46.63,
+    60.6,
+    39.77,
+    -76.41
+   ],
+   "gain": {
+    "mean": 22.07,
+    "n": 7,
+    "boot": [
+     -55.85,
+     107.9
+    ],
+    "t": [
+     -88.77,
+     132.9
+    ]
+   }
+  },
+  "made_of": {
+   "rookies": {
+    "n": 168,
+    "median_rank_before": 104.7,
+    "median_rank_after": 92.55,
+    "share_that_gained_value": 0.5417,
+    "median_value_ratio": 1.078,
+    "average_value_ratio": 1.457,
+    "share_of_final_value_in_best_tenth": 0.3227,
+    "return_with_production": 1.59
+   },
+   "year 2 to 4 players, same price range": {
+    "n": 525,
+    "median_rank_before": 82.0,
+    "median_rank_after": 98.61,
+    "share_that_gained_value": 0.3505,
+    "median_value_ratio": 0.7063,
+    "average_value_ratio": 0.9078,
+    "share_of_final_value_in_best_tenth": 0.3605,
+    "return_with_production": 1.078
+   }
+  },
+  "value_scale": {
+   "exponential 0.01": {
+    "classes": 7,
+    "ratio": 1.233,
+    "ci95": [
+     1.067,
+     1.424
+    ],
+    "positive": 6,
+    "by_class": {
+     "2019": 1.456,
+     "2020": 1.323,
+     "2021": 1.404,
+     "2022": 1.245,
+     "2023": 1.302,
+     "2024": 1.007,
+     "2025": 0.9793
+    },
+    "trend": {
+     "per_year": -0.06474,
+     "ci95": [
+      -0.102,
+      -0.02749
+     ],
+     "p": 0.00659,
+     "line_for_2027": -0.1146,
+     "range_for_2027": [
+      -0.3958,
+      0.1666
+     ]
+    }
+   },
+   "exponential 0.015": {
+    "classes": 7,
+    "ratio": 1.358,
+    "ci95": [
+     1.144,
+     1.613
+    ],
+    "positive": 7,
+    "by_class": {
+     "2019": 1.66,
+     "2020": 1.465,
+     "2021": 1.6,
+     "2022": 1.384,
+     "2023": 1.427,
+     "2024": 1.086,
+     "2025": 1.021
+    },
+    "trend": {
+     "per_year": -0.07749,
+     "ci95": [
+      -0.1203,
+      -0.03467
+     ],
+     "p": 0.00557,
+     "line_for_2027": -0.08136,
+     "range_for_2027": [
+      -0.4046,
+      0.2419
+     ]
+    }
+   },
+   "exponential 0.02343": {
+    "classes": 7,
+    "ratio": 1.567,
+    "ci95": [
+     1.28,
+     1.919
+    ],
+    "positive": 7,
+    "by_class": {
+     "2019": 1.974,
+     "2020": 1.699,
+     "2021": 1.963,
+     "2022": 1.613,
+     "2023": 1.59,
+     "2024": 1.249,
+     "2025": 1.102
+    },
+    "trend": {
+     "per_year": -0.09194,
+     "ci95": [
+      -0.1407,
+      -0.04319
+     ],
+     "p": 0.004681,
+     "line_for_2027": -0.01037,
+     "range_for_2027": [
+      -0.3784,
+      0.3577
+     ]
+    }
+   },
+   "exponential 0.03": {
+    "classes": 7,
+    "ratio": 1.719,
+    "ci95": [
+     1.373,
+     2.151
+    ],
+    "positive": 7,
+    "by_class": {
+     "2019": 2.185,
+     "2020": 1.878,
+     "2021": 2.283,
+     "2022": 1.78,
+     "2023": 1.67,
+     "2024": 1.373,
+     "2025": 1.159
+    },
+    "trend": {
+     "per_year": -0.1014,
+     "ci95": [
+      -0.1571,
+      -0.04576
+     ],
+     "p": 0.005415,
+     "line_for_2027": 0.03448,
+     "range_for_2027": [
+      -0.3858,
+      0.4547
+     ]
+    }
+   },
+   "real trades 2019-2021": {
+    "classes": 7,
+    "ratio": 1.473,
+    "ci95": [
+     1.145,
+     1.896
+    ],
+    "positive": 7,
+    "by_class": {
+     "2019": 1.414,
+     "2020": 1.722,
+     "2021": 2.423,
+     "2022": 1.564,
+     "2023": 1.253,
+     "2024": 1.233,
+     "2025": 1.055
+    },
+    "trend": {
+     "per_year": -0.07877,
+     "ci95": [
+      -0.1922,
+      0.0347
+     ],
+     "p": 0.1344,
+     "line_for_2027": -0.006509,
+     "range_for_2027": [
+      -0.8632,
+      0.8502
+     ]
+    }
+   }
+  },
+  "until_december": {
+   "2019": {
+    "until": "2019-12-17",
+    "rookies": 1.562,
+    "year2to4_same_price": 1.376,
+    "edge": 0.1267
+   },
+   "2020": {
+    "until": "2020-12-17",
+    "rookies": 1.382,
+    "year2to4_same_price": 1.038,
+    "edge": 0.2864
+   },
+   "2021": {
+    "until": "2021-12-17",
+    "rookies": 1.516,
+    "year2to4_same_price": 1.041,
+    "edge": 0.3758
+   },
+   "2022": {
+    "until": "2022-12-16",
+    "rookies": 1.551,
+    "year2to4_same_price": 1.025,
+    "edge": 0.4144
+   },
+   "2023": {
+    "until": "2023-12-15",
+    "rookies": 1.459,
+    "year2to4_same_price": 0.8975,
+    "edge": 0.4859
+   },
+   "2024": {
+    "until": "2024-12-13",
+    "rookies": 1.148,
+    "year2to4_same_price": 1.006,
+    "edge": 0.132
+   },
+   "2025": {
+    "until": "2025-12-19",
+    "rookies": 1.137,
+    "year2to4_same_price": 1.103,
+    "edge": 0.03035
+   },
+   "2026": {
+    "until": "2026-12-18",
+    "rookies": 1.199,
+    "year2to4_same_price": 1.082,
+    "edge": 0.1031
+   }
+  },
+  "until_december_trend": {
+   "per_year": -0.02506,
+   "ci95": [
+    -0.08902,
+    0.0389
+   ],
+   "p": 0.3747,
+   "line_for_2027": 0.1316,
+   "range_for_2027": [
+    -0.3939,
+    0.657
+   ]
+  },
+  "december_predicts_full_year": 0.5138
+ },
+ "next_class": {
+  "edge_by_class": {
+   "2019": 0.6953,
+   "2020": 0.5347,
+   "2021": 0.6379,
+   "2022": 0.4649,
+   "2023": 0.4408,
+   "2024": 0.3056,
+   "2025": 0.1515
+  },
+  "last_class": 0.1515,
+  "line_for_2027": 0.05319,
+  "trend": {
+   "per_year": -0.08167,
+   "ci95": [
+    -0.1162,
+    -0.04716
+   ],
+   "p": 0.001735,
+   "line_for_2027": 0.05319,
+   "range_for_2027": [
+    -0.2073,
+    0.3137
+   ]
+  },
+  "log_edge": 0.1024,
+  "ratio": 1.108,
+  "forward_rmse": 0.1028,
+  "forward_tests": 5,
+  "ratio_range": [
+   0.7624,
+   1.61
+  ],
+  "range_note": "two-class-ahead error taken as sqrt(2) times the one-class-ahead error; t interval"
+ }
+}

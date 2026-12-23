@@ -1,0 +1,166 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "script": "exp-lineup-order.mjs",
+  "seed": 20261222,
+  "note": "random 12 to 19 man rosters; projections = measured points curve + noise (sd 1.5)"
+ },
+ "rows": [
+  {
+   "slots": "QB RB2 WR2 TE FLEX",
+   "onePlayerWithTwoPositions": false,
+   "rosters": 20000,
+   "wrongPct": 0,
+   "medianLossWhenWrong": 0,
+   "meanLossPerWeek": 0,
+   "maxLoss": 0,
+   "narrowestFlexFirst": {
+    "wrongPct": 0,
+    "meanLossPerWeek": 0
+   }
+  },
+  {
+   "slots": "QB RB2 WR2 TE FLEX",
+   "onePlayerWithTwoPositions": true,
+   "rosters": 20000,
+   "wrongPct": 5.21,
+   "medianLossWhenWrong": 1.3,
+   "meanLossPerWeek": 0.081,
+   "maxLoss": 7.6,
+   "narrowestFlexFirst": {
+    "wrongPct": 5.21,
+    "meanLossPerWeek": 0.081
+   }
+  },
+  {
+   "slots": "QB RB2 WR2 TE FLEX2 SUPER_FLEX (sleeper order)",
+   "onePlayerWithTwoPositions": false,
+   "rosters": 20000,
+   "wrongPct": 0,
+   "medianLossWhenWrong": 0,
+   "meanLossPerWeek": 0,
+   "maxLoss": 0,
+   "narrowestFlexFirst": {
+    "wrongPct": 0,
+    "meanLossPerWeek": 0
+   }
+  },
+  {
+   "slots": "QB RB2 WR2 TE FLEX2 SUPER_FLEX (sleeper order)",
+   "onePlayerWithTwoPositions": true,
+   "rosters": 20000,
+   "wrongPct": 2.31,
+   "medianLossWhenWrong": 0.9,
+   "meanLossPerWeek": 0.029,
+   "maxLoss": 7.3,
+   "narrowestFlexFirst": {
+    "wrongPct": 2.31,
+    "meanLossPerWeek": 0.029
+   }
+  },
+  {
+   "slots": "QB RB2 WR2 TE SUPER_FLEX FLEX2 (never seen on Sleeper)",
+   "onePlayerWithTwoPositions": false,
+   "rosters": 20000,
+   "wrongPct": 3.9,
+   "medianLossWhenWrong": 2.8,
+   "meanLossPerWeek": 0.117,
+   "maxLoss": 8.4,
+   "narrowestFlexFirst": {
+    "wrongPct": 0,
+    "meanLossPerWeek": 0
+   }
+  },
+  {
+   "slots": "QB RB2 WR2 TE SUPER_FLEX FLEX2 (never seen on Sleeper)",
+   "onePlayerWithTwoPositions": true,
+   "rosters": 20000,
+   "wrongPct": 6.11,
+   "medianLossWhenWrong": 2.1,
+   "meanLossPerWeek": 0.147,
+   "maxLoss": 8.4,
+   "narrowestFlexFirst": {
+    "wrongPct": 2.31,
+    "meanLossPerWeek": 0.029
+   }
+  },
+  {
+   "slots": "QB RB2 WR2 TE FLEX WRRB_FLEX (sleeper order)",
+   "onePlayerWithTwoPositions": false,
+   "rosters": 20000,
+   "wrongPct": 4.63,
+   "medianLossWhenWrong": 0.6,
+   "meanLossPerWeek": 0.037,
+   "maxLoss": 3.3,
+   "narrowestFlexFirst": {
+    "wrongPct": 0,
+    "meanLossPerWeek": 0
+   }
+  },
+  {
+   "slots": "QB RB2 WR2 TE FLEX WRRB_FLEX (sleeper order)",
+   "onePlayerWithTwoPositions": true,
+   "rosters": 20000,
+   "wrongPct": 6.74,
+   "medianLossWhenWrong": 0.7,
+   "meanLossPerWeek": 0.065,
+   "maxLoss": 7.3,
+   "narrowestFlexFirst": {
+    "wrongPct": 2.26,
+    "meanLossPerWeek": 0.029
+   }
+  },
+  {
+   "slots": "QB RB2 WR2 TE FLEX REC_FLEX (sleeper order)",
+   "onePlayerWithTwoPositions": false,
+   "rosters": 20000,
+   "wrongPct": 17.2,
+   "medianLossWhenWrong": 0.9,
+   "meanLossPerWeek": 0.196,
+   "maxLoss": 6.6,
+   "narrowestFlexFirst": {
+    "wrongPct": 0,
+    "meanLossPerWeek": 0
+   }
+  },
+  {
+   "slots": "QB RB2 WR2 TE FLEX REC_FLEX (sleeper order)",
+   "onePlayerWithTwoPositions": true,
+   "rosters": 20000,
+   "wrongPct": 28.14,
+   "medianLossWhenWrong": 1.1,
+   "meanLossPerWeek": 0.405,
+   "maxLoss": 8.2,
+   "narrowestFlexFirst": {
+    "wrongPct": 9.92,
+    "meanLossPerWeek": 0.175
+   }
+  },
+  {
+   "slots": "QB RB2 WR2 TE FLEX WRRB_FLEX REC_FLEX SUPER_FLEX (sleeper order)",
+   "onePlayerWithTwoPositions": false,
+   "rosters": 20000,
+   "wrongPct": 28.77,
+   "medianLossWhenWrong": 0.8,
+   "meanLossPerWeek": 0.313,
+   "maxLoss": 6.5,
+   "narrowestFlexFirst": {
+    "wrongPct": 5.97,
+    "meanLossPerWeek": 0.059
+   }
+  },
+  {
+   "slots": "QB RB2 WR2 TE FLEX WRRB_FLEX REC_FLEX SUPER_FLEX (sleeper order)",
+   "onePlayerWithTwoPositions": true,
+   "rosters": 20000,
+   "wrongPct": 34.2,
+   "medianLossWhenWrong": 0.9,
+   "meanLossPerWeek": 0.421,
+   "maxLoss": 10.2,
+   "narrowestFlexFirst": {
+    "wrongPct": 11.96,
+    "meanLossPerWeek": 0.147
+   }
+  }
+ ]
+}

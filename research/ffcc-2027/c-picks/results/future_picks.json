@@ -1,0 +1,632 @@
+{
+ "_meta": {
+  "evidence": "REAL for this season and the next (3,300 teams in 275 real leagues, one pair of seasons, 2019 to 2020), ASSUMED for later drafts",
+  "discount": "0.85 per year, ASSUMED",
+  "note": "worth BEFORE the discount for waiting; owner 1 = weakest, 12 = strongest today"
+ },
+ "slotOutlook": {
+  "evidence": "REAL for this season and the next (3,300 teams in 275 real leagues, one pair of seasons, 2019 to 2020), ASSUMED for later drafts",
+  "assumedFrom": 2,
+  "source": "r-real-leagues/behaviour/results/persistence.json",
+  "_note": "Correlation of today's strength with the final draft order, by seasons ahead (0 = the season that decides the next draft, seen before week 1). standings = reverse order of wins, potentialPoints = reverse order of the best possible line-up.",
+  "standings": [
+   0.4381,
+   0.2964,
+   0.15,
+   0
+  ],
+  "potentialPoints": [
+   0.4907,
+   0.3895,
+   0.2,
+   0
+  ],
+  "afterWeek": {
+   "3": 0.6594,
+   "6": 0.752,
+   "9": 0.8217
+  },
+  "check": {
+   "stay_in_bottom_four_at_0.404": 0.5034,
+   "measured": 0.5027
+  },
+  "correlation": [
+   0.4381,
+   0.2964,
+   0.15,
+   0
+  ]
+ },
+ "superflex": {
+  "standings": {
+   "next draft, before week 1": {
+    "1": {
+     "worth": 4414,
+     "slot": 3.9,
+     "early": 0.65,
+     "mid": 0.26,
+     "late": 0.09,
+     "draftDayP10": 1656,
+     "draftDayP90": 6851
+    },
+    "6": {
+     "worth": 3023,
+     "slot": 6.3,
+     "early": 0.33,
+     "mid": 0.37,
+     "late": 0.3,
+     "draftDayP10": 1134,
+     "draftDayP90": 6072
+    },
+    "12": {
+     "worth": 1951,
+     "slot": 9.1,
+     "early": 0.09,
+     "mid": 0.26,
+     "late": 0.65,
+     "draftDayP10": 930,
+     "draftDayP90": 3412
+    }
+   },
+   "next draft, after week 3": {
+    "1": {
+     "worth": 5308,
+     "slot": 2.6,
+     "early": 0.84,
+     "mid": 0.14,
+     "late": 0.02,
+     "draftDayP10": 2499,
+     "draftDayP90": 8347
+    },
+    "6": {
+     "worth": 2951,
+     "slot": 6.2,
+     "early": 0.31,
+     "mid": 0.44,
+     "late": 0.25,
+     "draftDayP10": 1283,
+     "draftDayP90": 5121
+    },
+    "12": {
+     "worth": 1548,
+     "slot": 10.4,
+     "early": 0.02,
+     "mid": 0.14,
+     "late": 0.84,
+     "draftDayP10": 721,
+     "draftDayP90": 2499
+    }
+   },
+   "next draft, after week 9": {
+    "1": {
+     "worth": 6107,
+     "slot": 1.8,
+     "early": 0.96,
+     "mid": 0.04,
+     "late": 0,
+     "draftDayP10": 3412,
+     "draftDayP90": 8347
+    },
+    "6": {
+     "worth": 2837,
+     "slot": 6.1,
+     "early": 0.26,
+     "mid": 0.56,
+     "late": 0.17,
+     "draftDayP10": 1404,
+     "draftDayP90": 5121
+    },
+    "12": {
+     "worth": 1336,
+     "slot": 11.2,
+     "early": 0,
+     "mid": 0.04,
+     "late": 0.96,
+     "draftDayP10": 721,
+     "draftDayP90": 2019
+    }
+   },
+   "the draft after that": {
+    "1": {
+     "worth": 3919,
+     "slot": 4.8,
+     "early": 0.54,
+     "mid": 0.3,
+     "late": 0.16,
+     "draftDayP10": 1404,
+     "draftDayP90": 6851
+    },
+    "6": {
+     "worth": 3038,
+     "slot": 6.4,
+     "early": 0.34,
+     "mid": 0.35,
+     "late": 0.31,
+     "draftDayP10": 1134,
+     "draftDayP90": 6072
+    },
+    "12": {
+     "worth": 2262,
+     "slot": 8.2,
+     "early": 0.16,
+     "mid": 0.3,
+     "late": 0.54,
+     "draftDayP10": 1062,
+     "draftDayP90": 4145
+    }
+   },
+   "two drafts later": {
+    "1": {
+     "worth": 3454,
+     "slot": 5.6,
+     "early": 0.43,
+     "mid": 0.32,
+     "late": 0.24,
+     "draftDayP10": 1283,
+     "draftDayP90": 6851
+    },
+    "6": {
+     "worth": 3036,
+     "slot": 6.4,
+     "early": 0.34,
+     "mid": 0.34,
+     "late": 0.33,
+     "draftDayP10": 1134,
+     "draftDayP90": 6072
+    },
+    "12": {
+     "worth": 2619,
+     "slot": 7.4,
+     "early": 0.24,
+     "mid": 0.32,
+     "late": 0.43,
+     "draftDayP10": 1134,
+     "draftDayP90": 5121
+    }
+   }
+  },
+  "potentialPoints": {
+   "next draft, before week 1": {
+    "1": {
+     "worth": 4612,
+     "slot": 3.6,
+     "early": 0.69,
+     "mid": 0.23,
+     "late": 0.07,
+     "draftDayP10": 1889,
+     "draftDayP90": 6851
+    },
+    "6": {
+     "worth": 3012,
+     "slot": 6.3,
+     "early": 0.33,
+     "mid": 0.38,
+     "late": 0.29,
+     "draftDayP10": 1217,
+     "draftDayP90": 5168
+    },
+    "12": {
+     "worth": 1845,
+     "slot": 9.4,
+     "early": 0.07,
+     "mid": 0.23,
+     "late": 0.69,
+     "draftDayP10": 930,
+     "draftDayP90": 3142
+    }
+   },
+   "next draft, after week 3": {
+    "1": {
+     "worth": 5308,
+     "slot": 2.6,
+     "early": 0.84,
+     "mid": 0.14,
+     "late": 0.02,
+     "draftDayP10": 2499,
+     "draftDayP90": 8347
+    },
+    "6": {
+     "worth": 2951,
+     "slot": 6.2,
+     "early": 0.31,
+     "mid": 0.44,
+     "late": 0.25,
+     "draftDayP10": 1283,
+     "draftDayP90": 5121
+    },
+    "12": {
+     "worth": 1548,
+     "slot": 10.4,
+     "early": 0.02,
+     "mid": 0.14,
+     "late": 0.84,
+     "draftDayP10": 721,
+     "draftDayP90": 2499
+    }
+   },
+   "next draft, after week 9": {
+    "1": {
+     "worth": 6107,
+     "slot": 1.8,
+     "early": 0.96,
+     "mid": 0.04,
+     "late": 0,
+     "draftDayP10": 3412,
+     "draftDayP90": 8347
+    },
+    "6": {
+     "worth": 2837,
+     "slot": 6.1,
+     "early": 0.26,
+     "mid": 0.56,
+     "late": 0.17,
+     "draftDayP10": 1404,
+     "draftDayP90": 5121
+    },
+    "12": {
+     "worth": 1336,
+     "slot": 11.2,
+     "early": 0,
+     "mid": 0.04,
+     "late": 0.96,
+     "draftDayP10": 721,
+     "draftDayP90": 2019
+    }
+   },
+   "the draft after that": {
+    "1": {
+     "worth": 4239,
+     "slot": 4.2,
+     "early": 0.61,
+     "mid": 0.27,
+     "late": 0.11,
+     "draftDayP10": 1631,
+     "draftDayP90": 6851
+    },
+    "6": {
+     "worth": 3030,
+     "slot": 6.4,
+     "early": 0.34,
+     "mid": 0.36,
+     "late": 0.3,
+     "draftDayP10": 1134,
+     "draftDayP90": 6072
+    },
+    "12": {
+     "worth": 2054,
+     "slot": 8.8,
+     "early": 0.11,
+     "mid": 0.27,
+     "late": 0.61,
+     "draftDayP10": 930,
+     "draftDayP90": 3856
+    }
+   },
+   "two drafts later": {
+    "1": {
+     "worth": 3608,
+     "slot": 5.3,
+     "early": 0.47,
+     "mid": 0.32,
+     "late": 0.21,
+     "draftDayP10": 1283,
+     "draftDayP90": 6851
+    },
+    "6": {
+     "worth": 3038,
+     "slot": 6.4,
+     "early": 0.34,
+     "mid": 0.34,
+     "late": 0.32,
+     "draftDayP10": 1134,
+     "draftDayP90": 6072
+    },
+    "12": {
+     "worth": 2493,
+     "slot": 7.7,
+     "early": 0.21,
+     "mid": 0.32,
+     "late": 0.47,
+     "draftDayP10": 1134,
+     "draftDayP90": 5121
+    }
+   }
+  }
+ },
+ "oneQb": {
+  "standings": {
+   "next draft, before week 1": {
+    "1": {
+     "worth": 4973,
+     "slot": 3.9,
+     "early": 0.65,
+     "mid": 0.26,
+     "late": 0.09,
+     "draftDayP10": 1688,
+     "draftDayP90": 7776
+    },
+    "6": {
+     "worth": 3292,
+     "slot": 6.3,
+     "early": 0.33,
+     "mid": 0.37,
+     "late": 0.3,
+     "draftDayP10": 1128,
+     "draftDayP90": 6737
+    },
+    "12": {
+     "worth": 2042,
+     "slot": 9.1,
+     "early": 0.09,
+     "mid": 0.26,
+     "late": 0.65,
+     "draftDayP10": 922,
+     "draftDayP90": 3681
+    }
+   },
+   "next draft, after week 3": {
+    "1": {
+     "worth": 6069,
+     "slot": 2.6,
+     "early": 0.84,
+     "mid": 0.14,
+     "late": 0.02,
+     "draftDayP10": 2261,
+     "draftDayP90": 10136
+    },
+    "6": {
+     "worth": 3194,
+     "slot": 6.2,
+     "early": 0.31,
+     "mid": 0.44,
+     "late": 0.25,
+     "draftDayP10": 1286,
+     "draftDayP90": 5593
+    },
+    "12": {
+     "worth": 1583,
+     "slot": 10.4,
+     "early": 0.02,
+     "mid": 0.14,
+     "late": 0.84,
+     "draftDayP10": 703,
+     "draftDayP90": 2623
+    }
+   },
+   "next draft, after week 9": {
+    "1": {
+     "worth": 7068,
+     "slot": 1.8,
+     "early": 0.96,
+     "mid": 0.04,
+     "late": 0,
+     "draftDayP10": 3681,
+     "draftDayP90": 10136
+    },
+    "6": {
+     "worth": 3043,
+     "slot": 6.1,
+     "early": 0.26,
+     "mid": 0.56,
+     "late": 0.17,
+     "draftDayP10": 1433,
+     "draftDayP90": 5593
+    },
+    "12": {
+     "worth": 1347,
+     "slot": 11.2,
+     "early": 0,
+     "mid": 0.04,
+     "late": 0.96,
+     "draftDayP10": 703,
+     "draftDayP90": 2065
+    }
+   },
+   "the draft after that": {
+    "1": {
+     "worth": 4373,
+     "slot": 4.8,
+     "early": 0.54,
+     "mid": 0.3,
+     "late": 0.16,
+     "draftDayP10": 1433,
+     "draftDayP90": 7776
+    },
+    "6": {
+     "worth": 3314,
+     "slot": 6.4,
+     "early": 0.34,
+     "mid": 0.35,
+     "late": 0.31,
+     "draftDayP10": 1128,
+     "draftDayP90": 6737
+    },
+    "12": {
+     "worth": 2403,
+     "slot": 8.2,
+     "early": 0.16,
+     "mid": 0.3,
+     "late": 0.54,
+     "draftDayP10": 1062,
+     "draftDayP90": 4420
+    }
+   },
+   "two drafts later": {
+    "1": {
+     "worth": 3814,
+     "slot": 5.6,
+     "early": 0.43,
+     "mid": 0.32,
+     "late": 0.24,
+     "draftDayP10": 1286,
+     "draftDayP90": 7776
+    },
+    "6": {
+     "worth": 3315,
+     "slot": 6.4,
+     "early": 0.34,
+     "mid": 0.34,
+     "late": 0.33,
+     "draftDayP10": 1128,
+     "draftDayP90": 6737
+    },
+    "12": {
+     "worth": 2821,
+     "slot": 7.4,
+     "early": 0.24,
+     "mid": 0.32,
+     "late": 0.43,
+     "draftDayP10": 1128,
+     "draftDayP90": 5593
+    }
+   }
+  },
+  "potentialPoints": {
+   "next draft, before week 1": {
+    "1": {
+     "worth": 5214,
+     "slot": 3.6,
+     "early": 0.69,
+     "mid": 0.23,
+     "late": 0.07,
+     "draftDayP10": 1944,
+     "draftDayP90": 7776
+    },
+    "6": {
+     "worth": 3277,
+     "slot": 6.3,
+     "early": 0.33,
+     "mid": 0.38,
+     "late": 0.29,
+     "draftDayP10": 1230,
+     "draftDayP90": 5651
+    },
+    "12": {
+     "worth": 1920,
+     "slot": 9.4,
+     "early": 0.07,
+     "mid": 0.23,
+     "late": 0.69,
+     "draftDayP10": 922,
+     "draftDayP90": 3090
+    }
+   },
+   "next draft, after week 3": {
+    "1": {
+     "worth": 6069,
+     "slot": 2.6,
+     "early": 0.84,
+     "mid": 0.14,
+     "late": 0.02,
+     "draftDayP10": 2261,
+     "draftDayP90": 10136
+    },
+    "6": {
+     "worth": 3194,
+     "slot": 6.2,
+     "early": 0.31,
+     "mid": 0.44,
+     "late": 0.25,
+     "draftDayP10": 1286,
+     "draftDayP90": 5593
+    },
+    "12": {
+     "worth": 1583,
+     "slot": 10.4,
+     "early": 0.02,
+     "mid": 0.14,
+     "late": 0.84,
+     "draftDayP10": 703,
+     "draftDayP90": 2623
+    }
+   },
+   "next draft, after week 9": {
+    "1": {
+     "worth": 7068,
+     "slot": 1.8,
+     "early": 0.96,
+     "mid": 0.04,
+     "late": 0,
+     "draftDayP10": 3681,
+     "draftDayP90": 10136
+    },
+    "6": {
+     "worth": 3043,
+     "slot": 6.1,
+     "early": 0.26,
+     "mid": 0.56,
+     "late": 0.17,
+     "draftDayP10": 1433,
+     "draftDayP90": 5593
+    },
+    "12": {
+     "worth": 1347,
+     "slot": 11.2,
+     "early": 0,
+     "mid": 0.04,
+     "late": 0.96,
+     "draftDayP10": 703,
+     "draftDayP90": 2065
+    }
+   },
+   "the draft after that": {
+    "1": {
+     "worth": 4760,
+     "slot": 4.2,
+     "early": 0.61,
+     "mid": 0.27,
+     "late": 0.11,
+     "draftDayP10": 1687,
+     "draftDayP90": 7776
+    },
+    "6": {
+     "worth": 3303,
+     "slot": 6.4,
+     "early": 0.34,
+     "mid": 0.36,
+     "late": 0.3,
+     "draftDayP10": 1128,
+     "draftDayP90": 6737
+    },
+    "12": {
+     "worth": 2160,
+     "slot": 8.8,
+     "early": 0.11,
+     "mid": 0.27,
+     "late": 0.61,
+     "draftDayP10": 922,
+     "draftDayP90": 3978
+    }
+   },
+   "two drafts later": {
+    "1": {
+     "worth": 3999,
+     "slot": 5.3,
+     "early": 0.47,
+     "mid": 0.32,
+     "late": 0.21,
+     "draftDayP10": 1286,
+     "draftDayP90": 7776
+    },
+    "6": {
+     "worth": 3317,
+     "slot": 6.4,
+     "early": 0.34,
+     "mid": 0.34,
+     "late": 0.32,
+     "draftDayP10": 1128,
+     "draftDayP90": 6737
+    },
+    "12": {
+     "worth": 2674,
+     "slot": 7.7,
+     "early": 0.21,
+     "mid": 0.32,
+     "late": 0.47,
+     "draftDayP10": 1128,
+     "draftDayP90": 5593
+    }
+   }
+  }
+ }
+}

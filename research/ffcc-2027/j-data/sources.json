@@ -1,0 +1,730 @@
+{
+ "_meta": {
+  "what": "Every source checked for the 2027 app, ranked by the decision it improves",
+  "checked": "2026-12-23",
+  "reading": "read = how the page was read. Prices and terms seen only as search excerpts must be opened once by a person before they are relied on.",
+  "ceiling": "$0 extra wanted, $5 a month at most"
+ },
+ "sources": [
+  {
+   "id": "sleeper-api",
+   "name": "Sleeper public API (documented part)",
+   "rank": 1,
+   "decision": "Everything about the leagues: rosters, match-ups, trades, picks, drafts; player status on Sunday",
+   "fresh_when": "live; Tuesday night, Thursday, Sunday",
+   "allowed_here": "yes, with a platform risk",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "core source, keep",
+   "useful_fields": "users, leagues, rosters, matchups, brackets, transactions, traded picks, drafts and picks, NFL state, player list with injury_status, trending adds and drops",
+   "coverage": "all five leagues; trades and line-ups of past seasons while the API stays open",
+   "access": "https, no key, read only",
+   "refresh": "leagues live; player list: own advice is one load a day",
+   "licence_and_limits": "API page: free for non-commercial use, under 1,000 calls a minute. General terms 12.3: no third party may access or query data without approval, which contradicts the API page if read literally",
+   "quality_problems": "missing user returns 200 with null; times in milliseconds; player list is 14.7 MB (2.6 MB compressed), not the 5 MB of the documentation; one developer finds that status Inactive is never set. Not provided: declined offers, trade block, taxi and IR history, past injury status, live scores, projections",
+   "upkeep": "low",
+   "incremental_value": "highest; without it there is no app",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://docs.sleeper.com/",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://support.sleeper.com/en/articles/5486620-general-terms-of-use",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://github.com/shmauk/tlgffl/issues/2",
+     "read": "third party, read directly"
+    },
+    {
+     "url": "https://github.com/gtonic/nfl_mcp/pull/271",
+     "read": "third party, read directly"
+    }
+   ]
+  },
+  {
+   "id": "fantasycalc",
+   "name": "FantasyCalc current values",
+   "rank": 2,
+   "decision": "Trades: dynasty price and season price of the same player",
+   "fresh_when": "weekly is enough; daily near the NFL Draft",
+   "allowed_here": "yes, if the link is shown",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "core source; use redraftValue and tep, fix the credit",
+   "useful_fields": "value, overallRank, positionRank, trend30Day, starter, redraftValue; settings isDynasty, numQbs, numTeams, ppr, tep",
+   "coverage": "players and picks (not counted here), built from real trades",
+   "access": "GET /values/current, no key, readable from the phone app (in use today)",
+   "refresh": "ask at most every 3 hours",
+   "licence_and_limits": "free under 1,000 monthly users with a visible link that is in the first HTML without JavaScript; only this one address may be called by programs; not for a substitute calculator",
+   "quality_problems": "no history, only trend30Day; the app names FantasyCalc without a link; js/api/fantasycalc.js still says there is no TE premium setting",
+   "upkeep": "low",
+   "incremental_value": "high: price and season price in one call",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://fantasycalc.com/terms-of-usage",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://fantasycalc.com/api-docs",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "playerprofiler",
+   "name": "PlayerProfiler, files of the owner’s own membership",
+   "rank": 3,
+   "decision": "Owner’s reference list: line-ups, dynasty, redraft; second opinion in trades",
+   "fresh_when": "Thursday and Sunday 90 minutes before kickoff; dynasty weekly",
+   "allowed_here": "by hand yes; by program not clearly",
+   "works_with_pc_off": "by hand on the phone yes; automatic no",
+   "cost_usd": "page: $40 a season, another official page: $135 a year",
+   "verdict": "keep as the reference list, no extra weight before the dated test",
+   "useful_fields": "weekly half-PPR lists QB, Flex, DST, K with projected points; dynasty Superflex TE premium with Lifetime Value; season and rookie lists",
+   "coverage": "dated files only in the owner’s private repository",
+   "access": "download button on the ranking pages; no public API found",
+   "refresh": "site claims daily updates; the PC job loads weekly files Wednesday to Sunday, Sunday 7:15, 8:15 and 9:15 Pacific",
+   "licence_and_limits": "read the provider's terms of use; notes for the owner are private",
+   "quality_problems": "quality of its own lists could not be tested; the file for a week is worthless a week later; names must be matched",
+   "upkeep": "medium: page changes break the job",
+   "incremental_value": "unknown until tested; as an average list it would be close to the free consensus",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://www.playerprofiler.com/terms-of-use/",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://www.playerprofiler.com/fantasy-football-rankings/",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://www.playerprofiler.com/membership-account/membership-levels/",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://www.playerprofiler.com/terms-glossary/",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "sleeper-autosubs",
+   "name": "Sleeper AutoSubs and push messages",
+   "rank": 4,
+   "decision": "No absent player in the line-up, even if app, phone and PC are off",
+   "fresh_when": "set on Saturday, works until kickoff",
+   "allowed_here": "yes, a feature of the platform",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "use as the second line of defence",
+   "useful_fields": "a substitute per starter who moves in if the starter is inactive",
+   "coverage": "leagues whose commissioner turned it on; number per week set by the league",
+   "access": "by hand in the Sleeper mobile app",
+   "refresh": "works by itself on game day",
+   "licence_and_limits": "no data leaves Sleeper",
+   "quality_problems": "phone only; each substitute once; both games must not have started; an option can require a substitute who does not play earlier. Whether a message is sent was not found",
+   "upkeep": "none",
+   "incremental_value": "high for its price",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://support.sleeper.com/en/articles/9731991-how-does-player-autosubs-work",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://support.sleeper.com/en/articles/1876026-how-do-notifications-work-on-sleeper",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "statsguy",
+   "name": "Stats Guy Fantasy API",
+   "rank": 5,
+   "decision": "Trades and picks: prices from real trades with a date",
+   "fresh_when": "weekly",
+   "allowed_here": "yes, for own apps and analyses; wholesale copies no",
+   "works_with_pc_off": "probably (phone access not checked)",
+   "cost_usd": "0",
+   "verdict": "most interesting new source; one-minute check first",
+   "useful_fields": "dynasty and season values for one and two quarterbacks, picks, TE premium and passing-touchdown settings, value on a given date, batch evaluation of trades",
+   "coverage": "claims 12.6 million trades; history since August 2022 (start page) or since 2025-09-01 (documentation): the two pages disagree",
+   "access": "https, no key, 60 calls a minute",
+   "refresh": "daily (claim)",
+   "licence_and_limits": "terms allow own applications and analyses, commercial too; no wholesale republishing, no competing data service; may end at any time; storage not addressed",
+   "quality_problems": "operator not named; its accuracy comparison grades itself; no half-PPR setting",
+   "upkeep": "low",
+   "incremental_value": "high if the history is real: the only free dated price history found",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://statsguyfantasy.com/developers/docs",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://statsguyfantasy.com/terms",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://statsguyfantasy.com/methodology/how-values-work",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "dynasty-dealer",
+   "name": "Dynasty Dealer values",
+   "rank": 6,
+   "decision": "Trades: second price from real Sleeper trades in the owner’s format",
+   "fresh_when": "weekly",
+   "allowed_here": "yes with the visible link; its terms page could not be read",
+   "works_with_pc_off": "yes (a project reports that browsers may read it)",
+   "cost_usd": "0",
+   "verdict": "good second price; no history offered",
+   "useful_fields": "value 0 to 10,000 per Sleeper id for Superflex with 0.5 TE premium, picks 2027 to 2029, season format",
+   "coverage": "964 players on 2026-12-22",
+   "access": "https, no key",
+   "refresh": "every 12 hours (another page: daily)",
+   "licence_and_limits": "free with the link \"Values by Dynasty Dealer\"; no limit on users stated",
+   "quality_problems": "readers’ votes move a value by up to 10%; run by one person; young",
+   "upkeep": "low",
+   "incremental_value": "medium: agrees with experts (0.92 rank correlation) and leads them slightly",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://github.com/ebrown-32/LeaguePulse/issues/169",
+     "read": "read directly"
+    },
+    {
+     "url": "https://github.com/elliotpollaro/dynasty-dealer-plugin",
+     "read": "read directly"
+    },
+    {
+     "url": "https://github.com/abealberts/715-dynasty-data",
+     "read": "third party, measured by the lab"
+    }
+   ]
+  },
+  {
+   "id": "nflverse",
+   "name": "nflverse data files",
+   "rank": 7,
+   "decision": "After-game review, models, NFL draft position of rookies, dated depth charts",
+   "fresh_when": "day after the games",
+   "allowed_here": "yes",
+   "works_with_pc_off": "only through a scheduled job; phones cannot load the files (no CORS header)",
+   "cost_usd": "0",
+   "verdict": "core source for research and review",
+   "useful_fields": "player weeks, snaps, injuries, depth charts, participation, Next Gen Stats, combine, draft picks, contracts, schedules with spread and total",
+   "coverage": "statistics 1999 to 2026 week 15; snaps 2013 on; injuries 2009 on without times in 2025 and 2026; dated depth charts since 2025-08-03; combine 40-yard times fall from 99% (2015) to 63% (2026)",
+   "access": "GitHub release files",
+   "refresh": "daily; injuries once a day; participation after the season",
+   "licence_and_limits": "CC BY 4.0; FTN charting CC BY-SA 4.0",
+   "quality_problems": "no Sunday-morning update; injuries of 2013 and 2023 end early; depth charts come from ESPN since 2025",
+   "upkeep": "low",
+   "incremental_value": "high for everything that is checked afterwards, none for Sunday",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://github.com/nflverse/nflverse-data/releases",
+     "read": "read directly"
+    },
+    {
+     "url": "results/coverage.json",
+     "read": "measured by the lab"
+    }
+   ]
+  },
+  {
+   "id": "own-history",
+   "name": "The owner’s private data repository",
+   "rank": 8,
+   "decision": "What was known when a decision was made; test of PlayerProfiler",
+   "fresh_when": "every change",
+   "allowed_here": "yes, private",
+   "works_with_pc_off": "readable yes; grows only with the PC on",
+   "cost_usd": "0",
+   "verdict": "already an archive; never squash it",
+   "useful_fields": "every ranking file with date, checksum and manifest",
+   "coverage": "since 2026-12-18",
+   "access": "git; phone: GitHub commit list with a date",
+   "refresh": "at every download",
+   "licence_and_limits": "contains licensed files: keep private",
+   "quality_problems": "force push, squash or a new repository would destroy the dates",
+   "upkeep": "none",
+   "incremental_value": "high: cannot be rebuilt later",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "tools/rankings-fetch/README.md",
+     "read": "read directly"
+    }
+   ]
+  },
+  {
+   "id": "ffc-adp",
+   "name": "Fantasy Football Calculator ADP",
+   "rank": 9,
+   "decision": "Redraft drafts: price of a player in mock drafts",
+   "fresh_when": "weekly in August",
+   "allowed_here": "yes with credit",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "first choice for draft position",
+   "useful_fields": "average draft position by format, team count and year",
+   "coverage": "history back to 2007 (claim)",
+   "access": "https, no key",
+   "refresh": "not checked",
+   "licence_and_limits": "free with a credit link",
+   "quality_problems": "mock drafts, not real leagues",
+   "upkeep": "low",
+   "incremental_value": "high in August, none later",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://help.fantasyfootballcalculator.com/article/42-adp-rest-api",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "fantasypros-api",
+   "name": "FantasyPros official API and assistant connection",
+   "rank": 10,
+   "decision": "The clean way to the expert consensus: weekly, season, injuries, ADP",
+   "fresh_when": "Thursday, Sunday",
+   "allowed_here": "free key: personal, non-commercial, not for production",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0, or $8.99 a month (paid yearly) for a personal app",
+   "verdict": "owner decision only if the free list must be inside the app",
+   "useful_fields": "consensus ranks, projections, injuries, ADP, news",
+   "coverage": "current season; free key said to return 10 rows per list (third parties)",
+   "access": "key on request",
+   "refresh": "not found",
+   "licence_and_limits": "no competing product; credit when results are published; data redistribution needs a contract",
+   "quality_problems": "over the $5 ceiling; storage rules not found",
+   "upkeep": "low",
+   "incremental_value": "small: weekly ranks were worth 0.00 wins",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://support.fantasypros.com/hc/en-us/articles/49749297704475-How-do-I-request-access-to-the-FantasyPros-API",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://www.fantasypros.com/premium/plans/",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://www.fantasypros.com/mcp/",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "dynastyprocess",
+   "name": "DynastyProcess files (expert lists, values, player ids)",
+   "rank": 11,
+   "decision": "Research; player ids; stand-in for a missing dynasty list",
+   "fresh_when": "Friday",
+   "allowed_here": "ids and own tables yes; the expert ranks inside are FantasyPros property",
+   "works_with_pc_off": "yes (raw.githubusercontent.com can be read by a phone app)",
+   "cost_usd": "0",
+   "verdict": "research and ids yes, no published feature on the ranks",
+   "useful_fields": "consensus rank per page, value per rank, ids across sites",
+   "coverage": "378 weekly snapshots 2019-12-27 to 2026-12-18; 17 of 122 regular weeks without a weekly list",
+   "access": "GitHub",
+   "refresh": "dynasty on Fridays; weekly file twice a day September to December",
+   "licence_and_limits": "GPL-3.0 for the repository; its job is called \"Scrape FantasyPros\"; no word about permission in the README",
+   "quality_problems": "value is a formula of the rank, not a price; method changed in May 2021; weekly job ends on December 31",
+   "upkeep": "low",
+   "incremental_value": "high for research",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://github.com/dynastyprocess/data",
+     "read": "read directly"
+    },
+    {
+     "url": "https://www.fantasypros.com/about/legal/",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "results/free_list_timing.json",
+     "read": "measured by the lab"
+    }
+   ]
+  },
+  {
+   "id": "sleeper-undocumented",
+   "name": "Sleeper addresses without documentation",
+   "rank": 12,
+   "decision": "Small status check of own players; projections and ADP",
+   "fresh_when": "Sunday",
+   "allowed_here": "unclear",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "optional extra that may fail quietly",
+   "useful_fields": "players/nfl/{id}, news, projections, stats, schedule, depth chart, ADP by format",
+   "coverage": "current",
+   "access": "https, no key",
+   "refresh": "not documented",
+   "licence_and_limits": "nothing promised; the general terms apply",
+   "quality_problems": "can change or vanish without notice",
+   "upkeep": "medium",
+   "incremental_value": "medium on Sundays if the answers are small (not measured)",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://github.com/marc-mccarthy/sleeper-mcp-server",
+     "read": "third party, read directly"
+    },
+    {
+     "url": "https://py.sportsdataverse.org/docs/0.2.0/nfl/reference/sleeper",
+     "read": "third party, search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "espn-undocumented",
+   "name": "ESPN addresses without documentation",
+   "rank": 13,
+   "decision": "Official inactive list per game",
+   "fresh_when": "Sunday 90 minutes before kickoff",
+   "allowed_here": "no permission found",
+   "works_with_pc_off": "unknown",
+   "cost_usd": "0",
+   "verdict": "not in the app",
+   "useful_fields": "game roster with didNotPlay, injuries, depth charts",
+   "coverage": "one developer found all 30 teams of week 5 complete, after the games",
+   "access": "https, no key",
+   "refresh": "arrival time before kickoff unknown",
+   "licence_and_limits": "no official API offered (third parties say); third parties quote the Disney terms as forbidding automated access; the terms themselves could not be read",
+   "quality_problems": "answers 404 until the roster is set; needs player matching",
+   "upkeep": "high",
+   "incremental_value": "small if Sleeper passes the one-Sunday check",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://github.com/gtonic/nfl_mcp/pull/271",
+     "read": "third party, read directly"
+    }
+   ]
+  },
+  {
+   "id": "fp-weekly-free",
+   "name": "Free weekly expert list (part of DynastyProcess)",
+   "rank": 14,
+   "decision": "Line-ups, as a substitute for PlayerProfiler",
+   "fresh_when": "Thursday yes, Sunday no",
+   "allowed_here": "personal research copy: low risk; publishing: no",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "research only",
+   "useful_fields": "weekly rank per player and position, full PPR",
+   "coverage": "2020 on; September to December only",
+   "access": "GitHub raw file",
+   "refresh": "2026: only 2 of 15 Sundays had a new copy between 6:00 and 12:54 New York; since 2021 not one came after 11:30, when the inactive players are known",
+   "licence_and_limits": "FantasyPros terms: one copy for personal use, no republishing",
+   "quality_problems": "full PPR; no January games; late since 2026",
+   "upkeep": "low",
+   "incremental_value": "small",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "results/free_list_timing.json",
+     "read": "measured by the lab"
+    },
+    {
+     "url": "https://www.fantasypros.com/about/legal/",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "games-file",
+   "name": "NFL schedule, spreads and totals (nfldata games.csv)",
+   "rank": 15,
+   "decision": "Byes, kickoff times, expected scoring",
+   "fresh_when": "Thursday",
+   "allowed_here": "yes (nflverse; licence of this file not checked)",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "keep",
+   "useful_fields": "kickoff, spread, total, roof, wind, temperature, result",
+   "coverage": "1999 to 2026; 2026 lines for weeks 16 and 17 filled, 18 empty; temperature 20 to 74% filled",
+   "access": "GitHub raw file, 2.2 MB",
+   "refresh": "daily",
+   "licence_and_limits": "see nflverse",
+   "quality_problems": "no line history",
+   "upkeep": "low",
+   "incremental_value": "medium: kickoff times are needed for every alert",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://github.com/nflverse/nfldata",
+     "read": "measured by the lab"
+    },
+    {
+     "url": "results/coverage.json",
+     "read": "measured by the lab"
+    }
+   ]
+  },
+  {
+   "id": "dealer-activity",
+   "name": "Dynasty Dealer trade counts",
+   "rank": 16,
+   "decision": "When do leagues trade",
+   "fresh_when": "weekly",
+   "allowed_here": "yes, non-commercial with credit",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "nice to have",
+   "useful_fields": "trades per player and pick and week, no prices",
+   "coverage": "2,376,217 trades in 41 weeks since 2026-03-02",
+   "access": "GitHub",
+   "refresh": "every Friday",
+   "licence_and_limits": "CC BY-NC 4.0",
+   "quality_problems": "coverage grows, so compare shares, not counts",
+   "upkeep": "none",
+   "incremental_value": "small: most trades in the NFL Draft week (122,508) and mid-November (119,021), fewest end of June (20,472)",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://github.com/elliotpollaro/dynasty-trade-activity",
+     "read": "read directly"
+    }
+   ]
+  },
+  {
+   "id": "mfl-public",
+   "name": "data-mfl_public (real leagues 2019 to 2021)",
+   "rank": 17,
+   "decision": "Research on trades, picks and bids",
+   "fresh_when": "research",
+   "allowed_here": "yes",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "done: the lab’s market study rests on it",
+   "useful_fields": "trades, bids, line-ups, standings, drafts",
+   "coverage": "1,838 league seasons up to May 2021",
+   "access": "GitHub",
+   "refresh": "none; last change 2021-07-31",
+   "licence_and_limits": "CC0 1.0",
+   "quality_problems": "old, full PPR, no newer edition",
+   "upkeep": "none",
+   "incremental_value": "high for research, useless as a feed",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://github.com/dynastyprocess/data-mfl_public",
+     "read": "read directly"
+    }
+   ]
+  },
+  {
+   "id": "underdog",
+   "name": "Underdog best-ball draft files",
+   "rank": 18,
+   "decision": "Research on drafts: every pick with the draft position of that moment",
+   "fresh_when": "research",
+   "allowed_here": "aggregates; no licence text found",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "research only",
+   "useful_fields": "pick by pick with ADP",
+   "coverage": "2020 to 2022 on GitHub; Underdog itself offers 2023 and 2025 to 2026; 2024 not found",
+   "access": "download",
+   "refresh": "once a season",
+   "licence_and_limits": "\"for research and transparency\" (publisher’s words), no licence",
+   "quality_problems": "large files, best-ball rosters only",
+   "upkeep": "none",
+   "incremental_value": "medium for draft research",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://github.com/fantasydatapros/best-ball-data-bowl",
+     "read": "read directly"
+    },
+    {
+     "url": "https://underdognetwork.com/football/best-ball-research/best-ball-mania-iv-downloadable-pick-by-pick-data",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "mfl-api",
+   "name": "MyFantasyLeague API",
+   "rank": 19,
+   "decision": "Real drafts and ADP of other leagues",
+   "fresh_when": "research",
+   "allowed_here": "yes, official developer API; detailed terms not read",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "later, if the market study is to be renewed",
+   "useful_fields": "ADP, league exports of public leagues",
+   "coverage": "not checked",
+   "access": "https",
+   "refresh": "not checked",
+   "licence_and_limits": "not read",
+   "quality_problems": "league by league, slow",
+   "upkeep": "medium",
+   "incremental_value": "medium: the only open way to newer real trades besides the price sites",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://api.myfantasyleague.com/2020/api_info",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "ktc",
+   "name": "KeepTradeCut",
+   "rank": 20,
+   "decision": "Crowd opinion on dynasty value",
+   "fresh_when": "none",
+   "allowed_here": "no program access",
+   "works_with_pc_off": "by hand",
+   "cost_usd": "0",
+   "verdict": "not used",
+   "useful_fields": "crowd value and history on the site",
+   "coverage": "not counted",
+   "access": "website only",
+   "refresh": "not checked",
+   "licence_and_limits": "scraping forbidden, single values may be quoted",
+   "quality_problems": "crowd votes, not trades; copied histories on GitHub must not be used",
+   "upkeep": "none",
+   "incremental_value": "small next to real-trade prices",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://keeptradecut.com/frequently-asked-questions",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://keeptradecut.com/terms-and-conditions",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "odds-api",
+   "name": "The Odds API",
+   "rank": 21,
+   "decision": "Live betting lines",
+   "fresh_when": "Thursday",
+   "allowed_here": "yes, own key",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0 for 500 credits a month; from $30",
+   "verdict": "not needed",
+   "useful_fields": "spread, total, player props",
+   "coverage": "current; history only in paid plans",
+   "access": "key",
+   "refresh": "minutes",
+   "licence_and_limits": "terms not read",
+   "quality_problems": "weekly projections add nothing over the experts",
+   "upkeep": "low",
+   "incremental_value": "close to none for this project",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://the-odds-api.com/",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "name": "US National Weather Service, Open-Meteo",
+   "rank": 22,
+   "decision": "Wind on game day",
+   "fresh_when": "Sunday",
+   "allowed_here": "yes",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "not needed now",
+   "useful_fields": "wind, rain, temperature",
+   "coverage": "US, worldwide",
+   "access": "https, no key",
+   "refresh": "hourly",
+   "licence_and_limits": "Open-Meteo: non-commercial, under 10,000 calls a day, CC BY 4.0",
+   "quality_problems": "the lab found no gain from own weekly models",
+   "upkeep": "low",
+   "incremental_value": "close to none",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://open-meteo.com/en/terms",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "https://www.weather.gov/documentation/services-web-api",
+     "read": "official page, seen only as a search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "college",
+   "name": "College data (CollegeFootballData, sportsdataverse) and combine",
+   "rank": 23,
+   "decision": "Rookies",
+   "fresh_when": "April",
+   "allowed_here": "yes",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0 for 1,000 calls a month",
+   "verdict": "not needed",
+   "useful_fields": "college production, tests",
+   "coverage": "college targets unreliable 2021 to 2024; combine data thinning out",
+   "access": "key or files",
+   "refresh": "yearly",
+   "licence_and_limits": "sportsdataverse CC BY 4.0",
+   "quality_problems": "adds nothing measurable once the NFL draft position is known (-0.003 [-0.017, 0.012])",
+   "upkeep": "medium",
+   "incremental_value": "none shown",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://collegefootballdata.com/api-tiers",
+     "read": "official page, seen only as a search excerpt"
+    },
+    {
+     "url": "results/coverage.json",
+     "read": "measured by the lab"
+    }
+   ]
+  },
+  {
+   "id": "ffverse",
+   "name": "ffverse packages (ffscrapr, ffopportunity, ffsimulator)",
+   "rank": 24,
+   "decision": "Expected points for explanations",
+   "fresh_when": "research",
+   "allowed_here": "yes",
+   "works_with_pc_off": "yes",
+   "cost_usd": "0",
+   "verdict": "optional",
+   "useful_fields": "expected fantasy points per player and week",
+   "coverage": "2006 on",
+   "access": "GitHub",
+   "refresh": "weekly",
+   "licence_and_limits": "ffopportunity GPL-3.0, ffscrapr MIT",
+   "quality_problems": "average of recent expected points loses about 2 points a week against a fresh list",
+   "upkeep": "low",
+   "incremental_value": "small: explains, does not predict better",
+   "checked": "2026-12-23",
+   "refs": [
+    {
+     "url": "https://github.com/ffverse/ffopportunity",
+     "read": "read directly"
+    }
+   ]
+  }
+ ]
+}

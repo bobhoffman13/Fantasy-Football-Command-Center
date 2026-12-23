@@ -1,0 +1,1067 @@
+{
+ "_meta": {
+  "label": "A: REAL winning bids 2020, REAL points. B: REAL players and points, SYNTHETIC leagues and prices",
+  "units": "points above a free replacement over the rest of the season, one roster spot a week, drops free",
+  "note": "one season in A: its intervals cover leagues, not seasons"
+ },
+ "calibration": {
+  "deep": {
+   "pooled": 0.8222,
+   "bySeason": {
+    "2020": 1.1807,
+    "2021": 0.8022,
+    "2022": 0.4714,
+    "2023": 0.5945,
+    "2024": 1.0722,
+    "2025": 1.0246,
+    "2026": 0.6574
+   },
+   "out": {
+    "2020": 0.7634,
+    "2021": 0.8255,
+    "2022": 0.8855,
+    "2023": 0.8616,
+    "2024": 0.7828,
+    "2025": 0.7889,
+    "2026": 0.8489
+   }
+  },
+  "shallow": {
+   "pooled": 0.9292,
+   "bySeason": {
+    "2020": 0.7559,
+    "2021": 0.7053,
+    "2022": 0.8959,
+    "2023": 1.0782,
+    "2024": 1.3161,
+    "2025": 1.0719,
+    "2026": 0.6689
+   },
+   "out": {
+    "2020": 0.958,
+    "2021": 0.9664,
+    "2022": 0.9347,
+    "2023": 0.9041,
+    "2024": 0.8636,
+    "2025": 0.9053,
+    "2026": 0.9718
+   }
+  }
+ },
+ "worthOfMoney": {
+  "deep": [
+   [
+    5,
+    37.5,
+    52.3,
+    62.6,
+    70.5,
+    76.9,
+    82.3,
+    87,
+    91,
+    94.6,
+    97.8
+   ],
+   [
+    5,
+    37.5,
+    52.3,
+    62.6,
+    70.5,
+    76.9,
+    82.3,
+    87,
+    91,
+    94.6,
+    97.8
+   ],
+   [
+    4.5,
+    32.3,
+    44.7,
+    53.2,
+    59.7,
+    65,
+    69.3,
+    73.1,
+    76.3,
+    79.1,
+    81.7
+   ],
+   [
+    3.9,
+    27.6,
+    37.9,
+    44.9,
+    50.2,
+    54.5,
+    58,
+    61,
+    63.5,
+    65.8,
+    67.7
+   ],
+   [
+    3.5,
+    26.3,
+    36.1,
+    42.7,
+    47.7,
+    51.6,
+    54.9,
+    57.6,
+    60,
+    62,
+    63.8
+   ],
+   [
+    3,
+    19.8,
+    27.1,
+    31.8,
+    35.4,
+    38.2,
+    40.5,
+    42.4,
+    44,
+    45.5,
+    46.7
+   ],
+   [
+    2.6,
+    18,
+    24.4,
+    28.6,
+    31.7,
+    34.1,
+    36,
+    37.6,
+    38.9,
+    40,
+    41
+   ],
+   [
+    2.1,
+    16.5,
+    22.4,
+    26.2,
+    29,
+    31.1,
+    32.8,
+    34.1,
+    35.3,
+    36.3,
+    37.1
+   ],
+   [
+    1.6,
+    12.9,
+    17.4,
+    20.2,
+    22.2,
+    23.7,
+    24.9,
+    25.8,
+    26.6,
+    27.2,
+    27.8
+   ],
+   [
+    1.2,
+    8.6,
+    11.3,
+    13,
+    14.1,
+    14.9,
+    15.5,
+    15.9,
+    16.3,
+    16.7,
+    16.9
+   ],
+   [
+    0.9,
+    6.4,
+    8.2,
+    9.3,
+    10,
+    10.5,
+    10.9,
+    11.1,
+    11.4,
+    11.5,
+    11.7
+   ],
+   [
+    0.5,
+    3.6,
+    4.6,
+    5.1,
+    5.4,
+    5.6,
+    5.8,
+    5.9,
+    6,
+    6,
+    6.1
+   ],
+   [
+    0.3,
+    2,
+    2.5,
+    2.7,
+    2.8,
+    2.9,
+    2.9,
+    2.9,
+    3,
+    3,
+    3
+   ]
+  ],
+  "shallow": [
+   [
+    1.3,
+    22.6,
+    33.9,
+    42.3,
+    49.2,
+    55,
+    60,
+    64.5,
+    68.6,
+    72.3,
+    75.7
+   ],
+   [
+    1.3,
+    22.6,
+    33.9,
+    42.3,
+    49.2,
+    55,
+    60,
+    64.5,
+    68.6,
+    72.3,
+    75.7
+   ],
+   [
+    1.3,
+    21.6,
+    32.3,
+    40.3,
+    46.8,
+    52.3,
+    57.1,
+    61.3,
+    65.1,
+    68.6,
+    71.8
+   ],
+   [
+    1.2,
+    20,
+    30,
+    37.4,
+    43.3,
+    48.3,
+    52.7,
+    56.6,
+    60,
+    63.2,
+    66.1
+   ],
+   [
+    1.1,
+    18.3,
+    27.4,
+    34.1,
+    39.4,
+    44,
+    47.9,
+    51.3,
+    54.4,
+    57.2,
+    59.8
+   ],
+   [
+    1,
+    16.7,
+    24.9,
+    30.9,
+    35.7,
+    39.7,
+    43.2,
+    46.3,
+    49,
+    51.4,
+    53.7
+   ],
+   [
+    0.8,
+    14.6,
+    21.8,
+    27.1,
+    31.2,
+    34.7,
+    37.7,
+    40.3,
+    42.6,
+    44.7,
+    46.6
+   ],
+   [
+    0.7,
+    13,
+    19.3,
+    23.9,
+    27.6,
+    30.6,
+    33.1,
+    35.4,
+    37.4,
+    39.1,
+    40.7
+   ],
+   [
+    0.6,
+    11.2,
+    16.6,
+    20.5,
+    23.6,
+    26.1,
+    28.2,
+    30.1,
+    31.7,
+    33.1,
+    34.4
+   ],
+   [
+    0.5,
+    9.2,
+    13.7,
+    16.9,
+    19.3,
+    21.3,
+    23,
+    24.4,
+    25.7,
+    26.8,
+    27.8
+   ],
+   [
+    0.3,
+    7.2,
+    10.6,
+    13,
+    14.9,
+    16.3,
+    17.6,
+    18.6,
+    19.5,
+    20.3,
+    20.9
+   ],
+   [
+    0.2,
+    5.1,
+    7.6,
+    9.2,
+    10.5,
+    11.5,
+    12.2,
+    12.9,
+    13.4,
+    13.9,
+    14.3
+   ],
+   [
+    0.1,
+    2.8,
+    4.4,
+    5.3,
+    5.9,
+    6.3,
+    6.6,
+    6.8,
+    7,
+    7.1,
+    7.3
+   ]
+  ]
+ },
+ "real2020": {
+  "deep dynasty leagues (24 or more roster spots)": {
+   "withLastWeeksRanks": {
+    "nothing but 1% bids": {
+     "mean": 48.8238,
+     "lo": 42.3852,
+     "hi": 55.578,
+     "n": 277
+    },
+    "even: money left / weeks left": {
+     "mean": 91.4996,
+     "lo": 84.2354,
+     "hi": 99.3906,
+     "n": 277
+    },
+    "RULE: a third of what is left, every week": {
+     "mean": 100.0762,
+     "lo": 92.2523,
+     "hi": 107.7365,
+     "n": 277
+    },
+    "half of what is left, every week": {
+     "mean": 95.0755,
+     "lo": 87.5769,
+     "hi": 102.839,
+     "n": 277
+    },
+    "save for later: 1% to week 8, then even": {
+     "mean": 57.1213,
+     "lo": 50.6448,
+     "hi": 63.6852,
+     "n": 277
+    },
+    "adviser (exact plan)": {
+     "mean": 88.8668,
+     "lo": 81.0917,
+     "hi": 96.9556,
+     "n": 277
+    }
+   },
+   "leagues": 277,
+   "averageRealManager": {
+    "mean": 30.4463,
+    "lo": 29.0511,
+    "hi": 31.7934,
+    "n": 277
+   },
+   "policies": {
+    "nothing but 1% bids": {
+     "points": {
+      "mean": 51.4531,
+      "lo": 45.0769,
+      "hi": 57.8422,
+      "n": 277
+     },
+     "players": 5.6282,
+     "spent": 5.6282
+    },
+    "the usual price of his rank": {
+     "points": {
+      "mean": 87.3397,
+      "lo": 79.8047,
+      "hi": 94.9755,
+      "n": 277
+     },
+     "players": 8.1011,
+     "spent": 49.2816
+    },
+    "twice the usual price": {
+     "points": {
+      "mean": 108.2812,
+      "lo": 100.3531,
+      "hi": 116.0318,
+      "n": 277
+     },
+     "players": 8.1805,
+     "spent": 95.4729
+    },
+    "even: money left / weeks left": {
+     "points": {
+      "mean": 92.5585,
+      "lo": 84.652,
+      "hi": 100.517,
+      "n": 277
+     },
+     "players": 8.4693,
+     "spent": 95.1119
+    },
+    "early: a third of the budget in each of the first three weeks, then 1%": {
+     "points": {
+      "mean": 108.6809,
+      "lo": 101.4884,
+      "hi": 115.7531,
+      "n": 277
+     },
+     "players": 6.3105,
+     "spent": 90.4043
+    },
+    "a quarter of what is left, every week": {
+     "points": {
+      "mean": 117.569,
+      "lo": 109.7942,
+      "hi": 125.3552,
+      "n": 277
+     },
+     "players": 8.5415,
+     "spent": 85.574
+    },
+    "half of what is left, every week": {
+     "points": {
+      "mean": 119.3726,
+      "lo": 111.5054,
+      "hi": 127.0256,
+      "n": 277
+     },
+     "players": 7.6426,
+     "spent": 98.1949
+    },
+    "three quarters of what is left, every week": {
+     "points": {
+      "mean": 110.9415,
+      "lo": 104.3863,
+      "hi": 117.8065,
+      "n": 277
+     },
+     "players": 6.1444,
+     "spent": 99.7401
+    },
+    "RULE: a third of what is left, every week": {
+     "points": {
+      "mean": 118.5051,
+      "lo": 110.9484,
+      "hi": 126.6116,
+      "n": 277
+     },
+     "players": 8.4368,
+     "spent": 92.4079
+    },
+    "the rule, but only 1% if he is worth less than 10 points": {
+     "points": {
+      "mean": 110.9773,
+      "lo": 102.8191,
+      "hi": 118.7094,
+      "n": 277
+     },
+     "players": 7.2635,
+     "spent": 71.7617
+    },
+    "half of what is left, only the best one": {
+     "points": {
+      "mean": 103.3646,
+      "lo": 96.5653,
+      "hi": 110.4888,
+      "n": 277
+     },
+     "players": 5.5812,
+     "spent": 97.2094
+    },
+    "half of what is left, order turned round": {
+     "points": {
+      "mean": 61.7758,
+      "lo": 55.1419,
+      "hi": 68.2285,
+      "n": 277
+     },
+     "players": 7.5848,
+     "spent": 99.0614
+    },
+    "save for later: 1% to week 8, then even": {
+     "points": {
+      "mean": 59.4964,
+      "lo": 53.0617,
+      "hi": 65.822,
+      "n": 277
+     },
+     "players": 7.0686,
+     "spent": 94.3321
+    },
+    "adviser (exact plan)": {
+     "points": {
+      "mean": 118.309,
+      "lo": 110.4957,
+      "hi": 126.396,
+      "n": 277
+     },
+     "players": 8.8303,
+     "spent": 97.5054
+    },
+    "adviser without backup claims": {
+     "points": {
+      "mean": 100.8953,
+      "lo": 93.556,
+      "hi": 108.0805,
+      "n": 277
+     },
+     "players": 6.296,
+     "spent": 96.1805
+    }
+   }
+  },
+  "leagues with smaller rosters": {
+   "withLastWeeksRanks": {
+    "nothing but 1% bids": {
+     "mean": 15.0917,
+     "lo": 7.5417,
+     "hi": 23.2194,
+     "n": 36
+    },
+    "even: money left / weeks left": {
+     "mean": 61.5528,
+     "lo": 47.7472,
+     "hi": 76.3694,
+     "n": 36
+    },
+    "RULE: a third of what is left, every week": {
+     "mean": 51.3778,
+     "lo": 37.2167,
+     "hi": 66.5194,
+     "n": 36
+    },
+    "half of what is left, every week": {
+     "mean": 46.1417,
+     "lo": 33.5028,
+     "hi": 60,
+     "n": 36
+    },
+    "save for later: 1% to week 8, then even": {
+     "mean": 29.65,
+     "lo": 17.8833,
+     "hi": 41.9,
+     "n": 36
+    },
+    "adviser (exact plan)": {
+     "mean": 63.9611,
+     "lo": 48.5667,
+     "hi": 80.3417,
+     "n": 36
+    }
+   },
+   "leagues": 36,
+   "averageRealManager": {
+    "mean": 22.2238,
+    "lo": 19.0532,
+    "hi": 25.353,
+    "n": 36
+   },
+   "policies": {
+    "nothing but 1% bids": {
+     "points": {
+      "mean": 10.4972,
+      "lo": 3.1444,
+      "hi": 18.9972,
+      "n": 36
+     },
+     "players": 3.4444,
+     "spent": 3.4444
+    },
+    "the usual price of his rank": {
+     "points": {
+      "mean": 39.7917,
+      "lo": 29.8,
+      "hi": 50.2389,
+      "n": 36
+     },
+     "players": 5.75,
+     "spent": 88.4444
+    },
+    "twice the usual price": {
+     "points": {
+      "mean": 31.8806,
+      "lo": 23.1361,
+      "hi": 41.2833,
+      "n": 36
+     },
+     "players": 3.75,
+     "spent": 100
+    },
+    "even: money left / weeks left": {
+     "points": {
+      "mean": 56.9,
+      "lo": 43.2806,
+      "hi": 70.7944,
+      "n": 36
+     },
+     "players": 8.0278,
+     "spent": 89.3611
+    },
+    "early: a third of the budget in each of the first three weeks, then 1%": {
+     "points": {
+      "mean": 40.2222,
+      "lo": 30.9583,
+      "hi": 50.1333,
+      "n": 36
+     },
+     "players": 4.8333,
+     "spent": 80.3333
+    },
+    "a quarter of what is left, every week": {
+     "points": {
+      "mean": 59.3111,
+      "lo": 45.4083,
+      "hi": 74.0667,
+      "n": 36
+     },
+     "players": 8.1667,
+     "spent": 86.25
+    },
+    "half of what is left, every week": {
+     "points": {
+      "mean": 59.5361,
+      "lo": 45.8694,
+      "hi": 73.3722,
+      "n": 36
+     },
+     "players": 6.7778,
+     "spent": 98
+    },
+    "three quarters of what is left, every week": {
+     "points": {
+      "mean": 44.0583,
+      "lo": 32.7611,
+      "hi": 55.9417,
+      "n": 36
+     },
+     "players": 4.9444,
+     "spent": 99.7778
+    },
+    "RULE: a third of what is left, every week": {
+     "points": {
+      "mean": 57.4694,
+      "lo": 43.6222,
+      "hi": 72.5583,
+      "n": 36
+     },
+     "players": 7.8889,
+     "spent": 92.4167
+    },
+    "the rule, but only 1% if he is worth less than 10 points": {
+     "points": {
+      "mean": 39.6444,
+      "lo": 26.6056,
+      "hi": 51.8556,
+      "n": 36
+     },
+     "players": 5.0556,
+     "spent": 45.0833
+    },
+    "half of what is left, only the best one": {
+     "points": {
+      "mean": 51.4417,
+      "lo": 39.0056,
+      "hi": 64.4139,
+      "n": 36
+     },
+     "players": 5.1667,
+     "spent": 96.8333
+    },
+    "half of what is left, order turned round": {
+     "points": {
+      "mean": 27.8111,
+      "lo": 14.7444,
+      "hi": 42.475,
+      "n": 36
+     },
+     "players": 6.8889,
+     "spent": 98.8889
+    },
+    "save for later: 1% to week 8, then even": {
+     "points": {
+      "mean": 21.9167,
+      "lo": 10.6028,
+      "hi": 33.6694,
+      "n": 36
+     },
+     "players": 5.6389,
+     "spent": 85.4722
+    },
+    "adviser (exact plan)": {
+     "points": {
+      "mean": 63.5194,
+      "lo": 48.2611,
+      "hi": 78.4389,
+      "n": 36
+     },
+     "players": 7.75,
+     "spent": 88.5
+    },
+    "adviser without backup claims": {
+     "points": {
+      "mean": 53.3167,
+      "lo": 40.8556,
+      "hi": 66.0111,
+      "n": 36
+     },
+     "players": 5.5556,
+     "spent": 88.75
+    }
+   }
+  }
+ },
+ "seasons2021to2026": {
+  "nothing but 1% bids": {
+   "points": {
+    "mean": 72.56,
+    "lo": 37.6799,
+    "hi": 107.4401,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 13.1663,
+    "lo": -4.1273,
+    "hi": 30.4598,
+    "seasons": 6,
+    "positiveSeasons": 5
+   },
+   "players": 11.1875,
+   "spent": 11.1875
+  },
+  "the usual price of his rank": {
+   "points": {
+    "mean": 84.0154,
+    "lo": 41.8245,
+    "hi": 126.2063,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 1.7108,
+    "lo": -11.8007,
+    "hi": 15.2224,
+    "seasons": 6,
+    "positiveSeasons": 2
+   },
+   "players": 11.3333,
+   "spent": 100
+  },
+  "twice the usual price": {
+   "points": {
+    "mean": 82.8429,
+    "lo": 46.7831,
+    "hi": 118.9027,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 2.8833,
+    "lo": -2.2997,
+    "hi": 8.0664,
+    "seasons": 6,
+    "positiveSeasons": 5
+   },
+   "players": 11.2542,
+   "spent": 100
+  },
+  "even: money left / weeks left": {
+   "points": {
+    "mean": 81.7525,
+    "lo": 50.1631,
+    "hi": 113.3419,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 3.9738,
+    "lo": -4.4469,
+    "hi": 12.3944,
+    "seasons": 6,
+    "positiveSeasons": 4
+   },
+   "players": 11.475,
+   "spent": 99.325
+  },
+  "early: a third of the budget in each of the first three weeks, then 1%": {
+   "points": {
+    "mean": 84.4396,
+    "lo": 50.1846,
+    "hi": 118.6945,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 1.2867,
+    "lo": -1.8439,
+    "hi": 4.4172,
+    "seasons": 6,
+    "positiveSeasons": 5
+   },
+   "players": 11.3083,
+   "spent": 96.8
+  },
+  "a quarter of what is left, every week": {
+   "points": {
+    "mean": 85.1533,
+    "lo": 53.8594,
+    "hi": 116.4473,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 0.5729,
+    "lo": -2.3705,
+    "hi": 3.5163,
+    "seasons": 6,
+    "positiveSeasons": 3
+   },
+   "players": 11.4708,
+   "spent": 94.9917
+  },
+  "half of what is left, every week": {
+   "points": {
+    "mean": 86.3521,
+    "lo": 53.2862,
+    "hi": 119.418,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": -0.6258,
+    "lo": -3.867,
+    "hi": 2.6153,
+    "seasons": 6,
+    "positiveSeasons": 3
+   },
+   "players": 11.3792,
+   "spent": 99.9958
+  },
+  "three quarters of what is left, every week": {
+   "points": {
+    "mean": 89.2333,
+    "lo": 60.5802,
+    "hi": 117.8864,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": -3.5071,
+    "lo": -13.6216,
+    "hi": 6.6074,
+    "seasons": 6,
+    "positiveSeasons": 3
+   },
+   "players": 11.2958,
+   "spent": 100
+  },
+  "RULE: a third of what is left, every week": {
+   "points": {
+    "mean": 85.7263,
+    "lo": 52.7089,
+    "hi": 118.7436,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "seasons": 6,
+    "positiveSeasons": 0
+   },
+   "players": 11.4542,
+   "spent": 98.7333
+  },
+  "the rule, but only 1% if he is worth less than 10 points": {
+   "points": {
+    "mean": 85.4233,
+    "lo": 52.778,
+    "hi": 118.0687,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 0.3029,
+    "lo": -3.0741,
+    "hi": 3.68,
+    "seasons": 6,
+    "positiveSeasons": 3
+   },
+   "players": 11.4292,
+   "spent": 86.7917
+  },
+  "half of what is left, only the best one": {
+   "points": {
+    "mean": 70.0396,
+    "lo": 38.1016,
+    "hi": 101.9775,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 15.6867,
+    "lo": 4.3845,
+    "hi": 26.9889,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "players": 7.9542,
+   "spent": 99.7125
+  },
+  "half of what is left, order turned round": {
+   "points": {
+    "mean": 65.7525,
+    "lo": 33.8392,
+    "hi": 97.6658,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 19.9738,
+    "lo": 6.1243,
+    "hi": 33.8232,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "players": 11.4,
+   "spent": 99.9958
+  },
+  "save for later: 1% to week 8, then even": {
+   "points": {
+    "mean": 73.4454,
+    "lo": 39.879,
+    "hi": 107.0118,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 12.2808,
+    "lo": -4.2548,
+    "hi": 28.8165,
+    "seasons": 6,
+    "positiveSeasons": 5
+   },
+   "players": 11.2875,
+   "spent": 99.05
+  },
+  "adviser (exact plan)": {
+   "points": {
+    "mean": 86.5588,
+    "lo": 56.8701,
+    "hi": 116.2474,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": -0.8325,
+    "lo": -5.14,
+    "hi": 3.475,
+    "seasons": 6,
+    "positiveSeasons": 2
+   },
+   "players": 11.4875,
+   "spent": 100
+  },
+  "adviser without backup claims": {
+   "points": {
+    "mean": 72.6475,
+    "lo": 43.0403,
+    "hi": 102.2547,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "ruleMinusThis": {
+    "mean": 13.0788,
+    "lo": 1.3476,
+    "hi": 24.8099,
+    "seasons": 6,
+    "positiveSeasons": 6
+   },
+   "players": 8.525,
+   "spent": 99.55
+  }
+ }
+}

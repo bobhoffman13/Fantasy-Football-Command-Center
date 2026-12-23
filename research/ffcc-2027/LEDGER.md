@@ -1,0 +1,136 @@
+# Research ledger
+
+One entry per hypothesis that was actually tested. Newest entries at the bottom of each workstream.
+Fields: hypothesis, method, evidence type, result, limits, confidence, next action. Square brackets are 95% intervals.
+REAL = measured on real history: **tested** = the method had not seen the seasons it is judged on; **described** = what happened in the seasons that were looked at, no test of
+the future. SYNTHETIC = invented leagues. EXECUTED = the app's own code was run. Details and commands: the report of each workstream.
+Rows marked ¹ were corrected after the independent statistics review (`review/1-statistics.md`), which repeated the main results with its own code. By its count the lab ran
+about 950 searches for an edge, so about 48 "significant" results are expected from chance alone. What survives a 5% false-discovery rate is named there.
+
+## 0. Foundation (PI)
+| Hypothesis | Method | Evidence | Result | Confidence | Next |
+|---|---|---|---|---|---|
+| Public point-in-time data is good enough for honest backtests | Cloned DynastyProcess history (2,644 commits), nflverse releases | REAL, described | Yes: weekly dated dynasty values and pick values since Apr 2020, daily expert consensus since Dec 2019, stats to 2026 week 15 | High | Used by B, C, E, G |
+| Our scoring function matches nflverse | Recomputed PPR points for every 2025 player-week | REAL, described | Matches except return touchdowns (0.3% of rows) | High | None |
+| The app's assumed 0.5 receptions per projected TE point is right | Preseason-ranked TEs 2020-2025, half-PPR | REAL, described | 0.49 measured | High | Keep it |
+| Slot-independent greedy with matching is exact for any flex mix | Compared with brute force on 400 random rosters | Proof + test | Exact | High | Offer to the app |
+
+## A. Audit of the app (`a-audit/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| Home tells you when a starter cannot play | The app's code on 436 invented cases; weekly line-ups of 129,610 real team-weeks | EXECUTED, REAL, described | **False. 0 of 436 named.** With weekly projections loaded he is skipped without a word. In 84% of real team-weeks a starter of last week cannot play; leaving the line-up alone costs 19.3 points [19.1, 19.5] | Real leagues of one operator | High, checked in the code by the PI | `combined/repairs.patch` |
+| "Refresh" fetches injury news | Browser and Node with a pretend phone | EXECUTED | **False.** Up to 24 hours old, while the page says "Updated 0s ago" | Chromium only | High, checked by the PI | Same patch |
+| The line-up optimiser and the play-off mathematics are right | Brute force; 1,090 real leagues | REAL, described | True. Clinched and eliminated are exact. The odds are too sure early: 96% shown came true 88% of the time | Odds repaired in the patch | High | Keep |
+| "This year is gone" is good advice | Every real team that met the rule | REAL, described | False for 13.0% (a third of those level with the last seed). "Too far back for the games left" is wrong for 1.2% | | High | Same patch |
+| The trade pages can find trades people make | 27,597 accepted dynasty trades | REAL, described | 81% contain picks, which the pages ignore. The Trade Finder could have shown about 4% | | High | Replace by D |
+| The alerts work | Run history of the public repository | REAL, described | 0 of 361 runs succeeded | | High | Owner: wanted at all? |
+| The three repair sets fit together | Merged, all checks of all audits | EXECUTED | 215 + 38 + 60 + 78 checks pass on a copy of the app | Not tried on an iPhone | High | Desktop review |
+
+## B. Value of a player (`b-valuation/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| The dynasty price is enough to choose for this season | Pairs within 5% in price, August, 6 seasons | REAL, tested | **No.** The redraft favourite scored more in 62% of pairs, +12 points of accuracy [8, 16]; 72% when the gap is 2 points a game or more | 6 seasons | High | Show both rankings |
+| Our own long-term values beat the consensus price | 17 rules and models, 13 dates | REAL, tested | **Failed.** At most 0.01 of rank correlation. The discounted five-year surplus is clearly worse | 4 to 6 independent seasons | High | Do not build |
+| One trade score can work | Proof, counterexample, invented leagues | SYNTHETIC | **Impossible.** Wrong direction for title odds in 24% of sides, 54% when the prices look equal | | High | Four separate values |
+| The engine sees line-up changes | 2,880 random trades between real players | REAL, tested | Right sign 62% [60, 64], price 54%. About 70% of a predicted change arrives | Modest | High | Shrink, show ranges |
+
+## C. Picks and rookies (`c-picks/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| Rookies bought in May beat veterans of the same price | Consensus a year later, 5 classes | REAL, described | 1.51 times [1.27, 1.79] Superflex; 1.24 in the class of 2025; 2027 forecast 1.11 [0.76, 1.61], the review gets 1.16. That the edge is shrinking is only a hint in Superflex ¹ | 5 classes | Medium | Do not assume it in 2027 |
+| College metrics help once the NFL draft position is known | Added to a model with draft position | REAL, tested | **Failed.** -0.003 [-0.017, 0.012]. PlayerProfiler's own scores could not be tested | | Medium | Desktop test with dated exports |
+| Moving up in a rookie draft pays | Consensus values, drafts | REAL, described | Never at consensus value. A player ranked 4 to 6 lasts three more picks 16% of the time | | Medium | Show the price of moving |
+
+## D. Trades (`d-trades/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| A search over thousands of trades finds real gains | Best of 10,000 trades, 7 seasons | REAL points, invented leagues, tested | Promised 11.9 points a week, 6.5 arrived. With opinions weighted at 24% ([13, 34] once players are resampled ¹): 8.0 and 7.0. For choosing inside one position the weight is 15% ¹. It is the lab's model that was weighed, not the owner's ranking | The honest promise is proven, better trades are not (+0.5 [-1.5, 2.1]) | High | Keep the weight |
+| Trades people accept are balanced in price | 3,363 real trades against made-up ones | REAL, described | **No.** Price balance is a coin flip (0.51). Need and timeline 0.63 to 0.66 | One operator, 2019 and 2020 | High | Reasons, not balance |
+| A manager's habits can be learned from his trades | Variance between and within managers | REAL, described | **Hardly.** 6% [4, 9]; about 15 trades needed | | High | No acceptance chances |
+| The engine finds good trades | Hidden truth, invented leagues | SYNTHETIC | Dynasty +4.9 points a week [3.9, 6.0], 3% bad. **Redraft not convincing:** +1.0 [-0.4, 2.3], 36% bad. The app's finder: -0.2 | | Medium | Dynasty first |
+
+## E. Predictive models (`e-models/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| Our weekly model beats the experts of Sunday morning | 6 seasons, 12,120 line-ups | REAL, tested | **Failed** in 6 of 6 seasons, -0.65 points a week [-0.97, -0.33]. Mixed: +0.02 [-0.13, 0.17] | | High | Do not build |
+| A fresh line-up matters more than a clever one | Same | REAL, tested | Thursday's line-up never touched again: -2.36 points a week [-2.90, -1.83], the review gets -1.87. Real managers already repair most of it and still lose about 0.8 ¹ | | High | Inactive check on Sunday |
+| Age tells what the crowd will pay in a year | Same price, young against old, 7 years; 335 real swaps | REAL, tested | +0.40 [0.30, 0.50] of the price Superflex, +0.47 [0.38, 0.55] 1QB; repeated by the review (+0.37 both formats, also in 2026); real swaps +54% [30, 86], but four in five of those were first or second-year players, the rest +28% [-11, 79] ¹. Costs 2 to 3 points a week for a 3,000 player | Value is what experts say, not a sale | High | Offer to teams that are not chasing |
+| Breakout lists, touchdown luck, buying dips, contract years, boosted trees | Out of sample, 7 years | REAL, tested | **All failed** | | High | Do not build |
+
+## R. What real leagues do (`r-real-leagues/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| Better line-ups win more games | 7,032 managers, dated expert ranks | REAL, described | **Hardly.** Thursday ranks 0.00 wins [-0.10, 0.09]; ceiling with Sunday news +0.22. Never starting an absent player: +0.10 [0.08, 0.12] | One season (2020) | Medium | Small, exact Sunday check |
+| Seasons are decided by rosters | Split of the differences in wins | REAL, described | 2020: luck 48%, rosters 42% (17 visible on day one, 24 what players turned into), in-season moves 6%, line-ups 5%. 2019: luck 56% ¹ | 2019 and 2020 | Medium | Work on rosters |
+| A paper gain lasts | 15,698 trades, consensus a year later | REAL, described | **Half of it.** 47 of 100 [29, 61] after one year, 34 [11, 52] after two; trades of players only about 40. Consensus values, not yet checked on FantasyCalc values ¹ | About 58 independent stars | High | Factor 0.5 in every trade view |
+| You must overpay for the star | 615 two-for-one trades | REAL, described | **No surcharge.** The two add up to 0.78 [0.71, 0.85] of his value on the DynastyProcess scale and to 0.94 [0.87, 1.06] on a flatter one: the number belongs to the price list ¹ | Superflex; redraft unknown | High | No star tax in dynasty |
+| Next year's first is worth 80% of this year's | Real trades | REAL, described | Charged at 54%. Dearer in January and February than from June to early October (+50% and +85%), but that rests on 25 trades in two winters: a hint ¹ | Two yearly cycles, 2019 to 2021 | Medium | Check in the owner's leagues |
+
+## G. Live draft (`g-draft/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| A new draft engine beats the app's assistant | Seven real seasons in simulated rooms, same seat and dice; 2026 kept untouched to the end | REAL seasons, simulated rooms, tested | **Failed.** Against "best player on the list": assistant +2.0 points of win rate [0.8, 3.2], better in 7 of 7; engine +2.0 [-0.5, 4.5], 5 of 7, and -0.2 in 2026 | A season is the unit, so seven observations | High | Keep the assistant |
+| Value over replacement is the right yardstick | Same | REAL seasons, tested | **Failed.** -1.7 [-4.9, 1.5] | | Medium | Do not build |
+| Famous strategies give an edge (no early back, early quarterback, late quarterback and tight end) | Same | REAL seasons, tested | **No.** Only one clear result and it is bad: both late, -3.0 [-5.6, -0.5] | | Medium | Leave out |
+| We can say honestly whether a player lasts until the next pick | 280 real drafts not used before | REAL, tested | Yes: said 75%, happened 75%. The usual ADP rule makes twice the error | Needs a real ADP; an expert list raises the error by half | High | Add to the app |
+| Drafting for need helps in rookie drafts | 5 to 7 classes, value a year later | REAL, tested | **It costs 18 to 25% of the value.** Take the top of the list | Few classes | Medium | Say so on the draft screen |
+| Learning the room live, position runs, manager profiles, deeper look-ahead | Same bench | REAL and simulated, tested | **All failed** | | Medium | Do not build |
+
+
+## J. Data sources and PlayerProfiler (`j-data/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| PlayerProfiler's lists deserve extra weight | Search for dated copies that may be used | Search | **Cannot be known yet.** None exist outside the owner's own files. The test is written and tried on opinions of known quality | Never seen a real PlayerProfiler file | High | Let the files collect; verdict after 2027 |
+| How its files may be loaded and kept | Terms of use | Reading | For the owner only, in the private notes | | | Owner |
+| At equal dynasty price the season favourite brings points, the younger player brings value | Own code, 30 start dates, same position | REAL, tested | 58% [55, 61] and 57% [54, 62]. Confirms B and E with other code | | High | Show both prices |
+| An old weekly list is better than none | 82 weeks, 24,600 drawn rosters | REAL, tested | **False.** Last week's list as it is costs 5 to 6 points a week, this week's season list 0.3 to 0.4 | Points only | High | Order of substitutes in `ladder.mjs` |
+| The free expert list is fresh on Sunday morning | Commit times 2021 to 2026 | REAL, described | 86 of 90 Sundays until 2025, only 2 of 15 in 2026, never after the inactive lists | | High | Check the status, not the ranking |
+| Trade prices move before the experts do | 111 days of a public daily copy | REAL, described | A little: experts close 11% [5, 18] of the gap in four weeks, trade prices 8% [-3, 17] | One season, one source | Low | Watch only |
+| The archive survives crashes, damage and a wrong clock | 11 cases against the earlier prototype | EXECUTED | Earlier prototype failed all 11, the new one passes 29 tests | Invented activity | High | Git repository stays the archive |
+
+## M. Competitors (`m-competitive/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| A commercial product already does what the owner wants | About 25 products, claims from search excerpts | Reading | Every single feature exists, mostly free. None found that joins his list, his leagues and his decision history | No product was tried | Medium | Buy nothing |
+| A new name at the top of the depth chart is an early signal | Dated depth charts, two seasons | REAL, described | **Weak.** +1.7 points [0.05, 3.4] for one game after a first promotion, nothing later. The first version had looked into the future; corrected | 55 cases | Low | One line in the Tuesday list |
+
+## H. Opponents and the five-league portfolio (`h-opponents/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| A rival's habits repeat | Constants from 2019, judged on the later year, 559 dynasty leagues; pass rule fixed before the first run | REAL, tested | **Four do:** how often he trades and picks up, size of winning bids, starting absent players. Positions he buys or sells: noise | One operator, no redraft data | High | Show activity only |
+| "He traded twice, so he is a trader" | Raw count against "everybody is average" | REAL, tested | **False.** The raw count is 32% [25, 39] worse than knowing nothing, the pulled count 9% [8, 11] better | | High | Always pull toward the average |
+| Asking the most active trader first saves time | Order of rivals, trades of the next four weeks | REAL, tested | First name traded in 31% [30, 32], an average one in 19%. Says who trades, not who accepts | | High | Order the trade desk's list by it |
+| Rivals' bidding habits help you bid | Forecast of the winning price | REAL, tested | **No.** 3% worse. The league's own price level helps (4 to 11%) | | High | League level into the bid |
+| Failed claims and lost bids are hidden | 9,701 recorded claims in public code archives | REAL, described | **False, our own brief was wrong.** 3,362 failed claims are recorded, 84% with the bid. Rejected offers stay invisible | One live call must confirm | Medium | Save them weekly |
+| Spreading players over leagues makes a title safer | 16,200 invented seasons with five leagues, correlations from real leagues | SYNTHETIC | **No.** Never owning a player twice: 0.62 instead of 0.76 titles a year and at least one title in 50.1 instead of 53.6% of years. Only a tie-break within 3% is free | | Medium | Play every league for itself |
+| Many shared starters are a spreading problem | Own list at full weight against its earned weight | SYNTHETIC, size of opinions ASSUMED | They are a sign that the own list is trusted too much: 4.6 shared starters and 0.44 titles, against 1.8 and 0.76 at 24% weight | | Low | One line of warning |
+
+## L. Architecture, cost, failures (`l-architecture/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| The app needs a backend for 2027 | Five designs against twelve failure drills, cost and yearly care | SYNTHETIC drills, prices REAL, hours ASSUMED | **No.** Phone, private repositories and one free daily job pass every drill. $0 a month, about 6.5 hours a year; a backend about 16 | Prototype, not the app | High | Keep the design |
+| The GitHub alerts can be repaired | 3,477 planned starts, 361 happened, 0 worked | REAL, described; share of Sundays calculated | **No.** Even repaired, a run would fall between inactive list and kickoff on 53% of Sundays | | High | Remove; alarm in the phone's clock |
+| One look on Sunday is enough | 314 starters who dropped out late, five seasons | REAL, described | One look catches 49% [45, 52], two 73%, three 81%, four 88% | How early Sleeper marks them is unknown | Medium | Two looks |
+| A language model improves the app | Six jobs, prices, a check on free text | SYNTHETIC, prices REAL | **No.** The check let 20 of 22 false texts through even after a repair. Plain code writes the explanations | | High | None in the app; copy the briefing |
+| The trade search freezes the phone | Timed with the processor slowed down four times | SYNTHETIC, Chromium | 3.1 s frozen on the page, 0.02 s in a background worker | No iPhone | Medium | Worker for trades only |
+
+## N. Can you prove a recommendation was good? (`n-accountability/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| The higher-ranked of two close players usually scores more | 34,720 pairs, Sunday ranks, six seasons | REAL, described | **Hardly.** Within 3 rank spots he wins 52.7% [52.5, 52.9]; at 16 or more spots 69.8% | Full-PPR ranks | High | Call these "coin flips" and stop spending time |
+| A season of decisions shows whether the advice works | Power calculation from the same pairs | REAL spread, calculated | **No.** A true one-point edge needs about 750 decisions, more than four seasons | | High | Test rules on history, not the owner on a season |
+| Trades can be graded after a month | 4,415 pairs of equal price | REAL, described | **No.** The side ahead after one month is ahead after 24 months in 57%, after 12 months in 78% | Expert values, not trade prices | High | No verdict before 12 months |
+
+## K. Three design directions (`k-ux/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| One screen can answer "what now" for five leagues | Three working prototypes on the same invented leagues, 31 tests, two phone sizes, dark and light | SYNTHETIC, Chromium | Yes, in one to three taps in all three. Where the answer stands on the screen differs most: 8 to 78% of the way down | Never seen on an iPhone or by the owner | Medium | Owner's five-second test |
+| The prototypes handle the moment a starter is ruled out | Independent critic, by touch | EXECUTED | **No, in none of the three.** All stop before the line-ups in Sleeper are right | | High | Sleeper list stays until ticked |
+| Three honest designs give the same advice on the same trade | Same sample trade in all three | SYNTHETIC | **No.** "Send it", "too close", "offer". Differences came from an untouched slider and from which count decides | | High | One shared verdict |
+
+## Reviews (`review/`)
+| Reviewer | Claims rechecked | Confirmed | Corrected | Still open |
+|---|---|---|---|---|
+| 1 Statistics | Seven headline results, about 950 searches counted | All seven are real, no look into the future | Smaller effects for age and rookies; four results withdrawn as chance (rookie edge shrinks in Superflex, NFL draft position against rookie rank, momentum, summer price of picks) | The owner's own rankings were never tested; no forecast has been written down in advance |
+| 3 Software | Both app patches in two rounds, engines, architecture | Line-ups, title odds, finished weeks, trade legality; the plan without a server | 17 faults in the first merged patches, repaired and tested; one more cannot be decided by code. Missing projections broke the shared line-up core, corrected | Nothing ran on a real iPhone |
+| 4 Mobile design | 14 claims of the three designs | Buttons large enough, every control has a spoken name | 11 claims weaker or wrong, see `review/4-mobile-design.md` | The owner's own phone decides |

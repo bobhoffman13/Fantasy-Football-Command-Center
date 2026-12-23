@@ -1,0 +1,47 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC leagues, wall time in Chromium with DevTools CPU slowdown; the lab machine runs other jobs at the same time, so these are upper values"
+ },
+ "out": {
+  "dynastySfTep, 1 times slower": {
+   "set up the league": 289,
+   "find trades, all partners": 706,
+   "longest single partner": 85,
+   "full check of five": 108,
+   "one negotiation sheet": 10,
+   "three-team trades": 62,
+   "found": 34,
+   "heapMB": 15
+  },
+  "redraftHalf, 1 times slower": {
+   "set up the league": 105,
+   "find trades, all partners": 252,
+   "longest single partner": 34,
+   "full check of five": 57,
+   "one negotiation sheet": 3,
+   "three-team trades": 28,
+   "found": 3,
+   "heapMB": 9
+  },
+  "dynastySfTep, 4 times slower": {
+   "set up the league": 1057,
+   "find trades, all partners": 2560,
+   "longest single partner": 315,
+   "full check of five": 470,
+   "one negotiation sheet": 39,
+   "three-team trades": 235,
+   "found": 34,
+   "heapMB": 14
+  },
+  "redraftHalf, 4 times slower": {
+   "set up the league": 358,
+   "find trades, all partners": 957,
+   "longest single partner": 127,
+   "full check of five": 236,
+   "one negotiation sheet": 11,
+   "three-team trades": 112,
+   "found": 3,
+   "heapMB": 7
+  }
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "_meta": {
+  "evidence": "REAL inputs, derived table",
+  "note": "maxPay assumes you want exactly the player ranked at the earlier slot and value him at his consensus rank; love = you value him 50% higher"
+ },
+ "superflex": [
+  {
+   "from": 3,
+   "to": 1,
+   "cost": 2816,
+   "costEqualsSlot": 6,
+   "chanceHeLasts": 0.05,
+   "maxPay": 2668,
+   "maxPayIfYouValueHim50PercentHigher": 6045,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": true
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "cost": 1672,
+   "costEqualsSlot": 9,
+   "chanceHeLasts": 0.11,
+   "maxPay": 1099,
+   "maxPayIfYouValueHim50PercentHigher": 2516,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": true
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "cost": 1609,
+   "costEqualsSlot": 10,
+   "chanceHeLasts": 0.1,
+   "maxPay": 1020,
+   "maxPayIfYouValueHim50PercentHigher": 2163,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": true
+  },
+  {
+   "from": 12,
+   "to": 6,
+   "cost": 1442,
+   "costEqualsSlot": 11,
+   "chanceHeLasts": 0.09,
+   "maxPay": 874,
+   "maxPayIfYouValueHim50PercentHigher": 1674,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": true
+  },
+  {
+   "from": 12,
+   "to": 8,
+   "cost": 798,
+   "costEqualsSlot": 15,
+   "chanceHeLasts": 0.23,
+   "maxPay": 350,
+   "maxPayIfYouValueHim50PercentHigher": 788,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": false
+  },
+  {
+   "from": 16,
+   "to": 11,
+   "cost": 614,
+   "costEqualsSlot": 18,
+   "chanceHeLasts": 0.25,
+   "maxPay": 249,
+   "maxPayIfYouValueHim50PercentHigher": 524,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": false
+  },
+  {
+   "from": 18,
+   "to": 12,
+   "cost": 610,
+   "costEqualsSlot": 18,
+   "chanceHeLasts": 0.22,
+   "maxPay": 261,
+   "maxPayIfYouValueHim50PercentHigher": 517,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": false
+  },
+  {
+   "from": 24,
+   "to": 18,
+   "cost": 290,
+   "costEqualsSlot": 24,
+   "chanceHeLasts": 0.32,
+   "maxPay": 91,
+   "maxPayIfYouValueHim50PercentHigher": 184,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": false
+  },
+  {
+   "from": 24,
+   "to": 13,
+   "cost": 762,
+   "costEqualsSlot": 16,
+   "chanceHeLasts": 0.11,
+   "maxPay": 412,
+   "maxPayIfYouValueHim50PercentHigher": 700,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": false
+  }
+ ],
+ "oneQb": [
+  {
+   "from": 3,
+   "to": 1,
+   "cost": 3616,
+   "costEqualsSlot": 4,
+   "chanceHeLasts": 0.02,
+   "maxPay": 3528,
+   "maxPayIfYouValueHim50PercentHigher": 7616,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": true
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "cost": 1976,
+   "costEqualsSlot": 8,
+   "chanceHeLasts": 0.07,
+   "maxPay": 1384,
+   "maxPayIfYouValueHim50PercentHigher": 3053,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": true
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "cost": 1846,
+   "costEqualsSlot": 9,
+   "chanceHeLasts": 0.06,
+   "maxPay": 1231,
+   "maxPayIfYouValueHim50PercentHigher": 2536,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": true
+  },
+  {
+   "from": 12,
+   "to": 6,
+   "cost": 1589,
+   "costEqualsSlot": 10,
+   "chanceHeLasts": 0.05,
+   "maxPay": 1004,
+   "maxPayIfYouValueHim50PercentHigher": 1885,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": true
+  },
+  {
+   "from": 12,
+   "to": 8,
+   "cost": 867,
+   "costEqualsSlot": 15,
+   "chanceHeLasts": 0.16,
+   "maxPay": 436,
+   "maxPayIfYouValueHim50PercentHigher": 954,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": true
+  },
+  {
+   "from": 16,
+   "to": 11,
+   "cost": 644,
+   "costEqualsSlot": 17,
+   "chanceHeLasts": 0.16,
+   "maxPay": 308,
+   "maxPayIfYouValueHim50PercentHigher": 635,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": false
+  },
+  {
+   "from": 18,
+   "to": 12,
+   "cost": 633,
+   "costEqualsSlot": 17,
+   "chanceHeLasts": 0.14,
+   "maxPay": 316,
+   "maxPayIfYouValueHim50PercentHigher": 616,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": false
+  },
+  {
+   "from": 24,
+   "to": 18,
+   "cost": 288,
+   "costEqualsSlot": 24,
+   "chanceHeLasts": 0.21,
+   "maxPay": 118,
+   "maxPayIfYouValueHim50PercentHigher": 234,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": false
+  },
+  {
+   "from": 24,
+   "to": 13,
+   "cost": 776,
+   "costEqualsSlot": 15,
+   "chanceHeLasts": 0.05,
+   "maxPay": 452,
+   "maxPayIfYouValueHim50PercentHigher": 760,
+   "worthIt": false,
+   "worthItIfYouValueHim50PercentHigher": false
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "note": "9 months of trades, 9 weeks of pick-ups; error = mean squared distance to the true multiple of the average rival"
+ },
+ "trades": {
+  "truthInsideRange": 0.906,
+  "error": {
+   "card": 0.278,
+   "raw": 0.627,
+   "average": 0.534
+  }
+ },
+ "pickups": {
+  "truthInsideRange": 0.934,
+  "error": {
+   "card": 0.267,
+   "raw": 0.35,
+   "average": 0.933
+  }
+ },
+ "labels": {
+  "given": 1768,
+  "right": 0.989
+ },
+ "managersWithTwoTrades": {
+  "n": 943,
+  "calledSpecial": 0
+ },
+ "managers": 4800
+}

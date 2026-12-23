@@ -1,0 +1,227 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC leagues; the checks are about the software, not about football",
+  "command": "node research/ffcc-2027/b-valuation/quality.mjs --browser",
+  "sampledBracket1500": "the earlier engine (commit c9ea9cd), which also drew the play-off games at random"
+ },
+ "imports": {
+  "nodeModules": false,
+  "list": [
+   "../shared/js/league.mjs",
+   "../shared/js/prng.mjs"
+  ]
+ },
+ "speedNode": {
+  "dynastySfTep": {
+   "createMs": 123.2,
+   "tradeMs": 23.7,
+   "linearMs": 1.6,
+   "tradeWithLearningMs": 20.7
+  },
+  "dynastySfDeep": {
+   "createMs": 87.3,
+   "tradeMs": 39.4,
+   "linearMs": 2,
+   "tradeWithLearningMs": 56.5
+  },
+  "dynasty1QbTep": {
+   "createMs": 87.4,
+   "tradeMs": 15.3,
+   "linearMs": 0.7,
+   "tradeWithLearningMs": 23.3
+  }
+ },
+ "speedBrowser": {
+  "cpuSlowdown": 4,
+  "errors": [],
+  "dynastySfTep": {
+   "createMs": 496.2,
+   "tradeMs": 127.3,
+   "linearMs": 18.9,
+   "tradeWithLearningMs": 80.2
+  },
+  "dynastySfDeep": {
+   "createMs": 586.4,
+   "tradeMs": 240.1,
+   "linearMs": 12.3,
+   "tradeWithLearningMs": 287.4
+  },
+  "dynasty1QbTep": {
+   "createMs": 186.7,
+   "tradeMs": 38.6,
+   "linearMs": 1.7,
+   "tradeWithLearningMs": 38.5
+  }
+ },
+ "repeatable": true,
+ "lineup": {
+  "rosters": 30,
+  "drawsEach": 4000,
+  "largestDifferencePoints": 0.197,
+  "largestZ": 1.92,
+  "sdOfZ": 0.76
+ },
+ "titleNoise": {
+  "exactBracket1500": {
+   "+0.5 points a week": {
+    "titlePoints": 0.63,
+    "sd": 0.059,
+    "wrongSign": 0
+   },
+   "+1 points a week": {
+    "titlePoints": 1.31,
+    "sd": 0.085,
+    "wrongSign": 0
+   },
+   "+2 points a week": {
+    "titlePoints": 2.7,
+    "sd": 0.109,
+    "wrongSign": 0
+   }
+  },
+  "exactBracket6000": {
+   "+0.5 points a week": {
+    "titlePoints": 0.65,
+    "sd": 0.028,
+    "wrongSign": 0
+   },
+   "+1 points a week": {
+    "titlePoints": 1.31,
+    "sd": 0.049,
+    "wrongSign": 0
+   },
+   "+2 points a week": {
+    "titlePoints": 2.68,
+    "sd": 0.072,
+    "wrongSign": 0
+   }
+  },
+  "sampledBracket1500": {
+   "+0.5 points a week": {
+    "titlePoints": 0.69,
+    "sd": 0.278,
+    "wrongSign": 0
+   },
+   "+1 points a week": {
+    "titlePoints": 1.29,
+    "sd": 0.409,
+    "wrongSign": 0
+   },
+   "+2 points a week": {
+    "titlePoints": 2.72,
+    "sd": 0.53,
+    "wrongSign": 0
+   }
+  }
+ },
+ "season": {
+  "dynasty1QbTep": {
+   "independentWeeks": {
+    "titleRmse": 0.54,
+    "expectedFromChance": 0.59,
+    "playoffsRmse": 1.37,
+    "winsRmse": 0.06,
+    "favourite": [
+     19.6,
+     19.2
+    ]
+   },
+   "injurySpells": {
+    "titleRmse": 0.44,
+    "expectedFromChance": 0.59,
+    "playoffsRmse": 1.01,
+    "winsRmse": 0.06,
+    "favourite": [
+     19.6,
+     19.8
+    ]
+   },
+   "seasons": 2500
+  },
+  "redraftHalf": {
+   "independentWeeks": {
+    "titleRmse": 0.58,
+    "expectedFromChance": 0.55,
+    "playoffsRmse": 1.19,
+    "winsRmse": 0.06,
+    "favourite": [
+     12.4,
+     11.6
+    ]
+   },
+   "injurySpells": {
+    "titleRmse": 0.59,
+    "expectedFromChance": 0.55,
+    "playoffsRmse": 1.24,
+    "winsRmse": 0.07,
+    "favourite": [
+     12.4,
+     11
+    ]
+   },
+   "seasons": 2500
+  }
+ },
+ "leverage": {
+  "dynastySfTep": {
+   "titlePoints": [
+    0.49,
+    1.02,
+    1.29
+   ],
+   "wins": [
+    0.16,
+    0.16,
+    0.17
+   ]
+  },
+  "dynastySfDeep": {
+   "titlePoints": [
+    0.32,
+    0.9,
+    1.51
+   ],
+   "wins": [
+    0.35,
+    0.38,
+    0.39
+   ]
+  },
+  "dynasty1QbTep": {
+   "titlePoints": [
+    0.44,
+    1.12,
+    1.71
+   ],
+   "wins": [
+    0.17,
+    0.17,
+    0.19
+   ]
+  },
+  "redraftHalf": {
+   "titlePoints": [
+    0.53,
+    1.14,
+    1.44
+   ],
+   "wins": [
+    0.17,
+    0.18,
+    0.18
+   ]
+  },
+  "redraftSf": {
+   "titlePoints": [
+    0.75,
+    1.26,
+    1.4
+   ],
+   "wins": [
+    0.16,
+    0.17,
+    0.17
+   ]
+  }
+ }
+}

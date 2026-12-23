@@ -1,0 +1,98 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "chances": "e-models/weekly/REPORT.md (Sunday morning)",
+  "means": "he is locked in before the inactives are known and nobody can replace him later"
+ },
+ "rule": {
+  "full practice on Friday": {
+   "playsOnSundayMorning": 0.96,
+   "startHimIfTheBenchPlayerProjectsBelowThisShareOfHim": {
+    "QB": 0.92,
+    "RB": 0.89,
+    "WR": 0.89,
+    "TE": 0.87
+   }
+  },
+  "limited": {
+   "playsOnSundayMorning": 0.84,
+   "startHimIfTheBenchPlayerProjectsBelowThisShareOfHim": {
+    "QB": 0.8,
+    "RB": 0.78,
+    "WR": 0.78,
+    "TE": 0.76
+   }
+  },
+  "no practice": {
+   "playsOnSundayMorning": 0.71,
+   "startHimIfTheBenchPlayerProjectsBelowThisShareOfHim": {
+    "QB": 0.68,
+    "RB": 0.66,
+    "WR": 0.66,
+    "TE": 0.64
+   }
+  }
+ },
+ "breakEven": {
+  "QB5 or QB20": {
+   "starter": 20.9,
+   "bench": 15.0,
+   "chanceNeeded": 0.75
+  },
+  "QB10 or QB20": {
+   "starter": 18.6,
+   "bench": 15.0,
+   "chanceNeeded": 0.84
+  },
+  "QB10 or QB14": {
+   "starter": 18.6,
+   "bench": 17.1,
+   "chanceNeeded": 0.96
+  },
+  "RB8 or RB40": {
+   "starter": 14.9,
+   "bench": 6.9,
+   "chanceNeeded": 0.49
+  },
+  "RB20 or RB40": {
+   "starter": 11.4,
+   "bench": 6.9,
+   "chanceNeeded": 0.65
+  },
+  "RB20 or RB28": {
+   "starter": 11.4,
+   "bench": 9.5,
+   "chanceNeeded": 0.89
+  },
+  "WR10 or WR50": {
+   "starter": 13.2,
+   "bench": 7.1,
+   "chanceNeeded": 0.57
+  },
+  "WR24 or WR50": {
+   "starter": 10.4,
+   "bench": 7.1,
+   "chanceNeeded": 0.74
+  },
+  "WR24 or WR34": {
+   "starter": 10.4,
+   "bench": 9.0,
+   "chanceNeeded": 0.93
+  },
+  "TE4 or TE18": {
+   "starter": 10.2,
+   "bench": 6.2,
+   "chanceNeeded": 0.66
+  },
+  "TE8 or TE18": {
+   "starter": 8.7,
+   "bench": 6.2,
+   "chanceNeeded": 0.78
+  },
+  "TE8 or TE12": {
+   "starter": 8.7,
+   "bench": 7.5,
+   "chanceNeeded": 0.96
+  }
+ }
+}

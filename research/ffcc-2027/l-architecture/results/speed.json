@@ -1,0 +1,68 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC leagues, wall time",
+  "device": "Chromium, processor slowed down 4 times. Not an iPhone, not Safari",
+  "made": "2026-12-23"
+ },
+ "age check of 40 inputs": {
+  "median_ms": 0,
+  "slowest_ms": 2.3
+ },
+ "five best line-ups": {
+  "median_ms": 1.8,
+  "slowest_ms": 9.4
+ },
+ "explain four decisions and check the text": {
+  "median_ms": 12.9,
+  "slowest_ms": 77.3
+ },
+ "read a player list of 5.5 MB": {
+  "median_ms": 38.6,
+  "slowest_ms": 66.6
+ },
+ "read a filtered player list of 0.9 MB": {
+  "median_ms": 11.8,
+  "slowest_ms": 13.5
+ },
+ "checksum of 1 MB before saving": {
+  "median_ms": 19.5,
+  "slowest_ms": 39.1
+ },
+ "draft advice at pick 31, quick": {
+  "median_ms": 8.2,
+  "slowest_ms": 23.4
+ },
+ "draft advice at pick 31, looking one pick ahead": {
+  "median_ms": 13.1,
+  "slowest_ms": 19.2
+ },
+ "draft advice at pick 101, quick": {
+  "median_ms": 14.6,
+  "slowest_ms": 103.3
+ },
+ "draft advice at pick 101, looking one pick ahead": {
+  "median_ms": 25.4,
+  "slowest_ms": 65.2
+ },
+ "find trades with all partners, on the page in one go": {
+  "total_ms": 3113,
+  "freeze_ms": 3113,
+  "found": 50
+ },
+ "find trades with all partners, on the page with a pause after each partner": {
+  "total_ms": 3399,
+  "freeze_ms": 362,
+  "found": 50
+ },
+ "find trades with all partners, set-up included, in a worker": {
+  "total_ms": 2495,
+  "freeze_ms": 17,
+  "found": 50
+ },
+ "same loop, page against worker": {
+  "page_ms": 273,
+  "worker_ms": 54,
+  "slowdown_applies_to_workers": false,
+  "x": true
+ }
+}

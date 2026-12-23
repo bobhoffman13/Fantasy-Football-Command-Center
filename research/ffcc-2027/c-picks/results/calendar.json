@@ -1,0 +1,279 @@
+{
+ "_meta": {
+  "label": "REAL prices 2019 to 2021 against the engine's worth for 2028",
+  "script": "calendar.mjs",
+  "caveat": "January and February rest on 25 trades in two winters; worth contains the forecast rookie edge of 1.11"
+ },
+ "rows": [
+  {
+   "when": "right after the NFL Draft 2027",
+   "format": "superflex",
+   "owner": "weakest",
+   "costs": 2602,
+   "worth": 3135,
+   "gap": 0.2,
+   "clear": false
+  },
+  {
+   "when": "right after the NFL Draft 2027",
+   "format": "superflex",
+   "owner": "average",
+   "costs": 2484,
+   "worth": 2430,
+   "gap": -0.02,
+   "clear": false
+  },
+  {
+   "when": "right after the NFL Draft 2027",
+   "format": "superflex",
+   "owner": "strongest",
+   "costs": 2351,
+   "worth": 1810,
+   "gap": -0.23,
+   "clear": true
+  },
+  {
+   "when": "right after the NFL Draft 2027",
+   "format": "oneQb",
+   "owner": "weakest",
+   "costs": 3520,
+   "worth": 3499,
+   "gap": -0.01,
+   "clear": false
+  },
+  {
+   "when": "right after the NFL Draft 2027",
+   "format": "oneQb",
+   "owner": "average",
+   "costs": 3361,
+   "worth": 2652,
+   "gap": -0.21,
+   "clear": false
+  },
+  {
+   "when": "right after the NFL Draft 2027",
+   "format": "oneQb",
+   "owner": "strongest",
+   "costs": 3180,
+   "worth": 1922,
+   "gap": -0.4,
+   "clear": true
+  },
+  {
+   "when": "June to 9 August",
+   "format": "superflex",
+   "owner": "weakest",
+   "costs": 2118,
+   "worth": 4414,
+   "gap": 1.08,
+   "clear": true
+  },
+  {
+   "when": "June to 9 August",
+   "format": "superflex",
+   "owner": "average",
+   "costs": 2022,
+   "worth": 3023,
+   "gap": 0.49,
+   "clear": true
+  },
+  {
+   "when": "June to 9 August",
+   "format": "superflex",
+   "owner": "strongest",
+   "costs": 1913,
+   "worth": 1951,
+   "gap": 0.02,
+   "clear": false
+  },
+  {
+   "when": "June to 9 August",
+   "format": "oneQb",
+   "owner": "weakest",
+   "costs": 3030,
+   "worth": 4973,
+   "gap": 0.64,
+   "clear": true
+  },
+  {
+   "when": "June to 9 August",
+   "format": "oneQb",
+   "owner": "average",
+   "costs": 2893,
+   "worth": 3292,
+   "gap": 0.14,
+   "clear": false
+  },
+  {
+   "when": "June to 9 August",
+   "format": "oneQb",
+   "owner": "strongest",
+   "costs": 2738,
+   "worth": 2042,
+   "gap": -0.25,
+   "clear": true
+  },
+  {
+   "when": "10 August to 9 October",
+   "format": "superflex",
+   "owner": "weakest",
+   "costs": 2346,
+   "worth": 4414,
+   "gap": 0.88,
+   "clear": true
+  },
+  {
+   "when": "10 August to 9 October",
+   "format": "superflex",
+   "owner": "average",
+   "costs": 2089,
+   "worth": 3023,
+   "gap": 0.45,
+   "clear": true
+  },
+  {
+   "when": "10 August to 9 October",
+   "format": "superflex",
+   "owner": "strongest",
+   "costs": 1818,
+   "worth": 1951,
+   "gap": 0.07,
+   "clear": false
+  },
+  {
+   "when": "10 August to 9 October",
+   "format": "oneQb",
+   "owner": "weakest",
+   "costs": 3334,
+   "worth": 4973,
+   "gap": 0.49,
+   "clear": true
+  },
+  {
+   "when": "10 August to 9 October",
+   "format": "oneQb",
+   "owner": "average",
+   "costs": 2969,
+   "worth": 3292,
+   "gap": 0.11,
+   "clear": false
+  },
+  {
+   "when": "10 August to 9 October",
+   "format": "oneQb",
+   "owner": "strongest",
+   "costs": 2584,
+   "worth": 2042,
+   "gap": -0.21,
+   "clear": false
+  },
+  {
+   "when": "10 October to November",
+   "format": "superflex",
+   "owner": "weakest",
+   "costs": 3057,
+   "worth": 4414,
+   "gap": 0.44,
+   "clear": true
+  },
+  {
+   "when": "10 October to November",
+   "format": "superflex",
+   "owner": "average",
+   "costs": 2722,
+   "worth": 3023,
+   "gap": 0.11,
+   "clear": false
+  },
+  {
+   "when": "10 October to November",
+   "format": "superflex",
+   "owner": "strongest",
+   "costs": 2369,
+   "worth": 1951,
+   "gap": -0.18,
+   "clear": false
+  },
+  {
+   "when": "10 October to November",
+   "format": "oneQb",
+   "owner": "weakest",
+   "costs": 4039,
+   "worth": 4973,
+   "gap": 0.23,
+   "clear": false
+  },
+  {
+   "when": "10 October to November",
+   "format": "oneQb",
+   "owner": "average",
+   "costs": 3597,
+   "worth": 3292,
+   "gap": -0.08,
+   "clear": false
+  },
+  {
+   "when": "10 October to November",
+   "format": "oneQb",
+   "owner": "strongest",
+   "costs": 3131,
+   "worth": 2042,
+   "gap": -0.35,
+   "clear": true
+  },
+  {
+   "when": "January, February",
+   "format": "superflex",
+   "owner": "weakest",
+   "costs": 5170,
+   "worth": 4414,
+   "gap": -0.15,
+   "clear": false
+  },
+  {
+   "when": "January, February",
+   "format": "superflex",
+   "owner": "average",
+   "costs": 3990,
+   "worth": 3023,
+   "gap": -0.24,
+   "clear": true
+  },
+  {
+   "when": "January, February",
+   "format": "superflex",
+   "owner": "strongest",
+   "costs": 2924,
+   "worth": 1951,
+   "gap": -0.33,
+   "clear": true
+  },
+  {
+   "when": "January, February",
+   "format": "oneQb",
+   "owner": "weakest",
+   "costs": 6235,
+   "worth": 4973,
+   "gap": -0.2,
+   "clear": false
+  },
+  {
+   "when": "January, February",
+   "format": "oneQb",
+   "owner": "average",
+   "costs": 4812,
+   "worth": 3292,
+   "gap": -0.32,
+   "clear": true
+  },
+  {
+   "when": "January, February",
+   "format": "oneQb",
+   "owner": "strongest",
+   "costs": 3526,
+   "worth": 2042,
+   "gap": -0.42,
+   "clear": true
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "_meta": {
+  "source": "Underdog Best Ball Mania 2021 (fit) and 2022 (test); Scott Fish Bowl 2016-2019 (fit), 2020-2021 (test) from dynastyprocess/data-mfl_public (CC0)",
+  "method": "conditional logit, see py/availability.py; utility of player i at pick p for team t",
+  "features": [
+   "reach",
+   "log reach",
+   "fallen",
+   "log fallen",
+   "no ADP",
+   "RB count above room",
+   "WR count above room",
+   "QB starters filled",
+   "QB spare already",
+   "TE starter filled",
+   "TE spare already",
+   "QB missing late",
+   "TE missing late",
+   "three in a row",
+   "count in last six",
+   "reach x team habit",
+   "K filled"
+  ],
+  "caveats": "best ball: ADP on the screen, 18 rounds, no kicker or defence; managed: Superflex, tight-end premium, 22 rounds, no ADP on the screen. Your own leagues sit somewhere in between: the engine learns the sharpness while the draft runs."
+ },
+ "sharp": {
+  "gamma": 0.5,
+  "theta": [
+   -0.9559,
+   -1.1181,
+   -1.1066,
+   2.4541,
+   -1.5852,
+   -0.4174,
+   -0.225,
+   0.1447,
+   -0.8274,
+   0.1226,
+   -0.8169,
+   5.5472,
+   4.7514,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "managed": {
+  "gamma": 0.6,
+  "theta": [
+   -1.4667,
+   0.0732,
+   -0.0439,
+   1.3957,
+   0.8382,
+   -0.3771,
+   -0.2835,
+   -0.2169,
+   -0.4803,
+   0.0779,
+   -0.32,
+   7.8805,
+   7.0441,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "expertOnly": {
+  "gamma": 0.7,
+  "theta": [
+   -0.1786,
+   -2.2808,
+   -1.487,
+   3.19,
+   0.974,
+   -0.1518,
+   -0.4873,
+   -0.054,
+   -0.731,
+   -0.1946,
+   -0.6392,
+   4.5831,
+   3.1838,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

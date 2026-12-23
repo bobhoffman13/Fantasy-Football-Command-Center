@@ -1,0 +1,29 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "script": "exposure.mjs",
+  "readOn": "2026-12-23",
+  "note": "Counts only."
+ },
+ "secrets": {
+  "config_or_env_files_ever_committed": 0,
+  "token_shaped_strings": 0,
+  "sleeper_ids_outside_the_synthetic_fixtures": 0
+ },
+ "alert_job": {
+  "workflow_state": "disabled_manually",
+  "runs": 361,
+  "successes": 0,
+  "first": "2026-06-07",
+  "last": "2026-07-13",
+  "runs_expected_from_a_15_minute_schedule": 3477,
+  "minutes_between_runs": {
+   "p10": 72,
+   "median": 121,
+   "p90": 263,
+   "longest": 372
+  },
+  "runs_sampled_step_by_step": 31,
+  "sampled_runs_in_which_the_alert_script_ran": 0
+ }
+}

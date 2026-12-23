@@ -1,0 +1,539 @@
+{
+ "_meta": {
+  "evidence": "REAL one-for-one trades in public dynasty leagues (one operator, full PPR, paying members), February 2019 to May 2021, source github.com/dynastyprocess/data-mfl_public (CC0)",
+  "gain": "consensus value received minus given / value given, seen from the side that follows the rule",
+  "price": "1QB consensus page, 24-day averages",
+  "interval": "95%, players received and players given resampled independently; only two full years, so nothing here speaks for other years",
+  "limits": "trades that were refused are not in the archive: a rule can look good because only fair offers were accepted"
+ },
+ "received the younger player, any age gap": {
+  "trades": 1915,
+  "players_received": 333,
+  "players_given": 320,
+  "mean_price": 1836.1757,
+  "consensus_gain_on_the_day": [
+   -0.0547,
+   -0.1145,
+   0.0131
+  ],
+  "consensus_gain_after_12_months": [
+   0.1488,
+   0.0045,
+   0.3077
+  ],
+  "change_over_the_year": [
+   0.2034,
+   0.0543,
+   0.3645
+  ],
+  "share_ahead_on_the_day": [
+   0.4747,
+   0.4312,
+   0.5195
+  ],
+  "share_ahead_after_12_months": [
+   0.5676,
+   0.5129,
+   0.6193
+  ],
+  "points_above_replacement_given_up_per_1000_value": [
+   3.5558,
+   -0.9207,
+   7.9312
+  ],
+  "by_year": {
+   "2019": {
+    "trades": 566,
+    "on_the_day": -0.0869,
+    "after_12_months": 0.1786
+   },
+   "2020": {
+    "trades": 906,
+    "on_the_day": -0.006,
+    "after_12_months": 0.1302
+   },
+   "2021": {
+    "trades": 443,
+    "on_the_day": -0.1179,
+    "after_12_months": 0.1494
+   }
+  }
+ },
+ "gave an old player, received a young one": {
+  "trades": 335,
+  "players_received": 147,
+  "players_given": 78,
+  "mean_price": 1166.9299,
+  "consensus_gain_on_the_day": [
+   -0.1464,
+   -0.2998,
+   0.0501
+  ],
+  "consensus_gain_after_12_months": [
+   0.5427,
+   0.2953,
+   0.8568
+  ],
+  "change_over_the_year": [
+   0.6891,
+   0.4193,
+   1.0045
+  ],
+  "share_ahead_on_the_day": [
+   0.4657,
+   0.3669,
+   0.5649
+  ],
+  "share_ahead_after_12_months": [
+   0.6687,
+   0.5608,
+   0.7655
+  ],
+  "points_above_replacement_given_up_per_1000_value": [
+   8.1444,
+   -1.7507,
+   19.1977
+  ],
+  "by_year": {
+   "2019": {
+    "trades": 122,
+    "on_the_day": -0.2491,
+    "after_12_months": 0.5821
+   },
+   "2020": {
+    "trades": 158,
+    "on_the_day": 0.1353,
+    "after_12_months": 0.5706
+   },
+   "2021": {
+    "trades": 55,
+    "on_the_day": -0.3076,
+    "after_12_months": 0.3922
+   }
+  }
+ },
+ "same, both worth 1000 or more": {
+  "trades": 79,
+  "players_received": 46,
+  "players_given": 26,
+  "mean_price": 3565.6056,
+  "consensus_gain_on_the_day": [
+   -0.2174,
+   -0.3845,
+   -0.0603
+  ],
+  "consensus_gain_after_12_months": [
+   0.4484,
+   0.1596,
+   0.7865
+  ],
+  "change_over_the_year": [
+   0.6657,
+   0.3328,
+   1.0479
+  ],
+  "share_ahead_on_the_day": [
+   0.3418,
+   0.1765,
+   0.55
+  ],
+  "share_ahead_after_12_months": [
+   0.7975,
+   0.6176,
+   0.9481
+  ],
+  "points_above_replacement_given_up_per_1000_value": [
+   3.9866,
+   -4.3177,
+   12.0528
+  ],
+  "by_year": {
+   "2019": {
+    "trades": 41,
+    "on_the_day": -0.2737,
+    "after_12_months": 0.5779
+   },
+   "2020": {
+    "trades": 22,
+    "on_the_day": -0.0506,
+    "after_12_months": 0.1672
+   },
+   "2021": {
+    "trades": 16,
+    "on_the_day": -0.2573,
+    "after_12_months": 0.4149
+   }
+  }
+ },
+ "same, equal price on the day (within 15%)": {
+  "trades": 45,
+  "players_received": 38,
+  "players_given": 29,
+  "mean_price": 1644.1906,
+  "consensus_gain_on_the_day": [
+   -0.0134,
+   -0.0793,
+   0.037
+  ],
+  "consensus_gain_after_12_months": [
+   0.4219,
+   -0.0697,
+   0.9352
+  ],
+  "change_over_the_year": [
+   0.4353,
+   -0.0108,
+   0.9586
+  ],
+  "share_ahead_on_the_day": [
+   0.4444,
+   0.2075,
+   0.6818
+  ],
+  "share_ahead_after_12_months": [
+   0.6667,
+   0.4286,
+   0.8788
+  ],
+  "points_above_replacement_given_up_per_1000_value": [
+   15.652,
+   -0.5418,
+   46.0566
+  ],
+  "by_year": {
+   "2019": {
+    "trades": 19,
+    "on_the_day": 0.004,
+    "after_12_months": 0.5682
+   },
+   "2020": {
+    "trades": 19,
+    "on_the_day": -0.0505,
+    "after_12_months": 0.0251
+   },
+   "2021": {
+    "trades": 7,
+    "on_the_day": -0.0349,
+    "after_12_months": 0.4465
+   }
+  }
+ },
+ "gave an old running back, received a young receiver": {
+  "trades": 95,
+  "players_received": 49,
+  "players_given": 35,
+  "mean_price": 1184.3342,
+  "consensus_gain_on_the_day": [
+   -0.0008,
+   -0.2521,
+   0.5833
+  ],
+  "consensus_gain_after_12_months": [
+   0.7044,
+   0.2107,
+   1.4121
+  ],
+  "change_over_the_year": [
+   0.7051,
+   0.1561,
+   1.2624
+  ],
+  "share_ahead_on_the_day": [
+   0.4632,
+   0.2963,
+   0.6364
+  ],
+  "share_ahead_after_12_months": [
+   0.6947,
+   0.4796,
+   0.8581
+  ],
+  "points_above_replacement_given_up_per_1000_value": [
+   9.0382,
+   -9.3521,
+   26.575
+  ],
+  "by_year": {
+   "2019": {
+    "trades": 34,
+    "on_the_day": -0.1288,
+    "after_12_months": 1.0706
+   },
+   "2020": {
+    "trades": 47,
+    "on_the_day": 0.3811,
+    "after_12_months": 0.5631
+   },
+   "2021": {
+    "trades": 14,
+    "on_the_day": -0.3459,
+    "after_12_months": 0.1162
+   }
+  }
+ },
+ "received a rookie for a veteran, May to August": {
+  "trades": 119,
+  "players_received": 77,
+  "players_given": 93,
+  "mean_price": 1142.8521,
+  "consensus_gain_on_the_day": [
+   -0.1848,
+   -0.3675,
+   0.0164
+  ],
+  "consensus_gain_after_12_months": [
+   0.7875,
+   0.1819,
+   1.706
+  ],
+  "change_over_the_year": [
+   0.9724,
+   0.3855,
+   1.8586
+  ],
+  "share_ahead_on_the_day": [
+   0.395,
+   0.2476,
+   0.5475
+  ],
+  "share_ahead_after_12_months": [
+   0.6891,
+   0.5197,
+   0.8361
+  ],
+  "points_above_replacement_given_up_per_1000_value": [
+   1.903,
+   -11.9076,
+   14.9103
+  ],
+  "by_year": {
+   "2019": {
+    "trades": 50,
+    "on_the_day": -0.2381,
+    "after_12_months": 0.5399
+   },
+   "2020": {
+    "trades": 55,
+    "on_the_day": -0.1942,
+    "after_12_months": 0.8213
+   },
+   "2021": {
+    "trades": 14,
+    "on_the_day": -0.0738,
+    "after_12_months": 1.1404
+   }
+  }
+ },
+ "same, for a young veteran": {
+  "trades": 48,
+  "players_received": 40,
+  "players_given": 36,
+  "mean_price": 1037.2393,
+  "consensus_gain_on_the_day": [
+   -0.0929,
+   -0.4154,
+   0.3114
+  ],
+  "consensus_gain_after_12_months": [
+   0.907,
+   -0.0242,
+   2.2534
+  ],
+  "change_over_the_year": [
+   0.9999,
+   0.1354,
+   2.1647
+  ],
+  "share_ahead_on_the_day": [
+   0.4167,
+   0.1875,
+   0.6538
+  ],
+  "share_ahead_after_12_months": [
+   0.7083,
+   0.4651,
+   0.9
+  ],
+  "points_above_replacement_given_up_per_1000_value": [
+   -5.5377,
+   -33.2419,
+   12.6657
+  ],
+  "by_year": {
+   "2019": {
+    "trades": 13,
+    "on_the_day": -0.1364,
+    "after_12_months": 0.4473
+   },
+   "2020": {
+    "trades": 28,
+    "on_the_day": -0.178,
+    "after_12_months": 0.6645
+   },
+   "2021": {
+    "trades": 7,
+    "on_the_day": 0.1586,
+    "after_12_months": 1.9942
+   }
+  }
+ },
+ "received the player whose price had risen more (3 months)": {
+  "trades": 1823,
+  "players_received": 362,
+  "players_given": 329,
+  "mean_price": 1849.1726,
+  "consensus_gain_on_the_day": [
+   -0.0693,
+   -0.1278,
+   -0.0048
+  ],
+  "consensus_gain_after_12_months": [
+   0.1042,
+   -0.0431,
+   0.2475
+  ],
+  "change_over_the_year": [
+   0.1735,
+   0.0256,
+   0.3137
+  ],
+  "share_ahead_on_the_day": [
+   0.4597,
+   0.4147,
+   0.5057
+  ],
+  "share_ahead_after_12_months": [
+   0.5507,
+   0.4979,
+   0.6023
+  ],
+  "points_above_replacement_given_up_per_1000_value": [
+   -0.8277,
+   -5.0038,
+   3.3734
+  ],
+  "by_year": {
+   "2019": {
+    "trades": 520,
+    "on_the_day": -0.1322,
+    "after_12_months": 0.1547
+   },
+   "2020": {
+    "trades": 860,
+    "on_the_day": -0.0891,
+    "after_12_months": 0.0931
+   },
+   "2021": {
+    "trades": 443,
+    "on_the_day": 0.0638,
+    "after_12_months": 0.0627
+   }
+  }
+ },
+ "same, difference in momentum above 0.3": {
+  "trades": 849,
+  "players_received": 274,
+  "players_given": 262,
+  "mean_price": 1431.5972,
+  "consensus_gain_on_the_day": [
+   -0.1407,
+   -0.2413,
+   -0.0225
+  ],
+  "consensus_gain_after_12_months": [
+   0.2513,
+   0.0463,
+   0.4567
+  ],
+  "change_over_the_year": [
+   0.392,
+   0.1902,
+   0.5824
+  ],
+  "share_ahead_on_the_day": [
+   0.4511,
+   0.3873,
+   0.5124
+  ],
+  "share_ahead_after_12_months": [
+   0.5984,
+   0.5235,
+   0.6621
+  ],
+  "points_above_replacement_given_up_per_1000_value": [
+   -1.8797,
+   -7.8962,
+   4.0249
+  ],
+  "by_year": {
+   "2019": {
+    "trades": 229,
+    "on_the_day": -0.2656,
+    "after_12_months": 0.2656
+   },
+   "2020": {
+    "trades": 379,
+    "on_the_day": -0.151,
+    "after_12_months": 0.2947
+   },
+   "2021": {
+    "trades": 241,
+    "on_the_day": 0.0216,
+    "after_12_months": 0.16
+   }
+  }
+ },
+ "same, both in the same age group, difference above 0.3": {
+  "trades": 340,
+  "players_received": 181,
+  "players_given": 173,
+  "mean_price": 1427.1182,
+  "consensus_gain_on_the_day": [
+   -0.0756,
+   -0.221,
+   0.0932
+  ],
+  "consensus_gain_after_12_months": [
+   0.2764,
+   -0.0315,
+   0.5885
+  ],
+  "change_over_the_year": [
+   0.352,
+   0.0223,
+   0.6457
+  ],
+  "share_ahead_on_the_day": [
+   0.4618,
+   0.3673,
+   0.5591
+  ],
+  "share_ahead_after_12_months": [
+   0.5706,
+   0.4666,
+   0.6758
+  ],
+  "points_above_replacement_given_up_per_1000_value": [
+   -5.1345,
+   -14.2046,
+   3.7991
+  ],
+  "by_year": {
+   "2019": {
+    "trades": 85,
+    "on_the_day": -0.1722,
+    "after_12_months": 0.3211
+   },
+   "2020": {
+    "trades": 146,
+    "on_the_day": -0.1514,
+    "after_12_months": 0.2848
+   },
+   "2021": {
+    "trades": 109,
+    "on_the_day": 0.1611,
+    "after_12_months": 0.2192
+   }
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "clock": "New York time, regular-season Sundays"
+ },
+ "by_season": {
+  "2021": {
+   "sundays": 18,
+   "list_from_6_to_13h": 18,
+   "list_after_11h30_when_inactives_are_known": 0,
+   "median_hour_of_last_list_before_13h": 8.3,
+   "sundays_without_any": 0
+  },
+  "2022": {
+   "sundays": 18,
+   "list_from_6_to_13h": 18,
+   "list_after_11h30_when_inactives_are_known": 0,
+   "median_hour_of_last_list_before_13h": 8.2,
+   "sundays_without_any": 0
+  },
+  "2023": {
+   "sundays": 18,
+   "list_from_6_to_13h": 17,
+   "list_after_11h30_when_inactives_are_known": 0,
+   "median_hour_of_last_list_before_13h": 7.6,
+   "sundays_without_any": 1
+  },
+  "2024": {
+   "sundays": 18,
+   "list_from_6_to_13h": 16,
+   "list_after_11h30_when_inactives_are_known": 0,
+   "median_hour_of_last_list_before_13h": 8.8,
+   "sundays_without_any": 2
+  },
+  "2025": {
+   "sundays": 18,
+   "list_from_6_to_13h": 17,
+   "list_after_11h30_when_inactives_are_known": 0,
+   "median_hour_of_last_list_before_13h": 10.2,
+   "sundays_without_any": 1
+  },
+  "2026": {
+   "sundays": 15,
+   "list_from_6_to_13h": 2,
+   "list_after_11h30_when_inactives_are_known": 0,
+   "median_hour_of_last_list_before_13h": 3.8,
+   "sundays_without_any": 0
+  }
+ }
+}

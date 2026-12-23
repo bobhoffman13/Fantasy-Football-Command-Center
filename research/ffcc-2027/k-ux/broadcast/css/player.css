@@ -1,0 +1,55 @@
+/* ---------- Player ---------- */
+.playr { min-height: calc(100dvh - var(--desk-h)); overflow: hidden; }
+.playr.bare { min-height: 0; }
+.playr.bare .p-body { padding-bottom: 26px; }
+.p-bars { position: absolute !important; inset: 0; z-index: 0 !important; display: flex; }
+.p-bars i { flex: 1; background: var(--l); color: #fff; font-style: normal; padding: calc(12px + var(--safe-t)) 8px 0 var(--pad); display: flex; gap: 7px; font-size: 15px; font-weight: 750; line-height: 24px; }
+.p-bars svg { flex: none; width: 22px; height: 22px; }
+.p-body { padding: calc(52px + var(--safe-t)) var(--pad) var(--l3-room); }
+.p-first { font-size: 30px; font-weight: 700; font-stretch: 92%; line-height: 1; margin-bottom: 2px; }
+.p-line { font-size: 16px; margin-top: 10px; }
+.p-call { margin-top: 20px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .5); }
+.p-call h2 { font-size: 34px; font-stretch: 96%; }
+.p-call p { font-size: 17px; line-height: 1.3; font-weight: 550; margin-top: 6px; max-width: 36ch; }
+.pf { margin: 20px calc(-1 * var(--pad)) 0; }
+.pf-f { position: relative; height: clamp(96px, 23vh, 230px); border-block: 4px solid rgb(255 255 255 / .92); overflow: hidden; }
+.pf-f i { position: absolute; top: 0; bottom: 0; }
+.pf-f .yd { inset: 0; background: repeating-linear-gradient(to right, transparent 0 calc(12.5% - 1px), rgb(255 255 255 / .4) calc(12.5% - 1px) 12.5%); }
+.pf-f .bd { background: rgb(0 0 0 / .4); border-inline: 2px solid rgb(255 255 255 / .8); }
+.pf-f .pj { width: 7px; margin-left: -3.500px; background: #fff; }
+.pf-f .dt { width: 11px; height: 11px; margin: -5px 0 0 -5.500px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgb(0 0 0 / .55); bottom: auto; }
+.pf-n { position: relative; height: 34px; }
+.pf-n b { position: absolute; transform: translateX(-50%); font-size: 21px; font-weight: 750; font-stretch: 82%; line-height: 34px; }
+.pf-n .mid { font-size: 31px; font-weight: 850; }
+.pf figcaption { padding: 2px var(--pad) 0; font-size: 14px; line-height: 1.35; }
+.p-off { margin-top: 20px; font-size: 22px; font-weight: 750; }
+.detail > .pickp { padding-block: 18px; content-visibility: visible; }
+.chart .cross { display: none; }
+.chart .cross.on { display: block; }
+.chart .cross line { stroke: var(--text); stroke-width: 1.500; }
+.chart .cross circle { fill: var(--text); }
+.chart.value { touch-action: pan-y; cursor: crosshair; }
+.ranks { display: flex; gap: 34px; margin: 6px 0 10px; }
+.ranks b { display: block; font-size: 44px; font-weight: 850; font-stretch: 72%; line-height: 1; }
+.ranks span { font-size: 15px; }
+.touch li { display: grid; grid-template-columns: 40px 84px 1fr; align-items: center; min-height: 48px; font-size: 16px; }
+.touch li + li { margin-top: 3px; }
+.touch svg { justify-self: center; }
+.touch .own { background: var(--l); color: #fff; }
+.touch .opp { box-shadow: inset 0 0 0 2px var(--l); }
+.touch .opp svg, .touch li:not(.own) svg { color: light-dark(var(--l), #fff); }
+.mind li { padding: 12px 0; display: grid; gap: 3px; font-size: 17px; line-height: 1.3; }
+.mind li + li { border-top: 1px solid var(--hair); }
+.mind span { font-size: 15px; color: var(--soft); }
+.chart .hit { fill: transparent; }
+.chart .gap { stroke: var(--soft); stroke-width: 2; opacity: .6; }
+.chart .exp { fill: var(--soft); }
+.chart .pts { fill: var(--mark); stroke: var(--deep); stroke-width: 2; }
+.chart .wk { cursor: pointer; outline: none; }
+.chart .wk.on .hit, .chart .wk:focus-visible .hit { fill: color-mix(in srgb, var(--mark) 16%, transparent); }
+.chart .area { fill: color-mix(in srgb, var(--mark) 14%, transparent); }
+.chart .ln { fill: none; stroke: var(--mark); stroke-width: 2.500; }
+.chart .pk, .chart .end { fill: var(--mark); }
+.tip { font-size: 15px; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
+summary { min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-height: 719px) and (max-width: 999px) { .p-body { padding-top: calc(44px + var(--safe-t)); } .p-first { font-size: 24px; } .p-call { margin-top: 12px; padding-top: 10px; } .p-call h2 { font-size: 27px; } .p-call p { font-size: 15px; } .pf { margin-top: 12px; } .pf-f { height: 96px; } }

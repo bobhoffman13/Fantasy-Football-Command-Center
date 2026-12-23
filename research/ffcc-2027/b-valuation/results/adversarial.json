@@ -1,0 +1,145 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "what": "hand-made trades in a synthetic league (makeLeague seed 11); numbers show the engine's answer, not evidence about real football",
+  "command": "node research/ffcc-2027/b-valuation/adversarial.mjs"
+ },
+ "cases": [
+  {
+   "id": 1,
+   "from": "brief",
+   "name": "Five mediocre players for one elite",
+   "fools": "price sum",
+   "shown": "price sum says +20% for the side giving the star; its lineup -8.6 a week, title -12.7 points, 4 forced cuts",
+   "pass": true
+  },
+  {
+   "id": 2,
+   "from": "brief",
+   "name": "Spare quarterback in Superflex",
+   "fools": "price, points above replacement",
+   "shown": "same quarterback, same price: +0.0 points a week for a team with two better ones, +7.5 for a team with one",
+   "pass": true
+  },
+  {
+   "id": 3,
+   "from": "brief",
+   "name": "Tight end premium counted twice",
+   "fools": "price raised for the premium on top of league points",
+   "shown": "premium of 2.5 a game enters once: +2.5 in points per game, +1.3 in the lineup, 0 in the price",
+   "pass": true
+  },
+  {
+   "id": 4,
+   "from": "brief",
+   "name": "Contender and rebuilder want the same veteran",
+   "fools": "any single score",
+   "shown": "title +14.8 points for the contender, +4.3 for the rebuilder; both lose 48% of his price in a year",
+   "pass": true
+  },
+  {
+   "id": 5,
+   "from": "brief",
+   "name": "Ageing elite for a young player at equal price and points",
+   "fools": "price, points",
+   "shown": "price 0, this season 0, price in a year +1595, points above replacement in years 2 to 5 +170",
+   "pass": true
+  },
+  {
+   "id": 6,
+   "from": "brief",
+   "name": "Unknown future picks",
+   "fools": "one fixed number per pick",
+   "shown": "first-round pick of the worst against the best team: 3920 and 1775 for the next draft; the gap is 121%, 70%, 30%, 0% one, two, three and four drafts ahead; no title value this season",
+   "pass": true
+  },
+  {
+   "id": 7,
+   "from": "brief",
+   "name": "The same three-for-one with a full bench and with open spots",
+   "fools": "price sum",
+   "shown": "full bench: 2 cuts, net price +187; two open spots: 0 cuts, net price +200",
+   "pass": true
+  },
+  {
+   "id": 8,
+   "from": "brief",
+   "name": "Package that forces out a valuable player",
+   "fools": "price sum",
+   "shown": "received minus given +700, but players worth 1800 must be dropped: net -1100",
+   "pass": true
+  },
+  {
+   "id": 9,
+   "from": "own",
+   "name": "Swap two identical players",
+   "fools": "nothing may move",
+   "shown": "largest change in any quantity 0",
+   "pass": true
+  },
+  {
+   "id": 10,
+   "from": "own",
+   "name": "One trade split into two",
+   "fools": "path-dependent calculators",
+   "shown": "title +1.8 at once, +0.6 and +1.2 in two steps, difference 0",
+   "pass": true
+  },
+  {
+   "id": 11,
+   "from": "own",
+   "name": "Everybody rests in the same week",
+   "fools": "points per game",
+   "shown": "points per game unchanged; week 9 falls by 7.0, week 6 rises by 5.4",
+   "pass": true
+  },
+  {
+   "id": 12,
+   "from": "own",
+   "name": "Selling the only quarterback",
+   "fools": "points lost = his points",
+   "shown": "lineup loss -11.0 a week, not 21: the wire supplies a streamer; title -2.2 points",
+   "pass": true
+  },
+  {
+   "id": 13,
+   "from": "own",
+   "name": "Same average, more uncertainty",
+   "fools": "any score built on averages",
+   "shown": "price, points and lineup average unchanged; title odds: weakest team 8.5 -> 11.2, strongest 29.6 -> 31.0, a dominant team 90.9 -> 90.6",
+   "pass": true
+  },
+  {
+   "id": 14,
+   "from": "own",
+   "name": "Two teams want the same free agent",
+   "fools": "moves valued one team at a time",
+   "shown": "4 open spots filled with 4 different free agents, 4 cuts on the receiving side",
+   "pass": true
+  },
+  {
+   "id": 15,
+   "from": "own",
+   "name": "Trading a player you do not own, or twice",
+   "fools": "silent nonsense",
+   "shown": "4 of 4 impossible trades refused",
+   "pass": true
+  },
+  {
+   "id": 16,
+   "from": "own",
+   "name": "Injured star, and a player on injured reserve",
+   "fools": "points per game x 17",
+   "shown": "lineup +2.9 a week if he plays a quarter of the games, +11.0 if healthy; giving away a reserve player opens no active spot (0 pickups)",
+   "pass": true
+  },
+  {
+   "id": 17,
+   "from": "own",
+   "name": "A position the league does not use",
+   "fools": "crash or invented value",
+   "shown": "lineup +0.0, title +0.0",
+   "pass": true
+  }
+ ]
+}

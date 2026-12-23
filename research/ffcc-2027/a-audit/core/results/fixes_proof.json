@@ -1,0 +1,17 @@
+{
+ "_meta": {
+  "label": "EXECUTED",
+  "script": "prove-fixes.mjs",
+  "note": "fixes.patch applied to a temporary copy of the app"
+ },
+ "auditTestsExpectingFixes": {
+  "pass": 38,
+  "fail": 0,
+  "failed": []
+ },
+ "appSuiteOnPatchedCopy": {
+  "pass": 213,
+  "fail": 0,
+  "failed": []
+ }
+}

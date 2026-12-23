@@ -1,0 +1,678 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "what": "first version of the trade desk (repository commit a0092ca) against the present one: 24 dynasty and 12 redraft leagues with a hidden truth, three proposals per team and goal",
+  "columns": {
+   "firstVersion": "as reported on December 22 (older pick prices, opinions that come true to 24%)",
+   "firstVersionToday": "the same code in the same world as the new one: measured pick prices, opinions that come true to 15%",
+   "now": "present version",
+   "nowWithOldLimits": "present version with the old limits for the price of a weekly point (1500, 750, 250)"
+  },
+  "judgedByNewDesk": "the dynasty proposals of all three, valued by the present desk: nextYearHonest = next-year value likely to be left after a year, passesNewRules = share the present desk would still propose"
+ },
+ "truth": {
+  "firstVersion": {
+   "dynasty, goal now": {
+    "trades": 144,
+    "promisedPoints": [
+     5.14,
+     4.59,
+     5.74
+    ],
+    "realPoints": [
+     4.87,
+     3.88,
+     5.96
+    ],
+    "ownerWorseOff": [
+     0.03,
+     0.01,
+     0.05
+    ],
+    "ownerLosesPoints": [
+     0.13,
+     0.08,
+     0.2
+    ],
+    "nextYearValue": [
+     -648,
+     -864,
+     -467
+    ],
+    "partnerPoints": [
+     -1.71,
+     -2.86,
+     -0.57
+    ],
+    "partnerNextYearValue": [
+     654,
+     482,
+     861
+    ],
+    "partnerWouldBeAFool": [
+     0.1,
+     0.06,
+     0.16
+    ]
+   },
+   "dynasty, goal later": {
+    "trades": 141,
+    "promisedPoints": [
+     -0.91,
+     -1.45,
+     -0.35
+    ],
+    "realPoints": [
+     -1.14,
+     -2.12,
+     -0.09
+    ],
+    "ownerWorseOff": [
+     0,
+     0,
+     0
+    ],
+    "ownerLosesPoints": [
+     0.57,
+     0.47,
+     0.68
+    ],
+    "nextYearValue": [
+     2015,
+     1813,
+     2234
+    ],
+    "partnerPoints": [
+     2.34,
+     1.63,
+     2.95
+    ],
+    "partnerNextYearValue": [
+     -2007,
+     -2250,
+     -1797
+    ],
+    "partnerWouldBeAFool": [
+     0.21,
+     0.12,
+     0.3
+    ]
+   },
+   "redraft, goal now": {
+    "trades": 72,
+    "promisedPoints": [
+     2,
+     1.64,
+     2.5
+    ],
+    "realPoints": [
+     0.98,
+     -0.36,
+     2.26
+    ],
+    "ownerWorseOff": [
+     0.36,
+     0.21,
+     0.54
+    ],
+    "ownerLosesPoints": [
+     0.36,
+     0.21,
+     0.51
+    ],
+    "nextYearValue": [
+     0,
+     0,
+     0
+    ],
+    "partnerPoints": [
+     1.42,
+     0.43,
+     2.53
+    ],
+    "partnerNextYearValue": [
+     0,
+     0,
+     0
+    ],
+    "partnerWouldBeAFool": [
+     0.36,
+     0.24,
+     0.5
+    ]
+   }
+  },
+  "firstVersionToday": {
+   "dynasty, goal now": {
+    "trades": 142,
+    "promisedPoints": [
+     4.93,
+     4.34,
+     5.55
+    ],
+    "realPoints": [
+     4.6,
+     3.74,
+     5.63
+    ],
+    "ownerWorseOff": [
+     0.04,
+     0.01,
+     0.07
+    ],
+    "ownerLosesPoints": [
+     0.12,
+     0.07,
+     0.19
+    ],
+    "nextYearValue": [
+     -673,
+     -877,
+     -503
+    ],
+    "partnerPoints": [
+     -1.54,
+     -2.63,
+     -0.5
+    ],
+    "partnerNextYearValue": [
+     678,
+     512,
+     862
+    ],
+    "partnerWouldBeAFool": [
+     0.06,
+     0.02,
+     0.09
+    ]
+   },
+   "dynasty, goal later": {
+    "trades": 141,
+    "promisedPoints": [
+     -0.79,
+     -1.28,
+     -0.29
+    ],
+    "realPoints": [
+     -1.21,
+     -2.23,
+     -0.23
+    ],
+    "ownerWorseOff": [
+     0,
+     0,
+     0
+    ],
+    "ownerLosesPoints": [
+     0.59,
+     0.5,
+     0.68
+    ],
+    "nextYearValue": [
+     1937,
+     1727,
+     2153
+    ],
+    "partnerPoints": [
+     2.39,
+     1.8,
+     2.99
+    ],
+    "partnerNextYearValue": [
+     -1924,
+     -2170,
+     -1712
+    ],
+    "partnerWouldBeAFool": [
+     0.27,
+     0.21,
+     0.35
+    ]
+   },
+   "redraft, goal now": {
+    "trades": 67,
+    "promisedPoints": [
+     1.75,
+     1.4,
+     2.18
+    ],
+    "realPoints": [
+     1.11,
+     -0.18,
+     2.36
+    ],
+    "ownerWorseOff": [
+     0.33,
+     0.21,
+     0.49
+    ],
+    "ownerLosesPoints": [
+     0.33,
+     0.2,
+     0.48
+    ],
+    "nextYearValue": [
+     0,
+     0,
+     0
+    ],
+    "partnerPoints": [
+     1.34,
+     0.33,
+     2.45
+    ],
+    "partnerNextYearValue": [
+     0,
+     0,
+     0
+    ],
+    "partnerWouldBeAFool": [
+     0.36,
+     0.23,
+     0.5
+    ]
+   }
+  },
+  "now": {
+   "dynasty, goal now": {
+    "trades": 142,
+    "promisedPoints": [
+     5.58,
+     5.02,
+     6.17
+    ],
+    "realPoints": [
+     4.94,
+     4.07,
+     6.04
+    ],
+    "ownerWorseOff": [
+     0.06,
+     0.03,
+     0.09
+    ],
+    "ownerLosesPoints": [
+     0.11,
+     0.06,
+     0.16
+    ],
+    "nextYearValue": [
+     -712,
+     -882,
+     -576
+    ],
+    "partnerPoints": [
+     -2.2,
+     -3.45,
+     -1.04
+    ],
+    "partnerNextYearValue": [
+     722,
+     569,
+     907
+    ],
+    "partnerWouldBeAFool": [
+     0.08,
+     0.04,
+     0.14
+    ]
+   },
+   "dynasty, goal later": {
+    "trades": 123,
+    "promisedPoints": [
+     -1.63,
+     -2.34,
+     -0.91
+    ],
+    "realPoints": [
+     -1.47,
+     -2.79,
+     -0.05
+    ],
+    "ownerWorseOff": [
+     0,
+     0,
+     0
+    ],
+    "ownerLosesPoints": [
+     0.54,
+     0.43,
+     0.63
+    ],
+    "nextYearValue": [
+     1492,
+     1314,
+     1672
+    ],
+    "partnerPoints": [
+     3.48,
+     2.49,
+     4.42
+    ],
+    "partnerNextYearValue": [
+     -1486,
+     -1684,
+     -1300
+    ],
+    "partnerWouldBeAFool": [
+     0.17,
+     0.1,
+     0.25
+    ]
+   },
+   "redraft, goal now": {
+    "trades": 68,
+    "promisedPoints": [
+     1.74,
+     1.38,
+     2.17
+    ],
+    "realPoints": [
+     1.07,
+     -0.2,
+     2.3
+    ],
+    "ownerWorseOff": [
+     0.33,
+     0.21,
+     0.49
+    ],
+    "ownerLosesPoints": [
+     0.33,
+     0.2,
+     0.48
+    ],
+    "nextYearValue": [
+     0,
+     0,
+     0
+    ],
+    "partnerPoints": [
+     1.36,
+     0.39,
+     2.44
+    ],
+    "partnerNextYearValue": [
+     0,
+     0,
+     0
+    ],
+    "partnerWouldBeAFool": [
+     0.37,
+     0.25,
+     0.5
+    ]
+   }
+  },
+  "nowWithOldLimits": {
+   "dynasty, goal now": {
+    "trades": 142,
+    "promisedPoints": [
+     5.28,
+     4.75,
+     5.89
+    ],
+    "realPoints": [
+     5.09,
+     4.23,
+     5.92
+    ],
+    "ownerWorseOff": [
+     0.01,
+     0,
+     0.04
+    ],
+    "ownerLosesPoints": [
+     0.06,
+     0.03,
+     0.11
+    ],
+    "nextYearValue": [
+     -694,
+     -880,
+     -525
+    ],
+    "partnerPoints": [
+     -1.75,
+     -2.78,
+     -0.73
+    ],
+    "partnerNextYearValue": [
+     700,
+     539,
+     900
+    ],
+    "partnerWouldBeAFool": [
+     0.08,
+     0.03,
+     0.13
+    ]
+   },
+   "dynasty, goal later": {
+    "trades": 142,
+    "promisedPoints": [
+     -0.99,
+     -1.52,
+     -0.43
+    ],
+    "realPoints": [
+     -0.86,
+     -1.68,
+     0.03
+    ],
+    "ownerWorseOff": [
+     0,
+     0,
+     0
+    ],
+    "ownerLosesPoints": [
+     0.56,
+     0.46,
+     0.65
+    ],
+    "nextYearValue": [
+     1857,
+     1688,
+     2057
+    ],
+    "partnerPoints": [
+     2.29,
+     1.62,
+     2.85
+    ],
+    "partnerNextYearValue": [
+     -1849,
+     -2081,
+     -1669
+    ],
+    "partnerWouldBeAFool": [
+     0.28,
+     0.19,
+     0.38
+    ]
+   },
+   "redraft, goal now": {
+    "trades": 68,
+    "promisedPoints": [
+     1.74,
+     1.38,
+     2.17
+    ],
+    "realPoints": [
+     1.07,
+     -0.2,
+     2.3
+    ],
+    "ownerWorseOff": [
+     0.33,
+     0.21,
+     0.49
+    ],
+    "ownerLosesPoints": [
+     0.33,
+     0.2,
+     0.48
+    ],
+    "nextYearValue": [
+     0,
+     0,
+     0
+    ],
+    "partnerPoints": [
+     1.36,
+     0.39,
+     2.44
+    ],
+    "partnerNextYearValue": [
+     0,
+     0,
+     0
+    ],
+    "partnerWouldBeAFool": [
+     0.37,
+     0.25,
+     0.5
+    ]
+   }
+  }
+ },
+ "judgedByNewDesk": {
+  "old, now": {
+   "n": 142,
+   "nextYearShown": -673,
+   "nextYearHonest": -903,
+   "passesNewRules": 0.63,
+   "real": 4.6,
+   "costsNextYearValue": 0.8,
+   "costPerPoint": [
+    78,
+    185,
+    280
+   ],
+   "shareOfRosterCost": [
+    0.02,
+    0.046,
+    0.066
+   ],
+   "overPointLimit": 0.09,
+   "overSpendLimit": 0.3,
+   "overHalfOfSpendLimit": 0.65,
+   "byMode": {
+    "contend": 48,
+    "middle": 57,
+    "build": 37
+   }
+  },
+  "old, later": {
+   "n": 141,
+   "nextYearShown": 1937,
+   "nextYearHonest": 1391,
+   "passesNewRules": 0.25,
+   "real": -1.21
+  },
+  "new, now": {
+   "n": 142,
+   "nextYearShown": -712,
+   "nextYearHonest": -712,
+   "passesNewRules": 0.87,
+   "real": 4.94,
+   "costsNextYearValue": 0.73,
+   "costPerPoint": [
+    -9,
+    132,
+    190
+   ],
+   "shareOfRosterCost": [
+    0.017,
+    0.039,
+    0.053
+   ],
+   "overPointLimit": 0.01,
+   "overSpendLimit": 0.06,
+   "overHalfOfSpendLimit": 0.54,
+   "byMode": {
+    "contend": 48,
+    "middle": 57,
+    "build": 37
+   }
+  },
+  "new, later": {
+   "n": 123,
+   "nextYearShown": 1492,
+   "nextYearHonest": 1495,
+   "passesNewRules": 0.87,
+   "real": -1.47
+  },
+  "newWithOldLimits, now": {
+   "n": 142,
+   "nextYearShown": -694,
+   "nextYearHonest": -694,
+   "passesNewRules": 0.85,
+   "real": 5.09,
+   "costsNextYearValue": 0.7,
+   "costPerPoint": [
+    -22,
+    146,
+    217
+   ],
+   "shareOfRosterCost": [
+    0.018,
+    0.043,
+    0.06
+   ],
+   "overPointLimit": 0.04,
+   "overSpendLimit": 0.06,
+   "overHalfOfSpendLimit": 0.54,
+   "byMode": {
+    "contend": 48,
+    "middle": 57,
+    "build": 37
+   }
+  },
+  "newWithOldLimits, later": {
+   "n": 142,
+   "nextYearShown": 1857,
+   "nextYearHonest": 1857,
+   "passesNewRules": 0.25,
+   "real": -0.86
+  }
+ },
+ "recall": {
+  "firstVersion": {
+   "bestGainShare": [
+    0.871,
+    0.76,
+    0.946
+   ],
+   "top10TargetsFound": [
+    0.68,
+    0.547,
+    0.81
+   ],
+   "gainShareOfTop10": [
+    0.607,
+    0.485,
+    0.72
+   ],
+   "worstBestGainShare": 0
+  },
+  "now": {
+   "bestGainShare": [
+    0.904,
+    0.837,
+    0.965
+   ],
+   "top10TargetsFound": [
+    0.69,
+    0.545,
+    0.823
+   ],
+   "gainShareOfTop10": [
+    0.637,
+    0.493,
+    0.77
+   ],
+   "worstBestGainShare": 0.611
+  }
+ }
+}

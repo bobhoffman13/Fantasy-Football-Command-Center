@@ -1,0 +1,81 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "nflverse games.parquet, regular seasons 2018 to 2026",
+  "note": "Only matters when the week lookup fails at start. \"gameDays\" are September to December, \"jan\" is January."
+ },
+ "bySeason": {
+  "2018": {
+   "gameDays": 79,
+   "wrong": 28,
+   "sundaysWrong": 0,
+   "janGameDays": 0,
+   "janWrong": 0
+  },
+  "2019": {
+   "gameDays": 79,
+   "wrong": 43,
+   "sundaysWrong": 0,
+   "janGameDays": 0,
+   "janWrong": 0
+  },
+  "2020": {
+   "gameDays": 73,
+   "wrong": 0,
+   "sundaysWrong": 0,
+   "janGameDays": 1,
+   "janWrong": 1
+  },
+  "2021": {
+   "gameDays": 80,
+   "wrong": 0,
+   "sundaysWrong": 0,
+   "janGameDays": 4,
+   "janWrong": 4
+  },
+  "2022": {
+   "gameDays": 83,
+   "wrong": 0,
+   "sundaysWrong": 0,
+   "janGameDays": 3,
+   "janWrong": 3
+  },
+  "2023": {
+   "gameDays": 84,
+   "wrong": 16,
+   "sundaysWrong": 0,
+   "janGameDays": 2,
+   "janWrong": 2
+  },
+  "2024": {
+   "gameDays": 85,
+   "wrong": 48,
+   "sundaysWrong": 0,
+   "janGameDays": 2,
+   "janWrong": 2
+  },
+  "2025": {
+   "gameDays": 85,
+   "wrong": 64,
+   "sundaysWrong": 16,
+   "janGameDays": 2,
+   "janWrong": 2
+  },
+  "2026": {
+   "gameDays": 81,
+   "wrong": 0,
+   "sundaysWrong": 0,
+   "janGameDays": 5,
+   "janWrong": 5
+  }
+ },
+ "total": {
+  "gameDays": 729,
+  "wrong": 199,
+  "sundaysWrong": 16,
+  "janGameDays": 19,
+  "janWrong": 19
+ },
+ "shareWrongSepToDec": 0.273,
+ "shareWrongJanuary": 1
+}

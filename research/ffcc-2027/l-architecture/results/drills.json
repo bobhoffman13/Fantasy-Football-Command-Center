@@ -1,0 +1,124 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC world, prototype of this directory, not the app",
+  "sentences": "sees = what the prototype said, word for word"
+ },
+ "drills": [
+  {
+   "drill": "PC without power for a week",
+   "sees": [
+    "season list, absent players and byes removed, 7 days old. Substitute: PlayerProfiler, this week is for week 15. Costs about 0.3 to 0.4 points a week.",
+    "League One: Start Ellis Okonrae and Tobin Greymantle instead of Dray Mossgrove and Lior Iverdale. Ellis Okonrae projects for 7.9 points, Tobin Greymantle for 8. That is a gain of 8.5 points. Dray Mossgrove is listed as out. Confidence is medium. Decide by Sun, Dec 27, 10:00 AM. Careful: season list, absent players and byes removed, 7 days old. Substitute: PlayerProfiler, this week is for week 15. Costs about 0.3 to 0.4 points a week.",
+    "League One: no line-up advice, no usable list for week 16. But Dray Mossgrove cannot play."
+   ],
+   "works": "everything; the season list replaces this week's list for up to ten days",
+   "refused": "last week's list. After ten days: no line-up advice, but a starter who cannot play is still named",
+   "recovers": "by itself when the PC is back, or in two minutes by hand: download the file on the phone and pick it in the app"
+  },
+  {
+   "drill": "Phone without internet at kick-off",
+   "sees": [
+    "starters: Not checked since the inactive lists came out. Look in Sleeper before kickoff.",
+    "injury status: Sleeper, as of Sun, Dec 27, 7:00 AM (3 hours ago). This copy is older than the final list of inactive players"
+   ],
+   "works": "line-ups, lists and advice as of the last time the app was open",
+   "refused": "nothing is hidden, but nothing counts as final: \"older than the final list of inactive players\"",
+   "recovers": "by itself at the next refresh with a connection"
+  },
+  {
+   "drill": "Sleeper unavailable",
+   "sees": [
+    "Sleeper, week: empty answer",
+    "injury status: Sleeper, as of Sun, Dec 27, 7:00 AM (2 hours ago). This copy is older than the final list of inactive players",
+    "League One: no advice, last confirmed 32 hours ago."
+   ],
+   "works": "the last rosters and lists, with their age",
+   "refused": "advice on rosters older than 24 hours; an empty answer never replaces saved rosters",
+   "recovers": "by itself at the next refresh"
+  },
+  {
+   "drill": "PlayerProfiler gone or its file changed",
+   "sees": [
+    "PlayerProfiler, weekly list: the provider changed the file: no column player_id, projected_points"
+   ],
+   "works": "the last good list for this week; next week the season list",
+   "refused": "the changed file. It never replaces the good one",
+   "recovers": "not by itself, and not by hand: the reader needs a small repair. Until then the season list, or decide in Sleeper"
+  },
+  {
+   "drill": "Key expired",
+   "sees": [
+    "PlayerProfiler lists: GitHub refuses the key: expired, or not allowed for this repository. Make a new one and paste it in Setup."
+   ],
+   "works": "Sleeper, the lists already on the phone, trades, drafts. Notes wait on the phone",
+   "refused": "PlayerProfiler updates and sending notes",
+   "recovers": "paste a new key; waiting notes are sent then, each exactly once"
+  },
+  {
+   "drill": "Live draft, the connection drops",
+   "sees": [
+    "Sleeper, as of Sat, Aug 28, 11:00 AM (60 seconds ago)",
+    "last confirmed 5 minutes ago"
+   ],
+   "works": "advice goes on: type the picks you hear, two taps each",
+   "refused": "the word \"live\" after 20 seconds without an answer; after two minutes the old list of picks counts as refused until you type or the connection is back",
+   "recovers": "by itself; the real picks replace the typed ones"
+  },
+  {
+   "drill": "Budget or free quota used up",
+   "sees": [
+    "history: History job, as of Tue, Dec 15, 4:00 AM (12 days ago). Nothing else depends on it.",
+    "text by: plain code (the monthly budget is used up)"
+   ],
+   "works": "everything; the plain explanation is shown, all advice stays the same",
+   "refused": "any further request to a language model: 24 of 60 were made, $0.0096 of $0.0100 spent",
+   "recovers": "by itself on the first day of the next month"
+  },
+  {
+   "drill": "A job that ran twice",
+   "sees": [
+    "nothing"
+   ],
+   "works": "everything",
+   "refused": "the second paid request with the same name",
+   "recovers": "nothing to repair: the second run finds nothing new; one note, not two"
+  },
+  {
+   "drill": "Wrong clock or other time zone",
+   "sees": [
+    "The clock of this phone is 26.0 hours behind. I use the time of the web server.",
+    "injury status: Sleeper, age unknown. The clock of this device is wrong: it shows an earlier time than the last visit. Dated in the future, so its age is unknown"
+   ],
+   "works": "the right week and the right deadline, also in Tokyo",
+   "refused": "the word \"current\" for anything while the clock is wrong and there is no connection",
+   "recovers": "by itself at the next refresh with a connection"
+  },
+  {
+   "drill": "Damaged or full storage on the phone",
+   "sees": [
+    "season list, absent players and byes removed, today. Substitute: PlayerProfiler, this week is missing. Costs about 0.3 to 0.4 points a week. The copy on this phone is damaged."
+   ],
+   "works": "the older of two copies, otherwise the next source",
+   "refused": "a damaged copy; a note is never shown as saved when it is not",
+   "recovers": "by itself at the next refresh; a full phone needs space"
+  },
+  {
+   "drill": "Phone lost",
+   "sees": [
+    "the same advice as on the old phone"
+   ],
+   "works": "everything after signing in with the key",
+   "refused": "nothing",
+   "recovers": "enter the league name and a new key. Lost for good: notes that had not been sent yet"
+  },
+  {
+   "drill": "The assistant sends nonsense or orders",
+   "sees": [
+    "R2D2: Wait for the final list?"
+   ],
+   "works": "everything",
+   "refused": "12 of 13 files: unknown fields, unknown options, old briefings, other versions, repeats",
+   "recovers": "nothing to repair: there is no code that could carry out an order"
+  }
+ ]
+}

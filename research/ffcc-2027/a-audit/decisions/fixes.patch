@@ -1,0 +1,1087 @@
+--- a/js/activity.js
++++ b/js/activity.js
+@@ -35,7 +35,7 @@
+     leagues.map(async (l) => {
+       try {
+         const tx = await getTransactions(l.league_id, week);
+-        return (tx || []).map((t) => ({
++        return (tx || []).filter((t) => t.status === 'complete').map((t) => ({ // failed claims still list their add
+           id: `${l.league_id}_${t.transaction_id || t.created}`,
+           type: t.type,
+           status: t.status,
+@@ -44,6 +44,7 @@
+           created: t.created,
+           adds: t.adds || null,
+           drops: t.drops || null,
++          picks: t.draft_picks || [],
+           rosterIds: t.roster_ids || [],
+         }));
+       } catch {
+--- a/js/api/sleeper.js
++++ b/js/api/sleeper.js
+@@ -165,13 +165,13 @@
+ 
+ let playersMem = null; // { data, fetchedAt }
+ 
+-export async function getPlayers({ force = false, onProgress } = {}) {
+-  if (!force && playersMem && Date.now() - playersMem.fetchedAt < PLAYERS_CACHE_MS) {
++export async function getPlayers({ force = false, onProgress, maxAgeMs = PLAYERS_CACHE_MS } = {}) {
++  if (!force && playersMem && Date.now() - playersMem.fetchedAt < maxAgeMs) {
+     return playersMem.data;
+   }
+   if (!force) {
+     const stored = await idbGet('playerCache');
+-    if (stored && stored.data && Date.now() - stored.fetchedAt < PLAYERS_CACHE_MS) {
++    if (stored && stored.data && Date.now() - stored.fetchedAt < maxAgeMs) {
+       playersMem = stored;
+       return stored.data;
+     }
+--- a/js/lib/actionplan.js
++++ b/js/lib/actionplan.js
+@@ -33,7 +33,7 @@
+ // --- posture -----------------------------------------------------------------
+ 
+ // Decide how much this league's advice should weight now vs later.
+-export function leaguePosture({ isDynasty, standings = [], myOwnerId, playoffSpots = 6, week = null, inSeason = false }) {
++export function leaguePosture({ isDynasty, standings = [], myOwnerId, playoffSpots = 6, week = null, inSeason = false, playoffWeekStart = 15 }) {
+   if (!isDynasty) {
+     return { key: 'redraft', label: 'Win now', detail: 'Redraft league — every move is judged on this season only.', wNow: 1, wFuture: 0 };
+   }
+@@ -46,15 +46,17 @@
+     return { key: 'bubble', label: 'Balanced', detail: 'Dynasty — no results yet, so this weighs winning now and building for later about evenly.', wNow: 0.55, wFuture: 0.45 };
+   }
+ 
+-  const leader = standings[0];
+-  const gamesBack = leader ? (leader.wins - me.wins) : 0;
+-  const lateSeason = week != null && week >= 8;
++  // Distance to the LAST playoff spot, judged against the games that are left.
++  const cut = standings[Math.min(playoffSpots, standings.length) - 1];
++  const gamesBack = cut ? (cut.wins - me.wins) : 0;
++  const gamesLeft = Math.max(1, playoffWeekStart - (week ?? 1));
++  const lateSeason = week != null && week >= 8 && gamesBack >= Math.ceil(gamesLeft / 2);
+ 
+   if (seed <= Math.max(3, Math.ceil(playoffSpots / 2))) {
+     return { key: 'contending', label: 'Contending', detail: `Dynasty — you're the ${ordinal(seed)} seed. Push for it, but don't mortgage the future.`, wNow: 0.7, wFuture: 0.3 };
+   }
+   if (lateSeason && (seed > playoffSpots) && gamesBack >= 2) {
+-    return { key: 'rebuilding', label: 'Rebuilding', detail: `Dynasty — ${ordinal(seed)} of ${standings.length} and ${gamesBack} games back this late. This year is gone; play for next year.`, wNow: 0.2, wFuture: 0.8 };
++    return { key: 'rebuilding', label: 'Rebuilding', detail: `Dynasty — ${ordinal(seed)} of ${standings.length} and ${gamesBack} games behind the last playoff spot this late. This year is gone; play for next year.`, wNow: 0.2, wFuture: 0.8 };
+   }
+   return { key: 'bubble', label: 'On the bubble', detail: `Dynasty — ${ordinal(seed)} of ${standings.length}. Still alive, so keep both eyes open.`, wNow: 0.55, wFuture: 0.45 };
+ }
+@@ -83,11 +85,12 @@
+   } = input || {};
+ 
+   const seasonType = nflState?.season_type || '';
+-  const inSeason = seasonType === 'regular' || seasonType === 'post';
++  const inSeason = seasonType === 'regular'; // 'post' is the NFL's playoffs: fantasy seasons are over
+   const week = nflState?.display_week != null ? Number(nflState.display_week) : null;
+   const playoffSpots = Number(league?.settings?.playoff_teams) || 6;
+ 
+-  const posture = leaguePosture({ isDynasty, standings, myOwnerId, playoffSpots, week, inSeason });
++  const posture = leaguePosture({ isDynasty, standings, myOwnerId, playoffSpots, week, inSeason,
++    playoffWeekStart: Number(league?.settings?.playoff_week_start) || 15 });
+ 
+   if (!myRoster || !myPlayers.length) return { posture, actions: [], candidates: 0 };
+ 
+@@ -100,19 +103,25 @@
+     standings, myOwnerId, consensus, arbThreshold, inSeason, week, nflState, weekly,
+   };
+ 
++  // Sleeper sends 99 (or 0) when a league has no trade deadline.
++  const deadline = Number(league?.settings?.trade_deadline) || 0;
++  const tradesOpen = !inSeason || !(deadline > 0 && deadline < 99 && week != null && week > deadline);
++  const needs = tradesOpen ? genPositionalWeakness(ctx) : [];
++  const weak = new Set(needs.map((c) => c.key));
+   const candidates = [
+     ...genUnfilledSlots(ctx),
+     ...genLineupSwaps(ctx),
+     ...genFreeAgents(ctx),
+-    ...genPositionalWeakness(ctx),
+-    ...genSellHigh(ctx),
+-    ...genBuyLow(ctx),
+-    ...genAgingAssets(ctx),
++    ...needs,
++    // Never sell at a position the same plan calls too thin.
++    ...(tradesOpen ? [...genSellHigh(ctx), ...genAgingAssets(ctx)].filter((c) => !weak.has(`need:${c.pos}`)) : []),
++    ...(tradesOpen ? genBuyLow(ctx) : []),
+     ...genRosterHygiene(ctx),
+   ].filter(Boolean);
+ 
+   for (const c of candidates) {
+-    c.score = posture.wNow * clamp(c.nowImpact ?? 0) + posture.wFuture * clamp(c.futureImpact ?? 0);
++    c.score = posture.wNow * clamp(c.nowImpact ?? 0) + posture.wFuture * clamp(c.futureImpact ?? 0)
++      + (c.must ? 1 : 0); // points for this week come before every idea for later
+     c.guardrail = c.guardrail || guardrailFor(c, posture);
+   }
+ 
+@@ -122,9 +131,12 @@
+   // Cap per category so the plan stays varied.
+   const perCategory = new Map();
+   const picked = [];
++  const named = new Set(); // one line per player
+   for (const c of live) {
++    if (c.playerId && named.has(c.playerId)) continue;
+     const n = perCategory.get(c.category) || 0;
+-    if (n >= MAX_PER_CATEGORY) continue;
++    if (n >= MAX_PER_CATEGORY && !c.must) continue;
++    if (c.playerId) named.add(c.playerId);
+     perCategory.set(c.category, n + 1);
+     picked.push(c);
+     if (picked.length >= planSize) break;
+@@ -153,7 +165,7 @@
+   }
+   if (c.category === 'buy' || c.category === 'need') {
+     return posture.key === 'contending'
+-      ? 'Paying a future 1st is defensible here — you’re the one with a real shot.'
++      ? 'Paying up is defensible here — you’re the one with a real shot.'
+       : 'Cap the cost: no future 1sts for win-now pieces while you’re not a favorite.';
+   }
+   return null;
+@@ -196,12 +208,23 @@
+   if (!ctx.inSeason) return [];
+   const opt = lineupOf(ctx);
+   if (!opt) return [];
+-  return opt.unfilled.slice(0, 2).map((slot) => ({
++  // A starter without a projection scores nothing (on bye, out), provided this week's file
++  // covers his position at all. Sleeper itself does not say who is on bye.
++  const current = ctx.weekly && (ctx.weekly.week == null || ctx.week == null || Number(ctx.weekly.week) === Number(ctx.week));
++  const covered = new Set(!current ? [] : [...ctx.myPlayers, ...ctx.opponentPlayers]
++    .filter((p) => ctx.weekly.byPlayerId?.has(p.playerId)).map(primaryPos));
++  const idleAt = new Map(opt.starters
++    .filter((s) => s.player && s.player.weekly?.proj == null && covered.has(primaryPos(s.player)))
++    .map((s) => [s.slot, s.player.name]));
++  return [...opt.unfilled, ...idleAt.keys()].slice(0, 2).map((slot) => ({
+     key: `slot:${slot}`,
++    must: true,
+     category: 'lineup',
+     horizon: 'now',
+     title: `Fill your empty ${slot} slot`,
+-    detail: `Nobody on your roster can start at ${slot} this week — that slot scores zero unless you add someone.`,
++    detail: idleAt.has(slot)
++      ? `${idleAt.get(slot)} has no projection this week (on bye, out or missing from your file) and nobody else on your roster can start at ${slot}.`
++      : `Nobody on your roster can start at ${slot} this week — that slot scores zero unless you add someone.`,
+     why: ['An unfilled starting slot is the single most expensive thing on a roster.'],
+     nowImpact: 1,
+     futureImpact: 0,
+@@ -220,9 +243,18 @@
+   const optimalIds = new Set(opt.starters.filter((s) => s.player).map((s) => s.player.playerId));
+   const shouldStart = opt.starters.map((s) => s.player).filter((p) => p && !current.has(p.playerId));
+   const shouldSit = ctx.myPlayers.filter((p) => current.has(p.playerId) && !optimalIds.has(p.playerId));
+-  if (!shouldStart.length || !shouldSit.length) return [];
++  if (!shouldStart.length) return [];
+ 
+   const isWeekly = !!ctx.weekly;
++  if (isWeekly && ctx.weekly.week != null && ctx.week != null && Number(ctx.weekly.week) !== Number(ctx.week)) {
++    return [{
++      key: `week:${ctx.week}`, category: 'lineup', horizon: 'now', must: true,
++      title: `Load your week ${ctx.week} rankings`,
++      detail: `Your weekly rankings are for week ${ctx.weekly.week}. Start and sit advice waits for the new file.`,
++      why: ['Last week’s projections know nothing about this week’s byes, injuries and opponents.'],
++      nowImpact: 1, futureImpact: 0, cta: { label: 'Open setup', view: 'setup' },
++    }];
++  }
+   const sortKey = (p) => (isWeekly ? (p.weekly?.rank ?? 99999) : (p.rank ?? 99999));
+   shouldStart.sort((a, b) => sortKey(a) - sortKey(b));
+   shouldSit.sort((a, b) => sortKey(b) - sortKey(a));
+@@ -230,24 +262,39 @@
+   const out = [];
+   // Pair on position eligibility so a recommendation names the player actually
+   // being replaced, and matches what the Lineup tab shows.
+-  for (const { inP, outP } of pairLineupChanges(shouldStart, shouldSit).slice(0, 2)) {
+-    if (!outP) continue;
++  for (const { inP, outP } of pairLineupChanges(shouldStart, shouldSit).slice(0, 4)) {
++    if (!outP) {
++      out.push({
++        key: `lineup:empty>${inP.playerId}:${ctx.week ?? ''}`, category: 'lineup', horizon: 'now', must: true,
++        title: `Put ${inP.name} into your empty slot`,
++        detail: `A starting slot is empty in Sleeper and ${inP.name} can fill it.`,
++        why: ['An empty slot scores zero.'],
++        nowImpact: 1, futureImpact: 0, cta: { label: 'Open lineup', view: 'lineup' },
++      });
++      continue;
++    }
++    // Out, on bye, or without a line in this week's projections: he scores nothing.
++    const idle = !outP.startable || (isWeekly && outP.weekly?.proj == null);
+ 
+     // Weekly sets are ranked by projected points, so the gap is stated in points —
+     // which is what the recommendation actually rests on — rather than rank spots.
+     let gap, detail, why;
+     if (isWeekly) {
+-      const a = inP.weekly?.proj, b = outP.weekly?.proj;
+-      if (a == null || b == null || a <= b) continue;
++      const a = inP.weekly?.proj, b = idle ? 0 : outP.weekly.proj;
++      if (a == null || a <= b) continue;
+       gap = a - b;
+       const wk = ctx.weekly.week != null ? `week ${ctx.weekly.week}` : 'this week';
+-      detail = `${inP.name} projects ${gap.toFixed(1)} more points in ${wk} and is currently on your bench.`;
+-      why = [`Your ${wk} projections have ${inP.name} at ${a.toFixed(1)} and ${outP.name} at ${b.toFixed(1)}.`];
++      detail = idle
++        ? `${outP.name} has no projection for ${wk} (out, on bye or missing from your file). ${inP.name} projects ${a.toFixed(1)} points and is on your bench.`
++        : `${inP.name} projects ${gap.toFixed(1)} more points in ${wk} and is currently on your bench.`;
++      why = idle ? [`If ${outP.name} does not play, his slot scores zero.`]
++        : [`Your ${wk} projections have ${inP.name} at ${a.toFixed(1)} and ${outP.name} at ${b.toFixed(1)}.`];
+       if (inP.weekly?.opponent) why.push(`${inP.name} draws ${inP.weekly.opponent}.`);
+     } else {
+       gap = (outP.rank ?? 300) - (inP.rank ?? 300);
+-      if (gap <= 0) continue;
+-      detail = `${inP.name} is ${gap} spots higher in the rankings assigned to this league and is currently on your bench.`;
++      if (gap <= 0 && !idle) continue;
++      detail = idle ? `${outP.name} cannot play this week. ${inP.name} can, and is on your bench.`
++        : `${inP.name} is ${gap} spots higher in the rankings assigned to this league and is currently on your bench.`;
+       why = [`Your rankings have ${inP.name} at #${inP.rank ?? '—'} and ${outP.name} at #${outP.rank ?? '—'}.`];
+     }
+     const rw = realWorldNote(outP);
+@@ -259,7 +306,8 @@
+       title: `Start ${inP.name} over ${outP.name}`,
+       detail,
+       why,
+-      nowImpact: clamp(isWeekly ? 0.55 + gap / 12 : 0.55 + gap / 120, 0, 1),
++      must: idle || (isWeekly && gap >= 3),
++      nowImpact: idle ? 1 : clamp(isWeekly ? 0.55 + gap / 12 : 0.55 + gap / 120, 0, 1),
+       futureImpact: 0,
+       cta: { label: 'Open lineup', view: 'lineup' },
+     });
+@@ -277,7 +325,7 @@
+   const worstByPos = new Map();
+   for (const p of pool) {
+     const pos = primaryPos(p);
+-    if (!CORE_POSITIONS.includes(pos)) continue;
++    if (!CORE_POSITIONS.includes(pos) || p.rank == null) continue; // no rank: nothing to compare
+     const cur = worstByPos.get(pos);
+     if (!cur || (p.rank ?? 99999) > (cur.rank ?? 99999)) worstByPos.set(pos, p);
+   }
+@@ -288,9 +336,13 @@
+     const pos = primaryPos(fa);
+     if (!CORE_POSITIONS.includes(pos) || seenPos.has(pos)) continue;
+     const incumbent = worstByPos.get(pos);
+-    if (!incumbent || fa.rank == null) continue;
++    if (!incumbent || fa.rank == null || !fa.startable) continue;
+     const gap = (incumbent.rank ?? 99999) - fa.rank;
+     if (gap < 15) continue;
++    // With this week's projections at hand, "win now" means more points this week.
++    const proj = ctx.weekly?.byPlayerId?.get(fa.playerId)?.proj;
++    const soon = !ctx.weekly || (proj != null && proj > (incumbent.weekly?.proj ?? 0));
++    if (!soon && !ctx.isDynasty) continue;
+     seenPos.add(pos);
+ 
+     const why = [`Free agent at #${fa.rank} in your rankings vs ${incumbent.name} at #${incumbent.rank ?? '—'}.`];
+@@ -303,11 +355,11 @@
+     out.push({
+       key: `fa:${fa.playerId}`,
+       category: 'freeagent',
+-      horizon: ctx.isDynasty && young ? 'both' : 'now',
++      horizon: !soon ? 'future' : ctx.isDynasty && young ? 'both' : 'now',
+       title: `Add ${fa.name} (${pos})`,
+       detail: `Available right now and ${gap} spots better than your weakest starting ${pos}.`,
+       why,
+-      nowImpact: clamp(0.5 + gap / 150, 0, 1),
++      nowImpact: soon ? clamp(0.5 + gap / 150, 0, 1) : 0,
+       futureImpact: ctx.isDynasty && young ? 0.55 : 0.1,
+       cta: { label: 'Open free agents', view: 'freeagents' },
+     });
+@@ -325,6 +377,7 @@
+     byRosterId.get(p.rosterId).push(p);
+   }
+   if (!byRosterId.size) return [];
++  if (!ctx.myPlayers.some((p) => p.lifetimeValue != null)) return []; // no values, no verdict
+ 
+   const groupValue = (players, pos, need) => players
+     .filter((p) => primaryPos(p) === pos && p.lifetimeValue != null)
+@@ -339,7 +392,7 @@
+     const mine = groupValue(ctx.myPlayers, pos, need);
+     const others = [...byRosterId.values()].map((list) => groupValue(list, pos, need));
+     if (others.length < 3) continue;
+-    const worseThanMe = others.filter((v) => v < mine).length;
++    const worseThanMe = others.filter((v) => v <= mine).length;
+     const place = others.length + 1 - worseThanMe; // 1 = best in league
+     const total = others.length + 1;
+     if (place <= Math.ceil(total * 0.65)) continue; // only flag genuine bottom-third holes
+@@ -381,6 +434,8 @@
+     const rising = (p.consensus?.trend || 0) > 0;
+     return {
+       key: `sell:${p.playerId}`,
++      playerId: p.playerId,
++      pos: primaryPos(p),
+       category: 'sell',
+       horizon: ctx.isDynasty ? 'both' : 'now',
+       title: `Sell ${p.name} while the market is high`,
+@@ -413,6 +468,8 @@
+     const cooling = (p.consensus?.trend || 0) < 0;
+     return {
+       key: `buy:${p.playerId}`,
++      playerId: p.playerId,
++      pos: primaryPos(p),
+       category: 'buy',
+       horizon: ctx.isDynasty && young ? 'future' : 'both',
+       title: `Buy low on ${p.name}${p.owner ? ` from ${p.owner}` : ''}`,
+@@ -448,6 +505,8 @@
+     if (mk) why.push(`Market: ${mk}.`);
+     return {
+       key: `age:${p.playerId}`,
++      playerId: p.playerId,
++      pos: primaryPos(p),
+       category: 'age',
+       horizon: 'future',
+       title: `Move ${p.name} before the age cliff`,
+@@ -462,14 +521,16 @@
+ 
+ // 8. Roster hygiene: a long-term injury eating a bench spot when IR is open.
+ function genRosterHygiene(ctx) {
+-  const slots = ctx.league?.roster_positions || [];
+-  const irSlots = slots.filter((s) => s === 'IR').length;
++  const set = ctx.league?.settings || {};
++  // Sleeper keeps IR slots in the settings, not in roster_positions.
++  const irSlots = Number(set.reserve_slots) || (ctx.league?.roster_positions || []).filter((s) => s === 'IR').length;
++  const allowed = new Set(['IR', 'PUP', ...((set.reserve_allow_out ?? 1) ? ['Out'] : []), ...((set.reserve_allow_na ?? 1) ? ['NA'] : []), ...((set.reserve_allow_sus ?? 1) ? ['Sus'] : [])]);
+   if (!irSlots) return [];
+   const onIr = new Set(ctx.myRoster?.reserve || []);
+   if (onIr.size >= irSlots) return [];
+ 
+   const stashable = ctx.myPlayers
+-    .filter((p) => !onIr.has(p.playerId) && p.injuryStatus && ['IR', 'PUP', 'Out', 'NA', 'Sus'].includes(p.injuryStatus))
++    .filter((p) => !onIr.has(p.playerId) && allowed.has(p.injuryStatus))
+     .sort((a, b) => (a.rank ?? 99999) - (b.rank ?? 99999))
+     .slice(0, 1);
+ 
+--- a/js/lib/alertconfig.js
++++ b/js/lib/alertconfig.js
+@@ -51,6 +51,7 @@
+     season: session.nflState?.season || settings.season,
+     pushover: { token: settings.notifCreds.pushoverToken || '', user: settings.notifCreds.pushoverUser || '' },
+     interest,
++    playersLoaded: !!players, // without the player database there are no rankings to export
+     leagues,
+   };
+ }
+--- a/js/lib/league.js
++++ b/js/lib/league.js
+@@ -21,7 +21,7 @@
+   const usersById = {};
+   for (const u of users || []) usersById[u.user_id] = u;
+ 
+-  const myRoster = (rosters || []).find((r) => r.owner_id === settings.userId) || null;
++  const myRoster = (rosters || []).find((r) => r.owner_id === settings.userId || (r.co_owners || []).includes(settings.userId)) || null;
+   const { ranking, byPlayerId, diagnostic } = getRankingLookup(leagueId, players);
+   // Weekly rankings are resolved here but read ONLY by the Lineup tab. Every other
+   // view keeps using rankingLookup and is unaffected by a weekly upload.
+@@ -73,3 +73,8 @@
+   for (const r of rosters || []) for (const id of r.players || []) set.add(id);
+   return set;
+ }
++
++// Rookies of a dynasty league belong to its rookie draft until that draft is over.
++export function rookiesLocked(league, isDynasty) {
++  return !!isDynasty && ['pre_draft', 'drafting'].includes(league?.status);
++}
+--- a/js/lib/lineup.js
++++ b/js/lib/lineup.js
+@@ -147,5 +147,8 @@
+ export function dropCandidate(lineupAfterAdd, keepIds = new Set()) {
+   const pool = lineupAfterAdd.bench.filter((p) => !keepIds.has(p.playerId));
+   if (!pool.length) return null;
+-  return pool.reduce((worst, p) => (seasonRankOf(p) > seasonRankOf(worst) ? p : worst));
++  // A player without a rank is missing from your file, not worthless.
++  const ranked = pool.filter((p) => p.rank != null);
++  if (!ranked.length) return null;
++  return ranked.reduce((worst, p) => (seasonRankOf(p) > seasonRankOf(worst) ? p : worst));
+ }
+--- a/js/lib/rosterrank.js
++++ b/js/lib/rosterrank.js
+@@ -20,6 +20,7 @@
+   const req = {};
+   for (const slot of rosterPositions || []) {
+     if (EXACT_POSITIONS.has(slot)) req[slot] = (req[slot] || 0) + 1;
++    else if (slot === 'SUPER_FLEX') req.QB = (req.QB || 0) + 1; // the second quarterback starts there
+   }
+   return req;
+ }
+@@ -27,12 +28,17 @@
+ // Why a player can't be cut for a pickup, or null if he can.
+ // keepIds: IR / taxi players — they don't hold an active roster spot, so cutting
+ // them doesn't make room for anyone.
+-function protectedReason(p, keepIds) {
++function protectedReason(p, keepIds, startIds) {
+   if (keepIds.has(p.playerId)) return 'Not in an active roster spot';
+   if (p.rank == null && p.positions?.some((pos) => UNRANKED_OK.has(pos))) return 'K/DEF are usually absent from dynasty rankings';
++  if (p.rank == null) return 'Not in your rankings: check his name before you cut him';
++  if (startIds.has(p.playerId)) return 'Starts for you this week';
+   return null;
+ }
+ 
++// A smaller difference in rank is noise, not a reason to cut anyone.
++const MIN_GAP = 5;
++
+ // roster:       enriched players on your roster (taxi + IR included)
+ // freeAgents:   enriched unrostered players (unranked ones are ignored)
+ // rosterPositions: league.roster_positions (starting slots + BN)
+@@ -43,10 +49,10 @@
+ //   cutIds:  ids suggested for a drop        bubbleIds: the next few weakest players
+ //   openSpots, freeAgents (ranked, best-first, each with wouldBe = roster stack slot)
+ // }
+-export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = new Set(), bubbleSize = 3, maxSwaps = 10 }) {
++export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = new Set(), startIds = new Set(), bubbleSize = 3, maxSwaps = 10 }) {
+   const ranked = [...roster]
+     .sort((a, b) => rankKey(a) - rankKey(b) || a.name.localeCompare(b.name))
+-    .map((p, i) => ({ ...p, stackRank: i + 1, protected: protectedReason(p, keepIds) }));
++    .map((p, i) => ({ ...p, stackRank: i + 1, protected: protectedReason(p, keepIds, startIds) }));
+ 
+   // Position rank within your own roster ("your WR3").
+   const posCount = {};
+@@ -87,7 +93,7 @@
+     const add = fas[faIdx];
+     const addPos = primaryPos(add);
+     const idx = dropPool.findIndex((d) => {
+-      if (rankKey(d) <= add.rank) return false;
++      if (rankKey(d) - add.rank < MIN_GAP) return false;
+       const pos = primaryPos(d);
+       const after = (depth[pos] || 0) - 1 + (pos === addPos ? 1 : 0);
+       return after >= (required[pos] || 0);
+@@ -95,7 +101,7 @@
+     if (idx === -1) {
+       // The pool is worst-first, so if nobody is ranked below this free agent,
+       // nobody is ranked below any later (worse) one either.
+-      if (!dropPool.some((d) => rankKey(d) > add.rank)) break;
++      if (!dropPool.some((d) => rankKey(d) - add.rank >= MIN_GAP)) break;
+       continue;
+     }
+     const [drop] = dropPool.splice(idx, 1);
+--- a/js/store.js
++++ b/js/store.js
+@@ -189,7 +189,7 @@
+ export function getSnoozeState(leagueId, key, now = Date.now()) {
+   const entry = snoozeMapFor(leagueId)[key];
+   if (!entry) return { n: 0, until: 0, dismissed: false, active: false };
+-  const dismissed = entry.n >= SNOOZE_LIMIT;
++  const dismissed = entry.n >= SNOOZE_LIMIT && !key.startsWith('slot:'); // an empty starting slot always comes back
+   return { n: entry.n, until: entry.until, dismissed, active: dismissed || entry.until > now };
+ }
+ 
+@@ -534,6 +534,15 @@
+   }
+ }
+ 
++// The league type the app works with: what you tapped in Setup, else what Sleeper says
++// (settings.type: 0 redraft, 1 keeper, 2 dynasty).
++export function leagueTypeOf(leagueId) {
++  const chosen = state.settings.leagueTypes[leagueId];
++  if (chosen) return chosen;
++  const league = state.session.leagues.find((l) => l.league_id === leagueId);
++  return Number(league?.settings?.type) >= 1 ? 'dynasty' : 'redraft';
++}
++
+ // Resolve the ranking lookup source for a league: assigned profile, else legacy by type.
+ export function resolveRankingForLeague(leagueId) {
+   const s = state.settings;
+@@ -542,7 +551,7 @@
+     const p = getProfileById(profileId);
+     if (p) return { source: 'profile', name: p.name, type: p.type, rows: p.rows, uploadedAt: p.uploadedAt };
+   }
+-  const type = s.leagueTypes[leagueId] || 'redraft';
++  const type = leagueTypeOf(leagueId);
+   const legacy = s.legacyRankings[type];
+   if (legacy && legacy.rows) {
+     return { source: 'legacy', name: `Legacy ${type}`, type, rows: legacy.rows, uploadedAt: legacy.uploadedAt };
+--- a/js/views/commish.js
++++ b/js/views/commish.js
+@@ -33,7 +33,7 @@
+   const map = {
+     '[LEAGUE NAME]': league?.name || '',
+     '[WEEK]': String(session.nflState?.display_week || ''),
+-    '[YEAR]': String(session.nflState?.season || settings.season || ''),
++    '[YEAR]': String(league?.season || session.nflState?.season || settings.season || ''),
+     '[COMMISH NAME]': settings.username || '',
+   };
+   let out = body;
+@@ -61,7 +61,7 @@
+ 
+   const root = div({});
+   const sel = leagueSelector('commish', (id) => { msgState.leagueId = id; regenerateBody(); renderMessages(host); }, { filterCommish: true });
+-  if (!commishLeagues.some((l) => l.league_id === msgState.leagueId)) { msgState.leagueId = sel.selectedId; }
++  if (msgState.leagueId !== sel.selectedId) { msgState.leagueId = sel.selectedId; msgState.body = ''; }
+   if (!msgState.body) regenerateBody();
+   root.appendChild(sel.node);
+ 
+@@ -186,6 +186,7 @@
+   const league = getState().session.leagues.find((l) => l.league_id === leagueId);
+   const unpaid = managers.filter((m) => !d.paid?.[m.user_id]).map((m) => m.metadata?.team_name || m.display_name || m.username);
+   if (!unpaid.length) { toast('Everyone has paid! 🎉', 'success'); return; }
++  if (!(Number(d.amount) > 0)) { toast('Enter the dues amount first.', 'error'); return; }
+   const msg = `${league?.name || 'League'} dues reminder: $${Number(d.amount) || 0} per team is still outstanding for:\n` +
+     unpaid.map((n) => `• ${n}`).join('\n') + `\n\nPlease send when you get a chance. Thanks!`;
+   copyToClipboard(msg);
+--- a/js/views/draft.js
++++ b/js/views/draft.js
+@@ -82,8 +82,10 @@
+   // Every ranked player, enriched + sorted by your rank. Availability is recomputed each
+   // refresh as picks come in.
+   const rankedPool = [];
++  const rookiesOnly = Number(draft.settings?.player_type) === 1;
+   for (const [id, rankRow] of ctx.rankingLookup.entries()) {
+     if (rankRow?.rank == null) continue;
++    if (rookiesOnly && ctx.players[id]?.years_exp !== 0) continue;
+     const p = enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode);
+     p.pos = primaryPos(p.positions);
+     rankedPool.push(p);
+@@ -91,24 +93,24 @@
+   rankedPool.sort((a, b) => a.rank - b.rank);
+ 
+   const userId = getState().settings.userId;
+-  const mySlot = draft.draft_order?.[userId] ?? null;
+-
+-  // Map draft slot -> roster_id. Prefer Sleeper's slot_to_roster_id; otherwise derive it
+-  // from draft_order (user -> slot) + rosters (user -> roster_id).
+-  let slotToRoster = draft.slot_to_roster_id || null;
+-  if (!slotToRoster && draft.draft_order) {
+-    const rosterByOwner = new Map();
+-    for (const r of ctx.rosters) if (r.owner_id != null) rosterByOwner.set(r.owner_id, r.roster_id);
+-    slotToRoster = {};
+-    for (const [uid, slot] of Object.entries(draft.draft_order)) {
+-      const rid = rosterByOwner.get(uid);
+-      if (rid != null) slotToRoster[slot] = rid;
++  let mySlot = null, slotToRoster = null, myRosterId = null;
++  // Slots and rosters. Read again on every refresh: the order may be set after you open the board.
++  function readDraft() {
++    mySlot = draft.draft_order?.[userId] ?? null;
++    // Prefer Sleeper's slot_to_roster_id; else derive it from draft_order (user -> slot) + rosters.
++    slotToRoster = draft.slot_to_roster_id || null;
++    if (!slotToRoster && draft.draft_order) {
++      slotToRoster = {};
++      for (const [uid, slot] of Object.entries(draft.draft_order)) {
++        const rid = ctx.rosters.find((r) => r.owner_id != null && r.owner_id === uid)?.roster_id;
++        if (rid != null) slotToRoster[slot] = rid;
++      }
+     }
++    // Your roster id (used to claim picks by ownership). Fall back to your slot's roster.
++    myRosterId = ctx.myRoster?.roster_id ?? null;
++    if (myRosterId == null && mySlot != null && slotToRoster) myRosterId = slotToRoster[mySlot] ?? null;
+   }
+-
+-  // Your roster id (used to claim picks by ownership). Fall back to your slot's roster.
+-  let myRosterId = ctx.myRoster?.roster_id ?? null;
+-  if (myRosterId == null && mySlot != null && slotToRoster) myRosterId = slotToRoster[mySlot] ?? null;
++  readDraft();
+ 
+   // Snake/linear pick math, so we can project where your next pick lands.
+   const teams = Number(draft.settings?.teams) || 0;
+@@ -129,14 +131,19 @@
+       }
+     }
+   };
+-  try { ingest(await getDraftTradedPicks(draftId), false); } catch { /* ignore */ }
+-  try { ingest(await getLeagueTradedPicks(leagueId), true); } catch { /* ignore */ }
++  async function loadTradedPicks() {
++    try { ingest(await getDraftTradedPicks(draftId), false); } catch { /* ignore */ }
++    try { ingest(await getLeagueTradedPicks(leagueId), true); } catch { /* ignore */ }
++  }
+ 
+   // Which draft slot is on the clock at overall pick P (1-indexed).
+   function slotAt(P) {
+     const posInRound = ((P - 1) % teams) + 1;
+     const round = Math.floor((P - 1) / teams) + 1;
+-    return (isSnake && round % 2 === 0) ? (teams - posInRound + 1) : posInRound;
++    let back = isSnake && round % 2 === 0;
++    const turn = Number(draft.settings?.reversal_round) || 0; // third-round reversal
++    if (isSnake && turn > 0 && round >= turn) back = !back;
++    return back ? (teams - posInRound + 1) : posInRound;
+   }
+   // Does overall pick P belong to you? Resolve the slot -> original roster, then apply any
+   // trade that moved that pick to another roster. Falls back to raw slot if we can't map
+@@ -230,7 +237,9 @@
+       if (!pk.player_id) continue;
+       const id = String(pk.player_id);
+       taken.add(id);
+-      const mine = (userId && pk.picked_by === userId) || (mySlot != null && pk.draft_slot === mySlot);
++      // The roster that made the pick owns the player; a draft slot does not (picks are traded).
++      const mine = pk.roster_id != null && myRosterId != null ? Number(pk.roster_id) === Number(myRosterId)
++        : (userId && pk.picked_by === userId) || (mySlot != null && pk.draft_slot === mySlot);
+       if (mine) myIds.add(id);
+     }
+     totalPicks = (picks || []).length;
+@@ -291,9 +300,11 @@
+     recommendations = recommendDraftPicks({
+       available, myCounts, targets, leagueDemand,
+       recentPositions: recentPositions.slice(-RUN_WINDOW),
+-      picksUntilNext: myPicks[0]?.before ?? null,
++      // On the clock, what matters is the wait until the pick after this one.
++      picksUntilNext: myPicks[0]?.before === 0 ? (myPicks[1] ? myPicks[1].before - 1 : null) : myPicks[0]?.before ?? null,
+       teamsCount: teams || ctx.rosters.length,
+     });
++    if (draft.status === 'complete') recommendations = [];
+   }
+ 
+   function paintAll() {
+@@ -350,6 +361,9 @@
+   }
+ 
+   async function refresh() {
++    try { draft = (await getDraft(draftId)) || draft; } catch { /* keep what we have */ }
++    readDraft();
++    await loadTradedPicks();
+     const picks = await getDraftPicks(draftId);
+     if (myToken !== viewToken) return; // navigated away mid-flight
+     recompute(picks);
+@@ -358,9 +372,11 @@
+ 
+   await refresh();
+ 
+-  if ((draft.status === 'drafting' || draft.status === 'paused') && myToken === viewToken) {
++  if (draft.status !== 'complete' && myToken === viewToken) {
++    let tick = 0;
+     pollTimer = setInterval(() => {
+-      if (myToken !== viewToken) { stopPolling(); return; }
++      if (myToken !== viewToken || draft.status === 'complete') { stopPolling(); return; }
++      if (draft.status === 'pre_draft' && ++tick % 6) return; // waiting for the start: look less often
+       refresh().catch(() => {});
+     }, POLL_MS);
+   }
+--- a/js/views/freeagents.js
++++ b/js/views/freeagents.js
+@@ -1,9 +1,9 @@
+ // LEAGUES > Free Agents
+ import { div, span, el, btn, mount } from '../lib/dom.js';
+ import { navigate } from '../router.js';
+-import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
++import { loadLeagueContext, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
+ import { enrichPlayer } from '../lib/players.js';
+-import { getState, getActiveLeagueId } from '../store.js';
++import { getState, getActiveLeagueId, leagueTypeOf } from '../store.js';
+ import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, byeBadge, emptyBlock, sectionTitle } from './components.js';
+ 
+ const local = { leagueId: null, pos: 'ALL', q: '', onlyAlerts: false };
+@@ -32,19 +32,23 @@
+   // Anyone ranked below that (or absent from your rankings) probably doesn't belong on
+   // your roster, so we leave them off the list.
+   const pool = [];
++  const noRookies = rookiesLocked(ctx.league, leagueTypeOf(leagueId) === 'dynasty');
+   for (const id of Object.keys(ctx.players)) {
+     if (rostered.has(id)) continue;
+     const p = ctx.players[id];
+     if (!p || p.active === false) continue;
+     const rankRow = ctx.rankingLookup.get(id);
+-    if (!rankRow || rankRow.rank == null || rankRow.rank > RANK_CAP) continue;
++    // Kickers and defenses are missing from most lists: show them unranked, at the end.
++    const special = !rankRow && p.team && ['K', 'DEF'].includes(p.position);
++    if (!special && (!rankRow || rankRow.rank == null || rankRow.rank > RANK_CAP)) continue;
++    if (noRookies && p.years_exp === 0) continue;
+     pool.push(enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
+   }
+-  pool.sort((a, b) => a.rank - b.rank);
++  pool.sort((a, b) => (a.rank ?? 1e6) - (b.rank ?? 1e6));
+ 
+   // FAAB / waiver indicator.
+   const lset = ctx.league?.settings || {};
+-  const faabTotal = Number(lset.waiver_budget) || 0;
++  const faabTotal = Number(lset.waiver_type) === 2 ? Number(lset.waiver_budget) || 0 : 0; // Sleeper sends a budget for every league
+   const used = Number(ctx.myRoster?.settings?.waiver_budget_used) || 0;
+   const faabNode = faabTotal > 0
+     ? span({ class: 'pill' }, `FAAB: $${faabTotal - used} of $${faabTotal} left`)
+--- a/js/views/home.js
++++ b/js/views/home.js
+@@ -1,11 +1,11 @@
+ // HOME / Dashboard
+ import { div, span, btn, mount, toast } from '../lib/dom.js';
+-import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount } from '../store.js';
++import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount, leagueTypeOf } from '../store.js';
+ import { navigate } from '../router.js';
+ import { seasonTypeLabel, daysSince, relativeTime } from '../lib/format.js';
+ import { STALE_DAYS, SNOOZE_LIMIT } from '../data/constants.js';
+-import { getRosters, getLeagueUsers } from '../api/sleeper.js';
+-import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds } from '../lib/league.js';
++import { getRosters, getLeagueUsers, getPlayers } from '../api/sleeper.js';
++import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
+ import { enrichPlayer } from '../lib/players.js';
+ import { describeWithValue } from '../lib/tradevalue.js';
+ import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+@@ -32,7 +32,8 @@
+ // risk tolerance (affects which players are startable). Deliberately narrow — it must NOT
+ // include 'snoozes' or 'forSale', which fire on every tap inside the plan itself and are
+ // already handled by a direct repaint, not a rebuild.
+-const INVALIDATING_CHANNELS = ['profiles', 'assignments', 'leagueTypes', 'legacyRankings', 'riskMode'];
++const INVALIDATING_CHANNELS = ['profiles', 'assignments', 'leagueTypes', 'legacyRankings', 'riskMode',
++  'weekly', 'weeklyAssignments', 'weeklyDefaultId'];
+ 
+ function invalidatePlans() {
+   planInputs.clear();
+@@ -64,7 +65,7 @@
+     return;
+   }
+ 
+-  const dynasty = leagues.filter((l) => settings.leagueTypes[l.league_id] === 'dynasty').length;
++  const dynasty = leagues.filter((l) => leagueTypeOf(l.league_id) === 'dynasty').length;
+   const redraft = leagues.length - dynasty;
+   const commish = leagues.filter((l) => settings.commishFlags[l.league_id]).length;
+ 
+@@ -145,7 +146,7 @@
+ 
+ function leagueCard(league, settings) {
+   const id = league.league_id;
+-  const isDynasty = settings.leagueTypes[id] === 'dynasty';
++  const isDynasty = leagueTypeOf(id) === 'dynasty';
+   const planHost = div({ class: 'lc-plan' });
+   const caret = span({ class: 'lc-caret' }, expanded.has(id) ? '▾' : '▸');
+   planHosts.set(id, { host: planHost, league });
+@@ -196,7 +197,7 @@
+ // action — recomputes the plan locally instead of hitting the network again.
+ async function openPlan(host, league) {
+   const id = league.league_id;
+-  const isDynasty = getState().settings.leagueTypes[id] === 'dynasty';
++  const isDynasty = leagueTypeOf(id) === 'dynasty';
+   if (planInputs.has(id)) { paintPlan(host, league); return; }
+ 
+   mount(host, loadingBlock('Building your action plan…'));
+@@ -221,8 +222,11 @@
+   const myRosterId = ctx.myRoster?.roster_id ?? null;
+   // Weekly projections are overlaid on your own players only, so the action plan's
+   // start/sit advice matches what the Lineup tab shows instead of contradicting it.
++  // Sleeper won't start anyone from a taxi or IR slot.
++  const parked = new Set([...(ctx.myRoster?.taxi || []), ...(ctx.myRoster?.reserve || [])]);
+   const myPlayers = (ctx.myRoster?.players || [])
+-    .map((pid) => describeWithValue(pid, ctx, consensus, teFactor, ctx.weekly?.byPlayerId || null));
++    .map((pid) => describeWithValue(pid, ctx, consensus, teFactor, ctx.weekly?.byPlayerId || null))
++    .map((p) => (parked.has(p.playerId) ? { ...p, startable: false } : p));
+ 
+   const opponentPlayers = [];
+   for (const r of ctx.rosters) {
+@@ -241,10 +245,12 @@
+   // and the plan simply leans on the generators that don't need rankings.
+   const rostered = rosteredPlayerIds(ctx.rosters);
+   const freeAgents = [];
++  const noRookies = rookiesLocked(ctx.league, isDynasty);
+   for (const pid of Object.keys(ctx.players)) {
+     if (rostered.has(pid)) continue;
+     const raw = ctx.players[pid];
+     if (!raw || raw.active === false) continue;
++    if (noRookies && raw.years_exp === 0) continue;
+     const row = ctx.rankingLookup.get(pid);
+     if (!row || row.rank == null || row.rank > FA_RANK_CAP) continue;
+     freeAgents.push(enrichPlayer(pid, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
+@@ -255,7 +261,7 @@
+     league: ctx.league,
+     isDynasty,
+     standings: computeStandings(ctx.rosters, ctx.usersById),
+-    myOwnerId: getState().settings.userId,
++    myOwnerId: ctx.myRoster?.owner_id ?? getState().settings.userId,
+     myRoster: ctx.myRoster,
+     rosters: ctx.rosters,
+     usersById: ctx.usersById,
+@@ -276,7 +282,9 @@
+ // Refresh control (live scores/injuries/rosters otherwise only update on reload).
+ function forceRefresh(host, league) {
+   planInputs.delete(league.league_id);
+-  openPlan(host, league);
++  mount(host, loadingBlock('Reloading injuries and rosters…'));
++  // Injuries live in the player database, which is otherwise kept for a day.
++  return getPlayers({ maxAgeMs: 60 * 60 * 1000 }).catch(() => {}).then(() => openPlan(host, league));
+ }
+ 
+ function paintPlan(host, league) {
+--- a/js/views/lineupview.js
++++ b/js/views/lineupview.js
+@@ -7,7 +7,7 @@
+ import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
+ import { enrichRoster, enrichPlayer, weeklyRosterCoverage, clearLookupCache } from '../lib/players.js';
+ import { optimizeLineup, weeklyRankOf, pairLineupChanges, findPickupUpgrades, dropCandidate } from '../lib/lineup.js';
+-import { getState, getActiveLeagueId, getWeeklySets, addWeeklyFile } from '../store.js';
++import { getState, getActiveLeagueId, getWeeklySets, addWeeklyFile, leagueTypeOf } from '../store.js';
+ import { inferDefense } from '../lib/csv.js';
+ import { RISK_MODES } from '../data/constants.js';
+ import { daysSince } from '../lib/format.js';
+@@ -268,7 +268,7 @@
+   const openSpots = Math.max(0, rosterPositions.length - activeCount);
+ 
+   const lset = ctx.league?.settings || {};
+-  const faabTotal = Number(lset.waiver_budget) || 0;
++  const faabTotal = Number(lset.waiver_type) === 2 ? Number(lset.waiver_budget) || 0 : 0;
+   const faabLeft = faabTotal - (Number(ctx.myRoster?.settings?.waiver_budget_used) || 0);
+   const sub = [
+     isWeekly ? 'by this week’s projections' : 'by your season rankings',
+@@ -277,7 +277,7 @@
+   ].filter(Boolean).join(' · ');
+ 
+   const card = div({ class: 'card' }, sectionTitle('Pickup upgrades', sub));
+-  const leagueType = getState().settings.leagueTypes?.[ctx.league?.league_id];
++  const leagueType = leagueTypeOf(ctx.league?.league_id);
+   if (!isWeekly && leagueType === 'dynasty') {
+     card.appendChild(div({ class: 'muted small pickup-note' },
+       'Heads up: these use your dynasty rankings (long-term value), not this week’s outlook. Upload weekly rankings in Setup for start/sit-accurate pickups.'));
+--- a/js/views/overview.js
++++ b/js/views/overview.js
+@@ -54,8 +54,16 @@
+   const drops = it.drops ? Object.keys(it.drops).map((id) => playerName(players, id)) : [];
+   const typeLabel = ({ trade: 'Trade', waiver: 'Waiver', free_agent: 'Free agent' })[it.type] || it.type;
+   const parts = [];
+-  if (adds.length) parts.push('+ ' + adds.join(', '));
+-  if (drops.length) parts.push('− ' + drops.join(', '));
++  if (it.type === 'trade') { // one side at a time, picks included
++    for (const rid of it.rosterIds) {
++      const gets = Object.entries(it.adds || {}).filter(([, to]) => to === rid).map(([id]) => playerName(players, id))
++        .concat((it.picks || []).filter((p) => p.owner_id === rid).map((p) => `${p.season} round ${p.round} pick`));
++      if (gets.length) parts.push(`Team ${rid} gets ${gets.join(', ')}`);
++    }
++  } else {
++    if (adds.length) parts.push('+ ' + adds.join(', '));
++    if (drops.length) parts.push('− ' + drops.join(', '));
++  }
+   return div({ class: 'activity-row' },
+     div({ class: 'ar-top' },
+       span({ class: 'pill pill-sm' }, typeLabel),
+--- a/js/views/rosterrank.js
++++ b/js/views/rosterrank.js
+@@ -4,10 +4,11 @@
+ // dynasty league), with the top free agents alongside so the cut list writes itself:
+ // who's on the bubble, and which available players outrank the people you'd drop.
+ import { div, span, el, btn, mount } from '../lib/dom.js';
+-import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
++import { optimizeLineup, weeklyRankOf } from '../lib/lineup.js';
++import { loadLeagueContext, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
+ import { enrichPlayer, enrichRoster } from '../lib/players.js';
+ import { buildCutBoard, sideBySide, primaryPos, rankKey } from '../lib/rosterrank.js';
+-import { getState, getActiveLeagueId } from '../store.js';
++import { getState, getActiveLeagueId, leagueTypeOf } from '../store.js';
+ import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, emptyBlock, sectionTitle } from './components.js';
+ 
+ const local = { mode: 'roster', pos: 'ALL' };
+@@ -41,14 +42,24 @@
+   // Free agents = anyone your rankings know about who isn't on a roster in this league.
+   const rostered = rosteredPlayerIds(ctx.rosters);
+   const freeAgents = [];
++  const noRookies = rookiesLocked(ctx.league, leagueTypeOf(leagueId) === 'dynasty');
+   for (const id of ctx.rankingLookup.keys()) {
+     if (rostered.has(id)) continue;
+     const raw = ctx.players[id];
+     if (!raw || raw.active === false) continue;
++    if (noRookies && raw.years_exp === 0) continue;
+     freeAgents.push(enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
+   }
+ 
+-  const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds });
++  // Nobody who starts for you this week is a cut.
++  const startIds = new Set();
++  if (ctx.weekly && ctx.nflState?.season_type === 'regular') {
++    const week = enrichRoster(ctx.myRoster.players, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode, ctx.weekly.byPlayerId)
++      .map((p) => (keepIds.has(p.playerId) ? { ...p, startable: false } : p));
++    for (const s of optimizeLineup(week, ctx.league?.roster_positions || [], { rankOf: weeklyRankOf }).starters) if (s.player) startIds.add(s.player.playerId);
++  }
++
++  const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds, startIds });
+ 
+   out.appendChild(sideBySideCard(board));
+   out.appendChild(movesCard(board));
+@@ -62,7 +73,7 @@
+ 
+ function sourceNote(ctx, leagueId) {
+   const r = ctx.ranking;
+-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
++  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
+   const mismatch = isDynasty && r.type && r.type !== 'dynasty';
+   return div({ class: mismatch ? 'diag diag-warn' : 'note muted small' },
+     `Ranked by ${r.name}${r.type && !r.name.toLowerCase().includes(r.type) ? ` (${r.type})` : ''}.`,
+--- a/js/views/setup.js
++++ b/js/views/setup.js
+@@ -4,7 +4,7 @@
+   getState, setSettings, setSession, updateMap, getProfiles, addProfile, updateProfile, deleteProfile,
+   clearAllData, exportBackup, importBackup,
+   getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, deleteWeeklySet,
+-  setWeeklyDefault, WEEKLY_NONE,
++  setWeeklyDefault, WEEKLY_NONE, leagueTypeOf
+ } from '../store.js';
+ import { getUser, getLeagues, getPlayers } from '../api/sleeper.js';
+ import { parseRankingsCsv, parseWeeklyRankingsCsv } from '../lib/csv.js';
+@@ -93,7 +93,7 @@
+ 
+   for (const l of session.leagues) {
+     const lid = l.league_id;
+-    const type = settings.leagueTypes[lid] || (/(dynasty|keeper)/i.test(l.name) ? 'dynasty' : 'redraft');
++    const type = leagueTypeOf(lid);
+ 
+     // Type segmented control
+     const typeCtl = div({ class: 'segmented' },
+--- a/js/views/targets.js
++++ b/js/views/targets.js
+@@ -14,7 +14,7 @@
+ import { navigate } from '../router.js';
+ import { loadLeagueContext, ownerDisplayName, rosteredPlayerIds } from '../lib/league.js';
+ import { playerName, playerPositions } from '../lib/players.js';
+-import { getState, getActiveLeagueId, getTargets, addTarget, removeTarget, isForSale } from '../store.js';
++import { getState, getActiveLeagueId, getTargets, addTarget, removeTarget, isForSale, leagueTypeOf } from '../store.js';
+ import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+ import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
+ import { asyncRegion, matchDiagnostic, rankBadge, emptyBlock, sectionTitle } from './components.js';
+@@ -47,7 +47,7 @@
+ 
+ async function load(leagueId) {
+   const ctx = await loadLeagueContext(leagueId);
+-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
++  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
+   const consensus = await getConsensusValues(leagueToConsensusParams(ctx.league, isDynasty));
+   const teFactor = 1 + getTePremium(ctx.league) * TE_BUMP_PER_POINT;
+ 
+@@ -62,7 +62,7 @@
+     const mine = r.roster_id === myRosterId;
+     const owner = mine ? 'You' : ownerDisplayName(ctx.usersById, r.owner_id);
+     for (const id of r.players || []) {
+-      ownerOf.set(id, { owner, mine });
++      ownerOf.set(id, { owner, mine, rosterId: r.roster_id });
+       const d = describeWithValue(id, ctx, consensus, teFactor);
+       (mine ? myPlayers : oppPlayers).push(d);
+     }
+@@ -192,7 +192,7 @@
+       const ref = ownerOf.get(id);
+       if (!ref) available.push(d);
+       else if (ref.mine) owned.push(d);
+-      else { d.owner = ref.owner; tradeFor.push(d); }
++      else { d.owner = ref.owner; d.rosterId = ref.rosterId; tradeFor.push(d); }
+     }
+     available.sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
+     tradeFor.sort((a, b) => (b.lifetimeValue ?? -1) - (a.lifetimeValue ?? -1));
+@@ -212,8 +212,8 @@
+     // several of your targets we can propose a single bundle deal.
+     const byOwner = new Map();
+     for (const t of tradeFor) {
+-      if (!byOwner.has(t.owner)) byOwner.set(t.owner, []);
+-      byOwner.get(t.owner).push(t);
++      if (!byOwner.has(t.rosterId)) byOwner.set(t.rosterId, []);
++      byOwner.get(t.rosterId).push(t);
+     }
+     const ownerBlocks = [...byOwner.entries()]
+       .sort((a, b) => (b[1].length - a[1].length) || (sumLV(b[1]) - sumLV(a[1]))); // bundles first
+@@ -221,7 +221,7 @@
+     node.appendChild(div({ class: 'card' },
+       sectionTitle('Trade for', tradeFor.length ? `${tradeFor.length}` : null),
+       tradeFor.length
+-        ? div({}, ...ownerBlocks.map(([owner, ts]) => ownerDealBlock(owner, ts, myValued, arbThreshold)))
++        ? div({}, ...ownerBlocks.map(([, ts]) => ownerDealBlock(ts[0].owner, ts, myValued, arbThreshold)))
+         : emptyBlock('None of your targets are on an opponent’s roster here.'),
+     ));
+ 
+--- a/js/views/tradefinder.js
++++ b/js/views/tradefinder.js
+@@ -11,7 +11,7 @@
+ 
+ import { div, span, el, btn, mount } from '../lib/dom.js';
+ import { loadLeagueContext, ownerDisplayName } from '../lib/league.js';
+-import { getState, getActiveLeagueId, isForSale, toggleForSale } from '../store.js';
++import { getState, getActiveLeagueId, isForSale, toggleForSale, leagueTypeOf } from '../store.js';
+ import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+ import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
+ import { asyncRegion, matchDiagnostic, rankBadge, emptyBlock, sectionTitle } from './components.js';
+@@ -69,7 +69,7 @@
+ 
+ async function load(leagueId) {
+   const ctx = await loadLeagueContext(leagueId);
+-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
++  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
+   const params = leagueToConsensusParams(ctx.league, isDynasty);
+   const consensus = await getConsensusValues(params); // null on failure — optional
+   const tePremium = getTePremium(ctx.league);
+--- a/js/views/waivers.js
++++ b/js/views/waivers.js
+@@ -1,5 +1,6 @@
+ // LEAGUES > Waiver Alerts (config) — reached via a button on the Free Agents page.
+ import { div, span, btn, mount } from '../lib/dom.js';
++import { getPlayers } from '../api/sleeper.js';
+ import { getState, updateMap } from '../store.js';
+ import { copyToClipboard, toast } from '../lib/dom.js';
+ import { navigate } from '../router.js';
+@@ -40,7 +41,7 @@
+     div({ class: 'muted small' }, 'Download the JSON config and the Node companion script, then run it on your machine to get push alerts for highly-ranked free agents — and for any player on your Targets list when they hit free agency. Re-export whenever you change thresholds or your Targets list.'),
+     div({ class: 'btn-row' },
+       btn({ class: 'btn btn-primary', onclick: exportConfig }, 'Download config JSON'),
+-      btn({ class: 'btn', onclick: () => copyToClipboard(JSON.stringify(buildAlertConfig(), null, 2)) }, 'Copy JSON'),
++      btn({ class: 'btn', onclick: () => { const cfg = readyConfig(); if (cfg) copyToClipboard(JSON.stringify(cfg, null, 2)); } }, 'Copy JSON'),
+       btn({ class: 'btn', onclick: downloadScript }, 'Download script'),
+     ),
+   ));
+@@ -57,8 +58,18 @@
+   setTimeout(() => URL.revokeObjectURL(url), 1000);
+ }
+ 
+-function exportConfig() {
++// The config needs the player database; right after launch it may still be loading.
++function readyConfig() {
+   const cfg = buildAlertConfig();
++  if (cfg.playersLoaded) return cfg;
++  toast('The player list is still loading. Try again in a moment.', 'error');
++  getPlayers().catch(() => {});
++  return null;
++}
++
++function exportConfig() {
++  const cfg = readyConfig();
++  if (!cfg) return;
+   if (!cfg.leagues.length) { toast('Set at least one threshold first.', 'error'); return; }
+   download('ffcc-alert-config.json', JSON.stringify(cfg, null, 2));
+   toast('Config downloaded', 'success');
+--- a/test/actionplan.test.mjs
++++ b/test/actionplan.test.mjs
+@@ -67,8 +67,8 @@
+   assert.deepEqual([p.wNow, p.wFuture], [0.55, 0.45]);
+ });
+ 
+-test('rebuilding needs all three: late in the year, outside the playoff seeds, and 2+ games back', () => {
+-  const rebuild = (o) => leaguePosture({ isDynasty: true, standings: table(7), myOwnerId: 'me', playoffSpots: 6, inSeason: true, week: 9, ...o });
++test('rebuilding needs all three: late in the year, outside the playoff seeds, and too far behind the last seed for the games left', () => {
++  const rebuild = (o) => leaguePosture({ isDynasty: true, standings: table(7, { myWins: 0 }), myOwnerId: 'me', playoffSpots: 6, inSeason: true, week: 9, ...o });
+   const p = rebuild({});
+   assert.equal(p.key, 'rebuilding');
+   assert.ok(p.wFuture > p.wNow);
+@@ -400,7 +400,7 @@
+ 
+ test('the same roster scores a sell differently for a contender and a rebuilder', () => {
+   const run = (seed) => recommendActions({
+-    isDynasty: true, league: league([], 6), standings: table(seed), myOwnerId: 'me', myRoster: { starters: [] }, myPlayers: arbPool(),
++    isDynasty: true, league: league([], 6), standings: table(seed, seed === 7 ? { myWins: 0 } : {}), myOwnerId: 'me', myRoster: { starters: [] }, myPlayers: arbPool(),
+     nflState: { season_type: 'regular', display_week: 10 },
+   });
+   const contender = run(1);
+@@ -412,7 +412,7 @@
+ 
+ test('guardrails: rebuilding warns on win-now moves, contending warns on selling producers', () => {
+   const rebuild = recommendActions({
+-    isDynasty: true, league: league(['QB', 'RB', 'K', 'BN']), standings: table(7), myOwnerId: 'me',
++    isDynasty: true, league: league(['QB', 'RB', 'K', 'BN']), standings: table(7, { myWins: 0 }), myOwnerId: 'me',
+     myRoster: { starters: ['qb1', 'rb1'] }, myPlayers: [P('qb1', 'QB', 10), P('rb1', 'RB', 5)],
+     nflState: { season_type: 'regular', display_week: 10 },
+   });
+--- a/test/lineup-pickups.test.mjs
++++ b/test/lineup-pickups.test.mjs
+@@ -65,5 +65,5 @@
+   assert.equal(dropCandidate(best.lineup).playerId, 'rb3');
+   assert.equal(dropCandidate(best.lineup, new Set(['rb3'])).playerId, 'te1');
+   const unranked = { ...best.lineup, bench: [...best.lineup.bench, P('mystery', 'WR', null)] };
+-  assert.equal(dropCandidate(unranked).playerId, 'mystery', 'unranked counts as worst');
++  assert.equal(dropCandidate(unranked).playerId, 'rb3', 'no rank means missing from the file, not worst');
+ });
+--- a/test/rosterrank.test.mjs
++++ b/test/rosterrank.test.mjs
+@@ -38,15 +38,15 @@
+   assert.equal(swaps[0].drop.playerId, 'te1');
+ });
+ 
+-test('taxi / IR players and unranked K/DEF are never cut; unranked others go first', () => {
++test('taxi / IR players and unranked players are never cut', () => {
+   const r = [...roster.slice(0, 8), P('taxi1', 'WR', 300), { ...P('k1', 'K', null) }, P('ghost', 'RB', null)];
+   const keepIds = new Set(['taxi1']);
+   const slots = [...SLOTS.slice(0, -1), 'K']; // 10 active spots, all full
+   const { ranked, swaps } = buildCutBoard({ roster: r, freeAgents: [P('fa1', 'WR', 100), P('fa2', 'WR', 110)], rosterPositions: slots, keepIds });
+   assert.equal(ranked.find((p) => p.playerId === 'taxi1').protected, 'Not in an active roster spot');
+   assert.ok(ranked.find((p) => p.playerId === 'k1').protected);
+-  assert.deepEqual(swaps.map((s) => s.drop.playerId), ['ghost', 'rb3']);
+-  assert.equal(swaps[0].gain, null, 'no rank gap for an unranked drop');
++  assert.ok(ranked.find((p) => p.playerId === 'ghost').protected);
++  assert.deepEqual(swaps.map((s) => s.drop.playerId), ['rb3', 'wr3']);
+ });
+ 
+ test('open roster spots are filled first with no drop', () => {
+@@ -61,8 +61,8 @@
+   assert.deepEqual([...bubbleIds], ['te1', 'wr3', 'wr4']);
+ });
+ 
+-test('requiredByPosition ignores flex and bench slots', () => {
+-  assert.deepEqual(requiredByPosition(SLOTS), { QB: 1, RB: 2, WR: 2, TE: 1 });
++test('requiredByPosition counts Superflex as a quarterback and ignores flex and bench slots', () => {
++  assert.deepEqual(requiredByPosition(SLOTS), { QB: 2, RB: 2, WR: 2, TE: 1 });
+ });
+ 
+ test('side by side: your weakest cuttable players worst-first vs the best free agents', () => {

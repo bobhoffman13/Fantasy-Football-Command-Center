@@ -1,0 +1,82 @@
+{
+ "_meta": {"label": "REAL", "seasons": [2020, 2025], "n_seasons": 6, "what": "average points scored by the first 6 available players at the position who would not be started league-wide that week", "interval": "t interval over 6 seasons"},
+ "formats": {
+  "sf12_tep": {
+   "QB": {"replacementPpg": 13.58, "ci95": [12.45, 14.71], "startersPerWeek": 24.0, "avgStarterPpg": 17.81},
+   "RB": {"replacementPpg": 7.09, "ci95": [6.67, 7.5], "startersPerWeek": 33.7, "avgStarterPpg": 11.98},
+   "WR": {"replacementPpg": 6.91, "ci95": [6.4, 7.41], "startersPerWeek": 44.7, "avgStarterPpg": 10.88},
+   "TE": {"replacementPpg": 6.89, "ci95": [6.06, 7.72], "startersPerWeek": 17.6, "avgStarterPpg": 10.35}
+  },
+  "sf12": {
+   "QB": {"replacementPpg": 13.61, "ci95": [12.49, 14.74], "startersPerWeek": 24.0, "avgStarterPpg": 17.81},
+   "RB": {"replacementPpg": 6.97, "ci95": [6.26, 7.69], "startersPerWeek": 35.6, "avgStarterPpg": 11.74},
+   "WR": {"replacementPpg": 6.51, "ci95": [5.71, 7.32], "startersPerWeek": 47.6, "avgStarterPpg": 10.67},
+   "TE": {"replacementPpg": 6.79, "ci95": [6.22, 7.36], "startersPerWeek": 12.9, "avgStarterPpg": 8.88}
+  },
+  "oneqb12_tep": {
+   "QB": {"replacementPpg": 16.63, "ci95": [15.26, 18.0], "startersPerWeek": 12.0, "avgStarterPpg": 19.93},
+   "RB": {"replacementPpg": 7.09, "ci95": [6.68, 7.5], "startersPerWeek": 33.7, "avgStarterPpg": 11.99},
+   "WR": {"replacementPpg": 6.92, "ci95": [6.39, 7.44], "startersPerWeek": 44.7, "avgStarterPpg": 10.88},
+   "TE": {"replacementPpg": 6.91, "ci95": [6.05, 7.78], "startersPerWeek": 17.6, "avgStarterPpg": 10.35}
+  },
+  "oneqb12": {
+   "QB": {"replacementPpg": 16.63, "ci95": [15.26, 18.0], "startersPerWeek": 12.0, "avgStarterPpg": 19.93},
+   "RB": {"replacementPpg": 6.97, "ci95": [6.26, 7.69], "startersPerWeek": 35.6, "avgStarterPpg": 11.74},
+   "WR": {"replacementPpg": 6.53, "ci95": [5.7, 7.36], "startersPerWeek": 47.5, "avgStarterPpg": 10.67},
+   "TE": {"replacementPpg": 6.79, "ci95": [6.22, 7.36], "startersPerWeek": 12.9, "avgStarterPpg": 8.88}
+  },
+  "sf12_deep": {
+   "QB": {"replacementPpg": 13.61, "ci95": [12.49, 14.74], "startersPerWeek": 24.0, "avgStarterPpg": 17.81},
+   "RB": {"replacementPpg": 6.97, "ci95": [6.26, 7.69], "startersPerWeek": 35.6, "avgStarterPpg": 11.74},
+   "WR": {"replacementPpg": 6.51, "ci95": [5.71, 7.32], "startersPerWeek": 47.6, "avgStarterPpg": 10.67},
+   "TE": {"replacementPpg": 6.79, "ci95": [6.22, 7.36], "startersPerWeek": 12.9, "avgStarterPpg": 8.88}
+  },
+  "oneqb10_tep": {
+   "QB": {"replacementPpg": 17.48, "ci95": [16.21, 18.75], "startersPerWeek": 10.0, "avgStarterPpg": 20.3},
+   "RB": {"replacementPpg": 8.49, "ci95": [7.81, 9.17], "startersPerWeek": 25.9, "avgStarterPpg": 13.13},
+   "WR": {"replacementPpg": 9.1, "ci95": [8.2, 10.0], "startersPerWeek": 32.8, "avgStarterPpg": 11.74},
+   "TE": {"replacementPpg": 8.77, "ci95": [8.08, 9.46], "startersPerWeek": 11.4, "avgStarterPpg": 11.23}
+  },
+  "redraft12": {
+   "QB": {"replacementPpg": 16.63, "ci95": [15.26, 18.0], "startersPerWeek": 12.0, "avgStarterPpg": 19.93},
+   "RB": {"replacementPpg": 8.17, "ci95": [7.65, 8.69], "startersPerWeek": 26.5, "avgStarterPpg": 13.06},
+   "WR": {"replacementPpg": 8.85, "ci95": [7.95, 9.75], "startersPerWeek": 33.5, "avgStarterPpg": 11.71},
+   "TE": {"replacementPpg": 6.95, "ci95": [6.29, 7.62], "startersPerWeek": 12.0, "avgStarterPpg": 8.98}
+  },
+  "redraft10_sf": {
+   "QB": {"replacementPpg": 14.39, "ci95": [13.39, 15.39], "startersPerWeek": 20.0, "avgStarterPpg": 18.44},
+   "RB": {"replacementPpg": 9.62, "ci95": [9.06, 10.18], "startersPerWeek": 22.8, "avgStarterPpg": 13.56},
+   "WR": {"replacementPpg": 9.6, "ci95": [8.9, 10.3], "startersPerWeek": 27.2, "avgStarterPpg": 12.19},
+   "TE": {"replacementPpg": 7.21, "ci95": [6.49, 7.94], "startersPerWeek": 10.0, "avgStarterPpg": 9.22}
+  },
+  "sf10_tep": {
+   "QB": {"replacementPpg": 14.39, "ci95": [13.37, 15.4], "startersPerWeek": 20.0, "avgStarterPpg": 18.44},
+   "RB": {"replacementPpg": 7.63, "ci95": [7.22, 8.03], "startersPerWeek": 28.7, "avgStarterPpg": 12.71},
+   "WR": {"replacementPpg": 8.28, "ci95": [7.32, 9.25], "startersPerWeek": 37.6, "avgStarterPpg": 11.41},
+   "TE": {"replacementPpg": 8.1, "ci95": [7.71, 8.49], "startersPerWeek": 13.7, "avgStarterPpg": 10.89}
+  },
+  "sf14_tep": {
+   "QB": {"replacementPpg": 13.08, "ci95": [11.27, 14.9], "startersPerWeek": 27.6, "avgStarterPpg": 17.29},
+   "RB": {"replacementPpg": 6.06, "ci95": [5.24, 6.89], "startersPerWeek": 38.5, "avgStarterPpg": 11.43},
+   "WR": {"replacementPpg": 6.35, "ci95": [5.73, 6.96], "startersPerWeek": 52.5, "avgStarterPpg": 10.28},
+   "TE": {"replacementPpg": 5.76, "ci95": [5.23, 6.29], "startersPerWeek": 21.4, "avgStarterPpg": 9.84}
+  }
+ },
+ "definitions": {
+  "sf12_tep": {"n": 12, "QB": 1, "RB": 2, "WR": 3, "TE": 1, "FLEX": 2, "SF": 1, "tep": 0.5},
+  "sf12": {"n": 12, "QB": 1, "RB": 2, "WR": 3, "TE": 1, "FLEX": 2, "SF": 1, "tep": 0},
+  "oneqb12_tep": {"n": 12, "QB": 1, "RB": 2, "WR": 3, "TE": 1, "FLEX": 2, "SF": 0, "tep": 0.5},
+  "oneqb12": {"n": 12, "QB": 1, "RB": 2, "WR": 3, "TE": 1, "FLEX": 2, "SF": 0, "tep": 0},
+  "sf12_deep": {"n": 12, "QB": 1, "RB": 2, "WR": 2, "TE": 1, "FLEX": 3, "SF": 1, "tep": 0},
+  "oneqb10_tep": {"n": 10, "QB": 1, "RB": 2, "WR": 2, "TE": 1, "FLEX": 2, "SF": 0, "tep": 0.5},
+  "redraft12": {"n": 12, "QB": 1, "RB": 2, "WR": 2, "TE": 1, "FLEX": 1, "SF": 0, "tep": 0},
+  "redraft10_sf": {"n": 10, "QB": 1, "RB": 2, "WR": 2, "TE": 1, "FLEX": 1, "SF": 1, "tep": 0},
+  "sf10_tep": {"n": 10, "QB": 1, "RB": 2, "WR": 3, "TE": 1, "FLEX": 2, "SF": 1, "tep": 0.5},
+  "sf14_tep": {"n": 14, "QB": 1, "RB": 2, "WR": 3, "TE": 1, "FLEX": 2, "SF": 1, "tep": 0.5}
+ },
+ "sensitivityToMargin_sf12_tep": {
+  "3": {"QB": 13.76, "RB": 7.13, "TE": 7.52, "WR": 6.98},
+  "6": {"QB": 13.58, "RB": 7.09, "TE": 6.89, "WR": 6.91},
+  "12": {"QB": 13.5, "RB": 6.58, "TE": 6.16, "WR": 6.7}
+ }
+}

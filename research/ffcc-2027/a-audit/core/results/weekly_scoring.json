@@ -1,0 +1,79 @@
+{
+ "_meta": {
+  "label": "REAL results 2020-2026, SYNTHETIC rosters, stand-in projections",
+  "caveat": "Projections are rebuilt from weekly positional consensus rank, not PlayerProfiler files. 7 seasons; intervals resample seasons."
+ },
+ "rows": [
+  {
+   "league": "full PPR, 1QB",
+   "teamWeeks": 24960,
+   "pointsWithTheAppsOrder": 105.5,
+   "rightScoringMinusApp": 0.01,
+   "ci95": [
+    -0.12,
+    0.15
+   ],
+   "lineupDiffersPct": 19.7,
+   "appPremiumMinusNoPremium": null,
+   "ci95Premium": null
+  },
+  {
+   "league": "zero PPR, 1QB",
+   "teamWeeks": 24960,
+   "pointsWithTheAppsOrder": 80.03,
+   "rightScoringMinusApp": 0.1,
+   "ci95": [
+    0.02,
+    0.2
+   ],
+   "lineupDiffersPct": 25.8,
+   "appPremiumMinusNoPremium": null,
+   "ci95Premium": null
+  },
+  {
+   "league": "6-pt passing TD, Superflex",
+   "teamWeeks": 24960,
+   "pointsWithTheAppsOrder": 111.58,
+   "rightScoringMinusApp": 0.03,
+   "ci95": [
+    -0.03,
+    0.09
+   ],
+   "lineupDiffersPct": 3.9,
+   "appPremiumMinusNoPremium": null,
+   "ci95Premium": null
+  },
+  {
+   "league": "TE premium 0.5, 1QB",
+   "teamWeeks": 24960,
+   "pointsWithTheAppsOrder": 95.23,
+   "rightScoringMinusApp": -0.05,
+   "ci95": [
+    -0.08,
+    -0.02
+   ],
+   "lineupDiffersPct": 3.1,
+   "appPremiumMinusNoPremium": 0.19,
+   "ci95Premium": [
+    0.13,
+    0.25
+   ]
+  },
+  {
+   "league": "TE premium 1.0, 1QB",
+   "teamWeeks": 24960,
+   "pointsWithTheAppsOrder": 97.96,
+   "rightScoringMinusApp": -0.04,
+   "ci95": [
+    -0.08,
+    0
+   ],
+   "lineupDiffersPct": 5,
+   "appPremiumMinusNoPremium": 0.64,
+   "ci95Premium": [
+    0.48,
+    0.82
+   ]
+  }
+ ]
+}

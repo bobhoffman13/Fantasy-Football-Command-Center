@@ -1,0 +1,138 @@
+{
+ "sf": {
+  "all, points above replacement, best ball": {
+   "est": 0.098,
+   "ci": [
+    0.036,
+    0.159
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0116
+  },
+  "all, season total above replacement": {
+   "est": 0.104,
+   "ci": [
+    0.06,
+    0.148
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0028
+  },
+  "same position, points": {
+   "est": 0.081,
+   "ci": [
+    0.003,
+    0.16
+   ],
+   "n_units": 5,
+   "positive": 4,
+   "p": 0.045
+  },
+  "gap in the top 39%": {
+   "est": 0.19,
+   "ci": [
+    0.153,
+    0.227
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0001
+  },
+  "gap below that": {
+   "est": 0.05,
+   "ci": [
+    -0.01,
+    0.109
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0806
+  },
+  "extra points": {
+   "est": 16.742,
+   "ci": [
+    11.17,
+    22.313
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0011
+  },
+  "pairs": 1387,
+  "2026": {
+   "all, points above replacement, best ball": 0.5812,
+   "all, season total above replacement": 0.5866,
+   "same position, points": 0.4947
+  }
+ },
+ "1qb": {
+  "all, points above replacement, best ball": {
+   "est": 0.115,
+   "ci": [
+    0.083,
+    0.147
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0002
+  },
+  "all, season total above replacement": {
+   "est": 0.12,
+   "ci": [
+    0.086,
+    0.154
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0003
+  },
+  "same position, points": {
+   "est": 0.087,
+   "ci": [
+    0.03,
+    0.143
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0109
+  },
+  "gap in the top 39%": {
+   "est": 0.204,
+   "ci": [
+    0.159,
+    0.248
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0001
+  },
+  "gap below that": {
+   "est": 0.066,
+   "ci": [
+    0.037,
+    0.095
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0021
+  },
+  "extra points": {
+   "est": 18.257,
+   "ci": [
+    13.195,
+    23.319
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0002
+  },
+  "pairs": 1728,
+  "2026": {
+   "all, points above replacement, best ball": 0.6029,
+   "all, season total above replacement": 0.6397,
+   "same position, points": 0.4943
+  }
+ }
+}

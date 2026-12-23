@@ -1,0 +1,2018 @@
+{
+ "_meta": {
+  "evidence": "REAL",
+  "unit": "one draft class",
+  "target_share": "not rebuilt: targets on incompletions named for 67% (2014), 70% (2019), 21% (2024)",
+  "multiple_tests": "p_adjusted = Holm within each question",
+  "coverage": {
+   "QB": {
+    "age_draft": 0.9953,
+    "wt": 0.9198,
+    "speed_score": 0.7028,
+    "qb_aya": 0.8962,
+    "qb_rush_pg": 0.9528
+   },
+   "RB": {
+    "age_draft": 0.9948,
+    "wt": 0.8866,
+    "speed_score": 0.8041,
+    "burst": 0.732,
+    "agility": 0.4124,
+    "dom_last": 0.951,
+    "dom_best": 0.951,
+    "breakout_age": 0.9459,
+    "rb_rec_share": 0.9485
+   },
+   "WR": {
+    "age_draft": 0.9931,
+    "wt": 0.8966,
+    "speed_score": 0.8276,
+    "burst": 0.7379,
+    "agility": 0.481,
+    "dom_last": 0.9293,
+    "dom_best": 0.9293,
+    "breakout_age": 0.9224,
+    "yards_per_team_att": 0.9293
+   },
+   "TE": {
+    "age_draft": 1.0,
+    "wt": 0.8642,
+    "speed_score": 0.7509,
+    "burst": 0.6189,
+    "agility": 0.5208,
+    "dom_last": 0.9245,
+    "dom_best": 0.9245,
+    "breakout_age": 0.9245,
+    "yards_per_team_att": 0.9245
+   }
+  }
+ },
+ "A_beyond_draft_pick": {
+  "QB": {
+   "age_draft": {
+    "classes": 16,
+    "n": 187,
+    "gain": -0.009685,
+    "ci95": [
+     -0.0192,
+     -0.0001663
+    ],
+    "p": 0.04659,
+    "better_in": 5,
+    "direction": "as claimed",
+    "effect_per_sd": -0.1085,
+    "with_metric": 186,
+    "p_adjusted": 1
+   },
+   "wt": {
+    "classes": 16,
+    "n": 187,
+    "gain": -0.002133,
+    "ci95": [
+     -0.007274,
+     0.003007
+    ],
+    "p": 0.3904,
+    "better_in": 6,
+    "direction": "as claimed",
+    "effect_per_sd": 0.1736,
+    "with_metric": 172,
+    "p_adjusted": 1
+   },
+   "speed_score": {
+    "classes": 16,
+    "n": 187,
+    "gain": 0.004596,
+    "ci95": [
+     -0.006644,
+     0.01584
+    ],
+    "p": 0.3972,
+    "better_in": 9,
+    "direction": "as claimed",
+    "effect_per_sd": 0.402,
+    "with_metric": 147,
+    "p_adjusted": 1
+   },
+   "qb_aya": {
+    "classes": 16,
+    "n": 187,
+    "gain": 0.0009891,
+    "ci95": [
+     -0.01244,
+     0.01442
+    ],
+    "p": 0.8774,
+    "better_in": 7,
+    "direction": "as claimed",
+    "effect_per_sd": 0.363,
+    "with_metric": 167,
+    "p_adjusted": 1
+   },
+   "qb_rush_pg": {
+    "classes": 16,
+    "n": 187,
+    "gain": 0.02379,
+    "ci95": [
+     -0.007272,
+     0.05485
+    ],
+    "p": 0.1234,
+    "better_in": 12,
+    "direction": "as claimed",
+    "effect_per_sd": 0.6531,
+    "with_metric": 178,
+    "p_adjusted": 1
+   },
+   "ALL TOGETHER": {
+    "classes": 16,
+    "n": 187,
+    "gain": 0.0239,
+    "ci95": [
+     -0.01003,
+     0.05782
+    ],
+    "p": 0.154,
+    "better_in": 11
+   }
+  },
+  "RB": {
+   "age_draft": {
+    "classes": 16,
+    "n": 344,
+    "gain": -0.002726,
+    "ci95": [
+     -0.004901,
+     -0.0005512
+    ],
+    "p": 0.01742,
+    "better_in": 5,
+    "direction": "opposite",
+    "effect_per_sd": 0.03637,
+    "with_metric": 342,
+    "p_adjusted": 0.4529
+   },
+   "wt": {
+    "classes": 16,
+    "n": 344,
+    "gain": -0.002664,
+    "ci95": [
+     -0.007405,
+     0.002078
+    ],
+    "p": 0.2497,
+    "better_in": 11,
+    "direction": "opposite",
+    "effect_per_sd": -0.08453,
+    "with_metric": 302,
+    "p_adjusted": 1
+   },
+   "speed_score": {
+    "classes": 16,
+    "n": 344,
+    "gain": -0.00543,
+    "ci95": [
+     -0.009058,
+     -0.001802
+    ],
+    "p": 0.006085,
+    "better_in": 5,
+    "direction": "as claimed",
+    "effect_per_sd": 0.02185,
+    "with_metric": 281,
+    "p_adjusted": 0.1765
+   },
+   "burst": {
+    "classes": 16,
+    "n": 344,
+    "gain": -0.003137,
+    "ci95": [
+     -0.004775,
+     -0.0015
+    ],
+    "p": 0.000979,
+    "better_in": 0,
+    "direction": "as claimed",
+    "effect_per_sd": 0.009193,
+    "with_metric": 254,
+    "p_adjusted": 0.03133
+   },
+   "agility": {
+    "classes": 16,
+    "n": 344,
+    "gain": -0.003765,
+    "ci95": [
+     -0.008011,
+     0.000481
+    ],
+    "p": 0.07824,
+    "better_in": 7,
+    "direction": "as claimed",
+    "effect_per_sd": -0.08038,
+    "with_metric": 154,
+    "p_adjusted": 1
+   },
+   "dom_last": {
+    "classes": 16,
+    "n": 344,
+    "gain": -0.001075,
+    "ci95": [
+     -0.007446,
+     0.005296
+    ],
+    "p": 0.7241,
+    "better_in": 8,
+    "direction": "as claimed",
+    "effect_per_sd": 0.1752,
+    "with_metric": 329,
+    "p_adjusted": 1
+   },
+   "dom_best": {
+    "classes": 16,
+    "n": 344,
+    "gain": -0.002003,
+    "ci95": [
+     -0.008625,
+     0.004619
+    ],
+    "p": 0.5289,
+    "better_in": 8,
+    "direction": "as claimed",
+    "effect_per_sd": 0.1342,
+    "with_metric": 329,
+    "p_adjusted": 1
+   },
+   "breakout_age": {
+    "classes": 16,
+    "n": 344,
+    "gain": -0.002054,
+    "ci95": [
+     -0.003389,
+     -0.0007187
+    ],
+    "p": 0.005073,
+    "better_in": 0,
+    "direction": "as claimed",
+    "effect_per_sd": -0.0002881,
+    "with_metric": 327,
+    "p_adjusted": 0.1522
+   },
+   "rb_rec_share": {
+    "classes": 16,
+    "n": 344,
+    "gain": 0.002251,
+    "ci95": [
+     -0.01075,
+     0.01525
+    ],
+    "p": 0.7172,
+    "better_in": 8,
+    "direction": "as claimed",
+    "effect_per_sd": 0.3399,
+    "with_metric": 328,
+    "p_adjusted": 1
+   },
+   "ALL TOGETHER": {
+    "classes": 16,
+    "n": 344,
+    "gain": -0.01993,
+    "ci95": [
+     -0.03523,
+     -0.004631
+    ],
+    "p": 0.01411,
+    "better_in": 3
+   }
+  },
+  "WR": {
+   "age_draft": {
+    "classes": 16,
+    "n": 514,
+    "gain": 0.005875,
+    "ci95": [
+     -0.006579,
+     0.01833
+    ],
+    "p": 0.3306,
+    "better_in": 10,
+    "direction": "as claimed",
+    "effect_per_sd": -0.389,
+    "with_metric": 510,
+    "p_adjusted": 1
+   },
+   "wt": {
+    "classes": 16,
+    "n": 514,
+    "gain": -0.00233,
+    "ci95": [
+     -0.004001,
+     -0.0006585
+    ],
+    "p": 0.00951,
+    "better_in": 0,
+    "direction": "as claimed",
+    "effect_per_sd": 0.000822,
+    "with_metric": 457,
+    "p_adjusted": 0.2568
+   },
+   "speed_score": {
+    "classes": 16,
+    "n": 514,
+    "gain": -0.001851,
+    "ci95": [
+     -0.003914,
+     0.0002129
+    ],
+    "p": 0.07524,
+    "better_in": 5,
+    "direction": "opposite",
+    "effect_per_sd": -0.0701,
+    "with_metric": 427,
+    "p_adjusted": 1
+   },
+   "burst": {
+    "classes": 16,
+    "n": 514,
+    "gain": -0.001458,
+    "ci95": [
+     -0.005306,
+     0.002389
+    ],
+    "p": 0.4317,
+    "better_in": 9,
+    "direction": "opposite",
+    "effect_per_sd": -0.1108,
+    "with_metric": 379,
+    "p_adjusted": 1
+   },
+   "agility": {
+    "classes": 16,
+    "n": 514,
+    "gain": -0.001633,
+    "ci95": [
+     -0.002642,
+     -0.0006245
+    ],
+    "p": 0.003564,
+    "better_in": 1,
+    "direction": "as claimed",
+    "effect_per_sd": -0.006918,
+    "with_metric": 266,
+    "p_adjusted": 0.1105
+   },
+   "dom_last": {
+    "classes": 16,
+    "n": 514,
+    "gain": -0.001957,
+    "ci95": [
+     -0.003621,
+     -0.0002934
+    ],
+    "p": 0.02415,
+    "better_in": 6,
+    "direction": "opposite",
+    "effect_per_sd": -0.05334,
+    "with_metric": 476,
+    "p_adjusted": 0.6038
+   },
+   "dom_best": {
+    "classes": 16,
+    "n": 514,
+    "gain": -0.00235,
+    "ci95": [
+     -0.009945,
+     0.005245
+    ],
+    "p": 0.5196,
+    "better_in": 9,
+    "direction": "as claimed",
+    "effect_per_sd": 0.1612,
+    "with_metric": 476,
+    "p_adjusted": 1
+   },
+   "breakout_age": {
+    "classes": 16,
+    "n": 514,
+    "gain": 0.007307,
+    "ci95": [
+     -0.02506,
+     0.03968
+    ],
+    "p": 0.6373,
+    "better_in": 12,
+    "direction": "as claimed",
+    "effect_per_sd": -0.5396,
+    "with_metric": 472,
+    "p_adjusted": 1
+   },
+   "yards_per_team_att": {
+    "classes": 16,
+    "n": 514,
+    "gain": -0.001294,
+    "ci95": [
+     -0.004332,
+     0.001744
+    ],
+    "p": 0.3783,
+    "better_in": 9,
+    "direction": "opposite",
+    "effect_per_sd": -0.1019,
+    "with_metric": 476,
+    "p_adjusted": 1
+   },
+   "ALL TOGETHER": {
+    "classes": 16,
+    "n": 514,
+    "gain": -0.002609,
+    "ci95": [
+     -0.03161,
+     0.02639
+    ],
+    "p": 0.8505,
+    "better_in": 9
+   }
+  },
+  "TE": {
+   "age_draft": {
+    "classes": 16,
+    "n": 237,
+    "gain": -0.003139,
+    "ci95": [
+     -0.005985,
+     -0.0002934
+    ],
+    "p": 0.0328,
+    "better_in": 6,
+    "direction": "opposite",
+    "effect_per_sd": 0.01967,
+    "with_metric": 237,
+    "p_adjusted": 0.7873
+   },
+   "wt": {
+    "classes": 16,
+    "n": 237,
+    "gain": 0.00969,
+    "ci95": [
+     -0.01381,
+     0.03319
+    ],
+    "p": 0.3933,
+    "better_in": 7,
+    "direction": "opposite",
+    "effect_per_sd": -0.5336,
+    "with_metric": 203,
+    "p_adjusted": 1
+   },
+   "speed_score": {
+    "classes": 16,
+    "n": 237,
+    "gain": -0.005087,
+    "ci95": [
+     -0.01076,
+     0.0005832
+    ],
+    "p": 0.07514,
+    "better_in": 6,
+    "direction": "as claimed",
+    "effect_per_sd": 0.1038,
+    "with_metric": 182,
+    "p_adjusted": 1
+   },
+   "burst": {
+    "classes": 16,
+    "n": 237,
+    "gain": -0.003826,
+    "ci95": [
+     -0.006473,
+     -0.00118
+    ],
+    "p": 0.007598,
+    "better_in": 2,
+    "direction": "opposite",
+    "effect_per_sd": -0.0035,
+    "with_metric": 149,
+    "p_adjusted": 0.2128
+   },
+   "agility": {
+    "classes": 16,
+    "n": 237,
+    "gain": 0.01545,
+    "ci95": [
+     0.0007311,
+     0.03016
+    ],
+    "p": 0.04087,
+    "better_in": 11,
+    "direction": "as claimed",
+    "effect_per_sd": -0.758,
+    "with_metric": 130,
+    "p_adjusted": 0.94
+   },
+   "dom_last": {
+    "classes": 16,
+    "n": 237,
+    "gain": -0.005781,
+    "ci95": [
+     -0.01179,
+     0.0002248
+    ],
+    "p": 0.05809,
+    "better_in": 5,
+    "direction": "as claimed",
+    "effect_per_sd": 0.1132,
+    "with_metric": 218,
+    "p_adjusted": 1
+   },
+   "dom_best": {
+    "classes": 16,
+    "n": 237,
+    "gain": -0.006383,
+    "ci95": [
+     -0.01994,
+     0.007169
+    ],
+    "p": 0.3313,
+    "better_in": 7,
+    "direction": "as claimed",
+    "effect_per_sd": 0.241,
+    "with_metric": 218,
+    "p_adjusted": 1
+   },
+   "breakout_age": {
+    "classes": 16,
+    "n": 237,
+    "gain": 0.0001274,
+    "ci95": [
+     -0.009317,
+     0.009572
+    ],
+    "p": 0.9774,
+    "better_in": 9,
+    "direction": "as claimed",
+    "effect_per_sd": -0.251,
+    "with_metric": 218,
+    "p_adjusted": 1
+   },
+   "yards_per_team_att": {
+    "classes": 16,
+    "n": 237,
+    "gain": -0.00302,
+    "ci95": [
+     -0.0245,
+     0.01846
+    ],
+    "p": 0.7685,
+    "better_in": 9,
+    "direction": "as claimed",
+    "effect_per_sd": 0.3265,
+    "with_metric": 218,
+    "p_adjusted": 1
+   },
+   "ALL TOGETHER": {
+    "classes": 16,
+    "n": 237,
+    "gain": -0.001632,
+    "ci95": [
+     -0.02431,
+     0.02105
+    ],
+    "p": 0.8801,
+    "better_in": 8
+   }
+  }
+ },
+ "A_all_metrics_all_positions": {
+  "classes": 16,
+  "n": 1282,
+  "gain": -0.002601,
+  "ci95": [
+   -0.01749,
+   0.01229
+  ],
+  "p": 0.7148,
+  "better_in": 7
+ },
+ "A_control_draft_pick_unknown": {
+  "classes": 16,
+  "n": 1282,
+  "gain": 0.05788,
+  "ci95": [
+   0.03284,
+   0.08292
+  ],
+  "p": 0.0001828,
+  "better_in": 15
+ },
+ "A_control_draft_pick_alone": {
+  "classes": 16,
+  "n": 1282,
+  "gain": 0.1615,
+  "ci95": [
+   0.1359,
+   0.187
+  ],
+  "p": 8.776e-10,
+  "better_in": 16
+ },
+ "B1_beyond_pick_and_consensus_starter": {
+  "RB": {
+   "age_draft": {
+    "classes": 8,
+    "n": 126,
+    "gain": -0.00747,
+    "ci95": [
+     -0.02844,
+     0.01351
+    ],
+    "p": 0.4276,
+    "better_in": 5,
+    "direction": "opposite",
+    "p_adjusted": 1
+   },
+   "wt": {
+    "classes": 8,
+    "n": 126,
+    "gain": -0.008274,
+    "ci95": [
+     -0.03586,
+     0.01931
+    ],
+    "p": 0.5011,
+    "better_in": 5,
+    "direction": "opposite",
+    "p_adjusted": 1
+   },
+   "speed_score": {
+    "classes": 8,
+    "n": 126,
+    "gain": -0.008009,
+    "ci95": [
+     -0.03696,
+     0.02094
+    ],
+    "p": 0.5338,
+    "better_in": 4,
+    "direction": "opposite",
+    "p_adjusted": 1
+   },
+   "burst": {
+    "classes": 8,
+    "n": 126,
+    "gain": -0.007301,
+    "ci95": [
+     -0.01416,
+     -0.0004415
+    ],
+    "p": 0.04,
+    "better_in": 1,
+    "direction": "as claimed",
+    "p_adjusted": 0.6399
+   },
+   "agility": {
+    "classes": 8,
+    "n": 126,
+    "gain": -0.01034,
+    "ci95": [
+     -0.01924,
+     -0.001447
+    ],
+    "p": 0.02853,
+    "better_in": 0,
+    "direction": "as claimed",
+    "p_adjusted": 0.5135
+   },
+   "dom_last": {
+    "classes": 8,
+    "n": 126,
+    "gain": -0.00259,
+    "ci95": [
+     -0.01053,
+     0.005346
+    ],
+    "p": 0.4656,
+    "better_in": 4,
+    "direction": "opposite",
+    "p_adjusted": 1
+   },
+   "dom_best": {
+    "classes": 8,
+    "n": 126,
+    "gain": -0.00516,
+    "ci95": [
+     -0.01356,
+     0.003245
+    ],
+    "p": 0.1899,
+    "better_in": 4,
+    "direction": "opposite",
+    "p_adjusted": 1
+   },
+   "breakout_age": {
+    "classes": 8,
+    "n": 126,
+    "gain": -0.005965,
+    "ci95": [
+     -0.0197,
+     0.007771
+    ],
+    "p": 0.3387,
+    "better_in": 4,
+    "direction": "opposite",
+    "p_adjusted": 1
+   },
+   "rb_rec_share": {
+    "classes": 8,
+    "n": 126,
+    "gain": -0.01847,
+    "ci95": [
+     -0.04885,
+     0.0119
+    ],
+    "p": 0.1936,
+    "better_in": 2,
+    "direction": "as claimed",
+    "p_adjusted": 1
+   }
+  },
+  "WR": {
+   "age_draft": {
+    "classes": 8,
+    "n": 146,
+    "gain": -0.001302,
+    "ci95": [
+     -0.00468,
+     0.002076
+    ],
+    "p": 0.3923,
+    "better_in": 4,
+    "direction": "opposite",
+    "p_adjusted": 1
+   },
+   "wt": {
+    "classes": 8,
+    "n": 146,
+    "gain": -0.007993,
+    "ci95": [
+     -0.01737,
+     0.001386
+    ],
+    "p": 0.08373,
+    "better_in": 3,
+    "direction": "as claimed",
+    "p_adjusted": 1
+   },
+   "speed_score": {
+    "classes": 8,
+    "n": 146,
+    "gain": -0.004342,
+    "ci95": [
+     -0.01214,
+     0.003451
+    ],
+    "p": 0.2292,
+    "better_in": 3,
+    "direction": "opposite",
+    "p_adjusted": 1
+   },
+   "burst": {
+    "classes": 8,
+    "n": 146,
+    "gain": -0.002793,
+    "ci95": [
+     -0.02033,
+     0.01475
+    ],
+    "p": 0.7177,
+    "better_in": 4,
+    "direction": "opposite",
+    "p_adjusted": 1
+   },
+   "agility": {
+    "classes": 8,
+    "n": 146,
+    "gain": -0.006182,
+    "ci95": [
+     -0.0134,
+     0.00104
+    ],
+    "p": 0.08263,
+    "better_in": 2,
+    "direction": "as claimed",
+    "p_adjusted": 1
+   },
+   "dom_last": {
+    "classes": 8,
+    "n": 146,
+    "gain": -0.009714,
+    "ci95": [
+     -0.04551,
+     0.02608
+    ],
+    "p": 0.5415,
+    "better_in": 4,
+    "direction": "opposite",
+    "p_adjusted": 1
+   },
+   "dom_best": {
+    "classes": 8,
+    "n": 146,
+    "gain": -0.008498,
+    "ci95": [
+     -0.01588,
+     -0.001117
+    ],
+    "p": 0.02966,
+    "better_in": 0,
+    "direction": "opposite",
+    "p_adjusted": 0.5135
+   },
+   "breakout_age": {
+    "classes": 8,
+    "n": 146,
+    "gain": -0.01012,
+    "ci95": [
+     -0.02613,
+     0.005898
+    ],
+    "p": 0.1789,
+    "better_in": 4,
+    "direction": "as claimed",
+    "p_adjusted": 1
+   },
+   "yards_per_team_att": {
+    "classes": 8,
+    "n": 146,
+    "gain": -0.007731,
+    "ci95": [
+     -0.03984,
+     0.02438
+    ],
+    "p": 0.5869,
+    "better_in": 4,
+    "direction": "opposite",
+    "p_adjusted": 1
+   }
+  }
+ },
+ "B2_one_year_return_against_price": {
+  "all positions": {
+   "age_draft": {
+    "classes": 7,
+    "n": 248,
+    "corr": 0.09978,
+    "ci95": [
+     -0.07331,
+     0.2729
+    ],
+    "p": 0.2081,
+    "same_sign": 5,
+    "expected_sign": -1,
+    "p_adjusted": 1
+   },
+   "wt": {
+    "classes": 7,
+    "n": 240,
+    "corr": -0.03693,
+    "ci95": [
+     -0.2964,
+     0.2225
+    ],
+    "p": 0.7395,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "speed_score": {
+    "classes": 7,
+    "n": 175,
+    "corr": -0.01215,
+    "ci95": [
+     -0.2135,
+     0.1892
+    ],
+    "p": 0.8875,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "burst": {
+    "classes": 7,
+    "n": 169,
+    "corr": 0.1139,
+    "ci95": [
+     -0.05115,
+     0.279
+    ],
+    "p": 0.1423,
+    "same_sign": 5,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "agility": {
+    "classes": 4,
+    "n": 54,
+    "corr": -0.22,
+    "ci95": [
+     -0.9801,
+     0.54
+    ],
+    "p": 0.4248,
+    "same_sign": 3,
+    "expected_sign": -1,
+    "p_adjusted": 1
+   },
+   "dom_last": {
+    "classes": 7,
+    "n": 216,
+    "corr": 0.04137,
+    "ci95": [
+     -0.1271,
+     0.2099
+    ],
+    "p": 0.57,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "dom_best": {
+    "classes": 7,
+    "n": 216,
+    "corr": 0.06075,
+    "ci95": [
+     -0.1544,
+     0.2759
+    ],
+    "p": 0.5154,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "breakout_age": {
+    "classes": 7,
+    "n": 216,
+    "corr": -0.03117,
+    "ci95": [
+     -0.1952,
+     0.1328
+    ],
+    "p": 0.6583,
+    "same_sign": 4,
+    "expected_sign": -1,
+    "p_adjusted": 1
+   },
+   "yards_per_team_att": {
+    "classes": 7,
+    "n": 216,
+    "corr": -0.03056,
+    "ci95": [
+     -0.2269,
+     0.1657
+    ],
+    "p": 0.7164,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "pick_vs_rank": {
+    "classes": 7,
+    "n": 252,
+    "corr": -0.2489,
+    "ci95": [
+     -0.3756,
+     -0.1221
+    ],
+    "p": 0.002988,
+    "same_sign": 7,
+    "expected_sign": -1,
+    "p_adjusted": 0.07768
+   }
+  },
+  "WR": {
+   "age_draft": {
+    "classes": 7,
+    "n": 109,
+    "corr": 0.1943,
+    "ci95": [
+     -0.01701,
+     0.4057
+    ],
+    "p": 0.06545,
+    "same_sign": 5,
+    "expected_sign": -1,
+    "p_adjusted": 1
+   },
+   "wt": {
+    "classes": 7,
+    "n": 105,
+    "corr": -0.08401,
+    "ci95": [
+     -0.4007,
+     0.2327
+    ],
+    "p": 0.5404,
+    "same_sign": 5,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "speed_score": {
+    "classes": 7,
+    "n": 84,
+    "corr": -0.1179,
+    "ci95": [
+     -0.3877,
+     0.1519
+    ],
+    "p": 0.3262,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "burst": {
+    "classes": 7,
+    "n": 80,
+    "corr": -0.03553,
+    "ci95": [
+     -0.4382,
+     0.3672
+    ],
+    "p": 0.8362,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "dom_last": {
+    "classes": 7,
+    "n": 105,
+    "corr": -0.06786,
+    "ci95": [
+     -0.3502,
+     0.2145
+    ],
+    "p": 0.5779,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "dom_best": {
+    "classes": 7,
+    "n": 105,
+    "corr": 0.002857,
+    "ci95": [
+     -0.3782,
+     0.3839
+    ],
+    "p": 0.986,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "breakout_age": {
+    "classes": 7,
+    "n": 105,
+    "corr": -0.09295,
+    "ci95": [
+     -0.4575,
+     0.2716
+    ],
+    "p": 0.5557,
+    "same_sign": 4,
+    "expected_sign": -1,
+    "p_adjusted": 1
+   },
+   "yards_per_team_att": {
+    "classes": 7,
+    "n": 105,
+    "corr": -0.1593,
+    "ci95": [
+     -0.4066,
+     0.08799
+    ],
+    "p": 0.166,
+    "same_sign": 5,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   }
+  },
+  "RB": {
+   "age_draft": {
+    "classes": 7,
+    "n": 87,
+    "corr": 0.03336,
+    "ci95": [
+     -0.2853,
+     0.352
+    ],
+    "p": 0.8064,
+    "same_sign": 4,
+    "expected_sign": -1,
+    "p_adjusted": 1
+   },
+   "wt": {
+    "classes": 7,
+    "n": 84,
+    "corr": -0.1078,
+    "ci95": [
+     -0.5625,
+     0.3469
+    ],
+    "p": 0.5829,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "speed_score": {
+    "classes": 6,
+    "n": 59,
+    "corr": 0.2011,
+    "ci95": [
+     -0.4407,
+     0.8428
+    ],
+    "p": 0.4572,
+    "same_sign": 3,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "burst": {
+    "classes": 6,
+    "n": 59,
+    "corr": 0.2614,
+    "ci95": [
+     -0.1533,
+     0.6762
+    ],
+    "p": 0.166,
+    "same_sign": 5,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "dom_last": {
+    "classes": 7,
+    "n": 85,
+    "corr": 0.156,
+    "ci95": [
+     -0.1934,
+     0.5055
+    ],
+    "p": 0.3165,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "dom_best": {
+    "classes": 7,
+    "n": 85,
+    "corr": 0.03549,
+    "ci95": [
+     -0.2454,
+     0.3163
+    ],
+    "p": 0.7676,
+    "same_sign": 4,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   },
+   "breakout_age": {
+    "classes": 7,
+    "n": 85,
+    "corr": 0.02365,
+    "ci95": [
+     -0.239,
+     0.2863
+    ],
+    "p": 0.8329,
+    "same_sign": 5,
+    "expected_sign": -1,
+    "p_adjusted": 1
+   },
+   "rb_rec_share": {
+    "classes": 7,
+    "n": 85,
+    "corr": -0.1848,
+    "ci95": [
+     -0.5694,
+     0.1998
+    ],
+    "p": 0.2842,
+    "same_sign": 5,
+    "expected_sign": 1,
+    "p_adjusted": 1
+   }
+  }
+ },
+ "B3_draft_capital_against_rank": {
+  "sf": {
+   "rank_correlation": {
+    "classes": 5,
+    "n": 165,
+    "corr": 0.2643,
+    "ci95": [
+     0.1857,
+     0.343
+    ],
+    "p": 0.0007336,
+    "same_sign": 5,
+    "expected_sign": null
+   },
+   "other_yardsticks": {
+    "june": {
+     "classes": 5,
+     "n": 165,
+     "corr": 0.2494,
+     "ci95": [
+      0.1002,
+      0.3986
+     ],
+     "p": 0.00972,
+     "same_sign": 5,
+     "expected_sign": null
+    },
+    "camp": {
+     "classes": 5,
+     "n": 165,
+     "corr": 0.2433,
+     "ci95": [
+      0.06383,
+      0.4227
+     ],
+     "p": 0.0197,
+     "same_sign": 5,
+     "expected_sign": null
+    },
+    "against real draft positions 2019-2021": null
+   },
+   "best_third_over_worst_third": {
+    "classes": 5,
+    "ratio": 1.54,
+    "ci95": [
+     1.228,
+     1.931
+    ],
+    "by_class": {
+     "2021": 1.432,
+     "2022": 1.705,
+     "2023": 1.684,
+     "2024": 1.157,
+     "2025": 1.818
+    }
+   },
+   "beat_price": {
+    "best third": 0.5818,
+    "worst third": 0.3455
+   }
+  },
+  "oneqb": {
+   "rank_correlation": {
+    "classes": 7,
+    "n": 231,
+    "corr": 0.233,
+    "ci95": [
+     0.1096,
+     0.3564
+    ],
+    "p": 0.003619,
+    "same_sign": 7,
+    "expected_sign": null
+   },
+   "other_yardsticks": {
+    "june": {
+     "classes": 7,
+     "n": 231,
+     "corr": 0.243,
+     "ci95": [
+      0.09272,
+      0.3933
+     ],
+     "p": 0.007479,
+     "same_sign": 7,
+     "expected_sign": null
+    },
+    "camp": {
+     "classes": 7,
+     "n": 231,
+     "corr": 0.2017,
+     "ci95": [
+      0.03191,
+      0.3715
+     ],
+     "p": 0.0271,
+     "same_sign": 6,
+     "expected_sign": null
+    },
+    "against real draft positions 2019-2021": {
+     "classes": 3,
+     "n": 96,
+     "corr": 0.3628,
+     "ci95": [
+      -0.06747,
+      0.793
+     ],
+     "p": 0.06829,
+     "same_sign": 3,
+     "expected_sign": null
+    }
+   },
+   "best_third_over_worst_third": {
+    "classes": 7,
+    "ratio": 1.725,
+    "ci95": [
+     1.274,
+     2.335
+    ],
+    "by_class": {
+     "2019": 1.341,
+     "2020": 2.014,
+     "2021": 1.855,
+     "2022": 1.295,
+     "2023": 2.576,
+     "2024": 2.435,
+     "2025": 1.115
+    }
+   },
+   "beat_price": {
+    "best third": 0.5714,
+    "worst third": 0.4156
+   }
+  }
+ },
+ "C_before_the_draft": {
+  "drafted earlier than his rank": {
+   "all positions": {
+    "age_draft": {
+     "classes": 8,
+     "n": 333,
+     "corr": 0.03522,
+     "ci95": [
+      -0.1062,
+      0.1766
+     ],
+     "p": 0.5744,
+     "same_sign": 4,
+     "expected_sign": -1,
+     "p_adjusted": 1
+    },
+    "wt": {
+     "classes": 8,
+     "n": 322,
+     "corr": 0.05641,
+     "ci95": [
+      -0.0361,
+      0.1489
+     ],
+     "p": 0.1925,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "speed_score": {
+     "classes": 8,
+     "n": 229,
+     "corr": 0.1697,
+     "ci95": [
+      0.0698,
+      0.2697
+     ],
+     "p": 0.005084,
+     "same_sign": 8,
+     "expected_sign": 1,
+     "p_adjusted": 0.1271
+    },
+    "burst": {
+     "classes": 8,
+     "n": 216,
+     "corr": 0.1241,
+     "ci95": [
+      -0.09938,
+      0.3477
+     ],
+     "p": 0.2305,
+     "same_sign": 7,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "agility": {
+     "classes": 4,
+     "n": 65,
+     "corr": -0.5268,
+     "ci95": [
+      -0.9698,
+      -0.08376
+     ],
+     "p": 0.03235,
+     "same_sign": 4,
+     "expected_sign": -1,
+     "p_adjusted": 0.6794
+    },
+    "dom_last": {
+     "classes": 8,
+     "n": 285,
+     "corr": -0.1056,
+     "ci95": [
+      -0.3245,
+      0.1133
+     ],
+     "p": 0.2916,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "dom_best": {
+     "classes": 8,
+     "n": 285,
+     "corr": -0.2229,
+     "ci95": [
+      -0.3941,
+      -0.05177
+     ],
+     "p": 0.01782,
+     "same_sign": 7,
+     "expected_sign": 1,
+     "p_adjusted": 0.4098
+    },
+    "breakout_age": {
+     "classes": 8,
+     "n": 285,
+     "corr": 0.2329,
+     "ci95": [
+      0.05655,
+      0.4092
+     ],
+     "p": 0.01677,
+     "same_sign": 7,
+     "expected_sign": -1,
+     "p_adjusted": 0.4025
+    },
+    "yards_per_team_att": {
+     "classes": 8,
+     "n": 285,
+     "corr": 0.008848,
+     "ci95": [
+      -0.156,
+      0.1737
+     ],
+     "p": 0.9026,
+     "same_sign": 4,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    }
+   },
+   "WR": {
+    "age_draft": {
+     "classes": 8,
+     "n": 145,
+     "corr": 0.04858,
+     "ci95": [
+      -0.1233,
+      0.2204
+     ],
+     "p": 0.5252,
+     "same_sign": 5,
+     "expected_sign": -1,
+     "p_adjusted": 1
+    },
+    "wt": {
+     "classes": 8,
+     "n": 141,
+     "corr": -0.106,
+     "ci95": [
+      -0.3051,
+      0.09308
+     ],
+     "p": 0.2483,
+     "same_sign": 5,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "speed_score": {
+     "classes": 8,
+     "n": 112,
+     "corr": 0.0346,
+     "ci95": [
+      -0.2551,
+      0.3242
+     ],
+     "p": 0.7858,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "burst": {
+     "classes": 8,
+     "n": 102,
+     "corr": -0.04344,
+     "ci95": [
+      -0.3443,
+      0.2575
+     ],
+     "p": 0.7429,
+     "same_sign": 4,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "dom_last": {
+     "classes": 8,
+     "n": 141,
+     "corr": -0.09139,
+     "ci95": [
+      -0.305,
+      0.1222
+     ],
+     "p": 0.3454,
+     "same_sign": 5,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "dom_best": {
+     "classes": 8,
+     "n": 141,
+     "corr": -0.2349,
+     "ci95": [
+      -0.4708,
+      0.0009892
+     ],
+     "p": 0.05073,
+     "same_sign": 7,
+     "expected_sign": 1,
+     "p_adjusted": 0.964
+    },
+    "breakout_age": {
+     "classes": 8,
+     "n": 141,
+     "corr": 0.1586,
+     "ci95": [
+      -0.1042,
+      0.4213
+     ],
+     "p": 0.1967,
+     "same_sign": 4,
+     "expected_sign": -1,
+     "p_adjusted": 1
+    },
+    "yards_per_team_att": {
+     "classes": 8,
+     "n": 141,
+     "corr": 0.04283,
+     "ci95": [
+      -0.1416,
+      0.2272
+     ],
+     "p": 0.5999,
+     "same_sign": 5,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    }
+   },
+   "RB": {
+    "age_draft": {
+     "classes": 8,
+     "n": 111,
+     "corr": 0.1279,
+     "ci95": [
+      -0.03989,
+      0.2957
+     ],
+     "p": 0.1145,
+     "same_sign": 6,
+     "expected_sign": -1,
+     "p_adjusted": 1
+    },
+    "wt": {
+     "classes": 8,
+     "n": 106,
+     "corr": 0.1435,
+     "ci95": [
+      -0.1458,
+      0.4328
+     ],
+     "p": 0.2792,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "speed_score": {
+     "classes": 7,
+     "n": 75,
+     "corr": 0.1221,
+     "ci95": [
+      -0.119,
+      0.3631
+     ],
+     "p": 0.2616,
+     "same_sign": 4,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "burst": {
+     "classes": 6,
+     "n": 68,
+     "corr": 0.3007,
+     "ci95": [
+      0.07416,
+      0.5272
+     ],
+     "p": 0.019,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 0.418
+    },
+    "dom_last": {
+     "classes": 8,
+     "n": 107,
+     "corr": -0.2437,
+     "ci95": [
+      -0.5876,
+      0.1003
+     ],
+     "p": 0.1378,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "dom_best": {
+     "classes": 8,
+     "n": 107,
+     "corr": -0.3013,
+     "ci95": [
+      -0.5794,
+      -0.02327
+     ],
+     "p": 0.03741,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 0.7483
+    },
+    "breakout_age": {
+     "classes": 8,
+     "n": 107,
+     "corr": 0.2963,
+     "ci95": [
+      -0.06146,
+      0.6541
+     ],
+     "p": 0.09103,
+     "same_sign": 6,
+     "expected_sign": -1,
+     "p_adjusted": 1
+    },
+    "yards_per_team_att": {
+     "classes": 8,
+     "n": 107,
+     "corr": -0.02485,
+     "ci95": [
+      -0.2658,
+      0.2161
+     ],
+     "p": 0.8143,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    }
+   }
+  },
+  "value through the draft": {
+   "all positions": {
+    "age_draft": {
+     "classes": 8,
+     "n": 333,
+     "corr": 0.08102,
+     "ci95": [
+      -0.05975,
+      0.2218
+     ],
+     "p": 0.2157,
+     "same_sign": 6,
+     "expected_sign": -1,
+     "p_adjusted": 1
+    },
+    "wt": {
+     "classes": 8,
+     "n": 322,
+     "corr": 0.0768,
+     "ci95": [
+      -0.09443,
+      0.248
+     ],
+     "p": 0.3241,
+     "same_sign": 5,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "speed_score": {
+     "classes": 8,
+     "n": 229,
+     "corr": 0.164,
+     "ci95": [
+      0.02255,
+      0.3054
+     ],
+     "p": 0.02885,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 0.6924
+    },
+    "burst": {
+     "classes": 8,
+     "n": 216,
+     "corr": 0.1886,
+     "ci95": [
+      -0.002365,
+      0.3795
+     ],
+     "p": 0.0522,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "agility": {
+     "classes": 4,
+     "n": 65,
+     "corr": -0.5072,
+     "ci95": [
+      -0.9011,
+      -0.1132
+     ],
+     "p": 0.02631,
+     "same_sign": 4,
+     "expected_sign": -1,
+     "p_adjusted": 0.6577
+    },
+    "dom_last": {
+     "classes": 8,
+     "n": 285,
+     "corr": -0.04345,
+     "ci95": [
+      -0.2307,
+      0.1438
+     ],
+     "p": 0.6002,
+     "same_sign": 5,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "dom_best": {
+     "classes": 8,
+     "n": 285,
+     "corr": -0.1397,
+     "ci95": [
+      -0.2827,
+      0.003172
+     ],
+     "p": 0.05402,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "breakout_age": {
+     "classes": 8,
+     "n": 285,
+     "corr": 0.1673,
+     "ci95": [
+      -0.008688,
+      0.3433
+     ],
+     "p": 0.05938,
+     "same_sign": 5,
+     "expected_sign": -1,
+     "p_adjusted": 1
+    },
+    "yards_per_team_att": {
+     "classes": 8,
+     "n": 285,
+     "corr": 0.0002043,
+     "ci95": [
+      -0.1555,
+      0.1559
+     ],
+     "p": 0.9976,
+     "same_sign": 5,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    }
+   },
+   "WR": {
+    "age_draft": {
+     "classes": 8,
+     "n": 145,
+     "corr": 0.0884,
+     "ci95": [
+      -0.1368,
+      0.3136
+     ],
+     "p": 0.3842,
+     "same_sign": 6,
+     "expected_sign": -1,
+     "p_adjusted": 1
+    },
+    "wt": {
+     "classes": 8,
+     "n": 141,
+     "corr": 0.1696,
+     "ci95": [
+      0.005263,
+      0.334
+     ],
+     "p": 0.04474,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "speed_score": {
+     "classes": 8,
+     "n": 112,
+     "corr": 0.1983,
+     "ci95": [
+      0.00686,
+      0.3898
+     ],
+     "p": 0.04415,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "burst": {
+     "classes": 8,
+     "n": 102,
+     "corr": 0.05323,
+     "ci95": [
+      -0.241,
+      0.3475
+     ],
+     "p": 0.6817,
+     "same_sign": 5,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "dom_last": {
+     "classes": 8,
+     "n": 141,
+     "corr": -0.03098,
+     "ci95": [
+      -0.2035,
+      0.1416
+     ],
+     "p": 0.6839,
+     "same_sign": 4,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "dom_best": {
+     "classes": 8,
+     "n": 141,
+     "corr": -0.08601,
+     "ci95": [
+      -0.2776,
+      0.1056
+     ],
+     "p": 0.3238,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "breakout_age": {
+     "classes": 8,
+     "n": 141,
+     "corr": 0.09316,
+     "ci95": [
+      -0.118,
+      0.3043
+     ],
+     "p": 0.3315,
+     "same_sign": 6,
+     "expected_sign": -1,
+     "p_adjusted": 1
+    },
+    "yards_per_team_att": {
+     "classes": 8,
+     "n": 141,
+     "corr": -0.006034,
+     "ci95": [
+      -0.1891,
+      0.177
+     ],
+     "p": 0.94,
+     "same_sign": 5,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    }
+   },
+   "RB": {
+    "age_draft": {
+     "classes": 8,
+     "n": 111,
+     "corr": 0.07205,
+     "ci95": [
+      -0.142,
+      0.2861
+     ],
+     "p": 0.4522,
+     "same_sign": 4,
+     "expected_sign": -1,
+     "p_adjusted": 1
+    },
+    "wt": {
+     "classes": 8,
+     "n": 106,
+     "corr": -0.04367,
+     "ci95": [
+      -0.3439,
+      0.2566
+     ],
+     "p": 0.741,
+     "same_sign": 5,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "speed_score": {
+     "classes": 7,
+     "n": 75,
+     "corr": 0.09571,
+     "ci95": [
+      -0.216,
+      0.4074
+     ],
+     "p": 0.4809,
+     "same_sign": 4,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "burst": {
+     "classes": 6,
+     "n": 68,
+     "corr": 0.171,
+     "ci95": [
+      -0.1652,
+      0.5073
+     ],
+     "p": 0.2479,
+     "same_sign": 4,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "dom_last": {
+     "classes": 8,
+     "n": 107,
+     "corr": -0.1571,
+     "ci95": [
+      -0.4925,
+      0.1783
+     ],
+     "p": 0.3047,
+     "same_sign": 4,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "dom_best": {
+     "classes": 8,
+     "n": 107,
+     "corr": -0.2026,
+     "ci95": [
+      -0.4778,
+      0.07267
+     ],
+     "p": 0.1254,
+     "same_sign": 6,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    },
+    "breakout_age": {
+     "classes": 8,
+     "n": 107,
+     "corr": 0.1591,
+     "ci95": [
+      -0.2546,
+      0.5727
+     ],
+     "p": 0.3934,
+     "same_sign": 5,
+     "expected_sign": -1,
+     "p_adjusted": 1
+    },
+    "yards_per_team_att": {
+     "classes": 8,
+     "n": 107,
+     "corr": -0.02727,
+     "ci95": [
+      -0.2639,
+      0.2094
+     ],
+     "p": 0.7931,
+     "same_sign": 5,
+     "expected_sign": 1,
+     "p_adjusted": 1
+    }
+   }
+  },
+  "what does move value": {
+   "classes": 8,
+   "n": 364,
+   "corr": 0.7205,
+   "ci95": [
+    0.664,
+    0.777
+   ],
+   "p": 1.138e-08,
+   "same_sign": 8,
+   "expected_sign": null
+  }
+ }
+}

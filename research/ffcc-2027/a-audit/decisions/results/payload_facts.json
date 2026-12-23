@@ -1,0 +1,225 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "script": "payload-facts.mjs",
+  "readOn": "2026-12-23",
+  "filesRead": 912,
+  "source": "Sleeper and FantasyCalc payloads saved as test fixtures in public GitHub repositories; aggregated counts only",
+  "caveat": "A convenience sample with several files per league. Field names and value shapes are the point; prevalences are indicative only."
+ },
+ "leagues": {
+  "distinct": 89,
+  "status": {
+   "complete": 49,
+   "in_season": 17,
+   "post_season": 15,
+   "pre_draft": 8
+  },
+  "waiverType": {
+   "0": 16,
+   "1": 11,
+   "2": 62
+  },
+  "waiverBudgetAboveZeroByWaiverType": {
+   "type 2": 62,
+   "type 0": 16,
+   "type 1": 11
+  },
+  "tradeDeadline": {
+   "9": 2,
+   "10": 7,
+   "11": 36,
+   "12": 22,
+   "13": 4,
+   "14": 10,
+   "99": 8
+  },
+  "irRules": {
+   "reserve_allow_out": {
+    "0": 39,
+    "1": 49,
+    "undefined": 1
+   },
+   "reserve_allow_doubtful": {
+    "0": 73,
+    "1": 15,
+    "undefined": 1
+   },
+   "reserve_allow_sus": {
+    "0": 68,
+    "1": 20,
+    "undefined": 1
+   },
+   "reserve_allow_na": {
+    "0": 76,
+    "1": 12,
+    "undefined": 1
+   },
+   "reserve_allow_dnr": {
+    "0": 79,
+    "1": 9,
+    "undefined": 1
+   },
+   "reserve_allow_cov": {
+    "0": 31,
+    "1": 53,
+    "undefined": 5
+   }
+  },
+  "taxiYears": {
+   "0": 1,
+   "1": 14,
+   "2": 8,
+   "3": 2
+  },
+  "draftRounds": {
+   "3": 66,
+   "4": 11,
+   "5": 8,
+   "6": 2,
+   "10": 1,
+   "20": 1
+  }
+ },
+ "transactions": {
+  "distinct": 6651,
+  "byType": {
+   "free_agent": 3112,
+   "waiver": 3007,
+   "trade": 450,
+   "commissioner": 82
+  },
+  "waiverStatus": {
+   "complete": 1988,
+   "failed": 1019
+  },
+  "freeAgentStatus": {
+   "complete": 3112
+  },
+  "tradeStatus": {
+   "complete": 450
+  },
+  "failedClaimsThatStillListAnAdd": 1019,
+  "tradesWithPicks": 298,
+  "tradesWithFaab": 86,
+  "tradesWithOnlyPicksOrMoney": 30
+ },
+ "tradedPicks": {
+  "lists": 52,
+  "rows": 1642,
+  "ownedByOriginalAgain": 96,
+  "previousOwnerIsNotTheOriginal": 592,
+  "listsWithTheSamePickTwice": 1,
+  "maxRound": 15,
+  "seasonsPerList": {
+   "1": 23,
+   "2": 5,
+   "3": 8,
+   "4": 16
+  }
+ },
+ "draftPicks": {
+  "sets": 98,
+  "picks": 12270,
+  "keeperFlag": {
+   "null": 11734,
+   "false": 274,
+   "true": 262
+  },
+  "setsWithKeepers": 13,
+  "setsWithGapsBeforeTheLastPick": 0,
+  "pickedByEmpty": 1710
+ },
+ "drafts": {
+  "distinct": 91,
+  "status": {
+   "complete": 88,
+   "pre_draft": 2,
+   "drafting": 1
+  },
+  "type": {
+   "snake": 70,
+   "linear": 21
+  },
+  "rounds": {
+   "2": 2,
+   "3": 11,
+   "4": 11,
+   "5": 5,
+   "6": 3,
+   "7": 3,
+   "8": 2,
+   "9": 2,
+   "13": 2,
+   "14": 15,
+   "15": 24,
+   "16": 5,
+   "19": 1,
+   "20": 1,
+   "22": 1,
+   "23": 1,
+   "27": 1,
+   "32": 1
+  },
+  "playerType": {
+   "0": 65,
+   "1": 6,
+   "undefined": 20
+  },
+  "reversalRound": {
+   "0": 88,
+   "3": 2,
+   "undefined": 1
+  },
+  "draftOrderNull": 1,
+  "slotMapNull": 2
+ },
+ "rosters": {
+  "objects": 1587,
+  "ownerNull": 29,
+  "withCoOwners": 34
+ },
+ "fantasyCalc": {
+  "files": 13,
+  "entries": 1635,
+  "filesWithPicks": 8,
+  "pickEntries": 162,
+  "pickEntriesWithSleeperId": 162,
+  "pickNameShapes": {
+   "YYYY Pick R.SS": 96,
+   "YYYY Nth": 51,
+   "YYYY Nth (Early)": 7,
+   "YYYY Nth (Mid)": 4,
+   "YYYY Nth (Late)": 4
+  },
+  "playersWithoutSleeperId": 0,
+  "positions": {
+   "WR": 594,
+   "RB": 420,
+   "QB": 242,
+   "TE": 217,
+   "PICK": 162
+  },
+  "keysOfAnEntry": [
+   "combinedValue",
+   "displayTrend",
+   "maybeAdp",
+   "maybeMovingStandardDeviation",
+   "maybeMovingStandardDeviationAdjusted",
+   "maybeMovingStandardDeviationPerc",
+   "maybeOwner",
+   "maybeRosterPercent",
+   "maybeTier",
+   "maybeTradeFrequency",
+   "overallRank",
+   "player",
+   "positionRank",
+   "redraftDynastyValueDifference",
+   "redraftDynastyValuePercDifference",
+   "redraftValue",
+   "starter",
+   "trend30Day",
+   "value"
+  ]
+ }
+}

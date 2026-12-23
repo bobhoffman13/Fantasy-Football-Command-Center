@@ -1,0 +1,173 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "script": "payload_facts.mjs",
+  "readOn": "2026-12-23",
+  "source": "Sleeper API payloads saved as test fixtures in public GitHub repositories, read as raw files; aggregated counts only",
+  "filesRead": 427,
+  "caveat": "A convenience sample, not a random sample of Sleeper leagues, and some fixtures are trimmed or edited by their authors. Field names and value shapes are the point; prevalences are indicative."
+ },
+ "players": {
+  "files": 102,
+  "objects": 421,
+  "withAnyKeyContainingBye": 0,
+  "moreThanOneFantasyPosition": 1,
+  "twoOffensivePositions": 0,
+  "namesWithAccents": 0,
+  "injuryStatus": {
+   "null": 326,
+   "IR": 55,
+   "Out": 30,
+   "Questionable": 6,
+   "PUP": 2,
+   "Sus": 1,
+   "NA": 1
+  }
+ },
+ "leagues": {
+  "distinct": 147,
+  "irOrTaxiInsideRosterPositions": 1,
+  "reserveSlotsInSettings": 133,
+  "taxiSlotsAbove0": 45,
+  "slotTypes": {
+   "QB": 145,
+   "RB": 145,
+   "WR": 145,
+   "TE": 145,
+   "BN": 145,
+   "FLEX": 142,
+   "DEF": 101,
+   "K": 98,
+   "SUPER_FLEX": 46,
+   "DL": 11,
+   "WRRB_FLEX": 11,
+   "LB": 10,
+   "DB": 9,
+   "REC_FLEX": 6,
+   "IDP_FLEX": 4,
+   "PG": 2,
+   "SG": 2,
+   "G": 2,
+   "SF": 2,
+   "PF": 2,
+   "F": 2,
+   "C": 2,
+   "IR": 1,
+   "UTIL": 1,
+   "XFLEX": 1
+  },
+  "superFlex": 46,
+  "superFlexListedBeforeFlex": 0,
+  "narrowFlexWithFlex": 10,
+  "narrowFlexListedBeforeFlex": 0,
+  "medianGame": 13,
+  "startWeekAfter1": 2,
+  "divisions2plus": 23,
+  "oddNumberOfTeams": 0,
+  "playoffRoundType": {
+   "0": 112,
+   "1": 1,
+   "2": 3,
+   "undefined": 31
+  },
+  "playoffTeams": {
+   "2": 1,
+   "4": 20,
+   "6": 101,
+   "7": 2,
+   "8": 6,
+   "undefined": 17
+  },
+  "previousLeagueId": {
+   "an id": 82,
+   "null": 60,
+   "\"0\"": 5
+  }
+ },
+ "leagueTypeGuess": {
+  "sleeperSaysDynasty": 59,
+  "ofThoseNameGuessSaysRedraft": 43,
+  "sleeperSaysRedraft": 50,
+  "ofThoseNameGuessSaysDynasty": 0,
+  "sleeperSaysKeeper": 23,
+  "note": "Many fixture names were changed by their authors, so read this as \"names are not a reliable source\", not as an error rate."
+ },
+ "scoring": {
+  "rec": {
+   "0": 26,
+   "1": 78,
+   "0.5": 38,
+   "absent": 5
+  },
+  "passTd": {
+   "0": 1,
+   "4": 110,
+   "5": 4,
+   "6": 27,
+   "absent": 5
+  },
+  "tePremium": {
+   "0": 26,
+   "1": 3,
+   "absent": 106,
+   "0.5": 12
+  },
+  "leaguesWithAnyRuleTheAppDoesNotRead": {
+   "firstDowns": 14,
+   "pointPerCarry": 4,
+   "receptionBonusForRbOrWr": 1,
+   "yardageBonuses": 20,
+   "passingTdNot4": 32
+  }
+ },
+ "rosters": {
+  "objects": 1186,
+  "withCoOwners": 26,
+  "withAnEmptyStarterSlot": 87
+ },
+ "nflState": {
+  "objects": 61,
+  "seasonType": {
+   "regular": 51,
+   "pre": 5,
+   "off": 3,
+   "post": 2
+  },
+  "seasonsShownTogether": {
+   "regular: season 2026, league_season 2026, league_create_season 2027, week 16, display_week 15": 6,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 1, display_week 1": 6,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 10, display_week 10": 5,
+   "regular: season 2026, league_season 2026, league_create_season 2027, week 15, display_week 14": 5,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 5, display_week 5": 2,
+   "pre: season 2026, league_season 2026, league_create_season 2026, week 1, display_week 1": 2,
+   "pre: season 2026, league_season 2026, league_create_season 2026, week 3, display_week 3": 2,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 12, display_week 12": 2,
+   "post: season 2025, league_season 2026, league_create_season 2026, week 4, display_week 4": 2,
+   "regular: season 2025, league_season 2025, league_create_season 2025, week 1, display_week 1": 2,
+   "regular: season 2023, league_season 2023, league_create_season 2023, week 10, display_week 10": 2,
+   "off: season 2026, league_season 2026, league_create_season 2026, week 0, display_week 0": 2,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 2, display_week 2": 2,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 4, display_week 4": 2,
+   "regular: season 2022, league_season 2022, league_create_season 2022, week 12, display_week 11": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2027, week 15, display_week 15": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 11, display_week 10": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2027, week 14, display_week 13": 1,
+   "off: season 2026, league_season 2026, league_create_season 2026, week 0, display_week 1": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 6, display_week 5": 1,
+   "regular: season 2025, league_season 2025, league_create_season 2025, week 11, display_week 10": 1,
+   "pre: season 2025, league_season 2025, league_create_season 2025, week 2, display_week 2": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 7, display_week 7": 1,
+   "regular: season 2025, league_season 2025, league_create_season 2025, week 3, display_week 3": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 5, display_week 4": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 2, display_week 1": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 10, display_week 9": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2027, week 13, display_week 13": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 11, display_week 11": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 3, display_week 3": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 6, display_week 6": 1,
+   "regular: season 2025, league_season 2025, league_create_season 2025, week 2, display_week 2": 1,
+   "regular: season 2026, league_season 2026, league_create_season 2026, week 12, display_week 11": 1
+  },
+  "appWouldLookForNewSeason": 16
+ }
+}

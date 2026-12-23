@@ -1,0 +1,52 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "unit": "weekly points for goal now, next-year value for goal later; averages over teams that have a two-team trade"
+ },
+ "out": {
+  "dynasty now": {
+   "teams": 16,
+   "withTwoTeamTrade": 1,
+   "withThreeTeamTrade": 1,
+   "threeTeamBeatsTwo": 0.25,
+   "bestTwo": 7.28,
+   "bestThreeSameTeams": 6.6,
+   "withSequence": 0.69,
+   "sequenceTotal": 9.79,
+   "onlyThreeTeam": 0
+  },
+  "dynasty later": {
+   "teams": 16,
+   "withTwoTeamTrade": 0.94,
+   "withThreeTeamTrade": 0.81,
+   "threeTeamBeatsTwo": 0.31,
+   "bestTwo": 1395.42,
+   "bestThreeSameTeams": 1106.72,
+   "withSequence": 0.75,
+   "sequenceTotal": 2113.81,
+   "onlyThreeTeam": 0
+  },
+  "redraft now": {
+   "teams": 8,
+   "withTwoTeamTrade": 0.88,
+   "withThreeTeamTrade": 1,
+   "threeTeamBeatsTwo": 0.88,
+   "bestTwo": 1.92,
+   "bestThreeSameTeams": 1.86,
+   "withSequence": 0.63,
+   "sequenceTotal": 2.79,
+   "onlyThreeTeam": 1
+  }
+ },
+ "negotiation": {
+  "proposals": 88,
+  "withRoomToNegotiate": 0.95,
+  "openingEqualsTarget": 0.12,
+  "medianRatioForPartner": {
+   "opening": 0.81,
+   "target": 0.95,
+   "walkAway": 1.11
+  },
+  "medianExpertSpreadOfPackage": 0.2
+ }
+}

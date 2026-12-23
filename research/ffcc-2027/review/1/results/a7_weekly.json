@@ -1,0 +1,121 @@
+{
+ "commits": {
+  "n": 1407,
+  "author date differs from commit date by more than 5 minutes": 0
+ },
+ "hours before the main kickoff": {
+  "weeks": 101,
+  "quantiles 0/25/50/75/100": [
+   2.5519,
+   4.2019,
+   4.6217,
+   5.4614,
+   10.4497
+  ],
+  "committed less than 90 minutes before (inactives known)": 0
+ },
+ "lineups": 9696,
+ "points per lineup, Sunday experts": 112.1829,
+ "model minus Sunday experts (players who played)": {
+  "ens_inj": {
+   "est": -0.588,
+   "ci": [
+    -0.833,
+    -0.344
+   ],
+   "n_units": 6,
+   "positive": 0,
+   "p": 0.0016
+  },
+  "ridge_inj": {
+   "est": -0.537,
+   "ci": [
+    -0.831,
+    -0.244
+   ],
+   "n_units": 6,
+   "positive": 0,
+   "p": 0.0053
+  },
+  "gbm_inj": {
+   "est": -0.745,
+   "ci": [
+    -1.002,
+    -0.487
+   ],
+   "n_units": 6,
+   "positive": 0,
+   "p": 0.0007
+  },
+  "xfp": {
+   "est": -1.374,
+   "ci": [
+    -1.801,
+    -0.947
+   ],
+   "n_units": 6,
+   "positive": 0,
+   "p": 0.0004
+  },
+  "savg": {
+   "est": -2.262,
+   "ci": [
+    -2.572,
+    -1.951
+   ],
+   "n_units": 6,
+   "positive": 0,
+   "p": 0.0
+  },
+  "half": {
+   "est": -0.04,
+   "ci": [
+    -0.182,
+    0.103
+   ],
+   "n_units": 6,
+   "positive": 2,
+   "p": 0.5057
+  }
+ },
+ "Thursday list never touched minus Sunday list": {
+  "est": -1.866,
+  "ci": [
+   -2.493,
+   -1.238
+  ],
+  "n_units": 6,
+  "positive": 0,
+  "p": 0.0006
+ },
+ "Thursday minus Sunday, absent players replaced in both": {
+  "est": -0.567,
+  "ci": [
+   -1.191,
+   0.058
+  ],
+  "n_units": 6,
+  "positive": 0,
+  "p": 0.067
+ },
+ "own model (Friday injury report) minus Thursday experts, players who played": {
+  "est": 0.035,
+  "ci": [
+   -0.676,
+   0.746
+  ],
+  "n_units": 6,
+  "positive": 3,
+  "p": 0.9039
+ },
+ "Sunday list with absentees at 0 minus Sunday list among players who played": {
+  "est": -1.102,
+  "ci": [
+   -1.369,
+   -0.834
+  ],
+  "n_units": 6,
+  "positive": 0,
+  "p": 0.0001
+ }
+}

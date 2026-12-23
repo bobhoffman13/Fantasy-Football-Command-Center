@@ -1,0 +1,29 @@
+{
+ "_meta": {"label": "REAL", "source": "data-mfl_public (CC0), trades Feb 2019 to May 2021; FantasyPros dynasty consensus via DynastyProcess", "steps": "each row: trades and assets left after the step"},
+ "steps": [
+  {"step": "all accepted trades in the archive", "trades": 32180, "assets": 128365},
+  {"step": "12-team dynasty leagues only", "trades": 30690, "assets": 122445},
+  {"step": "without trades that were undone within 14 days", "trades": 30204, "assets": 120639},
+  {"step": "without commissioner corrections", "trades": 30203, "assets": 120637},
+  {"step": "deals of the same two teams within one hour merged", "trades": 29991, "assets": 120637},
+  {"step": "both sides give something", "trades": 29974, "assets": 120403},
+  {"step": "without kickers and unknown assets", "trades": 29900, "assets": 120168}
+ ],
+ "oneSidedDropped": 7,
+ "undone": 486,
+ "byKind": {"players and picks": 14548, "startup slots": 7132, "players only": 5238, "picks only": 1831, "money": 1151},
+ "byKindAndFormat": {"money | 1QB": 219, "money | SF": 932, "picks only | 1QB": 505, "picks only | SF": 1326, "players and picks | 1QB": 3745, "players and picks | SF": 10803, "players only | 1QB": 1277, "players only | SF": 3961, "startup slots | 1QB": 616, "startup slots | SF": 6516},
+ "bestBall": 2989,
+ "withUnrankedPlayer": 1331,
+ "withoutConsensusSnapshot": 0,
+ "leagues": 714,
+ "leagueSeasons": 1669,
+ "superflexStandIn": {
+  "all top 200": {"n": 8571, "spearman": 0.9908, "medianLogValueGap": 0.04686, "bias": 0.0, "spearman1qbRankInstead": 0.8899},
+  "QB": {"n": 1803, "spearman": 0.9892, "medianLogValueGap": 0.09372, "bias": 0.0},
+  "RB": {"n": 2570, "spearman": 0.9892, "medianLogValueGap": 0.02343, "bias": 0.0},
+  "WR": {"n": 3138, "spearman": 0.9944, "medianLogValueGap": 0.02343, "bias": 0.0},
+  "TE": {"n": 1060, "spearman": 0.9891, "medianLogValueGap": 0.04686, "bias": 0.0}
+ },
+ "qbInsertion": {"QB1": 1.333, "QB2": 2.0, "QB3": 2.8, "QB5": 8.2, "QB8": 19.4, "QB12": 35.0, "QB16": 43.8, "QB20": 58.6, "QB24": 73.6, "QB28": 90.6, "QB32": 113.8}
+}

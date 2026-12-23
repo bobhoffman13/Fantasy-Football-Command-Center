@@ -1,0 +1,713 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "what": "invented leagues in the shape of Sleeper, through the adapter and every engine; names are invented"
+ },
+ "dynasty Superflex, tight-end premium, week 9": {
+  "answered": [
+   "lineup",
+   "pickups",
+   "points",
+   "season",
+   "future",
+   "picks",
+   "trades"
+  ],
+  "refused": {
+   "scratch": [
+    "The app does not know when the games start."
+   ]
+  },
+  "careful": [
+   "Say \"better\" or \"worse\" only from 2 points a game up. Below, the sign was right in 53 to 57 of 100 trades.",
+   "Your own players without a rank count as bench players: Soren Kettleburn.",
+   "Already used and left out: 1 traded pick."
+  ],
+  "week": 9,
+  "picks": 144,
+  "players": 360,
+  "freeAgents": 21,
+  "odds": {
+   "titleSum": 1,
+   "playoffSum": 6,
+   "mine": 0.102
+  },
+  "pick": "2028 round 1, most likely around 1.07: worth about 2570. Costs about 2970 (FantasyCalc). The gap is smaller than our own error: treat it as fairly priced.",
+  "trades": [
+   {
+    "text": [
+     "You send your 2028 1st-round pick + your 2029 1st-round pick.",
+     "You get Ronan Larkspurr (WR, 23) + Pax Oyelarin (WR, 22).",
+     "For you: +4.6 points a week on paper (expect about +4.0), title chance 9% to 15%, next-year value about -615 (-1.3% of your roster). Market price: you give 2,026, you get 1,544.",
+     "You have to cut Soren Kettleburn (RB, 24)."
+    ],
+    "right": 0.86
+   },
+   {
+    "text": [
+     "You send Brix Oakenshaw (QB, 26) + your 2029 3rd-round pick.",
+     "You get Ronan Larkspurr (WR, 23) + Pax Greymantle (WR, 21) + Ronan Birchwood-Osei (QB, 25).",
+     "For you: +4.5 points a week on paper (expect about +3.9), title chance 9% to 14%, next-year value about -723 (-1.5% of your roster). Market price: you give 9,182, you get 10,955.",
+     "You have to cut Soren Kettleburn (RB, 24)."
+    ],
+    "right": 0.86
+   },
+   {
+    "text": [
+     "You send your 2028 1st-round pick + your 2029 1st-round pick.",
+     "You get Team C's 2030 1st-round pick + Pax Oyelarin (WR, 22) + Rook Galbreathe (TE, 23).",
+     "For you: +2.7 points a week on paper (expect about +2.4), title chance 9% to 12%, next-year value about -435 (-0.9% of your roster). Market price: you give 2,026, you get 1,843.",
+     "You have to cut Soren Kettleburn (RB, 24)."
+    ],
+    "right": 0.68
+   },
+   {
+    "text": [
+     "You send Tobin Eastmarch (QB, 27).",
+     "You get Lior Ashgrove (WR, 23) + manager_4's 2028 1st-round pick + manager_4's 2029 2nd-round pick.",
+     "For you: -0.6 points a week on paper, title chance 9% to 8%, next-year value about +678 (+1.5% of your roster). Market price: you give 2,095, you get 1,853.",
+     "manager_4 (contender) sends Lior Ashgrove (WR, 23) + manager_4's 2028 1st-round pick + manager_4's 2029 2nd-round pick: good reason to say yes. + gets 1.13 times what he gives at market price; + he is a title contender and gains 4.8 points a week; + he gets the best player in the deal."
+    ],
+    "right": 0.53
+   },
+   {
+    "text": [
+     "You send Tavo Pellegrave (QB, 28).",
+     "You get Lior Ashgrove (WR, 23) + manager_4's 2030 1st-round pick + manager_4's 2029 4th-round pick.",
+     "For you: -0.3 points a week on paper, title chance 9% to 8%, next-year value about +601 (+1.3% of your roster). Market price: you give 1,362, you get 1,258.",
+     "manager_4 (contender) sends Lior Ashgrove (WR, 23) + manager_4's 2030 1st-round pick + manager_4's 2029 4th-round pick: good reason to say yes. + gets 1.08 times what he gives at market price; + he is a title contender and gains 4.5 points a week; + he gets the best player in the deal."
+    ],
+    "right": 0.5
+   },
+   {
+    "text": [
+     "You send Knox Greymantle (RB, 26) + Rook Kettleburn (QB, 29).",
+     "You get Lior Ashgrove (WR, 23) + Tobin Tolliverson (TE, 30) + manager_4's 2029 2nd-round pick.",
+     "For you: -0.6 points a week on paper, title chance 9% to 8%, next-year value about +712 (+1.5% of your roster). Market price: you give 1,104, you get 1,258.",
+     "manager_4 (contender) sends Lior Ashgrove (WR, 23) + Tobin Tolliverson (TE, 30) + manager_4's 2029 2nd-round pick: could go either way. + he is a title contender and gains 2.8 points a week; + he gets the best player in the deal; - gives 1.14 times what he gets at market price."
+    ],
+    "right": 0.53
+   }
+  ],
+  "week_": {
+   "start": [
+    "Knox Greymantle",
+    "Brix Rookwoode"
+   ],
+   "sit": [
+    "Soren Brightmoor: better option"
+   ],
+   "gain": 15,
+   "open": 1
+  },
+  "pickups": [],
+  "cards": 12,
+  "ms": {
+   "adapter": 9,
+   "trades": 748
+  }
+ },
+ "dynasty Superflex, tight-end premium, preseason, rookie draft open": {
+  "answered": [
+   "lineup",
+   "pickups",
+   "points",
+   "season",
+   "future",
+   "picks",
+   "trades"
+  ],
+  "refused": {
+   "scratch": [
+    "The app does not know when the games start."
+   ]
+  },
+  "careful": [
+   "Say \"better\" or \"worse\" only from 2 points a game up. Below, the sign was right in 53 to 57 of 100 trades.",
+   "Your own players without a rank count as bench players: Ovie Brightmoor, Ellis Pinecroft, Tobin Silverlake.",
+   "Already used and left out: 1 traded pick."
+  ],
+  "week": 1,
+  "picks": 144,
+  "players": 360,
+  "freeAgents": 17,
+  "odds": {
+   "titleSum": 1,
+   "playoffSum": 6,
+   "mine": 0.106
+  },
+  "pick": "2027 1.01: worth about 7129. Costs about 3019 (FantasyCalc). Cheap: the gap of 136% is larger than our own error.",
+  "trades": [
+   {
+    "text": [
+     "You send your 2027 1st-round pick + Tobin Hargrave-Lowe (QB, 21).",
+     "You get Wells Jessamine (WR, 21) + Malik Wrenfield (RB, 21) + Jules Lockridge-Vale (QB, 21).",
+     "For you: +6.9 points a week on paper (expect about +6.0), title chance 11% to 20%, next-year value about -1,165 (-1.9% of your roster). Market price: you give 10,237, you get 10,668.",
+     "You have to cut Tobin Silverlake (RB, 25) + Rafe Mossgrove (WR, 25)."
+    ],
+    "right": 0.86
+   },
+   {
+    "text": [
+     "You send Amari Pemberwick (WR, 24) + your 2027 1st-round pick.",
+     "You get Wells Jessamine (WR, 21) + Rafe Vandermeel (WR, 23).",
+     "For you: +4.8 points a week on paper (expect about +4.2), title chance 11% to 17%, next-year value about -774 (-1.3% of your roster). Market price: you give 1,628, you get 1,700.",
+     "You have to cut Rafe Mossgrove (WR, 25) + Tobin Silverlake (RB, 25)."
+    ],
+    "right": 0.86
+   },
+   {
+    "text": [
+     "You send Amari Pemberwick (WR, 24) + your 2027 1st-round pick.",
+     "You get Rook Kingsbarrow (QB, 23) + Rafe Vandermeel (WR, 23) + Team C's 2029 1st-round pick.",
+     "For you: +1.9 points a week on paper (expect about +1.6), title chance 11% to 13%, next-year value about -338 (-0.6% of your roster). Market price: you give 1,628, you get 1,694.",
+     "You have to cut Rafe Mossgrove (WR, 25) + Tobin Silverlake (RB, 25)."
+    ],
+    "right": 0.57
+   }
+  ],
+  "week_": {
+   "start": [
+    "Ronan Drumheller-Fox",
+    "Corin Marchbanks-Ito"
+   ],
+   "sit": [
+    "Halden Abernale: better option"
+   ],
+   "gain": 24,
+   "open": 1
+  },
+  "pickups": [],
+  "cards": 12,
+  "ms": {
+   "adapter": 8,
+   "trades": 924
+  }
+ },
+ "dynasty Superflex, median games, week 9": {
+  "answered": [
+   "lineup",
+   "pickups",
+   "points",
+   "season",
+   "future",
+   "picks",
+   "trades"
+  ],
+  "refused": {
+   "scratch": [
+    "The app does not know when the games start."
+   ]
+  },
+  "careful": [
+   "Say \"better\" or \"worse\" only from 2 points a game up. Below, the sign was right in 53 to 57 of 100 trades.",
+   "Your own players without a rank count as bench players: Tavo Yarborne.",
+   "Already used and left out: 1 traded pick."
+  ],
+  "week": 9,
+  "picks": 144,
+  "players": 360,
+  "freeAgents": 23,
+  "odds": {
+   "titleSum": 1,
+   "playoffSum": 6,
+   "mine": 0.188
+  },
+  "pick": "2028 round 1, most likely around 1.09: worth about 1845. Costs about 3113 (FantasyCalc). Expensive: the gap of -41% is larger than our own error.",
+  "trades": [
+   {
+    "text": [
+     "You send your 2029 3rd-round pick + Corin Ashgrove (QB, 27).",
+     "You get Jorell Kettleburn (WR, 27) + Dray Vandermeel (QB, 33) + Lior Larkspurr (WR, 25).",
+     "For you: +7.7 points a week on paper (expect about +6.7), title chance 18% to 30%, next-year value about -2,365 (-5.3% of your roster). Market price: you give 3,897, you get 5,058.",
+     "You have to cut Cade Greymantle (WR, 30)."
+    ],
+    "right": 0.86
+   },
+   {
+    "text": [
+     "You send Jorell Larkspurr (QB, 21).",
+     "You get Marlo Abernale (QB, 32) + Jorell Kettleburn (WR, 27) + Dray Vandermeel (QB, 33).",
+     "For you: +6.1 points a week on paper (expect about +5.3), title chance 18% to 28%, next-year value about -1,561 (-3.5% of your roster). Market price: you give 10,000, you get 12,477.",
+     "You have to cut Cade Greymantle (WR, 30)."
+    ],
+    "right": 0.86
+   },
+   {
+    "text": [
+     "You send Corin Ashgrove (QB, 27) + your 2028 2nd-round pick.",
+     "You get Wells Northrupe (QB, 32) + Jorell Kettleburn (WR, 27) + Lior Larkspurr (WR, 25).",
+     "For you: +5.7 points a week on paper (expect about +4.9), title chance 18% to 27%, next-year value about -1,318 (-2.9% of your roster). Market price: you give 4,092, you get 3,243.",
+     "You have to cut Cade Greymantle (WR, 30)."
+    ],
+    "right": 0.86
+   }
+  ],
+  "week_": {
+   "start": [
+    "Malik Larkspurr",
+    "Orin Holloway-Reyes"
+   ],
+   "sit": [
+    "Emery Yarborne: better option"
+   ],
+   "gain": 19.9,
+   "open": 1
+  },
+  "pickups": [],
+  "cards": 12,
+  "ms": {
+   "adapter": 3,
+   "trades": 736
+  }
+ },
+ "dynasty 1QB, 10 teams, week 9": {
+  "answered": [
+   "lineup",
+   "pickups",
+   "points",
+   "season",
+   "future",
+   "picks",
+   "trades"
+  ],
+  "refused": {
+   "scratch": [
+    "The app does not know when the games start."
+   ]
+  },
+  "careful": [
+   "Say \"better\" or \"worse\" only from 2 points a game up. Below, the sign was right in 53 to 57 of 100 trades.",
+   "Already used and left out: 1 traded pick."
+  ],
+  "week": 9,
+  "picks": 120,
+  "players": 361,
+  "freeAgents": 136,
+  "odds": {
+   "titleSum": 1,
+   "playoffSum": 4,
+   "mine": 0.14
+  },
+  "pick": "2028 round 1, most likely around 1.07: worth about 2768. Costs about 2894 (FantasyCalc). The gap is smaller than our own error: treat it as fairly priced.",
+  "trades": [
+   {
+    "text": [
+     "You send Rook Thackerley (RB, 22) + your 2028 4th-round pick.",
+     "You get Luca Vostrikova (QB, 22) + Orin Oakenshaw (RB, 27) + Boone Dunmarrow (RB, 23).",
+     "For you: +6.9 points a week on paper (expect about +6.0), title chance 14% to 24%, next-year value about -1,240 (-2.6% of your roster). Market price: you give 9,020, you get 10,986.",
+     "You have to cut Brix Ravensholt (WR, 24)."
+    ],
+    "right": 0.86
+   },
+   {
+    "text": [
+     "You send Rook Thackerley (RB, 22) + your 2029 1st-round pick.",
+     "You get Orin Oakenshaw (RB, 27) + Boone Dunmarrow (RB, 23) + Vance Drumheller-Fox (WR, 25).",
+     "For you: +6.6 points a week on paper (expect about +5.7), title chance 14% to 24%, next-year value about -1,222 (-2.6% of your roster). Market price: you give 9,624, you get 8,535.",
+     "You have to cut Brix Ravensholt (WR, 24)."
+    ],
+    "right": 0.86
+   },
+   {
+    "text": [
+     "You send your 2028 1st-round pick + manager_8's 2028 1st-round pick + your 2029 1st-round pick.",
+     "You get Orin Oakenshaw (RB, 27) + Kesh Hollinswood (QB, 23).",
+     "For you: +5.3 points a week on paper (expect about +4.7), title chance 14% to 22%, next-year value about -1,030 (-2.2% of your roster). Market price: you give 2,409, you get 2,231.",
+     "You have to cut Brix Ravensholt (WR, 24)."
+    ],
+    "right": 0.86
+   }
+  ],
+  "week_": {
+   "start": [
+    "Tobin Thornbury-Amadi",
+    "Dash Pemberwick"
+   ],
+   "sit": [
+    "Ellis Thackerley: better option"
+   ],
+   "gain": 21.4,
+   "open": 1
+  },
+  "pickups": [],
+  "cards": 10,
+  "ms": {
+   "adapter": 8,
+   "trades": 148
+  }
+ },
+ "dynasty Superflex, 14 teams, week 5": {
+  "answered": [
+   "lineup",
+   "pickups",
+   "points",
+   "season",
+   "future",
+   "picks",
+   "trades"
+  ],
+  "refused": {
+   "scratch": [
+    "The app does not know when the games start."
+   ]
+  },
+  "careful": [
+   "Say \"better\" or \"worse\" only from 2 points a game up. Below, the sign was right in 53 to 57 of 100 trades.",
+   "Your own players without a rank count as bench players: Ty Galbreathe.",
+   "Already used and left out: 1 traded pick."
+  ],
+  "week": 5,
+  "picks": 168,
+  "players": 354,
+  "freeAgents": 25,
+  "odds": {
+   "titleSum": 1,
+   "playoffSum": 6,
+   "mine": 0.1
+  },
+  "pick": "2028 round 1, most likely around 1.10: worth about 1654. Costs about 2834 (FantasyCalc). Expensive: the gap of -42% is larger than our own error.",
+  "trades": [
+   {
+    "text": [
+     "You send Silas Farrowgate (TE, 23) + your 2028 1st-round pick + your 2030 1st-round pick.",
+     "You get Orin Pemberwick (QB, 25) + Rafe Northrupe (WR, 25).",
+     "For you: +6.9 points a week on paper (expect about +6.0), title chance 10% to 18%, next-year value about -499 (-1.6% of your roster). Market price: you give 2,233, you get 1,774.",
+     "You have to cut Quade Umberfield (RB, 24)."
+    ],
+    "right": 0.86
+   },
+   {
+    "text": [
+     "You send your 2028 1st-round pick + your 2030 1st-round pick + your 2029 4th-round pick.",
+     "You get Pax Quillfeather (WR, 21) + Dray Marchbanks-Ito (QB, 23).",
+     "For you: +5.9 points a week on paper (expect about +5.1), title chance 10% to 16%, next-year value about -524 (-1.7% of your roster). Market price: you give 1,896, you get 1,756.",
+     "You have to cut Quade Umberfield (RB, 24)."
+    ],
+    "right": 0.86
+   },
+   {
+    "text": [
+     "You send Silas Farrowgate (TE, 23) + your 2028 1st-round pick.",
+     "You get Rafe Northrupe (WR, 25) + Dray Marchbanks-Ito (QB, 23).",
+     "For you: +5.4 points a week on paper (expect about +4.7), title chance 10% to 16%, next-year value about -414 (-1.4% of your roster). Market price: you give 1,575, you get 1,216.",
+     "You have to cut Quade Umberfield (RB, 24)."
+    ],
+    "right": 0.86
+   }
+  ],
+  "week_": {
+   "start": [
+    "Quade Holloway-Reyes",
+    "Dash Oakenshaw"
+   ],
+   "sit": [
+    "Ty Tolliverson: better option"
+   ],
+   "gain": 13.4,
+   "open": 1
+  },
+  "pickups": [],
+  "cards": 14,
+  "ms": {
+   "adapter": 3,
+   "trades": 507
+  }
+ },
+ "dynasty 1QB, 8 teams, preseason, draft over, no schedule": {
+  "answered": [
+   "lineup",
+   "pickups",
+   "points",
+   "season",
+   "future",
+   "picks",
+   "trades"
+  ],
+  "refused": {
+   "scratch": [
+    "The app does not know when the games start."
+   ]
+  },
+  "careful": [
+   "Say \"better\" or \"worse\" only from 2 points a game up. Below, the sign was right in 53 to 57 of 100 trades.",
+   "Already used and left out: 1 traded pick."
+  ],
+  "week": 1,
+  "picks": 96,
+  "players": 360,
+  "freeAgents": 179,
+  "odds": {
+   "titleSum": 1,
+   "playoffSum": 4,
+   "mine": 0.105
+  },
+  "pick": "2028 round 1, most likely around 1.04: worth about 4263. Costs about 3041 (FantasyCalc). Cheap: the gap of 40% is larger than our own error.",
+  "trades": [
+   {
+    "text": [
+     "You send Bram Thornbury-Amadi (QB, 23) + your 2029 1st-round pick.",
+     "You get Kesh Silverlake (TE, 22) + Bram Lockridge-Vale (RB, 23).",
+     "For you: +3.6 points a week on paper (expect about +3.1), title chance 11% to 16%, next-year value about -399 (-0.7% of your roster). Market price: you give 4,404, you get 5,181.",
+     "You have to cut Halden Farrowgate (RB, 26)."
+    ],
+    "right": 0.68
+   },
+   {
+    "text": [
+     "You send Bram Thornbury-Amadi (QB, 23) + your 2029 1st-round pick.",
+     "You get Kesh Silverlake (TE, 22) + Cade Larkspurr (WR, 24) + Team C's 2028 2nd-round pick.",
+     "For you: +1.6 points a week on paper (expect about +1.4), title chance 11% to 13%, next-year value about -176 (-0.3% of your roster). Market price: you give 4,404, you get 3,492.",
+     "You have to cut Halden Farrowgate (RB, 26)."
+    ],
+    "right": 0.57
+   },
+   {
+    "text": [
+     "You send Corin Drumheller-Fox (QB, 26) + your 2028 1st-round pick.",
+     "You get Rafe Dunmarrow (QB, 21) + Cade Larkspurr (WR, 24) + Team C's 2030 1st-round pick.",
+     "For you: +0.6 points a week on paper (expect about +0.5), title chance 11% to 11%, next-year value about +22 (+0.0% of your roster). Market price: you give 3,630, you get 3,441.",
+     "You have to cut Halden Farrowgate (RB, 26)."
+    ],
+    "right": 0.53
+   }
+  ],
+  "week_": {
+   "start": [
+    "Nico Drumheller-Fox",
+    "Orin Mossgrove"
+   ],
+   "sit": [
+    "Dray Hargrave-Lowe: better option"
+   ],
+   "gain": 17.2,
+   "open": 1
+  },
+  "pickups": [],
+  "cards": 8,
+  "ms": {
+   "adapter": 2,
+   "trades": 175
+  }
+ },
+ "redraft, 12 teams, week 9": {
+  "answered": [
+   "lineup",
+   "pickups",
+   "points",
+   "season",
+   "trades"
+  ],
+  "refused": {
+   "scratch": [
+    "The app does not know when the games start."
+   ],
+   "future": [
+    "A redraft league has no next year."
+   ],
+   "picks": [
+    "A redraft league has no next year."
+   ]
+  },
+  "careful": [
+   "Say \"better\" or \"worse\" only from 2 points a game up. Below, the sign was right in 53 to 57 of 100 trades."
+  ],
+  "week": 9,
+  "picks": 0,
+  "players": 423,
+  "freeAgents": 243,
+  "odds": {
+   "titleSum": 1,
+   "playoffSum": 6,
+   "mine": 0.17
+  },
+  "trades": [],
+  "week_": {
+   "start": [
+    "Corin Abernale",
+    "Jorell Yarborne"
+   ],
+   "sit": [
+    "Rook Underhall: better option"
+   ],
+   "gain": 15.2,
+   "open": 1
+  },
+  "pickups": [
+   "NTH Defense for Malik Kettleburn, +2.8",
+   "QRY Defense for Malik Kettleburn, +2.6",
+   "MSN Defense for Malik Kettleburn, +1.5"
+  ],
+  "cards": 12,
+  "ms": {
+   "adapter": 2,
+   "trades": 51
+  }
+ },
+ "redraft Superflex, 10 teams, preseason after the draft": {
+  "answered": [
+   "lineup",
+   "pickups",
+   "points",
+   "season",
+   "trades"
+  ],
+  "refused": {
+   "scratch": [
+    "The app does not know when the games start."
+   ],
+   "future": [
+    "A redraft league has no next year."
+   ],
+   "picks": [
+    "A redraft league has no next year."
+   ]
+  },
+  "careful": [
+   "Say \"better\" or \"worse\" only from 2 points a game up. Below, the sign was right in 53 to 57 of 100 trades."
+  ],
+  "week": 1,
+  "picks": 0,
+  "players": 421,
+  "freeAgents": 261,
+  "odds": {
+   "titleSum": 1,
+   "playoffSum": 4,
+   "mine": 0.156
+  },
+  "trades": [
+   {
+    "text": [
+     "You send Ty Marchbanks-Ito (WR, 28) + Amari Greymantle (RB, 25).",
+     "You get Tobin Ravensholt (QB, 21) + Jorell Inglefort (RB, 25).",
+     "For you: +1.1 points a week on paper (expect about +1.0), title chance 16% to 18%. Market price: you give 8,533, you get 10,855.",
+     "Team E (contender) sends Tobin Ravensholt (QB, 21) + Jorell Inglefort (RB, 25): could go either way. + he is a title contender and gains 1.0 points a week; + he gets the best player in the deal; - gives 1.27 times what he gets at market price."
+    ],
+    "right": 0.57
+   },
+   {
+    "text": [
+     "You send Corin Castellory (WR, 26) + Quade Kettleburn (WR, 21) + Marlo Wintersmere (QB, 29).",
+     "You get Ovie Northrupe (QB, 30) + Kesh Iverdale (QB, 29).",
+     "For you: +0.9 points a week on paper (expect about +0.7), title chance 16% to 17%. Market price: you give 8,712, you get 10,785.",
+     "Free roster spot: best pickup is Jules Eastmarch (QB, 30)."
+    ],
+    "right": 0.53
+   }
+  ],
+  "week_": {
+   "start": [
+    "Corin Castellory",
+    "Emery Hargrave-Lowe"
+   ],
+   "sit": [
+    "Orin Eastmarch: better option"
+   ],
+   "gain": 20.5,
+   "open": 1
+  },
+  "pickups": [
+   "YRK Defense for CDR Defense, +2.4",
+   "Jorell Galbreathe for Kesh Ravensholt, +1.9",
+   "MSN Defense for CDR Defense, +1.6"
+  ],
+  "cards": 10,
+  "ms": {
+   "adapter": 2,
+   "trades": 176
+  }
+ },
+ "redraft, median games, 8 teams, week 3": {
+  "answered": [
+   "lineup",
+   "pickups",
+   "points",
+   "season",
+   "trades"
+  ],
+  "refused": {
+   "scratch": [
+    "The app does not know when the games start."
+   ],
+   "future": [
+    "A redraft league has no next year."
+   ],
+   "picks": [
+    "A redraft league has no next year."
+   ]
+  },
+  "careful": [
+   "Say \"better\" or \"worse\" only from 2 points a game up. Below, the sign was right in 53 to 57 of 100 trades."
+  ],
+  "week": 3,
+  "picks": 0,
+  "players": 424,
+  "freeAgents": 304,
+  "odds": {
+   "titleSum": 1,
+   "playoffSum": 6,
+   "mine": 0.192
+  },
+  "trades": [
+   {
+    "text": [
+     "You send Remy Okonrae (RB, 26) + Luca Wrenfield (TE, 22).",
+     "You get Ellis Underhall (QB, 23) + Jax Pinecroft (RB, 26) + Deshan Larkspurr (TE, 24).",
+     "For you: +0.8 points a week on paper (expect about +0.7), title chance 19% to 20%. Market price: you give 11,978, you get 13,454.",
+     "Team E (contender) sends Ellis Underhall (QB, 23) + Jax Pinecroft (RB, 26) + Deshan Larkspurr (TE, 24): good reason to say yes. + about even at market price; + he is a title contender and gains 0.8 points a week; + he gets the best player in the deal."
+    ],
+    "right": 0.53
+   },
+   {
+    "text": [
+     "You send Rafe Hollinswood (RB, 25).",
+     "You get Pax Farrowgate (QB, 26) + Amari Larkspurr (WR, 26).",
+     "For you: +0.7 points a week on paper (expect about +0.7), title chance 19% to 20%. Market price: you give 3,408, you get 5,335.",
+     "Team E (contender) sends Pax Farrowgate (QB, 26) + Amari Larkspurr (WR, 26): could go either way. + he is a title contender and gains 1.0 points a week; + he gets the best player in the deal; - gives 1.57 times what he gets at market price."
+    ],
+    "right": 0.53
+   },
+   {
+    "text": [
+     "You send Rafe Hollinswood (RB, 25) + Dray Iverdale (WR, 25).",
+     "You get Soren Marchbanks-Ito (WR, 24) + Pax Farrowgate (QB, 26) + Remy Castellory (WR, 24).",
+     "For you: +0.7 points a week on paper (expect about +0.6), title chance 19% to 20%. Market price: you give 10,070, you get 11,925.",
+     "Team E (contender) sends Soren Marchbanks-Ito (WR, 24) + Pax Farrowgate (QB, 26) + Remy Castellory (WR, 24): could go either way. + about even at market price; + he is a title contender and gains 1.0 points a week; - he gives up the best player in the deal for several smaller pieces."
+    ],
+    "right": 0.53
+   }
+  ],
+  "week_": {
+   "start": [
+    "Dray Iverdale",
+    "Rafe Hollinswood"
+   ],
+   "sit": [
+    "Kade Zellwinger: better option"
+   ],
+   "gain": 10.7,
+   "open": 1
+  },
+  "pickups": [
+   "Rook Ravensholt for Ronan Quillfeather, +2.7",
+   "Marlo Zellwinger for Ronan Quillfeather, +2.1",
+   "GRN Defense for ASH Defense, +2.1"
+  ],
+  "cards": 8,
+  "ms": {
+   "adapter": 7,
+   "trades": 78
+  }
+ },
+ "portfolio": {
+  "leagues": 9,
+  "inMoreThanOne": 43
+ },
+ "engineFaults": {
+  "settings.type = 2 is read as a redraft league": true,
+  "season as text lets a used pick through": true,
+  "taxi: null or reserve: null stops the trade desk": true,
+  "the trade desk ignores the real schedule": true,
+  "with median games the trade desk counts wins double": false
+ }
+}

@@ -1,0 +1,1368 @@
+{
+ "_meta": {
+  "evidence": "REAL, walk forward: seasons 2020 to 2025 (6), each predicted from earlier seasons only",
+  "population": "players inside the draftable part of the last preseason consensus page {'QB': 24, 'RB': 60, 'WR': 72, 'TE': 24}",
+  "interval": "t interval, one number per season",
+  "pick_of_six": "among six neighbours on the positional consensus list the method takes its favourite; points above the average of the six",
+  "weights": "rank correlation: QB .15, RB .35, WR .35, TE .15"
+ },
+ "half_ppr": {
+  "n": 1080,
+  "without_history_row": 6,
+  "blend_weight_of_own_model": {
+   "2020": 0.1141,
+   "2021": 0.1086,
+   "2022": 0.1428,
+   "2023": 0.1475,
+   "2024": 0.1412,
+   "2025": 0.1471,
+   "2026": 0.1483
+  },
+  "methods": {
+   "consensus": {
+    "rank_corr_points_per_game": {
+     "est": 0.6456,
+     "ci95": [
+      0.5941,
+      0.6971
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.5612,
+     "RB": 0.6825,
+     "WR": 0.6729,
+     "TE": 0.5801
+    },
+    "rmse_points_per_game": {
+     "est": 2.9941,
+     "ci95": [
+      2.7899,
+      3.1984
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.186,
+     "ci95": [
+      -0.6993,
+      1.0714
+     ],
+     "p": 0.6123,
+     "seasons": 6,
+     "positive": 3
+    },
+    "pick_of_six_season_points": {
+     "est": 1.1073,
+     "ci95": [
+      -8.4699,
+      10.6845
+     ],
+     "p": 0.7783,
+     "seasons": 6,
+     "positive": 2
+    }
+   },
+   "own model (linear)": {
+    "rank_corr_points_per_game": {
+     "est": 0.5426,
+     "ci95": [
+      0.482,
+      0.6031
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.3994,
+     "RB": 0.5758,
+     "WR": 0.5889,
+     "TE": 0.5
+    },
+    "rmse_points_per_game": {
+     "est": 3.3366,
+     "ci95": [
+      3.1229,
+      3.5503
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.2762,
+     "ci95": [
+      0.0089,
+      0.5435
+     ],
+     "p": 0.0451,
+     "seasons": 6,
+     "positive": 5
+    },
+    "pick_of_six_season_points": {
+     "est": 2.9467,
+     "ci95": [
+      -7.7779,
+      13.6713
+     ],
+     "p": 0.5115,
+     "seasons": 6,
+     "positive": 4
+    },
+    "rank_corr_minus_consensus": {
+     "est": -0.103,
+     "ci95": [
+      -0.1211,
+      -0.085
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 0,
+     "by_season": {
+      "2020": -0.1255,
+      "2021": -0.0939,
+      "2022": -0.1019,
+      "2023": -0.1223,
+      "2024": -0.0914,
+      "2025": -0.0833
+     }
+    },
+    "rmse_minus_consensus": {
+     "est": 0.3425,
+     "ci95": [
+      0.2577,
+      0.4273
+     ],
+     "p": 0.0001,
+     "seasons": 6,
+     "positive": 6,
+     "by_season": {
+      "2020": 0.4818,
+      "2021": 0.2883,
+      "2022": 0.3392,
+      "2023": 0.3868,
+      "2024": 0.2933,
+      "2025": 0.2655
+     }
+    },
+    "pick_of_six_points_per_game_minus_consensus": {
+     "est": 0.0902,
+     "ci95": [
+      -0.6881,
+      0.8684
+     ],
+     "p": 0.7778,
+     "seasons": 6,
+     "positive": 3,
+     "by_season": {
+      "2020": 0.1306,
+      "2021": 0.6032,
+      "2022": -0.4641,
+      "2023": -0.3129,
+      "2024": 1.2754,
+      "2025": -0.6912
+     }
+    },
+    "pick_of_six_season_points_minus_consensus": {
+     "est": 1.8394,
+     "ci95": [
+      -11.536,
+      15.2149
+     ],
+     "p": 0.7381,
+     "seasons": 6,
+     "positive": 5,
+     "by_season": {
+      "2020": 1.88,
+      "2021": 16.406,
+      "2022": 5.9633,
+      "2023": 6.5687,
+      "2024": 2.0567,
+      "2025": -21.838
+     }
+    }
+   },
+   "own model (boosted trees)": {
+    "rank_corr_points_per_game": {
+     "est": 0.5668,
+     "ci95": [
+      0.515,
+      0.6186
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.4063,
+     "RB": 0.6101,
+     "WR": 0.6172,
+     "TE": 0.5089
+    },
+    "rmse_points_per_game": {
+     "est": 3.2668,
+     "ci95": [
+      3.0923,
+      3.4412
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.3373,
+     "ci95": [
+      0.0669,
+      0.6077
+     ],
+     "p": 0.0238,
+     "seasons": 6,
+     "positive": 5
+    },
+    "pick_of_six_season_points": {
+     "est": 1.4551,
+     "ci95": [
+      -6.4534,
+      9.3635
+     ],
+     "p": 0.6562,
+     "seasons": 6,
+     "positive": 3
+    },
+    "rank_corr_minus_consensus": {
+     "est": -0.0788,
+     "ci95": [
+      -0.1015,
+      -0.0561
+     ],
+     "p": 0.0003,
+     "seasons": 6,
+     "positive": 0,
+     "by_season": {
+      "2020": -0.0791,
+      "2021": -0.063,
+      "2022": -0.121,
+      "2023": -0.064,
+      "2024": -0.0763,
+      "2025": -0.0694
+     }
+    },
+    "rmse_minus_consensus": {
+     "est": 0.2726,
+     "ci95": [
+      0.1812,
+      0.3641
+     ],
+     "p": 0.0006,
+     "seasons": 6,
+     "positive": 6,
+     "by_season": {
+      "2020": 0.3471,
+      "2021": 0.209,
+      "2022": 0.4017,
+      "2023": 0.2156,
+      "2024": 0.2812,
+      "2025": 0.1811
+     }
+    },
+    "pick_of_six_points_per_game_minus_consensus": {
+     "est": 0.1513,
+     "ci95": [
+      -0.7573,
+      1.0599
+     ],
+     "p": 0.6864,
+     "seasons": 6,
+     "positive": 3,
+     "by_season": {
+      "2020": 0.4461,
+      "2021": 0.5532,
+      "2022": -0.4655,
+      "2023": -0.756,
+      "2024": 1.5533,
+      "2025": -0.4233
+     }
+    },
+    "pick_of_six_season_points_minus_consensus": {
+     "est": 0.3478,
+     "ci95": [
+      -9.4013,
+      10.0968
+     ],
+     "p": 0.9305,
+     "seasons": 6,
+     "positive": 4,
+     "by_season": {
+      "2020": 0.1493,
+      "2021": 1.842,
+      "2022": 10.9547,
+      "2023": -5.098,
+      "2024": 8.6567,
+      "2025": -14.418
+     }
+    }
+   },
+   "blend with linear model": {
+    "rank_corr_points_per_game": {
+     "est": 0.6492,
+     "ci95": [
+      0.594,
+      0.7044
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.5726,
+     "RB": 0.6801,
+     "WR": 0.6733,
+     "TE": 0.5976
+    },
+    "rmse_points_per_game": {
+     "est": 2.9834,
+     "ci95": [
+      2.7794,
+      3.1874
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.2355,
+     "ci95": [
+      -0.6317,
+      1.1027
+     ],
+     "p": 0.5162,
+     "seasons": 6,
+     "positive": 2
+    },
+    "pick_of_six_season_points": {
+     "est": 6.0963,
+     "ci95": [
+      -6.1391,
+      18.3316
+     ],
+     "p": 0.2565,
+     "seasons": 6,
+     "positive": 4
+    },
+    "rank_corr_minus_consensus": {
+     "est": 0.0036,
+     "ci95": [
+      -0.0042,
+      0.0114
+     ],
+     "p": 0.2861,
+     "seasons": 6,
+     "positive": 4,
+     "by_season": {
+      "2020": -0.0035,
+      "2021": 0.0059,
+      "2022": 0.001,
+      "2023": -0.0032,
+      "2024": 0.0051,
+      "2025": 0.0164
+     }
+    },
+    "rmse_minus_consensus": {
+     "est": -0.0107,
+     "ci95": [
+      -0.0152,
+      -0.0062
+     ],
+     "p": 0.0016,
+     "seasons": 6,
+     "positive": 0,
+     "by_season": {
+      "2020": -0.0029,
+      "2021": -0.0155,
+      "2022": -0.0126,
+      "2023": -0.0111,
+      "2024": -0.0121,
+      "2025": -0.0101
+     }
+    },
+    "pick_of_six_points_per_game_minus_consensus": {
+     "est": 0.0495,
+     "ci95": [
+      -0.4008,
+      0.4997
+     ],
+     "p": 0.7889,
+     "seasons": 6,
+     "positive": 4,
+     "by_season": {
+      "2020": 0.0106,
+      "2021": -0.0703,
+      "2022": 0.3038,
+      "2023": -0.7189,
+      "2024": 0.4935,
+      "2025": 0.2783
+     }
+    },
+    "pick_of_six_season_points_minus_consensus": {
+     "est": 4.989,
+     "ci95": [
+      -1.2898,
+      11.2678
+     ],
+     "p": 0.0966,
+     "seasons": 6,
+     "positive": 5,
+     "by_season": {
+      "2020": 4.954,
+      "2021": 6.744,
+      "2022": 15.6607,
+      "2023": -1.8267,
+      "2024": 2.2887,
+      "2025": 2.1133
+     }
+    }
+   },
+   "blend with trees": {
+    "rank_corr_points_per_game": {
+     "est": 0.6435,
+     "ci95": [
+      0.596,
+      0.691
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.537,
+     "RB": 0.6828,
+     "WR": 0.6731,
+     "TE": 0.5892
+    },
+    "rmse_points_per_game": {
+     "est": 2.9787,
+     "ci95": [
+      2.7798,
+      3.1776
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.4791,
+     "ci95": [
+      -0.2192,
+      1.1774
+     ],
+     "p": 0.1381,
+     "seasons": 6,
+     "positive": 5
+    },
+    "pick_of_six_season_points": {
+     "est": 7.9654,
+     "ci95": [
+      -9.1523,
+      25.0831
+     ],
+     "p": 0.2853,
+     "seasons": 6,
+     "positive": 4
+    },
+    "rank_corr_minus_consensus": {
+     "est": -0.0021,
+     "ci95": [
+      -0.0123,
+      0.0081
+     ],
+     "p": 0.618,
+     "seasons": 6,
+     "positive": 2,
+     "by_season": {
+      "2020": -0.0138,
+      "2021": -0.0073,
+      "2022": -0.0076,
+      "2023": -0.0018,
+      "2024": 0.0128,
+      "2025": 0.0051
+     }
+    },
+    "rmse_minus_consensus": {
+     "est": -0.0154,
+     "ci95": [
+      -0.0284,
+      -0.0025
+     ],
+     "p": 0.0279,
+     "seasons": 6,
+     "positive": 1,
+     "by_season": {
+      "2020": -0.0243,
+      "2021": -0.0304,
+      "2022": 0.0056,
+      "2023": -0.0115,
+      "2024": -0.0161,
+      "2025": -0.0158
+     }
+    },
+    "pick_of_six_points_per_game_minus_consensus": {
+     "est": 0.2931,
+     "ci95": [
+      -0.4538,
+      1.0399
+     ],
+     "p": 0.3594,
+     "seasons": 6,
+     "positive": 4,
+     "by_season": {
+      "2020": 0.407,
+      "2021": 0.4408,
+      "2022": 0.7029,
+      "2023": -0.738,
+      "2024": 1.248,
+      "2025": -0.3023
+     }
+    },
+    "pick_of_six_season_points_minus_consensus": {
+     "est": 6.8581,
+     "ci95": [
+      -6.5758,
+      20.292
+     ],
+     "p": 0.2464,
+     "seasons": 6,
+     "positive": 3,
+     "by_season": {
+      "2020": 9.4527,
+      "2021": 7.082,
+      "2022": 30.7373,
+      "2023": -1.47,
+      "2024": -0.8673,
+      "2025": -3.786
+     }
+    }
+   },
+   "average of the two ranks": {
+    "rank_corr_points_per_game": {
+     "est": 0.6229,
+     "ci95": [
+      0.5661,
+      0.6798
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.5226,
+     "RB": 0.6546,
+     "WR": 0.6562,
+     "TE": 0.5718
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.5389,
+     "ci95": [
+      -0.0015,
+      1.0792
+     ],
+     "p": 0.0504,
+     "seasons": 6,
+     "positive": 6
+    },
+    "pick_of_six_season_points": {
+     "est": 6.8486,
+     "ci95": [
+      -4.9178,
+      18.615
+     ],
+     "p": 0.1949,
+     "seasons": 6,
+     "positive": 4
+    },
+    "rank_corr_minus_consensus": {
+     "est": -0.0227,
+     "ci95": [
+      -0.0331,
+      -0.0123
+     ],
+     "p": 0.0025,
+     "seasons": 6,
+     "positive": 0,
+     "by_season": {
+      "2020": -0.0288,
+      "2021": -0.0194,
+      "2022": -0.0285,
+      "2023": -0.0338,
+      "2024": -0.0194,
+      "2025": -0.0061
+     }
+    },
+    "pick_of_six_points_per_game_minus_consensus": {
+     "est": 0.3528,
+     "ci95": [
+      -0.2156,
+      0.9213
+     ],
+     "p": 0.1715,
+     "seasons": 6,
+     "positive": 5,
+     "by_season": {
+      "2020": 0.639,
+      "2021": 0.1705,
+      "2022": 0.0271,
+      "2023": -0.3314,
+      "2024": 1.2344,
+      "2025": 0.3774
+     }
+    },
+    "pick_of_six_season_points_minus_consensus": {
+     "est": 5.7413,
+     "ci95": [
+      -0.2393,
+      11.722
+     ],
+     "p": 0.0567,
+     "seasons": 6,
+     "positive": 5,
+     "by_season": {
+      "2020": 12.5833,
+      "2021": 8.8427,
+      "2022": 10.1133,
+      "2023": -2.4887,
+      "2024": 2.1533,
+      "2025": 3.244
+     }
+    }
+   }
+  }
+ },
+ "games_played": {
+  "position average": {
+   "rmse_share_of_weeks": {
+    "est": 0.226,
+    "ci95": [
+     0.2069,
+     0.2451
+    ],
+    "p": 0.0,
+    "seasons": 6,
+    "positive": 6
+   },
+   "gain_over_position_average": {
+    "est": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "seasons": 6,
+    "positive": 0
+   },
+   "correlation": 0.0309
+  },
+  "position and rank": {
+   "rmse_share_of_weeks": {
+    "est": 0.225,
+    "ci95": [
+     0.2056,
+     0.2445
+    ],
+    "p": 0.0,
+    "seasons": 6,
+    "positive": 6
+   },
+   "gain_over_position_average": {
+    "est": 0.001,
+    "ci95": [
+     -0.0006,
+     0.0026
+    ],
+    "p": 0.1723,
+    "seasons": 6,
+    "positive": 4
+   },
+   "correlation": 0.0969
+  },
+  "with games of the last two years, age": {
+   "rmse_share_of_weeks": {
+    "est": 0.224,
+    "ci95": [
+     0.2037,
+     0.2442
+    ],
+    "p": 0.0,
+    "seasons": 6,
+    "positive": 6
+   },
+   "gain_over_position_average": {
+    "est": 0.0021,
+    "ci95": [
+     -0.0019,
+     0.0061
+    ],
+    "p": 0.2394,
+    "seasons": 6,
+    "positive": 5
+   },
+   "correlation": 0.1389
+  },
+  "table_games_last_year_to_share_of_weeks": {
+   "none": {
+    "n": 8,
+    "share": 0.7109
+   },
+   "1-9": {
+    "n": 106,
+    "share": 0.7225
+   },
+   "10-13": {
+    "n": 185,
+    "share": 0.7931
+   },
+   "14-17": {
+    "n": 661,
+    "share": 0.8339
+   }
+  }
+ },
+ "ppr": {
+  "n": 1080,
+  "without_history_row": 6,
+  "blend_weight_of_own_model": {
+   "2020": 0.144,
+   "2021": 0.1351,
+   "2022": 0.1572,
+   "2023": 0.1597,
+   "2024": 0.1499,
+   "2025": 0.1507,
+   "2026": 0.154
+  },
+  "methods": {
+   "consensus": {
+    "rank_corr_points_per_game": {
+     "est": 0.6524,
+     "ci95": [
+      0.6058,
+      0.699
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.5636,
+     "RB": 0.6916,
+     "WR": 0.6751,
+     "TE": 0.5967
+    },
+    "rmse_points_per_game": {
+     "est": 3.3151,
+     "ci95": [
+      3.0808,
+      3.5493
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.2108,
+     "ci95": [
+      -0.7967,
+      1.2183
+     ],
+     "p": 0.6137,
+     "seasons": 6,
+     "positive": 3
+    },
+    "pick_of_six_season_points": {
+     "est": 0.917,
+     "ci95": [
+      -9.6839,
+      11.5179
+     ],
+     "p": 0.8328,
+     "seasons": 6,
+     "positive": 3
+    }
+   },
+   "own model (linear)": {
+    "rank_corr_points_per_game": {
+     "est": 0.5495,
+     "ci95": [
+      0.4962,
+      0.6028
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.4003,
+     "RB": 0.5859,
+     "WR": 0.5999,
+     "TE": 0.4962
+    },
+    "rmse_points_per_game": {
+     "est": 3.7003,
+     "ci95": [
+      3.4506,
+      3.9499
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.2789,
+     "ci95": [
+      -0.0906,
+      0.6483
+     ],
+     "p": 0.11,
+     "seasons": 6,
+     "positive": 4
+    },
+    "pick_of_six_season_points": {
+     "est": 2.5554,
+     "ci95": [
+      -8.1488,
+      13.2597
+     ],
+     "p": 0.5663,
+     "seasons": 6,
+     "positive": 3
+    },
+    "rank_corr_minus_consensus": {
+     "est": -0.1029,
+     "ci95": [
+      -0.1135,
+      -0.0923
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 0,
+     "by_season": {
+      "2020": -0.1128,
+      "2021": -0.0884,
+      "2022": -0.1045,
+      "2023": -0.1154,
+      "2024": -0.098,
+      "2025": -0.0983
+     }
+    },
+    "rmse_minus_consensus": {
+     "est": 0.3852,
+     "ci95": [
+      0.2975,
+      0.4728
+     ],
+     "p": 0.0001,
+     "seasons": 6,
+     "positive": 6,
+     "by_season": {
+      "2020": 0.5164,
+      "2021": 0.3387,
+      "2022": 0.3808,
+      "2023": 0.4401,
+      "2024": 0.3586,
+      "2025": 0.2767
+     }
+    },
+    "pick_of_six_points_per_game_minus_consensus": {
+     "est": 0.068,
+     "ci95": [
+      -0.7641,
+      0.9002
+     ],
+     "p": 0.8419,
+     "seasons": 6,
+     "positive": 3,
+     "by_season": {
+      "2020": 0.069,
+      "2021": 0.6522,
+      "2022": -0.6125,
+      "2023": -0.4317,
+      "2024": 1.3435,
+      "2025": -0.6123
+     }
+    },
+    "pick_of_six_season_points_minus_consensus": {
+     "est": 1.6384,
+     "ci95": [
+      -11.216,
+      14.4929
+     ],
+     "p": 0.7565,
+     "seasons": 6,
+     "positive": 5,
+     "by_season": {
+      "2020": 1.3513,
+      "2021": 16.306,
+      "2022": 3.4133,
+      "2023": 6.222,
+      "2024": 3.4293,
+      "2025": -20.8913
+     }
+    }
+   },
+   "own model (boosted trees)": {
+    "rank_corr_points_per_game": {
+     "est": 0.5709,
+     "ci95": [
+      0.5172,
+      0.6247
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.4084,
+     "RB": 0.6306,
+     "WR": 0.6179,
+     "TE": 0.4846
+    },
+    "rmse_points_per_game": {
+     "est": 3.6093,
+     "ci95": [
+      3.4137,
+      3.8049
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.3379,
+     "ci95": [
+      -0.1578,
+      0.8335
+     ],
+     "p": 0.1401,
+     "seasons": 6,
+     "positive": 4
+    },
+    "pick_of_six_season_points": {
+     "est": 1.6191,
+     "ci95": [
+      -10.5723,
+      13.8105
+     ],
+     "p": 0.7467,
+     "seasons": 6,
+     "positive": 4
+    },
+    "rank_corr_minus_consensus": {
+     "est": -0.0815,
+     "ci95": [
+      -0.1091,
+      -0.0538
+     ],
+     "p": 0.0006,
+     "seasons": 6,
+     "positive": 0,
+     "by_season": {
+      "2020": -0.047,
+      "2021": -0.0735,
+      "2022": -0.1246,
+      "2023": -0.0719,
+      "2024": -0.0966,
+      "2025": -0.0753
+     }
+    },
+    "rmse_minus_consensus": {
+     "est": 0.2942,
+     "ci95": [
+      0.1995,
+      0.389
+     ],
+     "p": 0.0005,
+     "seasons": 6,
+     "positive": 6,
+     "by_season": {
+      "2020": 0.3184,
+      "2021": 0.2371,
+      "2022": 0.4514,
+      "2023": 0.2497,
+      "2024": 0.3138,
+      "2025": 0.195
+     }
+    },
+    "pick_of_six_points_per_game_minus_consensus": {
+     "est": 0.127,
+     "ci95": [
+      -0.7133,
+      0.9673
+     ],
+     "p": 0.7136,
+     "seasons": 6,
+     "positive": 3,
+     "by_season": {
+      "2020": 0.7252,
+      "2021": 0.4779,
+      "2022": -0.5413,
+      "2023": -0.9097,
+      "2024": 1.1823,
+      "2025": -0.1725
+     }
+    },
+    "pick_of_six_season_points_minus_consensus": {
+     "est": 0.7021,
+     "ci95": [
+      -10.334,
+      11.7382
+     ],
+     "p": 0.8765,
+     "seasons": 6,
+     "positive": 4,
+     "by_season": {
+      "2020": 5.546,
+      "2021": 4.2953,
+      "2022": 14.2913,
+      "2023": -7.93,
+      "2024": 3.162,
+      "2025": -15.152
+     }
+    }
+   },
+   "blend with linear model": {
+    "rank_corr_points_per_game": {
+     "est": 0.6551,
+     "ci95": [
+      0.6047,
+      0.7054
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.5734,
+     "RB": 0.6876,
+     "WR": 0.675,
+     "TE": 0.6143
+    },
+    "rmse_points_per_game": {
+     "est": 3.3017,
+     "ci95": [
+      3.0658,
+      3.5376
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.314,
+     "ci95": [
+      -0.7156,
+      1.3436
+     ],
+     "p": 0.4685,
+     "seasons": 6,
+     "positive": 2
+    },
+    "pick_of_six_season_points": {
+     "est": 7.3289,
+     "ci95": [
+      -7.844,
+      22.5018
+     ],
+     "p": 0.2694,
+     "seasons": 6,
+     "positive": 4
+    },
+    "rank_corr_minus_consensus": {
+     "est": 0.0027,
+     "ci95": [
+      -0.0044,
+      0.0097
+     ],
+     "p": 0.3732,
+     "seasons": 6,
+     "positive": 3,
+     "by_season": {
+      "2020": -0.0023,
+      "2021": 0.0039,
+      "2022": 0.0003,
+      "2023": -0.0014,
+      "2024": -0.0,
+      "2025": 0.0157
+     }
+    },
+    "rmse_minus_consensus": {
+     "est": -0.0134,
+     "ci95": [
+      -0.0181,
+      -0.0086
+     ],
+     "p": 0.0008,
+     "seasons": 6,
+     "positive": 0,
+     "by_season": {
+      "2020": -0.0066,
+      "2021": -0.0192,
+      "2022": -0.0162,
+      "2023": -0.0111,
+      "2024": -0.0114,
+      "2025": -0.0158
+     }
+    },
+    "pick_of_six_points_per_game_minus_consensus": {
+     "est": 0.1032,
+     "ci95": [
+      -0.3138,
+      0.5201
+     ],
+     "p": 0.5527,
+     "seasons": 6,
+     "positive": 4,
+     "by_season": {
+      "2020": 0.1384,
+      "2021": -0.0059,
+      "2022": 0.3617,
+      "2023": -0.6394,
+      "2024": 0.4149,
+      "2025": 0.3493
+     }
+    },
+    "pick_of_six_season_points_minus_consensus": {
+     "est": 6.4119,
+     "ci95": [
+      -1.1711,
+      13.9948
+     ],
+     "p": 0.0818,
+     "seasons": 6,
+     "positive": 4,
+     "by_season": {
+      "2020": 8.224,
+      "2021": 10.446,
+      "2022": 17.9107,
+      "2023": -0.2347,
+      "2024": -0.9213,
+      "2025": 3.0467
+     }
+    }
+   },
+   "blend with trees": {
+    "rank_corr_points_per_game": {
+     "est": 0.6489,
+     "ci95": [
+      0.6029,
+      0.6948
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.5368,
+     "RB": 0.6896,
+     "WR": 0.6753,
+     "TE": 0.6041
+    },
+    "rmse_points_per_game": {
+     "est": 3.2945,
+     "ci95": [
+      3.061,
+      3.528
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.5153,
+     "ci95": [
+      -0.4757,
+      1.5063
+     ],
+     "p": 0.2389,
+     "seasons": 6,
+     "positive": 4
+    },
+    "pick_of_six_season_points": {
+     "est": 8.3474,
+     "ci95": [
+      -12.3592,
+      29.054
+     ],
+     "p": 0.3476,
+     "seasons": 6,
+     "positive": 4
+    },
+    "rank_corr_minus_consensus": {
+     "est": -0.0035,
+     "ci95": [
+      -0.0097,
+      0.0027
+     ],
+     "p": 0.2032,
+     "seasons": 6,
+     "positive": 1,
+     "by_season": {
+      "2020": -0.004,
+      "2021": -0.0091,
+      "2022": -0.0096,
+      "2023": -0.0044,
+      "2024": -0.0003,
+      "2025": 0.0062
+     }
+    },
+    "rmse_minus_consensus": {
+     "est": -0.0206,
+     "ci95": [
+      -0.0378,
+      -0.0034
+     ],
+     "p": 0.0275,
+     "seasons": 6,
+     "positive": 0,
+     "by_season": {
+      "2020": -0.04,
+      "2021": -0.0424,
+      "2022": -0.0031,
+      "2023": -0.0106,
+      "2024": -0.0135,
+      "2025": -0.0141
+     }
+    },
+    "pick_of_six_points_per_game_minus_consensus": {
+     "est": 0.3045,
+     "ci95": [
+      -0.4297,
+      1.0387
+     ],
+     "p": 0.3352,
+     "seasons": 6,
+     "positive": 5,
+     "by_season": {
+      "2020": 1.1487,
+      "2021": 0.1986,
+      "2022": 0.624,
+      "2023": -0.8799,
+      "2024": 0.6922,
+      "2025": 0.0432
+     }
+    },
+    "pick_of_six_season_points_minus_consensus": {
+     "est": 7.4304,
+     "ci95": [
+      -9.1899,
+      24.0508
+     ],
+     "p": 0.3024,
+     "seasons": 6,
+     "positive": 4,
+     "by_season": {
+      "2020": 17.1727,
+      "2021": 3.2113,
+      "2022": 34.8673,
+      "2023": 0.17,
+      "2024": -3.7353,
+      "2025": -7.1033
+     }
+    }
+   },
+   "average of the two ranks": {
+    "rank_corr_points_per_game": {
+     "est": 0.6309,
+     "ci95": [
+      0.5788,
+      0.6831
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "rank_corr_by_position": {
+     "QB": 0.5233,
+     "RB": 0.6638,
+     "WR": 0.6621,
+     "TE": 0.5891
+    },
+    "pick_of_six_points_per_game": {
+     "est": 0.5733,
+     "ci95": [
+      -0.2453,
+      1.3919
+     ],
+     "p": 0.1317,
+     "seasons": 6,
+     "positive": 4
+    },
+    "pick_of_six_season_points": {
+     "est": 5.0687,
+     "ci95": [
+      -10.1796,
+      20.317
+     ],
+     "p": 0.4319,
+     "seasons": 6,
+     "positive": 4
+    },
+    "rank_corr_minus_consensus": {
+     "est": -0.0215,
+     "ci95": [
+      -0.0306,
+      -0.0124
+     ],
+     "p": 0.0017,
+     "seasons": 6,
+     "positive": 0,
+     "by_season": {
+      "2020": -0.0229,
+      "2021": -0.0166,
+      "2022": -0.0293,
+      "2023": -0.0303,
+      "2024": -0.0227,
+      "2025": -0.007
+     }
+    },
+    "pick_of_six_points_per_game_minus_consensus": {
+     "est": 0.3625,
+     "ci95": [
+      -0.241,
+      0.9661
+     ],
+     "p": 0.1833,
+     "seasons": 6,
+     "positive": 5,
+     "by_season": {
+      "2020": 0.9425,
+      "2021": 0.3903,
+      "2022": 0.2209,
+      "2023": -0.6499,
+      "2024": 0.883,
+      "2025": 0.3883
+     }
+    },
+    "pick_of_six_season_points_minus_consensus": {
+     "est": 4.1517,
+     "ci95": [
+      -5.3395,
+      13.6428
+     ],
+     "p": 0.3119,
+     "seasons": 6,
+     "positive": 3,
+     "by_season": {
+      "2020": 13.628,
+      "2021": 4.9193,
+      "2022": 16.31,
+      "2023": -4.82,
+      "2024": -2.7573,
+      "2025": -2.37
+     }
+    }
+   }
+  }
+ }
+}

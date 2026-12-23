@@ -1,0 +1,1054 @@
+{
+ "_meta": {
+  "evidence": "REAL",
+  "seasons": "2020 for consensus, 2019 as a second season for rules without experts",
+  "scoring": "each league's own (full PPR, 6-point passing touchdowns, most with +1 per tight-end catch)",
+  "consensus": "FantasyPros weekly ranks as saved on Thursday night (Saturday night in week 6); players of games already played are locked to the manager's own choice",
+  "interval": "95%, leagues and NFL weeks resampled together",
+  "variants": {
+   "thu": "Thursday ranks only",
+   "fri": "MAIN: Thursday ranks plus final injury report, reserve lists and byes (what is known on Sunday morning)",
+   "sun": "the same plus the inactives announced 90 minutes before each kickoff",
+   "free": "like fri but Thursday-night players also chosen by rank",
+   "hole": "manager's own line-up, only starters known to be out on Sunday morning replaced",
+   "holed": "the same, official inactives (90 minutes before kickoff) replaced too",
+   "nfri": "no experts: preseason rank worth 5 games plus own average so far",
+   "pre": "preseason rank only",
+   "H": "perfect hindsight"
+  },
+  "interval_coverage_in_simulation": {
+   "plain bootstrap": 0.919,
+   "widened for few weeks (used here)": 0.955
+  }
+ },
+ "2020": {
+  "thu": {
+   "points_per_week": -2.0453,
+   "points_ci": [
+    -3.6959,
+    -0.6531
+   ],
+   "wins_per_14_games": -0.2621,
+   "wins_ci": [
+    -0.4548,
+    -0.0978
+   ],
+   "weeks_with_gain": 2,
+   "weeks": 13,
+   "managers": 7032,
+   "leagues": 586,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     -0.979,
+     -0.2937,
+     0.3916
+    ],
+    "share_gaining_over_half_a_win": 0.0747,
+    "share_losing_or_nothing": 0.6853,
+    "share_losing_over_half_a_win": 0.3045
+   },
+   "changed_starters_per_week": 1.2586,
+   "manager_differences_points": {
+    "half_season_r": 0.1579,
+    "season_reliability": 0.2727,
+    "true_sd": 2.0158,
+    "observed_sd": 3.8487
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 0.0016,
+    "share_gaining_nothing": 0.8449,
+    "wins_q10_q50_q90": [
+     -0.5932,
+     -0.2621,
+     0.069
+    ]
+   }
+  },
+  "fri": {
+   "points_per_week": 0.0593,
+   "points_ci": [
+    -0.8027,
+    0.8366
+   ],
+   "wins_per_14_games": -0.0005,
+   "wins_ci": [
+    -0.1029,
+    0.0946
+   ],
+   "weeks_with_gain": 9,
+   "weeks": 13,
+   "managers": 7032,
+   "leagues": 586,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     -0.6853,
+     0.0,
+     0.6853
+    ],
+    "share_gaining_over_half_a_win": 0.149,
+    "share_losing_or_nothing": 0.5125,
+    "share_losing_over_half_a_win": 0.1515
+   },
+   "changed_starters_per_week": 1.1395,
+   "manager_differences_points": {
+    "half_season_r": 0.1557,
+    "season_reliability": 0.2694,
+    "true_sd": 1.8763,
+    "observed_sd": 3.6055
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 0.0205,
+    "share_gaining_nothing": 0.4874,
+    "wins_q10_q50_q90": [
+     -0.3012,
+     0.0076,
+     0.3165
+    ]
+   }
+  },
+  "sun": {
+   "points_per_week": 1.0255,
+   "points_ci": [
+    0.4431,
+    1.5934
+   ],
+   "wins_per_14_games": 0.1258,
+   "wins_ci": [
+    0.0514,
+    0.1986
+   ],
+   "weeks_with_gain": 11,
+   "weeks": 13,
+   "managers": 7032,
+   "leagues": 586,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     -0.4895,
+     0.0979,
+     0.7832
+    ],
+    "share_gaining_over_half_a_win": 0.2061,
+    "share_losing_or_nothing": 0.415,
+    "share_losing_over_half_a_win": 0.0985
+   },
+   "changed_starters_per_week": 1.1079,
+   "manager_differences_points": {
+    "half_season_r": 0.1581,
+    "season_reliability": 0.273,
+    "true_sd": 1.8527,
+    "observed_sd": 3.5372
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 0.0499,
+    "share_gaining_nothing": 0.29,
+    "wins_q10_q50_q90": [
+     -0.1655,
+     0.1258,
+     0.4171
+    ]
+   }
+  },
+  "free": {
+   "points_per_week": 0.33,
+   "points_ci": [
+    -0.4839,
+    1.0963
+   ],
+   "wins_per_14_games": 0.0349,
+   "wins_ci": [
+    -0.066,
+    0.1329
+   ],
+   "weeks_with_gain": 10,
+   "weeks": 13,
+   "managers": 7032,
+   "leagues": 586,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     -0.6853,
+     0.0,
+     0.7832
+    ],
+    "share_gaining_over_half_a_win": 0.1719,
+    "share_losing_or_nothing": 0.4844,
+    "share_losing_over_half_a_win": 0.148
+   },
+   "changed_starters_per_week": 1.2382,
+   "manager_differences_points": {
+    "half_season_r": 0.1676,
+    "season_reliability": 0.2871,
+    "true_sd": 2.0381,
+    "observed_sd": 3.7932
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 0.0154,
+    "share_gaining_nothing": 0.4357,
+    "wins_q10_q50_q90": [
+     -0.2411,
+     0.0349,
+     0.3108
+    ]
+   }
+  },
+  "hole": {
+   "points_per_week": 0.4669,
+   "points_ci": [
+    0.3637,
+    0.5689
+   ],
+   "wins_per_14_games": 0.0575,
+   "wins_ci": [
+    0.0444,
+    0.0702
+   ],
+   "weeks_with_gain": 13,
+   "weeks": 13,
+   "managers": 7032,
+   "leagues": 586,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     0.0,
+     0.0,
+     0.1958
+    ],
+    "share_gaining_over_half_a_win": 0.022,
+    "share_losing_or_nothing": 0.7927,
+    "share_losing_over_half_a_win": 0.0
+   },
+   "changed_starters_per_week": 0.0587,
+   "manager_differences_points": {
+    "half_season_r": 0.3516,
+    "season_reliability": 0.5203,
+    "true_sd": 0.7763,
+    "observed_sd": 1.0756
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 0.0,
+    "share_gaining_nothing": 0.2738,
+    "wins_q10_q50_q90": [
+     -0.065,
+     0.0575,
+     0.1799
+    ]
+   }
+  },
+  "holed": {
+   "points_per_week": 0.8078,
+   "points_ci": [
+    0.6535,
+    0.9717
+   ],
+   "wins_per_14_games": 0.1004,
+   "wins_ci": [
+    0.0805,
+    0.1214
+   ],
+   "weeks_with_gain": 13,
+   "weeks": 13,
+   "managers": 7032,
+   "leagues": 586,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     0.0,
+     0.0,
+     0.3916
+    ],
+    "share_gaining_over_half_a_win": 0.0464,
+    "share_losing_or_nothing": 0.6677,
+    "share_losing_over_half_a_win": 0.0
+   },
+   "changed_starters_per_week": 0.0972,
+   "manager_differences_points": {
+    "half_season_r": 0.4059,
+    "season_reliability": 0.5774,
+    "true_sd": 1.0838,
+    "observed_sd": 1.4221
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 0.0015,
+    "share_gaining_nothing": 0.228,
+    "wins_q10_q50_q90": [
+     -0.0722,
+     0.1004,
+     0.273
+    ]
+   }
+  },
+  "nfri": {
+   "points_per_week": -6.4604,
+   "points_ci": [
+    -7.751,
+    -5.2284
+   ],
+   "wins_per_14_games": -0.8324,
+   "wins_ci": [
+    -0.98,
+    -0.6759
+   ],
+   "weeks_with_gain": 0,
+   "weeks": 13,
+   "managers": 7032,
+   "leagues": 586,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     -2.0559,
+     -0.7832,
+     0.1958
+    ],
+    "share_gaining_over_half_a_win": 0.0441,
+    "share_losing_or_nothing": 0.8369,
+    "share_losing_over_half_a_win": 0.6051
+   },
+   "changed_starters_per_week": 2.137,
+   "manager_differences_points": {
+    "half_season_r": 0.3677,
+    "season_reliability": 0.5377,
+    "true_sd": 4.6191,
+    "observed_sd": 6.306
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 0.0126,
+    "share_gaining_nothing": 0.919,
+    "wins_q10_q50_q90": [
+     -1.5951,
+     -0.8324,
+     -0.0696
+    ]
+   }
+  },
+  "pre": {
+   "points_per_week": -13.8156,
+   "points_ci": [
+    -15.3972,
+    -12.4313
+   ],
+   "wins_per_14_games": -1.744,
+   "wins_ci": [
+    -1.9999,
+    -1.5354
+   ],
+   "weeks_with_gain": 0,
+   "weeks": 13,
+   "managers": 7032,
+   "leagues": 586,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     -3.4266,
+     -1.5664,
+     -0.2937
+    ],
+    "share_gaining_over_half_a_win": 0.0156,
+    "share_losing_or_nothing": 0.9406,
+    "share_losing_over_half_a_win": 0.8358
+   },
+   "changed_starters_per_week": 2.9978,
+   "manager_differences_points": {
+    "half_season_r": 0.5877,
+    "season_reliability": 0.7403,
+    "true_sd": 8.1921,
+    "observed_sd": 9.5167
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 0.015,
+    "share_gaining_nothing": 0.9541,
+    "wins_q10_q50_q90": [
+     -3.0693,
+     -1.744,
+     -0.4187
+    ]
+   }
+  },
+  "H": {
+   "points_per_week": 26.5358,
+   "points_ci": [
+    24.1644,
+    28.8809
+   ],
+   "wins_per_14_games": 3.1983,
+   "wins_ci": [
+    2.9774,
+    3.4101
+   ],
+   "weeks_with_gain": 13,
+   "weeks": 13,
+   "managers": 7032,
+   "leagues": 586,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     1.958,
+     3.1329,
+     4.5035
+    ],
+    "share_gaining_over_half_a_win": 0.9989,
+    "share_losing_or_nothing": 0.0,
+    "share_losing_over_half_a_win": 0.0
+   },
+   "manager_differences_points": {
+    "half_season_r": 0.4882,
+    "season_reliability": 0.6561,
+    "true_sd": 5.4331,
+    "observed_sd": 6.7031
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 1.0,
+    "share_gaining_nothing": 0.0,
+    "wins_q10_q50_q90": [
+     2.359,
+     3.1983,
+     4.0375
+    ]
+   }
+  }
+ },
+ "2019": {
+  "nhole": {
+   "points_per_week": 0.5127,
+   "points_ci": [
+    0.3164,
+    0.7397
+   ],
+   "wins_per_14_games": 0.0628,
+   "wins_ci": [
+    0.0399,
+    0.0887
+   ],
+   "weeks_with_gain": 13,
+   "weeks": 13,
+   "managers": 3792,
+   "leagues": 316,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     0.0,
+     0.0,
+     0.1958
+    ],
+    "share_gaining_over_half_a_win": 0.0298,
+    "share_losing_or_nothing": 0.7906,
+    "share_losing_over_half_a_win": 0.0
+   },
+   "changed_starters_per_week": 0.0669,
+   "manager_differences_points": {
+    "half_season_r": 0.4218,
+    "season_reliability": 0.5934,
+    "true_sd": 0.9633,
+    "observed_sd": 1.2545
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 0.0001,
+    "share_gaining_nothing": 0.2973,
+    "wins_q10_q50_q90": [
+     -0.0884,
+     0.0628,
+     0.2139
+    ]
+   }
+  },
+  "nfri": {
+   "points_per_week": -2.2833,
+   "points_ci": [
+    -3.3589,
+    -1.3395
+   ],
+   "wins_per_14_games": -0.2933,
+   "wins_ci": [
+    -0.435,
+    -0.1658
+   ],
+   "weeks_with_gain": 1,
+   "weeks": 13,
+   "managers": 3792,
+   "leagues": 316,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     -1.1748,
+     -0.2937,
+     0.5874
+    ],
+    "share_gaining_over_half_a_win": 0.1055,
+    "share_losing_or_nothing": 0.6688,
+    "share_losing_over_half_a_win": 0.3402
+   },
+   "changed_starters_per_week": 1.4868,
+   "manager_differences_points": {
+    "half_season_r": 0.2057,
+    "season_reliability": 0.3412,
+    "true_sd": 2.7131,
+    "observed_sd": 4.6492
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 0.0114,
+    "share_gaining_nothing": 0.8,
+    "wins_q10_q50_q90": [
+     -0.7398,
+     -0.2933,
+     0.1533
+    ]
+   }
+  },
+  "pre": {
+   "points_per_week": -4.5967,
+   "points_ci": [
+    -6.3243,
+    -2.8538
+   ],
+   "wins_per_14_games": -0.5909,
+   "wins_ci": [
+    -0.8132,
+    -0.3615
+   ],
+   "weeks_with_gain": 1,
+   "weeks": 13,
+   "managers": 3792,
+   "leagues": 316,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     -1.6643,
+     -0.4895,
+     0.3916
+    ],
+    "share_gaining_over_half_a_win": 0.0762,
+    "share_losing_or_nothing": 0.7648,
+    "share_losing_over_half_a_win": 0.4926
+   },
+   "changed_starters_per_week": 1.9954,
+   "manager_differences_points": {
+    "half_season_r": 0.3127,
+    "season_reliability": 0.4764,
+    "true_sd": 4.0071,
+    "observed_sd": 5.7927
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 0.0171,
+    "share_gaining_nothing": 0.8743,
+    "wins_q10_q50_q90": [
+     -1.251,
+     -0.5909,
+     0.0693
+    ]
+   }
+  },
+  "H": {
+   "points_per_week": 25.1128,
+   "points_ci": [
+    22.2726,
+    28.4775
+   ],
+   "wins_per_14_games": 3.065,
+   "wins_ci": [
+    2.713,
+    3.4392
+   ],
+   "weeks_with_gain": 13,
+   "weeks": 13,
+   "managers": 3792,
+   "leagues": 316,
+   "one_season_as_it_happened": {
+    "wins_q10_q50_q90": [
+     1.8601,
+     3.035,
+     4.3077
+    ],
+    "share_gaining_over_half_a_win": 0.9989,
+    "share_losing_or_nothing": 0.0,
+    "share_losing_over_half_a_win": 0.0
+   },
+   "manager_differences_points": {
+    "half_season_r": 0.4287,
+    "season_reliability": 0.6002,
+    "true_sd": 4.9712,
+    "observed_sd": 6.4634
+   },
+   "expected_long_run": {
+    "share_gaining_over_half_a_win": 1.0,
+    "share_gaining_nothing": 0.0,
+    "wins_q10_q50_q90": [
+     2.2874,
+     3.065,
+     3.8426
+    ]
+   }
+  }
+ },
+ "actual_points_per_week": {
+  "2020": 139.5421,
+  "2019": 132.8804
+ },
+ "paper_vs_real": {
+  "promised_points_per_week": 3.6143,
+  "real_points_per_week": 0.0593,
+  "slope": 0.3147,
+  "slope_ci_week_jackknife": [
+   0.0751,
+   0.5542
+  ],
+  "intercept": -1.0779,
+  "by_size_of_promise": {
+   "0 to 0.5": {
+    "share_of_team_weeks": 0.2914,
+    "promised": 0.0561,
+    "real": -0.1568,
+    "real_ci_weeks": [
+     -0.2292,
+     -0.0879
+    ]
+   },
+   "0.5 to 2": {
+    "share_of_team_weeks": 0.187,
+    "promised": 1.2417,
+    "real": -0.5273,
+    "real_ci_weeks": [
+     -1.1037,
+     0.0231
+    ]
+   },
+   "2 to 4": {
+    "share_of_team_weeks": 0.1903,
+    "promised": 2.9272,
+    "real": -0.4691,
+    "real_ci_weeks": [
+     -1.4355,
+     0.3273
+    ]
+   },
+   "4 to 7": {
+    "share_of_team_weeks": 0.1615,
+    "promised": 5.3243,
+    "real": 0.0336,
+    "real_ci_weeks": [
+     -1.3097,
+     1.3662
+    ]
+   },
+   "7 to 12": {
+    "share_of_team_weeks": 0.1165,
+    "promised": 9.0881,
+    "real": 0.5029,
+    "real_ci_weeks": [
+     -1.6157,
+     2.8148
+    ]
+   },
+   "over 12": {
+    "share_of_team_weeks": 0.0532,
+    "promised": 16.7274,
+    "real": 4.3032,
+    "real_ci_weeks": [
+     0.0564,
+     9.3952
+    ]
+   }
+  }
+ },
+ "pure_start_sit_vs_manager": {
+  "points_per_week": -0.4076,
+  "ci": [
+   -1.3057,
+   0.4045
+  ],
+  "note": "consensus line-up minus the manager's line-up after its known holes are filled",
+  "by_size_of_promise": {
+   "0 to 1": {
+    "share_of_team_weeks": 0.1291,
+    "promised": 0.5153,
+    "real": -0.6892,
+    "real_ci_weeks": [
+     -1.1023,
+     -0.2715
+    ]
+   },
+   "1 to 3": {
+    "share_of_team_weeks": 0.2395,
+    "promised": 1.9458,
+    "real": -0.5078,
+    "real_ci_weeks": [
+     -1.2216,
+     0.1107
+    ]
+   },
+   "3 to 5": {
+    "share_of_team_weeks": 0.1544,
+    "promised": 3.9192,
+    "real": -0.291,
+    "real_ci_weeks": [
+     -1.4305,
+     0.7059
+    ]
+   },
+   "5 to 8": {
+    "share_of_team_weeks": 0.1216,
+    "promised": 6.3068,
+    "real": -0.1694,
+    "real_ci_weeks": [
+     -1.9118,
+     1.6214
+    ]
+   },
+   "over 8": {
+    "share_of_team_weeks": 0.1014,
+    "promised": 11.9657,
+    "real": -1.2972,
+    "real_ci_weeks": [
+     -4.2346,
+     2.2123
+    ]
+   }
+  }
+ },
+ "gain_by_known_hole": {
+  "known hole": {
+   "share_of_team_weeks": 0.0595,
+   "team_weeks": 5439,
+   "promised": 10.5161,
+   "real": 8.3846,
+   "real_ci_weeks": [
+    7.0033,
+    9.7277
+   ],
+   "real_when_inactives_are_removed_too": 9.2939
+  },
+  "no known hole": {
+   "share_of_team_weeks": 0.9405,
+   "team_weeks": 85977,
+   "promised": 3.1776,
+   "real": -0.4674,
+   "real_ci_weeks": [
+    -1.3982,
+    0.3609
+   ],
+   "real_when_inactives_are_removed_too": 0.5024
+  },
+  "known hole, by promise": {
+   "0 to 6": {
+    "share_of_team_weeks": 0.0119,
+    "team_weeks": 1091,
+    "promised": 3.684,
+    "real": 2.1478,
+    "real_ci_weeks": [
+     1.4725,
+     2.9718
+    ],
+    "real_when_inactives_are_removed_too": 2.681
+   },
+   "6 to 12": {
+    "share_of_team_weeks": 0.0254,
+    "team_weeks": 2324,
+    "promised": 9.1016,
+    "real": 7.7142,
+    "real_ci_weeks": [
+     6.6377,
+     8.7322
+    ],
+    "real_when_inactives_are_removed_too": 8.5594
+   },
+   "over 12": {
+    "share_of_team_weeks": 0.0197,
+    "team_weeks": 1803,
+    "promised": 17.7625,
+    "real": 14.0503,
+    "real_ci_weeks": [
+     11.589,
+     16.2673
+    ],
+    "real_when_inactives_are_removed_too": 15.3334
+   }
+  },
+  "no known hole, by promise": {
+   "0 to 2": {
+    "share_of_team_weeks": 0.2449,
+    "team_weeks": 22391,
+    "promised": 1.0051,
+    "real": -0.5885,
+    "real_ci_weeks": [
+     -1.0782,
+     -0.1168
+    ],
+    "real_when_inactives_are_removed_too": -0.0758
+   },
+   "2 to 4": {
+    "share_of_team_weeks": 0.1871,
+    "team_weeks": 17108,
+    "promised": 2.9259,
+    "real": -0.4868,
+    "real_ci_weeks": [
+     -1.4701,
+     0.3123
+    ],
+    "real_when_inactives_are_removed_too": 0.3456
+   },
+   "4 to 7": {
+    "share_of_team_weeks": 0.1517,
+    "team_weeks": 13867,
+    "promised": 5.3021,
+    "real": -0.2414,
+    "real_ci_weeks": [
+     -1.6958,
+     1.1933
+    ],
+    "real_when_inactives_are_removed_too": 1.0207
+   },
+   "7 to 12": {
+    "share_of_team_weeks": 0.0947,
+    "team_weeks": 8657,
+    "promised": 8.9889,
+    "real": -1.2616,
+    "real_ci_weeks": [
+     -3.5917,
+     1.3466
+    ],
+    "real_when_inactives_are_removed_too": 1.3401
+   },
+   "over 12": {
+    "share_of_team_weeks": 0.0335,
+    "team_weeks": 3059,
+    "promised": 16.1174,
+    "real": -1.4418,
+    "real_ci_weeks": [
+     -5.565,
+     4.5921
+    ],
+    "real_when_inactives_are_removed_too": 2.8525
+   }
+  }
+ },
+ "check_experts_own_flex_pages": {
+  "points_per_week": 0.1238,
+  "same_team_weeks_with_the_curve": -0.1812,
+  "team_weeks": 27960,
+  "by_week_sd": 1.4671
+ },
+ "by_team_strength_other_half": {
+  "weakest quarter": {
+   "manager_halves": 3516,
+   "fri_points": 1.0719,
+   "fri_wins": 0.1218,
+   "sun_points": 1.9814,
+   "sun_wins": 0.2313,
+   "hole_points": 0.8353,
+   "hole_wins": 0.0993,
+   "fri_wins_ci_weeks": [
+    0.0247,
+    0.2027
+   ]
+  },
+  "middle half": {
+   "manager_halves": 7032,
+   "fri_points": -0.122,
+   "fri_wins": -0.0201,
+   "sun_points": 0.834,
+   "sun_wins": 0.1094,
+   "hole_points": 0.4254,
+   "hole_wins": 0.0546,
+   "fri_wins_ci_weeks": [
+    -0.1279,
+    0.0737
+   ]
+  },
+  "strongest quarter": {
+   "manager_halves": 3516,
+   "fri_points": -0.5451,
+   "fri_wins": -0.0765,
+   "sun_points": 0.4733,
+   "sun_wins": 0.0554,
+   "hole_points": 0.2014,
+   "hole_wins": 0.0236,
+   "fri_wins_ci_weeks": [
+    -0.2114,
+    0.0418
+   ]
+  }
+ },
+ "by_distance_to_consensus_other_half": {
+  "closest quarter": {
+   "manager_halves": 3516,
+   "fri_points": -0.5353,
+   "fri_wins": -0.0762,
+   "sun_points": 0.2973,
+   "sun_wins": 0.0365,
+   "hole_points": 0.2433,
+   "hole_wins": 0.0317,
+   "fri_wins_ci_weeks": [
+    -0.1717,
+    0.0093
+   ]
+  },
+  "middle half": {
+   "manager_halves": 7032,
+   "fri_points": -0.1174,
+   "fri_wins": -0.0199,
+   "sun_points": 0.8389,
+   "sun_wins": 0.1049,
+   "hole_points": 0.3656,
+   "hole_wins": 0.0453,
+   "fri_wins_ci_weeks": [
+    -0.1248,
+    0.0722
+   ]
+  },
+  "farthest quarter": {
+   "manager_halves": 3516,
+   "fri_points": 1.0528,
+   "fri_wins": 0.1211,
+   "sun_points": 2.1476,
+   "sun_wins": 0.259,
+   "hole_points": 0.913,
+   "hole_wins": 0.1098,
+   "fri_wins_ci_weeks": [
+    0.0032,
+    0.2262
+   ]
+  },
+  "farthest tenth": {
+   "manager_halves": 1408,
+   "fri_points": 2.0288,
+   "fri_wins": 0.2203,
+   "sun_points": 3.1289,
+   "sun_wins": 0.3583,
+   "hole_points": 1.3296,
+   "hole_wins": 0.1562,
+   "fri_wins_ci_weeks": [
+    0.0876,
+    0.3434
+   ]
+  }
+ },
+ "by_known_holes_other_half": {
+  "most careful half": {
+   "manager_halves": 7032,
+   "fri_points": -0.4168,
+   "fri_wins": -0.0585,
+   "sun_points": 0.5442,
+   "sun_wins": 0.0667,
+   "hole_points": 0.2352,
+   "hole_wins": 0.0302,
+   "fri_wins_ci_weeks": [
+    -0.1781,
+    0.0442
+   ]
+  },
+  "most careless tenth": {
+   "manager_halves": 1408,
+   "fri_points": 2.5814,
+   "fri_wins": 0.2962,
+   "sun_points": 3.6061,
+   "sun_wins": 0.4267,
+   "hole_points": 1.8453,
+   "hole_wins": 0.2183,
+   "fri_wins_ci_weeks": [
+    0.1989,
+    0.3751
+   ]
+  }
+ },
+ "by_league_type_fri_points": {
+  "r16, 1QB": {
+   "points": -0.2783,
+   "ci": [
+    -1.3439,
+    0.6631
+   ],
+   "sun_points": 0.5139,
+   "leagues": 20
+  },
+  "std, 1QB": {
+   "points": -0.0593,
+   "ci": [
+    -0.9669,
+    0.8281
+   ],
+   "sun_points": 0.8865,
+   "leagues": 106
+  },
+  "std, superflex": {
+   "points": -0.1744,
+   "ci": [
+    -1.0742,
+    0.6869
+   ],
+   "sun_points": 0.8111,
+   "leagues": 119
+  },
+  "tep, superflex": {
+   "points": 0.1975,
+   "ci": [
+    -0.6989,
+    0.9831
+   ],
+   "sun_points": 1.1735,
+   "leagues": 341
+  }
+ },
+ "starters_who_did_not_play": {
+  "2019": {
+   "starts": 476262,
+   "share_of_starts": 0.0141,
+   "team_weeks_with_one": 0.1102,
+   "per_team_and_14_weeks": 1.9093,
+   "known_on_sunday_morning_per_14_weeks": 0.9721,
+   "reasons": {
+    "out or doubtful": 0.3484,
+    "inactive on the day": 0.3429,
+    "active, no snap or unknown": 0.148,
+    "bye": 0.1092,
+    "reserve or cut": 0.0516
+   },
+   "share_known_on_sunday_morning": 0.5091,
+   "managers_with_none_known": 0.6171,
+   "worst_tenth_makes_share": 0.577,
+   "cost_points_per_mistake_known": 7.3829,
+   "empty_slots_per_14_weeks": 0.0503
+  },
+  "2020": {
+   "starts": 898170,
+   "share_of_starts": 0.0129,
+   "team_weeks_with_one": 0.108,
+   "per_team_and_14_weeks": 1.7812,
+   "known_on_sunday_morning_per_14_weeks": 0.8832,
+   "reasons": {
+    "inactive on the day": 0.3817,
+    "out or doubtful": 0.2829,
+    "reserve or cut": 0.1488,
+    "active, no snap or unknown": 0.1224,
+    "bye": 0.0641
+   },
+   "share_known_on_sunday_morning": 0.4958,
+   "managers_with_none_known": 0.6426,
+   "worst_tenth_makes_share": 0.5766,
+   "cost_points_per_mistake_known": 7.401,
+   "empty_slots_per_14_weeks": 0.0368
+  }
+ },
+ "sunday_ranks_instead_of_thursday": {
+  "points_per_week": 0.8436,
+  "ci_weeks": [
+   0.6474,
+   1.053
+  ],
+  "nfl_weeks": 79,
+  "by_season": {
+   "2021": 0.7282,
+   "2022": 0.7693,
+   "2023": 0.5731,
+   "2024": 1.3429,
+   "2025": 0.8741
+  },
+  "seasons_positive": 5,
+  "roster_weeks": 88296,
+  "with_inactives_removed_too": {
+   "points_per_week": 1.6029,
+   "ci_weeks": [
+    1.379,
+    1.8373
+   ]
+  }
+ },
+ "team_scores_2019": {
+  "true_sd_of_team_level": 12.0351,
+  "weekly_sd_around_team_level": 26.5395,
+  "observed_sd_of_season_mean": 14.2117
+ },
+ "team_scores_2020": {
+  "true_sd_of_team_level": 13.8108,
+  "weekly_sd_around_team_level": 26.0989,
+  "observed_sd_of_season_mean": 15.3724
+ }
+}

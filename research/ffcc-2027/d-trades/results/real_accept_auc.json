@@ -1,0 +1,901 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "public dynasty leagues 2020 season (github.com/dynastyprocess/data-mfl_public, CC0): full PPR, 12 teams, one operator, paying members; expert consensus of the week of the trade",
+  "unit": "chance that the real trade scores higher than a fake of the same trade, with 95% interval (leagues resampled)",
+  "limits": "accepted trades only; says who trades with whom, never how likely a yes is"
+ },
+ "tests": {
+  "random": {
+   "all": {
+    "trades": 3359,
+    "leagues": 539,
+    "auc": {
+     "value balance alone": [
+      0.772,
+      0.763,
+      0.781
+     ],
+     "line-up need alone": [
+      0.551,
+      0.538,
+      0.563
+     ],
+     "timeline alone": [
+      0.595,
+      0.583,
+      0.608
+     ],
+     "both-sides-have-a-reason score alone": [
+      0.644,
+      0.635,
+      0.653
+     ],
+     "need + timeline": [
+      0.613,
+      0.602,
+      0.624
+     ],
+     "balance + need": [
+      0.781,
+      0.772,
+      0.791
+     ],
+     "balance + timeline": [
+      0.786,
+      0.777,
+      0.795
+     ],
+     "everything together": [
+      0.795,
+      0.786,
+      0.805
+     ]
+    },
+    "weights": {
+     "line-up need alone": [
+      0.207,
+      0.226,
+      -0.052
+     ],
+     "timeline alone": [
+      0.41,
+      0.167,
+      -0.254,
+      0.0
+     ],
+     "everything together": [
+      1.446,
+      -0.033,
+      0.189,
+      0.493,
+      0.084,
+      0.38,
+      0.028,
+      -0.115,
+      0.0,
+      0.162,
+      -0.108
+     ]
+    },
+    "facts": {
+     "real: both line-ups gain (0.5+)": 0.026,
+     "fake: both line-ups gain (0.5+)": 0.008,
+     "real: both sides at level 2 or 3": 0.036,
+     "fake: both sides at level 2 or 3": 0.004,
+     "real: worse line-up loss, median": -1.866,
+     "fake: worse line-up loss, median": -1.744
+    }
+   }
+  },
+  "swap": {
+   "all": {
+    "trades": 3150,
+    "leagues": 535,
+    "auc": {
+     "value balance alone": [
+      0.51,
+      0.5,
+      0.521
+     ],
+     "line-up need alone": [
+      0.594,
+      0.582,
+      0.609
+     ],
+     "timeline alone": [
+      0.603,
+      0.59,
+      0.615
+     ],
+     "both-sides-have-a-reason score alone": [
+      0.53,
+      0.522,
+      0.538
+     ],
+     "need + timeline": [
+      0.632,
+      0.618,
+      0.646
+     ],
+     "balance + need": [
+      0.594,
+      0.582,
+      0.607
+     ],
+     "balance + timeline": [
+      0.602,
+      0.588,
+      0.615
+     ],
+     "everything together": [
+      0.639,
+      0.626,
+      0.652
+     ]
+    },
+    "weights": {
+     "line-up need alone": [
+      0.103,
+      0.643,
+      0.091
+     ],
+     "timeline alone": [
+      0.274,
+      -1.022,
+      0.44,
+      0.0
+     ],
+     "everything together": [
+      0.139,
+      -0.164,
+      0.18,
+      0.698,
+      0.147,
+      0.278,
+      -0.97,
+      0.341,
+      0.0,
+      0.239,
+      -0.154
+     ]
+    },
+    "facts": {
+     "real: both line-ups gain (0.5+)": 0.024,
+     "fake: both line-ups gain (0.5+)": 0.016,
+     "real: both sides at level 2 or 3": 0.034,
+     "fake: both sides at level 2 or 3": 0.02,
+     "real: worse line-up loss, median": -1.855,
+     "fake: worse line-up loss, median": -1.563
+    }
+   },
+   "players only": {
+    "trades": 936,
+    "leagues": 395,
+    "auc": {
+     "value balance alone": [
+      0.527,
+      0.508,
+      0.55
+     ],
+     "line-up need alone": [
+      0.578,
+      0.553,
+      0.603
+     ],
+     "timeline alone": [
+      0.606,
+      0.585,
+      0.628
+     ],
+     "both-sides-have-a-reason score alone": [
+      0.538,
+      0.52,
+      0.555
+     ],
+     "need + timeline": [
+      0.64,
+      0.618,
+      0.667
+     ],
+     "balance + need": [
+      0.58,
+      0.556,
+      0.607
+     ],
+     "balance + timeline": [
+      0.608,
+      0.585,
+      0.63
+     ],
+     "everything together": [
+      0.657,
+      0.634,
+      0.68
+     ]
+    }
+   },
+   "Superflex": {
+    "trades": 2532,
+    "leagues": 433,
+    "auc": {
+     "value balance alone": [
+      0.512,
+      0.499,
+      0.525
+     ],
+     "line-up need alone": [
+      0.591,
+      0.578,
+      0.605
+     ],
+     "timeline alone": [
+      0.598,
+      0.583,
+      0.61
+     ],
+     "both-sides-have-a-reason score alone": [
+      0.534,
+      0.525,
+      0.543
+     ],
+     "need + timeline": [
+      0.628,
+      0.614,
+      0.642
+     ],
+     "balance + need": [
+      0.593,
+      0.578,
+      0.608
+     ],
+     "balance + timeline": [
+      0.6,
+      0.587,
+      0.615
+     ],
+     "everything together": [
+      0.634,
+      0.618,
+      0.648
+     ]
+    }
+   },
+   "1QB": {
+    "trades": 618,
+    "leagues": 102,
+    "auc": {
+     "value balance alone": [
+      0.491,
+      0.463,
+      0.517
+     ],
+     "line-up need alone": [
+      0.603,
+      0.576,
+      0.636
+     ],
+     "timeline alone": [
+      0.61,
+      0.581,
+      0.64
+     ],
+     "both-sides-have-a-reason score alone": [
+      0.503,
+      0.483,
+      0.522
+     ],
+     "need + timeline": [
+      0.645,
+      0.615,
+      0.677
+     ],
+     "balance + need": [
+      0.595,
+      0.563,
+      0.626
+     ],
+     "balance + timeline": [
+      0.604,
+      0.571,
+      0.637
+     ],
+     "everything together": [
+      0.643,
+      0.615,
+      0.671
+     ]
+    }
+   },
+   "worth 2,000 or more in total": {
+    "trades": 1918,
+    "leagues": 509,
+    "auc": {
+     "value balance alone": [
+      0.513,
+      0.498,
+      0.53
+     ],
+     "line-up need alone": [
+      0.624,
+      0.606,
+      0.642
+     ],
+     "timeline alone": [
+      0.613,
+      0.594,
+      0.63
+     ],
+     "both-sides-have-a-reason score alone": [
+      0.525,
+      0.513,
+      0.535
+     ],
+     "need + timeline": [
+      0.652,
+      0.634,
+      0.671
+     ],
+     "balance + need": [
+      0.625,
+      0.607,
+      0.64
+     ],
+     "balance + timeline": [
+      0.616,
+      0.601,
+      0.634
+     ],
+     "everything together": [
+      0.655,
+      0.639,
+      0.673
+     ]
+    }
+   }
+  },
+  "partner": {
+   "all": {
+    "trades": 3354,
+    "leagues": 539,
+    "auc": {
+     "value balance alone": [
+      0.516,
+      0.506,
+      0.527
+     ],
+     "line-up need alone": [
+      0.58,
+      0.569,
+      0.59
+     ],
+     "timeline alone": [
+      0.635,
+      0.624,
+      0.647
+     ],
+     "both-sides-have-a-reason score alone": [
+      0.537,
+      0.529,
+      0.545
+     ],
+     "need + timeline": [
+      0.664,
+      0.655,
+      0.676
+     ],
+     "balance + need": [
+      0.581,
+      0.569,
+      0.592
+     ],
+     "balance + timeline": [
+      0.635,
+      0.624,
+      0.647
+     ],
+     "everything together": [
+      0.666,
+      0.655,
+      0.678
+     ]
+    },
+    "weights": {
+     "line-up need alone": [
+      0.135,
+      0.64,
+      0.23
+     ],
+     "timeline alone": [
+      0.324,
+      -0.136,
+      -0.309,
+      0.159
+     ],
+     "everything together": [
+      0.106,
+      -0.231,
+      0.202,
+      0.733,
+      0.281,
+      0.338,
+      -0.088,
+      -0.382,
+      0.164,
+      0.144,
+      0.023
+     ]
+    },
+    "facts": {
+     "real: both line-ups gain (0.5+)": 0.026,
+     "fake: both line-ups gain (0.5+)": 0.015,
+     "real: both sides at level 2 or 3": 0.036,
+     "fake: both sides at level 2 or 3": 0.014,
+     "real: worse line-up loss, median": -1.858,
+     "fake: worse line-up loss, median": -1.783
+    }
+   },
+   "players only": {
+    "trades": 977,
+    "leagues": 404,
+    "auc": {
+     "value balance alone": [
+      0.527,
+      0.508,
+      0.544
+     ],
+     "line-up need alone": [
+      0.594,
+      0.571,
+      0.617
+     ],
+     "timeline alone": [
+      0.614,
+      0.593,
+      0.634
+     ],
+     "both-sides-have-a-reason score alone": [
+      0.515,
+      0.498,
+      0.53
+     ],
+     "need + timeline": [
+      0.661,
+      0.638,
+      0.682
+     ],
+     "balance + need": [
+      0.591,
+      0.57,
+      0.613
+     ],
+     "balance + timeline": [
+      0.613,
+      0.592,
+      0.633
+     ],
+     "everything together": [
+      0.666,
+      0.646,
+      0.687
+     ]
+    }
+   },
+   "Superflex": {
+    "trades": 2691,
+    "leagues": 436,
+    "auc": {
+     "value balance alone": [
+      0.52,
+      0.509,
+      0.53
+     ],
+     "line-up need alone": [
+      0.58,
+      0.565,
+      0.591
+     ],
+     "timeline alone": [
+      0.636,
+      0.625,
+      0.648
+     ],
+     "both-sides-have-a-reason score alone": [
+      0.537,
+      0.526,
+      0.547
+     ],
+     "need + timeline": [
+      0.663,
+      0.65,
+      0.676
+     ],
+     "balance + need": [
+      0.582,
+      0.568,
+      0.593
+     ],
+     "balance + timeline": [
+      0.636,
+      0.624,
+      0.65
+     ],
+     "everything together": [
+      0.666,
+      0.654,
+      0.681
+     ]
+    }
+   },
+   "1QB": {
+    "trades": 663,
+    "leagues": 103,
+    "auc": {
+     "value balance alone": [
+      0.503,
+      0.48,
+      0.523
+     ],
+     "line-up need alone": [
+      0.581,
+      0.556,
+      0.606
+     ],
+     "timeline alone": [
+      0.63,
+      0.606,
+      0.656
+     ],
+     "both-sides-have-a-reason score alone": [
+      0.536,
+      0.519,
+      0.553
+     ],
+     "need + timeline": [
+      0.654,
+      0.63,
+      0.681
+     ],
+     "balance + need": [
+      0.582,
+      0.55,
+      0.612
+     ],
+     "balance + timeline": [
+      0.63,
+      0.608,
+      0.654
+     ],
+     "everything together": [
+      0.653,
+      0.629,
+      0.677
+     ]
+    }
+   },
+   "worth 2,000 or more in total": {
+    "trades": 2072,
+    "leagues": 516,
+    "auc": {
+     "value balance alone": [
+      0.515,
+      0.502,
+      0.528
+     ],
+     "line-up need alone": [
+      0.611,
+      0.596,
+      0.629
+     ],
+     "timeline alone": [
+      0.636,
+      0.621,
+      0.651
+     ],
+     "both-sides-have-a-reason score alone": [
+      0.555,
+      0.544,
+      0.566
+     ],
+     "need + timeline": [
+      0.68,
+      0.667,
+      0.694
+     ],
+     "balance + need": [
+      0.608,
+      0.593,
+      0.622
+     ],
+     "balance + timeline": [
+      0.634,
+      0.621,
+      0.647
+     ],
+     "everything together": [
+      0.685,
+      0.67,
+      0.699
+     ]
+    }
+   }
+  }
+ },
+ "receivers": {
+  "line-up need alone": [
+   0.523,
+   0.512,
+   0.534
+  ],
+  "weights": {
+   "line-up need alone": [
+    0.078
+   ],
+   "timeline alone (record x age of the package)": [
+    0.213,
+    0.01
+   ],
+   "need + timeline": [
+    0.084,
+    0.215,
+    0.023
+   ]
+  },
+  "timeline alone (record x age of the package)": [
+   0.56,
+   0.55,
+   0.57
+  ],
+  "need + timeline": [
+   0.562,
+   0.552,
+   0.572
+  ],
+  "line-up gain, no model": [
+   0.523,
+   0.512,
+   0.533
+  ],
+  "package went to one of the three teams it helps most": [
+   0.337,
+   0.321,
+   0.355
+  ],
+  "by chance": 0.273,
+  "packages aged 27.5+: receiver has the better record": [
+   0.598,
+   0.577,
+   0.617,
+   997
+  ],
+  "packages under 24.5: receiver has the better record": [
+   0.423,
+   0.408,
+   0.438,
+   1713
+  ],
+  "packages": 4338
+ },
+ "singleNumbers": {
+  "swap": {
+   "line-up points go to the team with the better record": [
+    0.643,
+    0.631,
+    0.655
+   ],
+   "line-up points go to the team with the better title odds": [
+    0.611,
+    0.597,
+    0.627
+   ],
+   "older players go to the team with the better record": [
+    0.581,
+    0.569,
+    0.593
+   ],
+   "next-year value goes to the team with the worse record": [
+    0.586,
+    0.574,
+    0.598
+   ],
+   "both line-ups gain (the smaller gain)": [
+    0.441,
+    0.427,
+    0.455
+   ],
+   "sum of both line-up gains": [
+    0.524,
+    0.511,
+    0.538
+   ],
+   "price balance": [
+    0.514,
+    0.501,
+    0.526
+   ],
+   "lower of the two levels of the desk": [
+    0.518,
+    0.512,
+    0.525
+   ],
+   "reasons for minus reasons against, both sides": [
+    0.506,
+    0.496,
+    0.515
+   ]
+  },
+  "partner": {
+   "line-up points go to the team with the better record": [
+    0.648,
+    0.636,
+    0.659
+   ],
+   "line-up points go to the team with the better title odds": [
+    0.615,
+    0.603,
+    0.627
+   ],
+   "older players go to the team with the better record": [
+    0.583,
+    0.574,
+    0.593
+   ],
+   "next-year value goes to the team with the worse record": [
+    0.605,
+    0.593,
+    0.618
+   ],
+   "both line-ups gain (the smaller gain)": [
+    0.485,
+    0.473,
+    0.496
+   ],
+   "sum of both line-up gains": [
+    0.561,
+    0.549,
+    0.573
+   ],
+   "price balance": [
+    0.521,
+    0.511,
+    0.53
+   ],
+   "lower of the two levels of the desk": [
+    0.525,
+    0.52,
+    0.531
+   ],
+   "reasons for minus reasons against, both sides": [
+    0.555,
+    0.547,
+    0.565
+   ]
+  }
+ },
+ "modesByRecord": {
+  "what": "same test, contender or rebuilder decided by the record so far",
+  "auc": {
+   "swap": {
+    "lower of the two levels of the desk": [
+     0.516,
+     0.511,
+     0.522
+    ],
+    "reasons for minus reasons against, both sides": [
+     0.507,
+     0.497,
+     0.518
+    ]
+   },
+   "partner": {
+    "lower of the two levels of the desk": [
+     0.527,
+     0.52,
+     0.532
+    ],
+    "reasons for minus reasons against, both sides": [
+     0.559,
+     0.55,
+     0.569
+    ]
+   }
+  },
+  "bothSidesLevel2or3": {
+   "real": 0.034,
+   "swap": 0.022,
+   "partner": 0.014,
+   "random": 0.005
+  },
+  "bothSidesLevel1+": {
+   "real": 0.158,
+   "swap": 0.125,
+   "partner": 0.108,
+   "random": 0.036
+  }
+ },
+ "direction": {
+  "cuts": [
+   -0.2,
+   0.2,
+   1
+  ],
+  "what": "how often real trades fall into the band, divided by how often value-matched fakes do",
+  "swap": {
+   "real": [
+    0.156,
+    0.36,
+    0.294,
+    0.19
+   ],
+   "fake": [
+    0.242,
+    0.424,
+    0.219,
+    0.116
+   ],
+   "often": [
+    [
+     0.65,
+     0.6,
+     0.7
+    ],
+    [
+     0.85,
+     0.82,
+     0.88
+    ],
+    [
+     1.35,
+     1.27,
+     1.42
+    ],
+    [
+     1.64,
+     1.53,
+     1.74
+    ]
+   ]
+  },
+  "partner": {
+   "real": [
+    0.155,
+    0.357,
+    0.294,
+    0.194
+   ],
+   "fake": [
+    0.261,
+    0.422,
+    0.218,
+    0.099
+   ],
+   "often": [
+    [
+     0.59,
+     0.55,
+     0.63
+    ],
+    [
+     0.85,
+     0.81,
+     0.89
+    ],
+    [
+     1.35,
+     1.28,
+     1.42
+    ],
+    [
+     1.96,
+     1.84,
+     2.11
+    ]
+   ]
+  },
+  "betterRecordGainsMorePoints": [
+   0.679,
+   0.66,
+   0.696
+  ]
+ }
+}

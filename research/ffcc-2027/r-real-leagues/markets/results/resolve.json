@@ -1,0 +1,7 @@
+{
+ "_meta": {"label": "REAL", "what": "recovering the slot of a traded future pick from who drafted where"},
+ "leagueDrafts": 926,
+ "agreement": 0.9989,
+ "futurePicksResolved": 0.9068,
+ "spearmanSlotVsStanding": 0.8292
+}

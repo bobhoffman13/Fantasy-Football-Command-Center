@@ -1,0 +1,21 @@
+# EXAMPLE, installed nowhere. For .github/workflows/ of the PRIVATE repository. No extra secret: it uses the repository's own token.
+name: save history
+on:
+  schedule:
+    - cron: "23 11 * * *" # once a day, not on the full hour. It does not matter if GitHub starts it two hours late.
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: history # never two at the same time
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node history-job.mjs . "$SLEEPER_USER"
+        env: { SLEEPER_USER: "${{ vars.SLEEPER_USER }}" }
+      - run: |
+          git config user.name history && git config user.email history@localhost
+          git add history status.json && git commit -m "history"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 20; done; exit 1 # the PC may have written in the meantime

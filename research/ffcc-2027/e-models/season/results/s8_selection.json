@@ -1,0 +1,2217 @@
+{
+ "_meta": {
+  "evidence": "REAL, out of sample",
+  "interval": "t interval, one number per (league) year",
+  "reading": "survived 0.4 = of a promised gain of 10, 4 arrived"
+ },
+ "dynasty": {
+  "dsf 6m age and position table": {
+   "multiplier": {
+    "est": 1.5038,
+    "ci95": [
+     -0.8083,
+     3.8158
+    ],
+    "p": 0.1554,
+    "seasons": 6,
+    "positive": 6,
+    "pooled": 0.6588
+   },
+   "buy": {
+    "3": {
+     "promised": 0.111,
+     "realised": {
+      "est": 0.0615,
+      "ci95": [
+       0.0039,
+       0.119
+      ],
+      "p": 0.0406,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.5538
+    },
+    "5": {
+     "promised": 0.1099,
+     "realised": {
+      "est": 0.0565,
+      "ci95": [
+       -0.0301,
+       0.1432
+      ],
+      "p": 0.1543,
+      "seasons": 6,
+      "positive": 4
+     },
+     "survived": 0.5144
+    },
+    "10": {
+     "promised": 0.108,
+     "realised": {
+      "est": 0.0159,
+      "ci95": [
+       -0.0715,
+       0.1033
+      ],
+      "p": 0.6597,
+      "seasons": 6,
+      "positive": 2
+     },
+     "survived": 0.1471
+    },
+    "15": {
+     "promised": 0.1065,
+     "realised": {
+      "est": 0.0598,
+      "ci95": [
+       -0.0008,
+       0.1205
+      ],
+      "p": 0.0522,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.5619
+    },
+    "30": {
+     "promised": 0.1,
+     "realised": {
+      "est": 0.0633,
+      "ci95": [
+       -0.0076,
+       0.1342
+      ],
+      "p": 0.0703,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.6329
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.2041,
+     "realised": {
+      "est": 0.048,
+      "ci95": [
+       -0.0459,
+       0.1419
+      ],
+      "p": 0.2457,
+      "seasons": 6,
+      "positive": 4
+     },
+     "survived": 0.2353
+    },
+    "5": {
+     "promised": 0.2041,
+     "realised": {
+      "est": 0.0818,
+      "ci95": [
+       -0.0092,
+       0.1729
+      ],
+      "p": 0.0689,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.4009
+    },
+    "10": {
+     "promised": 0.2003,
+     "realised": {
+      "est": 0.0783,
+      "ci95": [
+       -0.0311,
+       0.1877
+      ],
+      "p": 0.1252,
+      "seasons": 6,
+      "positive": 4
+     },
+     "survived": 0.3909
+    },
+    "15": {
+     "promised": 0.192,
+     "realised": {
+      "est": 0.1436,
+      "ci95": [
+       0.055,
+       0.2322
+      ],
+      "p": 0.0088,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 0.748
+    },
+    "30": {
+     "promised": 0.1347,
+     "realised": {
+      "est": 0.0911,
+      "ci95": [
+       0.0196,
+       0.1626
+      ],
+      "p": 0.0221,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.6763
+    }
+   }
+  },
+  "dsf 6m linear: everything": {
+   "multiplier": {
+    "est": 2.1131,
+    "ci95": [
+     -1.002,
+     5.2281
+    ],
+    "p": 0.1417,
+    "seasons": 6,
+    "positive": 6,
+    "pooled": 0.9275
+   },
+   "buy": {
+    "3": {
+     "promised": 0.2636,
+     "realised": {
+      "est": 0.2791,
+      "ci95": [
+       0.0879,
+       0.4703
+      ],
+      "p": 0.0133,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 1.0587
+    },
+    "5": {
+     "promised": 0.2452,
+     "realised": {
+      "est": 0.2883,
+      "ci95": [
+       0.1472,
+       0.4294
+      ],
+      "p": 0.0033,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 1.1757
+    },
+    "10": {
+     "promised": 0.2168,
+     "realised": {
+      "est": 0.278,
+      "ci95": [
+       0.1938,
+       0.3622
+      ],
+      "p": 0.0004,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 1.2824
+    },
+    "15": {
+     "promised": 0.1957,
+     "realised": {
+      "est": 0.2413,
+      "ci95": [
+       0.1662,
+       0.3164
+      ],
+      "p": 0.0004,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 1.2328
+    },
+    "30": {
+     "promised": 0.1479,
+     "realised": {
+      "est": 0.1524,
+      "ci95": [
+       0.1244,
+       0.1803
+      ],
+      "p": 0.0,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 1.03
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.2634,
+     "realised": {
+      "est": 0.2119,
+      "ci95": [
+       -0.0313,
+       0.455
+      ],
+      "p": 0.0752,
+      "seasons": 6,
+      "positive": 4
+     },
+     "survived": 0.8044
+    },
+    "5": {
+     "promised": 0.2469,
+     "realised": {
+      "est": 0.2329,
+      "ci95": [
+       0.0327,
+       0.4332
+      ],
+      "p": 0.0304,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 0.9433
+    },
+    "10": {
+     "promised": 0.2142,
+     "realised": {
+      "est": 0.2321,
+      "ci95": [
+       0.1262,
+       0.338
+      ],
+      "p": 0.0024,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 1.0834
+    },
+    "15": {
+     "promised": 0.1894,
+     "realised": {
+      "est": 0.2106,
+      "ci95": [
+       0.1137,
+       0.3075
+      ],
+      "p": 0.0025,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 1.1117
+    },
+    "30": {
+     "promised": 0.1426,
+     "realised": {
+      "est": 0.1435,
+      "ci95": [
+       0.0838,
+       0.2032
+      ],
+      "p": 0.0016,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 1.0061
+    }
+   }
+  },
+  "dsf 6m gradient boosting: everything": {
+   "multiplier": {
+    "est": 0.8792,
+    "ci95": [
+     0.6582,
+     1.1002
+    ],
+    "p": 0.0002,
+    "seasons": 6,
+    "positive": 6,
+    "pooled": 0.9106
+   },
+   "buy": {
+    "3": {
+     "promised": 0.2508,
+     "realised": {
+      "est": 0.2103,
+      "ci95": [
+       0.0002,
+       0.4204
+      ],
+      "p": 0.0498,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.8384
+    },
+    "5": {
+     "promised": 0.2447,
+     "realised": {
+      "est": 0.2312,
+      "ci95": [
+       0.0551,
+       0.4074
+      ],
+      "p": 0.0198,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.945
+    },
+    "10": {
+     "promised": 0.2306,
+     "realised": {
+      "est": 0.2442,
+      "ci95": [
+       0.1165,
+       0.3719
+      ],
+      "p": 0.0044,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 1.059
+    },
+    "15": {
+     "promised": 0.2154,
+     "realised": {
+      "est": 0.2236,
+      "ci95": [
+       0.1237,
+       0.3235
+      ],
+      "p": 0.0022,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 1.0382
+    },
+    "30": {
+     "promised": 0.1713,
+     "realised": {
+      "est": 0.1439,
+      "ci95": [
+       0.0765,
+       0.2112
+      ],
+      "p": 0.0027,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 0.8398
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.2299,
+     "realised": {
+      "est": 0.1798,
+      "ci95": [
+       0.0165,
+       0.3431
+      ],
+      "p": 0.0366,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 0.7822
+    },
+    "5": {
+     "promised": 0.2184,
+     "realised": {
+      "est": 0.196,
+      "ci95": [
+       0.0848,
+       0.3073
+      ],
+      "p": 0.0062,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 0.8976
+    },
+    "10": {
+     "promised": 0.1977,
+     "realised": {
+      "est": 0.1778,
+      "ci95": [
+       0.0911,
+       0.2645
+      ],
+      "p": 0.0033,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 0.8994
+    },
+    "15": {
+     "promised": 0.1823,
+     "realised": {
+      "est": 0.1852,
+      "ci95": [
+       0.1057,
+       0.2648
+      ],
+      "p": 0.0019,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 1.0162
+    },
+    "30": {
+     "promised": 0.15,
+     "realised": {
+      "est": 0.1417,
+      "ci95": [
+       0.0877,
+       0.1956
+      ],
+      "p": 0.0011,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 0.9446
+    }
+   }
+  },
+  "dsf 12m age and position table": {
+   "multiplier": {
+    "est": 1.7266,
+    "ci95": [
+     -1.4191,
+     4.8724
+    ],
+    "p": 0.2022,
+    "seasons": 5,
+    "positive": 5,
+    "pooled": 0.5583
+   },
+   "buy": {
+    "3": {
+     "promised": 0.1806,
+     "realised": {
+      "est": 0.1088,
+      "ci95": [
+       -0.134,
+       0.3517
+      ],
+      "p": 0.2814,
+      "seasons": 5,
+      "positive": 3
+     },
+     "survived": 0.6026
+    },
+    "5": {
+     "promised": 0.1803,
+     "realised": {
+      "est": 0.1074,
+      "ci95": [
+       -0.1816,
+       0.3965
+      ],
+      "p": 0.3603,
+      "seasons": 5,
+      "positive": 3
+     },
+     "survived": 0.5959
+    },
+    "10": {
+     "promised": 0.1797,
+     "realised": {
+      "est": 0.116,
+      "ci95": [
+       -0.1102,
+       0.3422
+      ],
+      "p": 0.2277,
+      "seasons": 5,
+      "positive": 4
+     },
+     "survived": 0.6455
+    },
+    "15": {
+     "promised": 0.1774,
+     "realised": {
+      "est": 0.1294,
+      "ci95": [
+       -0.0719,
+       0.3307
+      ],
+      "p": 0.1489,
+      "seasons": 5,
+      "positive": 4
+     },
+     "survived": 0.7293
+    },
+    "30": {
+     "promised": 0.1564,
+     "realised": {
+      "est": 0.1764,
+      "ci95": [
+       0.0914,
+       0.2614
+      ],
+      "p": 0.0045,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.128
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.3271,
+     "realised": {
+      "est": 0.1974,
+      "ci95": [
+       -0.0561,
+       0.4509
+      ],
+      "p": 0.0967,
+      "seasons": 5,
+      "positive": 4
+     },
+     "survived": 0.6035
+    },
+    "5": {
+     "promised": 0.3271,
+     "realised": {
+      "est": 0.2029,
+      "ci95": [
+       0.0493,
+       0.3565
+      ],
+      "p": 0.0214,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.6204
+    },
+    "10": {
+     "promised": 0.3238,
+     "realised": {
+      "est": 0.2185,
+      "ci95": [
+       0.0139,
+       0.4231
+      ],
+      "p": 0.0414,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.6747
+    },
+    "15": {
+     "promised": 0.3136,
+     "realised": {
+      "est": 0.2965,
+      "ci95": [
+       0.164,
+       0.4289
+      ],
+      "p": 0.0034,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.9454
+    },
+    "30": {
+     "promised": 0.225,
+     "realised": {
+      "est": 0.1852,
+      "ci95": [
+       0.0752,
+       0.2952
+      ],
+      "p": 0.0095,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.8231
+    }
+   }
+  },
+  "dsf 12m linear: everything": {
+   "multiplier": {
+    "est": 2.2797,
+    "ci95": [
+     -1.9714,
+     6.5308
+    ],
+    "p": 0.2107,
+    "seasons": 5,
+    "positive": 5,
+    "pooled": 0.7775
+   },
+   "buy": {
+    "3": {
+     "promised": 0.3428,
+     "realised": {
+      "est": 0.3672,
+      "ci95": [
+       -0.026,
+       0.7603
+      ],
+      "p": 0.0605,
+      "seasons": 5,
+      "positive": 4
+     },
+     "survived": 1.071
+    },
+    "5": {
+     "promised": 0.3218,
+     "realised": {
+      "est": 0.371,
+      "ci95": [
+       0.055,
+       0.6871
+      ],
+      "p": 0.0311,
+      "seasons": 5,
+      "positive": 4
+     },
+     "survived": 1.1532
+    },
+    "10": {
+     "promised": 0.2855,
+     "realised": {
+      "est": 0.3576,
+      "ci95": [
+       0.1213,
+       0.5939
+      ],
+      "p": 0.0137,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.2524
+    },
+    "15": {
+     "promised": 0.2575,
+     "realised": {
+      "est": 0.2982,
+      "ci95": [
+       0.1211,
+       0.4753
+      ],
+      "p": 0.0095,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.1581
+    },
+    "30": {
+     "promised": 0.1983,
+     "realised": {
+      "est": 0.2052,
+      "ci95": [
+       0.108,
+       0.3024
+      ],
+      "p": 0.0042,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0348
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.3949,
+     "realised": {
+      "est": 0.4046,
+      "ci95": [
+       -0.0674,
+       0.8765
+      ],
+      "p": 0.076,
+      "seasons": 5,
+      "positive": 4
+     },
+     "survived": 1.0244
+    },
+    "5": {
+     "promised": 0.372,
+     "realised": {
+      "est": 0.4874,
+      "ci95": [
+       0.1245,
+       0.8503
+      ],
+      "p": 0.0203,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.3103
+    },
+    "10": {
+     "promised": 0.327,
+     "realised": {
+      "est": 0.4329,
+      "ci95": [
+       0.1925,
+       0.6734
+      ],
+      "p": 0.0075,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.324
+    },
+    "15": {
+     "promised": 0.2915,
+     "realised": {
+      "est": 0.3662,
+      "ci95": [
+       0.1661,
+       0.5663
+      ],
+      "p": 0.0071,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.2562
+    },
+    "30": {
+     "promised": 0.2145,
+     "realised": {
+      "est": 0.2648,
+      "ci95": [
+       0.1518,
+       0.3779
+      ],
+      "p": 0.0029,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.2348
+    }
+   }
+  },
+  "dsf 12m gradient boosting: everything": {
+   "multiplier": {
+    "est": 0.7604,
+    "ci95": [
+     0.4974,
+     1.0234
+    ],
+    "p": 0.0013,
+    "seasons": 5,
+    "positive": 5,
+    "pooled": 0.7592
+   },
+   "buy": {
+    "3": {
+     "promised": 0.3991,
+     "realised": {
+      "est": 0.2773,
+      "ci95": [
+       0.2522,
+       0.3024
+      ],
+      "p": 0.0,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.6948
+    },
+    "5": {
+     "promised": 0.3869,
+     "realised": {
+      "est": 0.3949,
+      "ci95": [
+       0.343,
+       0.4468
+      ],
+      "p": 0.0,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0206
+    },
+    "10": {
+     "promised": 0.3617,
+     "realised": {
+      "est": 0.3879,
+      "ci95": [
+       0.3156,
+       0.4602
+      ],
+      "p": 0.0001,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0725
+    },
+    "15": {
+     "promised": 0.3397,
+     "realised": {
+      "est": 0.3717,
+      "ci95": [
+       0.2947,
+       0.4487
+      ],
+      "p": 0.0002,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0943
+    },
+    "30": {
+     "promised": 0.2836,
+     "realised": {
+      "est": 0.2411,
+      "ci95": [
+       0.1619,
+       0.3203
+      ],
+      "p": 0.0011,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.8503
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.416,
+     "realised": {
+      "est": 0.5133,
+      "ci95": [
+       0.1392,
+       0.8875
+      ],
+      "p": 0.019,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.234
+    },
+    "5": {
+     "promised": 0.3977,
+     "realised": {
+      "est": 0.4893,
+      "ci95": [
+       0.2046,
+       0.774
+      ],
+      "p": 0.0088,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.2305
+    },
+    "10": {
+     "promised": 0.3623,
+     "realised": {
+      "est": 0.3637,
+      "ci95": [
+       0.1611,
+       0.5664
+      ],
+      "p": 0.0076,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0037
+    },
+    "15": {
+     "promised": 0.3359,
+     "realised": {
+      "est": 0.3135,
+      "ci95": [
+       0.1408,
+       0.4861
+      ],
+      "p": 0.0073,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.9332
+    },
+    "30": {
+     "promised": 0.278,
+     "realised": {
+      "est": 0.2,
+      "ci95": [
+       0.0853,
+       0.3146
+      ],
+      "p": 0.0084,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.7193
+    }
+   }
+  },
+  "oneqb 6m age and position table": {
+   "multiplier": {
+    "est": 0.9028,
+    "ci95": [
+     0.2599,
+     1.5458
+    ],
+    "p": 0.0139,
+    "seasons": 7,
+    "positive": 7,
+    "pooled": 0.8109
+   },
+   "buy": {
+    "3": {
+     "promised": 0.1331,
+     "realised": {
+      "est": 0.0991,
+      "ci95": [
+       0.0196,
+       0.1786
+      ],
+      "p": 0.0225,
+      "seasons": 7,
+      "positive": 5
+     },
+     "survived": 0.7446
+    },
+    "5": {
+     "promised": 0.1324,
+     "realised": {
+      "est": 0.1039,
+      "ci95": [
+       0.0106,
+       0.1972
+      ],
+      "p": 0.0344,
+      "seasons": 7,
+      "positive": 5
+     },
+     "survived": 0.7849
+    },
+    "10": {
+     "promised": 0.1281,
+     "realised": {
+      "est": 0.1059,
+      "ci95": [
+       0.0296,
+       0.1822
+      ],
+      "p": 0.0145,
+      "seasons": 7,
+      "positive": 6
+     },
+     "survived": 0.8271
+    },
+    "15": {
+     "promised": 0.1207,
+     "realised": {
+      "est": 0.105,
+      "ci95": [
+       0.0061,
+       0.2038
+      ],
+      "p": 0.0408,
+      "seasons": 7,
+      "positive": 5
+     },
+     "survived": 0.8695
+    },
+    "30": {
+     "promised": 0.1015,
+     "realised": {
+      "est": 0.0686,
+      "ci95": [
+       -0.0212,
+       0.1584
+      ],
+      "p": 0.1107,
+      "seasons": 7,
+      "positive": 5
+     },
+     "survived": 0.6762
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.202,
+     "realised": {
+      "est": -0.0031,
+      "ci95": [
+       -0.1043,
+       0.098
+      ],
+      "p": 0.9419,
+      "seasons": 7,
+      "positive": 4
+     },
+     "survived": -0.0155
+    },
+    "5": {
+     "promised": 0.202,
+     "realised": {
+      "est": 0.0907,
+      "ci95": [
+       0.0099,
+       0.1715
+      ],
+      "p": 0.0334,
+      "seasons": 7,
+      "positive": 6
+     },
+     "survived": 0.4492
+    },
+    "10": {
+     "promised": 0.2003,
+     "realised": {
+      "est": 0.1161,
+      "ci95": [
+       -0.0016,
+       0.2339
+      ],
+      "p": 0.0524,
+      "seasons": 7,
+      "positive": 6
+     },
+     "survived": 0.58
+    },
+    "15": {
+     "promised": 0.1954,
+     "realised": {
+      "est": 0.1565,
+      "ci95": [
+       0.079,
+       0.234
+      ],
+      "p": 0.0026,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.8009
+    },
+    "30": {
+     "promised": 0.1463,
+     "realised": {
+      "est": 0.1171,
+      "ci95": [
+       0.0416,
+       0.1926
+      ],
+      "p": 0.009,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.8
+    }
+   }
+  },
+  "oneqb 6m linear: everything": {
+   "multiplier": {
+    "est": 1.7257,
+    "ci95": [
+     0.0865,
+     3.365
+    ],
+    "p": 0.042,
+    "seasons": 7,
+    "positive": 7,
+    "pooled": 0.95
+   },
+   "buy": {
+    "3": {
+     "promised": 0.2706,
+     "realised": {
+      "est": 0.2236,
+      "ci95": [
+       0.056,
+       0.3912
+      ],
+      "p": 0.0172,
+      "seasons": 7,
+      "positive": 6
+     },
+     "survived": 0.8263
+    },
+    "5": {
+     "promised": 0.2492,
+     "realised": {
+      "est": 0.2606,
+      "ci95": [
+       0.1573,
+       0.364
+      ],
+      "p": 0.0008,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 1.0457
+    },
+    "10": {
+     "promised": 0.2166,
+     "realised": {
+      "est": 0.2557,
+      "ci95": [
+       0.1828,
+       0.3286
+      ],
+      "p": 0.0001,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 1.1805
+    },
+    "15": {
+     "promised": 0.1941,
+     "realised": {
+      "est": 0.2232,
+      "ci95": [
+       0.1559,
+       0.2906
+      ],
+      "p": 0.0002,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 1.1499
+    },
+    "30": {
+     "promised": 0.1479,
+     "realised": {
+      "est": 0.1655,
+      "ci95": [
+       0.118,
+       0.2129
+      ],
+      "p": 0.0001,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 1.1189
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.2719,
+     "realised": {
+      "est": 0.3138,
+      "ci95": [
+       0.0294,
+       0.5981
+      ],
+      "p": 0.0356,
+      "seasons": 7,
+      "positive": 6
+     },
+     "survived": 1.154
+    },
+    "5": {
+     "promised": 0.254,
+     "realised": {
+      "est": 0.287,
+      "ci95": [
+       0.0948,
+       0.4792
+      ],
+      "p": 0.0107,
+      "seasons": 7,
+      "positive": 6
+     },
+     "survived": 1.13
+    },
+    "10": {
+     "promised": 0.2215,
+     "realised": {
+      "est": 0.2889,
+      "ci95": [
+       0.2037,
+       0.374
+      ],
+      "p": 0.0002,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 1.3041
+    },
+    "15": {
+     "promised": 0.1977,
+     "realised": {
+      "est": 0.2438,
+      "ci95": [
+       0.1687,
+       0.319
+      ],
+      "p": 0.0002,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 1.2336
+    },
+    "30": {
+     "promised": 0.1502,
+     "realised": {
+      "est": 0.1742,
+      "ci95": [
+       0.1341,
+       0.2143
+      ],
+      "p": 0.0,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 1.16
+    }
+   }
+  },
+  "oneqb 6m gradient boosting: everything": {
+   "multiplier": {
+    "est": 0.7758,
+    "ci95": [
+     0.5199,
+     1.0317
+    ],
+    "p": 0.0003,
+    "seasons": 7,
+    "positive": 7,
+    "pooled": 0.7448
+   },
+   "buy": {
+    "3": {
+     "promised": 0.3472,
+     "realised": {
+      "est": 0.3084,
+      "ci95": [
+       0.1797,
+       0.437
+      ],
+      "p": 0.0011,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.8881
+    },
+    "5": {
+     "promised": 0.3319,
+     "realised": {
+      "est": 0.2911,
+      "ci95": [
+       0.1455,
+       0.4367
+      ],
+      "p": 0.0027,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.877
+    },
+    "10": {
+     "promised": 0.3032,
+     "realised": {
+      "est": 0.2625,
+      "ci95": [
+       0.163,
+       0.3619
+      ],
+      "p": 0.0007,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.8656
+    },
+    "15": {
+     "promised": 0.2787,
+     "realised": {
+      "est": 0.2307,
+      "ci95": [
+       0.13,
+       0.3313
+      ],
+      "p": 0.0014,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.8275
+    },
+    "30": {
+     "promised": 0.2222,
+     "realised": {
+      "est": 0.1706,
+      "ci95": [
+       0.1083,
+       0.2329
+      ],
+      "p": 0.0005,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.7677
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.3573,
+     "realised": {
+      "est": 0.2673,
+      "ci95": [
+       0.074,
+       0.4606
+      ],
+      "p": 0.0148,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.7481
+    },
+    "5": {
+     "promised": 0.3365,
+     "realised": {
+      "est": 0.2859,
+      "ci95": [
+       0.1688,
+       0.4031
+      ],
+      "p": 0.001,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.8497
+    },
+    "10": {
+     "promised": 0.3006,
+     "realised": {
+      "est": 0.2489,
+      "ci95": [
+       0.174,
+       0.3239
+      ],
+      "p": 0.0002,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.828
+    },
+    "15": {
+     "promised": 0.2733,
+     "realised": {
+      "est": 0.2183,
+      "ci95": [
+       0.1425,
+       0.2941
+      ],
+      "p": 0.0004,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.7987
+    },
+    "30": {
+     "promised": 0.2173,
+     "realised": {
+      "est": 0.1601,
+      "ci95": [
+       0.117,
+       0.2033
+      ],
+      "p": 0.0001,
+      "seasons": 7,
+      "positive": 7
+     },
+     "survived": 0.7368
+    }
+   }
+  },
+  "oneqb 12m age and position table": {
+   "multiplier": {
+    "est": 1.9462,
+    "ci95": [
+     -1.3962,
+     5.2885
+    ],
+    "p": 0.1813,
+    "seasons": 5,
+    "positive": 5,
+    "pooled": 0.7232
+   },
+   "buy": {
+    "3": {
+     "promised": 0.2393,
+     "realised": {
+      "est": 0.1702,
+      "ci95": [
+       -0.0271,
+       0.3675
+      ],
+      "p": 0.0748,
+      "seasons": 5,
+      "positive": 4
+     },
+     "survived": 0.7111
+    },
+    "5": {
+     "promised": 0.2388,
+     "realised": {
+      "est": 0.2562,
+      "ci95": [
+       0.0761,
+       0.4362
+      ],
+      "p": 0.0168,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0728
+    },
+    "10": {
+     "promised": 0.2351,
+     "realised": {
+      "est": 0.3483,
+      "ci95": [
+       0.2386,
+       0.458
+      ],
+      "p": 0.0009,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.4813
+    },
+    "15": {
+     "promised": 0.2198,
+     "realised": {
+      "est": 0.326,
+      "ci95": [
+       0.1851,
+       0.4669
+      ],
+      "p": 0.003,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.4829
+    },
+    "30": {
+     "promised": 0.1748,
+     "realised": {
+      "est": 0.2725,
+      "ci95": [
+       0.1834,
+       0.3616
+      ],
+      "p": 0.0011,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.5588
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.3827,
+     "realised": {
+      "est": 0.163,
+      "ci95": [
+       -0.0666,
+       0.3927
+      ],
+      "p": 0.12,
+      "seasons": 5,
+      "positive": 4
+     },
+     "survived": 0.426
+    },
+    "5": {
+     "promised": 0.3827,
+     "realised": {
+      "est": 0.2103,
+      "ci95": [
+       0.0983,
+       0.3223
+      ],
+      "p": 0.0065,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.5495
+    },
+    "10": {
+     "promised": 0.3805,
+     "realised": {
+      "est": 0.2615,
+      "ci95": [
+       0.0335,
+       0.4896
+      ],
+      "p": 0.0334,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.6873
+    },
+    "15": {
+     "promised": 0.3743,
+     "realised": {
+      "est": 0.343,
+      "ci95": [
+       0.2094,
+       0.4765
+      ],
+      "p": 0.002,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.9163
+    },
+    "30": {
+     "promised": 0.2863,
+     "realised": {
+      "est": 0.2642,
+      "ci95": [
+       0.1199,
+       0.4085
+      ],
+      "p": 0.0071,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.9229
+    }
+   }
+  },
+  "oneqb 12m linear: everything": {
+   "multiplier": {
+    "est": 2.3421,
+    "ci95": [
+     -1.8816,
+     6.5658
+    ],
+    "p": 0.1985,
+    "seasons": 5,
+    "positive": 5,
+    "pooled": 0.8157
+   },
+   "buy": {
+    "3": {
+     "promised": 0.4094,
+     "realised": {
+      "est": 0.4138,
+      "ci95": [
+       0.1766,
+       0.651
+      ],
+      "p": 0.0084,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0106
+    },
+    "5": {
+     "promised": 0.3797,
+     "realised": {
+      "est": 0.4095,
+      "ci95": [
+       0.1668,
+       0.6523
+      ],
+      "p": 0.0094,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0786
+    },
+    "10": {
+     "promised": 0.3295,
+     "realised": {
+      "est": 0.345,
+      "ci95": [
+       0.2251,
+       0.4649
+      ],
+      "p": 0.0013,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0471
+    },
+    "15": {
+     "promised": 0.2953,
+     "realised": {
+      "est": 0.337,
+      "ci95": [
+       0.2346,
+       0.4393
+      ],
+      "p": 0.0008,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.1412
+    },
+    "30": {
+     "promised": 0.2279,
+     "realised": {
+      "est": 0.2385,
+      "ci95": [
+       0.1406,
+       0.3363
+      ],
+      "p": 0.0025,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0463
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.4713,
+     "realised": {
+      "est": 0.5055,
+      "ci95": [
+       0.0153,
+       0.9957
+      ],
+      "p": 0.0458,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0725
+    },
+    "5": {
+     "promised": 0.4467,
+     "realised": {
+      "est": 0.5426,
+      "ci95": [
+       0.1685,
+       0.9168
+      ],
+      "p": 0.0158,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.2146
+    },
+    "10": {
+     "promised": 0.3961,
+     "realised": {
+      "est": 0.5042,
+      "ci95": [
+       0.3225,
+       0.686
+      ],
+      "p": 0.0015,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.273
+    },
+    "15": {
+     "promised": 0.3568,
+     "realised": {
+      "est": 0.4348,
+      "ci95": [
+       0.2592,
+       0.6104
+      ],
+      "p": 0.0023,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.2188
+    },
+    "30": {
+     "promised": 0.2656,
+     "realised": {
+      "est": 0.3484,
+      "ci95": [
+       0.2625,
+       0.4343
+      ],
+      "p": 0.0004,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.3118
+    }
+   }
+  },
+  "oneqb 12m gradient boosting: everything": {
+   "multiplier": {
+    "est": 0.8903,
+    "ci95": [
+     0.5117,
+     1.2689
+    ],
+    "p": 0.0028,
+    "seasons": 5,
+    "positive": 5,
+    "pooled": 0.83
+   },
+   "buy": {
+    "3": {
+     "promised": 0.444,
+     "realised": {
+      "est": 0.3369,
+      "ci95": [
+       0.077,
+       0.5968
+      ],
+      "p": 0.0228,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.7588
+    },
+    "5": {
+     "promised": 0.429,
+     "realised": {
+      "est": 0.3868,
+      "ci95": [
+       0.1249,
+       0.6486
+      ],
+      "p": 0.0148,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.9016
+    },
+    "10": {
+     "promised": 0.3989,
+     "realised": {
+      "est": 0.3897,
+      "ci95": [
+       0.2349,
+       0.5444
+      ],
+      "p": 0.0022,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.9768
+    },
+    "15": {
+     "promised": 0.3734,
+     "realised": {
+      "est": 0.3634,
+      "ci95": [
+       0.21,
+       0.5167
+      ],
+      "p": 0.0028,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.9731
+    },
+    "30": {
+     "promised": 0.3099,
+     "realised": {
+      "est": 0.255,
+      "ci95": [
+       0.1113,
+       0.3987
+      ],
+      "p": 0.0079,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.8229
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 0.4837,
+     "realised": {
+      "est": 0.5474,
+      "ci95": [
+       0.0818,
+       1.0131
+      ],
+      "p": 0.031,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.1318
+    },
+    "5": {
+     "promised": 0.4614,
+     "realised": {
+      "est": 0.5177,
+      "ci95": [
+       0.145,
+       0.8905
+      ],
+      "p": 0.0182,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.1222
+    },
+    "10": {
+     "promised": 0.4214,
+     "realised": {
+      "est": 0.4332,
+      "ci95": [
+       0.0969,
+       0.7696
+      ],
+      "p": 0.0232,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.028
+    },
+    "15": {
+     "promised": 0.3898,
+     "realised": {
+      "est": 0.3919,
+      "ci95": [
+       0.1466,
+       0.6372
+      ],
+      "p": 0.0114,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 1.0053
+    },
+    "30": {
+     "promised": 0.3188,
+     "realised": {
+      "est": 0.3104,
+      "ci95": [
+       0.1755,
+       0.4453
+      ],
+      "p": 0.0031,
+      "seasons": 5,
+      "positive": 5
+     },
+     "survived": 0.9736
+    }
+   }
+  }
+ },
+ "redraft": {
+  "own": {
+   "multiplier": {
+    "est": 0.1542,
+    "ci95": [
+     0.0875,
+     0.2208
+    ],
+    "p": 0.0019,
+    "seasons": 6,
+    "positive": 6,
+    "pooled": 0.1511
+   },
+   "buy": {
+    "3": {
+     "promised": 3.92,
+     "realised": {
+      "est": 1.3033,
+      "ci95": [
+       0.1469,
+       2.4598
+      ],
+      "p": 0.0339,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.3325
+    },
+    "5": {
+     "promised": 3.6092,
+     "realised": {
+      "est": 0.6376,
+      "ci95": [
+       0.0809,
+       1.1943
+      ],
+      "p": 0.0321,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.1767
+    },
+    "10": {
+     "promised": 3.0911,
+     "realised": {
+      "est": -0.0425,
+      "ci95": [
+       -0.85,
+       0.7649
+      ],
+      "p": 0.8976,
+      "seasons": 6,
+      "positive": 4
+     },
+     "survived": -0.0138
+    },
+    "15": {
+     "promised": 2.7626,
+     "realised": {
+      "est": 0.3223,
+      "ci95": [
+       -0.3338,
+       0.9783
+      ],
+      "p": 0.2624,
+      "seasons": 6,
+      "positive": 4
+     },
+     "survived": 0.1167
+    },
+    "30": {
+     "promised": 2.2129,
+     "realised": {
+      "est": 0.4337,
+      "ci95": [
+       0.1693,
+       0.6982
+      ],
+      "p": 0.0084,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 0.196
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 4.8057,
+     "realised": {
+      "est": -0.2765,
+      "ci95": [
+       -2.018,
+       1.4651
+      ],
+      "p": 0.7001,
+      "seasons": 6,
+      "positive": 3
+     },
+     "survived": -0.0575
+    },
+    "5": {
+     "promised": 4.2829,
+     "realised": {
+      "est": 0.2943,
+      "ci95": [
+       -1.1634,
+       1.7519
+      ],
+      "p": 0.626,
+      "seasons": 6,
+      "positive": 4
+     },
+     "survived": 0.0687
+    },
+    "10": {
+     "promised": 3.6119,
+     "realised": {
+      "est": 0.2875,
+      "ci95": [
+       -0.7582,
+       1.3332
+      ],
+      "p": 0.5113,
+      "seasons": 6,
+      "positive": 3
+     },
+     "survived": 0.0796
+    },
+    "15": {
+     "promised": 3.2121,
+     "realised": {
+      "est": -0.0107,
+      "ci95": [
+       -0.5753,
+       0.5539
+      ],
+      "p": 0.963,
+      "seasons": 6,
+      "positive": 3
+     },
+     "survived": -0.0033
+    },
+    "30": {
+     "promised": 2.507,
+     "realised": {
+      "est": 0.2535,
+      "ci95": [
+       -0.1645,
+       0.6716
+      ],
+      "p": 0.1797,
+      "seasons": 6,
+      "positive": 4
+     },
+     "survived": 0.1011
+    }
+   }
+  },
+  "own_tree": {
+   "multiplier": {
+    "est": 0.2369,
+    "ci95": [
+     0.1643,
+     0.3096
+    ],
+    "p": 0.0004,
+    "seasons": 6,
+    "positive": 6,
+    "pooled": 0.2336
+   },
+   "buy": {
+    "3": {
+     "promised": 3.9635,
+     "realised": {
+      "est": 2.0934,
+      "ci95": [
+       0.612,
+       3.5748
+      ],
+      "p": 0.015,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.5282
+    },
+    "5": {
+     "promised": 3.6269,
+     "realised": {
+      "est": 0.8721,
+      "ci95": [
+       -0.3366,
+       2.0809
+      ],
+      "p": 0.1228,
+      "seasons": 6,
+      "positive": 4
+     },
+     "survived": 0.2405
+    },
+    "10": {
+     "promised": 3.1004,
+     "realised": {
+      "est": 0.6796,
+      "ci95": [
+       -0.0725,
+       1.4317
+      ],
+      "p": 0.0678,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.2192
+    },
+    "15": {
+     "promised": 2.7913,
+     "realised": {
+      "est": 0.7517,
+      "ci95": [
+       0.1559,
+       1.3475
+      ],
+      "p": 0.0229,
+      "seasons": 6,
+      "positive": 6
+     },
+     "survived": 0.2693
+    },
+    "30": {
+     "promised": 2.2099,
+     "realised": {
+      "est": 0.3663,
+      "ci95": [
+       0.0619,
+       0.6707
+      ],
+      "p": 0.0271,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.1657
+    }
+   },
+   "sell": {
+    "3": {
+     "promised": 4.2549,
+     "realised": {
+      "est": 1.0647,
+      "ci95": [
+       -1.3961,
+       3.5254
+      ],
+      "p": 0.3167,
+      "seasons": 6,
+      "positive": 4
+     },
+     "survived": 0.2502
+    },
+    "5": {
+     "promised": 3.8056,
+     "realised": {
+      "est": 0.88,
+      "ci95": [
+       -1.3489,
+       3.1089
+      ],
+      "p": 0.3567,
+      "seasons": 6,
+      "positive": 3
+     },
+     "survived": 0.2312
+    },
+    "10": {
+     "promised": 3.2576,
+     "realised": {
+      "est": 0.9279,
+      "ci95": [
+       -0.5611,
+       2.4169
+      ],
+      "p": 0.1701,
+      "seasons": 6,
+      "positive": 4
+     },
+     "survived": 0.2848
+    },
+    "15": {
+     "promised": 2.9142,
+     "realised": {
+      "est": 0.5377,
+      "ci95": [
+       -0.1419,
+       1.2173
+      ],
+      "p": 0.0976,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.1845
+    },
+    "30": {
+     "promised": 2.2637,
+     "realised": {
+      "est": 0.4917,
+      "ci95": [
+       0.14,
+       0.8434
+      ],
+      "p": 0.0156,
+      "seasons": 6,
+      "positive": 5
+     },
+     "survived": 0.2172
+    }
+   }
+  }
+ },
+ "synthetic_check": {
+  "evidence": "SYNTHETIC",
+  "promised_top10": 2.1632,
+  "arrived_top10": 0.3216,
+  "survived": 0.1487,
+  "after_multiplying_by_w": 0.3245,
+  "w": 0.15
+ }
+}

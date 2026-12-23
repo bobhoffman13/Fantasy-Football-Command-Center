@@ -1,0 +1,800 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "DynastyProcess MFL archive (CC0), 12-team dynasty leagues, weeks 1 to 13, full PPR",
+  "intervals": "95%, leagues resampled",
+  "r": "correlation of results relative to the own league"
+ },
+ "2019": {
+  "line_up_size": 9.8499,
+  "leagues": 150,
+  "teams": 1800,
+  "weekly_sd_points": 29.4203,
+  "weekly_by_shared_starters_that_week": {
+   "0": {
+    "r": -0.0685,
+    "ci": [
+     -0.0716,
+     -0.0651
+    ],
+    "pairs": 10786173
+   },
+   "1": {
+    "r": 0.0381,
+    "ci": [
+     0.036,
+     0.0402
+    ],
+    "pairs": 7448495
+   },
+   "2": {
+    "r": 0.1487,
+    "ci": [
+     0.1413,
+     0.1554
+    ],
+    "pairs": 2249281
+   },
+   "3": {
+    "r": 0.264,
+    "ci": [
+     0.2503,
+     0.2775
+    ],
+    "pairs": 388679
+   },
+   "4": {
+    "r": 0.3671,
+    "ci": [
+     0.3431,
+     0.391
+    ],
+    "pairs": 43025
+   },
+   "5": {
+    "r": 0.4798,
+    "ci": [
+     0.4149,
+     0.556
+    ],
+    "pairs": 3612
+   }
+  },
+  "season_all_play_by_average_shared_starters_per_week": {
+   "0": {
+    "r": -0.0399,
+    "ci": [
+     -0.045,
+     -0.0354
+    ],
+    "pairs": 1207753
+   },
+   "1": {
+    "r": 0.0972,
+    "ci": [
+     0.0854,
+     0.1109
+    ],
+    "pairs": 348098
+   },
+   "2": {
+    "r": 0.2552,
+    "ci": [
+     0.2234,
+     0.2881
+    ],
+    "pairs": 49582
+   },
+   "3": {
+    "r": 0.4443,
+    "ci": [
+     0.3742,
+     0.5341
+    ],
+    "pairs": 3557
+   }
+  },
+  "other_team_is_best_of_its_league_if_this_one_is_by_average_shared_starters_per_week": {
+   "0": {
+    "chance": 0.0664,
+    "ci": [
+     0.0636,
+     0.0687
+    ],
+    "pairs": 1207753
+   },
+   "1": {
+    "chance": 0.1137,
+    "ci": [
+     0.1078,
+     0.1199
+    ],
+    "pairs": 348098
+   },
+   "2": {
+    "chance": 0.1784,
+    "ci": [
+     0.1596,
+     0.1984
+    ],
+    "pairs": 49582
+   },
+   "3": {
+    "chance": 0.2542,
+    "ci": [
+     0.1935,
+     0.314
+    ],
+    "pairs": 3557
+   }
+  },
+  "season_all_play_by_shared_starters_in_week_1": {
+   "0": {
+    "r": -0.049,
+    "ci": [
+     -0.0554,
+     -0.0424
+    ],
+    "pairs": 816349
+   },
+   "1": {
+    "r": 0.0262,
+    "ci": [
+     0.0216,
+     0.0309
+    ],
+    "pairs": 578651
+   },
+   "2": {
+    "r": 0.1013,
+    "ci": [
+     0.0876,
+     0.1168
+    ],
+    "pairs": 178783
+   },
+   "3": {
+    "r": 0.1852,
+    "ci": [
+     0.1591,
+     0.2204
+    ],
+    "pairs": 31407
+   },
+   "4": {
+    "r": 0.2251,
+    "ci": [
+     0.1673,
+     0.2856
+    ],
+    "pairs": 3656
+   }
+  },
+  "other_team_is_best_of_its_league_if_this_one_is_by_shared_starters_in_week_1": {
+   "0": {
+    "chance": 0.062,
+    "ci": [
+     0.0576,
+     0.0661
+    ],
+    "pairs": 816349
+   },
+   "1": {
+    "chance": 0.092,
+    "ci": [
+     0.0879,
+     0.0958
+    ],
+    "pairs": 578651
+   },
+   "2": {
+    "chance": 0.1243,
+    "ci": [
+     0.1153,
+     0.133
+    ],
+    "pairs": 178783
+   },
+   "3": {
+    "chance": 0.157,
+    "ci": [
+     0.1354,
+     0.1801
+    ],
+    "pairs": 31407
+   },
+   "4": {
+    "chance": 0.1576,
+    "ci": [
+     0.0977,
+     0.2232
+    ],
+    "pairs": 3656
+   }
+  },
+  "same_person": {
+   "people": 119,
+   "pairs": 543,
+   "shared_starters_per_week": [
+    1.3267,
+    [
+     1.0537,
+     1.5173
+    ]
+   ],
+   "other_pairs_shared_starters": 0.636,
+   "season_all_play_r": [
+    0.1996,
+    [
+     0.076,
+     0.3638
+    ]
+   ],
+   "shared_starters_q10_q50_q90": [
+    0.1538,
+    1.1538,
+    2.6769
+   ]
+  },
+  "regulars_missing": {
+   "note": "effect against the same team in other weeks and against the same week of the same league",
+   "points": {
+    "bye": {
+     "1": {
+      "effect": -4.4085,
+      "ci": [
+       -5.4268,
+       -3.2673
+      ],
+      "team_weeks": 7287
+     },
+     "2": {
+      "effect": -11.1199,
+      "ci": [
+       -12.5676,
+       -9.7876
+      ],
+      "team_weeks": 3808
+     },
+     "3": {
+      "effect": -17.5442,
+      "ci": [
+       -19.1608,
+       -15.6515
+      ],
+      "team_weeks": 1662
+     },
+     "4+": {
+      "effect": -24.2405,
+      "ci": [
+       -27.1479,
+       -21.5977
+      ],
+      "team_weeks": 629
+     }
+    },
+    "hurt": {
+     "1": {
+      "effect": -4.0653,
+      "ci": [
+       -5.0263,
+       -3.1273
+      ],
+      "team_weeks": 8629
+     },
+     "2": {
+      "effect": -9.2615,
+      "ci": [
+       -10.5803,
+       -8.0465
+      ],
+      "team_weeks": 4180
+     },
+     "3": {
+      "effect": -14.9599,
+      "ci": [
+       -16.8559,
+       -13.1978
+      ],
+      "team_weeks": 1232
+     },
+     "4+": {
+      "effect": -19.6104,
+      "ci": [
+       -22.878,
+       -16.4525
+      ],
+      "team_weeks": 266
+     }
+    },
+    "three_byes_in_one_week_minus_three_weeks_with_one": [
+     -4.3186,
+     [
+      -7.2589,
+      -1.4093
+     ]
+    ]
+   },
+   "win_chance": {
+    "bye": {
+     "1": {
+      "effect": -0.0416,
+      "ci": [
+       -0.0527,
+       -0.0286
+      ],
+      "team_weeks": 7287
+     },
+     "2": {
+      "effect": -0.1051,
+      "ci": [
+       -0.1196,
+       -0.0917
+      ],
+      "team_weeks": 3808
+     },
+     "3": {
+      "effect": -0.1715,
+      "ci": [
+       -0.1891,
+       -0.1521
+      ],
+      "team_weeks": 1662
+     },
+     "4+": {
+      "effect": -0.233,
+      "ci": [
+       -0.2611,
+       -0.2059
+      ],
+      "team_weeks": 629
+     }
+    },
+    "hurt": {
+     "1": {
+      "effect": -0.0388,
+      "ci": [
+       -0.0491,
+       -0.0277
+      ],
+      "team_weeks": 8629
+     },
+     "2": {
+      "effect": -0.0917,
+      "ci": [
+       -0.1041,
+       -0.0782
+      ],
+      "team_weeks": 4180
+     },
+     "3": {
+      "effect": -0.1524,
+      "ci": [
+       -0.1704,
+       -0.135
+      ],
+      "team_weeks": 1232
+     },
+     "4+": {
+      "effect": -0.1852,
+      "ci": [
+       -0.2214,
+       -0.1491
+      ],
+      "team_weeks": 266
+     }
+    },
+    "three_byes_in_one_week_minus_three_weeks_with_one": [
+     -0.0468,
+     [
+      -0.0798,
+      -0.0143
+     ]
+    ]
+   },
+   "third_bye_minus_average_of_first_two_points": [
+    -0.8643,
+    [
+     -2.7244,
+     1.0248
+    ]
+   ]
+  }
+ },
+ "2020": {
+  "line_up_size": 9.9172,
+  "leagues": 150,
+  "teams": 1800,
+  "weekly_sd_points": 29.6795,
+  "weekly_by_shared_starters_that_week": {
+   "0": {
+    "r": -0.0725,
+    "ci": [
+     -0.0763,
+     -0.0686
+    ],
+    "pairs": 10828653
+   },
+   "1": {
+    "r": 0.0405,
+    "ci": [
+     0.0378,
+     0.0431
+    ],
+    "pairs": 7403958
+   },
+   "2": {
+    "r": 0.1578,
+    "ci": [
+     0.1499,
+     0.1659
+    ],
+    "pairs": 2246542
+   },
+   "3": {
+    "r": 0.2817,
+    "ci": [
+     0.2666,
+     0.2988
+    ],
+    "pairs": 392633
+   },
+   "4": {
+    "r": 0.4191,
+    "ci": [
+     0.3911,
+     0.4508
+    ],
+    "pairs": 44050
+   },
+   "5": {
+    "r": 0.5207,
+    "ci": [
+     0.4466,
+     0.6015
+    ],
+    "pairs": 3488
+   }
+  },
+  "season_all_play_by_average_shared_starters_per_week": {
+   "0": {
+    "r": -0.0479,
+    "ci": [
+     -0.0537,
+     -0.0425
+    ],
+    "pairs": 1209858
+   },
+   "1": {
+    "r": 0.12,
+    "ci": [
+     0.1068,
+     0.1345
+    ],
+    "pairs": 348747
+   },
+   "2": {
+    "r": 0.2996,
+    "ci": [
+     0.2637,
+     0.338
+    ],
+    "pairs": 47136
+   },
+   "3": {
+    "r": 0.555,
+    "ci": [
+     0.4576,
+     0.6525
+    ],
+    "pairs": 3288
+   }
+  },
+  "other_team_is_best_of_its_league_if_this_one_is_by_average_shared_starters_per_week": {
+   "0": {
+    "chance": 0.0649,
+    "ci": [
+     0.0621,
+     0.0677
+    ],
+    "pairs": 1209858
+   },
+   "1": {
+    "chance": 0.1145,
+    "ci": [
+     0.1091,
+     0.1196
+    ],
+    "pairs": 348747
+   },
+   "2": {
+    "chance": 0.1872,
+    "ci": [
+     0.1649,
+     0.2097
+    ],
+    "pairs": 47136
+   },
+   "3": {
+    "chance": 0.2733,
+    "ci": [
+     0.2083,
+     0.3377
+    ],
+    "pairs": 3288
+   }
+  },
+  "season_all_play_by_shared_starters_in_week_1": {
+   "0": {
+    "r": -0.0579,
+    "ci": [
+     -0.0673,
+     -0.0504
+    ],
+    "pairs": 828434
+   },
+   "1": {
+    "r": 0.0328,
+    "ci": [
+     0.0272,
+     0.04
+    ],
+    "pairs": 569840
+   },
+   "2": {
+    "r": 0.1202,
+    "ci": [
+     0.1044,
+     0.1414
+    ],
+    "pairs": 175423
+   },
+   "3": {
+    "r": 0.2198,
+    "ci": [
+     0.1866,
+     0.2561
+    ],
+    "pairs": 31598
+   },
+   "4": {
+    "r": 0.3244,
+    "ci": [
+     0.2596,
+     0.3984
+    ],
+    "pairs": 3609
+   }
+  },
+  "other_team_is_best_of_its_league_if_this_one_is_by_shared_starters_in_week_1": {
+   "0": {
+    "chance": 0.061,
+    "ci": [
+     0.0568,
+     0.0647
+    ],
+    "pairs": 828434
+   },
+   "1": {
+    "chance": 0.0907,
+    "ci": [
+     0.0879,
+     0.0938
+    ],
+    "pairs": 569840
+   },
+   "2": {
+    "chance": 0.1254,
+    "ci": [
+     0.1155,
+     0.1352
+    ],
+    "pairs": 175423
+   },
+   "3": {
+    "chance": 0.1697,
+    "ci": [
+     0.1447,
+     0.196
+    ],
+    "pairs": 31598
+   },
+   "4": {
+    "chance": 0.1906,
+    "ci": [
+     0.1288,
+     0.2515
+    ],
+    "pairs": 3609
+   }
+  },
+  "same_person": {
+   "people": 128,
+   "pairs": 461,
+   "shared_starters_per_week": [
+    1.2865,
+    [
+     1.1081,
+     1.5072
+    ]
+   ],
+   "other_pairs_shared_starters": 0.6343,
+   "season_all_play_r": [
+    0.2464,
+    [
+     0.0784,
+     0.4237
+    ]
+   ],
+   "shared_starters_q10_q50_q90": [
+    0.1538,
+    1.0769,
+    2.7692
+   ]
+  },
+  "regulars_missing": {
+   "note": "effect against the same team in other weeks and against the same week of the same league",
+   "points": {
+    "bye": {
+     "1": {
+      "effect": -6.2922,
+      "ci": [
+       -7.2357,
+       -5.2196
+      ],
+      "team_weeks": 6185
+     },
+     "2": {
+      "effect": -11.6247,
+      "ci": [
+       -12.8312,
+       -10.3158
+      ],
+      "team_weeks": 3160
+     },
+     "3": {
+      "effect": -16.7697,
+      "ci": [
+       -18.433,
+       -15.1638
+      ],
+      "team_weeks": 1082
+     },
+     "4+": {
+      "effect": -21.0155,
+      "ci": [
+       -24.2724,
+       -17.778
+      ],
+      "team_weeks": 282
+     }
+    },
+    "hurt": {
+     "1": {
+      "effect": -4.7166,
+      "ci": [
+       -5.5909,
+       -3.937
+      ],
+      "team_weeks": 8548
+     },
+     "2": {
+      "effect": -9.8169,
+      "ci": [
+       -11.0937,
+       -8.6347
+      ],
+      "team_weeks": 4656
+     },
+     "3": {
+      "effect": -14.3051,
+      "ci": [
+       -15.842,
+       -12.8276
+      ],
+      "team_weeks": 1778
+     },
+     "4+": {
+      "effect": -22.855,
+      "ci": [
+       -25.8429,
+       -19.888
+      ],
+      "team_weeks": 578
+     }
+    },
+    "three_byes_in_one_week_minus_three_weeks_with_one": [
+     2.107,
+     [
+      -1.0682,
+      5.0248
+     ]
+    ]
+   },
+   "win_chance": {
+    "bye": {
+     "1": {
+      "effect": -0.0662,
+      "ci": [
+       -0.0764,
+       -0.0542
+      ],
+      "team_weeks": 6185
+     },
+     "2": {
+      "effect": -0.119,
+      "ci": [
+       -0.1324,
+       -0.105
+      ],
+      "team_weeks": 3160
+     },
+     "3": {
+      "effect": -0.1758,
+      "ci": [
+       -0.1926,
+       -0.1596
+      ],
+      "team_weeks": 1082
+     },
+     "4+": {
+      "effect": -0.2192,
+      "ci": [
+       -0.2516,
+       -0.1868
+      ],
+      "team_weeks": 282
+     }
+    },
+    "hurt": {
+     "1": {
+      "effect": -0.0473,
+      "ci": [
+       -0.0564,
+       -0.0377
+      ],
+      "team_weeks": 8548
+     },
+     "2": {
+      "effect": -0.1013,
+      "ci": [
+       -0.1144,
+       -0.0873
+      ],
+      "team_weeks": 4656
+     },
+     "3": {
+      "effect": -0.1364,
+      "ci": [
+       -0.1535,
+       -0.1203
+      ],
+      "team_weeks": 1778
+     },
+     "4+": {
+      "effect": -0.2066,
+      "ci": [
+       -0.2376,
+       -0.1797
+      ],
+      "team_weeks": 578
+     }
+    },
+    "three_byes_in_one_week_minus_three_weeks_with_one": [
+     0.0228,
+     [
+      -0.0131,
+      0.0558
+     ]
+    ]
+   },
+   "third_bye_minus_average_of_first_two_points": [
+    0.6673,
+    [
+     -1.5912,
+     2.8594
+    ]
+   ]
+  }
+ }
+}

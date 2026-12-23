@@ -1,0 +1,956 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "what": "quick search against all trades in the price window; bestGainShare = best gain found / best gain that exists, top10TargetsFound = share of the ten best targets found",
+  "interval": "95%, leagues and goals resampled"
+ },
+ "overall": {
+  "shortlist 7": {
+   "bestGainShare": [
+    0.801,
+    0.659,
+    0.898
+   ],
+   "top10TargetsFound": [
+    0.508,
+    0.331,
+    0.66
+   ],
+   "gainShareOfTop10": [
+    0.453,
+    0.3,
+    0.602
+   ],
+   "worstBestGainShare": 0
+  },
+  "shortlist 9": {
+   "bestGainShare": [
+    0.808,
+    0.663,
+    0.915
+   ],
+   "top10TargetsFound": [
+    0.594,
+    0.428,
+    0.755
+   ],
+   "gainShareOfTop10": [
+    0.531,
+    0.371,
+    0.688
+   ],
+   "worstBestGainShare": 0
+  },
+  "shortlist 11": {
+   "bestGainShare": [
+    0.904,
+    0.837,
+    0.965
+   ],
+   "top10TargetsFound": [
+    0.69,
+    0.545,
+    0.823
+   ],
+   "gainShareOfTop10": [
+    0.637,
+    0.493,
+    0.77
+   ],
+   "worstBestGainShare": 0.611
+  },
+  "shortlist 14": {
+   "bestGainShare": [
+    0.906,
+    0.843,
+    0.964
+   ],
+   "top10TargetsFound": [
+    0.736,
+    0.607,
+    0.845
+   ],
+   "gainShareOfTop10": [
+    0.663,
+    0.54,
+    0.78
+   ],
+   "worstBestGainShare": 0.611
+  },
+  "shortlist 18": {
+   "bestGainShare": [
+    0.926,
+    0.859,
+    0.98
+   ],
+   "top10TargetsFound": [
+    0.806,
+    0.714,
+    0.896
+   ],
+   "gainShareOfTop10": [
+    0.738,
+    0.657,
+    0.82
+   ],
+   "worstBestGainShare": 0.611
+  }
+ },
+ "table": {
+  "6 teams, 14 players, up to 2 for 2 | dynastySfTep | now": {
+   "leagues": 4,
+   "withoutAnyTrade": 4
+  },
+  "6 teams, 14 players, up to 2 for 2 | dynastySfTep | later": {
+   "leagues": 4,
+   "withoutAnyTrade": 3,
+   "shortlist 7": {
+    "bestGainShare": [
+     0.743,
+     0.743,
+     0.743
+    ],
+    "top10TargetsFound": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "gainShareOfTop10": [
+     0.239,
+     0.239,
+     0.239
+    ],
+    "cpuMs": 62,
+    "quickCandidates": 383,
+    "exact": 45
+   },
+   "shortlist 9": {
+    "bestGainShare": [
+     0.743,
+     0.743,
+     0.743
+    ],
+    "top10TargetsFound": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "gainShareOfTop10": [
+     0.38,
+     0.38,
+     0.38
+    ],
+    "cpuMs": 113,
+    "quickCandidates": 1237,
+    "exact": 81
+   },
+   "shortlist 11": {
+    "bestGainShare": [
+     0.743,
+     0.743,
+     0.743
+    ],
+    "top10TargetsFound": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "gainShareOfTop10": [
+     0.391,
+     0.391,
+     0.391
+    ],
+    "cpuMs": 121,
+    "quickCandidates": 2527,
+    "exact": 110
+   },
+   "shortlist 14": {
+    "bestGainShare": [
+     0.743,
+     0.743,
+     0.743
+    ],
+    "top10TargetsFound": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "gainShareOfTop10": [
+     0.512,
+     0.512,
+     0.512
+    ],
+    "cpuMs": 142,
+    "quickCandidates": 5648,
+    "exact": 116
+   },
+   "shortlist 18": {
+    "bestGainShare": [
+     0.743,
+     0.743,
+     0.743
+    ],
+    "top10TargetsFound": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "gainShareOfTop10": [
+     0.52,
+     0.52,
+     0.52
+    ],
+    "cpuMs": 175,
+    "quickCandidates": 12630,
+    "exact": 123
+   },
+   "exhaustiveQuickCandidates": 57275
+  },
+  "6 teams, 14 players, up to 2 for 2 | dynasty1QbTep | now": {
+   "leagues": 4,
+   "withoutAnyTrade": 1,
+   "shortlist 7": {
+    "bestGainShare": [
+     0.624,
+     0,
+     1
+    ],
+    "top10TargetsFound": [
+     0.214,
+     0,
+     0.5
+    ],
+    "gainShareOfTop10": [
+     0.177,
+     0,
+     0.405
+    ],
+    "cpuMs": 7,
+    "quickCandidates": 857,
+    "exact": 36
+   },
+   "shortlist 9": {
+    "bestGainShare": [
+     0.624,
+     0,
+     1
+    ],
+    "top10TargetsFound": [
+     0.373,
+     0,
+     0.833
+    ],
+    "gainShareOfTop10": [
+     0.287,
+     0,
+     0.622
+    ],
+    "cpuMs": 17,
+    "quickCandidates": 2454,
+    "exact": 61
+   },
+   "shortlist 11": {
+    "bestGainShare": [
+     0.959,
+     0.917,
+     1
+    ],
+    "top10TargetsFound": [
+     0.754,
+     0.429,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.649,
+     0.383,
+     0.921
+    ],
+    "cpuMs": 30,
+    "quickCandidates": 4988,
+    "exact": 83
+   },
+   "shortlist 14": {
+    "bestGainShare": [
+     0.944,
+     0.873,
+     1
+    ],
+    "top10TargetsFound": [
+     0.849,
+     0.714,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.689,
+     0.491,
+     0.921
+    ],
+    "cpuMs": 43,
+    "quickCandidates": 11992,
+    "exact": 98
+   },
+   "shortlist 18": {
+    "bestGainShare": [
+     0.986,
+     0.959,
+     1
+    ],
+    "top10TargetsFound": [
+     0.802,
+     0.571,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.726,
+     0.551,
+     0.967
+    ],
+    "cpuMs": 64,
+    "quickCandidates": 27277,
+    "exact": 103
+   },
+   "exhaustiveQuickCandidates": 177812
+  },
+  "6 teams, 14 players, up to 2 for 2 | dynasty1QbTep | later": {
+   "leagues": 4,
+   "withoutAnyTrade": 3,
+   "shortlist 7": {
+    "bestGainShare": [
+     0.773,
+     0.773,
+     0.773
+    ],
+    "top10TargetsFound": [
+     0,
+     0,
+     0
+    ],
+    "gainShareOfTop10": [
+     0,
+     0,
+     0
+    ],
+    "cpuMs": 5,
+    "quickCandidates": 207,
+    "exact": 6
+   },
+   "shortlist 9": {
+    "bestGainShare": [
+     0.773,
+     0.773,
+     0.773
+    ],
+    "top10TargetsFound": [
+     0,
+     0,
+     0
+    ],
+    "gainShareOfTop10": [
+     0,
+     0,
+     0
+    ],
+    "cpuMs": 7,
+    "quickCandidates": 384,
+    "exact": 12
+   },
+   "shortlist 11": {
+    "bestGainShare": [
+     0.773,
+     0.773,
+     0.773
+    ],
+    "top10TargetsFound": [
+     0,
+     0,
+     0
+    ],
+    "gainShareOfTop10": [
+     0,
+     0,
+     0
+    ],
+    "cpuMs": 17,
+    "quickCandidates": 982,
+    "exact": 29
+   },
+   "shortlist 14": {
+    "bestGainShare": [
+     0.836,
+     0.836,
+     0.836
+    ],
+    "top10TargetsFound": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "gainShareOfTop10": [
+     0.089,
+     0.089,
+     0.089
+    ],
+    "cpuMs": 61,
+    "quickCandidates": 3193,
+    "exact": 101
+   },
+   "shortlist 18": {
+    "bestGainShare": [
+     1,
+     1,
+     1
+    ],
+    "top10TargetsFound": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "gainShareOfTop10": [
+     0.677,
+     0.677,
+     0.677
+    ],
+    "cpuMs": 83,
+    "quickCandidates": 8193,
+    "exact": 122
+   },
+   "exhaustiveQuickCandidates": 35973
+  },
+  "6 teams, 14 players, up to 2 for 2 | redraftHalf | now": {
+   "leagues": 4,
+   "withoutAnyTrade": 1,
+   "shortlist 7": {
+    "bestGainShare": [
+     0.907,
+     0.845,
+     1
+    ],
+    "top10TargetsFound": [
+     0.757,
+     0.571,
+     0.9
+    ],
+    "gainShareOfTop10": [
+     0.733,
+     0.571,
+     0.888
+    ],
+    "cpuMs": 11,
+    "quickCandidates": 1515,
+    "exact": 79
+   },
+   "shortlist 9": {
+    "bestGainShare": [
+     0.97,
+     0.911,
+     1
+    ],
+    "top10TargetsFound": [
+     0.919,
+     0.857,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.894,
+     0.838,
+     0.956
+    ],
+    "cpuMs": 17,
+    "quickCandidates": 2972,
+    "exact": 89
+   },
+   "shortlist 11": {
+    "bestGainShare": [
+     1,
+     1,
+     1
+    ],
+    "top10TargetsFound": [
+     0.919,
+     0.857,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.902,
+     0.838,
+     0.979
+    ],
+    "cpuMs": 23,
+    "quickCandidates": 3281,
+    "exact": 88
+   },
+   "shortlist 14": {
+    "bestGainShare": [
+     1,
+     1,
+     1
+    ],
+    "top10TargetsFound": [
+     0.919,
+     0.857,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.902,
+     0.838,
+     0.979
+    ],
+    "cpuMs": 14,
+    "quickCandidates": 3281,
+    "exact": 88
+   },
+   "shortlist 18": {
+    "bestGainShare": [
+     1,
+     1,
+     1
+    ],
+    "top10TargetsFound": [
+     0.919,
+     0.857,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.902,
+     0.838,
+     0.979
+    ],
+    "cpuMs": 19,
+    "quickCandidates": 3281,
+    "exact": 88
+   },
+   "exhaustiveQuickCandidates": 3415
+  },
+  "4 teams, 12 players, up to 3 for 2 and 2 for 3 | dynastySfTep | now": {
+   "leagues": 4,
+   "withoutAnyTrade": 3,
+   "shortlist 7": {
+    "bestGainShare": [
+     0.78,
+     0.78,
+     0.78
+    ],
+    "top10TargetsFound": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "gainShareOfTop10": [
+     0.39,
+     0.39,
+     0.39
+    ],
+    "cpuMs": 28,
+    "quickCandidates": 1774,
+    "exact": 46
+   },
+   "shortlist 9": {
+    "bestGainShare": [
+     0.78,
+     0.78,
+     0.78
+    ],
+    "top10TargetsFound": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "gainShareOfTop10": [
+     0.39,
+     0.39,
+     0.39
+    ],
+    "cpuMs": 65,
+    "quickCandidates": 6116,
+    "exact": 71
+   },
+   "shortlist 11": {
+    "bestGainShare": [
+     0.78,
+     0.78,
+     0.78
+    ],
+    "top10TargetsFound": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "gainShareOfTop10": [
+     0.39,
+     0.39,
+     0.39
+    ],
+    "cpuMs": 50,
+    "quickCandidates": 15892,
+    "exact": 72
+   },
+   "shortlist 14": {
+    "bestGainShare": [
+     0.796,
+     0.796,
+     0.796
+    ],
+    "top10TargetsFound": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "gainShareOfTop10": [
+     0.398,
+     0.398,
+     0.398
+    ],
+    "cpuMs": 81,
+    "quickCandidates": 53085,
+    "exact": 72
+   },
+   "shortlist 18": {
+    "bestGainShare": [
+     0.796,
+     0.796,
+     0.796
+    ],
+    "top10TargetsFound": [
+     1,
+     1,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.64,
+     0.64,
+     0.64
+    ],
+    "cpuMs": 222,
+    "quickCandidates": 180348,
+    "exact": 72
+   },
+   "exhaustiveQuickCandidates": 2408012
+  },
+  "4 teams, 12 players, up to 3 for 2 and 2 for 3 | dynastySfTep | later": {
+   "leagues": 4,
+   "withoutAnyTrade": 4
+  },
+  "full league, up to 2 for 2 | dynastySfTep | now": {
+   "leagues": 2,
+   "withoutAnyTrade": 0,
+   "shortlist 7": {
+    "bestGainShare": [
+     0.972,
+     0.944,
+     1
+    ],
+    "top10TargetsFound": [
+     0.433,
+     0.2,
+     0.667
+    ],
+    "gainShareOfTop10": [
+     0.364,
+     0.16,
+     0.567
+    ],
+    "cpuMs": 144,
+    "quickCandidates": 2082,
+    "exact": 129
+   },
+   "shortlist 9": {
+    "bestGainShare": [
+     1,
+     1,
+     1
+    ],
+    "top10TargetsFound": [
+     0.7,
+     0.4,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.644,
+     0.365,
+     0.924
+    ],
+    "cpuMs": 202,
+    "quickCandidates": 5527,
+    "exact": 161
+   },
+   "shortlist 11": {
+    "bestGainShare": [
+     1,
+     1,
+     1
+    ],
+    "top10TargetsFound": [
+     0.8,
+     0.6,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.739,
+     0.553,
+     0.924
+    ],
+    "cpuMs": 181,
+    "quickCandidates": 11761,
+    "exact": 178
+   },
+   "shortlist 14": {
+    "bestGainShare": [
+     1,
+     1,
+     1
+    ],
+    "top10TargetsFound": [
+     0.9,
+     0.8,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.764,
+     0.627,
+     0.902
+    ],
+    "cpuMs": 236,
+    "quickCandidates": 27102,
+    "exact": 220
+   },
+   "shortlist 18": {
+    "bestGainShare": [
+     1,
+     1,
+     1
+    ],
+    "top10TargetsFound": [
+     0.95,
+     0.9,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.826,
+     0.75,
+     0.902
+    ],
+    "cpuMs": 264,
+    "quickCandidates": 62648,
+    "exact": 209
+   },
+   "exhaustiveQuickCandidates": 1103890
+  },
+  "full league, up to 2 for 2 | dynastySfTep | later": {
+   "leagues": 2,
+   "withoutAnyTrade": 0,
+   "shortlist 7": {
+    "bestGainShare": [
+     0.788,
+     0.783,
+     0.793
+    ],
+    "top10TargetsFound": [
+     0.85,
+     0.7,
+     1
+    ],
+    "gainShareOfTop10": [
+     0.689,
+     0.577,
+     0.8
+    ],
+    "cpuMs": 96,
+    "quickCandidates": 1712,
+    "exact": 78
+   },
+   "shortlist 9": {
+    "bestGainShare": [
+     0.717,
+     0.651,
+     0.783
+    ],
+    "top10TargetsFound": [
+     0.65,
+     0.5,
+     0.8
+    ],
+    "gainShareOfTop10": [
+     0.515,
+     0.404,
+     0.626
+    ],
+    "cpuMs": 196,
+    "quickCandidates": 4301,
+    "exact": 151
+   },
+   "shortlist 11": {
+    "bestGainShare": [
+     0.889,
+     0.778,
+     1
+    ],
+    "top10TargetsFound": [
+     0.7,
+     0.5,
+     0.9
+    ],
+    "gainShareOfTop10": [
+     0.659,
+     0.482,
+     0.835
+    ],
+    "cpuMs": 159,
+    "quickCandidates": 8666,
+    "exact": 177
+   },
+   "shortlist 14": {
+    "bestGainShare": [
+     0.889,
+     0.778,
+     1
+    ],
+    "top10TargetsFound": [
+     0.7,
+     0.5,
+     0.9
+    ],
+    "gainShareOfTop10": [
+     0.659,
+     0.482,
+     0.835
+    ],
+    "cpuMs": 243,
+    "quickCandidates": 19776,
+    "exact": 214
+   },
+   "shortlist 18": {
+    "bestGainShare": [
+     0.889,
+     0.778,
+     1
+    ],
+    "top10TargetsFound": [
+     0.7,
+     0.5,
+     0.9
+    ],
+    "gainShareOfTop10": [
+     0.679,
+     0.482,
+     0.876
+    ],
+    "cpuMs": 317,
+    "quickCandidates": 47075,
+    "exact": 206
+   },
+   "exhaustiveQuickCandidates": 620472
+  },
+  "full league, up to 2 for 2 | redraftHalf | now": {
+   "leagues": 2,
+   "withoutAnyTrade": 0,
+   "shortlist 7": {
+    "bestGainShare": [
+     0.805,
+     0.611,
+     1
+    ],
+    "top10TargetsFound": [
+     0.667,
+     0.5,
+     0.833
+    ],
+    "gainShareOfTop10": [
+     0.667,
+     0.5,
+     0.833
+    ],
+    "cpuMs": 15,
+    "quickCandidates": 3058,
+    "exact": 48
+   },
+   "shortlist 9": {
+    "bestGainShare": [
+     0.805,
+     0.611,
+     1
+    ],
+    "top10TargetsFound": [
+     0.667,
+     0.5,
+     0.833
+    ],
+    "gainShareOfTop10": [
+     0.667,
+     0.5,
+     0.833
+    ],
+    "cpuMs": 25,
+    "quickCandidates": 6613,
+    "exact": 97
+   },
+   "shortlist 11": {
+    "bestGainShare": [
+     0.805,
+     0.611,
+     1
+    ],
+    "top10TargetsFound": [
+     0.667,
+     0.5,
+     0.833
+    ],
+    "gainShareOfTop10": [
+     0.667,
+     0.5,
+     0.833
+    ],
+    "cpuMs": 37,
+    "quickCandidates": 7959,
+    "exact": 111
+   },
+   "shortlist 14": {
+    "bestGainShare": [
+     0.805,
+     0.611,
+     1
+    ],
+    "top10TargetsFound": [
+     0.667,
+     0.5,
+     0.833
+    ],
+    "gainShareOfTop10": [
+     0.667,
+     0.5,
+     0.833
+    ],
+    "cpuMs": 29,
+    "quickCandidates": 7959,
+    "exact": 111
+   },
+   "shortlist 18": {
+    "bestGainShare": [
+     0.805,
+     0.611,
+     1
+    ],
+    "top10TargetsFound": [
+     0.667,
+     0.5,
+     0.833
+    ],
+    "gainShareOfTop10": [
+     0.667,
+     0.5,
+     0.833
+    ],
+    "cpuMs": 29,
+    "quickCandidates": 7959,
+    "exact": 111
+   },
+   "exhaustiveQuickCandidates": 8196
+  }
+ },
+ "quickAgainstEngine": {
+  "now": {
+   "n": 1386,
+   "correlation": 0.971,
+   "meanAbsoluteDifference": 0.337
+  }
+ }
+}

@@ -1,0 +1,365 @@
+{
+ "_meta": {
+  "label": "REAL names and ids",
+  "scripts": "exp_matching.py, exp-matching.mjs",
+  "database": "6434 players with a Sleeper id in dp/db_playerids.csv",
+  "files": "FantasyPros consensus lists (DynastyProcess archive); top 300 rows",
+  "caveat": "The id file supplies the names on the database side: Sleeper may spell a few differently. Another ranking provider may spell some differently too, see otherSpellings. \"Rookies missing\" is a what-if: we do not know on which day Sleeper lists a new class."
+ },
+ "complete": {
+  "dynasty, December 2026": {
+   "date": "2026-12-18",
+   "as the app does it": {
+    "rows": 298,
+    "playerInDatabase": 298,
+    "right": 297,
+    "wrongPlayer": 0,
+    "unmatched": 1,
+    "playerNotInDatabase": 0,
+    "correctlyLeftOut": 0,
+    "landsOnSomeoneElse": 0,
+    "ofAllWrong": {
+     "atAnotherPosition": 0,
+     "onAFantasyPlayer": 0,
+     "twoRowsOnOnePlayer": 0
+    },
+    "rightOnlyThanksToLastResort": 2
+   },
+   "same position only": {
+    "rows": 298,
+    "playerInDatabase": 298,
+    "right": 297,
+    "wrongPlayer": 0,
+    "unmatched": 1,
+    "playerNotInDatabase": 0,
+    "correctlyLeftOut": 0,
+    "landsOnSomeoneElse": 0,
+    "ofAllWrong": {
+     "atAnotherPosition": 0,
+     "onAFantasyPlayer": 0,
+     "twoRowsOnOnePlayer": 0
+    },
+    "rightOnlyThanksToLastResort": 2
+   },
+   "same position and first names that start alike": {
+    "rows": 298,
+    "playerInDatabase": 298,
+    "right": 297,
+    "wrongPlayer": 0,
+    "unmatched": 1,
+    "playerNotInDatabase": 0,
+    "correctlyLeftOut": 0,
+    "landsOnSomeoneElse": 0,
+    "ofAllWrong": {
+     "atAnotherPosition": 0,
+     "onAFantasyPlayer": 0,
+     "twoRowsOnOnePlayer": 0
+    },
+    "rightOnlyThanksToLastResort": 2
+   },
+   "same position, and first names alike or same team (proposed)": {
+    "rows": 298,
+    "playerInDatabase": 298,
+    "right": 297,
+    "wrongPlayer": 0,
+    "unmatched": 1,
+    "playerNotInDatabase": 0,
+    "correctlyLeftOut": 0,
+    "landsOnSomeoneElse": 0,
+    "ofAllWrong": {
+     "atAnotherPosition": 0,
+     "onAFantasyPlayer": 0,
+     "twoRowsOnOnePlayer": 0
+    },
+    "rightOnlyThanksToLastResort": 2
+   },
+   "without the last-resort step": {
+    "rows": 298,
+    "playerInDatabase": 298,
+    "right": 295,
+    "wrongPlayer": 0,
+    "unmatched": 3,
+    "playerNotInDatabase": 0,
+    "correctlyLeftOut": 0,
+    "landsOnSomeoneElse": 0,
+    "ofAllWrong": {
+     "atAnotherPosition": 0,
+     "onAFantasyPlayer": 0,
+     "twoRowsOnOnePlayer": 0
+    },
+    "rightOnlyThanksToLastResort": 0
+   }
+  },
+  "weekly, December 2026": {
+   "date": "2026-12-18",
+   "as the app does it": {
+    "rows": 297,
+    "playerInDatabase": 297,
+    "right": 297,
+    "wrongPlayer": 0,
+    "unmatched": 0,
+    "playerNotInDatabase": 0,
+    "correctlyLeftOut": 0,
+    "landsOnSomeoneElse": 0,
+    "ofAllWrong": {
+     "atAnotherPosition": 0,
+     "onAFantasyPlayer": 0,
+     "twoRowsOnOnePlayer": 0
+    },
+    "rightOnlyThanksToLastResort": 1
+   },
+   "same position only": {
+    "rows": 297,
+    "playerInDatabase": 297,
+    "right": 297,
+    "wrongPlayer": 0,
+    "unmatched": 0,
+    "playerNotInDatabase": 0,
+    "correctlyLeftOut": 0,
+    "landsOnSomeoneElse": 0,
+    "ofAllWrong": {
+     "atAnotherPosition": 0,
+     "onAFantasyPlayer": 0,
+     "twoRowsOnOnePlayer": 0
+    },
+    "rightOnlyThanksToLastResort": 1
+   },
+   "same position and first names that start alike": {
+    "rows": 297,
+    "playerInDatabase": 297,
+    "right": 297,
+    "wrongPlayer": 0,
+    "unmatched": 0,
+    "playerNotInDatabase": 0,
+    "correctlyLeftOut": 0,
+    "landsOnSomeoneElse": 0,
+    "ofAllWrong": {
+     "atAnotherPosition": 0,
+     "onAFantasyPlayer": 0,
+     "twoRowsOnOnePlayer": 0
+    },
+    "rightOnlyThanksToLastResort": 1
+   },
+   "same position, and first names alike or same team (proposed)": {
+    "rows": 297,
+    "playerInDatabase": 297,
+    "right": 297,
+    "wrongPlayer": 0,
+    "unmatched": 0,
+    "playerNotInDatabase": 0,
+    "correctlyLeftOut": 0,
+    "landsOnSomeoneElse": 0,
+    "ofAllWrong": {
+     "atAnotherPosition": 0,
+     "onAFantasyPlayer": 0,
+     "twoRowsOnOnePlayer": 0
+    },
+    "rightOnlyThanksToLastResort": 1
+   },
+   "without the last-resort step": {
+    "rows": 297,
+    "playerInDatabase": 297,
+    "right": 296,
+    "wrongPlayer": 0,
+    "unmatched": 1,
+    "playerNotInDatabase": 0,
+    "correctlyLeftOut": 0,
+    "landsOnSomeoneElse": 0,
+    "ofAllWrong": {
+     "atAnotherPosition": 0,
+     "onAFantasyPlayer": 0,
+     "twoRowsOnOnePlayer": 0
+    },
+    "rightOnlyThanksToLastResort": 0
+   }
+  }
+ },
+ "rookiesMissing": {
+  "years": "2021-2026",
+  "byRule": {
+   "as the app does it": {
+    "rookiesInTop300": 338,
+    "correctlyLeftOut": 285,
+    "landOnSomeoneElse": 53,
+    "ofThoseAtAnotherPosition": 28,
+    "onAVeteranFantasyPlayer": 52,
+    "veteransWhoseRankImproves": 43,
+    "shownAsTwoRowsOnOnePlayer": 12,
+    "othersWrong": 4,
+    "othersUnmatched": 4
+   },
+   "same position only": {
+    "rookiesInTop300": 338,
+    "correctlyLeftOut": 312,
+    "landOnSomeoneElse": 26,
+    "ofThoseAtAnotherPosition": 1,
+    "onAVeteranFantasyPlayer": 26,
+    "veteransWhoseRankImproves": 22,
+    "shownAsTwoRowsOnOnePlayer": 5,
+    "othersWrong": 4,
+    "othersUnmatched": 4
+   },
+   "same position and first names that start alike": {
+    "rookiesInTop300": 338,
+    "correctlyLeftOut": 333,
+    "landOnSomeoneElse": 5,
+    "ofThoseAtAnotherPosition": 1,
+    "onAVeteranFantasyPlayer": 5,
+    "veteransWhoseRankImproves": 4,
+    "shownAsTwoRowsOnOnePlayer": 1,
+    "othersWrong": 4,
+    "othersUnmatched": 5
+   },
+   "same position, and first names alike or same team (proposed)": {
+    "rookiesInTop300": 338,
+    "correctlyLeftOut": 331,
+    "landOnSomeoneElse": 7,
+    "ofThoseAtAnotherPosition": 1,
+    "onAVeteranFantasyPlayer": 7,
+    "veteransWhoseRankImproves": 6,
+    "shownAsTwoRowsOnOnePlayer": 2,
+    "othersWrong": 4,
+    "othersUnmatched": 5
+   },
+   "without the last-resort step": {
+    "rookiesInTop300": 338,
+    "correctlyLeftOut": 336,
+    "landOnSomeoneElse": 2,
+    "ofThoseAtAnotherPosition": 1,
+    "onAVeteranFantasyPlayer": 2,
+    "veteransWhoseRankImproves": 2,
+    "shownAsTwoRowsOnOnePlayer": 0,
+    "othersWrong": 4,
+    "othersUnmatched": 14
+   }
+  },
+  "perYear": {
+   "2021": {
+    "date": "2021-05-07",
+    "rookies": 55,
+    "landOnSomeoneElse": 10,
+    "inTop100": 1
+   },
+   "2022": {
+    "date": "2022-05-06",
+    "rookies": 57,
+    "landOnSomeoneElse": 6,
+    "inTop100": 1
+   },
+   "2023": {
+    "date": "2023-05-05",
+    "rookies": 58,
+    "landOnSomeoneElse": 8,
+    "inTop100": 2
+   },
+   "2024": {
+    "date": "2024-05-03",
+    "rookies": 53,
+    "landOnSomeoneElse": 11,
+    "inTop100": 3
+   },
+   "2025": {
+    "date": "2025-05-02",
+    "rookies": 67,
+    "landOnSomeoneElse": 10,
+    "inTop100": 1
+   },
+   "2026": {
+    "date": "2026-05-01",
+    "rookies": 48,
+    "landOnSomeoneElse": 8,
+    "inTop100": 1
+   }
+  },
+  "newClassAlreadyInPublicTop300": {
+   "2021-01": 0,
+   "2021-02": 0,
+   "2021-03": 0,
+   "2021-04": 48,
+   "2022-01": 0,
+   "2022-02": 0,
+   "2022-03": 47,
+   "2022-04": 43,
+   "2023-01": 0,
+   "2023-02": 47,
+   "2023-03": 48,
+   "2023-04": 48,
+   "2024-01": 0,
+   "2024-02": 0,
+   "2024-03": 38,
+   "2024-04": 37,
+   "2025-01": 0,
+   "2025-02": 35,
+   "2025-03": 55,
+   "2025-04": 55,
+   "2026-01": 0,
+   "2026-02": 12,
+   "2026-03": 39,
+   "2026-04": 40
+  }
+ },
+ "otherSpellings": {
+  "legal first name": {
+   "playersWhoseNameDiffers": 61,
+   "of": 348,
+   "as the app does it": {
+    "right": 36,
+    "wrongPlayer": 5,
+    "unmatched": 20
+   },
+   "same position only": {
+    "right": 36,
+    "wrongPlayer": 3,
+    "unmatched": 22
+   },
+   "same position and first names that start alike": {
+    "right": 27,
+    "wrongPlayer": 1,
+    "unmatched": 33
+   },
+   "same position, and first names alike or same team (proposed)": {
+    "right": 37,
+    "wrongPlayer": 2,
+    "unmatched": 22
+   },
+   "without the last-resort step": {
+    "right": 3,
+    "wrongPlayer": 1,
+    "unmatched": 57
+   }
+  },
+  "football first name": {
+   "playersWhoseNameDiffers": 5,
+   "of": 348,
+   "as the app does it": {
+    "right": 5,
+    "wrongPlayer": 0,
+    "unmatched": 0
+   },
+   "same position only": {
+    "right": 5,
+    "wrongPlayer": 0,
+    "unmatched": 0
+   },
+   "same position and first names that start alike": {
+    "right": 5,
+    "wrongPlayer": 0,
+    "unmatched": 0
+   },
+   "same position, and first names alike or same team (proposed)": {
+    "right": 5,
+    "wrongPlayer": 0,
+    "unmatched": 0
+   },
+   "without the last-resort step": {
+    "right": 3,
+    "wrongPlayer": 0,
+    "unmatched": 2
+   }
+  }
+ },
+ "namesakes": {
+  "fantasyPlayersInDatabase": 2872,
+  "sameNameAndPositionGroups": 6
+ }
+}

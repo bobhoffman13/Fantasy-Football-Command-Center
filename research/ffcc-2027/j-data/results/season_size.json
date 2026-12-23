@@ -1,0 +1,79 @@
+{
+ "label": "SYNTHETIC activity, ASSUMED rates",
+ "rates": {
+  "rosterMovesPerLeagueDayInSeason": 4,
+  "rosterMovesPerDynastyDayOffseason": 0.4,
+  "transactionsPerLeagueWeek": 40,
+  "transactionsPerDynastyWeekOffseason": 4,
+  "dynastyRankingChangesPerWeek": 0.8,
+  "playersTracked": 700,
+  "statusChangesPerDayInSeason": 60,
+  "decisionsPerWeek": 120
+ },
+ "perStream": {
+  "rank.pp.weekly": {
+   "observations": 616,
+   "versions": 616,
+   "rawMB": 3.26,
+   "storedMB": 1.27
+  },
+  "sleeper.rosters": {
+   "observations": 1621,
+   "versions": 1244,
+   "rawMB": 4.51,
+   "storedMB": 1.22
+  },
+  "sleeper.transactions": {
+   "observations": 1331,
+   "versions": 1331,
+   "rawMB": 4.03,
+   "storedMB": 0.93
+  },
+  "nfl.status": {
+   "observations": 228,
+   "versions": 228,
+   "rawMB": 4.87,
+   "storedMB": 0.71
+  },
+  "rank.pp.dynasty": {
+   "observations": 53,
+   "versions": 47,
+   "rawMB": 0.93,
+   "storedMB": 0.29
+  },
+  "market.values": {
+   "observations": 159,
+   "versions": 159,
+   "rawMB": 0.82,
+   "storedMB": 0.25
+  },
+  "decision": {
+   "observations": 44,
+   "versions": 44,
+   "rawMB": 1.78,
+   "storedMB": 0.24
+  },
+  "sleeper.picks": {
+   "observations": 1095,
+   "versions": 51,
+   "rawMB": 0.43,
+   "storedMB": 0.03
+  },
+  "nfl.lines": {
+   "observations": 44,
+   "versions": 44,
+   "rawMB": 0.02,
+   "storedMB": 0.01
+  }
+ },
+ "logLines": 5194,
+ "blobMB": 4.95,
+ "totalMB": 6.99,
+ "afterThinningMB": 4.85,
+ "versionsThinned": 1480,
+ "verified": true,
+ "gitRepository": {
+  "commits": 365,
+  "packedMB": 6.16
+ }
+}

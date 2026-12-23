@@ -1,0 +1,4031 @@
+{
+ "_meta": {
+  "evidence": "REAL, walk forward: each season predicted from earlier seasons only (2019 is training only)",
+  "seasons": "2020 to 2025 (6 independent seasons)",
+  "interval": "t interval, one number per season",
+  "scoring": "half-PPR season totals in fantasy weeks",
+  "definitions": {
+   "breakout": {
+    "RB": 24,
+    "WR": 24,
+    "QB": 12,
+    "TE": 12
+   },
+   "collapse_outside": {
+    "RB": 36,
+    "WR": 36,
+    "QB": 18,
+    "TE": 18
+   },
+   "pool": {
+    "RB": 80,
+    "WR": 100,
+    "QB": 40,
+    "TE": 40
+   }
+  },
+  "redraft_surplus": "season points minus the points usual for that consensus rank",
+  "dynasty_excess": "change of dynasty value from September (6 months: to March, 12: to September) against other players at the same price"
+ },
+ "breakout": {
+  "candidates": 1128,
+  "happened": 155,
+  "per_season": 25.8333,
+  "share": 0.1374,
+  "share_mostly_missed_games": 0.0,
+  "models": {
+   "consensus rank only": {
+    "log_loss": {
+     "est": 0.3617,
+     "ci95": [
+      0.3267,
+      0.3967
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "log_loss_gain_over_rank": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "seasons": 6,
+     "positive": 0
+    },
+    "right_among_ten": {
+     "est": 2.8333,
+     "ci95": [
+      1.6065,
+      4.0602
+     ],
+     "p": 0.0019,
+     "seasons": 6,
+     "positive": 6
+    },
+    "right_among_ten_minus_rank": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "seasons": 6,
+     "positive": 0
+    },
+    "expected_right_among_ten": 4.0238,
+    "overlap_with_rank_list": 1.0,
+    "mix": {
+     "RB": 25,
+     "QB": 20,
+     "TE": 14,
+     "WR": 1
+    },
+    "mean_rank_of_ten": 19.5,
+    "calibration_slope": 0.9117,
+    "reliability": [
+     {
+      "bin": "(0.0, 0.1]",
+      "n": 628,
+      "predicted": 0.0548,
+      "observed": 0.051
+     },
+     {
+      "bin": "(0.1, 0.2]",
+      "n": 275,
+      "predicted": 0.1412,
+      "observed": 0.2109
+     },
+     {
+      "bin": "(0.2, 0.3]",
+      "n": 131,
+      "predicted": 0.2416,
+      "observed": 0.2672
+     },
+     {
+      "bin": "(0.3, 0.4]",
+      "n": 67,
+      "predicted": 0.3435,
+      "observed": 0.3582
+     },
+     {
+      "bin": "(0.4, 0.6]",
+      "n": 27,
+      "predicted": 0.442,
+      "observed": 0.2222
+     }
+    ],
+    "redraft_surplus_points_of_ten": {
+     "est": 4.5626,
+     "ci95": [
+      -14.3356,
+      23.4608
+     ],
+     "p": 0.562,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_oneqb_6": {
+     "est": -0.1141,
+     "ci95": [
+      -0.5088,
+      0.2806
+     ],
+     "p": 0.4908,
+     "seasons": 6,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_oneqb_12": {
+     "est": -0.201,
+     "ci95": [
+      -0.5911,
+      0.189
+     ],
+     "p": 0.2425,
+     "seasons": 6,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_dsf_6": {
+     "est": -0.0586,
+     "ci95": [
+      -0.3724,
+      0.2552
+     ],
+     "p": 0.6315,
+     "seasons": 5,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_dsf_12": {
+     "est": -0.0947,
+     "ci95": [
+      -0.4599,
+      0.2706
+     ],
+     "p": 0.5115,
+     "seasons": 5,
+     "positive": 3
+    }
+   },
+   "rank + our projection": {
+    "log_loss": {
+     "est": 0.364,
+     "ci95": [
+      0.3282,
+      0.3998
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "log_loss_gain_over_rank": {
+     "est": -0.0023,
+     "ci95": [
+      -0.0076,
+      0.0029
+     ],
+     "p": 0.3046,
+     "seasons": 6,
+     "positive": 3
+    },
+    "right_among_ten": {
+     "est": 2.8333,
+     "ci95": [
+      1.8015,
+      3.8651
+     ],
+     "p": 0.0009,
+     "seasons": 6,
+     "positive": 6
+    },
+    "right_among_ten_minus_rank": {
+     "est": -0.0,
+     "ci95": [
+      -0.6637,
+      0.6637
+     ],
+     "p": 1.0,
+     "seasons": 6,
+     "positive": 1
+    },
+    "expected_right_among_ten": 4.0777,
+    "overlap_with_rank_list": 0.95,
+    "mix": {
+     "RB": 27,
+     "QB": 19,
+     "TE": 13,
+     "WR": 1
+    },
+    "mean_rank_of_ten": 19.95,
+    "calibration_slope": 0.8744,
+    "reliability": [
+     {
+      "bin": "(0.0, 0.1]",
+      "n": 628,
+      "predicted": 0.0545,
+      "observed": 0.0541
+     },
+     {
+      "bin": "(0.1, 0.2]",
+      "n": 278,
+      "predicted": 0.1414,
+      "observed": 0.2014
+     },
+     {
+      "bin": "(0.2, 0.3]",
+      "n": 128,
+      "predicted": 0.2448,
+      "observed": 0.2812
+     },
+     {
+      "bin": "(0.3, 0.4]",
+      "n": 65,
+      "predicted": 0.3454,
+      "observed": 0.3538
+     },
+     {
+      "bin": "(0.4, 0.6]",
+      "n": 29,
+      "predicted": 0.4471,
+      "observed": 0.2069
+     }
+    ],
+    "redraft_surplus_points_of_ten": {
+     "est": 4.5541,
+     "ci95": [
+      -11.1482,
+      20.2565
+     ],
+     "p": 0.4895,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_oneqb_6": {
+     "est": -0.0393,
+     "ci95": [
+      -0.4524,
+      0.3738
+     ],
+     "p": 0.8165,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_oneqb_12": {
+     "est": -0.1171,
+     "ci95": [
+      -0.5526,
+      0.3184
+     ],
+     "p": 0.5202,
+     "seasons": 6,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_dsf_6": {
+     "est": -0.018,
+     "ci95": [
+      -0.3903,
+      0.3543
+     ],
+     "p": 0.8997,
+     "seasons": 5,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_dsf_12": {
+     "est": -0.0468,
+     "ci95": [
+      -0.4876,
+      0.3939
+     ],
+     "p": 0.7827,
+     "seasons": 5,
+     "positive": 3
+    }
+   },
+   "rank + named features": {
+    "log_loss": {
+     "est": 0.3654,
+     "ci95": [
+      0.3282,
+      0.4027
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "log_loss_gain_over_rank": {
+     "est": -0.0038,
+     "ci95": [
+      -0.0086,
+      0.0011
+     ],
+     "p": 0.1035,
+     "seasons": 6,
+     "positive": 2
+    },
+    "right_among_ten": {
+     "est": 3.0,
+     "ci95": [
+      1.5159,
+      4.4841
+     ],
+     "p": 0.0035,
+     "seasons": 6,
+     "positive": 6
+    },
+    "right_among_ten_minus_rank": {
+     "est": 0.1667,
+     "ci95": [
+      -0.2618,
+      0.5951
+     ],
+     "p": 0.3632,
+     "seasons": 6,
+     "positive": 1
+    },
+    "expected_right_among_ten": 4.1353,
+    "overlap_with_rank_list": 0.8667,
+    "mix": {
+     "RB": 23,
+     "QB": 20,
+     "TE": 14,
+     "WR": 3
+    },
+    "mean_rank_of_ten": 19.5333,
+    "calibration_slope": 0.8414,
+    "reliability": [
+     {
+      "bin": "(0.0, 0.1]",
+      "n": 634,
+      "predicted": 0.0535,
+      "observed": 0.0568
+     },
+     {
+      "bin": "(0.1, 0.2]",
+      "n": 272,
+      "predicted": 0.1452,
+      "observed": 0.1912
+     },
+     {
+      "bin": "(0.2, 0.3]",
+      "n": 130,
+      "predicted": 0.2443,
+      "observed": 0.2769
+     },
+     {
+      "bin": "(0.3, 0.4]",
+      "n": 57,
+      "predicted": 0.3455,
+      "observed": 0.386
+     },
+     {
+      "bin": "(0.4, 0.6]",
+      "n": 35,
+      "predicted": 0.4421,
+      "observed": 0.2571
+     }
+    ],
+    "redraft_surplus_points_of_ten": {
+     "est": 8.2925,
+     "ci95": [
+      -11.0318,
+      27.6167
+     ],
+     "p": 0.3202,
+     "seasons": 6,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_oneqb_6": {
+     "est": -0.0091,
+     "ci95": [
+      -0.3925,
+      0.3743
+     ],
+     "p": 0.9537,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_oneqb_12": {
+     "est": -0.025,
+     "ci95": [
+      -0.4093,
+      0.3593
+     ],
+     "p": 0.8736,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_dsf_6": {
+     "est": 0.0346,
+     "ci95": [
+      -0.2425,
+      0.3117
+     ],
+     "p": 0.7463,
+     "seasons": 5,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_dsf_12": {
+     "est": 0.0434,
+     "ci95": [
+      -0.2654,
+      0.3522
+     ],
+     "p": 0.7164,
+     "seasons": 5,
+     "positive": 3
+    }
+   },
+   "rank + named features + our projection": {
+    "log_loss": {
+     "est": 0.3659,
+     "ci95": [
+      0.328,
+      0.4038
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "log_loss_gain_over_rank": {
+     "est": -0.0042,
+     "ci95": [
+      -0.0099,
+      0.0015
+     ],
+     "p": 0.1173,
+     "seasons": 6,
+     "positive": 2
+    },
+    "right_among_ten": {
+     "est": 3.0,
+     "ci95": [
+      1.5159,
+      4.4841
+     ],
+     "p": 0.0035,
+     "seasons": 6,
+     "positive": 6
+    },
+    "right_among_ten_minus_rank": {
+     "est": 0.1667,
+     "ci95": [
+      -0.2618,
+      0.5951
+     ],
+     "p": 0.3632,
+     "seasons": 6,
+     "positive": 1
+    },
+    "expected_right_among_ten": 4.1442,
+    "overlap_with_rank_list": 0.8833,
+    "mix": {
+     "RB": 24,
+     "QB": 20,
+     "TE": 14,
+     "WR": 2
+    },
+    "mean_rank_of_ten": 19.5667,
+    "calibration_slope": 0.8355,
+    "reliability": [
+     {
+      "bin": "(0.0, 0.1]",
+      "n": 633,
+      "predicted": 0.0533,
+      "observed": 0.0569
+     },
+     {
+      "bin": "(0.1, 0.2]",
+      "n": 272,
+      "predicted": 0.1444,
+      "observed": 0.1912
+     },
+     {
+      "bin": "(0.2, 0.3]",
+      "n": 132,
+      "predicted": 0.2447,
+      "observed": 0.2803
+     },
+     {
+      "bin": "(0.3, 0.4]",
+      "n": 56,
+      "predicted": 0.3461,
+      "observed": 0.375
+     },
+     {
+      "bin": "(0.4, 0.6]",
+      "n": 35,
+      "predicted": 0.4437,
+      "observed": 0.2571
+     }
+    ],
+    "redraft_surplus_points_of_ten": {
+     "est": 9.3942,
+     "ci95": [
+      -8.8252,
+      27.6136
+     ],
+     "p": 0.2424,
+     "seasons": 6,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_oneqb_6": {
+     "est": -0.0433,
+     "ci95": [
+      -0.4572,
+      0.3705
+     ],
+     "p": 0.7986,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_oneqb_12": {
+     "est": -0.0599,
+     "ci95": [
+      -0.4628,
+      0.343
+     ],
+     "p": 0.7181,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_dsf_6": {
+     "est": 0.0216,
+     "ci95": [
+      -0.2726,
+      0.3159
+     ],
+     "p": 0.8481,
+     "seasons": 5,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_dsf_12": {
+     "est": 0.0314,
+     "ci95": [
+      -0.2899,
+      0.3527
+     ],
+     "p": 0.7997,
+     "seasons": 5,
+     "positive": 3
+    }
+   },
+   "small gradient boosting, everything": {
+    "log_loss": {
+     "est": 0.3656,
+     "ci95": [
+      0.3354,
+      0.3958
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "log_loss_gain_over_rank": {
+     "est": -0.0039,
+     "ci95": [
+      -0.0176,
+      0.0098
+     ],
+     "p": 0.4937,
+     "seasons": 6,
+     "positive": 2
+    },
+    "right_among_ten": {
+     "est": 3.5,
+     "ci95": [
+      1.7756,
+      5.2244
+     ],
+     "p": 0.0034,
+     "seasons": 6,
+     "positive": 6
+    },
+    "right_among_ten_minus_rank": {
+     "est": 0.6667,
+     "ci95": [
+      -1.0471,
+      2.3804
+     ],
+     "p": 0.3632,
+     "seasons": 6,
+     "positive": 3
+    },
+    "expected_right_among_ten": 2.7013,
+    "overlap_with_rank_list": 0.4667,
+    "mix": {
+     "RB": 21,
+     "QB": 18,
+     "TE": 12,
+     "WR": 9
+    },
+    "mean_rank_of_ten": 23.05,
+    "calibration_slope": 1.2688,
+    "reliability": [
+     {
+      "bin": "(0.0, 0.1]",
+      "n": 638,
+      "predicted": 0.0698,
+      "observed": 0.0596
+     },
+     {
+      "bin": "(0.1, 0.2]",
+      "n": 291,
+      "predicted": 0.1469,
+      "observed": 0.2027
+     },
+     {
+      "bin": "(0.2, 0.3]",
+      "n": 186,
+      "predicted": 0.244,
+      "observed": 0.2903
+     },
+     {
+      "bin": "(0.3, 0.4]",
+      "n": 13,
+      "predicted": 0.3106,
+      "observed": 0.3077
+     }
+    ],
+    "redraft_surplus_points_of_ten": {
+     "est": 19.014,
+     "ci95": [
+      -1.7882,
+      39.8162
+     ],
+     "p": 0.0656,
+     "seasons": 6,
+     "positive": 5
+    },
+    "dynasty_excess_of_ten_oneqb_6": {
+     "est": 0.1457,
+     "ci95": [
+      -0.1373,
+      0.4287
+     ],
+     "p": 0.243,
+     "seasons": 6,
+     "positive": 5
+    },
+    "dynasty_excess_of_ten_oneqb_12": {
+     "est": 0.0445,
+     "ci95": [
+      -0.2567,
+      0.3457
+     ],
+     "p": 0.7195,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_dsf_6": {
+     "est": 0.123,
+     "ci95": [
+      -0.0233,
+      0.2692
+     ],
+     "p": 0.0798,
+     "seasons": 5,
+     "positive": 5
+    },
+    "dynasty_excess_of_ten_dsf_12": {
+     "est": 0.0798,
+     "ci95": [
+      -0.0726,
+      0.2321
+     ],
+     "p": 0.2197,
+     "seasons": 5,
+     "positive": 3
+    }
+   },
+   "players it happened to": {
+    "dynasty_excess_oneqb_6": {
+     "est": 1.0139,
+     "ci95": [
+      0.7424,
+      1.2855
+     ],
+     "p": 0.0002,
+     "seasons": 6,
+     "positive": 6
+    },
+    "dynasty_excess_dsf_6": {
+     "est": 0.9871,
+     "ci95": [
+      0.5812,
+      1.3931
+     ],
+     "p": 0.0025,
+     "seasons": 5,
+     "positive": 5
+    },
+    "dynasty_excess_oneqb_12": {
+     "est": 1.1182,
+     "ci95": [
+      0.8133,
+      1.4231
+     ],
+     "p": 0.0002,
+     "seasons": 6,
+     "positive": 6
+    },
+    "dynasty_excess_dsf_12": {
+     "est": 1.0919,
+     "ci95": [
+      0.6305,
+      1.5533
+     ],
+     "p": 0.0028,
+     "seasons": 5,
+     "positive": 5
+    }
+   }
+  },
+  "base_rates_2019_2025": {
+   "position": {
+    "QB": {
+     "n": 196,
+     "rate": 0.1786,
+     "expected_from_rank": 0.1771,
+     "mostly_missed_games": 0.0
+    },
+    "RB": {
+     "n": 392,
+     "rate": 0.1224,
+     "expected_from_rank": 0.1227,
+     "mostly_missed_games": 0.0
+    },
+    "TE": {
+     "n": 196,
+     "rate": 0.1633,
+     "expected_from_rank": 0.1636,
+     "mostly_missed_games": 0.0
+    },
+    "WR": {
+     "n": 532,
+     "rate": 0.1165,
+     "expected_from_rank": 0.1168,
+     "mostly_missed_games": 0.0
+    }
+   },
+   "position_and_distance": {
+    "QB up to 25% outside": {
+     "n": 21,
+     "rate": 0.4286,
+     "expected_from_rank": 0.4505,
+     "mostly_missed_games": 0.0
+    },
+    "QB 25 to 50%": {
+     "n": 21,
+     "rate": 0.4286,
+     "expected_from_rank": 0.3279,
+     "mostly_missed_games": 0.0
+    },
+    "QB 50 to 100%": {
+     "n": 42,
+     "rate": 0.2381,
+     "expected_from_rank": 0.2091,
+     "mostly_missed_games": 0.0
+    },
+    "QB more than double": {
+     "n": 112,
+     "rate": 0.0625,
+     "expected_from_rank": 0.0856,
+     "mostly_missed_games": 0.0
+    },
+    "RB up to 25% outside": {
+     "n": 42,
+     "rate": 0.3333,
+     "expected_from_rank": 0.3605,
+     "mostly_missed_games": 0.0
+    },
+    "RB 25 to 50%": {
+     "n": 42,
+     "rate": 0.2619,
+     "expected_from_rank": 0.2408,
+     "mostly_missed_games": 0.0
+    },
+    "RB 50 to 100%": {
+     "n": 84,
+     "rate": 0.1786,
+     "expected_from_rank": 0.1394,
+     "mostly_missed_games": 0.0
+    },
+    "RB more than double": {
+     "n": 224,
+     "rate": 0.0357,
+     "expected_from_rank": 0.0496,
+     "mostly_missed_games": 0.0
+    },
+    "TE up to 25% outside": {
+     "n": 21,
+     "rate": 0.3333,
+     "expected_from_rank": 0.3476,
+     "mostly_missed_games": 0.0
+    },
+    "TE 25 to 50%": {
+     "n": 21,
+     "rate": 0.2857,
+     "expected_from_rank": 0.2682,
+     "mostly_missed_games": 0.0
+    },
+    "TE 50 to 100%": {
+     "n": 42,
+     "rate": 0.1429,
+     "expected_from_rank": 0.1906,
+     "mostly_missed_games": 0.0
+    },
+    "TE more than double": {
+     "n": 112,
+     "rate": 0.1161,
+     "expected_from_rank": 0.0994,
+     "mostly_missed_games": 0.0
+    },
+    "WR up to 25% outside": {
+     "n": 42,
+     "rate": 0.3333,
+     "expected_from_rank": 0.3469,
+     "mostly_missed_games": 0.0
+    },
+    "WR 25 to 50%": {
+     "n": 42,
+     "rate": 0.2143,
+     "expected_from_rank": 0.2549,
+     "mostly_missed_games": 0.0
+    },
+    "WR 50 to 100%": {
+     "n": 84,
+     "rate": 0.2024,
+     "expected_from_rank": 0.1695,
+     "mostly_missed_games": 0.0
+    },
+    "WR more than double": {
+     "n": 364,
+     "rate": 0.0604,
+     "expected_from_rank": 0.0621,
+     "mostly_missed_games": 0.0
+    }
+   },
+   "age_group": {
+    "old": {
+     "n": 309,
+     "rate": 0.1294,
+     "expected_from_rank": 0.1405,
+     "mostly_missed_games": 0.0
+    },
+    "prime": {
+     "n": 461,
+     "rate": 0.141,
+     "expected_from_rank": 0.1439,
+     "mostly_missed_games": 0.0
+    },
+    "young": {
+     "n": 546,
+     "rate": 0.1319,
+     "expected_from_rank": 0.1232,
+     "mostly_missed_games": 0.0
+    }
+   },
+   "position_and_age_group": {
+    "QB old": {
+     "n": 39,
+     "rate": 0.1795,
+     "expected_from_rank": 0.2269,
+     "mostly_missed_games": 0.0
+    },
+    "QB prime": {
+     "n": 76,
+     "rate": 0.1842,
+     "expected_from_rank": 0.1576,
+     "mostly_missed_games": 0.0
+    },
+    "QB young": {
+     "n": 81,
+     "rate": 0.1728,
+     "expected_from_rank": 0.1715,
+     "mostly_missed_games": 0.0
+    },
+    "RB old": {
+     "n": 141,
+     "rate": 0.1206,
+     "expected_from_rank": 0.1274,
+     "mostly_missed_games": 0.0
+    },
+    "RB prime": {
+     "n": 113,
+     "rate": 0.1504,
+     "expected_from_rank": 0.1372,
+     "mostly_missed_games": 0.0
+    },
+    "RB young": {
+     "n": 138,
+     "rate": 0.1014,
+     "expected_from_rank": 0.1059,
+     "mostly_missed_games": 0.0
+    },
+    "TE old": {
+     "n": 38,
+     "rate": 0.2368,
+     "expected_from_rank": 0.1487,
+     "mostly_missed_games": 0.0
+    },
+    "TE prime": {
+     "n": 88,
+     "rate": 0.125,
+     "expected_from_rank": 0.1742,
+     "mostly_missed_games": 0.0
+    },
+    "TE young": {
+     "n": 70,
+     "rate": 0.1714,
+     "expected_from_rank": 0.1584,
+     "mostly_missed_games": 0.0
+    },
+    "WR old": {
+     "n": 91,
+     "rate": 0.0769,
+     "expected_from_rank": 0.1205,
+     "mostly_missed_games": 0.0
+    },
+    "WR prime": {
+     "n": 184,
+     "rate": 0.125,
+     "expected_from_rank": 0.1278,
+     "mostly_missed_games": 0.0
+    },
+    "WR young": {
+     "n": 257,
+     "rate": 0.1245,
+     "expected_from_rank": 0.1076,
+     "mostly_missed_games": 0.0
+    }
+   },
+   "nfl_season": {
+    "1": {
+     "n": 230,
+     "rate": 0.1087,
+     "expected_from_rank": 0.1004,
+     "mostly_missed_games": 0.0
+    },
+    "2": {
+     "n": 222,
+     "rate": 0.1622,
+     "expected_from_rank": 0.1385,
+     "mostly_missed_games": 0.0
+    },
+    "3": {
+     "n": 161,
+     "rate": 0.087,
+     "expected_from_rank": 0.1263,
+     "mostly_missed_games": 0.0
+    },
+    "4-6": {
+     "n": 361,
+     "rate": 0.1634,
+     "expected_from_rank": 0.1455,
+     "mostly_missed_games": 0.0
+    },
+    "7+": {
+     "n": 342,
+     "rate": 0.1257,
+     "expected_from_rank": 0.1472,
+     "mostly_missed_games": 0.0
+    }
+   }
+  }
+ },
+ "collapse": {
+  "candidates": 432,
+  "happened": 104,
+  "per_season": 17.3333,
+  "share": 0.2407,
+  "share_mostly_missed_games": 0.5288,
+  "models": {
+   "consensus rank only": {
+    "log_loss": {
+     "est": 0.5681,
+     "ci95": [
+      0.4818,
+      0.6544
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "log_loss_gain_over_rank": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "seasons": 6,
+     "positive": 0
+    },
+    "right_among_ten": {
+     "est": 2.8333,
+     "ci95": [
+      1.4385,
+      4.2282
+     ],
+     "p": 0.0034,
+     "seasons": 6,
+     "positive": 6
+    },
+    "right_among_ten_minus_rank": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "seasons": 6,
+     "positive": 0
+    },
+    "expected_right_among_ten": 3.9276,
+    "overlap_with_rank_list": 1.0,
+    "mix": {
+     "TE": 45,
+     "QB": 11,
+     "WR": 4
+    },
+    "mean_rank_of_ten": 8.6833,
+    "calibration_slope": 0.2098,
+    "reliability": [
+     {
+      "bin": "(0.0, 0.1]",
+      "n": 26,
+      "predicted": 0.065,
+      "observed": 0.2692
+     },
+     {
+      "bin": "(0.1, 0.2]",
+      "n": 152,
+      "predicted": 0.1667,
+      "observed": 0.2039
+     },
+     {
+      "bin": "(0.2, 0.3]",
+      "n": 201,
+      "predicted": 0.241,
+      "observed": 0.2537
+     },
+     {
+      "bin": "(0.3, 0.4]",
+      "n": 29,
+      "predicted": 0.34,
+      "observed": 0.2414
+     },
+     {
+      "bin": "(0.4, 0.6]",
+      "n": 21,
+      "predicted": 0.4635,
+      "observed": 0.2857
+     },
+     {
+      "bin": "(0.6, 1.0]",
+      "n": 3,
+      "predicted": 0.6546,
+      "observed": 0.6667
+     }
+    ],
+    "redraft_surplus_points_of_ten": {
+     "est": 9.8349,
+     "ci95": [
+      -3.6404,
+      23.3102
+     ],
+     "p": 0.1195,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_oneqb_6": {
+     "est": 0.0288,
+     "ci95": [
+      -0.1776,
+      0.2352
+     ],
+     "p": 0.7347,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_oneqb_12": {
+     "est": 0.0755,
+     "ci95": [
+      -0.1175,
+      0.2685
+     ],
+     "p": 0.3606,
+     "seasons": 6,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_dsf_6": {
+     "est": 0.0723,
+     "ci95": [
+      -0.1084,
+      0.2529
+     ],
+     "p": 0.329,
+     "seasons": 5,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_dsf_12": {
+     "est": 0.0804,
+     "ci95": [
+      -0.0694,
+      0.2301
+     ],
+     "p": 0.2105,
+     "seasons": 5,
+     "positive": 4
+    }
+   },
+   "rank + our projection": {
+    "log_loss": {
+     "est": 0.5678,
+     "ci95": [
+      0.4823,
+      0.6534
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "log_loss_gain_over_rank": {
+     "est": 0.0003,
+     "ci95": [
+      -0.0023,
+      0.0028
+     ],
+     "p": 0.7928,
+     "seasons": 6,
+     "positive": 5
+    },
+    "right_among_ten": {
+     "est": 2.6667,
+     "ci95": [
+      0.9529,
+      4.3804
+     ],
+     "p": 0.0103,
+     "seasons": 6,
+     "positive": 5
+    },
+    "right_among_ten_minus_rank": {
+     "est": -0.1667,
+     "ci95": [
+      -0.5951,
+      0.2618
+     ],
+     "p": 0.3632,
+     "seasons": 6,
+     "positive": 0
+    },
+    "expected_right_among_ten": 3.9177,
+    "overlap_with_rank_list": 0.9667,
+    "mix": {
+     "TE": 44,
+     "QB": 10,
+     "WR": 6
+    },
+    "mean_rank_of_ten": 8.8833,
+    "calibration_slope": 0.2184,
+    "reliability": [
+     {
+      "bin": "(0.0, 0.1]",
+      "n": 26,
+      "predicted": 0.0649,
+      "observed": 0.2692
+     },
+     {
+      "bin": "(0.1, 0.2]",
+      "n": 153,
+      "predicted": 0.1652,
+      "observed": 0.2222
+     },
+     {
+      "bin": "(0.2, 0.3]",
+      "n": 201,
+      "predicted": 0.2405,
+      "observed": 0.2388
+     },
+     {
+      "bin": "(0.3, 0.4]",
+      "n": 29,
+      "predicted": 0.3414,
+      "observed": 0.2414
+     },
+     {
+      "bin": "(0.4, 0.6]",
+      "n": 20,
+      "predicted": 0.4661,
+      "observed": 0.3
+     },
+     {
+      "bin": "(0.6, 1.0]",
+      "n": 3,
+      "predicted": 0.6561,
+      "observed": 0.6667
+     }
+    ],
+    "redraft_surplus_points_of_ten": {
+     "est": 9.368,
+     "ci95": [
+      -5.1755,
+      23.9114
+     ],
+     "p": 0.1587,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_oneqb_6": {
+     "est": 0.0455,
+     "ci95": [
+      -0.1539,
+      0.2449
+     ],
+     "p": 0.5827,
+     "seasons": 6,
+     "positive": 5
+    },
+    "dynasty_excess_of_ten_oneqb_12": {
+     "est": 0.0974,
+     "ci95": [
+      -0.0847,
+      0.2794
+     ],
+     "p": 0.2277,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_dsf_6": {
+     "est": 0.0753,
+     "ci95": [
+      -0.0942,
+      0.2447
+     ],
+     "p": 0.285,
+     "seasons": 5,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_dsf_12": {
+     "est": 0.0917,
+     "ci95": [
+      -0.0285,
+      0.2118
+     ],
+     "p": 0.1016,
+     "seasons": 5,
+     "positive": 5
+    }
+   },
+   "rank + named features": {
+    "log_loss": {
+     "est": 0.572,
+     "ci95": [
+      0.4856,
+      0.6584
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "log_loss_gain_over_rank": {
+     "est": -0.0039,
+     "ci95": [
+      -0.0144,
+      0.0066
+     ],
+     "p": 0.3812,
+     "seasons": 6,
+     "positive": 1
+    },
+    "right_among_ten": {
+     "est": 3.0,
+     "ci95": [
+      1.5159,
+      4.4841
+     ],
+     "p": 0.0035,
+     "seasons": 6,
+     "positive": 6
+    },
+    "right_among_ten_minus_rank": {
+     "est": 0.1667,
+     "ci95": [
+      -0.2618,
+      0.5951
+     ],
+     "p": 0.3632,
+     "seasons": 6,
+     "positive": 1
+    },
+    "expected_right_among_ten": 3.9607,
+    "overlap_with_rank_list": 0.8833,
+    "mix": {
+     "TE": 43,
+     "QB": 9,
+     "WR": 7,
+     "RB": 1
+    },
+    "mean_rank_of_ten": 9.5,
+    "calibration_slope": 0.1731,
+    "reliability": [
+     {
+      "bin": "(0.0, 0.1]",
+      "n": 28,
+      "predicted": 0.0661,
+      "observed": 0.25
+     },
+     {
+      "bin": "(0.1, 0.2]",
+      "n": 150,
+      "predicted": 0.162,
+      "observed": 0.2067
+     },
+     {
+      "bin": "(0.2, 0.3]",
+      "n": 192,
+      "predicted": 0.2441,
+      "observed": 0.2448
+     },
+     {
+      "bin": "(0.3, 0.4]",
+      "n": 41,
+      "predicted": 0.3359,
+      "observed": 0.2927
+     },
+     {
+      "bin": "(0.4, 0.6]",
+      "n": 17,
+      "predicted": 0.4748,
+      "observed": 0.2941
+     },
+     {
+      "bin": "(0.6, 1.0]",
+      "n": 4,
+      "predicted": 0.6476,
+      "observed": 0.5
+     }
+    ],
+    "redraft_surplus_points_of_ten": {
+     "est": 7.3649,
+     "ci95": [
+      -4.4304,
+      19.1602
+     ],
+     "p": 0.1694,
+     "seasons": 6,
+     "positive": 4
+    },
+    "dynasty_excess_of_ten_oneqb_6": {
+     "est": -0.0417,
+     "ci95": [
+      -0.1855,
+      0.1021
+     ],
+     "p": 0.4897,
+     "seasons": 6,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_oneqb_12": {
+     "est": -0.0222,
+     "ci95": [
+      -0.1369,
+      0.0924
+     ],
+     "p": 0.6392,
+     "seasons": 6,
+     "positive": 2
+    },
+    "dynasty_excess_of_ten_dsf_6": {
+     "est": -0.0593,
+     "ci95": [
+      -0.1512,
+      0.0325
+     ],
+     "p": 0.1474,
+     "seasons": 5,
+     "positive": 1
+    },
+    "dynasty_excess_of_ten_dsf_12": {
+     "est": -0.0661,
+     "ci95": [
+      -0.178,
+      0.0459
+     ],
+     "p": 0.1765,
+     "seasons": 5,
+     "positive": 2
+    }
+   },
+   "rank + named features + our projection": {
+    "log_loss": {
+     "est": 0.572,
+     "ci95": [
+      0.4859,
+      0.658
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "log_loss_gain_over_rank": {
+     "est": -0.0038,
+     "ci95": [
+      -0.0156,
+      0.0079
+     ],
+     "p": 0.4378,
+     "seasons": 6,
+     "positive": 2
+    },
+    "right_among_ten": {
+     "est": 3.0,
+     "ci95": [
+      1.5159,
+      4.4841
+     ],
+     "p": 0.0035,
+     "seasons": 6,
+     "positive": 6
+    },
+    "right_among_ten_minus_rank": {
+     "est": 0.1667,
+     "ci95": [
+      -0.2618,
+      0.5951
+     ],
+     "p": 0.3632,
+     "seasons": 6,
+     "positive": 1
+    },
+    "expected_right_among_ten": 3.9607,
+    "overlap_with_rank_list": 0.8833,
+    "mix": {
+     "TE": 43,
+     "QB": 9,
+     "WR": 7,
+     "RB": 1
+    },
+    "mean_rank_of_ten": 9.5167,
+    "calibration_slope": 0.1782,
+    "reliability": [
+     {
+      "bin": "(0.0, 0.1]",
+      "n": 28,
+      "predicted": 0.0661,
+      "observed": 0.2857
+     },
+     {
+      "bin": "(0.1, 0.2]",
+      "n": 155,
+      "predicted": 0.1614,
+      "observed": 0.2065
+     },
+     {
+      "bin": "(0.2, 0.3]",
+      "n": 187,
+      "predicted": 0.2443,
+      "observed": 0.246
+     },
+     {
+      "bin": "(0.3, 0.4]",
+      "n": 41,
+      "predicted": 0.3361,
+      "observed": 0.2683
+     },
+     {
+      "bin": "(0.4, 0.6]",
+      "n": 17,
+      "predicted": 0.4743,
+      "observed": 0.2941
+     },
+     {
+      "bin": "(0.6, 1.0]",
+      "n": 4,
+      "predicted": 0.648,
+      "observed": 0.5
+     }
+    ],
+    "redraft_surplus_points_of_ten": {
+     "est": 8.0296,
+     "ci95": [
+      -3.1662,
+      19.2254
+     ],
+     "p": 0.1246,
+     "seasons": 6,
+     "positive": 5
+    },
+    "dynasty_excess_of_ten_oneqb_6": {
+     "est": -0.046,
+     "ci95": [
+      -0.1943,
+      0.1022
+     ],
+     "p": 0.461,
+     "seasons": 6,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_oneqb_12": {
+     "est": -0.029,
+     "ci95": [
+      -0.1544,
+      0.0964
+     ],
+     "p": 0.5783,
+     "seasons": 6,
+     "positive": 2
+    },
+    "dynasty_excess_of_ten_dsf_6": {
+     "est": -0.0654,
+     "ci95": [
+      -0.1704,
+      0.0396
+     ],
+     "p": 0.1589,
+     "seasons": 5,
+     "positive": 1
+    },
+    "dynasty_excess_of_ten_dsf_12": {
+     "est": -0.0735,
+     "ci95": [
+      -0.201,
+      0.054
+     ],
+     "p": 0.1847,
+     "seasons": 5,
+     "positive": 2
+    }
+   },
+   "small gradient boosting, everything": {
+    "log_loss": {
+     "est": 0.5535,
+     "ci95": [
+      0.4938,
+      0.6132
+     ],
+     "p": 0.0,
+     "seasons": 6,
+     "positive": 6
+    },
+    "log_loss_gain_over_rank": {
+     "est": 0.0146,
+     "ci95": [
+      -0.0276,
+      0.0567
+     ],
+     "p": 0.4146,
+     "seasons": 6,
+     "positive": 2
+    },
+    "right_among_ten": {
+     "est": 2.6667,
+     "ci95": [
+      1.0867,
+      4.2466
+     ],
+     "p": 0.0074,
+     "seasons": 6,
+     "positive": 5
+    },
+    "right_among_ten_minus_rank": {
+     "est": -0.1667,
+     "ci95": [
+      -1.8479,
+      1.5146
+     ],
+     "p": 0.809,
+     "seasons": 6,
+     "positive": 3
+    },
+    "expected_right_among_ten": 2.9956,
+    "overlap_with_rank_list": 0.35,
+    "mix": {
+     "WR": 23,
+     "TE": 17,
+     "RB": 10,
+     "QB": 10
+    },
+    "mean_rank_of_ten": 13.85,
+    "calibration_slope": 0.4592,
+    "reliability": [
+     {
+      "bin": "(0.1, 0.2]",
+      "n": 156,
+      "predicted": 0.1768,
+      "observed": 0.2564
+     },
+     {
+      "bin": "(0.2, 0.3]",
+      "n": 246,
+      "predicted": 0.2366,
+      "observed": 0.2236
+     },
+     {
+      "bin": "(0.3, 0.4]",
+      "n": 30,
+      "predicted": 0.3305,
+      "observed": 0.3
+     }
+    ],
+    "redraft_surplus_points_of_ten": {
+     "est": 4.4464,
+     "ci95": [
+      -13.9787,
+      22.8715
+     ],
+     "p": 0.5622,
+     "seasons": 6,
+     "positive": 3
+    },
+    "dynasty_excess_of_ten_oneqb_6": {
+     "est": -0.151,
+     "ci95": [
+      -0.2657,
+      -0.0363
+     ],
+     "p": 0.0196,
+     "seasons": 6,
+     "positive": 0
+    },
+    "dynasty_excess_of_ten_oneqb_12": {
+     "est": -0.1085,
+     "ci95": [
+      -0.2306,
+      0.0135
+     ],
+     "p": 0.071,
+     "seasons": 6,
+     "positive": 1
+    },
+    "dynasty_excess_of_ten_dsf_6": {
+     "est": -0.098,
+     "ci95": [
+      -0.2297,
+      0.0336
+     ],
+     "p": 0.1075,
+     "seasons": 5,
+     "positive": 1
+    },
+    "dynasty_excess_of_ten_dsf_12": {
+     "est": -0.0825,
+     "ci95": [
+      -0.2485,
+      0.0835
+     ],
+     "p": 0.2398,
+     "seasons": 5,
+     "positive": 1
+    }
+   },
+   "players it happened to": {
+    "dynasty_excess_oneqb_6": {
+     "est": -0.3165,
+     "ci95": [
+      -0.4448,
+      -0.1881
+     ],
+     "p": 0.0014,
+     "seasons": 6,
+     "positive": 0
+    },
+    "dynasty_excess_dsf_6": {
+     "est": -0.3441,
+     "ci95": [
+      -0.5093,
+      -0.1789
+     ],
+     "p": 0.0044,
+     "seasons": 5,
+     "positive": 0
+    },
+    "dynasty_excess_oneqb_12": {
+     "est": -0.3369,
+     "ci95": [
+      -0.4742,
+      -0.1997
+     ],
+     "p": 0.0015,
+     "seasons": 6,
+     "positive": 0
+    },
+    "dynasty_excess_dsf_12": {
+     "est": -0.3723,
+     "ci95": [
+      -0.5402,
+      -0.2044
+     ],
+     "p": 0.0035,
+     "seasons": 5,
+     "positive": 0
+    }
+   }
+  },
+  "base_rates_2019_2025": {
+   "position": {
+    "QB": {
+     "n": 84,
+     "rate": 0.25,
+     "expected_from_rank": 0.2484,
+     "mostly_missed_games": 0.5714
+    },
+    "RB": {
+     "n": 168,
+     "rate": 0.1845,
+     "expected_from_rank": 0.1854,
+     "mostly_missed_games": 0.6129
+    },
+    "TE": {
+     "n": 84,
+     "rate": 0.3095,
+     "expected_from_rank": 0.3088,
+     "mostly_missed_games": 0.4231
+    },
+    "WR": {
+     "n": 168,
+     "rate": 0.244,
+     "expected_from_rank": 0.2444,
+     "mostly_missed_games": 0.4878
+    }
+   },
+   "position_and_distance": {
+    "QB top quarter": {
+     "n": 21,
+     "rate": 0.1429,
+     "expected_from_rank": 0.1336,
+     "mostly_missed_games": 0.6667
+    },
+    "QB second quarter": {
+     "n": 21,
+     "rate": 0.2381,
+     "expected_from_rank": 0.229,
+     "mostly_missed_games": 0.2
+    },
+    "QB lower half": {
+     "n": 42,
+     "rate": 0.3095,
+     "expected_from_rank": 0.3154,
+     "mostly_missed_games": 0.6923
+    },
+    "RB top quarter": {
+     "n": 42,
+     "rate": 0.119,
+     "expected_from_rank": 0.1401,
+     "mostly_missed_games": 1.0
+    },
+    "RB second quarter": {
+     "n": 42,
+     "rate": 0.119,
+     "expected_from_rank": 0.1812,
+     "mostly_missed_games": 0.8
+    },
+    "RB lower half": {
+     "n": 84,
+     "rate": 0.25,
+     "expected_from_rank": 0.2101,
+     "mostly_missed_games": 0.4762
+    },
+    "TE top quarter": {
+     "n": 21,
+     "rate": 0.0952,
+     "expected_from_rank": 0.142,
+     "mostly_missed_games": 0.5
+    },
+    "TE second quarter": {
+     "n": 21,
+     "rate": 0.381,
+     "expected_from_rank": 0.2788,
+     "mostly_missed_games": 0.375
+    },
+    "TE lower half": {
+     "n": 42,
+     "rate": 0.381,
+     "expected_from_rank": 0.4072,
+     "mostly_missed_games": 0.4375
+    },
+    "WR top quarter": {
+     "n": 42,
+     "rate": 0.2143,
+     "expected_from_rank": 0.1849,
+     "mostly_missed_games": 0.5556
+    },
+    "WR second quarter": {
+     "n": 42,
+     "rate": 0.1667,
+     "expected_from_rank": 0.2392,
+     "mostly_missed_games": 0.5714
+    },
+    "WR lower half": {
+     "n": 84,
+     "rate": 0.2976,
+     "expected_from_rank": 0.2768,
+     "mostly_missed_games": 0.44
+    }
+   },
+   "age_group": {
+    "old": {
+     "n": 130,
+     "rate": 0.2846,
+     "expected_from_rank": 0.2239,
+     "mostly_missed_games": 0.5405
+    },
+    "prime": {
+     "n": 217,
+     "rate": 0.2304,
+     "expected_from_rank": 0.2427,
+     "mostly_missed_games": 0.52
+    },
+    "young": {
+     "n": 157,
+     "rate": 0.2038,
+     "expected_from_rank": 0.2371,
+     "mostly_missed_games": 0.5
+    }
+   },
+   "position_and_age_group": {
+    "QB old": {
+     "n": 13,
+     "rate": 0.2308,
+     "expected_from_rank": 0.3,
+     "mostly_missed_games": 0.3333
+    },
+    "QB prime": {
+     "n": 35,
+     "rate": 0.3714,
+     "expected_from_rank": 0.2359,
+     "mostly_missed_games": 0.6154
+    },
+    "QB young": {
+     "n": 36,
+     "rate": 0.1389,
+     "expected_from_rank": 0.2418,
+     "mostly_missed_games": 0.6
+    },
+    "RB old": {
+     "n": 66,
+     "rate": 0.197,
+     "expected_from_rank": 0.184,
+     "mostly_missed_games": 0.4615
+    },
+    "RB prime": {
+     "n": 57,
+     "rate": 0.1754,
+     "expected_from_rank": 0.1903,
+     "mostly_missed_games": 0.7
+    },
+    "RB young": {
+     "n": 45,
+     "rate": 0.1778,
+     "expected_from_rank": 0.1812,
+     "mostly_missed_games": 0.75
+    },
+    "TE old": {
+     "n": 17,
+     "rate": 0.4118,
+     "expected_from_rank": 0.2799,
+     "mostly_missed_games": 0.4286
+    },
+    "TE prime": {
+     "n": 45,
+     "rate": 0.2667,
+     "expected_from_rank": 0.3129,
+     "mostly_missed_games": 0.4167
+    },
+    "TE young": {
+     "n": 22,
+     "rate": 0.3182,
+     "expected_from_rank": 0.3228,
+     "mostly_missed_games": 0.4286
+    },
+    "WR old": {
+     "n": 34,
+     "rate": 0.4118,
+     "expected_from_rank": 0.2442,
+     "mostly_missed_games": 0.7143
+    },
+    "WR prime": {
+     "n": 80,
+     "rate": 0.1875,
+     "expected_from_rank": 0.2437,
+     "mostly_missed_games": 0.4
+    },
+    "WR young": {
+     "n": 54,
+     "rate": 0.2222,
+     "expected_from_rank": 0.2457,
+     "mostly_missed_games": 0.3333
+    }
+   },
+   "nfl_season": {
+    "1": {
+     "n": 20,
+     "rate": 0.05,
+     "expected_from_rank": 0.2513,
+     "mostly_missed_games": 1.0
+    },
+    "2": {
+     "n": 56,
+     "rate": 0.2857,
+     "expected_from_rank": 0.2261,
+     "mostly_missed_games": 0.4375
+    },
+    "3": {
+     "n": 87,
+     "rate": 0.1724,
+     "expected_from_rank": 0.2309,
+     "mostly_missed_games": 0.5333
+    },
+    "4-6": {
+     "n": 193,
+     "rate": 0.2124,
+     "expected_from_rank": 0.2312,
+     "mostly_missed_games": 0.5366
+    },
+    "7+": {
+     "n": 148,
+     "rate": 0.3108,
+     "expected_from_rank": 0.2473,
+     "mostly_missed_games": 0.5217
+    }
+   }
+  }
+ },
+ "feature_tests": {
+  "method": "score test against the rank-only curve, feature shuffled within season and 12-rank band, 4000 draws, seasons 2019 to 2025",
+  "n_tests": 146,
+  "nominal_p_below_05": 5,
+  "expected_by_chance": 7.3,
+  "survive_holm_5pct": [],
+  "survive_fdr_10pct": [],
+  "rows": [
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "dynasty_gap",
+    "p": 0.0152,
+    "direction": 1,
+    "n_with": 265,
+    "rate_with": 0.1509,
+    "expected_from_rank_with": 0.1145,
+    "rate_without": 0.0824,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "expert_spread",
+    "p": 0.0395,
+    "direction": -1,
+    "n_with": 266,
+    "rate_with": 0.1241,
+    "expected_from_rank_with": 0.1434,
+    "rate_without": 0.109,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "missed",
+    "p": 0.0425,
+    "direction": -1,
+    "n_with": 130,
+    "rate_with": 0.0692,
+    "expected_from_rank_with": 0.1166,
+    "rate_without": 0.1318,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "third_year",
+    "p": 0.0492,
+    "direction": -1,
+    "n_with": 15,
+    "rate_with": 0.0,
+    "expected_from_rank_with": 0.1478,
+    "rate_without": 0.1934,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "fpoe_prev",
+    "p": 0.05,
+    "direction": 1,
+    "n_with": 98,
+    "rate_with": 0.1939,
+    "expected_from_rank_with": 0.1739,
+    "rate_without": 0.1633,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "rookie",
+    "p": 0.0525,
+    "direction": -1,
+    "n_with": 3,
+    "rate_with": 0.0,
+    "expected_from_rank_with": 0.3948,
+    "rate_without": 0.321,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "xppg_prev",
+    "p": 0.0532,
+    "direction": 1,
+    "n_with": 84,
+    "rate_with": 0.2262,
+    "expected_from_rank_with": 0.2224,
+    "rate_without": 0.2619,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "dynasty_gap",
+    "p": 0.0657,
+    "direction": -1,
+    "n_with": 84,
+    "rate_with": 0.2024,
+    "expected_from_rank_with": 0.2444,
+    "rate_without": 0.2857,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "changed_team",
+    "p": 0.0835,
+    "direction": -1,
+    "n_with": 55,
+    "rate_with": 0.0364,
+    "expected_from_rank_with": 0.1082,
+    "rate_without": 0.234,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "third_year",
+    "p": 0.0967,
+    "direction": -1,
+    "n_with": 11,
+    "rate_with": 0.0,
+    "expected_from_rank_with": 0.2115,
+    "rate_without": 0.2877,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "late_usage",
+    "p": 0.0995,
+    "direction": 1,
+    "n_with": 84,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.2267,
+    "rate_without": 0.2738,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "rookie",
+    "p": 0.113,
+    "direction": 1,
+    "n_with": 101,
+    "rate_with": 0.1287,
+    "expected_from_rank_with": 0.0805,
+    "rate_without": 0.1137,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "capital",
+    "p": 0.117,
+    "direction": 1,
+    "n_with": 265,
+    "rate_with": 0.1623,
+    "expected_from_rank_with": 0.1372,
+    "rate_without": 0.0712,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "late_surge",
+    "p": 0.1185,
+    "direction": 1,
+    "n_with": 54,
+    "rate_with": 0.2778,
+    "expected_from_rank_with": 0.2249,
+    "rate_without": 0.1408,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "vacated",
+    "p": 0.1322,
+    "direction": 1,
+    "n_with": 42,
+    "rate_with": 0.2619,
+    "expected_from_rank_with": 0.2881,
+    "rate_without": 0.3571,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "fpoe_prev",
+    "p": 0.1372,
+    "direction": -1,
+    "n_with": 214,
+    "rate_with": 0.1075,
+    "expected_from_rank_with": 0.1413,
+    "rate_without": 0.1226,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "done_before",
+    "p": 0.1455,
+    "direction": 1,
+    "n_with": 72,
+    "rate_with": 0.3333,
+    "expected_from_rank_with": 0.2999,
+    "rate_without": 0.1667,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "late_usage",
+    "p": 0.1462,
+    "direction": 1,
+    "n_with": 84,
+    "rate_with": 0.1429,
+    "expected_from_rank_with": 0.172,
+    "rate_without": 0.2262,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "xppg_prev",
+    "p": 0.1485,
+    "direction": 1,
+    "n_with": 84,
+    "rate_with": 0.1548,
+    "expected_from_rank_with": 0.1718,
+    "rate_without": 0.2143,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "fpoe_prev",
+    "p": 0.1555,
+    "direction": -1,
+    "n_with": 84,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.2363,
+    "rate_without": 0.2738,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "done_before",
+    "p": 0.1622,
+    "direction": -1,
+    "n_with": 90,
+    "rate_with": 0.1667,
+    "expected_from_rank_with": 0.2013,
+    "rate_without": 0.1093,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "rookie",
+    "p": 0.1635,
+    "direction": -1,
+    "n_with": 2,
+    "rate_with": 0.0,
+    "expected_from_rank_with": 0.368,
+    "rate_without": 0.2561,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "second_year",
+    "p": 0.1705,
+    "direction": 1,
+    "n_with": 9,
+    "rate_with": 0.4444,
+    "expected_from_rank_with": 0.2642,
+    "rate_without": 0.2267,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "top_of_team",
+    "p": 0.172,
+    "direction": 1,
+    "n_with": 138,
+    "rate_with": 0.2536,
+    "expected_from_rank_with": 0.2382,
+    "rate_without": 0.2,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "fpoe_prev",
+    "p": 0.176,
+    "direction": -1,
+    "n_with": 134,
+    "rate_with": 0.1194,
+    "expected_from_rank_with": 0.1516,
+    "rate_without": 0.124,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "vacated",
+    "p": 0.1887,
+    "direction": -1,
+    "n_with": 42,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.2553,
+    "rate_without": 0.2857,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "rookie",
+    "p": 0.1907,
+    "direction": -1,
+    "n_with": 12,
+    "rate_with": 0.0833,
+    "expected_from_rank_with": 0.1936,
+    "rate_without": 0.1923,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "xppg_prev",
+    "p": 0.1957,
+    "direction": 1,
+    "n_with": 42,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.2377,
+    "rate_without": 0.4048,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "third_year",
+    "p": 0.2029,
+    "direction": -1,
+    "n_with": 19,
+    "rate_with": 0.0526,
+    "expected_from_rank_with": 0.1576,
+    "rate_without": 0.1751,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "fpoe_prev",
+    "p": 0.2127,
+    "direction": 1,
+    "n_with": 42,
+    "rate_with": 0.2619,
+    "expected_from_rank_with": 0.2442,
+    "rate_without": 0.2381,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "second_year",
+    "p": 0.2244,
+    "direction": 1,
+    "n_with": 71,
+    "rate_with": 0.1408,
+    "expected_from_rank_with": 0.1104,
+    "rate_without": 0.1184,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "done_before",
+    "p": 0.2252,
+    "direction": -1,
+    "n_with": 49,
+    "rate_with": 0.2245,
+    "expected_from_rank_with": 0.2787,
+    "rate_without": 0.1633,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "expert_spread",
+    "p": 0.2334,
+    "direction": 1,
+    "n_with": 98,
+    "rate_with": 0.2041,
+    "expected_from_rank_with": 0.1981,
+    "rate_without": 0.1224,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "rookie",
+    "p": 0.2382,
+    "direction": -1,
+    "n_with": 3,
+    "rate_with": 0.0,
+    "expected_from_rank_with": 0.2696,
+    "rate_without": 0.2485,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "early_pick_y1to3",
+    "p": 0.2422,
+    "direction": -1,
+    "n_with": 47,
+    "rate_with": 0.1489,
+    "expected_from_rank_with": 0.1819,
+    "rate_without": 0.1983,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "missed",
+    "p": 0.2434,
+    "direction": 1,
+    "n_with": 16,
+    "rate_with": 0.4375,
+    "expected_from_rank_with": 0.3097,
+    "rate_without": 0.2794,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "early_pick_y1to3",
+    "p": 0.2469,
+    "direction": -1,
+    "n_with": 55,
+    "rate_with": 0.1636,
+    "expected_from_rank_with": 0.1977,
+    "rate_without": 0.1844,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "second_year",
+    "p": 0.2669,
+    "direction": 1,
+    "n_with": 5,
+    "rate_with": 0.4,
+    "expected_from_rank_with": 0.2171,
+    "rate_without": 0.3038,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "dynasty_gap",
+    "p": 0.2754,
+    "direction": -1,
+    "n_with": 84,
+    "rate_with": 0.1905,
+    "expected_from_rank_with": 0.1839,
+    "rate_without": 0.1786,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "missed",
+    "p": 0.2802,
+    "direction": 1,
+    "n_with": 55,
+    "rate_with": 0.1818,
+    "expected_from_rank_with": 0.1458,
+    "rate_without": 0.156,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "xppg_prev",
+    "p": 0.3054,
+    "direction": -1,
+    "n_with": 196,
+    "rate_with": 0.148,
+    "expected_from_rank_with": 0.1643,
+    "rate_without": 0.0969,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "fpoe_prev",
+    "p": 0.3217,
+    "direction": -1,
+    "n_with": 42,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.2878,
+    "rate_without": 0.4048,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "third_year",
+    "p": 0.3239,
+    "direction": -1,
+    "n_with": 60,
+    "rate_with": 0.0833,
+    "expected_from_rank_with": 0.1254,
+    "rate_without": 0.1295,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "late_usage",
+    "p": 0.3332,
+    "direction": -1,
+    "n_with": 196,
+    "rate_with": 0.1582,
+    "expected_from_rank_with": 0.1622,
+    "rate_without": 0.0867,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "top_of_team",
+    "p": 0.3379,
+    "direction": 1,
+    "n_with": 60,
+    "rate_with": 0.3333,
+    "expected_from_rank_with": 0.2885,
+    "rate_without": 0.0843,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "capital",
+    "p": 0.3392,
+    "direction": -1,
+    "n_with": 38,
+    "rate_with": 0.2895,
+    "expected_from_rank_with": 0.3277,
+    "rate_without": 0.3261,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "xppg_prev",
+    "p": 0.3479,
+    "direction": -1,
+    "n_with": 266,
+    "rate_with": 0.1466,
+    "expected_from_rank_with": 0.1567,
+    "rate_without": 0.0865,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "own_gap",
+    "p": 0.3574,
+    "direction": 1,
+    "n_with": 42,
+    "rate_with": 0.381,
+    "expected_from_rank_with": 0.2769,
+    "rate_without": 0.119,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "expert_spread",
+    "p": 0.3589,
+    "direction": 1,
+    "n_with": 84,
+    "rate_with": 0.2262,
+    "expected_from_rank_with": 0.2218,
+    "rate_without": 0.2619,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "late_usage",
+    "p": 0.3607,
+    "direction": 1,
+    "n_with": 42,
+    "rate_with": 0.2857,
+    "expected_from_rank_with": 0.2634,
+    "rate_without": 0.3333,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "early_pick_y1to3",
+    "p": 0.3669,
+    "direction": 1,
+    "n_with": 152,
+    "rate_with": 0.1645,
+    "expected_from_rank_with": 0.1287,
+    "rate_without": 0.0974,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "late_usage",
+    "p": 0.3974,
+    "direction": -1,
+    "n_with": 266,
+    "rate_with": 0.1654,
+    "expected_from_rank_with": 0.1577,
+    "rate_without": 0.0677,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "third_year",
+    "p": 0.4054,
+    "direction": -1,
+    "n_with": 34,
+    "rate_with": 0.1176,
+    "expected_from_rank_with": 0.1811,
+    "rate_without": 0.2015,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "rookie",
+    "p": 0.4129,
+    "direction": -1,
+    "n_with": 22,
+    "rate_with": 0.0909,
+    "expected_from_rank_with": 0.1333,
+    "rate_without": 0.1724,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "second_year",
+    "p": 0.4206,
+    "direction": 1,
+    "n_with": 28,
+    "rate_with": 0.3214,
+    "expected_from_rank_with": 0.2257,
+    "rate_without": 0.1548,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "rookie",
+    "p": 0.4281,
+    "direction": -1,
+    "n_with": 29,
+    "rate_with": 0.069,
+    "expected_from_rank_with": 0.1264,
+    "rate_without": 0.1976,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "young",
+    "p": 0.4301,
+    "direction": 1,
+    "n_with": 257,
+    "rate_with": 0.1245,
+    "expected_from_rank_with": 0.1075,
+    "rate_without": 0.1091,
+    "seasons_same_sign": 6,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "own_gap",
+    "p": 0.4316,
+    "direction": -1,
+    "n_with": 196,
+    "rate_with": 0.1071,
+    "expected_from_rank_with": 0.1106,
+    "rate_without": 0.1378,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "changed_team",
+    "p": 0.4336,
+    "direction": -1,
+    "n_with": 13,
+    "rate_with": 0.1538,
+    "expected_from_rank_with": 0.2029,
+    "rate_without": 0.1871,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "young",
+    "p": 0.4364,
+    "direction": -1,
+    "n_with": 74,
+    "rate_with": 0.1892,
+    "expected_from_rank_with": 0.1857,
+    "rate_without": 0.1809,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "early_pick_y1to3",
+    "p": 0.4371,
+    "direction": 1,
+    "n_with": 24,
+    "rate_with": 0.2917,
+    "expected_from_rank_with": 0.2283,
+    "rate_without": 0.1114,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "vacated",
+    "p": 0.4406,
+    "direction": -1,
+    "n_with": 84,
+    "rate_with": 0.1905,
+    "expected_from_rank_with": 0.1895,
+    "rate_without": 0.1786,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "vacated",
+    "p": 0.4431,
+    "direction": 1,
+    "n_with": 195,
+    "rate_with": 0.1333,
+    "expected_from_rank_with": 0.1234,
+    "rate_without": 0.1117,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "top_of_team",
+    "p": 0.4439,
+    "direction": -1,
+    "n_with": 133,
+    "rate_with": 0.1805,
+    "expected_from_rank_with": 0.1904,
+    "rate_without": 0.127,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "expert_best_in",
+    "p": 0.4514,
+    "direction": 1,
+    "n_with": 69,
+    "rate_with": 0.2609,
+    "expected_from_rank_with": 0.2561,
+    "rate_without": 0.1102,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "expert_spread",
+    "p": 0.4534,
+    "direction": -1,
+    "n_with": 98,
+    "rate_with": 0.2755,
+    "expected_from_rank_with": 0.2554,
+    "rate_without": 0.0816,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "late_surge",
+    "p": 0.4549,
+    "direction": -1,
+    "n_with": 42,
+    "rate_with": 0.2619,
+    "expected_from_rank_with": 0.2575,
+    "rate_without": 0.2381,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "own_gap",
+    "p": 0.4639,
+    "direction": -1,
+    "n_with": 98,
+    "rate_with": 0.2347,
+    "expected_from_rank_with": 0.2087,
+    "rate_without": 0.1224,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "second_year",
+    "p": 0.4679,
+    "direction": -1,
+    "n_with": 92,
+    "rate_with": 0.1087,
+    "expected_from_rank_with": 0.1254,
+    "rate_without": 0.1182,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "missed",
+    "p": 0.4756,
+    "direction": 1,
+    "n_with": 73,
+    "rate_with": 0.1507,
+    "expected_from_rank_with": 0.134,
+    "rate_without": 0.1951,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "expert_best_in",
+    "p": 0.4816,
+    "direction": -1,
+    "n_with": 55,
+    "rate_with": 0.3636,
+    "expected_from_rank_with": 0.3634,
+    "rate_without": 0.1064,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "dynasty_gap",
+    "p": 0.4959,
+    "direction": -1,
+    "n_with": 42,
+    "rate_with": 0.2381,
+    "expected_from_rank_with": 0.2857,
+    "rate_without": 0.381,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "changed_team",
+    "p": 0.5151,
+    "direction": 1,
+    "n_with": 14,
+    "rate_with": 0.3571,
+    "expected_from_rank_with": 0.2583,
+    "rate_without": 0.2338,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "changed_team",
+    "p": 0.5284,
+    "direction": -1,
+    "n_with": 4,
+    "rate_with": 0.25,
+    "expected_from_rank_with": 0.3586,
+    "rate_without": 0.25,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "second_year",
+    "p": 0.5336,
+    "direction": 1,
+    "n_with": 31,
+    "rate_with": 0.2258,
+    "expected_from_rank_with": 0.1655,
+    "rate_without": 0.1515,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "own_gap",
+    "p": 0.5441,
+    "direction": 1,
+    "n_with": 84,
+    "rate_with": 0.2857,
+    "expected_from_rank_with": 0.2548,
+    "rate_without": 0.2024,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "young",
+    "p": 0.5716,
+    "direction": -1,
+    "n_with": 24,
+    "rate_with": 0.1667,
+    "expected_from_rank_with": 0.2376,
+    "rate_without": 0.2833,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "expert_spread",
+    "p": 0.5939,
+    "direction": -1,
+    "n_with": 196,
+    "rate_with": 0.1173,
+    "expected_from_rank_with": 0.1358,
+    "rate_without": 0.1276,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "changed_team",
+    "p": 0.5941,
+    "direction": -1,
+    "n_with": 85,
+    "rate_with": 0.1059,
+    "expected_from_rank_with": 0.1168,
+    "rate_without": 0.127,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "dynasty_gap",
+    "p": 0.5941,
+    "direction": -1,
+    "n_with": 98,
+    "rate_with": 0.1531,
+    "expected_from_rank_with": 0.1666,
+    "rate_without": 0.1735,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "fpoe_prev",
+    "p": 0.6128,
+    "direction": 1,
+    "n_with": 84,
+    "rate_with": 0.1786,
+    "expected_from_rank_with": 0.1748,
+    "rate_without": 0.1905,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "expert_spread",
+    "p": 0.6148,
+    "direction": 1,
+    "n_with": 84,
+    "rate_with": 0.1429,
+    "expected_from_rank_with": 0.1644,
+    "rate_without": 0.2262,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "changed_team",
+    "p": 0.6173,
+    "direction": 1,
+    "n_with": 6,
+    "rate_with": 0.5,
+    "expected_from_rank_with": 0.3752,
+    "rate_without": 0.2949,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "late_surge",
+    "p": 0.6196,
+    "direction": 1,
+    "n_with": 78,
+    "rate_with": 0.1923,
+    "expected_from_rank_with": 0.1827,
+    "rate_without": 0.1778,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "dynasty_gap",
+    "p": 0.6246,
+    "direction": -1,
+    "n_with": 98,
+    "rate_with": 0.1735,
+    "expected_from_rank_with": 0.1744,
+    "rate_without": 0.1837,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "early_pick_y1to3",
+    "p": 0.6273,
+    "direction": -1,
+    "n_with": 29,
+    "rate_with": 0.1724,
+    "expected_from_rank_with": 0.185,
+    "rate_without": 0.1617,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "own_gap",
+    "p": 0.6326,
+    "direction": 1,
+    "n_with": 42,
+    "rate_with": 0.2857,
+    "expected_from_rank_with": 0.2941,
+    "rate_without": 0.3333,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "early_pick_y1to3",
+    "p": 0.6328,
+    "direction": -1,
+    "n_with": 21,
+    "rate_with": 0.1905,
+    "expected_from_rank_with": 0.2412,
+    "rate_without": 0.2698,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "done_before",
+    "p": 0.6441,
+    "direction": -1,
+    "n_with": 69,
+    "rate_with": 0.2319,
+    "expected_from_rank_with": 0.235,
+    "rate_without": 0.3333,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "own_gap",
+    "p": 0.6531,
+    "direction": 1,
+    "n_with": 84,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.191,
+    "rate_without": 0.1548,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "xppg_prev",
+    "p": 0.6608,
+    "direction": -1,
+    "n_with": 98,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.2318,
+    "rate_without": 0.1429,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "capital",
+    "p": 0.6646,
+    "direction": -1,
+    "n_with": 98,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.2108,
+    "rate_without": 0.1429,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "vacated",
+    "p": 0.6651,
+    "direction": -1,
+    "n_with": 266,
+    "rate_with": 0.0902,
+    "expected_from_rank_with": 0.1085,
+    "rate_without": 0.1429,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "top_of_team",
+    "p": 0.6693,
+    "direction": -1,
+    "n_with": 140,
+    "rate_with": 0.2357,
+    "expected_from_rank_with": 0.2286,
+    "rate_without": 0.0357,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "young",
+    "p": 0.6921,
+    "direction": 1,
+    "n_with": 195,
+    "rate_with": 0.1179,
+    "expected_from_rank_with": 0.1154,
+    "rate_without": 0.1269,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "missed",
+    "p": 0.7151,
+    "direction": 1,
+    "n_with": 28,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.1876,
+    "rate_without": 0.1786,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "done_before",
+    "p": 0.7501,
+    "direction": 1,
+    "n_with": 151,
+    "rate_with": 0.245,
+    "expected_from_rank_with": 0.2404,
+    "rate_without": 0.2353,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "fpoe_prev",
+    "p": 0.7541,
+    "direction": -1,
+    "n_with": 83,
+    "rate_with": 0.1807,
+    "expected_from_rank_with": 0.172,
+    "rate_without": 0.1504,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "done_before",
+    "p": 0.7636,
+    "direction": 1,
+    "n_with": 49,
+    "rate_with": 0.2041,
+    "expected_from_rank_with": 0.2016,
+    "rate_without": 0.1497,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "second_year",
+    "p": 0.7663,
+    "direction": -1,
+    "n_with": 19,
+    "rate_with": 0.2105,
+    "expected_from_rank_with": 0.2577,
+    "rate_without": 0.2483,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "missed",
+    "p": 0.7746,
+    "direction": 1,
+    "n_with": 15,
+    "rate_with": 0.3333,
+    "expected_from_rank_with": 0.3005,
+    "rate_without": 0.2319,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "late_surge",
+    "p": 0.7803,
+    "direction": -1,
+    "n_with": 75,
+    "rate_with": 0.1467,
+    "expected_from_rank_with": 0.1677,
+    "rate_without": 0.1736,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "capital",
+    "p": 0.7821,
+    "direction": 1,
+    "n_with": 98,
+    "rate_with": 0.2041,
+    "expected_from_rank_with": 0.1897,
+    "rate_without": 0.1224,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "expert_spread",
+    "p": 0.7856,
+    "direction": 1,
+    "n_with": 42,
+    "rate_with": 0.4048,
+    "expected_from_rank_with": 0.3066,
+    "rate_without": 0.2143,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "done_before",
+    "p": 0.7913,
+    "direction": 1,
+    "n_with": 86,
+    "rate_with": 0.2326,
+    "expected_from_rank_with": 0.2278,
+    "rate_without": 0.0942,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "third_year",
+    "p": 0.7943,
+    "direction": -1,
+    "n_with": 26,
+    "rate_with": 0.1923,
+    "expected_from_rank_with": 0.2443,
+    "rate_without": 0.2535,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "vacated",
+    "p": 0.7956,
+    "direction": 1,
+    "n_with": 98,
+    "rate_with": 0.1531,
+    "expected_from_rank_with": 0.1514,
+    "rate_without": 0.1735,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "third_year",
+    "p": 0.8193,
+    "direction": 1,
+    "n_with": 16,
+    "rate_with": 0.375,
+    "expected_from_rank_with": 0.3242,
+    "rate_without": 0.2941,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "late_surge",
+    "p": 0.821,
+    "direction": 1,
+    "n_with": 127,
+    "rate_with": 0.1654,
+    "expected_from_rank_with": 0.1317,
+    "rate_without": 0.1019,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "young",
+    "p": 0.8215,
+    "direction": -1,
+    "n_with": 22,
+    "rate_with": 0.3182,
+    "expected_from_rank_with": 0.3237,
+    "rate_without": 0.3065,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "early_pick_y1to3",
+    "p": 0.8238,
+    "direction": -1,
+    "n_with": 38,
+    "rate_with": 0.2105,
+    "expected_from_rank_with": 0.2487,
+    "rate_without": 0.2538,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "late_surge",
+    "p": 0.8255,
+    "direction": -1,
+    "n_with": 42,
+    "rate_with": 0.3095,
+    "expected_from_rank_with": 0.3018,
+    "rate_without": 0.3095,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "third_year",
+    "p": 0.8265,
+    "direction": 1,
+    "n_with": 67,
+    "rate_with": 0.1194,
+    "expected_from_rank_with": 0.1128,
+    "rate_without": 0.1161,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "capital",
+    "p": 0.8353,
+    "direction": -1,
+    "n_with": 80,
+    "rate_with": 0.15,
+    "expected_from_rank_with": 0.1755,
+    "rate_without": 0.2159,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "late_usage",
+    "p": 0.837,
+    "direction": -1,
+    "n_with": 42,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.214,
+    "rate_without": 0.2857,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "TE",
+    "feature": "early_pick_y1to3",
+    "p": 0.8393,
+    "direction": -1,
+    "n_with": 20,
+    "rate_with": 0.3,
+    "expected_from_rank_with": 0.3136,
+    "rate_without": 0.3125,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "changed_team",
+    "p": 0.8543,
+    "direction": 1,
+    "n_with": 100,
+    "rate_with": 0.1,
+    "expected_from_rank_with": 0.0978,
+    "rate_without": 0.1204,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "capital",
+    "p": 0.8603,
+    "direction": 1,
+    "n_with": 40,
+    "rate_with": 0.275,
+    "expected_from_rank_with": 0.2615,
+    "rate_without": 0.2273,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "capital",
+    "p": 0.8618,
+    "direction": 1,
+    "n_with": 84,
+    "rate_with": 0.2738,
+    "expected_from_rank_with": 0.245,
+    "rate_without": 0.2143,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "late_usage",
+    "p": 0.8703,
+    "direction": -1,
+    "n_with": 98,
+    "rate_with": 0.1837,
+    "expected_from_rank_with": 0.1888,
+    "rate_without": 0.1429,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "late_surge",
+    "p": 0.8705,
+    "direction": -1,
+    "n_with": 187,
+    "rate_with": 0.1283,
+    "expected_from_rank_with": 0.1258,
+    "rate_without": 0.1101,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "done_before",
+    "p": 0.8723,
+    "direction": 1,
+    "n_with": 136,
+    "rate_with": 0.1691,
+    "expected_from_rank_with": 0.1814,
+    "rate_without": 0.25,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "expert_best_in",
+    "p": 0.877,
+    "direction": -1,
+    "n_with": 110,
+    "rate_with": 0.2545,
+    "expected_from_rank_with": 0.2707,
+    "rate_without": 0.0806,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "xppg_prev",
+    "p": 0.8838,
+    "direction": 1,
+    "n_with": 42,
+    "rate_with": 0.1905,
+    "expected_from_rank_with": 0.2108,
+    "rate_without": 0.3095,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "capital",
+    "p": 0.8875,
+    "direction": 1,
+    "n_with": 192,
+    "rate_with": 0.1458,
+    "expected_from_rank_with": 0.1459,
+    "rate_without": 0.1,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "rookie",
+    "p": 0.8945,
+    "direction": 1,
+    "n_with": 77,
+    "rate_with": 0.1039,
+    "expected_from_rank_with": 0.1074,
+    "rate_without": 0.127,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "late_surge",
+    "p": 0.9,
+    "direction": 1,
+    "n_with": 84,
+    "rate_with": 0.25,
+    "expected_from_rank_with": 0.2431,
+    "rate_without": 0.2381,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "missed",
+    "p": 0.9105,
+    "direction": -1,
+    "n_with": 14,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.2467,
+    "rate_without": 0.2468,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "young",
+    "p": 0.912,
+    "direction": 1,
+    "n_with": 65,
+    "rate_with": 0.1846,
+    "expected_from_rank_with": 0.1747,
+    "rate_without": 0.1756,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "top_of_team",
+    "p": 0.919,
+    "direction": -1,
+    "n_with": 86,
+    "rate_with": 0.2209,
+    "expected_from_rank_with": 0.2276,
+    "rate_without": 0.0964,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "vacated",
+    "p": 0.9265,
+    "direction": -1,
+    "n_with": 84,
+    "rate_with": 0.25,
+    "expected_from_rank_with": 0.2461,
+    "rate_without": 0.2381,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "young",
+    "p": 0.9275,
+    "direction": 1,
+    "n_with": 70,
+    "rate_with": 0.1714,
+    "expected_from_rank_with": 0.1581,
+    "rate_without": 0.1587,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "dynasty_gap",
+    "p": 0.9315,
+    "direction": 1,
+    "n_with": 42,
+    "rate_with": 0.1905,
+    "expected_from_rank_with": 0.2228,
+    "rate_without": 0.3095,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "missed",
+    "p": 0.9458,
+    "direction": -1,
+    "n_with": 114,
+    "rate_with": 0.0877,
+    "expected_from_rank_with": 0.0924,
+    "rate_without": 0.1367,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "second_year",
+    "p": 0.9485,
+    "direction": 1,
+    "n_with": 23,
+    "rate_with": 0.2609,
+    "expected_from_rank_with": 0.1863,
+    "rate_without": 0.1724,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "dynasty_gap",
+    "p": 0.9535,
+    "direction": -1,
+    "n_with": 196,
+    "rate_with": 0.1224,
+    "expected_from_rank_with": 0.1252,
+    "rate_without": 0.1224,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "own_gap",
+    "p": 0.9553,
+    "direction": 1,
+    "n_with": 98,
+    "rate_with": 0.1633,
+    "expected_from_rank_with": 0.1536,
+    "rate_without": 0.1633,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "RB",
+    "feature": "expert_best_in",
+    "p": 0.9588,
+    "direction": 1,
+    "n_with": 81,
+    "rate_with": 0.2963,
+    "expected_from_rank_with": 0.2955,
+    "rate_without": 0.0772,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "WR",
+    "feature": "own_gap",
+    "p": 0.9633,
+    "direction": 1,
+    "n_with": 266,
+    "rate_with": 0.1278,
+    "expected_from_rank_with": 0.129,
+    "rate_without": 0.1053,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "changed_team",
+    "p": 0.9633,
+    "direction": -1,
+    "n_with": 38,
+    "rate_with": 0.1316,
+    "expected_from_rank_with": 0.1423,
+    "rate_without": 0.1709,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "vacated",
+    "p": 0.9743,
+    "direction": -1,
+    "n_with": 98,
+    "rate_with": 0.1837,
+    "expected_from_rank_with": 0.1832,
+    "rate_without": 0.1735,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "QB",
+    "feature": "late_usage",
+    "p": 0.9773,
+    "direction": 1,
+    "n_with": 98,
+    "rate_with": 0.2041,
+    "expected_from_rank_with": 0.2321,
+    "rate_without": 0.1531,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "QB",
+    "feature": "expert_spread",
+    "p": 0.985,
+    "direction": -1,
+    "n_with": 42,
+    "rate_with": 0.2143,
+    "expected_from_rank_with": 0.1985,
+    "rate_without": 0.2857,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "WR",
+    "feature": "young",
+    "p": 0.9878,
+    "direction": 1,
+    "n_with": 54,
+    "rate_with": 0.2222,
+    "expected_from_rank_with": 0.2453,
+    "rate_without": 0.2544,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "breakout",
+    "pos": "TE",
+    "feature": "xppg_prev",
+    "p": 0.9895,
+    "direction": -1,
+    "n_with": 98,
+    "rate_with": 0.1939,
+    "expected_from_rank_with": 0.185,
+    "rate_without": 0.1327,
+    "seasons_same_sign": 4,
+    "holm": false,
+    "fdr10": false
+   },
+   {
+    "kind": "collapse",
+    "pos": "RB",
+    "feature": "top_of_team",
+    "p": 0.997,
+    "direction": -1,
+    "n_with": 164,
+    "rate_with": 0.1829,
+    "expected_from_rank_with": 0.1837,
+    "rate_without": 0.25,
+    "seasons_same_sign": 5,
+    "holm": false,
+    "fdr10": false
+   }
+  ],
+  "definitions": {
+   "second_year": "second NFL season",
+   "third_year": "third NFL season",
+   "rookie": "rookie",
+   "young": "age 24 or less at kickoff",
+   "capital": "draft capital (-log pick)",
+   "early_pick_y1to3": "top-64 pick in seasons 1 to 3",
+   "vacated": "share of last year's team targets (RB: backfield touches) that left",
+   "late_usage": "expected points per game in the last 6 games of last season",
+   "late_surge": "last 6 games minus earlier games, expected points",
+   "xppg_prev": "expected points per game last season",
+   "fpoe_prev": "points above expected per game last season",
+   "missed": "missed 5+ games last season",
+   "changed_team": "new team",
+   "expert_spread": "expert disagreement (sd / rank)",
+   "expert_best_in": "at least one expert ranks him inside the cut",
+   "dynasty_gap": "ranked higher in dynasty than in redraft",
+   "top_of_team": "first at his position on his own team by consensus",
+   "done_before": "finished inside the cut in either of the last two seasons",
+   "own_gap": "our own projection minus the consensus curve (points per game)"
+  }
+ }
+}

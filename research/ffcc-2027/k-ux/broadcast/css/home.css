@@ -1,0 +1,87 @@
+/* ---------- Home: the wall ---------- */
+.wall { --pt: calc(238px + var(--safe-t)); --pb: 122px; position: relative; height: calc(100dvh - var(--desk-h)); min-height: 540px; color: #fff; background: var(--granite); overflow: hidden; isolation: isolate; }
+.lanes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.lanes li { background: var(--l); position: relative; }
+.lane { position: absolute; inset: 0; width: 100%; color: #fff; }
+.lane:active { background: rgb(0 0 0 / .12); }
+.cold { position: absolute; z-index: 4; left: var(--pad); right: var(--pad);  top: calc(48px + var(--safe-t)); pointer-events: none; }
+.util { position: absolute; z-index: 6; top: var(--safe-t); left: 0; right: 0; display: flex; justify-content: space-between; }
+.util button { min-height: 46px; min-width: 46px; padding: 0 var(--pad); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 650; }
+.reach { position: absolute; z-index: 4; right: 3px; width: 6px; border: 2px solid #fff; border-left: 0; }
+.ln.was { height: 0; border-top: 3px dotted #fff; }
+.topn { width: max-content; margin: 0 auto 6px; padding: 0 5px 1px; background: var(--l); }
+.todo { font-weight: 800 !important; margin-top: 3px; }
+.lane.calm { background: rgb(0 0 0 / .42); }
+.lane.calm .topn, .lane.calm .patch::before { background: color-mix(in srgb, var(--l), black 42%); }
+.more { display: block; }
+.cold h1 { margin-bottom: 14px; }
+.cold p { font-size: 17px; line-height: 1.25; font-weight: 550; max-width: 36ch; }
+.plot, .grid { position: absolute; left: 0; right: 0; top: var(--pt); bottom: var(--pb); }
+.grid { z-index: 1; pointer-events: none; }
+.grid i { position: absolute; left: 0; right: 0; height: 1px; background: rgb(255 255 255 / .3); }
+.grid i.mid { height: 2px; background: rgb(255 255 255 / .72); }
+.ln { position: absolute; left: 0; right: 0; z-index: 4; }
+.ln.now { height: 5px; margin-bottom: -2.5px; background: #fff; }
+.ln.top { height: 5px; margin-bottom: -2.5px; background: var(--gain); }
+.gz { position: absolute; left: 0; right: 0; z-index: 2; background: repeating-linear-gradient(135deg, rgb(255 220 31 / .5) 0 2px, transparent 2px 7px); }
+.topn { position: absolute; z-index: 4; left: 0; right: 0; text-align: center; color: var(--gain); font-size: 22px; font-weight: 850; font-stretch: 80%; line-height: 1; }
+.under, .over { position: absolute; left: 0; right: 0; text-align: center; padding: 7px 3px 3px; margin-top: 2px; display: grid; justify-items: center; }
+.over { padding: 3px 3px 7px; margin: 0 0 2px; }
+.under b, .over b { font-size: 35px; font-weight: 850; font-stretch: 70%; line-height: .95; }
+.under small { font-size: 19px; font-weight: 800; }
+.under span, .over span { font-size: 14px; font-weight: 600; font-stretch: 86%; line-height: 1.15; }
+.even { position: absolute; z-index: 4; left: 6px; bottom: calc(46.67% + 3px); font-size: 13px; font-weight: 650; font-stretch: 86%; line-height: 1.1; }
+.wall.off { --pt: calc(292px + var(--safe-t)); --pb: 130px; }
+.grid.ranks i { background: rgb(255 255 255 / .28); }
+.ln.val { height: 0; border-top: 4px dashed #fff; margin-bottom: -2px; }
+.light b { font-size: 26px; font-weight: 700; }
+.lane.rest { background: rgb(0 0 0 / .42); }
+
+/* Players to watch: the same five bars carry on down the page */
+.watch { position: relative; color: #fff; background: var(--granite); isolation: isolate; padding-bottom: 8px; }
+.cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); z-index: -1; }
+.cols i { background: var(--l); }
+.cols::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / .2); }
+.watch-head { padding: 24px var(--pad) 12px; border-top: 2px solid #fff; }
+.watch-head h2 { font-size: 28px; }
+.watch-head p { font-size: 15px; font-weight: 550; margin-top: 4px; max-width: 44ch; }
+.w-row { display: block; width: 100%; border-top: 1px solid rgb(255 255 255 / .42); padding: 9px 0 10px; color: #fff; }
+.w-name { display: flex; justify-content: space-between; align-items: baseline; padding: 0 var(--pad); }
+.w-name b { font-size: 19px; font-weight: 800; font-stretch: 94%; }
+.w-name span { font-size: 14px; font-weight: 600; font-stretch: 88%; }
+.w-cells { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 6px; }
+.w-cells i { font-style: normal; font-size: 14px; font-weight: 750; font-stretch: 84%; text-align: center; line-height: 26px; height: 26px; margin: 0 5px; }
+.w-cells .for { background: #fff; color: var(--ink); }
+.w-cells .against { box-shadow: inset 0 0 0 2px #fff; }
+
+.close { background: var(--desk-bg); color: var(--desk-text); padding: 24px var(--pad) 104px; display: grid; gap: 18px; font-size: 15px; }
+.close p { max-width: 60ch; }
+.close .note { color: inherit; }
+.close-set { display: grid; gap: 14px; }
+.close-l { display: block; font-size: 14px; font-weight: 650; margin-bottom: 5px; }
+.seg { display: flex; }
+.seg button { flex: 1; min-height: 44px; padding: 0 10px; text-align: center; font-size: 15px; font-weight: 650; font-stretch: 90%; box-shadow: inset 0 0 0 2px currentColor; line-height: 1.1; }
+.seg button + button { margin-left: -2px; }
+.seg button[aria-pressed=true] { background: var(--desk-text); color: var(--desk-bg); }
+
+
+@media (max-width: 380px), (max-height: 720px) {
+  .wall { --pt: calc(196px + var(--safe-t)); --pb: 112px; }
+  .wall.off { --pt: calc(230px + var(--safe-t)); --pb: 116px; }
+  .cold h1 { margin-bottom: 9px; }
+  .cold p { font-size: 15px; }
+}
+@media (min-width: 1000px) {
+  .wall { --pt: 215px; --pb: 170px; }
+  .wall.off { --pt: 225px; --pb: 170px; }
+  .cold { top: 26px; right: auto; }
+  .cold p { font-size: 20px; max-width: 80ch; }
+  .util { left: auto; }
+  .under b, .over b { font-size: 64px; }
+  .under span, .over span { font-size: 16px; }
+  .topn { font-size: 34px; }
+  .watch-head h2 { font-size: 36px; }
+  .watch ul { display: grid; }
+  .w-row { display: grid; grid-template-columns: 1fr; }
+  .w-cells i { font-size: 16px; line-height: 30px; height: 30px; margin-inline: 14px; }
+}

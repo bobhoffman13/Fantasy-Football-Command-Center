@@ -1,0 +1,358 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC data, measured in Chromium",
+  "script": "browser/performance.mjs",
+  "repeats": "3, medians; lowest and highest saved for the main ones",
+  "network": "local, so these are processor times only; see offline.json for a weak signal",
+  "work_ms": "processor time of the page, not disturbed by other programs; the other times are",
+  "caveat": "A slowed cloud processor is a stand-in for a phone, not a phone. The 13 MB run shows what happens if today's real file is larger than the documented 5 MB."
+ },
+ "player_database_5mb": {
+  "cpu_1x": {
+   "home_first_content_ms": 238,
+   "home_complete_ms": 322,
+   "start_blocked_total_ms": 0,
+   "start_longest_block_ms": 0,
+   "open_first_action_plan_ms": 461,
+   "open_first_action_plan_longest_block_ms": 379,
+   "open_first_action_plan_work_ms": 228,
+   "open_all_five_action_plans_ms": 317,
+   "open_all_five_action_plans_longest_block_ms": 260,
+   "open_all_five_action_plans_work_ms": 185,
+   "open_lineup_ms": 48,
+   "open_lineup_longest_block_ms": 0,
+   "open_lineup_work_ms": 19,
+   "open_freeagents_ms": 50,
+   "open_freeagents_longest_block_ms": 0,
+   "open_freeagents_work_ms": 23,
+   "open_tradefinder_ms": 41,
+   "open_tradefinder_longest_block_ms": 0,
+   "open_tradefinder_work_ms": 12,
+   "open_rosterrank_ms": 42,
+   "open_rosterrank_longest_block_ms": 0,
+   "open_rosterrank_work_ms": 20,
+   "open_targets_ms": 39,
+   "open_targets_longest_block_ms": 0,
+   "open_targets_work_ms": 19,
+   "open_draft_ms": 106,
+   "open_draft_longest_block_ms": 0,
+   "open_draft_work_ms": 48,
+   "switch_league_on_lineup_ms": 74,
+   "switch_league_on_lineup_longest_block_ms": 0,
+   "switch_league_on_lineup_work_ms": 32,
+   "open_playoff_race_after_the_season_ms": 124,
+   "open_playoff_race_after_the_season_longest_block_ms": 0,
+   "open_playoff_race_after_the_season_work_ms": 31,
+   "open_playoff_race_in_week_8_with_10000_simulated_seasons_ms": 352,
+   "open_playoff_race_in_week_8_longest_block_ms": 256,
+   "open_playoff_race_in_week_8_work_ms": 206,
+   "read_player_database_from_phone_ms": 41,
+   "parse_downloaded_database_ms": 27,
+   "build_name_index_ms": 151,
+   "match_one_ranking_file_ms": 189
+  },
+  "cpu_1x_lowest_and_highest": {
+   "home_first_content_ms": [
+    185,
+    244
+   ],
+   "home_complete_ms": [
+    216,
+    340
+   ],
+   "open_first_action_plan_ms": [
+    429,
+    526
+   ],
+   "open_first_action_plan_longest_block_ms": [
+    370,
+    429
+   ],
+   "open_first_action_plan_work_ms": [
+    219,
+    253
+   ],
+   "open_all_five_action_plans_ms": [
+    312,
+    369
+   ],
+   "open_all_five_action_plans_longest_block_ms": [
+    249,
+    296
+   ],
+   "open_all_five_action_plans_work_ms": [
+    162,
+    221
+   ]
+  },
+  "cpu_4x": {
+   "home_first_content_ms": 1093,
+   "home_complete_ms": 1468,
+   "start_blocked_total_ms": 428,
+   "start_longest_block_ms": 199,
+   "open_first_action_plan_ms": 1544,
+   "open_first_action_plan_longest_block_ms": 1141,
+   "open_first_action_plan_work_ms": 929,
+   "open_all_five_action_plans_ms": 1193,
+   "open_all_five_action_plans_longest_block_ms": 764,
+   "open_all_five_action_plans_work_ms": 606,
+   "open_lineup_ms": 254,
+   "open_lineup_longest_block_ms": 86,
+   "open_lineup_work_ms": 129,
+   "open_freeagents_ms": 261,
+   "open_freeagents_longest_block_ms": 126,
+   "open_freeagents_work_ms": 143,
+   "open_tradefinder_ms": 129,
+   "open_tradefinder_longest_block_ms": 55,
+   "open_tradefinder_work_ms": 97,
+   "open_rosterrank_ms": 223,
+   "open_rosterrank_longest_block_ms": 66,
+   "open_rosterrank_work_ms": 113,
+   "open_targets_ms": 238,
+   "open_targets_longest_block_ms": 101,
+   "open_targets_work_ms": 147,
+   "open_draft_ms": 515,
+   "open_draft_longest_block_ms": 171,
+   "open_draft_work_ms": 277,
+   "switch_league_on_lineup_ms": 323,
+   "switch_league_on_lineup_longest_block_ms": 80,
+   "switch_league_on_lineup_work_ms": 172,
+   "open_playoff_race_after_the_season_ms": 546,
+   "open_playoff_race_after_the_season_longest_block_ms": 70,
+   "open_playoff_race_after_the_season_work_ms": 167,
+   "open_playoff_race_in_week_8_with_10000_simulated_seasons_ms": 2064,
+   "open_playoff_race_in_week_8_longest_block_ms": 1135,
+   "open_playoff_race_in_week_8_work_ms": 715,
+   "read_player_database_from_phone_ms": 399,
+   "parse_downloaded_database_ms": 197,
+   "build_name_index_ms": 451,
+   "match_one_ranking_file_ms": 551
+  },
+  "cpu_4x_lowest_and_highest": {
+   "home_first_content_ms": [
+    964,
+    1433
+   ],
+   "home_complete_ms": [
+    1144,
+    1589
+   ],
+   "open_first_action_plan_ms": [
+    1203,
+    2161
+   ],
+   "open_first_action_plan_longest_block_ms": [
+    998,
+    1817
+   ],
+   "open_first_action_plan_work_ms": [
+    861,
+    1070
+   ],
+   "open_all_five_action_plans_ms": [
+    862,
+    1348
+   ],
+   "open_all_five_action_plans_longest_block_ms": [
+    597,
+    1008
+   ],
+   "open_all_five_action_plans_work_ms": [
+    576,
+    692
+   ]
+  },
+  "where_the_time_goes_when_the_first_plan_opens_4x": {
+   "busy_ms": 2183,
+   "share": {
+    "(program)": 0.2,
+    "add (lib/match.js)": 0.2,
+    "anonymous (lib/match.js)": 0.16,
+    "buildPlanInput (views/home.js)": 0.08,
+    "initialLastKey (lib/match.js)": 0.07,
+    "buildPlayerIndex (lib/match.js)": 0.06,
+    "lowerKey (lib/match.js)": 0.05,
+    "fullKey (lib/match.js)": 0.05
+   }
+  },
+  "cpu_6x": {
+   "home_first_content_ms": 3070,
+   "home_complete_ms": 3749,
+   "start_blocked_total_ms": 1361,
+   "start_longest_block_ms": 451,
+   "open_first_action_plan_ms": 3044,
+   "open_first_action_plan_longest_block_ms": 2842,
+   "open_first_action_plan_work_ms": 1129,
+   "open_all_five_action_plans_ms": 2273,
+   "open_all_five_action_plans_longest_block_ms": 1466,
+   "open_all_five_action_plans_work_ms": 874,
+   "open_lineup_ms": 377,
+   "open_lineup_longest_block_ms": 175,
+   "open_lineup_work_ms": 141,
+   "open_freeagents_ms": 460,
+   "open_freeagents_longest_block_ms": 305,
+   "open_freeagents_work_ms": 205,
+   "open_tradefinder_ms": 302,
+   "open_tradefinder_longest_block_ms": 110,
+   "open_tradefinder_work_ms": 116,
+   "open_rosterrank_ms": 545,
+   "open_rosterrank_longest_block_ms": 115,
+   "open_rosterrank_work_ms": 227,
+   "open_targets_ms": 697,
+   "open_targets_longest_block_ms": 331,
+   "open_targets_work_ms": 273,
+   "open_draft_ms": 1083,
+   "open_draft_longest_block_ms": 410,
+   "open_draft_work_ms": 449,
+   "switch_league_on_lineup_ms": 935,
+   "switch_league_on_lineup_longest_block_ms": 215,
+   "switch_league_on_lineup_work_ms": 343,
+   "open_playoff_race_after_the_season_ms": 866,
+   "open_playoff_race_after_the_season_longest_block_ms": 151,
+   "open_playoff_race_after_the_season_work_ms": 239,
+   "open_playoff_race_in_week_8_with_10000_simulated_seasons_ms": 2668,
+   "open_playoff_race_in_week_8_longest_block_ms": 1673,
+   "open_playoff_race_in_week_8_work_ms": 692,
+   "read_player_database_from_phone_ms": 557,
+   "parse_downloaded_database_ms": 322,
+   "build_name_index_ms": 756,
+   "match_one_ranking_file_ms": 968
+  },
+  "cpu_6x_lowest_and_highest": {
+   "home_first_content_ms": [
+    2039,
+    3386
+   ],
+   "home_complete_ms": [
+    2523,
+    3839
+   ],
+   "open_first_action_plan_ms": [
+    2400,
+    5418
+   ],
+   "open_first_action_plan_longest_block_ms": [
+    1977,
+    4519
+   ],
+   "open_first_action_plan_work_ms": [
+    973,
+    1955
+   ],
+   "open_all_five_action_plans_ms": [
+    1284,
+    4061
+   ],
+   "open_all_five_action_plans_longest_block_ms": [
+    1004,
+    3035
+   ],
+   "open_all_five_action_plans_work_ms": [
+    611,
+    1591
+   ]
+  },
+  "memory_mb": {
+   "after_all_screens": 8,
+   "home_only": 6
+  },
+  "requests_per_start": 18
+ },
+ "player_database_13mb": {
+  "cpu_4x": {
+   "home_first_content_ms": 2451,
+   "home_complete_ms": 3218,
+   "start_blocked_total_ms": 1550,
+   "start_longest_block_ms": 843,
+   "open_first_action_plan_ms": 2746,
+   "open_first_action_plan_longest_block_ms": 2046,
+   "open_first_action_plan_work_ms": 1059,
+   "open_all_five_action_plans_ms": 1630,
+   "open_all_five_action_plans_longest_block_ms": 1204,
+   "open_all_five_action_plans_work_ms": 616,
+   "open_lineup_ms": 249,
+   "open_lineup_longest_block_ms": 77,
+   "open_lineup_work_ms": 111,
+   "open_freeagents_ms": 476,
+   "open_freeagents_longest_block_ms": 246,
+   "open_freeagents_work_ms": 192,
+   "open_tradefinder_ms": 169,
+   "open_tradefinder_longest_block_ms": 71,
+   "open_tradefinder_work_ms": 83,
+   "open_rosterrank_ms": 239,
+   "open_rosterrank_longest_block_ms": 56,
+   "open_rosterrank_work_ms": 83,
+   "open_targets_ms": 235,
+   "open_targets_longest_block_ms": 138,
+   "open_targets_work_ms": 131,
+   "open_draft_ms": 373,
+   "open_draft_longest_block_ms": 99,
+   "open_draft_work_ms": 205,
+   "switch_league_on_lineup_ms": 255,
+   "switch_league_on_lineup_longest_block_ms": 106,
+   "switch_league_on_lineup_work_ms": 131,
+   "open_playoff_race_after_the_season_ms": 499,
+   "open_playoff_race_after_the_season_longest_block_ms": 99,
+   "open_playoff_race_after_the_season_work_ms": 179,
+   "open_playoff_race_in_week_8_with_10000_simulated_seasons_ms": 1906,
+   "open_playoff_race_in_week_8_longest_block_ms": 1372,
+   "open_playoff_race_in_week_8_work_ms": 946,
+   "read_player_database_from_phone_ms": 595,
+   "parse_downloaded_database_ms": 293,
+   "build_name_index_ms": 685,
+   "match_one_ranking_file_ms": 823
+  },
+  "cpu_4x_lowest_and_highest": {
+   "home_first_content_ms": [
+    2253,
+    2756
+   ],
+   "home_complete_ms": [
+    2764,
+    3643
+   ],
+   "open_first_action_plan_ms": [
+    2278,
+    3038
+   ],
+   "open_first_action_plan_longest_block_ms": [
+    1796,
+    2167
+   ],
+   "open_first_action_plan_work_ms": [
+    815,
+    1098
+   ],
+   "open_all_five_action_plans_ms": [
+    1027,
+    1913
+   ],
+   "open_all_five_action_plans_longest_block_ms": [
+    681,
+    1299
+   ],
+   "open_all_five_action_plans_work_ms": [
+    569,
+    739
+   ]
+  },
+  "where_the_time_goes_when_the_first_plan_opens_4x": {
+   "busy_ms": 2878,
+   "share": {
+    "(program)": 0.2,
+    "add (lib/match.js)": 0.14,
+    "anonymous (lib/match.js)": 0.13,
+    "buildPlayerIndex (lib/match.js)": 0.1,
+    "fullKey (lib/match.js)": 0.1,
+    "initialLastKey (lib/match.js)": 0.1,
+    "playerMeta (lib/match.js)": 0.07,
+    "buildPlanInput (views/home.js)": 0.04
+   }
+  },
+  "memory_mb": {
+   "after_all_screens": 16,
+   "home_only": 14
+  },
+  "requests_per_start": 18
+ }
+}

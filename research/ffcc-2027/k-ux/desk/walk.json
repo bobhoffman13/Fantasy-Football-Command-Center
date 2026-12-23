@@ -1,0 +1,21 @@
+[
+  {"go": "home", "wait": 1500},
+  {"tap": "[data-do='news']", "wait": 1900},
+  {"tap": "[data-do='cover']", "wait": 1500},
+  {"tap": "#act [data-go='next']", "wait": 1500},
+  {"tap": "[data-do='accept']", "wait": 1200},
+  {"tap": "[data-do='accept']", "wait": 900},
+  {"tap": ".index [data-go='trade']", "wait": 1700},
+  {"tap": "[data-do='pk:2028-1']", "wait": 1600},
+  {"tap": "[data-do='pk:2028-1']", "wait": 700},
+  {"tap": "[data-do='w:80']", "wait": 1500},
+  {"tap": "[data-do='w:20']", "wait": 1100},
+  {"tap": ".index [data-go='draft']", "wait": 1500},
+  {"tap": "[data-do='take']", "wait": 3600},
+  {"tap": "[data-do='jump']", "wait": 1400},
+  {"tap": ".index [data-go='team']", "wait": 1200},
+  {"tap": ".man.old.w", "wait": 1300},
+  {"tap": ".index [data-go='lineup']", "wait": 1100},
+  {"tap": "[data-do='useall']", "wait": 1600},
+  {"tap": ".index [data-go='player']", "wait": 1700}
+]

@@ -1,0 +1,50 @@
+{
+ "_meta": {
+  "label": "REAL rooms and REAL seasons against simulated rooms, same boards",
+  "drafts": 300,
+  "lineup": [
+   "QB",
+   "RB",
+   "RB",
+   "WR",
+   "WR",
+   "WR",
+   "TE",
+   "FLEX"
+  ],
+  "rounds": 14,
+  "scoring": "half PPR, weekly line-ups",
+  "matched": 0.9864,
+  "realPicksKept": 0.747,
+  "unit": "interval over drafts within the two seasons (1.96 standard errors): it compares rooms, it does not prove a strategy"
+ },
+ "rooms": {
+  "real rooms": {
+   "engine": {
+    "2021": 0.0111,
+    "2022": 0.0331,
+    "diff": 0.0221,
+    "plusMinus": 0.0089
+   },
+   "engine d0": {
+    "2021": -0.0506,
+    "2022": 0.0401,
+    "diff": -0.0052,
+    "plusMinus": 0.0107
+   }
+  }
+ },
+ "level": {
+  "real rooms": {
+   "2021": 0.5251,
+   "2022": 0.5195
+  }
+ },
+ "positionsDrafted": {
+  "real rooms": {
+   "bpa": "1.8/4.4/6.3/1.5",
+   "engine": "2/4.7/5.3/2",
+   "engine d0": "1.8/4.6/5.5/2.1"
+  }
+ }
+}

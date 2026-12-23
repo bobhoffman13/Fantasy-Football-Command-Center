@@ -1,0 +1,178 @@
+{
+ "_meta": {
+  "label": "REAL players, kickoffs, inactives and points; SYNTHETIC rosters dealt from dated consensus",
+  "baseline": "Sunday-morning expert order, never touched again",
+  "units": "points per team and week",
+  "seasons": "2021 to 2026 week 15",
+  "questionableBaseline": "start by projection, look before every window; the two \"never look again\" rows: same without looking",
+  "chance": {
+   "Full": 0.96,
+   "Limited": 0.84,
+   "DNP": 0.71,
+   "": 0.84,
+   "healthy": 0.998
+  }
+ },
+ "points": {
+  "lookBeforeEarlyGames": {
+   "mean": 0.2111,
+   "lo": 0.1091,
+   "hi": 0.313,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 0.2091,
+   "weekLo": 0.1403,
+   "weekHi": 0.2784,
+   "n": 11513,
+   "weeks": 98
+  },
+  "lookBeforeEveryWindow": {
+   "mean": 0.3288,
+   "lo": 0.1929,
+   "hi": 0.4647,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 0.3276,
+   "weekLo": 0.2448,
+   "weekHi": 0.41,
+   "n": 11513,
+   "weeks": 98
+  },
+  "everyWindowBestSlots": {
+   "mean": 0.3393,
+   "lo": 0.2078,
+   "hi": 0.4709,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 0.3383,
+   "weekLo": 0.253,
+   "weekHi": 0.422,
+   "n": 11513,
+   "weeks": 98
+  },
+  "slotsBestMinusPlain": {
+   "mean": 0.0105,
+   "lo": 0.001,
+   "hi": 0.0201,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 0.0107,
+   "weekLo": 0.003,
+   "weekHi": 0.0201,
+   "n": 11513,
+   "weeks": 98
+  },
+  "slotsBestMinusRandom": {
+   "mean": 0.0168,
+   "lo": 0.0052,
+   "hi": 0.0283,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 0.0161,
+   "weekLo": 0.007,
+   "weekHi": 0.0263,
+   "n": 11513,
+   "weeks": 98
+  },
+  "slotsBestMinusWorst": {
+   "mean": 0.0252,
+   "lo": 0.0062,
+   "hi": 0.0442,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 0.0242,
+   "weekLo": 0.0104,
+   "weekHi": 0.039,
+   "n": 11513,
+   "weeks": 98
+  },
+  "allAbsencesKnown": {
+   "mean": 0.4804,
+   "lo": 0.2892,
+   "hi": 0.6716,
+   "seasons": 6,
+   "positiveSeasons": 6,
+   "pooled": 0.4792,
+   "weekLo": 0.3591,
+   "weekHi": 0.594,
+   "n": 11513,
+   "weeks": 98
+  },
+  "questionable": {
+   "neverStartThem": {
+    "mean": -1.107,
+    "lo": -1.4575,
+    "hi": -0.7566,
+    "seasons": 6,
+    "positiveSeasons": 0,
+    "pooled": -1.0966,
+    "weekLo": -1.3769,
+    "weekHi": -0.8255,
+    "n": 11513,
+    "weeks": 98
+   },
+   "projectionTimesChance": {
+    "mean": 0.0595,
+    "lo": -0.0072,
+    "hi": 0.1262,
+    "seasons": 6,
+    "positiveSeasons": 5,
+    "pooled": 0.0627,
+    "weekLo": -0.0289,
+    "weekHi": 0.1501,
+    "n": 11513,
+    "weeks": 98
+   },
+   "chanceAndFallback": {
+    "mean": 0.0516,
+    "lo": 0.0166,
+    "hi": 0.0865,
+    "seasons": 6,
+    "positiveSeasons": 5,
+    "pooled": 0.0532,
+    "weekLo": 0.0232,
+    "weekHi": 0.0859,
+    "n": 11513,
+    "weeks": 98
+   },
+   "neverStartThemIfYouNeverLookAgain": {
+    "mean": -0.849,
+    "lo": -1.1739,
+    "hi": -0.5241,
+    "seasons": 6,
+    "positiveSeasons": 0,
+    "pooled": -0.8392,
+    "weekLo": -1.1447,
+    "weekHi": -0.5425,
+    "n": 11513,
+    "weeks": 98
+   },
+   "timesChanceIfYouNeverLookAgain": {
+    "mean": 0.1727,
+    "lo": 0.1049,
+    "hi": 0.2404,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 0.174,
+    "weekLo": 0.0754,
+    "weekHi": 0.2684,
+    "n": 11513,
+    "weeks": 98
+   }
+  }
+ },
+ "per14Weeks": {
+  "startersOut": 0.9765,
+  "ofThemQuestionable": 0.863,
+  "inLateGames": 0.4329,
+  "lateZeroRescuedPlainSlots": 0.1325,
+  "lateZeroRescuedBestSlots": 0.1471,
+  "weeksWhereSlotsChangedTheScore": 0.0243,
+  "pointsThen": 6.145,
+  "questionableStarts": 6.2151,
+  "questionableLateStarts": 2.5293,
+  "lateQuestionableWithoutCover": 0.275,
+  "lateQuestionableWhoSat": 0.1452
+ },
+ "teamWeeks": 11513
+}

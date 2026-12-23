@@ -1,0 +1,148 @@
+{
+ "weekly_tie_breaker_within_3_places": {
+  "sunday_list_judged_against_thursday_list": {
+   "share_right": 0.543,
+   "lo": 0.538,
+   "hi": 0.547,
+   "mean_gain": 0.937,
+   "gain_lo": 0.853,
+   "gain_hi": 1.019,
+   "pairs": 42993,
+   "clusters": 101,
+   "needed": 6
+  },
+  "average_of_last_4_games_judged_against_sunday_list": {
+   "share_right": 0.499,
+   "lo": 0.491,
+   "hi": 0.506,
+   "mean_gain": -0.049,
+   "gain_lo": -0.193,
+   "gain_hi": 0.091,
+   "pairs": 42681,
+   "clusters": 101,
+   "needed": 13
+  },
+  "random_opinion_judged_against_sunday_list": {
+   "share_right": 0.504,
+   "lo": 0.498,
+   "hi": 0.511,
+   "mean_gain": 0.091,
+   "gain_lo": -0.032,
+   "gain_hi": 0.209,
+   "pairs": 43194,
+   "clusters": 101,
+   "needed": 10
+  }
+ },
+ "weekly_disputes": {
+  "sunday_list_judged_against_thursday_list": {
+   "share_right": 0.58,
+   "lo": 0.565,
+   "hi": 0.594,
+   "mean_gain": 1.698,
+   "gain_lo": 1.395,
+   "gain_hi": 1.981,
+   "pairs": 10103,
+   "clusters": 101,
+   "needed": 48
+  },
+  "average_of_last_4_games_judged_against_sunday_list": {
+   "share_right": 0.405,
+   "lo": 0.397,
+   "hi": 0.414,
+   "mean_gain": -2.103,
+   "gain_lo": -2.292,
+   "gain_hi": -1.916,
+   "pairs": 68845,
+   "clusters": 101,
+   "needed": 17
+  },
+  "random_opinion_judged_against_sunday_list": {
+   "share_right": 0.347,
+   "lo": 0.339,
+   "hi": 0.354,
+   "mean_gain": -3.662,
+   "gain_lo": -3.858,
+   "gain_hi": -3.47,
+   "pairs": 168340,
+   "clusters": 101,
+   "needed": 13
+  }
+ },
+ "equal_dynasty_price_value_after_6_months": {
+  "redraft_experts_prefer": {
+   "share_right": 0.504,
+   "lo": 0.456,
+   "hi": 0.543,
+   "mean_gain": 0.01,
+   "gain_lo": -0.105,
+   "gain_hi": 0.105,
+   "pairs": 3196,
+   "clusters": 7,
+   "needed": 32
+  },
+  "younger_player": {
+   "share_right": 0.574,
+   "lo": 0.544,
+   "hi": 0.616,
+   "mean_gain": 0.152,
+   "gain_lo": 0.079,
+   "gain_hi": 0.248,
+   "pairs": 3331,
+   "clusters": 7,
+   "needed": 22
+  },
+  "random_opinion": {
+   "share_right": 0.498,
+   "lo": 0.479,
+   "hi": 0.513,
+   "mean_gain": -0.004,
+   "gain_lo": -0.053,
+   "gain_hi": 0.032,
+   "pairs": 3338,
+   "clusters": 7,
+   "needed": 5
+  }
+ },
+ "equal_dynasty_price_points_in_the_next_12_months": {
+  "redraft_experts_prefer": {
+   "share_right": 0.584,
+   "lo": 0.554,
+   "hi": 0.612,
+   "mean_gain": 21.419,
+   "gain_lo": 14.661,
+   "gain_hi": 27.591,
+   "pairs": 2842,
+   "clusters": 6,
+   "needed": 12
+  },
+  "younger_player": {
+   "share_right": 0.453,
+   "lo": 0.429,
+   "hi": 0.479,
+   "mean_gain": -12.726,
+   "gain_lo": -17.385,
+   "gain_hi": -7.728,
+   "pairs": 2956,
+   "clusters": 6,
+   "needed": 9
+  },
+  "random_opinion": {
+   "share_right": 0.515,
+   "lo": 0.483,
+   "hi": 0.538,
+   "mean_gain": 4.925,
+   "gain_lo": -0.652,
+   "gain_hi": 9.157,
+   "pairs": 2958,
+   "clusters": 6,
+   "needed": 10
+  }
+ },
+ "_meta": {
+  "label": "REAL",
+  "reading": "share_right 0.5 = the opinion adds nothing (tie-breaker, equal price) or is as good as the list (disputes). needed = weeks (or league years) to tell 0.50 from 0.53.",
+  "weeks": 101,
+  "start_dates": 30
+ }
+}

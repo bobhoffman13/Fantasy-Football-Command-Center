@@ -1,0 +1,102 @@
+{
+ "label": "SYNTHETIC",
+ "note": "worlds needed to see a difference of 5 title points with 80% power",
+ "rows": {
+  "consolidate against compete, 3 seasons, middle": {
+   "difference": 0.0182,
+   "sdMatched": 0.2727,
+   "sdUnmatched": 0.4459,
+   "sdCountingTitles": 0.7503,
+   "worldsForFivePoints": {
+    "matchedReplayed": 234,
+    "unmatchedReplayed": 624,
+    "matchedCounted": 1766,
+    "unmatchedCounted": 2542
+   }
+  },
+  "consolidate against compete, 5 seasons, middle": {
+   "difference": 0.0674,
+   "sdMatched": 0.391,
+   "sdUnmatched": 0.6106,
+   "sdCountingTitles": 0.9038,
+   "worldsForFivePoints": {
+    "matchedReplayed": 480,
+    "unmatchedReplayed": 1170,
+    "matchedCounted": 2562,
+    "unmatchedCounted": 3847
+   }
+  },
+  "rebuild against consolidate, 3 seasons, middle": {
+   "difference": -0.205,
+   "sdMatched": 0.354,
+   "sdUnmatched": 0.3938,
+   "sdCountingTitles": 0.7465,
+   "worldsForFivePoints": {
+    "matchedReplayed": 394,
+    "unmatchedReplayed": 487,
+    "matchedCounted": 1748,
+    "unmatchedCounted": 1913
+   }
+  },
+  "rebuild against consolidate, 5 seasons, middle": {
+   "difference": 0.133,
+   "sdMatched": 0.5672,
+   "sdUnmatched": 0.65,
+   "sdCountingTitles": 1.0913,
+   "worldsForFivePoints": {
+    "matchedReplayed": 1010,
+    "unmatchedReplayed": 1325,
+    "matchedCounted": 3735,
+    "unmatchedCounted": 4018
+   }
+  },
+  "retool against balanced, 3 seasons, middle": {
+   "difference": 0.026,
+   "sdMatched": 0.2257,
+   "sdUnmatched": 0.4037,
+   "sdCountingTitles": 0.7015,
+   "worldsForFivePoints": {
+    "matchedReplayed": 160,
+    "unmatchedReplayed": 512,
+    "matchedCounted": 1544,
+    "unmatchedCounted": 2115
+   }
+  },
+  "retool against balanced, 5 seasons, middle": {
+   "difference": 0.0488,
+   "sdMatched": 0.3525,
+   "sdUnmatched": 0.5889,
+   "sdCountingTitles": 0.9113,
+   "worldsForFivePoints": {
+    "matchedReplayed": 390,
+    "unmatchedReplayed": 1088,
+    "matchedCounted": 2605,
+    "unmatchedCounted": 3502
+   }
+  },
+  "balanced against hold, 3 seasons, middle": {
+   "difference": 0.1272,
+   "sdMatched": 0.23,
+   "sdUnmatched": 0.3691,
+   "sdCountingTitles": 0.6589,
+   "worldsForFivePoints": {
+    "matchedReplayed": 166,
+    "unmatchedReplayed": 428,
+    "matchedCounted": 1362,
+    "unmatchedCounted": 1695
+   }
+  },
+  "balanced against hold, 5 seasons, middle": {
+   "difference": 0.1732,
+   "sdMatched": 0.3479,
+   "sdUnmatched": 0.5387,
+   "sdCountingTitles": 0.8392,
+   "worldsForFivePoints": {
+    "matchedReplayed": 380,
+    "unmatchedReplayed": 910,
+    "matchedCounted": 2209,
+    "unmatchedCounted": 2842
+   }
+  }
+ }
+}

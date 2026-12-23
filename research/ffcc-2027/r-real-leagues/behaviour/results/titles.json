@@ -1,0 +1,286 @@
+{
+ "_meta": {
+  "evidence": "SYNTHETIC season built from REAL spreads; the point gains are REAL measurements",
+  "seasons_simulated": 150000,
+  "team_level_sd": 12.923,
+  "weekly_sd": 26.3192,
+  "format": "12 teams, 14 games, 6 in the playoffs, 2 byes",
+  "monte_carlo_error_title": "about 0.03 percentage points on differences (matched random numbers)",
+  "team": "average = league-average strength, strong = one standard deviation better"
+ },
+ "average team": {
+  "base": {
+   "wins": 6.997,
+   "playoffs": 0.4973,
+   "title": 0.0424
+  },
+  "consensus, Thursday ranks and injury report": {
+   "points": 0.0593,
+   "wins": 0.0084,
+   "playoffs": 0.0021,
+   "title": 0.0003,
+   "title_se": 0.0001
+  },
+  "consensus, Sunday-morning ranks": {
+   "points": 0.9029,
+   "wins": 0.1283,
+   "playoffs": 0.0296,
+   "title": 0.0054,
+   "title_se": 0.0003
+  },
+  "consensus, Thursday ranks plus inactives": {
+   "points": 1.0255,
+   "wins": 0.146,
+   "playoffs": 0.0335,
+   "title": 0.0063,
+   "title_se": 0.0003
+  },
+  "consensus, Sunday ranks plus inactives (upper end)": {
+   "points": 1.6622,
+   "wins": 0.2358,
+   "playoffs": 0.0544,
+   "title": 0.0107,
+   "title_se": 0.0003
+  },
+  "never start a player who sits out": {
+   "points": 0.8078,
+   "wins": 0.1143,
+   "playoffs": 0.0263,
+   "title": 0.0048,
+   "title_se": 0.0002
+  },
+  "plus 1 point": {
+   "points": 1.0,
+   "wins": 0.1423,
+   "playoffs": 0.0327,
+   "title": 0.0061,
+   "title_se": 0.0003
+  },
+  "plus 2 points": {
+   "points": 2.0,
+   "wins": 0.2835,
+   "playoffs": 0.0659,
+   "title": 0.013,
+   "title_se": 0.0004
+  },
+  "plus 3 points": {
+   "points": 3.0,
+   "wins": 0.4246,
+   "playoffs": 0.0987,
+   "title": 0.0204,
+   "title_se": 0.0005
+  },
+  "plus 5 points": {
+   "points": 5.0,
+   "wins": 0.7047,
+   "playoffs": 0.1608,
+   "title": 0.038,
+   "title_se": 0.0006
+  },
+  "plus 10 points": {
+   "points": 10.0,
+   "wins": 1.4036,
+   "playoffs": 0.2961,
+   "title": 0.0944,
+   "title_se": 0.0008
+  },
+  "perfect hindsight": {
+   "points": 26.5358,
+   "wins": 3.4999,
+   "playoffs": 0.4861,
+   "title": 0.3512,
+   "title_se": 0.0013
+  }
+ },
+ "strong team": {
+  "base": {
+   "wins": 8.8018,
+   "playoffs": 0.8546,
+   "title": 0.1767
+  },
+  "consensus, Thursday ranks and injury report": {
+   "points": 0.0593,
+   "wins": 0.0082,
+   "playoffs": 0.0011,
+   "title": 0.0008,
+   "title_se": 0.0001
+  },
+  "consensus, Sunday-morning ranks": {
+   "points": 0.9029,
+   "wins": 0.121,
+   "playoffs": 0.0156,
+   "title": 0.013,
+   "title_se": 0.0004
+  },
+  "consensus, Thursday ranks plus inactives": {
+   "points": 1.0255,
+   "wins": 0.1373,
+   "playoffs": 0.0177,
+   "title": 0.0149,
+   "title_se": 0.0004
+  },
+  "consensus, Sunday ranks plus inactives (upper end)": {
+   "points": 1.6622,
+   "wins": 0.2217,
+   "playoffs": 0.0279,
+   "title": 0.0246,
+   "title_se": 0.0005
+  },
+  "never start a player who sits out": {
+   "points": 0.8078,
+   "wins": 0.1086,
+   "playoffs": 0.0141,
+   "title": 0.0116,
+   "title_se": 0.0004
+  },
+  "plus 1 point": {
+   "points": 1.0,
+   "wins": 0.1341,
+   "playoffs": 0.0172,
+   "title": 0.0145,
+   "title_se": 0.0004
+  },
+  "plus 2 points": {
+   "points": 2.0,
+   "wins": 0.267,
+   "playoffs": 0.0333,
+   "title": 0.03,
+   "title_se": 0.0006
+  },
+  "plus 3 points": {
+   "points": 3.0,
+   "wins": 0.3981,
+   "playoffs": 0.0478,
+   "title": 0.0448,
+   "title_se": 0.0007
+  },
+  "plus 5 points": {
+   "points": 5.0,
+   "wins": 0.6588,
+   "playoffs": 0.0734,
+   "title": 0.077,
+   "title_se": 0.0009
+  },
+  "plus 10 points": {
+   "points": 10.0,
+   "wins": 1.2759,
+   "playoffs": 0.1135,
+   "title": 0.1579,
+   "title_se": 0.0011
+  },
+  "perfect hindsight": {
+   "points": 26.5358,
+   "wins": 2.9791,
+   "playoffs": 0.1445,
+   "title": 0.4092,
+   "title_se": 0.0014
+  }
+ },
+ "weak team": {
+  "base": {
+   "wins": 5.1954,
+   "playoffs": 0.145,
+   "title": 0.0042
+  },
+  "consensus, Thursday ranks and injury report": {
+   "points": 0.0593,
+   "wins": 0.0082,
+   "playoffs": 0.0012,
+   "title": 0.0,
+   "title_se": 0.0
+  },
+  "consensus, Sunday-morning ranks": {
+   "points": 0.9029,
+   "wins": 0.1209,
+   "playoffs": 0.0168,
+   "title": 0.0007,
+   "title_se": 0.0001
+  },
+  "consensus, Thursday ranks plus inactives": {
+   "points": 1.0255,
+   "wins": 0.1381,
+   "playoffs": 0.0189,
+   "title": 0.0009,
+   "title_se": 0.0001
+  },
+  "consensus, Sunday ranks plus inactives (upper end)": {
+   "points": 1.6622,
+   "wins": 0.2259,
+   "playoffs": 0.0324,
+   "title": 0.0016,
+   "title_se": 0.0001
+  },
+  "never start a player who sits out": {
+   "points": 0.8078,
+   "wins": 0.1084,
+   "playoffs": 0.0151,
+   "title": 0.0006,
+   "title_se": 0.0001
+  },
+  "plus 1 point": {
+   "points": 1.0,
+   "wins": 0.1347,
+   "playoffs": 0.0185,
+   "title": 0.0008,
+   "title_se": 0.0001
+  },
+  "plus 2 points": {
+   "points": 2.0,
+   "wins": 0.2716,
+   "playoffs": 0.0394,
+   "title": 0.0021,
+   "title_se": 0.0001
+  },
+  "plus 3 points": {
+   "points": 3.0,
+   "wins": 0.4083,
+   "playoffs": 0.0615,
+   "title": 0.0035,
+   "title_se": 0.0002
+  },
+  "plus 5 points": {
+   "points": 5.0,
+   "wins": 0.6838,
+   "playoffs": 0.1114,
+   "title": 0.0072,
+   "title_se": 0.0002
+  },
+  "plus 10 points": {
+   "points": 10.0,
+   "wins": 1.3864,
+   "playoffs": 0.2575,
+   "title": 0.0229,
+   "title_se": 0.0004
+  },
+  "perfect hindsight": {
+   "points": 26.5358,
+   "wins": 3.6989,
+   "playoffs": 0.7216,
+   "title": 0.1821,
+   "title_se": 0.001
+  }
+ },
+ "ceiling_wins_per_14_games": {
+  "points_added_by_sunday_ranks": 0.6367,
+  "typical manager": {
+   "Thursday ranks and injury report": -0.0005,
+   "plus official inactives": 0.1258,
+   "plus Sunday-morning ranks (upper end)": 0.2164
+  },
+  "good manager (strongest quarter)": {
+   "Thursday ranks and injury report": -0.0765,
+   "plus official inactives": 0.0554,
+   "plus Sunday-morning ranks (upper end)": 0.146
+  },
+  "weak team (weakest quarter)": {
+   "Thursday ranks and injury report": 0.1218,
+   "plus official inactives": 0.2313,
+   "plus Sunday-morning ranks (upper end)": 0.3219
+  },
+  "most careless tenth": {
+   "Thursday ranks and injury report": 0.2962,
+   "plus official inactives": 0.4267,
+   "plus Sunday-morning ranks (upper end)": 0.5173
+  }
+ }
+}

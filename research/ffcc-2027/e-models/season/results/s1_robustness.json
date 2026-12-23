@@ -1,0 +1,205 @@
+{
+ "_meta": {
+  "evidence": "REAL ranks, ASSUMED value curves",
+  "unit": "as in s1_rules.json, 12 months",
+  "interval": "t interval, one number per league year"
+ },
+ "flatter, 1.2% per rank": {
+  "dsf": {
+   "youth, buy minus sell": {
+    "est": 0.2139,
+    "ci95": [
+     0.1696,
+     0.2581
+    ],
+    "p": 0.0002,
+    "seasons": 5,
+    "positive": 5
+   },
+   "momentum 3 months, buy minus sell": {
+    "est": 0.1137,
+    "ci95": [
+     0.017,
+     0.2103
+    ],
+    "p": 0.0309,
+    "seasons": 5,
+    "positive": 5
+   },
+   "rookies bought May to August": {
+    "est": 0.2807,
+    "ci95": [
+     0.207,
+     0.3544
+    ],
+    "p": 0.0005,
+    "seasons": 5,
+    "positive": 5
+   }
+  },
+  "oneqb": {
+   "youth, buy minus sell": {
+    "est": 0.272,
+    "ci95": [
+     0.2137,
+     0.3303
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "momentum 3 months, buy minus sell": {
+    "est": 0.1855,
+    "ci95": [
+     0.0993,
+     0.2716
+    ],
+    "p": 0.0019,
+    "seasons": 7,
+    "positive": 7
+   },
+   "rookies bought May to August": {
+    "est": 0.2769,
+    "ci95": [
+     0.1854,
+     0.3684
+    ],
+    "p": 0.0003,
+    "seasons": 7,
+    "positive": 7
+   }
+  }
+ },
+ "as used, 2.3% per rank": {
+  "dsf": {
+   "youth, buy minus sell": {
+    "est": 0.3955,
+    "ci95": [
+     0.2957,
+     0.4952
+    ],
+    "p": 0.0004,
+    "seasons": 5,
+    "positive": 5
+   },
+   "momentum 3 months, buy minus sell": {
+    "est": 0.2111,
+    "ci95": [
+     0.0275,
+     0.3947
+    ],
+    "p": 0.0332,
+    "seasons": 5,
+    "positive": 4
+   },
+   "rookies bought May to August": {
+    "est": 0.5682,
+    "ci95": [
+     0.402,
+     0.7344
+    ],
+    "p": 0.0007,
+    "seasons": 5,
+    "positive": 5
+   }
+  },
+  "oneqb": {
+   "youth, buy minus sell": {
+    "est": 0.4686,
+    "ci95": [
+     0.3827,
+     0.5545
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "momentum 3 months, buy minus sell": {
+    "est": 0.299,
+    "ci95": [
+     0.117,
+     0.481
+    ],
+    "p": 0.007,
+    "seasons": 7,
+    "positive": 7
+   },
+   "rookies bought May to August": {
+    "est": 0.5582,
+    "ci95": [
+     0.3522,
+     0.7642
+    ],
+    "p": 0.0006,
+    "seasons": 7,
+    "positive": 7
+   }
+  }
+ },
+ "steeper, 3.5% per rank": {
+  "dsf": {
+   "youth, buy minus sell": {
+    "est": 0.5682,
+    "ci95": [
+     0.4035,
+     0.733
+    ],
+    "p": 0.0007,
+    "seasons": 5,
+    "positive": 5
+   },
+   "momentum 3 months, buy minus sell": {
+    "est": 0.2958,
+    "ci95": [
+     0.0744,
+     0.5172
+    ],
+    "p": 0.0207,
+    "seasons": 5,
+    "positive": 4
+   },
+   "rookies bought May to August": {
+    "est": 0.8707,
+    "ci95": [
+     0.5282,
+     1.2132
+    ],
+    "p": 0.0021,
+    "seasons": 5,
+    "positive": 5
+   }
+  },
+  "oneqb": {
+   "youth, buy minus sell": {
+    "est": 0.6243,
+    "ci95": [
+     0.5128,
+     0.7357
+    ],
+    "p": 0.0,
+    "seasons": 7,
+    "positive": 7
+   },
+   "momentum 3 months, buy minus sell": {
+    "est": 0.3642,
+    "ci95": [
+     0.0991,
+     0.6294
+    ],
+    "p": 0.0152,
+    "seasons": 7,
+    "positive": 6
+   },
+   "rookies bought May to August": {
+    "est": 0.8939,
+    "ci95": [
+     0.4707,
+     1.3171
+    ],
+    "p": 0.0021,
+    "seasons": 7,
+    "positive": 7
+   }
+  }
+ }
+}

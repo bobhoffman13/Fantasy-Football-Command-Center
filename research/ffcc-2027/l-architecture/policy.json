@@ -1,0 +1,16 @@
+{
+ "_meta": {"name": "freshness-policy", "version": 1, "made": "2026-12-23", "label": "ASSUMED limits, except where `evidence` names a result file", "read": "use = may be shown without a remark up to this age; warn = may be used with a warning up to this age; older is refused. Age counts from the last time a supplier confirmed that this is the newest version."},
+ "futureToleranceMin": 10,
+ "finalCheckFromMin": 85,
+ "kinds": {
+  "weekly": {"say": "weekly projections", "bound": "week", "use": "4d", "warn": "4d", "evidence": "Limit and order of substitutes: j-data/ladder.mjs. REAL, j-data/results/staleness.json: last week's list as it is costs 5.0 to 6.0 points a week, so a list for another week is refused."},
+  "dynasty": {"say": "dynasty rankings", "use": "7d", "warn": "90d", "evidence": "REAL, j-data/results/staleness.json: how fast a dynasty list ages. j-data/ladder.mjs allows 14 days in spring and 28 days in summer."},
+  "market": {"say": "trade values", "use": "7d", "warn": "30d"},
+  "injuries": {"say": "injury status", "use": "24h", "warn": "24h", "final": true, "evidence": "REAL, a-audit/platform/results/late_inactives.json: 26% of the questionable starters did not play. A check counts from 85 minutes before kick-off, as in j-data/ladder.mjs."},
+  "rosters": {"say": "rosters", "use": "1h", "warn": "24h"},
+  "schedule": {"say": "kick-off times", "use": "7d", "warn": "21d"},
+  "draft": {"say": "draft picks", "use": "20s", "warn": "2min"},
+  "params": {"say": "model parameters", "use": "400d", "warn": "800d"},
+  "snapshot": {"say": "history", "use": "9d", "warn": "400d"}
+ }
+}

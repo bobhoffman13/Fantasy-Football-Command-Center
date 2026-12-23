@@ -1,0 +1,2614 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "DynastyProcess MFL archive (CC0), 12-team dynasty leagues without best ball, 2019 to May 2021",
+  "pass_rule": "Pass rule, fixed before the first run: (1) the shrunken record beats the league average on the later year with a 95% interval above zero, and\n(2) a normal manager shows enough events in one season for a weight n / (n + k) of at least one third. (1) without (2) = real but too slow. Else noise.",
+  "unit": "one event = one week with pick-ups, one trade, one rookie pick or one line-up week",
+  "intervals": "95%, leagues resampled"
+ },
+ "traits": {
+  "picks up QB": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.0774,
+    "ci": [
+     0.066,
+     0.0918
+    ],
+    "k": 11.9231,
+    "k_ci": [
+     9.89,
+     14.1608
+    ],
+    "managers": 3246,
+    "events": 19957,
+    "leagues": 285,
+    "within_var": 0.1021,
+    "between_var": 0.0086
+   },
+   "share_test": {
+    "share_of_one_event": 0.0594,
+    "ci": [
+     0.0506,
+     0.0679
+    ],
+    "k": 15.8389,
+    "k_ci": [
+     13.7383,
+     18.7704
+    ],
+    "events": 40934,
+    "managers": 6353,
+    "leagues": 559
+   },
+   "k_used": 11.9231,
+   "events_per_season_median": 6.0,
+   "events_q25_q75": [
+    3.0,
+    9.0
+   ],
+   "weight_after_a_normal_season": 0.3348,
+   "raw_beats_league_from_n": null,
+   "later_events_from_3": {
+    "n": 23342,
+    "shrunk_vs_league": 0.0146,
+    "ci": [
+     0.0106,
+     0.0184
+    ],
+    "raw_vs_league": -0.0854,
+    "raw_ci": [
+     -0.0973,
+     -0.0743
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 11239,
+     "shrunk_vs_league": 0.0085,
+     "ci": [
+      0.0051,
+      0.0121
+     ],
+     "raw_vs_league": -0.3075,
+     "raw_ci": [
+      -0.3411,
+      -0.2739
+     ]
+    },
+    "3-5": {
+     "n": 12648,
+     "shrunk_vs_league": 0.0092,
+     "ci": [
+      0.0047,
+      0.0137
+     ],
+     "raw_vs_league": -0.1321,
+     "raw_ci": [
+      -0.1506,
+      -0.1133
+     ]
+    },
+    "6-10": {
+     "n": 9914,
+     "shrunk_vs_league": 0.0214,
+     "ci": [
+      0.0148,
+      0.0277
+     ],
+     "raw_vs_league": -0.031,
+     "raw_ci": [
+      -0.0465,
+      -0.0157
+     ]
+    },
+    "11-99": {
+     "n": 780,
+     "shrunk_vs_league": 0.0184,
+     "ci": [
+      -0.0007,
+      0.0393
+     ],
+     "raw_vs_league": -0.0091,
+     "raw_ci": [
+      -0.0474,
+      0.0318
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.0927,
+     "ci": [
+      0.0493,
+      0.1373
+     ],
+     "n": 2749
+    },
+    "same_name": {
+     "r": 0.0837,
+     "ci": [
+      0.0366,
+      0.1332
+     ],
+     "n": 2170
+    },
+    "new_name": {
+     "r": 0.1292,
+     "ci": [
+      0.0419,
+      0.2103
+     ],
+     "n": 579
+    }
+   },
+   "mean_event": 0.1488,
+   "verdict": "usable"
+  },
+  "picks up RB": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.0796,
+    "ci": [
+     0.0674,
+     0.0922
+    ],
+    "k": 11.5589,
+    "k_ci": [
+     9.8474,
+     13.8449
+    ],
+    "managers": 3246,
+    "events": 19957,
+    "leagues": 285,
+    "within_var": 0.1414,
+    "between_var": 0.0122
+   },
+   "share_test": {
+    "share_of_one_event": 0.0819,
+    "ci": [
+     0.0736,
+     0.0901
+    ],
+    "k": 11.2127,
+    "k_ci": [
+     10.094,
+     12.5956
+    ],
+    "events": 40934,
+    "managers": 6353,
+    "leagues": 559
+   },
+   "k_used": 11.5589,
+   "events_per_season_median": 6.0,
+   "events_q25_q75": [
+    3.0,
+    9.0
+   ],
+   "weight_after_a_normal_season": 0.3417,
+   "raw_beats_league_from_n": 9.1995,
+   "later_events_from_3": {
+    "n": 23342,
+    "shrunk_vs_league": 0.0357,
+    "ci": [
+     0.0299,
+     0.0411
+    ],
+    "raw_vs_league": -0.1121,
+    "raw_ci": [
+     -0.1267,
+     -0.0975
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 11239,
+     "shrunk_vs_league": 0.01,
+     "ci": [
+      0.006,
+      0.0137
+     ],
+     "raw_vs_league": -0.6984,
+     "raw_ci": [
+      -0.7367,
+      -0.6619
+     ]
+    },
+    "3-5": {
+     "n": 12648,
+     "shrunk_vs_league": 0.0196,
+     "ci": [
+      0.0138,
+      0.0251
+     ],
+     "raw_vs_league": -0.2014,
+     "raw_ci": [
+      -0.2241,
+      -0.1784
+     ]
+    },
+    "6-10": {
+     "n": 9914,
+     "shrunk_vs_league": 0.0537,
+     "ci": [
+      0.0453,
+      0.0625
+     ],
+     "raw_vs_league": -0.009,
+     "raw_ci": [
+      -0.0275,
+      0.0099
+     ]
+    },
+    "11-99": {
+     "n": 780,
+     "shrunk_vs_league": 0.0652,
+     "ci": [
+      0.0267,
+      0.1007
+     ],
+     "raw_vs_league": 0.0101,
+     "raw_ci": [
+      -0.0672,
+      0.0827
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.1882,
+     "ci": [
+      0.1449,
+      0.2259
+     ],
+     "n": 2749
+    },
+    "same_name": {
+     "r": 0.1595,
+     "ci": [
+      0.1133,
+      0.2014
+     ],
+     "n": 2170
+    },
+    "new_name": {
+     "r": 0.2864,
+     "ci": [
+      0.1904,
+      0.3692
+     ],
+     "n": 579
+    }
+   },
+   "mean_event": 0.3182,
+   "verdict": "usable"
+  },
+  "picks up WR": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.0773,
+    "ci": [
+     0.0667,
+     0.0887
+    ],
+    "k": 11.9366,
+    "k_ci": [
+     10.2722,
+     14.0016
+    ],
+    "managers": 3246,
+    "events": 19957,
+    "leagues": 285,
+    "within_var": 0.1529,
+    "between_var": 0.0128
+   },
+   "share_test": {
+    "share_of_one_event": 0.09,
+    "ci": [
+     0.0812,
+     0.0989
+    ],
+    "k": 10.1063,
+    "k_ci": [
+     9.1088,
+     11.3135
+    ],
+    "events": 40934,
+    "managers": 6353,
+    "leagues": 559
+   },
+   "k_used": 11.9366,
+   "events_per_season_median": 6.0,
+   "events_q25_q75": [
+    3.0,
+    9.0
+   ],
+   "weight_after_a_normal_season": 0.3345,
+   "raw_beats_league_from_n": 10.648,
+   "later_events_from_3": {
+    "n": 23342,
+    "shrunk_vs_league": 0.0309,
+    "ci": [
+     0.0265,
+     0.0355
+    ],
+    "raw_vs_league": -0.0999,
+    "raw_ci": [
+     -0.1125,
+     -0.0875
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 11239,
+     "shrunk_vs_league": 0.0124,
+     "ci": [
+      0.0091,
+      0.016
+     ],
+     "raw_vs_league": -0.5546,
+     "raw_ci": [
+      -0.5847,
+      -0.5211
+     ]
+    },
+    "3-5": {
+     "n": 12648,
+     "shrunk_vs_league": 0.0184,
+     "ci": [
+      0.013,
+      0.0237
+     ],
+     "raw_vs_league": -0.1654,
+     "raw_ci": [
+      -0.1869,
+      -0.1447
+     ]
+    },
+    "6-10": {
+     "n": 9914,
+     "shrunk_vs_league": 0.0468,
+     "ci": [
+      0.0395,
+      0.0539
+     ],
+     "raw_vs_league": -0.0158,
+     "raw_ci": [
+      -0.0336,
+      0.0017
+     ]
+    },
+    "11-99": {
+     "n": 780,
+     "shrunk_vs_league": 0.0557,
+     "ci": [
+      0.0272,
+      0.0817
+     ],
+     "raw_vs_league": 0.0276,
+     "raw_ci": [
+      -0.0301,
+      0.0811
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.1294,
+     "ci": [
+      0.092,
+      0.1689
+     ],
+     "n": 2749
+    },
+    "same_name": {
+     "r": 0.1037,
+     "ci": [
+      0.0611,
+      0.1482
+     ],
+     "n": 2170
+    },
+    "new_name": {
+     "r": 0.2264,
+     "ci": [
+      0.1576,
+      0.3036
+     ],
+     "n": 579
+    }
+   },
+   "mean_event": 0.3511,
+   "verdict": "usable"
+  },
+  "picks up TE": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.0698,
+    "ci": [
+     0.0565,
+     0.0825
+    ],
+    "k": 13.3313,
+    "k_ci": [
+     11.1156,
+     16.6907
+    ],
+    "managers": 3246,
+    "events": 19957,
+    "leagues": 285,
+    "within_var": 0.1248,
+    "between_var": 0.0094
+   },
+   "share_test": {
+    "share_of_one_event": 0.0507,
+    "ci": [
+     0.0425,
+     0.0597
+    ],
+    "k": 18.7249,
+    "k_ci": [
+     15.7609,
+     22.5129
+    ],
+    "events": 40934,
+    "managers": 6353,
+    "leagues": 559
+   },
+   "k_used": 13.3313,
+   "events_per_season_median": 6.0,
+   "events_q25_q75": [
+    3.0,
+    9.0
+   ],
+   "weight_after_a_normal_season": 0.3104,
+   "raw_beats_league_from_n": 13.6208,
+   "later_events_from_3": {
+    "n": 23342,
+    "shrunk_vs_league": 0.0115,
+    "ci": [
+     0.0077,
+     0.0154
+    ],
+    "raw_vs_league": -0.1576,
+    "raw_ci": [
+     -0.1717,
+     -0.1438
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 11239,
+     "shrunk_vs_league": -0.0009,
+     "ci": [
+      -0.0042,
+      0.0021
+     ],
+     "raw_vs_league": -0.7108,
+     "raw_ci": [
+      -0.7522,
+      -0.6709
+     ]
+    },
+    "3-5": {
+     "n": 12648,
+     "shrunk_vs_league": 0.0034,
+     "ci": [
+      -0.0011,
+      0.0078
+     ],
+     "raw_vs_league": -0.2246,
+     "raw_ci": [
+      -0.245,
+      -0.2035
+     ]
+    },
+    "6-10": {
+     "n": 9914,
+     "shrunk_vs_league": 0.0212,
+     "ci": [
+      0.0146,
+      0.0281
+     ],
+     "raw_vs_league": -0.0695,
+     "raw_ci": [
+      -0.0882,
+      -0.05
+     ]
+    },
+    "11-99": {
+     "n": 780,
+     "shrunk_vs_league": 0.049,
+     "ci": [
+      0.026,
+      0.0731
+     ],
+     "raw_vs_league": 0.0324,
+     "raw_ci": [
+      -0.0177,
+      0.0813
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.1039,
+     "ci": [
+      0.0618,
+      0.144
+     ],
+     "n": 2749
+    },
+    "same_name": {
+     "r": 0.0855,
+     "ci": [
+      0.0386,
+      0.1323
+     ],
+     "n": 2170
+    },
+    "new_name": {
+     "r": 0.1817,
+     "ci": [
+      0.0915,
+      0.2611
+     ],
+     "n": 579
+    }
+   },
+   "mean_event": 0.1819,
+   "verdict": "real but too slow"
+  },
+  "pays more than others for the same player (bids)": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.1685,
+    "ci": [
+     0.1405,
+     0.1963
+    ],
+    "k": 4.934,
+    "k_ci": [
+     4.093,
+     6.1157
+    ],
+    "managers": 2821,
+    "events": 9144,
+    "leagues": 285,
+    "within_var": 0.8508,
+    "between_var": 0.1724
+   },
+   "share_test": {
+    "share_of_one_event": 0.201,
+    "ci": [
+     0.1836,
+     0.2185
+    ],
+    "k": 3.9759,
+    "k_ci": [
+     3.5757,
+     4.4475
+    ],
+    "events": 21295,
+    "managers": 5609,
+    "leagues": 559
+   },
+   "k_used": 4.934,
+   "events_per_season_median": 3.0,
+   "events_q25_q75": [
+    1.0,
+    5.0
+   ],
+   "weight_after_a_normal_season": 0.3781,
+   "raw_beats_league_from_n": 3.0688,
+   "later_events_from_3": {
+    "n": 7676,
+    "shrunk_vs_league": 0.1087,
+    "ci": [
+     0.0923,
+     0.1252
+    ],
+    "raw_vs_league": 0.0458,
+    "raw_ci": [
+     0.0138,
+     0.0788
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 8010,
+     "shrunk_vs_league": 0.0605,
+     "ci": [
+      0.0526,
+      0.0686
+     ],
+     "raw_vs_league": -0.248,
+     "raw_ci": [
+      -0.2876,
+      -0.2066
+     ]
+    },
+    "3-5": {
+     "n": 5808,
+     "shrunk_vs_league": 0.0823,
+     "ci": [
+      0.0664,
+      0.0983
+     ],
+     "raw_vs_league": -0.0051,
+     "raw_ci": [
+      -0.0415,
+      0.0301
+     ]
+    },
+    "6-10": {
+     "n": 1848,
+     "shrunk_vs_league": 0.1872,
+     "ci": [
+      0.1543,
+      0.2182
+     ],
+     "raw_vs_league": 0.199,
+     "raw_ci": [
+      0.1509,
+      0.2447
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.2025,
+     "ci": [
+      0.1511,
+      0.2516
+     ],
+     "n": 1707
+    },
+    "same_name": {
+     "r": 0.2112,
+     "ci": [
+      0.1544,
+      0.2676
+     ],
+     "n": 1332
+    },
+    "new_name": {
+     "r": 0.1694,
+     "ci": [
+      0.0719,
+      0.2613
+     ],
+     "n": 375
+    }
+   },
+   "mean_event": 0.0093,
+   "verdict": "usable"
+  },
+  "wins with high bids (share of budget, against the league)": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.1433,
+    "ci": [
+     0.1183,
+     0.1684
+    ],
+    "k": 5.9796,
+    "k_ci": [
+     4.9388,
+     7.4562
+    ],
+    "managers": 2821,
+    "events": 9144,
+    "leagues": 285,
+    "within_var": 1.4357,
+    "between_var": 0.2401
+   },
+   "share_test": {
+    "share_of_one_event": 0.1764,
+    "ci": [
+     0.1609,
+     0.1923
+    ],
+    "k": 4.6703,
+    "k_ci": [
+     4.1993,
+     5.2162
+    ],
+    "events": 21295,
+    "managers": 5609,
+    "leagues": 559
+   },
+   "k_used": 5.9796,
+   "events_per_season_median": 3.0,
+   "events_q25_q75": [
+    1.0,
+    5.0
+   ],
+   "weight_after_a_normal_season": 0.3341,
+   "raw_beats_league_from_n": 3.5155,
+   "later_events_from_3": {
+    "n": 7676,
+    "shrunk_vs_league": 0.1272,
+    "ci": [
+     0.1093,
+     0.1442
+    ],
+    "raw_vs_league": 0.0631,
+    "raw_ci": [
+     0.0287,
+     0.0971
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 8010,
+     "shrunk_vs_league": 0.0207,
+     "ci": [
+      0.0122,
+      0.0298
+     ],
+     "raw_vs_league": -0.5609,
+     "raw_ci": [
+      -0.6088,
+      -0.5117
+     ]
+    },
+    "3-5": {
+     "n": 5808,
+     "shrunk_vs_league": 0.0758,
+     "ci": [
+      0.0598,
+      0.0928
+     ],
+     "raw_vs_league": -0.0438,
+     "raw_ci": [
+      -0.0832,
+      -0.0047
+     ]
+    },
+    "6-10": {
+     "n": 1848,
+     "shrunk_vs_league": 0.2578,
+     "ci": [
+      0.228,
+      0.2859
+     ],
+     "raw_vs_league": 0.3373,
+     "raw_ci": [
+      0.291,
+      0.3792
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.2191,
+     "ci": [
+      0.1728,
+      0.2691
+     ],
+     "n": 1707
+    },
+    "same_name": {
+     "r": 0.254,
+     "ci": [
+      0.1953,
+      0.311
+     ],
+     "n": 1332
+    },
+    "new_name": {
+     "r": 0.0994,
+     "ci": [
+      -0.0119,
+      0.2075
+     ],
+     "n": 375
+    }
+   },
+   "claimed_spread_needed": [
+    0.9055,
+    [
+     0.7069,
+     1.1034
+    ]
+   ],
+   "mean_event": 1.5777,
+   "verdict": "usable"
+  },
+  "buys QB in trades": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.0237,
+    "ci": [
+     0.0009,
+     0.0485
+    ],
+    "k": 41.1671,
+    "k_ci": [
+     19.5974,
+     1106.341
+    ],
+    "managers": 2615,
+    "events": 10029,
+    "leagues": 282,
+    "within_var": 0.0914,
+    "between_var": 0.0022
+   },
+   "share_test": {
+    "share_of_one_event": 0.0217,
+    "ci": [
+     0.0033,
+     0.0396
+    ],
+    "k": 45.0526,
+    "k_ci": [
+     24.2837,
+     301.5638
+    ],
+    "events": 16369,
+    "managers": 4902,
+    "leagues": 546
+   },
+   "k_used": 41.1671,
+   "events_per_season_median": 2.0,
+   "events_q25_q75": [
+    0.0,
+    3.0
+   ],
+   "weight_after_a_normal_season": 0.0463,
+   "raw_beats_league_from_n": 30.1937,
+   "later_events_from_3": {
+    "n": 5592,
+    "shrunk_vs_league": -0.0016,
+    "ci": [
+     -0.004,
+     0.0008
+    ],
+    "raw_vs_league": -0.2219,
+    "raw_ci": [
+     -0.2511,
+     -0.1937
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 5887,
+     "shrunk_vs_league": -0.0009,
+     "ci": [
+      -0.0021,
+      0.0005
+     ],
+     "raw_vs_league": -0.8713,
+     "raw_ci": [
+      -0.9535,
+      -0.7966
+     ]
+    },
+    "3-5": {
+     "n": 3521,
+     "shrunk_vs_league": -0.0025,
+     "ci": [
+      -0.0052,
+      0.0003
+     ],
+     "raw_vs_league": -0.2902,
+     "raw_ci": [
+      -0.3326,
+      -0.2504
+     ]
+    },
+    "6-10": {
+     "n": 1533,
+     "shrunk_vs_league": -0.0018,
+     "ci": [
+      -0.0069,
+      0.0034
+     ],
+     "raw_vs_league": -0.1288,
+     "raw_ci": [
+      -0.1687,
+      -0.0957
+     ]
+    },
+    "11-99": {
+     "n": 538,
+     "shrunk_vs_league": 0.0053,
+     "ci": [
+      -0.0045,
+      0.0173
+     ],
+     "raw_vs_league": -0.0232,
+     "raw_ci": [
+      -0.0623,
+      0.0182
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.0383,
+     "ci": [
+      -0.0126,
+      0.092
+     ],
+     "n": 1418
+    },
+    "same_name": {
+     "r": 0.0353,
+     "ci": [
+      -0.0239,
+      0.0988
+     ],
+     "n": 1093
+    },
+    "new_name": {
+     "r": 0.0487,
+     "ci": [
+      -0.0665,
+      0.1672
+     ],
+     "n": 325
+    }
+   },
+   "mean_event": 0.1544,
+   "verdict": "noise"
+  },
+  "sells QB in trades": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": -0.0052,
+    "ci": [
+     -0.0277,
+     0.0142
+    ],
+    "k": null,
+    "k_ci": [
+     69.4394,
+     null
+    ],
+    "managers": 2577,
+    "events": 10025,
+    "leagues": 281,
+    "within_var": 0.0939,
+    "between_var": 0
+   },
+   "share_test": {
+    "share_of_one_event": 0.0089,
+    "ci": [
+     -0.0107,
+     0.0269
+    ],
+    "k": 111.6828,
+    "k_ci": [
+     36.1549,
+     null
+    ],
+    "events": 16351,
+    "managers": 4793,
+    "leagues": 543
+   },
+   "k_used": 10000.0,
+   "events_per_season_median": 2.0,
+   "events_q25_q75": [
+    0.0,
+    3.0
+   ],
+   "weight_after_a_normal_season": 0.0002,
+   "raw_beats_league_from_n": 74.7962,
+   "later_events_from_3": {
+    "n": 5836,
+    "shrunk_vs_league": 0.0,
+    "ci": [
+     -0.0,
+     0.0
+    ],
+    "raw_vs_league": -0.2449,
+    "raw_ci": [
+     -0.2775,
+     -0.2196
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 5745,
+     "shrunk_vs_league": 0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.8134,
+     "raw_ci": [
+      -0.8948,
+      -0.7398
+     ]
+    },
+    "3-5": {
+     "n": 3576,
+     "shrunk_vs_league": -0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.3129,
+     "raw_ci": [
+      -0.3619,
+      -0.2696
+     ]
+    },
+    "6-10": {
+     "n": 1671,
+     "shrunk_vs_league": -0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.1679,
+     "raw_ci": [
+      -0.2078,
+      -0.1309
+     ]
+    },
+    "11-99": {
+     "n": 589,
+     "shrunk_vs_league": 0.0001,
+     "ci": [
+      0.0,
+      0.0002
+     ],
+     "raw_vs_league": -0.0307,
+     "raw_ci": [
+      -0.0699,
+      0.0084
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.0438,
+     "ci": [
+      -0.0122,
+      0.1043
+     ],
+     "n": 1372
+    },
+    "same_name": {
+     "r": 0.0234,
+     "ci": [
+      -0.044,
+      0.0897
+     ],
+     "n": 1054
+    },
+    "new_name": {
+     "r": 0.12,
+     "ci": [
+      -0.0032,
+      0.243
+     ],
+     "n": 318
+    }
+   },
+   "mean_event": 0.1544,
+   "verdict": "noise"
+  },
+  "buys RB in trades": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.0073,
+    "ci": [
+     -0.011,
+     0.024
+    ],
+    "k": 135.3388,
+    "k_ci": [
+     40.6186,
+     null
+    ],
+    "managers": 2615,
+    "events": 10029,
+    "leagues": 282,
+    "within_var": 0.1692,
+    "between_var": 0.0013
+   },
+   "share_test": {
+    "share_of_one_event": -0.0021,
+    "ci": [
+     -0.0156,
+     0.0106
+    ],
+    "k": null,
+    "k_ci": [
+     93.6293,
+     null
+    ],
+    "events": 16369,
+    "managers": 4902,
+    "leagues": 546
+   },
+   "k_used": 135.3388,
+   "events_per_season_median": 2.0,
+   "events_q25_q75": [
+    0.0,
+    3.0
+   ],
+   "weight_after_a_normal_season": 0.0146,
+   "raw_beats_league_from_n": 140.6422,
+   "later_events_from_3": {
+    "n": 5592,
+    "shrunk_vs_league": -0.0002,
+    "ci": [
+     -0.001,
+     0.0006
+    ],
+    "raw_vs_league": -0.2239,
+    "raw_ci": [
+     -0.2492,
+     -0.2002
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 5887,
+     "shrunk_vs_league": 0.0001,
+     "ci": [
+      -0.0003,
+      0.0006
+     ],
+     "raw_vs_league": -0.7835,
+     "raw_ci": [
+      -0.8329,
+      -0.7347
+     ]
+    },
+    "3-5": {
+     "n": 3521,
+     "shrunk_vs_league": -0.0004,
+     "ci": [
+      -0.0013,
+      0.0005
+     ],
+     "raw_vs_league": -0.2914,
+     "raw_ci": [
+      -0.3278,
+      -0.2556
+     ]
+    },
+    "6-10": {
+     "n": 1533,
+     "shrunk_vs_league": 0.0002,
+     "ci": [
+      -0.0015,
+      0.0021
+     ],
+     "raw_vs_league": -0.1201,
+     "raw_ci": [
+      -0.1523,
+      -0.0835
+     ]
+    },
+    "11-99": {
+     "n": 538,
+     "shrunk_vs_league": 0.0003,
+     "ci": [
+      -0.0044,
+      0.0041
+     ],
+     "raw_vs_league": -0.0592,
+     "raw_ci": [
+      -0.1067,
+      -0.0246
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.035,
+     "ci": [
+      -0.0172,
+      0.0959
+     ],
+     "n": 1418
+    },
+    "same_name": {
+     "r": 0.0289,
+     "ci": [
+      -0.0393,
+      0.0959
+     ],
+     "n": 1093
+    },
+    "new_name": {
+     "r": 0.0536,
+     "ci": [
+      -0.0524,
+      0.1693
+     ],
+     "n": 325
+    }
+   },
+   "mean_event": 0.3222,
+   "verdict": "noise"
+  },
+  "sells RB in trades": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": -0.0027,
+    "ci": [
+     -0.0208,
+     0.0142
+    ],
+    "k": null,
+    "k_ci": [
+     69.6279,
+     null
+    ],
+    "managers": 2577,
+    "events": 10025,
+    "leagues": 281,
+    "within_var": 0.1707,
+    "between_var": 0
+   },
+   "share_test": {
+    "share_of_one_event": -0.0102,
+    "ci": [
+     -0.0225,
+     0.0027
+    ],
+    "k": null,
+    "k_ci": [
+     374.4699,
+     null
+    ],
+    "events": 16351,
+    "managers": 4793,
+    "leagues": 543
+   },
+   "k_used": 10000.0,
+   "events_per_season_median": 2.0,
+   "events_q25_q75": [
+    0.0,
+    3.0
+   ],
+   "weight_after_a_normal_season": 0.0002,
+   "raw_beats_league_from_n": null,
+   "later_events_from_3": {
+    "n": 5836,
+    "shrunk_vs_league": 0.0,
+    "ci": [
+     -0.0,
+     0.0
+    ],
+    "raw_vs_league": -0.2279,
+    "raw_ci": [
+     -0.2534,
+     -0.2028
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 5745,
+     "shrunk_vs_league": 0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.7867,
+     "raw_ci": [
+      -0.8389,
+      -0.7386
+     ]
+    },
+    "3-5": {
+     "n": 3576,
+     "shrunk_vs_league": -0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.3013,
+     "raw_ci": [
+      -0.3379,
+      -0.2667
+     ]
+    },
+    "6-10": {
+     "n": 1671,
+     "shrunk_vs_league": -0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.1429,
+     "raw_ci": [
+      -0.1795,
+      -0.1044
+     ]
+    },
+    "11-99": {
+     "n": 589,
+     "shrunk_vs_league": 0.0001,
+     "ci": [
+      0.0,
+      0.0002
+     ],
+     "raw_vs_league": -0.0102,
+     "raw_ci": [
+      -0.0517,
+      0.0294
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.0299,
+     "ci": [
+      -0.023,
+      0.0872
+     ],
+     "n": 1372
+    },
+    "same_name": {
+     "r": -0.0049,
+     "ci": [
+      -0.078,
+      0.0613
+     ],
+     "n": 1054
+    },
+    "new_name": {
+     "r": 0.1556,
+     "ci": [
+      0.0614,
+      0.2541
+     ],
+     "n": 318
+    }
+   },
+   "mean_event": 0.3222,
+   "verdict": "noise"
+  },
+  "buys WR in trades": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": -0.0075,
+    "ci": [
+     -0.0222,
+     0.0078
+    ],
+    "k": null,
+    "k_ci": [
+     127.954,
+     null
+    ],
+    "managers": 2615,
+    "events": 10029,
+    "leagues": 282,
+    "within_var": 0.1855,
+    "between_var": 0
+   },
+   "share_test": {
+    "share_of_one_event": -0.009,
+    "ci": [
+     -0.022,
+     0.004
+    ],
+    "k": null,
+    "k_ci": [
+     248.9803,
+     null
+    ],
+    "events": 16369,
+    "managers": 4902,
+    "leagues": 546
+   },
+   "k_used": 10000.0,
+   "events_per_season_median": 2.0,
+   "events_q25_q75": [
+    0.0,
+    3.0
+   ],
+   "weight_after_a_normal_season": 0.0002,
+   "raw_beats_league_from_n": null,
+   "later_events_from_3": {
+    "n": 5592,
+    "shrunk_vs_league": -0.0,
+    "ci": [
+     -0.0,
+     0.0
+    ],
+    "raw_vs_league": -0.2397,
+    "raw_ci": [
+     -0.2642,
+     -0.2167
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 5887,
+     "shrunk_vs_league": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.7502,
+     "raw_ci": [
+      -0.7925,
+      -0.7029
+     ]
+    },
+    "3-5": {
+     "n": 3521,
+     "shrunk_vs_league": -0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.3037,
+     "raw_ci": [
+      -0.3385,
+      -0.27
+     ]
+    },
+    "6-10": {
+     "n": 1533,
+     "shrunk_vs_league": -0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.1441,
+     "raw_ci": [
+      -0.1818,
+      -0.1087
+     ]
+    },
+    "11-99": {
+     "n": 538,
+     "shrunk_vs_league": -0.0,
+     "ci": [
+      -0.0001,
+      0.0
+     ],
+     "raw_vs_league": -0.0688,
+     "raw_ci": [
+      -0.1158,
+      -0.0292
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.0136,
+     "ci": [
+      -0.0362,
+      0.0639
+     ],
+     "n": 1418
+    },
+    "same_name": {
+     "r": 0.013,
+     "ci": [
+      -0.0475,
+      0.0656
+     ],
+     "n": 1093
+    },
+    "new_name": {
+     "r": 0.0158,
+     "ci": [
+      -0.0922,
+      0.129
+     ],
+     "n": 325
+    }
+   },
+   "mean_event": 0.3792,
+   "verdict": "noise"
+  },
+  "sells WR in trades": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": -0.0027,
+    "ci": [
+     -0.019,
+     0.0166
+    ],
+    "k": null,
+    "k_ci": [
+     59.386,
+     null
+    ],
+    "managers": 2577,
+    "events": 10025,
+    "leagues": 281,
+    "within_var": 0.1847,
+    "between_var": 0
+   },
+   "share_test": {
+    "share_of_one_event": -0.011,
+    "ci": [
+     -0.0244,
+     0.0019
+    ],
+    "k": null,
+    "k_ci": [
+     513.6906,
+     null
+    ],
+    "events": 16351,
+    "managers": 4793,
+    "leagues": 543
+   },
+   "k_used": 10000.0,
+   "events_per_season_median": 2.0,
+   "events_q25_q75": [
+    0.0,
+    3.0
+   ],
+   "weight_after_a_normal_season": 0.0002,
+   "raw_beats_league_from_n": null,
+   "later_events_from_3": {
+    "n": 5836,
+    "shrunk_vs_league": 0.0,
+    "ci": [
+     -0.0,
+     0.0
+    ],
+    "raw_vs_league": -0.2227,
+    "raw_ci": [
+     -0.2477,
+     -0.1978
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 5745,
+     "shrunk_vs_league": -0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.797,
+     "raw_ci": [
+      -0.8445,
+      -0.7461
+     ]
+    },
+    "3-5": {
+     "n": 3576,
+     "shrunk_vs_league": -0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.296,
+     "raw_ci": [
+      -0.3321,
+      -0.2611
+     ]
+    },
+    "6-10": {
+     "n": 1671,
+     "shrunk_vs_league": 0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.1303,
+     "raw_ci": [
+      -0.1593,
+      -0.1009
+     ]
+    },
+    "11-99": {
+     "n": 589,
+     "shrunk_vs_league": 0.0001,
+     "ci": [
+      0.0,
+      0.0002
+     ],
+     "raw_vs_league": -0.0294,
+     "raw_ci": [
+      -0.0765,
+      0.0118
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.0191,
+     "ci": [
+      -0.0435,
+      0.0796
+     ],
+     "n": 1372
+    },
+    "same_name": {
+     "r": -0.0048,
+     "ci": [
+      -0.0715,
+      0.0626
+     ],
+     "n": 1054
+    },
+    "new_name": {
+     "r": 0.1088,
+     "ci": [
+      -0.0249,
+      0.2224
+     ],
+     "n": 318
+    }
+   },
+   "mean_event": 0.3792,
+   "verdict": "noise"
+  },
+  "buys TE in trades": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.0005,
+    "ci": [
+     -0.0229,
+     0.0238
+    ],
+    "k": 1836.996,
+    "k_ci": [
+     41.0637,
+     null
+    ],
+    "managers": 2615,
+    "events": 10029,
+    "leagues": 282,
+    "within_var": 0.0889,
+    "between_var": 0.0
+   },
+   "share_test": {
+    "share_of_one_event": -0.0151,
+    "ci": [
+     -0.0333,
+     0.0053
+    ],
+    "k": null,
+    "k_ci": [
+     187.1419,
+     null
+    ],
+    "events": 16369,
+    "managers": 4902,
+    "leagues": 546
+   },
+   "k_used": 1836.996,
+   "events_per_season_median": 2.0,
+   "events_q25_q75": [
+    0.0,
+    3.0
+   ],
+   "weight_after_a_normal_season": 0.0011,
+   "raw_beats_league_from_n": 303.7573,
+   "later_events_from_3": {
+    "n": 5592,
+    "shrunk_vs_league": -0.0,
+    "ci": [
+     -0.0001,
+     0.0001
+    ],
+    "raw_vs_league": -0.2486,
+    "raw_ci": [
+     -0.2793,
+     -0.2237
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 5887,
+     "shrunk_vs_league": 0.0,
+     "ci": [
+      -0.0,
+      0.0
+     ],
+     "raw_vs_league": -0.8343,
+     "raw_ci": [
+      -0.9226,
+      -0.7545
+     ]
+    },
+    "3-5": {
+     "n": 3521,
+     "shrunk_vs_league": -0.0,
+     "ci": [
+      -0.0001,
+      0.0001
+     ],
+     "raw_vs_league": -0.3204,
+     "raw_ci": [
+      -0.3633,
+      -0.2827
+     ]
+    },
+    "6-10": {
+     "n": 1533,
+     "shrunk_vs_league": -0.0001,
+     "ci": [
+      -0.0002,
+      0.0001
+     ],
+     "raw_vs_league": -0.165,
+     "raw_ci": [
+      -0.2095,
+      -0.1178
+     ]
+    },
+    "11-99": {
+     "n": 538,
+     "shrunk_vs_league": 0.0002,
+     "ci": [
+      -0.0002,
+      0.0005
+     ],
+     "raw_vs_league": -0.0451,
+     "raw_ci": [
+      -0.1025,
+      -0.0029
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.0194,
+     "ci": [
+      -0.034,
+      0.0758
+     ],
+     "n": 1418
+    },
+    "same_name": {
+     "r": 0.0129,
+     "ci": [
+      -0.0462,
+      0.08
+     ],
+     "n": 1093
+    },
+    "new_name": {
+     "r": 0.0425,
+     "ci": [
+      -0.0747,
+      0.1669
+     ],
+     "n": 325
+    }
+   },
+   "mean_event": 0.1442,
+   "verdict": "noise"
+  },
+  "sells TE in trades": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.021,
+    "ci": [
+     -0.0007,
+     0.0442
+    ],
+    "k": 46.6504,
+    "k_ci": [
+     21.6217,
+     null
+    ],
+    "managers": 2577,
+    "events": 10025,
+    "leagues": 281,
+    "within_var": 0.0872,
+    "between_var": 0.0019
+   },
+   "share_test": {
+    "share_of_one_event": -0.0177,
+    "ci": [
+     -0.0347,
+     0.0004
+    ],
+    "k": null,
+    "k_ci": [
+     2385.0729,
+     null
+    ],
+    "events": 16351,
+    "managers": 4793,
+    "leagues": 543
+   },
+   "k_used": 46.6504,
+   "events_per_season_median": 2.0,
+   "events_q25_q75": [
+    0.0,
+    3.0
+   ],
+   "weight_after_a_normal_season": 0.0411,
+   "raw_beats_league_from_n": null,
+   "later_events_from_3": {
+    "n": 5836,
+    "shrunk_vs_league": -0.0023,
+    "ci": [
+     -0.0043,
+     -0.0002
+    ],
+    "raw_vs_league": -0.2286,
+    "raw_ci": [
+     -0.2572,
+     -0.201
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 5745,
+     "shrunk_vs_league": -0.0011,
+     "ci": [
+      -0.0024,
+      0.0002
+     ],
+     "raw_vs_league": -0.8338,
+     "raw_ci": [
+      -0.9115,
+      -0.7564
+     ]
+    },
+    "3-5": {
+     "n": 3576,
+     "shrunk_vs_league": -0.0012,
+     "ci": [
+      -0.0037,
+      0.0013
+     ],
+     "raw_vs_league": -0.3022,
+     "raw_ci": [
+      -0.3489,
+      -0.2623
+     ]
+    },
+    "6-10": {
+     "n": 1671,
+     "shrunk_vs_league": -0.0023,
+     "ci": [
+      -0.0069,
+      0.0021
+     ],
+     "raw_vs_league": -0.1348,
+     "raw_ci": [
+      -0.175,
+      -0.097
+     ]
+    },
+    "11-99": {
+     "n": 589,
+     "shrunk_vs_league": -0.0085,
+     "ci": [
+      -0.0156,
+      -0.0019
+     ],
+     "raw_vs_league": -0.0742,
+     "raw_ci": [
+      -0.1055,
+      -0.0463
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.0098,
+     "ci": [
+      -0.0515,
+      0.0661
+     ],
+     "n": 1372
+    },
+    "same_name": {
+     "r": 0.0005,
+     "ci": [
+      -0.0648,
+      0.0675
+     ],
+     "n": 1054
+    },
+    "new_name": {
+     "r": 0.0458,
+     "ci": [
+      -0.0597,
+      0.1497
+     ],
+     "n": 318
+    }
+   },
+   "mean_event": 0.1442,
+   "verdict": "noise"
+  },
+  "takes picks rather than gives them": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.0704,
+    "ci": [
+     0.0546,
+     0.0859
+    ],
+    "k": 13.1959,
+    "k_ci": [
+     10.6477,
+     17.3005
+    ],
+    "managers": 2879,
+    "events": 13360,
+    "leagues": 282,
+    "within_var": 0.6864,
+    "between_var": 0.052
+   },
+   "share_test": {
+    "share_of_one_event": 0.0918,
+    "ci": [
+     0.0781,
+     0.1062
+    ],
+    "k": 9.8907,
+    "k_ci": [
+     8.4141,
+     11.8068
+    ],
+    "events": 22234,
+    "managers": 5614,
+    "leagues": 556
+   },
+   "k_used": 13.1959,
+   "events_per_season_median": 2.0,
+   "events_q25_q75": [
+    1.0,
+    5.0
+   ],
+   "weight_after_a_normal_season": 0.1316,
+   "raw_beats_league_from_n": 418.7073,
+   "later_events_from_3": {
+    "n": 8968,
+    "shrunk_vs_league": 0.0187,
+    "ci": [
+     0.0127,
+     0.0258
+    ],
+    "raw_vs_league": -0.1292,
+    "raw_ci": [
+     -0.15,
+     -0.1075
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 7653,
+     "shrunk_vs_league": 0.0189,
+     "ci": [
+      0.0148,
+      0.0228
+     ],
+     "raw_vs_league": -0.5103,
+     "raw_ci": [
+      -0.5511,
+      -0.4725
+     ]
+    },
+    "3-5": {
+     "n": 5440,
+     "shrunk_vs_league": 0.0258,
+     "ci": [
+      0.0187,
+      0.0336
+     ],
+     "raw_vs_league": -0.1559,
+     "raw_ci": [
+      -0.1871,
+      -0.1253
+     ]
+    },
+    "6-10": {
+     "n": 2641,
+     "shrunk_vs_league": 0.0101,
+     "ci": [
+      -0.0039,
+      0.0242
+     ],
+     "raw_vs_league": -0.1042,
+     "raw_ci": [
+      -0.1386,
+      -0.0697
+     ]
+    },
+    "11-99": {
+     "n": 887,
+     "shrunk_vs_league": 0.0033,
+     "ci": [
+      -0.0198,
+      0.0289
+     ],
+     "raw_vs_league": -0.0492,
+     "raw_ci": [
+      -0.0927,
+      -0.0033
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.1086,
+     "ci": [
+      0.0625,
+      0.1529
+     ],
+     "n": 1698
+    },
+    "same_name": {
+     "r": 0.1052,
+     "ci": [
+      0.0498,
+      0.1589
+     ],
+     "n": 1296
+    },
+    "new_name": {
+     "r": 0.1202,
+     "ci": [
+      0.029,
+      0.2218
+     ],
+     "n": 402
+    }
+   },
+   "mean_event": 0.0,
+   "verdict": "real but too slow"
+  },
+  "buys older or younger players": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.0712,
+    "ci": [
+     0.0493,
+     0.0965
+    ],
+    "k": 13.0465,
+    "k_ci": [
+     9.3576,
+     19.283
+    ],
+    "managers": 2461,
+    "events": 8648,
+    "leagues": 279,
+    "within_var": 13.876,
+    "between_var": 1.0636
+   },
+   "share_test": {
+    "share_of_one_event": 0.1325,
+    "ci": [
+     0.111,
+     0.1524
+    ],
+    "k": 6.5494,
+    "k_ci": [
+     5.5635,
+     8.0116
+    ],
+    "events": 13702,
+    "managers": 4514,
+    "leagues": 532
+   },
+   "k_used": 13.0465,
+   "events_per_season_median": 1.0,
+   "events_q25_q75": [
+    0.0,
+    3.0
+   ],
+   "weight_after_a_normal_season": 0.0712,
+   "raw_beats_league_from_n": 16.9505,
+   "later_events_from_3": {
+    "n": 4186,
+    "shrunk_vs_league": 0.0268,
+    "ci": [
+     0.0167,
+     0.0378
+    ],
+    "raw_vs_league": -0.1268,
+    "raw_ci": [
+     -0.1646,
+     -0.0891
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 5031,
+     "shrunk_vs_league": 0.0199,
+     "ci": [
+      0.0146,
+      0.0251
+     ],
+     "raw_vs_league": -0.5342,
+     "raw_ci": [
+      -0.5994,
+      -0.4736
+     ]
+    },
+    "3-5": {
+     "n": 2744,
+     "shrunk_vs_league": 0.0294,
+     "ci": [
+      0.0177,
+      0.0417
+     ],
+     "raw_vs_league": -0.1531,
+     "raw_ci": [
+      -0.2063,
+      -0.1018
+     ]
+    },
+    "6-10": {
+     "n": 1070,
+     "shrunk_vs_league": 0.031,
+     "ci": [
+      0.0108,
+      0.0515
+     ],
+     "raw_vs_league": -0.0648,
+     "raw_ci": [
+      -0.1252,
+      -0.0093
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.0128,
+     "ci": [
+      -0.0425,
+      0.079
+     ],
+     "n": 1160
+    },
+    "same_name": {
+     "r": 0.0451,
+     "ci": [
+      -0.0224,
+      0.1238
+     ],
+     "n": 891
+    },
+    "new_name": {
+     "r": -0.1092,
+     "ci": [
+      -0.2213,
+      0.0089
+     ],
+     "n": 269
+    }
+   },
+   "mean_event": 0.0,
+   "verdict": "real but too slow"
+  },
+  "bundles or splits (pieces in minus out)": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.0462,
+    "ci": [
+     0.0337,
+     0.0579
+    ],
+    "k": 20.6483,
+    "k_ci": [
+     16.2572,
+     28.6696
+    ],
+    "managers": 2989,
+    "events": 16658,
+    "leagues": 285,
+    "within_var": 0.5341,
+    "between_var": 0.0259
+   },
+   "share_test": {
+    "share_of_one_event": 0.0506,
+    "ci": [
+     0.0395,
+     0.0622
+    ],
+    "k": 18.746,
+    "k_ci": [
+     15.0693,
+     24.3417
+    ],
+    "events": 27242,
+    "managers": 5855,
+    "leagues": 558
+   },
+   "k_used": 20.6483,
+   "events_per_season_median": 3.0,
+   "events_q25_q75": [
+    1.0,
+    6.0
+   ],
+   "weight_after_a_normal_season": 0.1269,
+   "raw_beats_league_from_n": null,
+   "later_events_from_3": {
+    "n": 12754,
+    "shrunk_vs_league": 0.0084,
+    "ci": [
+     0.004,
+     0.013
+    ],
+    "raw_vs_league": -0.177,
+    "raw_ci": [
+     -0.1967,
+     -0.1583
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 8634,
+     "shrunk_vs_league": 0.0123,
+     "ci": [
+      0.0096,
+      0.0146
+     ],
+     "raw_vs_league": -0.5673,
+     "raw_ci": [
+      -0.611,
+      -0.5293
+     ]
+    },
+    "3-5": {
+     "n": 6994,
+     "shrunk_vs_league": 0.0144,
+     "ci": [
+      0.0101,
+      0.0192
+     ],
+     "raw_vs_league": -0.2215,
+     "raw_ci": [
+      -0.2493,
+      -0.193
+     ]
+    },
+    "6-10": {
+     "n": 4074,
+     "shrunk_vs_league": 0.003,
+     "ci": [
+      -0.0045,
+      0.0113
+     ],
+     "raw_vs_league": -0.1454,
+     "raw_ci": [
+      -0.1736,
+      -0.116
+     ]
+    },
+    "11-99": {
+     "n": 1686,
+     "shrunk_vs_league": -0.0033,
+     "ci": [
+      -0.0148,
+      0.0095
+     ],
+     "raw_vs_league": -0.0721,
+     "raw_ci": [
+      -0.1015,
+      -0.0435
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.0389,
+     "ci": [
+      -0.0063,
+      0.0822
+     ],
+     "n": 1992
+    },
+    "same_name": {
+     "r": 0.0603,
+     "ci": [
+      0.0096,
+      0.1126
+     ],
+     "n": 1524
+    },
+    "new_name": {
+     "r": -0.0352,
+     "ci": [
+      -0.1233,
+      0.0565
+     ],
+     "n": 468
+    }
+   },
+   "mean_event": 0.0,
+   "verdict": "real but too slow"
+  },
+  "reaches in rookie drafts": {
+   "train_year": 2020,
+   "test_year": 2021,
+   "share_train": {
+    "share_of_one_event": 0.038,
+    "ci": [
+     0.0225,
+     0.057
+    ],
+    "k": 25.3458,
+    "k_ci": [
+     16.5541,
+     43.4658
+    ],
+    "managers": 3214,
+    "events": 13131,
+    "leagues": 281,
+    "within_var": 0.0464,
+    "between_var": 0.0018
+   },
+   "share_test": {
+    "share_of_one_event": 0.0276,
+    "ci": [
+     0.0146,
+     0.0399
+    ],
+    "k": 35.2635,
+    "k_ci": [
+     24.0684,
+     67.3515
+    ],
+    "events": 26181,
+    "managers": 6374,
+    "leagues": 554
+   },
+   "k_used": 25.3458,
+   "events_per_season_median": 4.0,
+   "events_q25_q75": [
+    3.0,
+    5.0
+   ],
+   "weight_after_a_normal_season": 0.1363,
+   "raw_beats_league_from_n": 6.6321,
+   "later_events_from_3": {
+    "n": 8751,
+    "shrunk_vs_league": 0.0157,
+    "ci": [
+     0.0098,
+     0.0219
+    ],
+    "raw_vs_league": -0.6319,
+    "raw_ci": [
+     -0.6923,
+     -0.577
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 11056,
+     "shrunk_vs_league": 0.003,
+     "ci": [
+      -0.0004,
+      0.0062
+     ],
+     "raw_vs_league": -2.0039,
+     "raw_ci": [
+      -2.1595,
+      -1.8661
+     ]
+    },
+    "3-5": {
+     "n": 7240,
+     "shrunk_vs_league": 0.0116,
+     "ci": [
+      0.0057,
+      0.0178
+     ],
+     "raw_vs_league": -0.7108,
+     "raw_ci": [
+      -0.781,
+      -0.644
+     ]
+    },
+    "6-10": {
+     "n": 1429,
+     "shrunk_vs_league": 0.0371,
+     "ci": [
+      0.0203,
+      0.0519
+     ],
+     "raw_vs_league": -0.2343,
+     "raw_ci": [
+      -0.3258,
+      -0.1604
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.1045,
+     "ci": [
+      0.0637,
+      0.1474
+     ],
+     "n": 2664
+    },
+    "same_name": {
+     "r": 0.125,
+     "ci": [
+      0.0777,
+      0.1724
+     ],
+     "n": 1965
+    },
+    "new_name": {
+     "r": -0.0422,
+     "ci": [
+      -0.1556,
+      0.0716
+     ],
+     "n": 340
+    }
+   },
+   "mean_event": -0.0001,
+   "verdict": "real but too slow"
+  },
+  "starts a player who does not play": {
+   "train_year": 2019,
+   "test_year": 2020,
+   "share_train": {
+    "share_of_one_event": 0.1183,
+    "ci": [
+     0.1071,
+     0.1294
+    ],
+    "k": 7.4552,
+    "k_ci": [
+     6.7287,
+     8.3355
+    ],
+    "managers": 3384,
+    "events": 43992,
+    "leagues": 282,
+    "within_var": 0.0894,
+    "between_var": 0.012
+   },
+   "share_test": {
+    "share_of_one_event": 0.1314,
+    "ci": [
+     0.1227,
+     0.1398
+    ],
+    "k": 6.6132,
+    "k_ci": [
+     6.1509,
+     7.1497
+    ],
+    "events": 87041,
+    "managers": 6696,
+    "leagues": 558
+   },
+   "k_used": 7.4552,
+   "events_per_season_median": 13.0,
+   "events_q25_q75": [
+    13.0,
+    13.0
+   ],
+   "weight_after_a_normal_season": 0.6355,
+   "raw_beats_league_from_n": 4.6262,
+   "later_events_from_3": {
+    "n": 66953,
+    "shrunk_vs_league": 0.0748,
+    "ci": [
+     0.069,
+     0.0811
+    ],
+    "raw_vs_league": 0.0337,
+    "raw_ci": [
+     0.0243,
+     0.0438
+    ]
+   },
+   "by_n": {
+    "1-2": {
+     "n": 13392,
+     "shrunk_vs_league": 0.02,
+     "ci": [
+      0.0138,
+      0.0265
+     ],
+     "raw_vs_league": -0.4421,
+     "raw_ci": [
+      -0.5019,
+      -0.3915
+     ]
+    },
+    "3-5": {
+     "n": 20088,
+     "shrunk_vs_league": 0.0534,
+     "ci": [
+      0.0458,
+      0.0615
+     ],
+     "raw_vs_league": -0.0194,
+     "raw_ci": [
+      -0.0376,
+      0.0008
+     ]
+    },
+    "6-10": {
+     "n": 33478,
+     "shrunk_vs_league": 0.0879,
+     "ci": [
+      0.0802,
+      0.0966
+     ],
+     "raw_vs_league": 0.0541,
+     "raw_ci": [
+      0.0408,
+      0.0682
+     ]
+    },
+    "11-99": {
+     "n": 13387,
+     "shrunk_vs_league": 0.0768,
+     "ci": [
+      0.0657,
+      0.0873
+     ],
+     "raw_vs_league": 0.0617,
+     "raw_ci": [
+      0.0435,
+      0.079
+     ]
+    }
+   },
+   "next_year": {
+    "all": {
+     "r": 0.2668,
+     "ci": [
+      0.2282,
+      0.3052
+     ],
+     "n": 3324
+    },
+    "same_name": {
+     "r": 0.2835,
+     "ci": [
+      0.2409,
+      0.3254
+     ],
+     "n": 2565
+    },
+    "new_name": {
+     "r": 0.2227,
+     "ci": [
+      0.157,
+      0.2975
+     ],
+     "n": 736
+    }
+   },
+   "claimed_spread_needed": [
+    1.4166,
+    [
+     1.3087,
+     1.5367
+    ]
+   ],
+   "mean_event": 0.1101,
+   "verdict": "usable"
+  }
+ }
+}

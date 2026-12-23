@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ffcc-proposal-1",
+  "title": "What an assistant may send back: a question, a remark, or a vote for an option the app itself has offered. Shown to the owner, never carried out.",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "version", "id", "briefing", "decision", "kind", "from", "at"],
+  "properties": {
+    "format": { "const": "ffcc-proposal" }, "version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^p-[a-z0-9-]{4,40}$" }, "briefing": { "type": "string", "maxLength": 60 }, "decision": { "type": "string", "maxLength": 60 },
+    "kind": { "enum": ["question", "remark", "option"] }, "option": { "type": "string", "maxLength": 20 },
+    "text": { "type": "string", "maxLength": 500 }, "from": { "type": "string", "minLength": 1, "maxLength": 40 }, "at": { "type": "string", "format": "date-time" }
+  }
+}

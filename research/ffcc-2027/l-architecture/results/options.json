@@ -1,0 +1,277 @@
+{
+ "_meta": {
+  "label": "ASSUMED: dependencies read from the code, hours estimated"
+ },
+ "options": {
+  "a: app and phone": {
+   "upkeepHoursPerYear": 5,
+   "usdPerMonth": 0,
+   "parts": [
+    "static app on GitHub Pages",
+    "monthly backup file by hand"
+   ],
+   "normally": {
+    "see the last line-ups": "works",
+    "Sleeper replaces an absent starter itself (AutoSub, set on Saturday)": "works",
+    "check the starters after the inactive lists": "works",
+    "this week's PlayerProfiler list": "by hand",
+    "season list as a substitute, up to ten days old": "works",
+    "trades, picks and draft advice from saved data": "works",
+    "alarm on Sunday morning": "works",
+    "history is saved while the app is closed": "lost",
+    "new notes reach a safe place": "by hand"
+   },
+   "drills": {
+    "PC off for a week": {},
+    "no internet at kick-off": {
+     "check the starters after the inactive lists": "lost",
+     "this week's PlayerProfiler list": "lost"
+    },
+    "Sleeper gone": {
+     "Sleeper replaces an absent starter itself (AutoSub, set on Saturday)": "lost",
+     "check the starters after the inactive lists": "lost"
+    },
+    "PlayerProfiler gone or changed": {
+     "this week's PlayerProfiler list": "lost"
+    },
+    "key expired": {},
+    "free quota used up": {},
+    "GitHub gone": {},
+    "phone lost": {
+     "see the last line-ups": "lost",
+     "check the starters after the inactive lists": "lost",
+     "this week's PlayerProfiler list": "lost",
+     "season list as a substitute, up to ten days old": "lost",
+     "trades, picks and draft advice from saved data": "lost",
+     "alarm on Sunday morning": "lost",
+     "new notes reach a safe place": "lost"
+    }
+   }
+  },
+  "b: a + home PC": {
+   "upkeepHoursPerYear": 11,
+   "usdPerMonth": 0,
+   "parts": [
+    "static app on GitHub Pages",
+    "private GitHub repositories, two keys on the phone",
+    "home PC that fetches the ranking files"
+   ],
+   "normally": {
+    "see the last line-ups": "works",
+    "Sleeper replaces an absent starter itself (AutoSub, set on Saturday)": "works",
+    "check the starters after the inactive lists": "works",
+    "this week's PlayerProfiler list": "works",
+    "season list as a substitute, up to ten days old": "works",
+    "trades, picks and draft advice from saved data": "works",
+    "alarm on Sunday morning": "works",
+    "history is saved while the app is closed": "works",
+    "new notes reach a safe place": "works"
+   },
+   "drills": {
+    "PC off for a week": {
+     "this week's PlayerProfiler list": "by hand",
+     "history is saved while the app is closed": "lost"
+    },
+    "no internet at kick-off": {
+     "check the starters after the inactive lists": "lost",
+     "this week's PlayerProfiler list": "lost",
+     "new notes reach a safe place": "by hand"
+    },
+    "Sleeper gone": {
+     "Sleeper replaces an absent starter itself (AutoSub, set on Saturday)": "lost",
+     "check the starters after the inactive lists": "lost",
+     "history is saved while the app is closed": "lost"
+    },
+    "PlayerProfiler gone or changed": {
+     "this week's PlayerProfiler list": "lost"
+    },
+    "key expired": {
+     "this week's PlayerProfiler list": "by hand",
+     "new notes reach a safe place": "by hand"
+    },
+    "free quota used up": {},
+    "GitHub gone": {
+     "this week's PlayerProfiler list": "by hand",
+     "history is saved while the app is closed": "lost",
+     "new notes reach a safe place": "by hand"
+    },
+    "phone lost": {
+     "see the last line-ups": "lost",
+     "check the starters after the inactive lists": "lost",
+     "this week's PlayerProfiler list": "lost",
+     "season list as a substitute, up to ten days old": "lost",
+     "trades, picks and draft advice from saved data": "lost",
+     "alarm on Sunday morning": "lost",
+     "new notes reach a safe place": "lost"
+    }
+   }
+  },
+  "c: a + private repositories + one free daily job (recommended)": {
+   "upkeepHoursPerYear": 6.5,
+   "usdPerMonth": 0,
+   "parts": [
+    "static app on GitHub Pages",
+    "private GitHub repositories, two keys on the phone",
+    "one free scheduled job a day in the private repository"
+   ],
+   "normally": {
+    "see the last line-ups": "works",
+    "Sleeper replaces an absent starter itself (AutoSub, set on Saturday)": "works",
+    "check the starters after the inactive lists": "works",
+    "this week's PlayerProfiler list": "by hand",
+    "season list as a substitute, up to ten days old": "works",
+    "trades, picks and draft advice from saved data": "works",
+    "alarm on Sunday morning": "works",
+    "history is saved while the app is closed": "works",
+    "new notes reach a safe place": "works"
+   },
+   "drills": {
+    "PC off for a week": {},
+    "no internet at kick-off": {
+     "check the starters after the inactive lists": "lost",
+     "this week's PlayerProfiler list": "lost",
+     "new notes reach a safe place": "by hand"
+    },
+    "Sleeper gone": {
+     "Sleeper replaces an absent starter itself (AutoSub, set on Saturday)": "lost",
+     "check the starters after the inactive lists": "lost",
+     "history is saved while the app is closed": "lost"
+    },
+    "PlayerProfiler gone or changed": {
+     "this week's PlayerProfiler list": "lost"
+    },
+    "key expired": {
+     "new notes reach a safe place": "by hand"
+    },
+    "free quota used up": {
+     "history is saved while the app is closed": "lost"
+    },
+    "GitHub gone": {
+     "history is saved while the app is closed": "lost",
+     "new notes reach a safe place": "by hand"
+    },
+    "phone lost": {
+     "see the last line-ups": "lost",
+     "check the starters after the inactive lists": "lost",
+     "this week's PlayerProfiler list": "lost",
+     "season list as a substitute, up to ten days old": "lost",
+     "trades, picks and draft advice from saved data": "lost",
+     "alarm on Sunday morning": "lost",
+     "new notes reach a safe place": "lost"
+    }
+   }
+  },
+  "c + home PC": {
+   "upkeepHoursPerYear": 12.5,
+   "usdPerMonth": 0,
+   "parts": [
+    "static app on GitHub Pages",
+    "private GitHub repositories, two keys on the phone",
+    "one free scheduled job a day in the private repository",
+    "home PC that fetches the ranking files"
+   ],
+   "normally": {
+    "see the last line-ups": "works",
+    "Sleeper replaces an absent starter itself (AutoSub, set on Saturday)": "works",
+    "check the starters after the inactive lists": "works",
+    "this week's PlayerProfiler list": "works",
+    "season list as a substitute, up to ten days old": "works",
+    "trades, picks and draft advice from saved data": "works",
+    "alarm on Sunday morning": "works",
+    "history is saved while the app is closed": "works",
+    "new notes reach a safe place": "works"
+   },
+   "drills": {
+    "PC off for a week": {
+     "this week's PlayerProfiler list": "by hand"
+    },
+    "no internet at kick-off": {
+     "check the starters after the inactive lists": "lost",
+     "this week's PlayerProfiler list": "lost",
+     "new notes reach a safe place": "by hand"
+    },
+    "Sleeper gone": {
+     "Sleeper replaces an absent starter itself (AutoSub, set on Saturday)": "lost",
+     "check the starters after the inactive lists": "lost",
+     "history is saved while the app is closed": "lost"
+    },
+    "PlayerProfiler gone or changed": {
+     "this week's PlayerProfiler list": "lost"
+    },
+    "key expired": {
+     "this week's PlayerProfiler list": "by hand",
+     "new notes reach a safe place": "by hand"
+    },
+    "free quota used up": {
+     "history is saved while the app is closed": "lost"
+    },
+    "GitHub gone": {
+     "this week's PlayerProfiler list": "by hand",
+     "history is saved while the app is closed": "lost",
+     "new notes reach a safe place": "by hand"
+    },
+    "phone lost": {
+     "see the last line-ups": "lost",
+     "check the starters after the inactive lists": "lost",
+     "this week's PlayerProfiler list": "lost",
+     "season list as a substitute, up to ten days old": "lost",
+     "trades, picks and draft advice from saved data": "lost",
+     "alarm on Sunday morning": "lost",
+     "new notes reach a safe place": "lost"
+    }
+   }
+  },
+  "d: small backend": {
+   "upkeepHoursPerYear": 16,
+   "usdPerMonth": 0,
+   "parts": [
+    "static app on GitHub Pages",
+    "small backend with a database"
+   ],
+   "normally": {
+    "see the last line-ups": "works",
+    "Sleeper replaces an absent starter itself (AutoSub, set on Saturday)": "works",
+    "check the starters after the inactive lists": "works",
+    "this week's PlayerProfiler list": "by hand",
+    "season list as a substitute, up to ten days old": "works",
+    "trades, picks and draft advice from saved data": "works",
+    "alarm on Sunday morning": "works",
+    "history is saved while the app is closed": "works",
+    "new notes reach a safe place": "works"
+   },
+   "drills": {
+    "PC off for a week": {},
+    "no internet at kick-off": {
+     "check the starters after the inactive lists": "lost",
+     "this week's PlayerProfiler list": "lost",
+     "new notes reach a safe place": "by hand"
+    },
+    "Sleeper gone": {
+     "Sleeper replaces an absent starter itself (AutoSub, set on Saturday)": "lost",
+     "check the starters after the inactive lists": "lost",
+     "history is saved while the app is closed": "lost"
+    },
+    "PlayerProfiler gone or changed": {
+     "this week's PlayerProfiler list": "lost"
+    },
+    "key expired": {
+     "new notes reach a safe place": "by hand"
+    },
+    "free quota used up": {
+     "history is saved while the app is closed": "lost",
+     "new notes reach a safe place": "by hand"
+    },
+    "GitHub gone": {},
+    "phone lost": {
+     "see the last line-ups": "lost",
+     "check the starters after the inactive lists": "lost",
+     "this week's PlayerProfiler list": "lost",
+     "season list as a substitute, up to ten days old": "lost",
+     "trades, picks and draft advice from saved data": "lost",
+     "alarm on Sunday morning": "lost",
+     "new notes reach a safe place": "lost"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,306 @@
+{
+ "_meta": {
+  "label": "measured on a shared cloud machine (other work running), so real numbers are lower",
+  "date": "2026-12-23",
+  "node": "v22.24.0"
+ },
+ "node": {
+  "load": 1.2,
+  "12 teams, 1QB": {
+   "depth 0": {
+    "medianMs": 3.1,
+    "p95Ms": 6.8,
+    "worstMs": 7.6
+   },
+   "depth 1": {
+    "medianMs": 3.8,
+    "p95Ms": 8.6,
+    "worstMs": 8.9
+   },
+   "depth 2": {
+    "medianMs": 8.4,
+    "p95Ms": 14.9,
+    "worstMs": 16.1
+   },
+   "depth 3": {
+    "medianMs": 18.5,
+    "p95Ms": 33.1,
+    "worstMs": 33.8
+   },
+   "whole draft": {
+    "medianMs": 17.6,
+    "p95Ms": 34.2,
+    "worstMs": 44.7
+   },
+   "build the board (once a day)": {
+    "medianMs": 1.4
+   },
+   "pick trades (on request)": {
+    "medianMs": 56.5
+   }
+  },
+  "12 teams, Superflex": {
+   "depth 0": {
+    "medianMs": 2.6,
+    "p95Ms": 6.7,
+    "worstMs": 7.6
+   },
+   "depth 1": {
+    "medianMs": 6.2,
+    "p95Ms": 9.9,
+    "worstMs": 10.2
+   },
+   "depth 2": {
+    "medianMs": 11.1,
+    "p95Ms": 19.7,
+    "worstMs": 22.1
+   },
+   "depth 3": {
+    "medianMs": 26.4,
+    "p95Ms": 50.4,
+    "worstMs": 53
+   },
+   "whole draft": {
+    "medianMs": 20.8,
+    "p95Ms": 41.3,
+    "worstMs": 47.2
+   },
+   "build the board (once a day)": {
+    "medianMs": 1.1
+   },
+   "pick trades (on request)": {
+    "medianMs": 60
+   }
+  },
+  "heapGrowthMB": 20.2
+ },
+ "size": {
+  "engine": {
+   "kB": 34.2,
+   "gzipKB": 12.5
+  },
+  "player list (312 players)": {
+   "kB": 31.6,
+   "gzipKB": 7
+  },
+  "value curves of one season": {
+   "kB": 2.5,
+   "gzipKB": 1
+  },
+  "room model": {
+   "kB": 1.5,
+   "gzipKB": 0.7
+  }
+ },
+ "chromium": {
+  "version": "159.0.8154.112",
+  "slowed 1x": {
+   "load": 1.3,
+   "12 teams, 1QB": {
+    "depth 0": {
+     "medianMs": 2.2,
+     "p95Ms": 4.7,
+     "worstMs": 4.7
+    },
+    "depth 1": {
+     "medianMs": 2.7,
+     "p95Ms": 8,
+     "worstMs": 8
+    },
+    "depth 2": {
+     "medianMs": 4.8,
+     "p95Ms": 6.9,
+     "worstMs": 6.9
+    },
+    "depth 3": {
+     "medianMs": 13.6,
+     "p95Ms": 18.4,
+     "worstMs": 18.4
+    },
+    "whole draft": {
+     "medianMs": 11,
+     "p95Ms": 18.2,
+     "worstMs": 18.2
+    },
+    "build the board (once a day)": {
+     "medianMs": 0.3
+    },
+    "pick trades (on request)": {
+     "medianMs": 26.5
+    }
+   },
+   "12 teams, Superflex": {
+    "depth 0": {
+     "medianMs": 2,
+     "p95Ms": 5.5,
+     "worstMs": 5.5
+    },
+    "depth 1": {
+     "medianMs": 3.2,
+     "p95Ms": 4.3,
+     "worstMs": 4.3
+    },
+    "depth 2": {
+     "medianMs": 6.1,
+     "p95Ms": 10.2,
+     "worstMs": 10.2
+    },
+    "depth 3": {
+     "medianMs": 17.1,
+     "p95Ms": 23.6,
+     "worstMs": 23.6
+    },
+    "whole draft": {
+     "medianMs": 14.7,
+     "p95Ms": 20.9,
+     "worstMs": 20.9
+    },
+    "build the board (once a day)": {
+     "medianMs": 0.4
+    },
+    "pick trades (on request)": {
+     "medianMs": 31.7
+    }
+   }
+  },
+  "slowed 4x": {
+   "load": 1.4,
+   "12 teams, 1QB": {
+    "depth 0": {
+     "medianMs": 5.4,
+     "p95Ms": 17.6,
+     "worstMs": 17.6
+    },
+    "depth 1": {
+     "medianMs": 10.3,
+     "p95Ms": 21.2,
+     "worstMs": 21.2
+    },
+    "depth 2": {
+     "medianMs": 27.2,
+     "p95Ms": 40.2,
+     "worstMs": 40.2
+    },
+    "depth 3": {
+     "medianMs": 92.6,
+     "p95Ms": 125.6,
+     "worstMs": 125.6
+    },
+    "whole draft": {
+     "medianMs": 47.5,
+     "p95Ms": 70.5,
+     "worstMs": 70.5
+    },
+    "build the board (once a day)": {
+     "medianMs": 1.5
+    },
+    "pick trades (on request)": {
+     "medianMs": 111.4
+    }
+   },
+   "12 teams, Superflex": {
+    "depth 0": {
+     "medianMs": 5.1,
+     "p95Ms": 14.6,
+     "worstMs": 14.6
+    },
+    "depth 1": {
+     "medianMs": 9.6,
+     "p95Ms": 15.4,
+     "worstMs": 15.4
+    },
+    "depth 2": {
+     "medianMs": 29.4,
+     "p95Ms": 48.8,
+     "worstMs": 48.8
+    },
+    "depth 3": {
+     "medianMs": 71.6,
+     "p95Ms": 109.6,
+     "worstMs": 109.6
+    },
+    "whole draft": {
+     "medianMs": 63.7,
+     "p95Ms": 88.7,
+     "worstMs": 88.7
+    },
+    "build the board (once a day)": {
+     "medianMs": 1.6
+    },
+    "pick trades (on request)": {
+     "medianMs": 136.3
+    }
+   }
+  },
+  "slowed 6x": {
+   "load": 1.4,
+   "12 teams, 1QB": {
+    "depth 0": {
+     "medianMs": 8,
+     "p95Ms": 20.8,
+     "worstMs": 20.8
+    },
+    "depth 1": {
+     "medianMs": 14.5,
+     "p95Ms": 25.6,
+     "worstMs": 25.6
+    },
+    "depth 2": {
+     "medianMs": 30.8,
+     "p95Ms": 56.3,
+     "worstMs": 56.3
+    },
+    "depth 3": {
+     "medianMs": 84.2,
+     "p95Ms": 108.5,
+     "worstMs": 108.5
+    },
+    "whole draft": {
+     "medianMs": 69.2,
+     "p95Ms": 161.5,
+     "worstMs": 161.5
+    },
+    "build the board (once a day)": {
+     "medianMs": 2.2
+    },
+    "pick trades (on request)": {
+     "medianMs": 220.3
+    }
+   },
+   "12 teams, Superflex": {
+    "depth 0": {
+     "medianMs": 11.5,
+     "p95Ms": 21.9,
+     "worstMs": 21.9
+    },
+    "depth 1": {
+     "medianMs": 19,
+     "p95Ms": 30.3,
+     "worstMs": 30.3
+    },
+    "depth 2": {
+     "medianMs": 37.6,
+     "p95Ms": 75.3,
+     "worstMs": 75.3
+    },
+    "depth 3": {
+     "medianMs": 108.8,
+     "p95Ms": 153,
+     "worstMs": 153
+    },
+    "whole draft": {
+     "medianMs": 103.9,
+     "p95Ms": 143.2,
+     "worstMs": 143.2
+    },
+    "build the board (once a day)": {
+     "medianMs": 2.9
+    },
+    "pick trades (on request)": {
+     "medianMs": 202.8
+    }
+   }
+  },
+  "heapMB": 1.2
+ }
+}

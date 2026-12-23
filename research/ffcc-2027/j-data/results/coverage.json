@@ -1,0 +1,516 @@
+{
+ "_meta": {
+  "label": "REAL, descriptive",
+  "run_at_utc": "2026-12-23T00:59:24+00:00"
+ },
+ "nflverse_weekly": {
+  "stats_player_week": {
+   "first_with_rows": "1999",
+   "latest": "2026",
+   "latest_detail": {
+    "rows": 15504,
+    "weeks": 15,
+    "last_week": 15
+   },
+   "empty_files": [],
+   "seasons_ending_early": []
+  },
+  "snap_counts": {
+   "first_with_rows": "2013",
+   "latest": "2026",
+   "latest_detail": {
+    "rows": 20917,
+    "weeks": 15,
+    "last_week": 15
+   },
+   "empty_files": [
+    "2012"
+   ],
+   "seasons_ending_early": []
+  },
+  "injuries": {
+   "first_with_rows": "2009",
+   "latest": "2026",
+   "latest_detail": {
+    "rows": 4865,
+    "weeks": 15,
+    "last_week": 15
+   },
+   "empty_files": [],
+   "seasons_ending_early": [
+    "2013",
+    "2023"
+   ]
+  },
+  "roster_weekly": {
+   "first_with_rows": "2002",
+   "latest": "2026",
+   "latest_detail": {
+    "rows": 39224,
+    "weeks": 16,
+    "last_week": 16
+   },
+   "empty_files": [],
+   "seasons_ending_early": []
+  }
+ },
+ "injuries": {
+  "2009": {
+   "rows": 4821,
+   "has_timestamp": true,
+   "timestamp_filled": 0.004,
+   "game_status_filled": 0.944,
+   "max_rows_per_player_week": 1
+  },
+  "2010": {
+   "rows": 4491,
+   "has_timestamp": true,
+   "timestamp_filled": 0.986,
+   "game_status_filled": 0.939,
+   "max_rows_per_player_week": 1
+  },
+  "2011": {
+   "rows": 4971,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.95,
+   "max_rows_per_player_week": 1
+  },
+  "2012": {
+   "rows": 5533,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.965,
+   "max_rows_per_player_week": 1
+  },
+  "2013": {
+   "rows": 5070,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.973,
+   "max_rows_per_player_week": 1
+  },
+  "2014": {
+   "rows": 5078,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.956,
+   "max_rows_per_player_week": 1
+  },
+  "2015": {
+   "rows": 5232,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.971,
+   "max_rows_per_player_week": 1
+  },
+  "2016": {
+   "rows": 5115,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.602,
+   "max_rows_per_player_week": 1
+  },
+  "2017": {
+   "rows": 5104,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.506,
+   "max_rows_per_player_week": 1
+  },
+  "2018": {
+   "rows": 5133,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.473,
+   "max_rows_per_player_week": 1
+  },
+  "2019": {
+   "rows": 5392,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.47,
+   "max_rows_per_player_week": 1
+  },
+  "2020": {
+   "rows": 5661,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.448,
+   "max_rows_per_player_week": 1
+  },
+  "2021": {
+   "rows": 5587,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.459,
+   "max_rows_per_player_week": 1
+  },
+  "2022": {
+   "rows": 5682,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.483,
+   "max_rows_per_player_week": 1
+  },
+  "2023": {
+   "rows": 5599,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.486,
+   "max_rows_per_player_week": 1
+  },
+  "2024": {
+   "rows": 6215,
+   "has_timestamp": true,
+   "timestamp_filled": 1.0,
+   "game_status_filled": 0.455,
+   "max_rows_per_player_week": 2
+  },
+  "2025": {
+   "rows": 6068,
+   "has_timestamp": false,
+   "timestamp_filled": 0.0,
+   "game_status_filled": 0.459,
+   "max_rows_per_player_week": 1
+  },
+  "2026": {
+   "rows": 4865,
+   "has_timestamp": false,
+   "timestamp_filled": 0.0,
+   "game_status_filled": 0.436,
+   "max_rows_per_player_week": 1
+  }
+ },
+ "depth_charts": {
+  "2024": {
+   "rows": 37312,
+   "columns": 15,
+   "keyed_by": "week"
+  },
+  "2025": {
+   "rows": 554215,
+   "columns": 12,
+   "keyed_by": "dated snapshot",
+   "first": "2025-08-03",
+   "last": "2026-03-14",
+   "days": 219,
+   "longest_gap_days": 4,
+   "gsis_id_filled": 0.99
+  },
+  "2026": {
+   "rows": 942744,
+   "columns": 12,
+   "keyed_by": "dated snapshot",
+   "first": "2026-03-22",
+   "last": "2026-12-22",
+   "days": 275,
+   "longest_gap_days": 2,
+   "gsis_id_filled": 0.992
+  }
+ },
+ "games": {
+  "games": 7548,
+  "seasons": [
+   1999,
+   2026
+  ],
+  "spread_and_total_filled_all_years": 1.0,
+  "moneyline_filled_since_2010": 1.0,
+  "temperature_filled": {
+   "2018": 0.74,
+   "2019": 0.73,
+   "2020": 0.65,
+   "2021": 0.67,
+   "2022": 0.38,
+   "2023": 0.55,
+   "2024": 0.64,
+   "2025": 0.67,
+   "2026": 0.2
+  },
+  "unplayed_2026_with_line_by_week": {
+   "16": "16/16",
+   "17": "16/16",
+   "18": "0/16"
+  },
+  "line_columns_with_history": 0
+ },
+ "participation": {
+  "2016": {
+   "plays": 48434,
+   "players_on_field_filled": 0.92,
+   "target_route_filled": 0.39,
+   "pressure_filled": 0.39
+  },
+  "2022": {
+   "plays": 50150,
+   "players_on_field_filled": 0.91,
+   "target_route_filled": 0.36,
+   "pressure_filled": 0.38
+  },
+  "2023": {
+   "plays": 46168,
+   "players_on_field_filled": 1.0,
+   "target_route_filled": 0.42,
+   "pressure_filled": 1.0
+  },
+  "2024": {
+   "plays": 45919,
+   "players_on_field_filled": 1.0,
+   "target_route_filled": 0.42,
+   "pressure_filled": 1.0
+  },
+  "2025": {
+   "plays": 45184,
+   "players_on_field_filled": 1.0,
+   "target_route_filled": 0.42,
+   "pressure_filled": 1.0
+  },
+  "2026": "no file (2026 is only published after the post-season)"
+ },
+ "ftn_charting": {
+  "2022": {
+   "plays": 41643,
+   "games": 284,
+   "last_week": 22
+  },
+  "2023": {
+   "plays": 48225,
+   "games": 285,
+   "last_week": 22
+  },
+  "2024": {
+   "plays": 48031,
+   "games": 285,
+   "last_week": 22
+  },
+  "2025": {
+   "plays": 47316,
+   "games": 285,
+   "last_week": 22
+  },
+  "2026": {
+   "plays": 37678,
+   "games": 223,
+   "last_week": 15
+  }
+ },
+ "next_gen_stats": {
+  "passing": {
+   "seasons": [
+    2016,
+    2026
+   ],
+   "last_week_2026": 15,
+   "players_per_week_since_2020": 30.1
+  },
+  "receiving": {
+   "seasons": [
+    2016,
+    2026
+   ],
+   "last_week_2026": 15,
+   "players_per_week_since_2020": 71.9
+  },
+  "rushing": {
+   "seasons": [
+    2016,
+    2026
+   ],
+   "last_week_2026": 15,
+   "players_per_week_since_2020": 30.4
+  }
+ },
+ "combine_skill_players": {
+  "2015": {
+   "n": 107,
+   "forty": 0.99,
+   "cone": 0.71,
+   "shuttle": 0.73
+  },
+  "2019": {
+   "n": 113,
+   "forty": 0.82,
+   "cone": 0.66,
+   "shuttle": 0.7
+  },
+  "2023": {
+   "n": 111,
+   "forty": 0.7,
+   "cone": 0.24,
+   "shuttle": 0.31
+  },
+  "2024": {
+   "n": 98,
+   "forty": 0.67,
+   "cone": 0.26,
+   "shuttle": 0.3
+  },
+  "2025": {
+   "n": 115,
+   "forty": 0.7,
+   "cone": 0.22,
+   "shuttle": 0.28
+  },
+  "2026": {
+   "n": 109,
+   "forty": 0.63,
+   "cone": 0.14,
+   "shuttle": 0.19
+  }
+ },
+ "dynastyprocess": {
+  "consensus_rows": 1913511,
+  "consensus_first": "2019-12-27",
+  "consensus_last": "2026-12-18",
+  "consensus_snapshots": 378,
+  "weekly_scrape_weekday": {
+   "Friday": 95,
+   "Thursday": 10,
+   "Saturday": 2,
+   "Tuesday": 1,
+   "Wednesday": 1
+  },
+  "regular_weeks_played_since_2020": 122,
+  "weeks_without_weekly_consensus": [
+   "2020w1",
+   "2020w2",
+   "2020w3",
+   "2020w4",
+   "2020w5",
+   "2020w17",
+   "2021w18",
+   "2022w1",
+   "2022w18",
+   "2023w1",
+   "2023w18",
+   "2024w1",
+   "2024w2",
+   "2024w3",
+   "2024w18",
+   "2025w1",
+   "2025w18"
+  ],
+  "value_snapshots": 351,
+  "value_first": "2019-04-06",
+  "value_last": "2026-12-18",
+  "value_gaps_over_20_days_since_2021": [
+   {
+    "until": "2021-01-31",
+    "days": 85
+   },
+   {
+    "until": "2023-05-26",
+    "days": 35
+   },
+   {
+    "until": "2024-03-27",
+    "days": 33
+   },
+   {
+    "until": "2025-06-27",
+    "days": 21
+   },
+   {
+    "until": "2026-04-30",
+    "days": 62
+   }
+  ],
+  "value_formula": "10376 * exp(-0.02343 * consensus_rank)",
+  "value_formula_r2_log": 0.9978,
+  "top300_with_sleeper_id": 0.993
+ },
+ "college_production": {
+  "link_by_draft_year": {
+   "2018": {
+    "drafted": 83,
+    "linked_to_final_college_season": 0.663,
+    "rounds_1_to_3": 29,
+    "rounds_1_to_3_linked": 0.862
+   },
+   "2019": {
+    "drafted": 80,
+    "linked_to_final_college_season": 0.938,
+    "rounds_1_to_3": 33,
+    "rounds_1_to_3_linked": 0.939
+   },
+   "2020": {
+    "drafted": 78,
+    "linked_to_final_college_season": 0.936,
+    "rounds_1_to_3": 36,
+    "rounds_1_to_3_linked": 0.972
+   },
+   "2021": {
+    "drafted": 75,
+    "linked_to_final_college_season": 0.907,
+    "rounds_1_to_3": 32,
+    "rounds_1_to_3_linked": 0.906
+   },
+   "2022": {
+    "drafted": 79,
+    "linked_to_final_college_season": 0.924,
+    "rounds_1_to_3": 31,
+    "rounds_1_to_3_linked": 0.968
+   },
+   "2023": {
+    "drafted": 80,
+    "linked_to_final_college_season": 0.963,
+    "rounds_1_to_3": 35,
+    "rounds_1_to_3_linked": 0.971
+   },
+   "2024": {
+    "drafted": 77,
+    "linked_to_final_college_season": 0.961,
+    "rounds_1_to_3": 29,
+    "rounds_1_to_3_linked": 1.0
+   },
+   "2025": {
+    "drafted": 86,
+    "linked_to_final_college_season": 0.965,
+    "rounds_1_to_3": 31,
+    "rounds_1_to_3_linked": 1.0
+   },
+   "2026": {
+    "drafted": 80,
+    "linked_to_final_college_season": 0.975,
+    "rounds_1_to_3": 33,
+    "rounds_1_to_3_linked": 1.0
+   }
+  },
+  "receptions_per_target_by_season": {
+   "2017": 0.664,
+   "2018": 0.672,
+   "2019": 0.677,
+   "2020": 0.684,
+   "2021": 0.742,
+   "2022": 0.765,
+   "2023": 0.79,
+   "2024": 0.88,
+   "2025": 0.652,
+   "2026": 0.646
+  },
+  "reading": "A true catch rate is about 0.65. Values far above it mean incomplete passes were not attributed to a target."
+ },
+ "own_wire_depth_chart_changes_2026_season": {
+  "days": 105,
+  "players_listed_per_day": 587,
+  "median_players_moving_per_day": 15.0,
+  "median_new_first_string_per_day": 1.0,
+  "mean_new_first_string_per_day": 0.76
+ },
+ "release_last_updated": {
+  "stats_player": "2026-12-22 05:02:41 EST",
+  "snap_counts": "2026-12-22 07:06:38 EST",
+  "injuries": "2026-12-22 12:01:15 EST",
+  "depth_charts": "2026-12-22 12:01:18 EST",
+  "rosters": "2026-12-22 12:04:09 EST",
+  "pbp_participation": "2026-02-10 13:54:06 EST",
+  "nextgen_stats": "2026-12-22 02:01:17 EST",
+  "ftn_charting": "2026-12-22 12:25:42 EST",
+  "schedules": "2026-12-22 19:45:56 EST",
+  "draft_picks": "2026-12-16 00:03:02 EST",
+  "combine": "2026-03-12 13:51:54 EDT",
+  "contracts": "2026-12-22 02:01:42 EST",
+  "trades": "2026-05-19 11:28:21 EDT"
+ }
+}

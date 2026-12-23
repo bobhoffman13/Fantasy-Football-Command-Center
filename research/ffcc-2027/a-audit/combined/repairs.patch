@@ -1,0 +1,2358 @@
+diff --git a/css/styles.css b/css/styles.css
+index 6e93416..bfc53cc 100644
+--- a/css/styles.css
++++ b/css/styles.css
+@@ -16,7 +16,7 @@
+   --strong: #3a7afe;
+   --solid: #2ecc71;
+   --depth: #8d97b8;
+-  --low: #5a637f;
++  --low: #98a1c0;
+   --radius: 14px;
+   --tap: 44px;
+   --safe-top: env(safe-area-inset-top, 0px);
+@@ -26,6 +26,7 @@
+ * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+ html, body { margin: 0; padding: 0; height: 100%; }
+ body {
++  overflow-wrap: anywhere;
+   background: var(--bg);
+   color: var(--text);
+   font: 15px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+@@ -43,14 +44,14 @@ body {
+ }
+ .app-title { font-weight: 700; font-size: 16px; letter-spacing: .2px; }
+ .header-right { display: flex; align-items: center; gap: 10px; }
+-.header-sleeper { min-height: 32px; padding: 6px 11px; font-size: 12px; background: var(--surface-2); }
++.header-sleeper { min-height: 44px; padding: 6px 11px; font-size: 12px; background: var(--surface-2); }
+ .header-status { font-size: 12px; color: var(--muted); }
+ .hs-season { background: var(--surface-2); padding: 4px 10px; border-radius: 20px; }
+ 
+ /* Offline banner */
+ .offline-banner {
+   background: var(--warn); color: #1a1206; text-align: center;
+-  font-size: 13px; font-weight: 600; padding: 6px 12px;
++  font-size: 13px; font-weight: 600; padding: calc(6px + var(--safe-top)) 12px 6px;
+ }
+ 
+ /* Content */
+@@ -69,14 +70,14 @@ body {
+ .nav-btn {
+   position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+   background: none; border: none; color: var(--muted); padding: 8px 4px 6px;
+-  font-size: 11px; min-height: var(--tap); cursor: pointer;
++  font-size: 12px; min-height: var(--tap); cursor: pointer;
+ }
+ .nav-btn.active { color: var(--text); }
+ .nav-btn.active .nav-icon { transform: translateY(-1px); filter: drop-shadow(0 2px 6px rgba(58,122,254,.5)); }
+ .nav-icon { font-size: 20px; }
+ .nav-badge {
+   position: absolute; top: 4px; right: 50%; transform: translateX(18px);
+-  background: var(--bad); color: #fff; font-size: 10px; font-weight: 700;
++  background: var(--bad); color: #fff; font-size: 12px; font-weight: 700;
+   min-width: 16px; height: 16px; line-height: 16px; border-radius: 9px; padding: 0 4px;
+ }
+ 
+@@ -106,7 +107,7 @@ body {
+ .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+ .btn-primary:active { background: var(--primary-press); }
+ .btn-danger { background: #3a1620; border-color: #6e2638; color: #ff9d9d; }
+-.btn-sm { padding: 7px 10px; min-height: 36px; font-size: 13px; }
++.btn-sm { padding: 7px 10px; min-height: 44px; font-size: 13px; }
+ a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+ .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+ .btn-row.wrap { flex-wrap: wrap; }
+@@ -133,7 +134,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .subnav-tab {
+   flex: 0 0 auto; background: var(--surface); color: var(--muted);
+   border: 1px solid var(--border); border-radius: 20px; padding: 8px 14px;
+-  font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; min-height: 38px;
++  font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; min-height: 44px;
+ }
+ .subnav-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+ 
+@@ -162,7 +163,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ 
+ /* Badges & pills */
+ .badge {
+-  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px;
++  display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 7px;
+   border-radius: 7px; background: var(--surface-2); white-space: nowrap;
+ }
+ .badge.tier-elite { background: rgba(176,107,255,.2); color: var(--elite); }
+@@ -175,8 +176,8 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .badge.inj-q { background: rgba(255,182,72,.2); color: var(--warn); }
+ .badge.bye { background: rgba(255,182,72,.16); color: var(--warn); }
+ .badge.starter { background: rgba(58,122,254,.25); color: #cdddff; }
+-.pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 12px; background: var(--surface-2); color: var(--muted); }
+-.pill-sm { font-size: 10px; padding: 1px 7px; }
++.pill { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 12px; background: var(--surface-2); color: var(--muted); }
++.pill-sm { font-size: 12px; padding: 1px 7px; }
+ .pill-commish { background: rgba(176,107,255,.18); color: var(--elite); }
+ .pill-good { background: rgba(46,204,113,.18); color: var(--good); }
+ .pill-bad { background: rgba(255,93,93,.16); color: var(--bad); }
+@@ -189,7 +190,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .diag-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 600; }
+ .diag-warn-tag { color: var(--warn); }
+ .diag-unmatched { margin-top: 6px; font-size: 12px; }
+-.diag-hint { margin-top: 4px; font-size: 11px; opacity: .8; }
++.diag-hint { margin-top: 4px; font-size: 12px; opacity: .8; }
+ 
+ /* Loading / error / empty */
+ .loading { display: flex; align-items: center; gap: 10px; padding: 24px; color: var(--muted); justify-content: center; }
+@@ -211,7 +212,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+ .card.stat { padding: 12px 6px; text-align: center; margin: 0; }
+ .stat-n { font-size: 24px; font-weight: 800; }
+-.stat-label { font-size: 11px; color: var(--muted); }
++.stat-label { font-size: 12px; color: var(--muted); }
+ .quicknav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+ .quicknav-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 12px; font-weight: 600; cursor: pointer; min-height: var(--tap); }
+ 
+@@ -221,7 +222,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .team-score.winning { background: rgba(46,204,113,.1); border: 1px solid rgba(46,204,113,.3); }
+ .ts-name { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .ts-pts { font-size: 30px; font-weight: 800; }
+-.ts-flag { font-size: 11px; color: var(--good); font-weight: 600; }
++.ts-flag { font-size: 12px; color: var(--good); font-weight: 600; }
+ .vs { align-self: center; color: var(--muted); font-size: 13px; }
+ .note { margin: 8px 0; }
+ .lineup-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@@ -259,7 +260,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+   justify-content: space-between; align-items: center; gap: 8px;
+ }
+ .lc-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+-.lc-caret { flex: 0 0 12px; color: var(--muted); font-size: 11px; }
++.lc-caret { flex: 0 0 12px; color: var(--muted); font-size: 12px; }
+ .lc-toggle .lc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .lc-plan:empty { display: none; }
+ .lc-plan { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+@@ -292,7 +293,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .plan-x {
+   flex: 0 0 auto; background: none; border: none; color: var(--muted); cursor: pointer;
+   font-size: 15px; line-height: 1; padding: 6px; margin: -4px -4px 0 0; border-radius: 8px;
+-  min-width: 32px; min-height: 32px;
++  min-width: 44px; min-height: 44px;
+ }
+ .plan-x:hover, .plan-x:active { color: var(--bad); background: var(--surface-2); }
+ 
+@@ -310,13 +311,13 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ 
+ /* Commish */
+ .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+-.chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); border-radius: 16px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; min-height: 36px; }
++.chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); border-radius: 16px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; min-height: 44px; }
+ .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+ .unfilled-warn { margin: 10px 0; }
+ .totals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+ .total-cell { text-align: center; background: var(--surface-2); border-radius: 10px; padding: 10px 4px; }
+ .tc-big { font-size: 20px; font-weight: 800; }
+-.tc-label { font-size: 11px; color: var(--muted); }
++.tc-label { font-size: 12px; color: var(--muted); }
+ .dues-row.paid { opacity: .65; }
+ .dues-row.paid .dues-name { text-decoration: line-through; }
+ .dues-name { font-weight: 600; }
+@@ -358,7 +359,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .needs-team:last-of-type { border-bottom: none; }
+ .needs-team.me { background: rgba(58,122,254,.10); border-radius: 8px; padding-left: 8px; padding-right: 8px; }
+ .needs-team-head { display: flex; align-items: center; gap: 8px; }
+-.playoff-line { text-align: center; color: var(--warn); font-size: 11px; font-weight: 700; padding: 6px 0; letter-spacing: .5px; }
++.playoff-line { text-align: center; color: var(--warn); font-size: 12px; font-weight: 700; padding: 6px 0; letter-spacing: .5px; }
+ 
+ /* Setup */
+ .league-config { padding: 12px 0; border-bottom: 1px solid var(--border); }
+@@ -367,7 +368,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .lc-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+ .segmented { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+ .segmented.vertical { flex-direction: column; width: 100%; }
+-.seg { background: none; border: none; color: var(--muted); padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px; text-align: left; border-bottom: 1px solid transparent; }
++.seg { background: none; border: none; color: var(--muted); padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 44px; text-align: left; border-bottom: 1px solid transparent; }
+ .segmented.vertical .seg { border-bottom: 1px solid var(--border); }
+ .segmented.vertical .seg:last-child { border-bottom: none; }
+ .seg.active { background: var(--primary); color: #fff; }
+@@ -407,7 +408,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .tf-stat-num { font-size: 20px; font-weight: 800; color: var(--text); }
+ .tf-stat-num.pos { color: var(--good); }
+ .tf-stat-num.neg { color: var(--bad); }
+-.tf-stat-label { font-size: 11px; color: var(--muted); }
++.tf-stat-label { font-size: 12px; color: var(--muted); }
+ .tf-controls-row { display: flex; gap: 12px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+ .tf-controls-row .select { max-width: 130px; }
+ .tf-results { margin-top: 10px; }
+@@ -415,7 +416,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .tf-count { padding: 6px 2px; }
+ .tf-gain { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; line-height: 1.1; margin-left: auto; }
+ .tf-gain-num { font-size: 14px; font-weight: 800; color: var(--good); }
+-.tf-gain-label { font-size: 10px; }
++.tf-gain-label { font-size: 12px; }
+ .badge.arb-buy { background: rgba(46,204,113,.2); color: var(--good); }
+ .badge.arb-sell { background: rgba(255,182,72,.2); color: var(--warn); }
+ .badge.arb-premium { background: rgba(255,93,93,.16); color: var(--bad); }
+@@ -509,7 +510,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .swap-row:last-child { border-bottom: 0; }
+ .swap-in, .swap-out { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+ .swap-tag {
+-  font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
++  font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+   padding: 2px 6px; border-radius: 6px; min-width: 42px; text-align: center;
+ }
+ .swap-tag.start { background: var(--good); color: #06240f; }
+@@ -527,7 +528,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .rr-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+ .rr-controls .select { width: auto; min-width: 80px; }
+ .rr-stack { flex: 0 0 28px; text-align: right; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+-.rr-fa-tag { color: var(--primary); font-size: 11px; letter-spacing: .04em; }
++.rr-fa-tag { color: var(--primary); font-size: 12px; letter-spacing: .04em; }
+ .player-row.rr-row-fa { background: linear-gradient(90deg, rgba(58,122,254,.10), transparent); margin: 0 -6px; padding-left: 6px; padding-right: 6px; border-radius: 8px; }
+ .player-row.rr-row-cut .pr-name { color: var(--bad); }
+ .badge.rr-cut { background: rgba(255,93,93,.2); color: var(--bad); }
+@@ -548,3 +549,8 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
+ .big-game.gotw { background: rgba(255,182,72,.08); border-radius: 10px; padding: 10px; border-bottom: none; margin-bottom: 6px; }
+ .big-game-tag { font-size: 12px; font-weight: 800; color: var(--warn); letter-spacing: .3px; }
+ .big-game-teams { font-weight: 700; }
++
++.section-title { overflow-wrap: normal; } /* fixed words stay whole */
++/* A phone on its side: keep clear of the notch. */
++body, .app-nav { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
++@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+diff --git a/js/activity.js b/js/activity.js
+index bde6d8b..25489eb 100644
+--- a/js/activity.js
++++ b/js/activity.js
+@@ -35,7 +35,7 @@ async function pollOnce() {
+     leagues.map(async (l) => {
+       try {
+         const tx = await getTransactions(l.league_id, week);
+-        return (tx || []).map((t) => ({
++        return (tx || []).filter((t) => t.status === 'complete').map((t) => ({ // failed claims still list their add
+           id: `${l.league_id}_${t.transaction_id || t.created}`,
+           type: t.type,
+           status: t.status,
+@@ -44,6 +44,7 @@ async function pollOnce() {
+           created: t.created,
+           adds: t.adds || null,
+           drops: t.drops || null,
++          picks: t.draft_picks || [],
+           rosterIds: t.roster_ids || [],
+         }));
+       } catch {
+diff --git a/js/api/sleeper.js b/js/api/sleeper.js
+index 58d7ad7..7a0b27d 100644
+--- a/js/api/sleeper.js
++++ b/js/api/sleeper.js
+@@ -10,6 +10,7 @@ import { GET_CACHE_MS, PLAYERS_CACHE_MS, SEASON_FALLBACK } from '../data/constan
+ const BASE = 'https://api.sleeper.app/v1';
+ 
+ const memCache = new Map(); // url -> { ts, data }
++let askAgainAfter = 0; // answers older than this are only a fallback when Sleeper cannot be reached
+ const inFlight = new Map(); // url -> Promise
+ 
+ export class ApiError extends Error {
+@@ -22,11 +23,11 @@ export class ApiError extends Error {
+ }
+ 
+ // Core GET with dedup + short cache. cacheMs=0 disables caching.
+-async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {}) {
++async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeoutMs = 10000 } = {}) {
+   const url = `${BASE}${path}`;
+ 
+   const cached = memCache.get(url);
+-  if (cached && Date.now() - cached.ts < cacheMs) return cached.data;
++  if (cached && cached.ts >= askAgainAfter && Date.now() - cached.ts < cacheMs) return cached.data;
+ 
+   if (inFlight.has(url)) return inFlight.get(url);
+ 
+@@ -38,7 +39,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {})
+   const promise = (async () => {
+     let res;
+     try {
+-      res = await fetch(url, { headers: { Accept: 'application/json' } });
++      res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(timeoutMs) });
+     } catch (err) {
+       if (cached) return cached.data;
+       throw new ApiError('Network error reaching Sleeper. Check your connection.', { offline: true });
+@@ -48,6 +49,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {})
+       throw new ApiError('Not found.', { status: 404 });
+     }
+     if (!res.ok) {
++      if (cached && (res.status === 429 || res.status >= 500)) return cached.data;
+       throw new ApiError(`Sleeper API error (${res.status}). Try again shortly.`, { status: res.status });
+     }
+     let data;
+@@ -72,6 +74,16 @@ export function clearMemCache() {
+   memCache.clear();
+ }
+ 
++// Refresh: ask Sleeper for everything again, but keep the old answers in case there is no connection.
++export function askSleeperAgain() {
++  askAgainAfter = Date.now();
++}
++
++// When Sleeper last answered for this league's rosters (0 = never).
++export function rostersFetchedAt(leagueId) {
++  return memCache.get(`${BASE}/league/${leagueId}/rosters`)?.ts || 0;
++}
++
+ // --- Endpoints ---
+ 
+ export async function getUser(username) {
+@@ -178,12 +190,24 @@ export async function getPlayers({ force = false, onProgress } = {}) {
+   }
+   if (onProgress) onProgress('Downloading NFL player database (~3MB)…');
+   // Bypass the short GET cache; this is large and self-cached.
+-  const data = await get('/players/nfl', { cacheMs: 0 });
++  let data;
++  try {
++    data = await get('/players/nfl', { cacheMs: 0, timeoutMs: 60000 });
++  } catch (e) { // an old copy is better than none; playersFetchedAt() tells its age
++    const old = playersMem || await idbGet('playerCache');
++    if (!old?.data) throw e;
++    playersMem = old;
++    return old.data;
++  }
+   playersMem = { data, fetchedAt: Date.now() };
+   idbSet('playerCache', playersMem); // fire and forget
+   return data;
+ }
+ 
++export function playersFetchedAt() {
++  return playersMem?.fetchedAt || 0;
++}
++
+ export function getCachedPlayersSync() {
+   return playersMem?.data || null;
+ }
+diff --git a/js/lib/actionplan.js b/js/lib/actionplan.js
+index 2718411..6708680 100644
+--- a/js/lib/actionplan.js
++++ b/js/lib/actionplan.js
+@@ -15,7 +15,7 @@
+ //
+ // Pure + deterministic so it can be unit-tested. home.js gathers the live inputs.
+ 
+-import { optimizeLineup, weeklyRankOf, pairLineupChanges } from './lineup.js';
++import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, pairLineupChanges } from './lineup.js';
+ import { starterTargets } from './draftstrategy.js';
+ import { computeArbitrage } from './tradevalue.js';
+ 
+@@ -33,7 +33,7 @@ export const PLAN_SIZE = 5;
+ // --- posture -----------------------------------------------------------------
+ 
+ // Decide how much this league's advice should weight now vs later.
+-export function leaguePosture({ isDynasty, standings = [], myOwnerId, playoffSpots = 6, week = null, inSeason = false }) {
++export function leaguePosture({ isDynasty, standings = [], myOwnerId, playoffSpots = 6, week = null, inSeason = false, playoffWeekStart = 15, gamesPerWeek = 1 }) {
+   if (!isDynasty) {
+     return { key: 'redraft', label: 'Win now', detail: 'Redraft league — every move is judged on this season only.', wNow: 1, wFuture: 0 };
+   }
+@@ -46,15 +46,17 @@ export function leaguePosture({ isDynasty, standings = [], myOwnerId, playoffSpo
+     return { key: 'bubble', label: 'Balanced', detail: 'Dynasty — no results yet, so this weighs winning now and building for later about evenly.', wNow: 0.55, wFuture: 0.45 };
+   }
+ 
+-  const leader = standings[0];
+-  const gamesBack = leader ? (leader.wins - me.wins) : 0;
+-  const lateSeason = week != null && week >= 8;
++  // Distance to the LAST playoff spot, judged against the games that are left.
++  const cut = standings[Math.min(playoffSpots, standings.length) - 1];
++  const gamesBack = cut ? (cut.wins - me.wins) : 0;
++  const gamesLeft = Math.max(1, playoffWeekStart - (week ?? 1)) * gamesPerWeek; // two a week in a median league
++  const lateSeason = week != null && week >= 8 && gamesBack >= Math.ceil(gamesLeft / 2);
+ 
+   if (seed <= Math.max(3, Math.ceil(playoffSpots / 2))) {
+     return { key: 'contending', label: 'Contending', detail: `Dynasty — you're the ${ordinal(seed)} seed. Push for it, but don't mortgage the future.`, wNow: 0.7, wFuture: 0.3 };
+   }
+   if (lateSeason && (seed > playoffSpots) && gamesBack >= 2) {
+-    return { key: 'rebuilding', label: 'Rebuilding', detail: `Dynasty — ${ordinal(seed)} of ${standings.length} and ${gamesBack} games back this late. This year is gone; play for next year.`, wNow: 0.2, wFuture: 0.8 };
++    return { key: 'rebuilding', label: 'Rebuilding', detail: `Dynasty — ${ordinal(seed)} of ${standings.length} and ${gamesBack} games behind the last playoff spot this late. This year is gone; play for next year.`, wNow: 0.2, wFuture: 0.8 };
+   }
+   return { key: 'bubble', label: 'On the bubble', detail: `Dynasty — ${ordinal(seed)} of ${standings.length}. Still alive, so keep both eyes open.`, wNow: 0.55, wFuture: 0.45 };
+ }
+@@ -83,11 +85,13 @@ export function recommendActions(input) {
+   } = input || {};
+ 
+   const seasonType = nflState?.season_type || '';
+-  const inSeason = seasonType === 'regular' || seasonType === 'post';
++  const inSeason = seasonType === 'regular'; // 'post' is the NFL's playoffs: fantasy seasons are over
+   const week = nflState?.display_week != null ? Number(nflState.display_week) : null;
+   const playoffSpots = Number(league?.settings?.playoff_teams) || 6;
+ 
+-  const posture = leaguePosture({ isDynasty, standings, myOwnerId, playoffSpots, week, inSeason });
++  const posture = leaguePosture({ isDynasty, standings, myOwnerId, playoffSpots, week, inSeason,
++    playoffWeekStart: Number(league?.settings?.playoff_week_start) || 15,
++    gamesPerWeek: Number(league?.settings?.league_average_match) === 1 ? 2 : 1 });
+ 
+   if (!myRoster || !myPlayers.length) return { posture, actions: [], candidates: 0 };
+ 
+@@ -98,21 +102,28 @@ export function recommendActions(input) {
+   const ctx = {
+     league, isDynasty, posture, myRoster, myPlayers, opponentPlayers, freeAgents,
+     standings, myOwnerId, consensus, arbThreshold, inSeason, week, nflState, weekly,
++    lineupWeek: lineupWeek(nflState), // a day ahead of `week` on Tuesdays
+   };
+ 
++  // Sleeper sends 99 (or 0) when a league has no trade deadline.
++  const deadline = Number(league?.settings?.trade_deadline) || 0;
++  const tradesOpen = !inSeason || !(deadline > 0 && deadline < 99 && week != null && week > deadline);
++  const needs = tradesOpen ? genPositionalWeakness(ctx) : [];
++  const weak = new Set(needs.map((c) => c.key));
+   const candidates = [
+     ...genUnfilledSlots(ctx),
+     ...genLineupSwaps(ctx),
+     ...genFreeAgents(ctx),
+-    ...genPositionalWeakness(ctx),
+-    ...genSellHigh(ctx),
+-    ...genBuyLow(ctx),
+-    ...genAgingAssets(ctx),
++    ...needs,
++    // Never sell at a position the same plan calls too thin.
++    ...(tradesOpen ? [...genSellHigh(ctx), ...genAgingAssets(ctx)].filter((c) => !weak.has(`need:${c.pos}`)) : []),
++    ...(tradesOpen ? genBuyLow(ctx) : []),
+     ...genRosterHygiene(ctx),
+   ].filter(Boolean);
+ 
+   for (const c of candidates) {
+-    c.score = posture.wNow * clamp(c.nowImpact ?? 0) + posture.wFuture * clamp(c.futureImpact ?? 0);
++    c.score = posture.wNow * clamp(c.nowImpact ?? 0) + posture.wFuture * clamp(c.futureImpact ?? 0)
++      + (c.must ? 1 : 0); // points for this week come before every idea for later
+     c.guardrail = c.guardrail || guardrailFor(c, posture);
+   }
+ 
+@@ -122,9 +133,12 @@ export function recommendActions(input) {
+   // Cap per category so the plan stays varied.
+   const perCategory = new Map();
+   const picked = [];
++  const named = new Set(); // one line per player
+   for (const c of live) {
++    if (c.playerId && named.has(c.playerId)) continue;
+     const n = perCategory.get(c.category) || 0;
+-    if (n >= MAX_PER_CATEGORY) continue;
++    if (n >= MAX_PER_CATEGORY && !c.must) continue;
++    if (c.playerId) named.add(c.playerId);
+     perCategory.set(c.category, n + 1);
+     picked.push(c);
+     if (picked.length >= planSize) break;
+@@ -153,7 +167,7 @@ function guardrailFor(c, posture) {
+   }
+   if (c.category === 'buy' || c.category === 'need') {
+     return posture.key === 'contending'
+-      ? 'Paying a future 1st is defensible here — you’re the one with a real shot.'
++      ? 'Paying up is defensible here — you’re the one with a real shot.'
+       : 'Cap the cost: no future 1sts for win-now pieces while you’re not a favorite.';
+   }
+   return null;
+@@ -188,20 +202,33 @@ function lineupOf(ctx) {
+   const slots = ctx.league?.roster_positions || [];
+   if (!slots.length) return null;
+   // Match the Lineup tab: when a weekly set applies, order by this week's projections.
+-  return optimizeLineup(ctx.myPlayers, slots, ctx.weekly ? { rankOf: weeklyRankOf } : {});
++  return optimizeLineup(ctx.myPlayers, slots, ctx.weekly ? { rankOf: weeklyOrder(ctx.weekly, ctx.myPlayers, ctx.myRoster?.starters) } : {});
+ }
+ 
++// Is the weekly file for the lineup that is due next?
++const weeklyIsCurrent = (ctx) => ctx.weekly.week == null || ctx.lineupWeek == null || Number(ctx.weekly.week) === ctx.lineupWeek;
++
++// Out, on bye, or without a line in this week's projections although they cover his position: he scores nothing.
++// Sleeper itself does not say who is on bye.
++const cannotScore = (ctx, covered) => (p) => !p.startable
++  || (!!ctx.weekly && p.weekly?.proj == null && covered.has(primaryPos(p)));
++
+ // 1. Starting slots that nothing can fill (bye/injury holes) — free points lost.
+ function genUnfilledSlots(ctx) {
+   if (!ctx.inSeason) return [];
+   const opt = lineupOf(ctx);
+   if (!opt) return [];
+-  return opt.unfilled.slice(0, 2).map((slot) => ({
+-    key: `slot:${slot}`,
++  const idle = ctx.weekly && weeklyIsCurrent(ctx) ? cannotScore(ctx, coveredPositions(ctx.weekly, [...ctx.myPlayers, ...ctx.opponentPlayers])) : () => false;
++  const holes = [...opt.unfilled.map((slot) => ({ slot })), ...opt.starters.filter((s) => s.player && idle(s.player)).map((s) => ({ slot: s.slot, name: s.player.name }))];
++  return holes.map(({ slot, name }, i) => ({
++    key: `slot:${slot}${name ? `:${name}` : holes.findIndex((h) => h.slot === slot && !h.name) < i ? `:${i}` : ''}`,
++    must: true,
+     category: 'lineup',
+     horizon: 'now',
+     title: `Fill your empty ${slot} slot`,
+-    detail: `Nobody on your roster can start at ${slot} this week — that slot scores zero unless you add someone.`,
++    detail: name
++      ? `${name} has no projection this week (on bye, out or missing from your file) and nobody else on your roster can start at ${slot}.`
++      : `Nobody on your roster can start at ${slot} this week — that slot scores zero unless you add someone.`,
+     why: ['An unfilled starting slot is the single most expensive thing on a roster.'],
+     nowImpact: 1,
+     futureImpact: 0,
+@@ -220,34 +247,69 @@ function genLineupSwaps(ctx) {
+   const optimalIds = new Set(opt.starters.filter((s) => s.player).map((s) => s.player.playerId));
+   const shouldStart = opt.starters.map((s) => s.player).filter((p) => p && !current.has(p.playerId));
+   const shouldSit = ctx.myPlayers.filter((p) => current.has(p.playerId) && !optimalIds.has(p.playerId));
+-  if (!shouldStart.length || !shouldSit.length) return [];
+-
+   const isWeekly = !!ctx.weekly;
++  const covered = coveredPositions(ctx.weekly, [...ctx.myPlayers, ...ctx.opponentPlayers]);
++  const gaps = !isWeekly || !weeklyIsCurrent(ctx) || !covered.size ? []
++    : CORE_POSITIONS.filter((pos) => !covered.has(pos) && ctx.myPlayers.some((p) => current.has(p.playerId) && primaryPos(p) === pos));
++  const missingFile = !gaps.length ? [] : [{
++    key: `file:${gaps.join('')}:${ctx.lineupWeek ?? ''}`, category: 'lineup', horizon: 'now', must: true,
++    title: `Your weekly rankings have no ${gaps.join(', ')}`,
++    detail: `A file is missing. Your starters at ${gaps.join(', ')} who can play are left alone until you add it.`,
++    why: ['Without a projection nobody can tell whether a better player sits on your bench.'],
++    nowImpact: 1, futureImpact: 0, cta: { label: 'Open setup', view: 'setup' },
++  }];
++  if (!shouldStart.length) return missingFile;
++
++  if (isWeekly && !weeklyIsCurrent(ctx)) {
++    return [{
++      key: `week:${ctx.lineupWeek}`, category: 'lineup', horizon: 'now', must: true,
++      title: `Load your week ${ctx.lineupWeek} rankings`,
++      detail: `Your weekly rankings are for week ${ctx.weekly.week}. Start and sit advice waits for the new file.`,
++      why: ['Last week’s projections know nothing about this week’s byes, injuries and opponents.'],
++      nowImpact: 1, futureImpact: 0, cta: { label: 'Open setup', view: 'setup' },
++    }];
++  }
+   const sortKey = (p) => (isWeekly ? (p.weekly?.rank ?? 99999) : (p.rank ?? 99999));
+   shouldStart.sort((a, b) => sortKey(a) - sortKey(b));
+   shouldSit.sort((a, b) => sortKey(b) - sortKey(a));
+ 
+-  const out = [];
+-  // Pair on position eligibility so a recommendation names the player actually
+-  // being replaced, and matches what the Lineup tab shows.
+-  for (const { inP, outP } of pairLineupChanges(shouldStart, shouldSit).slice(0, 2)) {
+-    if (!outP) continue;
++  const out = missingFile;
++  const idleNow = cannotScore(ctx, covered);
++  // The same pairs as the Lineup tab: whoever really gives up his spot.
++  for (const { inP, outP } of pairLineupChanges(shouldStart, shouldSit, { starters: opt.starters, current: ctx.myRoster.starters }).slice(0, 4)) {
++    if (!outP) {
++      out.push({
++        key: `lineup:empty>${inP.playerId}:${ctx.week ?? ''}`, category: 'lineup', horizon: 'now', must: true,
++        title: `Put ${inP.name} into your empty slot`,
++        detail: `A starting slot is empty in Sleeper and ${inP.name} can fill it.`,
++        why: ['An empty slot scores zero.'],
++        nowImpact: 1, futureImpact: 0, cta: { label: 'Open lineup', view: 'lineup' },
++      });
++      continue;
++    }
++    const idle = idleNow(outP);
++    if (isWeekly && !idle && outP.weekly?.proj == null) continue; // his position is not in the weekly files: no comparison
+ 
+     // Weekly sets are ranked by projected points, so the gap is stated in points —
+     // which is what the recommendation actually rests on — rather than rank spots.
+     let gap, detail, why;
+-    if (isWeekly) {
+-      const a = inP.weekly?.proj, b = outP.weekly?.proj;
+-      if (a == null || b == null || a <= b) continue;
++    const noFile = isWeekly && idle && inP.weekly?.proj == null && !covered.has(primaryPos(inP)); // only the season ranks can name a replacement
++    if (isWeekly && !noFile) {
++      const a = inP.weekly?.proj, b = idle ? 0 : outP.weekly.proj;
++      if (a == null || a <= b) continue;
+       gap = a - b;
+       const wk = ctx.weekly.week != null ? `week ${ctx.weekly.week}` : 'this week';
+-      detail = `${inP.name} projects ${gap.toFixed(1)} more points in ${wk} and is currently on your bench.`;
+-      why = [`Your ${wk} projections have ${inP.name} at ${a.toFixed(1)} and ${outP.name} at ${b.toFixed(1)}.`];
++      detail = idle
++        ? `${outP.name} has no projection for ${wk} (out, on bye or missing from your file). ${inP.name} projects ${a.toFixed(1)} points and is on your bench.`
++        : `${inP.name} projects ${gap.toFixed(1)} more points in ${wk} and is currently on your bench.`;
++      why = idle ? [`If ${outP.name} does not play, his slot scores zero.`]
++        : [`Your ${wk} projections have ${inP.name} at ${a.toFixed(1)} and ${outP.name} at ${b.toFixed(1)}.`];
+       if (inP.weekly?.opponent) why.push(`${inP.name} draws ${inP.weekly.opponent}.`);
+     } else {
+       gap = (outP.rank ?? 300) - (inP.rank ?? 300);
+-      if (gap <= 0) continue;
+-      detail = `${inP.name} is ${gap} spots higher in the rankings assigned to this league and is currently on your bench.`;
++      if (gap <= 0 && !idle) continue;
++      detail = idle ? `${outP.name} cannot play this week. ${inP.name} can, and is on your bench.`
++        : `${inP.name} is ${gap} spots higher in the rankings assigned to this league and is currently on your bench.`;
+       why = [`Your rankings have ${inP.name} at #${inP.rank ?? '—'} and ${outP.name} at #${outP.rank ?? '—'}.`];
+     }
+     const rw = realWorldNote(outP);
+@@ -259,7 +321,8 @@ function genLineupSwaps(ctx) {
+       title: `Start ${inP.name} over ${outP.name}`,
+       detail,
+       why,
+-      nowImpact: clamp(isWeekly ? 0.55 + gap / 12 : 0.55 + gap / 120, 0, 1),
++      must: idle || (isWeekly && gap >= 3),
++      nowImpact: idle ? 1 : clamp(isWeekly ? 0.55 + gap / 12 : 0.55 + gap / 120, 0, 1),
+       futureImpact: 0,
+       cta: { label: 'Open lineup', view: 'lineup' },
+     });
+@@ -277,7 +340,7 @@ function genFreeAgents(ctx) {
+   const worstByPos = new Map();
+   for (const p of pool) {
+     const pos = primaryPos(p);
+-    if (!CORE_POSITIONS.includes(pos)) continue;
++    if (!CORE_POSITIONS.includes(pos) || p.rank == null) continue; // no rank: nothing to compare
+     const cur = worstByPos.get(pos);
+     if (!cur || (p.rank ?? 99999) > (cur.rank ?? 99999)) worstByPos.set(pos, p);
+   }
+@@ -288,9 +351,13 @@ function genFreeAgents(ctx) {
+     const pos = primaryPos(fa);
+     if (!CORE_POSITIONS.includes(pos) || seenPos.has(pos)) continue;
+     const incumbent = worstByPos.get(pos);
+-    if (!incumbent || fa.rank == null) continue;
++    if (!incumbent || fa.rank == null || !fa.startable) continue;
+     const gap = (incumbent.rank ?? 99999) - fa.rank;
+     if (gap < 15) continue;
++    // With this week's projections at hand, "win now" means more points this week.
++    const proj = ctx.weekly?.byPlayerId?.get(fa.playerId)?.proj;
++    const soon = !ctx.weekly || (proj != null && proj > (incumbent.weekly?.proj ?? 0));
++    if (!soon && !ctx.isDynasty) continue;
+     seenPos.add(pos);
+ 
+     const why = [`Free agent at #${fa.rank} in your rankings vs ${incumbent.name} at #${incumbent.rank ?? '—'}.`];
+@@ -303,11 +370,11 @@ function genFreeAgents(ctx) {
+     out.push({
+       key: `fa:${fa.playerId}`,
+       category: 'freeagent',
+-      horizon: ctx.isDynasty && young ? 'both' : 'now',
++      horizon: !soon ? 'future' : ctx.isDynasty && young ? 'both' : 'now',
+       title: `Add ${fa.name} (${pos})`,
+       detail: `Available right now and ${gap} spots better than your weakest starting ${pos}.`,
+       why,
+-      nowImpact: clamp(0.5 + gap / 150, 0, 1),
++      nowImpact: soon ? clamp(0.5 + gap / 150, 0, 1) : 0,
+       futureImpact: ctx.isDynasty && young ? 0.55 : 0.1,
+       cta: { label: 'Open free agents', view: 'freeagents' },
+     });
+@@ -325,6 +392,7 @@ function genPositionalWeakness(ctx) {
+     byRosterId.get(p.rosterId).push(p);
+   }
+   if (!byRosterId.size) return [];
++  if (!ctx.myPlayers.some((p) => p.lifetimeValue != null)) return []; // no values, no verdict
+ 
+   const groupValue = (players, pos, need) => players
+     .filter((p) => primaryPos(p) === pos && p.lifetimeValue != null)
+@@ -339,7 +407,7 @@ function genPositionalWeakness(ctx) {
+     const mine = groupValue(ctx.myPlayers, pos, need);
+     const others = [...byRosterId.values()].map((list) => groupValue(list, pos, need));
+     if (others.length < 3) continue;
+-    const worseThanMe = others.filter((v) => v < mine).length;
++    const worseThanMe = others.filter((v) => v <= mine).length;
+     const place = others.length + 1 - worseThanMe; // 1 = best in league
+     const total = others.length + 1;
+     if (place <= Math.ceil(total * 0.65)) continue; // only flag genuine bottom-third holes
+@@ -381,6 +449,8 @@ function genSellHigh(ctx) {
+     const rising = (p.consensus?.trend || 0) > 0;
+     return {
+       key: `sell:${p.playerId}`,
++      playerId: p.playerId,
++      pos: primaryPos(p),
+       category: 'sell',
+       horizon: ctx.isDynasty ? 'both' : 'now',
+       title: `Sell ${p.name} while the market is high`,
+@@ -413,6 +483,8 @@ function genBuyLow(ctx) {
+     const cooling = (p.consensus?.trend || 0) < 0;
+     return {
+       key: `buy:${p.playerId}`,
++      playerId: p.playerId,
++      pos: primaryPos(p),
+       category: 'buy',
+       horizon: ctx.isDynasty && young ? 'future' : 'both',
+       title: `Buy low on ${p.name}${p.owner ? ` from ${p.owner}` : ''}`,
+@@ -448,6 +520,8 @@ function genAgingAssets(ctx) {
+     if (mk) why.push(`Market: ${mk}.`);
+     return {
+       key: `age:${p.playerId}`,
++      playerId: p.playerId,
++      pos: primaryPos(p),
+       category: 'age',
+       horizon: 'future',
+       title: `Move ${p.name} before the age cliff`,
+@@ -462,14 +536,16 @@ function genAgingAssets(ctx) {
+ 
+ // 8. Roster hygiene: a long-term injury eating a bench spot when IR is open.
+ function genRosterHygiene(ctx) {
+-  const slots = ctx.league?.roster_positions || [];
+-  const irSlots = slots.filter((s) => s === 'IR').length;
++  const set = ctx.league?.settings || {};
++  // Sleeper keeps IR slots in the settings, not in roster_positions.
++  const irSlots = Number(set.reserve_slots) || (ctx.league?.roster_positions || []).filter((s) => s === 'IR').length;
++  const allowed = new Set(['IR', 'PUP', ...((set.reserve_allow_out ?? 1) ? ['Out'] : []), ...((set.reserve_allow_na ?? 1) ? ['NA'] : []), ...((set.reserve_allow_sus ?? 1) ? ['Sus'] : [])]);
+   if (!irSlots) return [];
+   const onIr = new Set(ctx.myRoster?.reserve || []);
+   if (onIr.size >= irSlots) return [];
+ 
+   const stashable = ctx.myPlayers
+-    .filter((p) => !onIr.has(p.playerId) && p.injuryStatus && ['IR', 'PUP', 'Out', 'NA', 'Sus'].includes(p.injuryStatus))
++    .filter((p) => !onIr.has(p.playerId) && allowed.has(p.injuryStatus))
+     .sort((a, b) => (a.rank ?? 99999) - (b.rank ?? 99999))
+     .slice(0, 1);
+ 
+diff --git a/js/lib/alertconfig.js b/js/lib/alertconfig.js
+index 56e8899..ffa5736 100644
+--- a/js/lib/alertconfig.js
++++ b/js/lib/alertconfig.js
+@@ -51,6 +51,7 @@ export function buildAlertConfig() {
+     season: session.nflState?.season || settings.season,
+     pushover: { token: settings.notifCreds.pushoverToken || '', user: settings.notifCreds.pushoverUser || '' },
+     interest,
++    playersLoaded: !!players, // without the player database there are no rankings to export
+     leagues,
+   };
+ }
+diff --git a/js/lib/idb.js b/js/lib/idb.js
+index 39afedd..513604a 100644
+--- a/js/lib/idb.js
++++ b/js/lib/idb.js
+@@ -19,21 +19,35 @@ function openDb() {
+       const db = req.result;
+       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+     };
+-    req.onsuccess = () => resolve(req.result);
++    req.onsuccess = () => {
++      const db = req.result;
++      db.onclose = () => { dbPromise = null; };
++      db.onversionchange = () => { db.close(); dbPromise = null; }; // lets another window delete or upgrade it
++      resolve(db);
++    };
+     req.onerror = () => reject(req.error);
+   });
+   return dbPromise;
+ }
+ 
++// iOS closes the databases of apps in the background: try once more on a new connection.
++async function withDb(work) {
++  try {
++    return await work(await openDb());
++  } catch {
++    dbPromise = null;
++    return work(await openDb());
++  }
++}
++
+ export async function idbGet(key) {
+   try {
+-    const db = await openDb();
+-    return await new Promise((resolve, reject) => {
++    return await withDb((db) => new Promise((resolve, reject) => {
+       const tx = db.transaction(STORE, 'readonly');
+       const req = tx.objectStore(STORE).get(key);
+       req.onsuccess = () => resolve(req.result ?? null);
+       req.onerror = () => reject(req.error);
+-    });
++    }));
+   } catch {
+     return null;
+   }
+@@ -41,13 +55,12 @@ export async function idbGet(key) {
+ 
+ export async function idbSet(key, value) {
+   try {
+-    const db = await openDb();
+-    return await new Promise((resolve, reject) => {
++    return await withDb((db) => new Promise((resolve, reject) => {
+       const tx = db.transaction(STORE, 'readwrite');
+       tx.objectStore(STORE).put(value, key);
+       tx.oncomplete = () => resolve(true);
+-      tx.onerror = () => reject(tx.error);
+-    });
++      tx.onerror = tx.onabort = () => reject(tx.error); // a full disk only aborts
++    }));
+   } catch {
+     return false;
+   }
+diff --git a/js/lib/league.js b/js/lib/league.js
+index 4dfceeb..619b66d 100644
+--- a/js/lib/league.js
++++ b/js/lib/league.js
+@@ -21,7 +21,7 @@ export async function loadLeagueContext(leagueId, { onProgress } = {}) {
+   const usersById = {};
+   for (const u of users || []) usersById[u.user_id] = u;
+ 
+-  const myRoster = (rosters || []).find((r) => r.owner_id === settings.userId) || null;
++  const myRoster = (rosters || []).find((r) => r.owner_id === settings.userId || (r.co_owners || []).includes(settings.userId)) || null;
+   const { ranking, byPlayerId, diagnostic } = getRankingLookup(leagueId, players);
+   // Weekly rankings are resolved here but read ONLY by the Lineup tab. Every other
+   // view keeps using rankingLookup and is unaffected by a weekly upload.
+@@ -73,3 +73,8 @@ export function rosteredPlayerIds(rosters) {
+   for (const r of rosters || []) for (const id of r.players || []) set.add(id);
+   return set;
+ }
++
++// Rookies of a dynasty league belong to its rookie draft until that draft is over.
++export function rookiesLocked(league, isDynasty) {
++  return !!isDynasty && ['pre_draft', 'drafting'].includes(league?.status);
++}
+diff --git a/js/lib/lineup.js b/js/lib/lineup.js
+index 92049cf..4acff9e 100644
+--- a/js/lib/lineup.js
++++ b/js/lib/lineup.js
+@@ -41,14 +41,36 @@ function seasonRankOf(p) {
+ 
+ // Sort key when a weekly ranking set is driving the lineup.
+ export function weeklyRankOf(p) {
++  if (p.weekly?.proj != null) return -p.weekly.proj; // equal projections stay equal: whoever already starts keeps his spot
+   if (p.weekly?.rank != null) return p.weekly.rank;
+   return UNRANKED_WEEKLY + seasonRankOf(p);
+ }
+ 
++// The week the next lineup is for. Sleeper's `week` moves on Tuesday, `display_week` a day later.
++export const lineupWeek = (nfl) => Math.max(Number(nfl?.week) || 0, Number(nfl?.display_week) || 0) || null;
++
++// Positions this week's files cover at all. At any other position a missing projection says nothing about the player.
++export function coveredPositions(weekly, players = []) {
++  const covered = new Set();
++  for (const row of weekly?.byPlayerId?.values() || []) if (row?.pos) covered.add(row.pos);
++  // A row without a position: the player's first position, not every position he may also play.
++  for (const p of players) if (p.weekly?.proj != null && !p.weekly.pos && p.positions?.length) covered.add(p.positions[0]);
++  return covered;
++}
++
++// Sort key for a weekly lineup. Where the files say nothing about a position, whoever starts there keeps his spot:
++// one missing file must not bench a star for the backup of another position.
++export function weeklyOrder(weekly, players, starters) {
++  const covered = coveredPositions(weekly, players), now = new Set(starters || []);
++  const stays = (p) => now.has(p.playerId) && p.weekly?.proj == null
++    && ['QB', 'RB', 'WR', 'TE'].some((pos) => p.positions?.includes(pos)) && !p.positions.some((pos) => covered.has(pos));
++  return (p) => (stays(p) ? seasonRankOf(p) - UNRANKED_WEEKLY : weeklyRankOf(p));
++}
++
+ // players: [{ playerId, name, positions:[], rank, injuryStatus, byeWeek, onBye, startable, questionable }]
+ // rosterPositions: array from league (e.g. ["QB","RB","RB","WR","FLEX","K","DEF","BN","BN"])
+ // rankOf: sort key, lower is better. Defaults to the season ranking; the Lineup tab
+-//   passes weeklyRankOf when a weekly set applies to the league.
++//   passes weeklyOrder(...) when a weekly set applies to the league.
+ export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf } = {}) {
+   const startingSlots = (rosterPositions || []).filter((s) => !NON_STARTING_SLOTS.has(s));
+   const pool = players.filter((p) => p.startable).slice();
+@@ -58,7 +80,8 @@ export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf
+   // Exact-position slots first, then flex slots.
+   const ordered = [
+     ...startingSlots.map((slot, i) => ({ slot, i })).filter((s) => !FLEX_SLOTS.has(s.slot)),
+-    ...startingSlots.map((slot, i) => ({ slot, i })).filter((s) => FLEX_SLOTS.has(s.slot)),
++    ...startingSlots.map((slot, i) => ({ slot, i })).filter((s) => FLEX_SLOTS.has(s.slot))
++      .sort((a, b) => FLEX_ELIGIBILITY[a.slot].length - FLEX_ELIGIBILITY[b.slot].length), // narrowest first
+   ];
+ 
+   const assigned = new Map(); // slotIndex -> player
+@@ -94,7 +117,17 @@ export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf
+ // player actually being replaced.
+ //
+ // bringIn / sitDown are already sorted best-first and worst-first respectively.
+-export function pairLineupChanges(bringIn, sitDown) {
++// With the slots known, follow them instead: whoever held the new starter's slot either sits or moved to another
++// slot, whose old holder either sits or moved, and so on. In an optimal lineup such a pair never loses points.
++export function pairLineupChanges(bringIn, sitDown, { starters, current } = {}) {
++  if (starters && current) {
++    const slotNow = new Map(starters.flatMap((s, i) => (s.player ? [[s.player.playerId, i]] : [])));
++    return bringIn.map((inP) => {
++      let id = current[slotNow.get(inP.playerId)];
++      while (slotNow.has(id)) id = current[slotNow.get(id)];
++      return { inP, outP: sitDown.find((p) => p.playerId === id) || null };
++    });
++  }
+   const remaining = sitDown.slice();
+   const pairs = [];
+   for (const inP of bringIn) {
+@@ -147,5 +180,8 @@ export function findPickupUpgrades(roster, freeAgents, rosterPositions, {
+ export function dropCandidate(lineupAfterAdd, keepIds = new Set()) {
+   const pool = lineupAfterAdd.bench.filter((p) => !keepIds.has(p.playerId));
+   if (!pool.length) return null;
+-  return pool.reduce((worst, p) => (seasonRankOf(p) > seasonRankOf(worst) ? p : worst));
++  // A player without a rank is missing from your file, not worthless.
++  const ranked = pool.filter((p) => p.rank != null);
++  if (!ranked.length) return null;
++  return ranked.reduce((worst, p) => (seasonRankOf(p) > seasonRankOf(worst) ? p : worst));
+ }
+diff --git a/js/lib/match.js b/js/lib/match.js
+index dc4f9c9..affda30 100644
+--- a/js/lib/match.js
++++ b/js/lib/match.js
+@@ -11,9 +11,17 @@ import { isDefenseRow, teamFromDefenseName, normalizeTeam } from './teams.js';
+ const SUFFIXES = new Set(['jr', 'sr', 'ii', 'iii', 'iv', 'v']);
+ const FANTASY_POS = new Set(['QB', 'RB', 'WR', 'TE', 'K', 'DEF']);
+ 
++// "Estimé" and "Estime" are the same player.
++const fold = (name) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
++
++// Gabe and Gabriel, Mike and Michael, D.J. and DeMario: yes. Jeremiyah and Jordan: no.
++const firstName = (name) => fold(name).toLowerCase().replace(/[^a-z\s]/g, '').trim().split(/\s+/)[0] || '';
++const LONG = { mike: 'michael', joe: 'joseph', joey: 'joseph', jake: 'jacob', jim: 'james', jimmy: 'james', tom: 'thomas', tommy: 'thomas', larry: 'lawrence', ted: 'theodore' };
++const alike = (a, b) => a.length <= 2 || b.length <= 2 || (LONG[a] || a).slice(0, 3) === (LONG[b] || b).slice(0, 3);
++
+ // Lowercase + strip apostrophes/smart quotes/periods. Tier-1 key.
+ function lowerKey(name) {
+-  return name
++  return fold(name)
+     .toLowerCase()
+     .replace(/[’'`.]/g, '')
+     .replace(/\s+/g, ' ')
+@@ -22,7 +30,7 @@ function lowerKey(name) {
+ 
+ // Full normalization: also drop suffixes and all non-alphanumerics. Tier-2 key.
+ function fullKey(name) {
+-  const cleaned = name
++  const cleaned = fold(name)
+     .toLowerCase()
+     .replace(/[’'`]/g, '')
+     .replace(/[^a-z0-9\s]/g, ' ')
+@@ -34,7 +42,7 @@ function fullKey(name) {
+ 
+ // Last-resort heuristic key: first initial + last token.
+ function initialLastKey(name) {
+-  const cleaned = name
++  const cleaned = fold(name)
+     .toLowerCase()
+     .replace(/[’'`.]/g, '')
+     .replace(/[^a-z0-9\s]/g, ' ')
+@@ -87,7 +95,7 @@ export function buildPlayerIndex(playersMap) {
+     if (meta.positions.includes('DEF')) defByTeam.set(normalizeTeam(p.team || id) || id, id);
+     const name = p.full_name || [p.first_name, p.last_name].filter(Boolean).join(' ');
+     if (!name) continue;
+-    const entry = { id, meta };
++    const entry = { id, meta, first: firstName(name) };
+     add(byLower, lowerKey(name), entry);
+     add(byFull, fullKey(name), entry);
+     add(byInitialLast, initialLastKey(name), entry);
+@@ -150,7 +158,8 @@ export function matchName(row, index) {
+   // Tier 3: first-initial + last-name, restricted to fantasy-relevant players, and only
+   // when it resolves unambiguously (don't make a wild guess on a common name).
+   const ik = initialLastKey(r.name);
+-  const ikCands = ik ? (index.byInitialLast.get(ik) || []).filter((c) => c.meta.fantasy) : [];
++  const ikCands = ik ? (index.byInitialLast.get(ik) || []).filter((c) => c.meta.fantasy
++    && (!rowPos || c.meta.positions.includes(rowPos)) && (alike(firstName(r.name), c.first) || (rowTeam && c.meta.team === rowTeam))) : [];
+   if (ikCands.length === 1) return ikCands[0].id;
+   if (ikCands.length > 1) {
+     const { id, tie } = pickBest(ikCands, rowPos, rowTeam);
+@@ -161,8 +170,15 @@ export function matchName(row, index) {
+ 
+ // Match an entire ranking profile against Sleeper players.
+ // Returns a Map(player_id -> {rank, name, pos, team, score}) and a diagnostic.
++const indexes = new WeakMap(); // playersMap -> its index: the same players serve every rankings file
++function indexOf(playersMap) {
++  if (!playersMap) return buildPlayerIndex(playersMap);
++  if (!indexes.has(playersMap)) indexes.set(playersMap, buildPlayerIndex(playersMap));
++  return indexes.get(playersMap);
++}
++
+ export function buildRankingLookup(rankingRows, playersMap) {
+-  const index = buildPlayerIndex(playersMap);
++  const index = indexOf(playersMap);
+   const byPlayerId = new Map();
+   const unmatched = [];
+   for (const row of rankingRows) {
+diff --git a/js/lib/players.js b/js/lib/players.js
+index 56de520..294b085 100644
+--- a/js/lib/players.js
++++ b/js/lib/players.js
+@@ -3,7 +3,7 @@
+ import { buildRankingLookup } from './match.js';
+ import { evaluateStartability } from './lineup.js';
+ import { applyTePremium } from './weekly.js';
+-import { resolveRankingForLeague, resolveWeeklyForLeague } from '../store.js';
++import { getState, resolveRankingForLeague, resolveWeeklyForLeague } from '../store.js';
+ 
+ // Memoize ranking lookups so we don't re-run fuzzy matching on every render.
+ const lookupCache = new Map(); // key -> { lookup, diagnostic }
+@@ -31,7 +31,8 @@ export function getRankingLookup(leagueId, playersMap) {
+ export function getWeeklyLookup(leagueId, playersMap, tePremium = 0) {
+   const resolved = resolveWeeklyForLeague(leagueId);
+   if (!resolved) return null;
+-  const weekly = resolved.source === 'default' ? applyTePremium(resolved, tePremium) : resolved;
++  const generic = resolved.source === 'default' || resolved.set.id === getState().settings.weeklyDefaultId; // same file, picked by name
++  const weekly = generic ? applyTePremium(resolved, tePremium) : resolved;
+   const key = `${weekly.set.id}:${weekly.uploadedAt}:${weekly.rows.length}:${weekly.tePremium || 0}`;
+   let entry = weeklyCache.get(key);
+   if (!entry) {
+diff --git a/js/lib/playoffs.js b/js/lib/playoffs.js
+index bbf8755..a808559 100644
+--- a/js/lib/playoffs.js
++++ b/js/lib/playoffs.js
+@@ -103,7 +103,17 @@ export function buildSeasonModel({ league, rosters, nameFor, matchupsByWeek = {}
+   // Weeks already reflected in the W-L records. Records (not display_week) are the source
+   // of truth: mid-week the in-progress week isn't in the record yet, so it's still "remaining".
+   const maxGames = teams.reduce((m, t) => Math.max(m, t.wins + t.losses + t.ties), 0);
+-  const completedWeeks = clamp(Math.round(maxGames / gamesPerWeek), 0, regEnd);
++  // Count real games to find the last finished week: a late league start or an odd number of teams (someone sits out
++  // every week) shifts the simple formula, which stays as the fallback when a week did not load.
++  const first = Math.max(1, Number(league?.settings?.start_week) || 1);
++  const inRecords = teams.reduce((s, t) => s + t.wins + t.losses + t.ties, 0);
++  let completedWeeks = maxGames ? clamp(first - 1 + Math.round(maxGames / gamesPerWeek), 0, regEnd) : 0;
++  for (let w = first, games = 0; inRecords && w <= regEnd; w++) {
++    const n = pairMatchups(matchupsByWeek[w]).length;
++    if (!n) break;
++    games += 2 * gamesPerWeek * n;
++    if (games === inRecords) { completedWeeks = w; break; }
++  }
+   const complete = completedWeeks >= regEnd;
+ 
+   const ids = new Set(teams.map((t) => t.rosterId));
+diff --git a/js/lib/playoffsim.js b/js/lib/playoffsim.js
+index a89eaf0..bf27e55 100644
+--- a/js/lib/playoffsim.js
++++ b/js/lib/playoffsim.js
+@@ -22,7 +22,7 @@ export function mulberry32(seed) {
+   };
+ }
+ 
+-const PRIOR_WEEKS = 3;     // shrink each team's mean toward the league mean (early-season noise)
++const PRIOR_WEEKS = 6;     // shrink each team's mean toward the league mean (early-season noise)
+ const DEFAULT_MEAN = 110;
+ const DEFAULT_SD = 22;
+ const MIN_SD = 10;
+@@ -40,13 +40,13 @@ export function buildScoreModel(model) {
+     const pts = (model.history[t.rosterId] || []).filter((p) => p > 0);
+     const n = pts.length;
+     const raw = n ? pts.reduce((s, v) => s + v, 0) / n : leagueMean;
+-    params[t.rosterId] = { mean: (raw * n + leagueMean * PRIOR_WEEKS) / (n + PRIOR_WEEKS) };
++    params[t.rosterId] = { mean: (raw * n + leagueMean * PRIOR_WEEKS) / (n + PRIOR_WEEKS), weeks: n };
+     for (const p of pts) sq += (p - raw) ** 2;
+     dof += Math.max(0, n - 1);
+   }
+   // A pooled week-to-week SD is far more stable than per-team SDs from ~10 games.
+   const sd = dof > 0 ? Math.max(MIN_SD, Math.sqrt(sq / dof)) : DEFAULT_SD;
+-  for (const id of Object.keys(params)) params[id].sd = sd;
++  for (const id of Object.keys(params)) { params[id].sd = sd; params[id].se = sd / Math.sqrt(params[id].weeks + PRIOR_WEEKS); }
+   return { params, leagueMean, sd };
+ }
+ 
+@@ -113,11 +113,13 @@ export function simulatePlayoffs(model, { iterations = 10000, seed = 20261, tieb
+     for (let i = 0; i < n; i++) {
+       sim[i].wp = teams[i].wp; sim[i].pf = teams[i].pf; sim[i].pa = teams[i].pa; sim[i].i = i;
+     }
++    // How good a team really is stays uncertain after a few weeks: draw it anew for every simulated season.
++    const S = P.map((p) => ({ mean: sampleScore({ mean: p.mean, sd: p.se }, rng), sd: p.sd }));
+     const h2h = useH2h ? baseH2h.map((row) => row.map((r) => ({ ...r }))) : null;
+     firstResult.fill(0);
+ 
+     for (let wi = 0; wi < weeks.length; wi++) {
+-      for (let i = 0; i < n; i++) scores[i] = sampleScore(P[i], rng);
++      for (let i = 0; i < n; i++) scores[i] = sampleScore(S[i], rng);
+       for (const [a, b] of gamesByWeek[wi]) {
+         const sa = scores[a];
+         const sb = scores[b];
+diff --git a/js/lib/rollover.js b/js/lib/rollover.js
+index 20eb2da..f364b82 100644
+--- a/js/lib/rollover.js
++++ b/js/lib/rollover.js
+@@ -45,6 +45,19 @@ export function mapRenewedLeagues(oldLeagues = [], newLeagues = []) {
+   return map;
+ }
+ 
++// Every loaded league takes over, once, what its previous season had and it lacks. Runs at each launch and on connect,
++// so leagues renewed late, a season typed in Setup and a failed request all end up with their settings.
++export function inheritPatch(settings, leagues) {
++  const done = settings.inheritedLeagues || [];
++  const fresh = (leagues || []).filter((l) => l.previous_league_id && !done.includes(l.league_id));
++  if (!fresh.length) return {};
++  // The first time this runs, a league with settings of its own has been set up already: what is missing there was removed on purpose.
++  const own = (id) => !settings.inheritedLeagues && CARRIED_MAPS.some((name) => id in (settings[name] || {}));
++  let next = settings;
++  for (const l of fresh) if (!own(l.league_id)) next = { ...next, ...carryOverSettings(next, { [l.previous_league_id]: l.league_id }) };
++  return { ...next, inheritedLeagues: [...done, ...fresh.map((l) => l.league_id)] };
++}
++
+ // Returns a settings PATCH (only the keys that change) that copies each carried map's
+ // entry from the old league id to the new one. Never overwrites a value the new league
+ // already has, never deletes the old entries (switching back to the old season still works).
+diff --git a/js/lib/rosterrank.js b/js/lib/rosterrank.js
+index 6c24f2b..1226d8e 100644
+--- a/js/lib/rosterrank.js
++++ b/js/lib/rosterrank.js
+@@ -20,6 +20,7 @@ export function requiredByPosition(rosterPositions) {
+   const req = {};
+   for (const slot of rosterPositions || []) {
+     if (EXACT_POSITIONS.has(slot)) req[slot] = (req[slot] || 0) + 1;
++    else if (slot === 'SUPER_FLEX') req.QB = (req.QB || 0) + 1; // the second quarterback starts there
+   }
+   return req;
+ }
+@@ -27,12 +28,17 @@ export function requiredByPosition(rosterPositions) {
+ // Why a player can't be cut for a pickup, or null if he can.
+ // keepIds: IR / taxi players — they don't hold an active roster spot, so cutting
+ // them doesn't make room for anyone.
+-function protectedReason(p, keepIds) {
++function protectedReason(p, keepIds, startIds) {
+   if (keepIds.has(p.playerId)) return 'Not in an active roster spot';
+   if (p.rank == null && p.positions?.some((pos) => UNRANKED_OK.has(pos))) return 'K/DEF are usually absent from dynasty rankings';
++  if (p.rank == null) return 'Not in your rankings: check his name before you cut him';
++  if (startIds.has(p.playerId)) return 'Starts for you this week';
+   return null;
+ }
+ 
++// A smaller difference in rank is noise, not a reason to cut anyone.
++const MIN_GAP = 5;
++
+ // roster:       enriched players on your roster (taxi + IR included)
+ // freeAgents:   enriched unrostered players (unranked ones are ignored)
+ // rosterPositions: league.roster_positions (starting slots + BN)
+@@ -43,10 +49,10 @@ function protectedReason(p, keepIds) {
+ //   cutIds:  ids suggested for a drop        bubbleIds: the next few weakest players
+ //   openSpots, freeAgents (ranked, best-first, each with wouldBe = roster stack slot)
+ // }
+-export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = new Set(), bubbleSize = 3, maxSwaps = 10 }) {
++export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = new Set(), startIds = new Set(), bubbleSize = 3, maxSwaps = 10 }) {
+   const ranked = [...roster]
+     .sort((a, b) => rankKey(a) - rankKey(b) || a.name.localeCompare(b.name))
+-    .map((p, i) => ({ ...p, stackRank: i + 1, protected: protectedReason(p, keepIds) }));
++    .map((p, i) => ({ ...p, stackRank: i + 1, protected: protectedReason(p, keepIds, startIds) }));
+ 
+   // Position rank within your own roster ("your WR3").
+   const posCount = {};
+@@ -87,7 +93,7 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
+     const add = fas[faIdx];
+     const addPos = primaryPos(add);
+     const idx = dropPool.findIndex((d) => {
+-      if (rankKey(d) <= add.rank) return false;
++      if (rankKey(d) - add.rank < MIN_GAP) return false;
+       const pos = primaryPos(d);
+       const after = (depth[pos] || 0) - 1 + (pos === addPos ? 1 : 0);
+       return after >= (required[pos] || 0);
+@@ -95,7 +101,7 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
+     if (idx === -1) {
+       // The pool is worst-first, so if nobody is ranked below this free agent,
+       // nobody is ranked below any later (worse) one either.
+-      if (!dropPool.some((d) => rankKey(d) > add.rank)) break;
++      if (!dropPool.some((d) => rankKey(d) - add.rank >= MIN_GAP)) break;
+       continue;
+     }
+     const [drop] = dropPool.splice(idx, 1);
+diff --git a/js/main.js b/js/main.js
+index f5d22b8..03e94a7 100644
+--- a/js/main.js
++++ b/js/main.js
+@@ -2,9 +2,9 @@
+ import { div, span, btn, mount, el, toast } from './lib/dom.js';
+ import { NAV_AREAS } from './data/constants.js';
+ import { parseHash, navigate, onRoute } from './router.js';
+-import { loadPersisted, getState, setSession, subscribe } from './store.js';
++import { loadPersisted, getState, setSession, setSettings, subscribe, NOT_SAVED } from './store.js';
+ import { getNflState, getLeagues, getPlayers } from './api/sleeper.js';
+-import { newerSeason, mapRenewedLeagues } from './lib/rollover.js';
++import { newerSeason, mapRenewedLeagues, inheritPatch } from './lib/rollover.js';
+ import { syncRankings, syncConfigured } from './rankingsync.js';
+ import { ensureActivityPolling } from './activity.js';
+ import { seasonTypeLabel } from './lib/format.js';
+@@ -20,9 +20,14 @@ const AREA_VIEWS = { home, leagues, commish, tools, setup };
+ 
+ let contentEl, navEl, bannerEl, headerStatusEl;
+ let currentCleanup = null;
++let loadedAt = 0;     // when the week and the leagues were last asked for
++let loadError = null; // why the last try failed
++const RELOAD_AFTER_MS = 10 * 60 * 1000;
++const KEEP_SCROLL = Symbol('keep scroll');
+ 
+ async function boot() {
+   buildShell();
++  mount(contentEl, loadingScreen());
+   await loadPersisted();
+   requestPersistentStorage(); // best-effort: keep storage durable (fire and forget)
+ 
+@@ -31,27 +36,19 @@ async function boot() {
+   window.addEventListener('offline', () => { setSession({ online: false }); paintBanner(); });
+   paintBanner();
+ 
+-  // NFL state (with calendar fallback inside the API client).
+-  try {
+-    const nfl = await getNflState();
+-    setSession({ nflState: nfl });
+-  } catch { /* non-fatal */ }
+-
+-  // Restore session if previously connected.
+-  const { settings } = getState();
+-  if (settings.userId) {
+-    try {
+-      const ls = await getLeagues(settings.userId, settings.season);
+-      setSession({ leagues: ls || [] });
+-      getPlayers().catch(() => {});
+-      ensureActivityPolling();
+-    } catch { /* show whatever we can; views handle errors */ }
+-    checkNewSeason(); // fire and forget: Home offers the switch when it's ready
+-  }
++  await loadAccount();
++  if (getState().settings.userId) checkNewSeason(); // fire and forget: Home offers the switch when it's ready
+ 
+   // Automatic rankings from the owner's private repo: on launch and when returning to the app.
+   autoSync();
+-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') autoSync(); });
++  // iOS keeps the app alive for days: after a while away, ask for the week and the leagues again.
++  document.addEventListener('visibilitychange', async () => {
++    if (document.visibilityState !== 'visible') return;
++    autoSync();
++    if (Date.now() - loadedAt < RELOAD_AFTER_MS) return;
++    await loadAccount();
++    if (parseHash().area !== 'setup') renderRoute(KEEP_SCROLL);
++  });
+ 
+   // Routing.
+   onRoute(renderRoute);
+@@ -62,12 +59,42 @@ async function boot() {
+   // Keep activity badge + header live, scoped to their channels only.
+   subscribe('activity', paintNav);
+   subscribe(['nflState'], paintHeaderStatus);
++  subscribe('notSaved', paintBanner);
+   // Re-render nav highlight + current view when the league set changes (e.g. connect).
+   subscribe(['leagues'], () => { paintNav(); });
+   // Changing the global active league re-renders the current route so league pages reload.
+   subscribe('globalLeague', renderRoute);
+ }
+ 
++async function loadAccount() {
++  const { userId, season } = getState().settings;
++  const [nfl, ls] = await Promise.allSettled([getNflState(), userId ? getLeagues(userId, season) : null]);
++  loadedAt = Date.now();
++  if (nfl.status === 'fulfilled') setSession({ nflState: nfl.value });
++  const now = getState().settings;
++  if (!userId || now.userId !== userId || now.season !== season) return; // connected to something else meanwhile: a late answer
++  loadError = ls.status === 'rejected' ? (ls.reason?.message || 'Sleeper did not answer.') : null;
++  if (loadError) return;
++  const carried = inheritPatch(getState().settings, ls.value); // a renewed league takes its settings along
++  if (Object.keys(carried).length) setSettings(carried);
++  setSession({ leagues: ls.value || [] });
++  getPlayers().catch(() => {});
++  ensureActivityPolling();
++}
++
++const loadingScreen = () => div({ class: 'loading' }, div({ class: 'spinner' }), span({}, 'Loading your leagues…'));
++
++function loadErrorScreen() {
++  return div({ class: 'recovery' },
++    div({ class: 'recovery-title' }, '⚠ Your leagues could not be loaded'),
++    div({ class: 'recovery-msg muted' }, loadError),
++    div({ class: 'btn-row' }, btn({ class: 'btn btn-primary', onclick: async () => {
++      mount(contentEl, loadingScreen());
++      await loadAccount();
++      renderRoute();
++    } }, 'Try again')));
++}
++
+ function buildShell() {
+   const app = document.getElementById('app');
+   bannerEl = div({ class: 'offline-banner', style: { display: 'none' } });
+@@ -86,9 +113,9 @@ function buildShell() {
+ }
+ 
+ function paintBanner() {
+-  const online = getState().session.online;
+-  bannerEl.style.display = online ? 'none' : 'block';
+-  if (!online) bannerEl.textContent = '⚠ Offline — showing cached data where available.';
++  const { online, notSaved } = getState().session;
++  bannerEl.style.display = online && !notSaved ? 'none' : 'block';
++  bannerEl.textContent = !online ? '⚠ Offline — showing cached data where available.' : notSaved ? `⚠ ${NOT_SAVED}` : '';
+ }
+ 
+ function paintHeaderStatus() {
+@@ -115,19 +142,20 @@ function paintNav() {
+ }
+ 
+ // Error boundary around each route render.
+-function renderRoute() {
++function renderRoute(how) {
+   const { area, sub } = parseHash();
+   paintNav();
+   if (currentCleanup) { try { currentCleanup(); } catch {} currentCleanup = null; }
+   const view = AREA_VIEWS[area] || home;
+   try {
++    if (loadError && !getState().session.leagues.length && area !== 'setup') { mount(contentEl, loadErrorScreen()); return; }
+     const cleanup = view.render(contentEl, sub);
+     if (typeof cleanup === 'function') currentCleanup = cleanup;
+   } catch (err) {
+     console.error('Render error:', err);
+     mount(contentEl, recoveryScreen(err));
+   }
+-  contentEl.scrollTop = 0;
++  if (how !== KEEP_SCROLL) window.scrollTo?.(0, 0);
+ }
+ 
+ function recoveryScreen(err) {
+@@ -174,5 +202,8 @@ async function checkNewSeason() {
+ async function autoSync() {
+   if (!syncConfigured()) return;
+   const r = await syncRankings();
+-  if (r.applied?.length) toast(r.message, 'success');
++  if (r.applied?.length) {
++    toast(r.message, 'success');
++    if (parseHash().area === 'leagues') renderRoute(KEEP_SCROLL); // Home listens for new rankings itself
++  } else if (r.error && !r.repeated) toast(r.message, 'error');
+ }
+diff --git a/js/rankingsync.js b/js/rankingsync.js
+index 94a9d92..e86acc4 100644
+--- a/js/rankingsync.js
++++ b/js/rankingsync.js
+@@ -5,11 +5,13 @@
+ // The token is a fine-grained, read-only token for that one repo. It is stored under its
+ // own localStorage key, NOT in settings, so backups and the alert config never contain it.
+ 
+-import { getState, setSettings, getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, getProfiles, addProfile, updateProfile } from './store.js';
++import { getState, NOT_SAVED, setSettings, getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, getProfiles, addProfile, updateProfile } from './store.js';
+ import { parseWeeklyRankingsCsv, parseRankingsCsv } from './lib/csv.js';
+ import { clearLookupCache } from './lib/players.js';
+ import { changedFiles, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied, supersededFiles } from './lib/autosync.js';
+ 
++const SAY_AGAIN_MS = 20 * 60 * 60 * 1000; // an error that stays is shown once a day
++
+ const TOKEN_KEY = 'ffcc:rankingsToken';
+ let running = null;
+ 
+@@ -29,7 +31,8 @@ async function fetchRepoFile(repo, path, token) {
+   const res = await fetch(`https://api.github.com/repos/${repo.trim()}/contents/${path}`, {
+     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.raw+json' },
+     cache: 'no-store',
+-  });
++  }).catch(() => { throw new Error('No connection to GitHub. Your rankings stay as they are.'); });
++  if (res.status === 429 || (res.status === 403 && /rate limit/i.test(await res.text()))) throw new Error('GitHub’s hourly limit is reached. Try again later.');
+   if (res.status === 401 || res.status === 403) throw new Error('GitHub refused the token (expired, or no read access to the repo).');
+   if (res.status === 404) throw new Error(`Not found in ${repo}: ${path} (wrong repo name, or no access).`);
+   if (!res.ok) throw new Error(`GitHub error ${res.status}.`);
+@@ -51,11 +54,16 @@ export function syncRankings({ force = false } = {}) {
+     let result;
+     try {
+       const manifest = JSON.parse(await fetchRepoFile(cfg.repo, 'manifest.json', token));
+-      const todo = changedFiles(manifest, cfg.applied || {});
++      // A file counts as applied only while the list it went into is still on this phone.
++      const set = weeklyTarget(cfg, getWeeklySets(), settings.weeklyDefaultId);
++      const there = { weekly: !!getWeeklySets().find((x) => x.id === set)?.files?.length, dynasty: !!dynastyTarget(cfg, getProfiles()) };
++      const known = Object.fromEntries(Object.entries(cfg.applied || {}).filter(([path]) => there[path.split('/')[0]]));
++      const todo = changedFiles(manifest, known);
+       const applied = [];
+-      const appliedHashes = { ...(cfg.applied || {}) };
++      const appliedHashes = { ...known };
+       for (const f of todo) {
+         const text = await fetchRepoFile(cfg.repo, f.path, token);
++        const uploadedAt = Date.parse(f.savedAt) || Date.now(); // the age of the rankings, not of the download
+         if (f.kind === 'weekly') {
+           const parsed = parseWeeklyRankingsCsv(text);
+           if (parsed.error || !parsed.rows.length) throw new Error(`${f.path}: ${parsed.error || 'no rows'}`);
+@@ -68,29 +76,37 @@ export function syncRankings({ force = false } = {}) {
+           }
+           const current = getWeeklySets().find((x) => x.id === setId);
+           for (const id of supersededFiles(current?.files, parsed.rows, label)) await removeWeeklyFile(setId, id);
+-          await addWeeklyFile(setId, { label, rows: parsed.rows, week: parsed.week ?? null });
++          await addWeeklyFile(setId, { label, rows: parsed.rows, week: parsed.week ?? null, uploadedAt });
+           applied.push({ kind: 'weekly', label });
+         } else {
+           const parsed = parseRankingsCsv(text);
+           if (parsed.error || !parsed.rows.length) throw new Error(`${f.path}: ${parsed.error || 'no rows'}`);
+           const profileId = dynastyTarget(getState().settings.autoRankings, getProfiles());
+           if (profileId) {
+-            await updateProfile(profileId, { rows: parsed.rows, uploadedAt: Date.now() });
++            await updateProfile(profileId, { rows: parsed.rows, uploadedAt });
+           } else {
+-            const p = await addProfile({ name: 'PlayerProfiler Dynasty (automatic)', type: 'dynasty', rows: parsed.rows });
++            const p = await addProfile({ name: 'PlayerProfiler Dynasty (automatic)', type: 'dynasty', rows: parsed.rows, uploadedAt });
+             setSettings({ autoRankings: { ...getState().settings.autoRankings, dynastyProfileId: p.id } });
+           }
+           applied.push({ kind: 'dynasty', label: 'dynasty' });
+         }
++        if (getState().session.notSaved) throw new Error(NOT_SAVED);
+         appliedHashes[f.path] = f.sha256; // per file: a later failure doesn't redo this one
+         setSettings({ autoRankings: { ...getState().settings.autoRankings, applied: appliedHashes } });
+       }
+       if (applied.length) clearLookupCache();
+-      result = { applied, message: describeApplied(applied), manifestUpdatedAt: manifest.updatedAt || null };
++      const days = Math.floor((now - Date.parse(manifest.updatedAt)) / 86400000); // NaN without a date
++      const old = days >= 2 ? `. Nothing new from the PC for ${days} days` : '';
++      result = { applied, message: describeApplied(applied) + old, manifestUpdatedAt: manifest.updatedAt || null };
+     } catch (e) {
+       result = { applied: [], error: true, message: e?.message || 'Rankings sync failed.' };
+     }
+-    setSettings({ autoRankings: { ...getState().settings.autoRankings, lastCheck: now, lastResult: { at: now, ...result } } });
++    if (result.error) { // said once a day, not at every return to the app
++      const last = cfg.lastResult, said = last?.error && last.message === result.message ? last.saidAt || last.at : 0;
++      if (now - said < SAY_AGAIN_MS) result.repeated = true;
++      result.saidAt = result.repeated ? said : now;
++    }
++    setSettings({ autoRankings: { ...getState().settings.autoRankings, lastCheck: result.error ? cfg.lastCheck || 0 : now, lastResult: { at: now, ...result } } });
+     return result;
+   })();
+   return running.finally(() => { running = null; });
+diff --git a/js/store.js b/js/store.js
+index e02129d..d025dce 100644
+--- a/js/store.js
++++ b/js/store.js
+@@ -189,7 +189,7 @@ function snoozeMapFor(leagueId) {
+ export function getSnoozeState(leagueId, key, now = Date.now()) {
+   const entry = snoozeMapFor(leagueId)[key];
+   if (!entry) return { n: 0, until: 0, dismissed: false, active: false };
+-  const dismissed = entry.n >= SNOOZE_LIMIT;
++  const dismissed = entry.n >= SNOOZE_LIMIT && !key.startsWith('slot:'); // an empty starting slot always comes back
+   return { n: entry.n, until: entry.until, dismissed, active: dismissed || entry.until > now };
+ }
+ 
+@@ -251,8 +251,24 @@ function pruneSnoozes(now = Date.now()) {
+ 
+ // --- profiles (IndexedDB-backed) ---
+ 
+-async function persistProfiles() {
+-  await idbSet(PROFILES_IDB_KEY, state.profiles);
++// The app goes on without storage, but it says so (js/main.js shows it on every screen).
++export const NOT_SAVED = 'Not saved: the storage on this device is full or blocked. Your rankings will be gone after a restart.';
++
++const unsaved = new Set(); // lists that did not reach the disk: one that fits must not hide one that does not
++async function persist(key, value) {
++  if (await idbSet(key, value)) unsaved.delete(key); else unsaved.add(key);
++  setSession({ notSaved: unsaved.size > 0 });
++}
++const persistProfiles = () => persist(PROFILES_IDB_KEY, state.profiles);
++
++// Your own choice first, then Sleeper's (0 redraft, 1 keeper, 2 dynasty), then the league's name.
++export function leagueTypeOf(leagueId) {
++  const own = state.settings.leagueTypes[leagueId];
++  if (own) return own;
++  const league = state.session.leagues.find((l) => l.league_id === leagueId);
++  const type = league?.settings?.type;
++  if (type != null) return Number(type) === 0 ? 'redraft' : 'dynasty';
++  return /(dynasty|keeper)/i.test(league?.name || '') ? 'dynasty' : 'redraft';
+ }
+ 
+ export function getProfiles() {
+@@ -263,8 +279,8 @@ export function getProfileById(id) {
+   return state.profiles.find((p) => p.id === id) || null;
+ }
+ 
+-export async function addProfile({ name, type, rows }) {
+-  const profile = { id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, name, type, rows, uploadedAt: Date.now() };
++export async function addProfile({ name, type, rows, uploadedAt = Date.now() }) {
++  const profile = { id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, name, type, rows, uploadedAt };
+   state.profiles = [...state.profiles, profile];
+   await persistProfiles();
+   emit('profiles');
+@@ -307,9 +323,7 @@ export async function deleteProfile(id) {
+ // Sentinel assignment meaning "this league ignores weekly rankings entirely".
+ export const WEEKLY_NONE = 'none';
+ 
+-async function persistWeeklySets() {
+-  await idbSet(WEEKLY_IDB_KEY, state.weeklySets);
+-}
++const persistWeeklySets = () => persist(WEEKLY_IDB_KEY, state.weeklySets);
+ 
+ export function getWeeklySets() {
+   return state.weeklySets;
+@@ -352,8 +366,8 @@ function effectiveLabel(f) {
+   return positions.length ? positions.join('/') : f.label;
+ }
+ 
+-export async function addWeeklyFile(setId, { label, rows, week }) {
+-  const entry = { id: newId('f'), label, week: week ?? null, rows, uploadedAt: Date.now() };
++export async function addWeeklyFile(setId, { label, rows, week, uploadedAt = Date.now() }) {
++  const entry = { id: newId('f'), label, week: week ?? null, rows, uploadedAt };
+   state.weeklySets = state.weeklySets.map((s) => {
+     if (s.id !== setId) return s;
+     const kept = (s.files || []).filter((f) => f.label !== label && effectiveLabel(f) !== label);
+@@ -459,10 +473,21 @@ export function markActivitySeen() {
+ 
+ // --- boot / load ---
+ 
++// Settings of the wrong kind (a damaged backup) would crash Home and Setup at every start.
++function checkedSettings(saved) {
++  const kind = (v) => (Array.isArray(v) ? 'list' : v === null ? 'nothing' : typeof v);
++  const defaults = defaultSettings(), good = { ...saved }, bad = [];
++  for (const [key, value] of Object.entries(defaults)) {
++    if (good[key] == null) delete good[key]; // empty means the default
++    else if (value !== null && kind(good[key]) !== kind(value)) { bad.push(key); delete good[key]; }
++  }
++  return { good, bad };
++}
++
+ export async function loadPersisted() {
+   try {
+     const raw = localStorage.getItem(SETTINGS_KEY);
+-    if (raw) state.settings = { ...defaultSettings(), ...JSON.parse(raw) };
++    if (raw) state.settings = { ...defaultSettings(), ...checkedSettings(JSON.parse(raw)).good };
+   } catch { /* ignore corrupt settings */ }
+   try {
+     const profiles = await idbGet(PROFILES_IDB_KEY);
+@@ -512,7 +537,13 @@ export async function importBackup(data) {
+   if (!data || data.app !== 'ffcc' || !data.settings || typeof data.settings !== 'object') {
+     throw new Error('That doesn’t look like an FFCC backup file.');
+   }
+-  state.settings = { ...defaultSettings(), ...data.settings };
++  if (Number(data.version || 1) > 1) throw new Error('This backup was made by a newer version of the app.');
++  const { good, bad } = checkedSettings(data.settings);
++  const lists = [...(data.profiles || []), ...(data.weeklySets || []).flatMap((s) => s?.files || [null])];
++  if (bad.length || lists.some((l) => !Array.isArray(l?.rows))) throw new Error('This backup file is damaged. Nothing was changed.');
++  state.settings = { ...defaultSettings(), ...good };
++  // What this phone has downloaded is not in the file: ask again.
++  state.settings.autoRankings = { ...state.settings.autoRankings, applied: {}, lastCheck: 0, lastResult: null };
+   persistSettings();
+   state.profiles = Array.isArray(data.profiles) ? data.profiles : [];
+   await persistProfiles();
+@@ -542,7 +573,7 @@ export function resolveRankingForLeague(leagueId) {
+     const p = getProfileById(profileId);
+     if (p) return { source: 'profile', name: p.name, type: p.type, rows: p.rows, uploadedAt: p.uploadedAt };
+   }
+-  const type = s.leagueTypes[leagueId] || 'redraft';
++  const type = leagueTypeOf(leagueId);
+   const legacy = s.legacyRankings[type];
+   if (legacy && legacy.rows) {
+     return { source: 'legacy', name: `Legacy ${type}`, type, rows: legacy.rows, uploadedAt: legacy.uploadedAt };
+diff --git a/js/views/commish.js b/js/views/commish.js
+index 71c0106..7554a9a 100644
+--- a/js/views/commish.js
++++ b/js/views/commish.js
+@@ -33,7 +33,7 @@ function autoFill(body, league) {
+   const map = {
+     '[LEAGUE NAME]': league?.name || '',
+     '[WEEK]': String(session.nflState?.display_week || ''),
+-    '[YEAR]': String(session.nflState?.season || settings.season || ''),
++    '[YEAR]': String(league?.season || session.nflState?.season || settings.season || ''),
+     '[COMMISH NAME]': settings.username || '',
+   };
+   let out = body;
+@@ -61,7 +61,7 @@ function renderMessages(host) {
+ 
+   const root = div({});
+   const sel = leagueSelector('commish', (id) => { msgState.leagueId = id; regenerateBody(); renderMessages(host); }, { filterCommish: true });
+-  if (!commishLeagues.some((l) => l.league_id === msgState.leagueId)) { msgState.leagueId = sel.selectedId; }
++  if (msgState.leagueId !== sel.selectedId) { msgState.leagueId = sel.selectedId; msgState.body = ''; }
+   if (!msgState.body) regenerateBody();
+   root.appendChild(sel.node);
+ 
+@@ -186,6 +186,7 @@ function copyReminder(leagueId, managers) {
+   const league = getState().session.leagues.find((l) => l.league_id === leagueId);
+   const unpaid = managers.filter((m) => !d.paid?.[m.user_id]).map((m) => m.metadata?.team_name || m.display_name || m.username);
+   if (!unpaid.length) { toast('Everyone has paid! 🎉', 'success'); return; }
++  if (!(Number(d.amount) > 0)) { toast('Enter the dues amount first.', 'error'); return; }
+   const msg = `${league?.name || 'League'} dues reminder: $${Number(d.amount) || 0} per team is still outstanding for:\n` +
+     unpaid.map((n) => `• ${n}`).join('\n') + `\n\nPlease send when you get a chance. Thanks!`;
+   copyToClipboard(msg);
+diff --git a/js/views/draft.js b/js/views/draft.js
+index 80cb60c..55bb4ca 100644
+--- a/js/views/draft.js
++++ b/js/views/draft.js
+@@ -8,6 +8,7 @@
+ // Auto-refreshes while a draft is in progress.
+ 
+ import { div, span, el, btn, mount } from '../lib/dom.js';
++import { relativeTime } from '../lib/format.js';
+ import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
+ import { enrichPlayer, playerPositions } from '../lib/players.js';
+ import { getState, getActiveLeagueId } from '../store.js';
+@@ -82,8 +83,10 @@ async function load(leagueId, myToken) {
+   // Every ranked player, enriched + sorted by your rank. Availability is recomputed each
+   // refresh as picks come in.
+   const rankedPool = [];
++  const rookiesOnly = Number(draft.settings?.player_type) === 1;
+   for (const [id, rankRow] of ctx.rankingLookup.entries()) {
+     if (rankRow?.rank == null) continue;
++    if (rookiesOnly && ctx.players[id]?.years_exp !== 0) continue;
+     const p = enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode);
+     p.pos = primaryPos(p.positions);
+     rankedPool.push(p);
+@@ -91,24 +94,24 @@ async function load(leagueId, myToken) {
+   rankedPool.sort((a, b) => a.rank - b.rank);
+ 
+   const userId = getState().settings.userId;
+-  const mySlot = draft.draft_order?.[userId] ?? null;
+-
+-  // Map draft slot -> roster_id. Prefer Sleeper's slot_to_roster_id; otherwise derive it
+-  // from draft_order (user -> slot) + rosters (user -> roster_id).
+-  let slotToRoster = draft.slot_to_roster_id || null;
+-  if (!slotToRoster && draft.draft_order) {
+-    const rosterByOwner = new Map();
+-    for (const r of ctx.rosters) if (r.owner_id != null) rosterByOwner.set(r.owner_id, r.roster_id);
+-    slotToRoster = {};
+-    for (const [uid, slot] of Object.entries(draft.draft_order)) {
+-      const rid = rosterByOwner.get(uid);
+-      if (rid != null) slotToRoster[slot] = rid;
++  let mySlot = null, slotToRoster = null, myRosterId = null;
++  // Slots and rosters. Read again on every refresh: the order may be set after you open the board.
++  function readDraft() {
++    mySlot = draft.draft_order?.[userId] ?? null;
++    // Prefer Sleeper's slot_to_roster_id; else derive it from draft_order (user -> slot) + rosters.
++    slotToRoster = draft.slot_to_roster_id || null;
++    if (!slotToRoster && draft.draft_order) {
++      slotToRoster = {};
++      for (const [uid, slot] of Object.entries(draft.draft_order)) {
++        const rid = ctx.rosters.find((r) => r.owner_id != null && r.owner_id === uid)?.roster_id;
++        if (rid != null) slotToRoster[slot] = rid;
++      }
+     }
++    // Your roster id (used to claim picks by ownership). Fall back to your slot's roster.
++    myRosterId = ctx.myRoster?.roster_id ?? null;
++    if (myRosterId == null && mySlot != null && slotToRoster) myRosterId = slotToRoster[mySlot] ?? null;
+   }
+-
+-  // Your roster id (used to claim picks by ownership). Fall back to your slot's roster.
+-  let myRosterId = ctx.myRoster?.roster_id ?? null;
+-  if (myRosterId == null && mySlot != null && slotToRoster) myRosterId = slotToRoster[mySlot] ?? null;
++  readDraft();
+ 
+   // Snake/linear pick math, so we can project where your next pick lands.
+   const teams = Number(draft.settings?.teams) || 0;
+@@ -129,14 +132,19 @@ async function load(leagueId, myToken) {
+       }
+     }
+   };
+-  try { ingest(await getDraftTradedPicks(draftId), false); } catch { /* ignore */ }
+-  try { ingest(await getLeagueTradedPicks(leagueId), true); } catch { /* ignore */ }
++  async function loadTradedPicks() {
++    try { ingest(await getDraftTradedPicks(draftId), false); } catch { /* ignore */ }
++    try { ingest(await getLeagueTradedPicks(leagueId), true); } catch { /* ignore */ }
++  }
+ 
+   // Which draft slot is on the clock at overall pick P (1-indexed).
+   function slotAt(P) {
+     const posInRound = ((P - 1) % teams) + 1;
+     const round = Math.floor((P - 1) / teams) + 1;
+-    return (isSnake && round % 2 === 0) ? (teams - posInRound + 1) : posInRound;
++    let back = isSnake && round % 2 === 0;
++    const turn = Number(draft.settings?.reversal_round) || 0; // third-round reversal
++    if (isSnake && turn > 0 && round >= turn) back = !back;
++    return back ? (teams - posInRound + 1) : posInRound;
+   }
+   // Does overall pick P belong to you? Resolve the slot -> original roster, then apply any
+   // trade that moved that pick to another roster. Falls back to raw slot if we can't map
+@@ -197,6 +205,7 @@ async function load(leagueId, myToken) {
+   let myRosterPlayers = [];
+   let posStats = {}; // pos -> { count, avg }
+   let totalPicks = 0;
++  let updatedAt = 0; // when Sleeper last answered
+   let myPicks = []; // [{ before, overall, round }] — all your upcoming picks, next first
+   let recommendations = []; // top-3 strategy picks
+ 
+@@ -215,7 +224,7 @@ async function load(leagueId, myToken) {
+   });
+   const posSel = el('select', { class: 'select', onchange: (e) => { local.pos = e.target.value; paintList(); } },
+     ...POSITIONS.map((p) => el('option', { value: p, selected: p === local.pos }, p)));
+-  const refreshBtn = btn({ class: 'btn btn-sm', onclick: () => refresh().catch(() => {}) }, '↻ Refresh');
++  const refreshBtn = btn({ class: 'btn btn-sm', onclick: () => refresh().catch(noConnection) }, '↻ Refresh');
+   const controls = div({ class: 'card fa-controls' },
+     div({ class: 'fa-controls-top' }, span({ class: 'muted small' }, 'Available players, ranked by your rankings'), refreshBtn),
+     div({ class: 'fa-controls-row' }, search, posSel),
+@@ -230,7 +239,9 @@ async function load(leagueId, myToken) {
+       if (!pk.player_id) continue;
+       const id = String(pk.player_id);
+       taken.add(id);
+-      const mine = (userId && pk.picked_by === userId) || (mySlot != null && pk.draft_slot === mySlot);
++      // The roster that made the pick owns the player; a draft slot does not (picks are traded).
++      const mine = pk.roster_id != null && myRosterId != null ? Number(pk.roster_id) === Number(myRosterId)
++        : (userId && pk.picked_by === userId) || (mySlot != null && pk.draft_slot === mySlot);
+       if (mine) myIds.add(id);
+     }
+     totalPicks = (picks || []).length;
+@@ -291,9 +302,11 @@ async function load(leagueId, myToken) {
+     recommendations = recommendDraftPicks({
+       available, myCounts, targets, leagueDemand,
+       recentPositions: recentPositions.slice(-RUN_WINDOW),
+-      picksUntilNext: myPicks[0]?.before ?? null,
++      // On the clock, what matters is the wait until the pick after this one.
++      picksUntilNext: myPicks[0]?.before === 0 ? (myPicks[1] ? myPicks[1].before - 1 : null) : myPicks[0]?.before ?? null,
+       teamsCount: teams || ctx.rosters.length,
+     });
++    if (draft.status === 'complete') recommendations = [];
+   }
+ 
+   function paintAll() {
+@@ -350,18 +363,30 @@ async function load(leagueId, myToken) {
+   }
+ 
+   async function refresh() {
++    try { draft = (await getDraft(draftId)) || draft; } catch { /* keep what we have */ }
++    readDraft();
++    await loadTradedPicks();
+     const picks = await getDraftPicks(draftId);
+     if (myToken !== viewToken) return; // navigated away mid-flight
++    updatedAt = Date.now();
+     recompute(picks);
+     paintAll();
+   }
+ 
++  // The board stays on screen, but it must not call itself live.
++  function noConnection() {
++    if (myToken !== viewToken) return;
++    mount(statusHost, div({ class: 'diag diag-warn' }, `⚠ No connection to Sleeper. This board was last updated ${relativeTime(updatedAt)}.`));
++  }
++
+   await refresh();
+ 
+-  if ((draft.status === 'drafting' || draft.status === 'paused') && myToken === viewToken) {
++  if (draft.status !== 'complete' && myToken === viewToken) {
++    let tick = 0;
+     pollTimer = setInterval(() => {
+-      if (myToken !== viewToken) { stopPolling(); return; }
+-      refresh().catch(() => {});
++      if (myToken !== viewToken || draft.status === 'complete') { stopPolling(); return; }
++      if (draft.status === 'pre_draft' && ++tick % 6) return; // waiting for the start: look less often
++      refresh().catch(noConnection);
+     }, POLL_MS);
+   }
+ 
+diff --git a/js/views/freeagents.js b/js/views/freeagents.js
+index 0cbece4..f44a080 100644
+--- a/js/views/freeagents.js
++++ b/js/views/freeagents.js
+@@ -1,9 +1,9 @@
+ // LEAGUES > Free Agents
+ import { div, span, el, btn, mount } from '../lib/dom.js';
+ import { navigate } from '../router.js';
+-import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
++import { loadLeagueContext, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
+ import { enrichPlayer } from '../lib/players.js';
+-import { getState, getActiveLeagueId } from '../store.js';
++import { getState, getActiveLeagueId, leagueTypeOf } from '../store.js';
+ import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, byeBadge, emptyBlock, sectionTitle } from './components.js';
+ 
+ const local = { leagueId: null, pos: 'ALL', q: '', onlyAlerts: false };
+@@ -32,19 +32,24 @@ async function load(leagueId) {
+   // Anyone ranked below that (or absent from your rankings) probably doesn't belong on
+   // your roster, so we leave them off the list.
+   const pool = [];
++  const noRookies = rookiesLocked(ctx.league, leagueTypeOf(leagueId) === 'dynasty');
++  const slots = ctx.league?.roster_positions || [];
+   for (const id of Object.keys(ctx.players)) {
+     if (rostered.has(id)) continue;
+     const p = ctx.players[id];
+     if (!p || p.active === false) continue;
+     const rankRow = ctx.rankingLookup.get(id);
+-    if (!rankRow || rankRow.rank == null || rankRow.rank > RANK_CAP) continue;
++    // Kickers and defenses are missing from most lists: show them unranked, at the end.
++    const special = !rankRow && p.team && ['K', 'DEF'].includes(p.position) && slots.includes(p.position);
++    if (!special && (!rankRow || rankRow.rank == null || rankRow.rank > RANK_CAP)) continue;
++    if (noRookies && p.years_exp === 0) continue;
+     pool.push(enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
+   }
+-  pool.sort((a, b) => a.rank - b.rank);
++  pool.sort((a, b) => (a.rank ?? 1e6) - (b.rank ?? 1e6));
+ 
+   // FAAB / waiver indicator.
+   const lset = ctx.league?.settings || {};
+-  const faabTotal = Number(lset.waiver_budget) || 0;
++  const faabTotal = Number(lset.waiver_type) === 2 ? Number(lset.waiver_budget) || 0 : 0; // Sleeper sends a budget for every league
+   const used = Number(ctx.myRoster?.settings?.waiver_budget_used) || 0;
+   const faabNode = faabTotal > 0
+     ? span({ class: 'pill' }, `FAAB: $${faabTotal - used} of $${faabTotal} left`)
+diff --git a/js/views/home.js b/js/views/home.js
+index 97841d1..1219ee4 100644
+--- a/js/views/home.js
++++ b/js/views/home.js
+@@ -1,16 +1,16 @@
+ // HOME / Dashboard
+ import { div, span, btn, mount, toast } from '../lib/dom.js';
+-import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount } from '../store.js';
++import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount, leagueTypeOf } from '../store.js';
+ import { navigate } from '../router.js';
+ import { seasonTypeLabel, daysSince, relativeTime } from '../lib/format.js';
+ import { STALE_DAYS, SNOOZE_LIMIT } from '../data/constants.js';
+-import { getRosters, getLeagueUsers } from '../api/sleeper.js';
+-import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds } from '../lib/league.js';
++import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, rostersFetchedAt, askSleeperAgain } from '../api/sleeper.js';
++import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
+ import { enrichPlayer } from '../lib/players.js';
+ import { describeWithValue } from '../lib/tradevalue.js';
+ import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+ import { recommendActions } from '../lib/actionplan.js';
+-import { carryOverSettings } from '../lib/rollover.js';
++import { inheritPatch } from '../lib/rollover.js';
+ import { sectionTitle, loadingBlock, emptyBlock, errorBlock } from './components.js';
+ 
+ // Same TE-premium approximation the Trade Finder uses, so both value TEs identically.
+@@ -32,7 +32,8 @@ let storeSubscribed = false;
+ // risk tolerance (affects which players are startable). Deliberately narrow — it must NOT
+ // include 'snoozes' or 'forSale', which fire on every tap inside the plan itself and are
+ // already handled by a direct repaint, not a rebuild.
+-const INVALIDATING_CHANNELS = ['profiles', 'assignments', 'leagueTypes', 'legacyRankings', 'riskMode'];
++const INVALIDATING_CHANNELS = ['profiles', 'assignments', 'leagueTypes', 'legacyRankings', 'riskMode',
++  'weekly', 'weeklyAssignments', 'weeklyDefaultId'];
+ 
+ function invalidatePlans() {
+   planInputs.clear();
+@@ -64,7 +65,7 @@ export function render(container) {
+     return;
+   }
+ 
+-  const dynasty = leagues.filter((l) => settings.leagueTypes[l.league_id] === 'dynasty').length;
++  const dynasty = leagues.filter((l) => leagueTypeOf(l.league_id) === 'dynasty').length;
+   const redraft = leagues.length - dynasty;
+   const commish = leagues.filter((l) => settings.commishFlags[l.league_id]).length;
+ 
+@@ -145,7 +146,7 @@ export function render(container) {
+ 
+ function leagueCard(league, settings) {
+   const id = league.league_id;
+-  const isDynasty = settings.leagueTypes[id] === 'dynasty';
++  const isDynasty = leagueTypeOf(id) === 'dynasty';
+   const planHost = div({ class: 'lc-plan' });
+   const caret = span({ class: 'lc-caret' }, expanded.has(id) ? '▾' : '▸');
+   planHosts.set(id, { host: planHost, league });
+@@ -191,22 +192,28 @@ function leagueCard(league, settings) {
+   return card;
+ }
+ 
++// A plan is calculated again when it is older than ten minutes or than the player list (injuries).
++const PLAN_MAX_AGE = 10 * 60 * 1000;
++const isCurrent = (input) => input.builtAt >= playersFetchedAt() && Date.now() - input.builtAt < PLAN_MAX_AGE;
++
+ // Open (and if needed, build) the action plan for a league. The assembled inputs are
+-// cached per league for the session so collapsing and reopening — or snoozing an
+-// action — recomputes the plan locally instead of hitting the network again.
+-async function openPlan(host, league) {
++// cached per league so collapsing and reopening — or snoozing an action — recomputes the
++// plan locally. An old plan stays on the screen until the new one is there.
++async function openPlan(host, league, { again = false } = {}) {
+   const id = league.league_id;
+-  const isDynasty = getState().settings.leagueTypes[id] === 'dynasty';
+-  if (planInputs.has(id)) { paintPlan(host, league); return; }
++  const old = planInputs.get(id);
++  if (old) paintPlan(host, league);
++  if (old && !again && isCurrent(old)) return;
+ 
+-  mount(host, loadingBlock('Building your action plan…'));
++  if (!old) mount(host, loadingBlock('Building your action plan…'));
+   try {
+-    const input = await buildPlanInput(league, isDynasty);
++    const input = await buildPlanInput(league, leagueTypeOf(id) === 'dynasty');
+     planInputs.set(id, input);
+     if (!expanded.has(id)) return; // user collapsed it while we were loading
+     paintPlan(host, league);
+   } catch (e) {
+-    mount(host, errorBlock(e?.message || 'Could not build an action plan.', () => openPlan(host, league)));
++    if (old) paintPlan(host, league); // the old plan stays, its button works again
++    else mount(host, errorBlock(e?.message || 'Could not build an action plan.', () => openPlan(host, league)));
+   }
+ }
+ 
+@@ -221,8 +228,11 @@ async function buildPlanInput(league, isDynasty) {
+   const myRosterId = ctx.myRoster?.roster_id ?? null;
+   // Weekly projections are overlaid on your own players only, so the action plan's
+   // start/sit advice matches what the Lineup tab shows instead of contradicting it.
++  // Sleeper won't start anyone from a taxi or IR slot.
++  const parked = new Set([...(ctx.myRoster?.taxi || []), ...(ctx.myRoster?.reserve || [])]);
+   const myPlayers = (ctx.myRoster?.players || [])
+-    .map((pid) => describeWithValue(pid, ctx, consensus, teFactor, ctx.weekly?.byPlayerId || null));
++    .map((pid) => describeWithValue(pid, ctx, consensus, teFactor, ctx.weekly?.byPlayerId || null))
++    .map((p) => (parked.has(p.playerId) ? { ...p, startable: false } : p));
+ 
+   const opponentPlayers = [];
+   for (const r of ctx.rosters) {
+@@ -241,10 +251,12 @@ async function buildPlanInput(league, isDynasty) {
+   // and the plan simply leans on the generators that don't need rankings.
+   const rostered = rosteredPlayerIds(ctx.rosters);
+   const freeAgents = [];
++  const noRookies = rookiesLocked(ctx.league, isDynasty);
+   for (const pid of Object.keys(ctx.players)) {
+     if (rostered.has(pid)) continue;
+     const raw = ctx.players[pid];
+     if (!raw || raw.active === false) continue;
++    if (noRookies && raw.years_exp === 0) continue;
+     const row = ctx.rankingLookup.get(pid);
+     if (!row || row.rank == null || row.rank > FA_RANK_CAP) continue;
+     freeAgents.push(enrichPlayer(pid, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
+@@ -255,7 +267,7 @@ async function buildPlanInput(league, isDynasty) {
+     league: ctx.league,
+     isDynasty,
+     standings: computeStandings(ctx.rosters, ctx.usersById),
+-    myOwnerId: getState().settings.userId,
++    myOwnerId: ctx.myRoster?.owner_id ?? getState().settings.userId,
+     myRoster: ctx.myRoster,
+     rosters: ctx.rosters,
+     usersById: ctx.usersById,
+@@ -269,14 +281,19 @@ async function buildPlanInput(league, isDynasty) {
+     weekly: ctx.weekly || null,
+     diagnostic: ctx.diagnostic,
+     builtAt: Date.now(),
++    rostersAt: rostersFetchedAt(id) || Date.now(), // without a connection: older than builtAt
+   };
+ }
+ 
+ // Force a rebuild of one league's plan, bypassing the cache — powers the manual
+ // Refresh control (live scores/injuries/rosters otherwise only update on reload).
+-function forceRefresh(host, league) {
+-  planInputs.delete(league.league_id);
+-  openPlan(host, league);
++// Rosters every time; the player list (5 MB, injuries) when it is older than 10 minutes.
++async function forceRefresh(host, league) {
++  const asked = Date.now();
++  askSleeperAgain();
++  if (asked - playersFetchedAt() > 10 * 60 * 1000) await getPlayers({ force: true }).catch(() => {});
++  await openPlan(host, league, { again: true });
++  if ((planInputs.get(league.league_id)?.rostersAt || 0) < asked) toast('Sleeper cannot be reached. This is still the old plan.', 'error');
+ }
+ 
+ function paintPlan(host, league) {
+@@ -363,14 +380,18 @@ function planFooter(input, league, host, repaint) {
+   const sources = [
+     input.hasRankings ? `your “${input.rankingName}” rankings` : null,
+     input.consensus ? 'public market values (FantasyCalc)' : null,
+-    'live NFL data (injuries, depth chart, age, byes)',
++    `NFL data loaded ${relativeTime(playersFetchedAt())} (injuries, depth chart, age, byes)`,
+   ].filter(Boolean);
+ 
+   const hidden = snoozedCount(leagueId);
+   return div({ class: 'plan-footer' },
+     div({ class: 'plan-freshness muted small' },
+-      span({}, `Updated ${relativeTime(input.builtAt)}. Rebuilds automatically when your rankings change.`),
+-      btn({ class: 'btn btn-sm plan-refresh', onclick: () => forceRefresh(host, league) }, '↻ Refresh'),
++      span({}, `Rosters from ${relativeTime(input.rostersAt)}. Rebuilds automatically when your rankings change.`),
++      btn({ class: 'btn btn-sm plan-refresh', onclick: (e) => {
++        e.target.disabled = true;
++        e.target.textContent = 'Asking Sleeper…';
++        forceRefresh(host, league);
++      } }, '↻ Refresh'),
+     ),
+     div({ class: 'muted small' }, `Based on ${sources.join(', ')}.`),
+     !input.hasRankings
+@@ -399,7 +420,12 @@ async function loadCard(body, league, userId) {
+     const myIdx = standings.findIndex((s) => s.ownerId === userId);
+     const me = myIdx >= 0 ? standings[myIdx] : null;
+     const playoffSpots = league.settings?.playoff_teams || 6;
+-    const inPlayoffs = myIdx >= 0 && myIdx < playoffSpots;
++    // Division winners are seeded first (unless switched off for this league), so rank alone does not decide this.
++    const divisionOf = (s) => rosters.find((r) => r.roster_id === s.rosterId)?.settings?.division;
++    const useDivisions = league.settings?.divisions >= 2 && getState().settings.divisionModes?.[league.league_id] !== 'none';
++    const winners = new Set(useDivisions ? standings.filter((s, i) => standings.findIndex((o) => divisionOf(o) === divisionOf(s)) === i) : []);
++    const seeds = [...standings.filter((s) => winners.has(s)), ...standings.filter((s) => !winners.has(s))];
++    const inPlayoffs = !!me && seeds.indexOf(me) < playoffSpots;
+ 
+     mount(body,
+       me
+@@ -434,6 +460,8 @@ function rolloverCard(ro, currentCount) {
+   const fresh = ro.leagues.length - carried;
+   const detail = [
+     carried ? `${carried} of your ${currentCount} leagues renewed — their settings (dynasty/redraft, rankings, alerts, playoff options) come along.` : null,
++    carried && carried < currentCount ? `The other ${currentCount - carried} stay under the old season until they are renewed, and then get theirs too.` : null,
++    Object.keys(getState().settings.thresholds || {}).length ? 'Push alerts: export the alert file again after the switch.' : null,
+     fresh > 0 ? `${fresh} new league${fresh === 1 ? '' : 's'} to set up.` : null,
+   ].filter(Boolean).join(' ');
+   return div({ class: 'card cta rollover-card' },
+@@ -443,7 +471,7 @@ function rolloverCard(ro, currentCount) {
+       const { settings } = getState();
+       planInputs.clear();
+       expanded.clear();
+-      setSettings(carryOverSettings(settings, ro.idMap, ro.season));
++      setSettings({ ...inheritPatch(settings, ro.leagues), season: ro.season });
+       setSession({ leagues: ro.leagues, rollover: null });
+       toast(`Switched to ${ro.season}. You can go back under Setup → Season.`);
+       navigate('home');
+diff --git a/js/views/lineupview.js b/js/views/lineupview.js
+index 6461b3f..c47b973 100644
+--- a/js/views/lineupview.js
++++ b/js/views/lineupview.js
+@@ -6,8 +6,8 @@
+ import { div, span, el, mount, toast } from '../lib/dom.js';
+ import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
+ import { enrichRoster, enrichPlayer, weeklyRosterCoverage, clearLookupCache } from '../lib/players.js';
+-import { optimizeLineup, weeklyRankOf, pairLineupChanges, findPickupUpgrades, dropCandidate } from '../lib/lineup.js';
+-import { getState, getActiveLeagueId, getWeeklySets, addWeeklyFile } from '../store.js';
++import { optimizeLineup, weeklyOrder, lineupWeek, pairLineupChanges, findPickupUpgrades, dropCandidate } from '../lib/lineup.js';
++import { getState, getActiveLeagueId, getWeeklySets, addWeeklyFile, leagueTypeOf } from '../store.js';
+ import { inferDefense } from '../lib/csv.js';
+ import { RISK_MODES } from '../data/constants.js';
+ import { daysSince } from '../lib/format.js';
+@@ -48,9 +48,11 @@ async function load(leagueId) {
+     if (reserve.has(p.playerId)) return { ...p, startable: false, questionable: false, reason: 'IR slot' };
+     return p;
+   });
++  const starting = new Set(ctx.myRoster.starters || []);
++  players.sort((a, b) => starting.has(b.playerId) - starting.has(a.playerId)); // on a tie the current starter stays
+   const rosterPositions = ctx.league?.roster_positions || [];
+   const { starters, bench, unfilled } = optimizeLineup(players, rosterPositions,
+-    weekly ? { rankOf: weeklyRankOf } : {});
++    weekly ? { rankOf: weeklyOrder(weekly, players, ctx.myRoster.starters) } : {});
+   const riskMode = getState().settings.riskMode;
+ 
+   const out = div({});
+@@ -65,6 +67,13 @@ async function load(leagueId) {
+   } else {
+     out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+   }
++  // Starters the rankings say nothing about sort last and would be benched: name them.
++  const blind = players.filter((p) => (weekly || ctx.ranking) && starting.has(p.playerId) && p.startable && (weekly ? !p.weekly : p.rank == null)
++    && p.positions.some((pos) => ['QB', 'RB', 'WR', 'TE'].includes(pos)));
++  if (blind.length) {
++    out.appendChild(div({ class: 'diag diag-warn' }, `⚠ ${weekly ? 'No projection this week' : 'Not in your rankings'}: ${blind.map((p) => p.name).join(', ')}. `
++      + `${weekly ? 'On bye, or missing from your files' : 'Missing, or spelled differently in your file'}: check before you follow the changes below.`));
++  }
+ 
+   out.appendChild(div({ class: 'note muted small' },
+     `Risk tolerance: ${RISK_MODES[riskMode].label} — ${RISK_MODES[riskMode].desc}. Change it in Setup.`));
+@@ -74,7 +83,7 @@ async function load(leagueId) {
+       `⚠ ${unfilled.length} slot(s) could not be filled with a healthy, available player: ${unfilled.join(', ')}.`));
+   }
+ 
+-  const changes = lineupChanges(starters, players, ctx.myRoster.starters, !!weekly);
++  const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly) : null;
+   if (changes) out.appendChild(changes);
+ 
+   if (weekly || ctx.ranking) {
+@@ -119,19 +128,20 @@ function sourceBanner(weekly, ctx) {
+   const name = ctx.ranking?.name;
+   return div({ class: 'note muted small' },
+     name
+-      ? `Using season rankings: ${name}. Upload weekly rankings in Setup to order this lineup by weekly projections instead.`
++      ? `Using season rankings: ${name}. Upload weekly rankings in Setup to order this lineup by weekly projections instead. Byes are unknown without them.`
+       : 'No rankings loaded for this league. Assign a profile or upload weekly rankings in Setup.');
+ }
+ 
+ // Weekly rankings go stale in days, not weeks — warn loudly on a week mismatch.
+ function weekStaleness(weekly, nflState) {
+-  const current = nflState?.display_week;
++  const current = lineupWeek(nflState);
+   if (weekly.mixedWeeks) {
+     return div({ class: 'diag diag-warn' },
+       `⚠ This set mixes files from weeks ${weekly.mixedWeeks.join(' and ')}. `
+       + 'Replace the stale file in Setup so every position is projected for the same week.');
+   }
+-  if (current == null || weekly.week == null || Number(weekly.week) === Number(current)) return null;
++  if (weekly.week == null) return div({ class: 'diag diag-warn' }, '⚠ This file does not say which week it is for. Check it before trusting these suggestions.');
++  if (current == null || Number(weekly.week) === Number(current)) return null;
+   return div({ class: 'diag diag-warn' },
+     `⚠ These rankings are for week ${weekly.week}, but it's week ${current}. `
+     + 'Upload this week’s files in Setup before trusting these suggestions.');
+@@ -214,11 +224,11 @@ function lineupChanges(starters, players, currentStarters, isWeekly) {
+   }
+ 
+   const key = (p) => (isWeekly ? (p.weekly?.rank ?? Infinity) : (p.rank ?? Infinity));
+-  bringIn.sort((a, b) => key(a) - key(b));
+-  sitDown.sort((a, b) => key(b) - key(a));
++  bringIn.sort((a, b) => key(a) - key(b) || 0);
++  sitDown.sort((a, b) => key(b) - key(a) || 0);
+ 
+   const rows = [];
+-  for (const { inP, outP } of pairLineupChanges(bringIn, sitDown)) {
++  for (const { inP, outP } of pairLineupChanges(bringIn, sitDown, { starters, current: currentStarters })) {
+     rows.push(div({ class: 'swap-row' },
+       div({ class: 'swap-in' }, span({ class: 'swap-tag start' }, 'START'), span({ class: 'pr-name' }, inP.name),
+         isWeekly ? projBadge(inP.weekly) : rankBadge(inP.rank)),
+@@ -262,13 +272,13 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds) {
+       }
+     : undefined;
+   const upgrades = findPickupUpgrades(roster, freeAgents, rosterPositions,
+-    { ...(isWeekly ? { rankOf: weeklyRankOf, gainOf } : {}), limit: PICKUP_LIMIT });
++    { ...(isWeekly ? { rankOf: weeklyOrder(weekly, [...roster, ...freeAgents], ctx.myRoster.starters), gainOf } : {}), limit: PICKUP_LIMIT });
+ 
+   const activeCount = roster.filter((p) => !keepIds.has(p.playerId)).length;
+   const openSpots = Math.max(0, rosterPositions.length - activeCount);
+ 
+   const lset = ctx.league?.settings || {};
+-  const faabTotal = Number(lset.waiver_budget) || 0;
++  const faabTotal = Number(lset.waiver_type) === 2 ? Number(lset.waiver_budget) || 0 : 0;
+   const faabLeft = faabTotal - (Number(ctx.myRoster?.settings?.waiver_budget_used) || 0);
+   const sub = [
+     isWeekly ? 'by this week’s projections' : 'by your season rankings',
+@@ -277,7 +287,7 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds) {
+   ].filter(Boolean).join(' · ');
+ 
+   const card = div({ class: 'card' }, sectionTitle('Pickup upgrades', sub));
+-  const leagueType = getState().settings.leagueTypes?.[ctx.league?.league_id];
++  const leagueType = leagueTypeOf(ctx.league?.league_id);
+   if (!isWeekly && leagueType === 'dynasty') {
+     card.appendChild(div({ class: 'muted small pickup-note' },
+       'Heads up: these use your dynasty rankings (long-term value), not this week’s outlook. Upload weekly rankings in Setup for start/sit-accurate pickups.'));
+diff --git a/js/views/overview.js b/js/views/overview.js
+index 3c2e879..513d7b2 100644
+--- a/js/views/overview.js
++++ b/js/views/overview.js
+@@ -54,8 +54,16 @@ function activityRow(it, players) {
+   const drops = it.drops ? Object.keys(it.drops).map((id) => playerName(players, id)) : [];
+   const typeLabel = ({ trade: 'Trade', waiver: 'Waiver', free_agent: 'Free agent' })[it.type] || it.type;
+   const parts = [];
+-  if (adds.length) parts.push('+ ' + adds.join(', '));
+-  if (drops.length) parts.push('− ' + drops.join(', '));
++  if (it.type === 'trade') { // one side at a time, picks included
++    for (const rid of it.rosterIds) {
++      const gets = Object.entries(it.adds || {}).filter(([, to]) => to === rid).map(([id]) => playerName(players, id))
++        .concat((it.picks || []).filter((p) => p.owner_id === rid).map((p) => `${p.season} round ${p.round} pick`));
++      if (gets.length) parts.push(`Team ${rid} gets ${gets.join(', ')}`);
++    }
++  } else {
++    if (adds.length) parts.push('+ ' + adds.join(', '));
++    if (drops.length) parts.push('− ' + drops.join(', '));
++  }
+   return div({ class: 'activity-row' },
+     div({ class: 'ar-top' },
+       span({ class: 'pill pill-sm' }, typeLabel),
+diff --git a/js/views/rosterrank.js b/js/views/rosterrank.js
+index 97200e0..9fc473c 100644
+--- a/js/views/rosterrank.js
++++ b/js/views/rosterrank.js
+@@ -4,10 +4,11 @@
+ // dynasty league), with the top free agents alongside so the cut list writes itself:
+ // who's on the bubble, and which available players outrank the people you'd drop.
+ import { div, span, el, btn, mount } from '../lib/dom.js';
+-import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
++import { optimizeLineup, weeklyOrder } from '../lib/lineup.js';
++import { loadLeagueContext, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
+ import { enrichPlayer, enrichRoster } from '../lib/players.js';
+ import { buildCutBoard, sideBySide, primaryPos, rankKey } from '../lib/rosterrank.js';
+-import { getState, getActiveLeagueId } from '../store.js';
++import { getState, getActiveLeagueId, leagueTypeOf } from '../store.js';
+ import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, emptyBlock, sectionTitle } from './components.js';
+ 
+ const local = { mode: 'roster', pos: 'ALL' };
+@@ -41,14 +42,24 @@ async function load(leagueId) {
+   // Free agents = anyone your rankings know about who isn't on a roster in this league.
+   const rostered = rosteredPlayerIds(ctx.rosters);
+   const freeAgents = [];
++  const noRookies = rookiesLocked(ctx.league, leagueTypeOf(leagueId) === 'dynasty');
+   for (const id of ctx.rankingLookup.keys()) {
+     if (rostered.has(id)) continue;
+     const raw = ctx.players[id];
+     if (!raw || raw.active === false) continue;
++    if (noRookies && raw.years_exp === 0) continue;
+     freeAgents.push(enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
+   }
+ 
+-  const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds });
++  // Nobody who starts for you this week is a cut.
++  const startIds = new Set();
++  if (ctx.weekly && ctx.nflState?.season_type === 'regular') {
++    const week = enrichRoster(ctx.myRoster.players, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode, ctx.weekly.byPlayerId)
++      .map((p) => (keepIds.has(p.playerId) ? { ...p, startable: false } : p));
++    for (const s of optimizeLineup(week, ctx.league?.roster_positions || [], { rankOf: weeklyOrder(ctx.weekly, week, ctx.myRoster.starters) }).starters) if (s.player) startIds.add(s.player.playerId);
++  }
++
++  const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds, startIds });
+ 
+   out.appendChild(sideBySideCard(board));
+   out.appendChild(movesCard(board));
+@@ -62,7 +73,7 @@ async function load(leagueId) {
+ 
+ function sourceNote(ctx, leagueId) {
+   const r = ctx.ranking;
+-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
++  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
+   const mismatch = isDynasty && r.type && r.type !== 'dynasty';
+   return div({ class: mismatch ? 'diag diag-warn' : 'note muted small' },
+     `Ranked by ${r.name}${r.type && !r.name.toLowerCase().includes(r.type) ? ` (${r.type})` : ''}.`,
+diff --git a/js/views/setup.js b/js/views/setup.js
+index 31f9150..6052b5b 100644
+--- a/js/views/setup.js
++++ b/js/views/setup.js
+@@ -4,8 +4,9 @@ import {
+   getState, setSettings, setSession, updateMap, getProfiles, addProfile, updateProfile, deleteProfile,
+   clearAllData, exportBackup, importBackup,
+   getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, deleteWeeklySet,
+-  setWeeklyDefault, WEEKLY_NONE,
++  setWeeklyDefault, WEEKLY_NONE, leagueTypeOf,
+ } from '../store.js';
++import { inheritPatch } from '../lib/rollover.js';
+ import { getUser, getLeagues, getPlayers } from '../api/sleeper.js';
+ import { parseRankingsCsv, parseWeeklyRankingsCsv } from '../lib/csv.js';
+ import { mergeWeeklySet, weeklySetUpdatedAt } from '../lib/weekly.js';
+@@ -61,6 +62,7 @@ function connectSection(settings, session, rerender) {
+       const user = await getUser(username);
+       const leagues = await getLeagues(user.user_id, season);
+       setSettings({ username: username.trim(), userId: user.user_id, season });
++      setSettings(inheritPatch(getState().settings, leagues));
+       setSession({ leagues: leagues || [] });
+       clearLookupCache();
+       getPlayers().catch(() => {}); // warm 3MB cache
+@@ -93,7 +95,7 @@ function leagueConfigSection(settings, session, rerender) {
+ 
+   for (const l of session.leagues) {
+     const lid = l.league_id;
+-    const type = settings.leagueTypes[lid] || (/(dynasty|keeper)/i.test(l.name) ? 'dynasty' : 'redraft');
++    const type = leagueTypeOf(lid);
+ 
+     // Type segmented control
+     const typeCtl = div({ class: 'segmented' },
+@@ -438,7 +440,7 @@ function riskSection(settings, rerender) {
+       div({}, div({ class: 'seg-title' }, info.label), div({ class: 'seg-desc muted small' }, info.desc))));
+   }
+   card.appendChild(seg);
+-  card.appendChild(div({ class: 'muted small' }, 'Out / IR / PUP / Doubtful and bye-week players are never started, regardless of this setting.'));
++  card.appendChild(div({ class: 'muted small' }, 'Out / IR / PUP / Doubtful players are never started, regardless of this setting. Sleeper does not say who is on bye: load a weekly file for that.'));
+   return card;
+ }
+ 
+diff --git a/js/views/targets.js b/js/views/targets.js
+index 1adbb56..a55e001 100644
+--- a/js/views/targets.js
++++ b/js/views/targets.js
+@@ -14,7 +14,7 @@ import { div, span, el, btn, mount } from '../lib/dom.js';
+ import { navigate } from '../router.js';
+ import { loadLeagueContext, ownerDisplayName, rosteredPlayerIds } from '../lib/league.js';
+ import { playerName, playerPositions } from '../lib/players.js';
+-import { getState, getActiveLeagueId, getTargets, addTarget, removeTarget, isForSale } from '../store.js';
++import { getState, getActiveLeagueId, getTargets, addTarget, removeTarget, isForSale, leagueTypeOf } from '../store.js';
+ import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+ import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
+ import { asyncRegion, matchDiagnostic, rankBadge, emptyBlock, sectionTitle } from './components.js';
+@@ -47,7 +47,7 @@ function fmtVal(v) {
+ 
+ async function load(leagueId) {
+   const ctx = await loadLeagueContext(leagueId);
+-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
++  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
+   const consensus = await getConsensusValues(leagueToConsensusParams(ctx.league, isDynasty));
+   const teFactor = 1 + getTePremium(ctx.league) * TE_BUMP_PER_POINT;
+ 
+@@ -62,7 +62,7 @@ async function load(leagueId) {
+     const mine = r.roster_id === myRosterId;
+     const owner = mine ? 'You' : ownerDisplayName(ctx.usersById, r.owner_id);
+     for (const id of r.players || []) {
+-      ownerOf.set(id, { owner, mine });
++      ownerOf.set(id, { owner, mine, rosterId: r.roster_id });
+       const d = describeWithValue(id, ctx, consensus, teFactor);
+       (mine ? myPlayers : oppPlayers).push(d);
+     }
+@@ -192,7 +192,7 @@ async function load(leagueId) {
+       const ref = ownerOf.get(id);
+       if (!ref) available.push(d);
+       else if (ref.mine) owned.push(d);
+-      else { d.owner = ref.owner; tradeFor.push(d); }
++      else { d.owner = ref.owner; d.rosterId = ref.rosterId; tradeFor.push(d); }
+     }
+     available.sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
+     tradeFor.sort((a, b) => (b.lifetimeValue ?? -1) - (a.lifetimeValue ?? -1));
+@@ -212,8 +212,8 @@ async function load(leagueId) {
+     // several of your targets we can propose a single bundle deal.
+     const byOwner = new Map();
+     for (const t of tradeFor) {
+-      if (!byOwner.has(t.owner)) byOwner.set(t.owner, []);
+-      byOwner.get(t.owner).push(t);
++      if (!byOwner.has(t.rosterId)) byOwner.set(t.rosterId, []);
++      byOwner.get(t.rosterId).push(t);
+     }
+     const ownerBlocks = [...byOwner.entries()]
+       .sort((a, b) => (b[1].length - a[1].length) || (sumLV(b[1]) - sumLV(a[1]))); // bundles first
+@@ -221,7 +221,7 @@ async function load(leagueId) {
+     node.appendChild(div({ class: 'card' },
+       sectionTitle('Trade for', tradeFor.length ? `${tradeFor.length}` : null),
+       tradeFor.length
+-        ? div({}, ...ownerBlocks.map(([owner, ts]) => ownerDealBlock(owner, ts, myValued, arbThreshold)))
++        ? div({}, ...ownerBlocks.map(([, ts]) => ownerDealBlock(ts[0].owner, ts, myValued, arbThreshold)))
+         : emptyBlock('None of your targets are on an opponent’s roster here.'),
+     ));
+ 
+diff --git a/js/views/tradefinder.js b/js/views/tradefinder.js
+index 6b4e426..00a1167 100644
+--- a/js/views/tradefinder.js
++++ b/js/views/tradefinder.js
+@@ -11,7 +11,7 @@
+ 
+ import { div, span, el, btn, mount } from '../lib/dom.js';
+ import { loadLeagueContext, ownerDisplayName } from '../lib/league.js';
+-import { getState, getActiveLeagueId, isForSale, toggleForSale } from '../store.js';
++import { getState, getActiveLeagueId, isForSale, toggleForSale, leagueTypeOf } from '../store.js';
+ import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+ import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
+ import { asyncRegion, matchDiagnostic, rankBadge, emptyBlock, sectionTitle } from './components.js';
+@@ -69,7 +69,7 @@ function sellToggle(p) {
+ 
+ async function load(leagueId) {
+   const ctx = await loadLeagueContext(leagueId);
+-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
++  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
+   const params = leagueToConsensusParams(ctx.league, isDynasty);
+   const consensus = await getConsensusValues(params); // null on failure — optional
+   const tePremium = getTePremium(ctx.league);
+diff --git a/js/views/waivers.js b/js/views/waivers.js
+index f00f126..088b648 100644
+--- a/js/views/waivers.js
++++ b/js/views/waivers.js
+@@ -1,5 +1,6 @@
+ // LEAGUES > Waiver Alerts (config) — reached via a button on the Free Agents page.
+ import { div, span, btn, mount } from '../lib/dom.js';
++import { getPlayers } from '../api/sleeper.js';
+ import { getState, updateMap } from '../store.js';
+ import { copyToClipboard, toast } from '../lib/dom.js';
+ import { navigate } from '../router.js';
+@@ -40,7 +41,7 @@ export function render(container) {
+     div({ class: 'muted small' }, 'Download the JSON config and the Node companion script, then run it on your machine to get push alerts for highly-ranked free agents — and for any player on your Targets list when they hit free agency. Re-export whenever you change thresholds or your Targets list.'),
+     div({ class: 'btn-row' },
+       btn({ class: 'btn btn-primary', onclick: exportConfig }, 'Download config JSON'),
+-      btn({ class: 'btn', onclick: () => copyToClipboard(JSON.stringify(buildAlertConfig(), null, 2)) }, 'Copy JSON'),
++      btn({ class: 'btn', onclick: () => { const cfg = readyConfig(); if (cfg) copyToClipboard(JSON.stringify(cfg, null, 2)); } }, 'Copy JSON'),
+       btn({ class: 'btn', onclick: downloadScript }, 'Download script'),
+     ),
+   ));
+@@ -57,8 +58,18 @@ function download(name, text, type = 'application/json') {
+   setTimeout(() => URL.revokeObjectURL(url), 1000);
+ }
+ 
+-function exportConfig() {
++// The config needs the player database; right after launch it may still be loading.
++function readyConfig() {
+   const cfg = buildAlertConfig();
++  if (cfg.playersLoaded) return cfg;
++  toast('The player list is still loading. Try again in a moment.', 'error');
++  getPlayers().catch(() => {});
++  return null;
++}
++
++function exportConfig() {
++  const cfg = readyConfig();
++  if (!cfg) return;
+   if (!cfg.leagues.length) { toast('Set at least one threshold first.', 'error'); return; }
+   download('ffcc-alert-config.json', JSON.stringify(cfg, null, 2));
+   toast('Config downloaded', 'success');
+diff --git a/test/actionplan.test.mjs b/test/actionplan.test.mjs
+index 2671177..57e1b6e 100644
+--- a/test/actionplan.test.mjs
++++ b/test/actionplan.test.mjs
+@@ -67,8 +67,8 @@ test('mid-table is on the bubble', () => {
+   assert.deepEqual([p.wNow, p.wFuture], [0.55, 0.45]);
+ });
+ 
+-test('rebuilding needs all three: late in the year, outside the playoff seeds, and 2+ games back', () => {
+-  const rebuild = (o) => leaguePosture({ isDynasty: true, standings: table(7), myOwnerId: 'me', playoffSpots: 6, inSeason: true, week: 9, ...o });
++test('rebuilding needs all three: late in the year, outside the playoff seeds, and too far behind the last seed for the games left', () => {
++  const rebuild = (o) => leaguePosture({ isDynasty: true, standings: table(7, { myWins: 0 }), myOwnerId: 'me', playoffSpots: 6, inSeason: true, week: 9, ...o });
+   const p = rebuild({});
+   assert.equal(p.key, 'rebuilding');
+   assert.ok(p.wFuture > p.wNow);
+@@ -400,7 +400,7 @@ test('redraft scores ignore the future entirely', () => {
+ 
+ test('the same roster scores a sell differently for a contender and a rebuilder', () => {
+   const run = (seed) => recommendActions({
+-    isDynasty: true, league: league([], 6), standings: table(seed), myOwnerId: 'me', myRoster: { starters: [] }, myPlayers: arbPool(),
++    isDynasty: true, league: league([], 6), standings: table(seed, seed === 7 ? { myWins: 0 } : {}), myOwnerId: 'me', myRoster: { starters: [] }, myPlayers: arbPool(),
+     nflState: { season_type: 'regular', display_week: 10 },
+   });
+   const contender = run(1);
+@@ -412,7 +412,7 @@ test('the same roster scores a sell differently for a contender and a rebuilder'
+ 
+ test('guardrails: rebuilding warns on win-now moves, contending warns on selling producers', () => {
+   const rebuild = recommendActions({
+-    isDynasty: true, league: league(['QB', 'RB', 'K', 'BN']), standings: table(7), myOwnerId: 'me',
++    isDynasty: true, league: league(['QB', 'RB', 'K', 'BN']), standings: table(7, { myWins: 0 }), myOwnerId: 'me',
+     myRoster: { starters: ['qb1', 'rb1'] }, myPlayers: [P('qb1', 'QB', 10), P('rb1', 'RB', 5)],
+     nflState: { season_type: 'regular', display_week: 10 },
+   });
+diff --git a/test/lineup-pickups.test.mjs b/test/lineup-pickups.test.mjs
+index b8d4634..ae54cbe 100644
+--- a/test/lineup-pickups.test.mjs
++++ b/test/lineup-pickups.test.mjs
+@@ -65,5 +65,5 @@ test('drop candidate is the lowest season-ranked bench player, never IR/taxi', (
+   assert.equal(dropCandidate(best.lineup).playerId, 'rb3');
+   assert.equal(dropCandidate(best.lineup, new Set(['rb3'])).playerId, 'te1');
+   const unranked = { ...best.lineup, bench: [...best.lineup.bench, P('mystery', 'WR', null)] };
+-  assert.equal(dropCandidate(unranked).playerId, 'mystery', 'unranked counts as worst');
++  assert.equal(dropCandidate(unranked).playerId, 'rb3', 'no rank means missing from the file, not worst');
+ });
+diff --git a/test/playoffsim.test.mjs b/test/playoffsim.test.mjs
+index 69009b9..79327f1 100644
+--- a/test/playoffsim.test.mjs
++++ b/test/playoffsim.test.mjs
+@@ -71,8 +71,8 @@ test('buildScoreModel: shrinks to the league mean, pools the SD, ignores non-pos
+   const model = { teams: [{ rosterId: 1 }, { rosterId: 2 }, { rosterId: 3 }], history: { 1: [150, 150, 150], 2: [90, 90, 90], 3: [] } };
+   const { params, leagueMean, sd } = buildScoreModel(model);
+   assert.equal(leagueMean, 120);
+-  assert.equal(params[1].mean, 135);
+-  assert.equal(params[2].mean, 105);
++  assert.equal(params[1].mean, 130); // 3 weeks of data, 6 weeks of prior
++  assert.equal(params[2].mean, 110);
+   assert.equal(params[3].mean, 120, 'no history -> league mean');
+   assert.equal(sd, 10, 'identical scores: pooled sd floors at MIN_SD');
+ });
+diff --git a/test/rosterrank.test.mjs b/test/rosterrank.test.mjs
+index f1c4902..c0ceb46 100644
+--- a/test/rosterrank.test.mjs
++++ b/test/rosterrank.test.mjs
+@@ -38,15 +38,15 @@ test('a free agent at the same position can replace your only player there', ()
+   assert.equal(swaps[0].drop.playerId, 'te1');
+ });
+ 
+-test('taxi / IR players and unranked K/DEF are never cut; unranked others go first', () => {
++test('taxi / IR players and unranked players are never cut', () => {
+   const r = [...roster.slice(0, 8), P('taxi1', 'WR', 300), { ...P('k1', 'K', null) }, P('ghost', 'RB', null)];
+   const keepIds = new Set(['taxi1']);
+   const slots = [...SLOTS.slice(0, -1), 'K']; // 10 active spots, all full
+   const { ranked, swaps } = buildCutBoard({ roster: r, freeAgents: [P('fa1', 'WR', 100), P('fa2', 'WR', 110)], rosterPositions: slots, keepIds });
+   assert.equal(ranked.find((p) => p.playerId === 'taxi1').protected, 'Not in an active roster spot');
+   assert.ok(ranked.find((p) => p.playerId === 'k1').protected);
+-  assert.deepEqual(swaps.map((s) => s.drop.playerId), ['ghost', 'rb3']);
+-  assert.equal(swaps[0].gain, null, 'no rank gap for an unranked drop');
++  assert.ok(ranked.find((p) => p.playerId === 'ghost').protected);
++  assert.deepEqual(swaps.map((s) => s.drop.playerId), ['rb3', 'wr3']);
+ });
+ 
+ test('open roster spots are filled first with no drop', () => {
+@@ -61,8 +61,8 @@ test('bubble lists the weakest cuttable players not already on the cut list', ()
+   assert.deepEqual([...bubbleIds], ['te1', 'wr3', 'wr4']);
+ });
+ 
+-test('requiredByPosition ignores flex and bench slots', () => {
+-  assert.deepEqual(requiredByPosition(SLOTS), { QB: 1, RB: 2, WR: 2, TE: 1 });
++test('requiredByPosition counts Superflex as a quarterback and ignores flex and bench slots', () => {
++  assert.deepEqual(requiredByPosition(SLOTS), { QB: 2, RB: 2, WR: 2, TE: 1 });
+ });
+ 
+ test('side by side: your weakest cuttable players worst-first vs the best free agents', () => {

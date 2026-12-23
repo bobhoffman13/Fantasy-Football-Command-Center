@@ -1,0 +1,394 @@
+{
+ "_meta": {
+  "label": "wins REAL or SYNTHETIC as marked per row; MINUTES ASSUMED",
+  "slope": {
+   "what": "wins per 14 games for one point a week, measured",
+   "one": 0.1855,
+   "sf": 0.1612
+  },
+  "note": "rows overlap, do not add them up"
+ },
+ "rows": [
+  {
+   "job": "Only fill holes: a free player when a slot would stay empty",
+   "perDynastyLeague": {
+    "mean": 0.0086,
+    "lo": -0.0042,
+    "hi": 0.0204,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "perRedraftLeague": {
+    "mean": 0.218,
+    "lo": 0.1365,
+    "hi": 0.2995,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 0.2172,
+    "weekLo": 0.1651,
+    "weekHi": 0.2685,
+    "n": 3600,
+    "weeks": 100
+   },
+   "perRedraftLeagueIfNobodyGoodIsEverLeft": {
+    "mean": 0.0973,
+    "lo": 0.0539,
+    "hi": 0.1407,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 0.096,
+    "weekLo": 0.0536,
+    "weekHi": 0.1395,
+    "n": 2400,
+    "weeks": 100
+   },
+   "winsPerSeason": {
+    "mean": 0.4618,
+    "lo": 0.2604,
+    "hi": 0.6602
+   },
+   "over": "five leagues",
+   "minutesPerSeasonASSUMED": 14,
+   "winsPerHour": 1.9791,
+   "label": "as in line one",
+   "note": "against a roster that is never touched"
+  },
+  {
+   "job": "Set every line-up from Sunday morning's expert list instead of leaving Thursday's",
+   "perDynastyLeague": {
+    "mean": 0.3811,
+    "lo": 0.2946,
+    "hi": 0.4675
+   },
+   "perRedraftLeague": {
+    "mean": 0.2368,
+    "lo": 0.1438,
+    "hi": 0.3297
+   },
+   "winsPerSeason": {
+    "mean": 1.6167,
+    "lo": 1.1715,
+    "hi": 2.062
+   },
+   "over": "five leagues",
+   "minutesPerSeasonASSUMED": 70,
+   "winsPerHour": 1.3857,
+   "label": "REAL players, SYNTHETIC rosters (e-models/weekly)",
+   "note": "against a line-up set on Thursday evening and never touched"
+  },
+  {
+   "job": "Defence: every week the best free one by betting line (per league with a defence)",
+   "perDynastyLeague": null,
+   "perRedraftLeague": {
+    "mean": 0.2433,
+    "lo": 0.1032,
+    "hi": 0.3836
+   },
+   "winsPerSeason": {
+    "mean": 0.2433,
+    "lo": 0.1032,
+    "hi": 0.3836
+   },
+   "over": "one league",
+   "minutesPerSeasonASSUMED": 14,
+   "winsPerHour": 1.0429,
+   "label": "REAL, 17 seasons",
+   "note": "one league; against keeping a top-three defence; only if you are first"
+  },
+  {
+   "job": "Winning every fight for a claim instead of none (the most that bidding can be worth)",
+   "perDynastyLeague": {
+    "mean": 0.2471,
+    "lo": 0.0625,
+    "hi": 0.4874,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "perRedraftLeague": {
+    "mean": 0.2307,
+    "lo": -0.0799,
+    "hi": 0.5412,
+    "seasons": 6,
+    "positiveSeasons": 5,
+    "pooled": 0.2326,
+    "weekLo": 0.1046,
+    "weekHi": 0.3703,
+    "n": 3600,
+    "weeks": 100
+   },
+   "winsPerSeason": {
+    "mean": 1.2027,
+    "lo": 0.0277,
+    "hi": 2.5446
+   },
+   "over": "five leagues",
+   "minutesPerSeasonASSUMED": 70,
+   "winsPerHour": 1.0309,
+   "label": "as in line one",
+   "note": "an upper limit, nobody wins every bid"
+  },
+  {
+   "job": "Sunday pickup: a free player who would start this week goes in, the least useful bench player goes out",
+   "perDynastyLeague": {
+    "mean": 0.006,
+    "lo": -0.0342,
+    "hi": 0.0448,
+    "leagues": 76,
+    "weeks": 12,
+    "teamWeeks": 10944
+   },
+   "perRedraftLeague": {
+    "mean": 0.6409,
+    "lo": 0.4022,
+    "hi": 0.8796,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 0.6401,
+    "weekLo": 0.4912,
+    "weekHi": 0.8055,
+    "n": 3600,
+    "weeks": 100
+   },
+   "perRedraftLeagueIfNobodyGoodIsEverLeft": {
+    "mean": 0.3188,
+    "lo": 0.1389,
+    "hi": 0.4987,
+    "seasons": 6,
+    "positiveSeasons": 6,
+    "pooled": 0.323,
+    "weekLo": 0.2248,
+    "weekHi": 0.425,
+    "n": 2400,
+    "weeks": 100
+   },
+   "winsPerSeason": {
+    "mean": 1.2998,
+    "lo": 0.7018,
+    "hi": 1.8936
+   },
+   "over": "five leagues",
+   "minutesPerSeasonASSUMED": 105,
+   "winsPerHour": 0.7427,
+   "label": "REAL rosters 2020 (dynasty); REAL players, SYNTHETIC leagues 2021 to 2026 (redraft)",
+   "note": "dynasty: on top of all moves the real managers made; redraft: against a roster that is never touched"
+  },
+  {
+   "job": "Look at the inactives before the first Sunday games and replace starters who sit",
+   "perDynastyLeague": {
+    "mean": 0.0629,
+    "lo": 0.055,
+    "hi": 0.0708
+   },
+   "perRedraftLeague": {
+    "mean": 0.0392,
+    "lo": 0.0202,
+    "hi": 0.0581
+   },
+   "winsPerSeason": {
+    "mean": 0.2671,
+    "lo": 0.2055,
+    "hi": 0.3287
+   },
+   "over": "five leagues",
+   "minutesPerSeasonASSUMED": 28,
+   "winsPerHour": 0.5725,
+   "label": "REAL players, SYNTHETIC rosters; R2 on REAL line-ups: +0.10 per league",
+   "note": "against a line-up set on Sunday morning"
+  },
+  {
+   "job": "Defence: the third best free one",
+   "perDynastyLeague": null,
+   "perRedraftLeague": {
+    "mean": 0.0563,
+    "lo": -0.1233,
+    "hi": 0.236
+   },
+   "winsPerSeason": {
+    "mean": 0.0563,
+    "lo": -0.1233,
+    "hi": 0.236
+   },
+   "over": "one league",
+   "minutesPerSeasonASSUMED": 14,
+   "winsPerHour": 0.2414,
+   "label": "REAL, 17 seasons",
+   "note": "one league; if two others are faster"
+  },
+  {
+   "job": "Look again before the late games, Sunday night and Monday",
+   "perDynastyLeague": {
+    "mean": 0.0407,
+    "lo": 0.0247,
+    "hi": 0.0567
+   },
+   "perRedraftLeague": {
+    "mean": 0.0218,
+    "lo": 0.0155,
+    "hi": 0.0281
+   },
+   "winsPerSeason": {
+    "mean": 0.1657,
+    "lo": 0.1052,
+    "hi": 0.2262
+   },
+   "over": "five leagues",
+   "minutesPerSeasonASSUMED": 42,
+   "winsPerHour": 0.2367,
+   "label": "the same",
+   "note": "on top of the first look"
+  },
+  {
+   "job": "Kicker: every week by betting line",
+   "perDynastyLeague": null,
+   "perRedraftLeague": {
+    "mean": 0.0326,
+    "lo": -0.0498,
+    "hi": 0.115
+   },
+   "winsPerSeason": {
+    "mean": 0.0326,
+    "lo": -0.0498,
+    "hi": 0.115
+   },
+   "over": "one league",
+   "minutesPerSeasonASSUMED": 14,
+   "winsPerHour": 0.1397,
+   "label": "REAL, 17 seasons",
+   "note": "one league; against keeping an average kicker"
+  },
+  {
+   "job": "Waiver claims before the week, wins half of the fights, on top of the Sunday pickup",
+   "perDynastyLeague": null,
+   "perRedraftLeague": {
+    "mean": 0.1038,
+    "lo": -0.0171,
+    "hi": 0.2247,
+    "seasons": 6,
+    "positiveSeasons": 5,
+    "pooled": 0.1052,
+    "weekLo": 0.0083,
+    "weekHi": 0.2049,
+    "n": 3600,
+    "weeks": 100
+   },
+   "winsPerSeason": {
+    "mean": 0.2076,
+    "lo": -0.0342,
+    "hi": 0.4494
+   },
+   "over": "two leagues",
+   "minutesPerSeasonASSUMED": 112,
+   "winsPerHour": 0.1112,
+   "label": "REAL players, SYNTHETIC leagues 2021 to 2026",
+   "note": "the two redraft leagues only"
+  },
+  {
+   "job": "Seat the latest kickoff in the flex",
+   "perDynastyLeague": {
+    "mean": 0.0042,
+    "lo": -0.0005,
+    "hi": 0.0089
+   },
+   "perRedraftLeague": {
+    "mean": 0.0019,
+    "lo": 0.0002,
+    "hi": 0.0037
+   },
+   "winsPerSeason": {
+    "mean": 0.0165,
+    "lo": -0.0011,
+    "hi": 0.0342
+   },
+   "over": "five leagues",
+   "minutesPerSeasonASSUMED": 35,
+   "winsPerHour": 0.0283,
+   "label": "REAL players, SYNTHETIC rosters",
+   "note": "the app can do it alone"
+  },
+  {
+   "job": "\"Ceiling\" when behind, \"floor\" when ahead",
+   "perDynastyLeague": {
+    "mean": -0.002,
+    "lo": -0.014,
+    "hi": 0.01,
+    "seasons": 6,
+    "positiveSeasons": 2,
+    "pooled": -0.0022,
+    "weekLo": -0.0116,
+    "weekHi": 0.0072,
+    "n": 77616,
+    "weeks": 98
+   },
+   "perRedraftLeague": {
+    "mean": -0.0026,
+    "lo": -0.0065,
+    "hi": 0.0013,
+    "seasons": 6,
+    "positiveSeasons": 1,
+    "pooled": -0.0026,
+    "weekLo": -0.0078,
+    "weekHi": 0.0031,
+    "n": 129360,
+    "weeks": 98
+   },
+   "winsPerSeason": {
+    "mean": -0.0112,
+    "lo": -0.055,
+    "hi": 0.0326
+   },
+   "over": "five leagues",
+   "minutesPerSeasonASSUMED": 140,
+   "winsPerHour": -0.0048,
+   "label": "REAL players, SYNTHETIC rosters",
+   "note": ""
+  },
+  {
+   "job": "Line-up for the best chance to win instead of the most points",
+   "perDynastyLeague": {
+    "mean": -0.0028,
+    "lo": -0.0119,
+    "hi": 0.0062
+   },
+   "perRedraftLeague": {
+    "mean": -0.0004,
+    "lo": -0.0038,
+    "hi": 0.003
+   },
+   "winsPerSeason": {
+    "mean": -0.0093,
+    "lo": -0.0434,
+    "hi": 0.0247
+   },
+   "over": "five leagues",
+   "minutesPerSeasonASSUMED": 70,
+   "winsPerHour": -0.008,
+   "label": "REAL players, SYNTHETIC rosters",
+   "note": ""
+  },
+  {
+   "job": "Never start a questionable player",
+   "perDynastyLeague": {
+    "mean": -0.2832,
+    "lo": -0.3461,
+    "hi": -0.2203
+   },
+   "perRedraftLeague": {
+    "mean": -0.2054,
+    "lo": -0.2704,
+    "hi": -0.1404
+   },
+   "winsPerSeason": {
+    "mean": -1.2603,
+    "lo": -1.5791,
+    "hi": -0.9416
+   },
+   "over": "five leagues",
+   "minutesPerSeasonASSUMED": 0,
+   "winsPerHour": null,
+   "label": "REAL players, SYNTHETIC rosters",
+   "note": "the \"Cautious\" setting of the app"
+  }
+ ]
+}

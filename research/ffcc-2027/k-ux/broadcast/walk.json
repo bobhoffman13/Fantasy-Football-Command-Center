@@ -1,0 +1,20 @@
+[
+ {"go": "home", "wait": 1400},
+ {"tap": "[data-k=moment]", "wait": 2300},
+ {"tap": ".l3 .cap", "wait": 2300},
+ {"tap": ".lane[data-id=syn-r2]", "wait": 1700},
+ {"tap": ".l3 .cap", "wait": 1900},
+ {"tap": "[data-k=t-trade]", "wait": 1800},
+ {"tap": "[data-k=st-3]", "wait": 1700},
+ {"tap": "[data-k=st-2]", "wait": 900},
+ {"tap": ".care u:nth-of-type(2)", "wait": 1500},
+ {"tap": ".care u:nth-of-type(10)", "wait": 1500},
+ {"tap": "[data-k=t-draft]", "wait": 1700},
+ {"tap": ".l3 .cap", "wait": 5600},
+ {"tap": ".l3 .cap", "wait": 1500},
+ {"tap": "[data-k=t-team]", "wait": 900},
+ {"tap": "[data-k=c-syn-d1]", "wait": 1900},
+ {"tap": "[data-k=pt-p057]", "wait": 1900},
+ {"tap": "[data-k=t-home]", "wait": 900},
+ {"tap": "[data-k=theme]", "wait": 1700}
+]

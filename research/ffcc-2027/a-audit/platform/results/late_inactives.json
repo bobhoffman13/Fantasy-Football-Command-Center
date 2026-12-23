@@ -1,0 +1,57 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "nflverse injuries, roster_weekly, games, player stats (CC-BY-4.0)",
+  "seasons": "2021-2025, regular season",
+  "worth_starting": "top 24 QB, 36 RB, 48 WR, 18 TE by half-PPR points per game over the previous 8 games",
+  "caveats": "The final team report is the last one before the game (Friday for Sunday games). Sleeper may show some late scratches earlier through its own news feed. Five seasons only."
+ },
+ "inactive_by_final_report": {
+  "Doubtful": {
+   "n": 105,
+   "share": 0.9905,
+   "ci95_by_season": [
+    0.9795,
+    1.0
+   ]
+  },
+  "Out": {
+   "n": 460,
+   "share": 1.0,
+   "ci95_by_season": [
+    1.0,
+    1.0
+   ]
+  },
+  "Questionable": {
+   "n": 882,
+   "share": 0.263,
+   "ci95_by_season": [
+    0.2381,
+    0.2941
+   ]
+  },
+  "none": {
+   "n": 9893,
+   "share": 0.0083,
+   "ci95_by_season": [
+    0.0073,
+    0.0091
+   ]
+  }
+ },
+ "surprise_per_player_week": {
+  "n": 11340,
+  "share": 0.0277,
+  "ci95_by_season": [
+   0.0246,
+   0.0302
+  ]
+ },
+ "expected_per_week_for_45_starters": 1.25,
+ "surprises_among_126_players_per_week": {
+  "median": 3.0,
+  "p10": 1.0,
+  "p90": 6.0
+ }
+}

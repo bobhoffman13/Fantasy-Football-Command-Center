@@ -1,0 +1,189 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "script": "exp-draft.mjs",
+  "draftsPerFormat": 12,
+  "seatsPerDraft": "all",
+  "note": "Own list = true market (dynasty) or value above replacement (redraft) with 15% noise; opponents draft by the same market with 25% noise and simple roster limits. Best available = top of my own list with a limit per position (QB 2, or 4 in Superflex; TE 3), filling empty starting positions at the end.",
+  "intervals": "resampling whole drafts"
+ },
+ "formats": {
+  "dynastySfTep": {
+   "bestAvailablePointsPerWeek": 127.81,
+   "assistantMinusBestAvailable": {
+    "pointsPerWeek": {
+     "mean": 3.66,
+     "ci": [
+      2.55,
+      4.85
+     ]
+    },
+    "marketValue": {
+     "mean": -104.17,
+     "ci": [
+      -393.09,
+      173.54
+     ]
+    }
+   },
+   "assistantWithTheRightDistanceMinusBestAvailable": {
+    "pointsPerWeek": {
+     "mean": 4.15,
+     "ci": [
+      3.17,
+      5.31
+     ]
+    },
+    "marketValue": {
+     "mean": -144.13,
+     "ci": [
+      -384.81,
+      102.54
+     ]
+    }
+   },
+   "draftsWithAnEmptyStartingSlot": {
+    "assistant": 0,
+    "bestAvailable": 0
+   },
+   "quarterbacksDrafted": {
+    "assistant": 6.5,
+    "bestAvailable": 4
+   }
+  },
+  "dynasty1QbTep": {
+   "bestAvailablePointsPerWeek": 107.4,
+   "assistantMinusBestAvailable": {
+    "pointsPerWeek": {
+     "mean": 0.89,
+     "ci": [
+      0.02,
+      1.68
+     ]
+    },
+    "marketValue": {
+     "mean": 1021.86,
+     "ci": [
+      563.54,
+      1420.16
+     ]
+    }
+   },
+   "assistantWithTheRightDistanceMinusBestAvailable": {
+    "pointsPerWeek": {
+     "mean": 0.94,
+     "ci": [
+      0.12,
+      1.66
+     ]
+    },
+    "marketValue": {
+     "mean": 976.21,
+     "ci": [
+      522.88,
+      1401.92
+     ]
+    }
+   },
+   "draftsWithAnEmptyStartingSlot": {
+    "assistant": 0.008,
+    "bestAvailable": 0
+   },
+   "quarterbacksDrafted": {
+    "assistant": 7.5,
+    "bestAvailable": 2
+   }
+  },
+  "redraftHalf": {
+   "bestAvailablePointsPerWeek": 91.83,
+   "assistantMinusBestAvailable": {
+    "pointsPerWeek": {
+     "mean": 1.66,
+     "ci": [
+      1.11,
+      2.24
+     ]
+    },
+    "marketValue": {
+     "mean": 1018.56,
+     "ci": [
+      -308.72,
+      2475.68
+     ]
+    }
+   },
+   "assistantWithTheRightDistanceMinusBestAvailable": {
+    "pointsPerWeek": {
+     "mean": 1.67,
+     "ci": [
+      1.11,
+      2.24
+     ]
+    },
+    "marketValue": {
+     "mean": 889.97,
+     "ci": [
+      -501.83,
+      2406.21
+     ]
+    }
+   },
+   "draftsWithAnEmptyStartingSlot": {
+    "assistant": 0,
+    "bestAvailable": 0
+   },
+   "quarterbacksDrafted": {
+    "assistant": 2.7,
+    "bestAvailable": 1.8
+   }
+  },
+  "redraftSf": {
+   "bestAvailablePointsPerWeek": 112.61,
+   "assistantMinusBestAvailable": {
+    "pointsPerWeek": {
+     "mean": 1.46,
+     "ci": [
+      1,
+      1.96
+     ]
+    },
+    "marketValue": {
+     "mean": -838.1,
+     "ci": [
+      -2044.02,
+      571.23
+     ]
+    }
+   },
+   "assistantWithTheRightDistanceMinusBestAvailable": {
+    "pointsPerWeek": {
+     "mean": 1.42,
+     "ci": [
+      0.93,
+      1.95
+     ]
+    },
+    "marketValue": {
+     "mean": -1266.08,
+     "ci": [
+      -2450.1,
+      111.13
+     ]
+    }
+   },
+   "draftsWithAnEmptyStartingSlot": {
+    "assistant": 0,
+    "bestAvailable": 0
+   },
+   "quarterbacksDrafted": {
+    "assistant": 3.4,
+    "bestAvailable": 3.5
+   }
+  }
+ },
+ "topThreeShownWhileWaiting": {
+  "turns": 8076,
+  "meanGoneByMyTurn": 1.76,
+  "shareOfTurnsAllThreeGone": 0.346
+ }
+}

@@ -1,0 +1,5554 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "world": "12 teams, 15 real-shaped rosters slots each, consensus is right on average, truth differs by up to 3.1 points a game (seasonSd of the lab)",
+  "reliability": "share of a private deviation from the consensus that comes true on average",
+  "candidates": [
+   1,
+   10,
+   100,
+   1000,
+   10000
+  ],
+  "interval": "95%, leagues resampled"
+ },
+ "res": {
+  "reliability 0, opinions differ by 2 points": {
+   "units": 100,
+   "unit": "made-up league",
+   "methods": {
+    "market only (share 0)": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -2.11,
+       -0.1
+      ],
+      "shareReal": 2.19,
+      "shareRealCI": [
+       -1.06,
+       12.78
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.37,
+      "real": 2.59,
+      "realCI": [
+       1.32,
+       3.82
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.57,
+       1.62
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 2.37,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.01,
+      "real": 3.97,
+      "realCI": [
+       2.82,
+       5.36
+      ],
+      "shareReal": 0.99,
+      "shareRealCI": [
+       0.7,
+       1.29
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 4.01,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.9,
+      "real": 3.8,
+      "realCI": [
+       2.49,
+       5
+      ],
+      "shareReal": 0.78,
+      "shareRealCI": [
+       0.52,
+       1.02
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 4.9,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.42,
+      "real": 5.93,
+      "realCI": [
+       4.59,
+       7.11
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.87,
+       1.31
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 5.42,
+      "trades": 100
+     }
+    },
+    "no correction (share 1)": {
+     "1": {
+      "promised": -0.59,
+      "real": -1.03,
+      "realCI": [
+       -2.08,
+       0.03
+      ],
+      "shareReal": 1.74,
+      "shareRealCI": [
+       -5.76,
+       14.55
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 4.66,
+      "real": 1.4,
+      "realCI": [
+       0.23,
+       2.6
+      ],
+      "shareReal": 0.3,
+      "shareRealCI": [
+       0.05,
+       0.55
+      ],
+      "badForOwner": 0.38,
+      "fitPart": 1.02,
+      "trades": 100
+     },
+     "100": {
+      "promised": 8.02,
+      "real": 2.35,
+      "realCI": [
+       1.11,
+       3.66
+      ],
+      "shareReal": 0.29,
+      "shareRealCI": [
+       0.14,
+       0.46
+      ],
+      "badForOwner": 0.4,
+      "fitPart": 1.86,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 10.38,
+      "real": 2.11,
+      "realCI": [
+       0.88,
+       3.51
+      ],
+      "shareReal": 0.2,
+      "shareRealCI": [
+       0.08,
+       0.33
+      ],
+      "badForOwner": 0.43,
+      "fitPart": 2.26,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.23,
+      "real": 2.71,
+      "realCI": [
+       1.2,
+       4.06
+      ],
+      "shareReal": 0.22,
+      "shareRealCI": [
+       0.1,
+       0.33
+      ],
+      "badForOwner": 0.33,
+      "fitPart": 2.69,
+      "trades": 100
+     }
+    },
+    "measured share": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -1.97,
+       -0.01
+      ],
+      "shareReal": 2.19,
+      "shareRealCI": [
+       -5.06,
+       13.27
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.37,
+      "real": 2.59,
+      "realCI": [
+       1.36,
+       3.73
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.6,
+       1.56
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 2.37,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.01,
+      "real": 3.97,
+      "realCI": [
+       2.72,
+       5.28
+      ],
+      "shareReal": 0.99,
+      "shareRealCI": [
+       0.69,
+       1.31
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 4.01,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.9,
+      "real": 3.8,
+      "realCI": [
+       2.51,
+       5.04
+      ],
+      "shareReal": 0.78,
+      "shareRealCI": [
+       0.53,
+       1.04
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 4.9,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.42,
+      "real": 5.93,
+      "realCI": [
+       4.58,
+       7.12
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.86,
+       1.29
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 5.42,
+      "trades": 100
+     }
+    },
+    "twice the measured share": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -2.01,
+       0.02
+      ],
+      "shareReal": 2.19,
+      "shareRealCI": [
+       -4.33,
+       10.06
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.37,
+      "real": 2.59,
+      "realCI": [
+       1.18,
+       3.87
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.5,
+       1.62
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 2.37,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.01,
+      "real": 3.97,
+      "realCI": [
+       2.71,
+       5.21
+      ],
+      "shareReal": 0.99,
+      "shareRealCI": [
+       0.71,
+       1.31
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 4.01,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.9,
+      "real": 3.8,
+      "realCI": [
+       2.66,
+       5.02
+      ],
+      "shareReal": 0.78,
+      "shareRealCI": [
+       0.54,
+       1.03
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 4.9,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.42,
+      "real": 5.93,
+      "realCI": [
+       4.72,
+       7.31
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.88,
+       1.3
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 5.42,
+      "trades": 100
+     }
+    },
+    "half the measured share": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       0.01
+      ],
+      "shareReal": 2.19,
+      "shareRealCI": [
+       -6.34,
+       11
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.37,
+      "real": 2.59,
+      "realCI": [
+       1.3,
+       3.81
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.57,
+       1.58
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 2.37,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.01,
+      "real": 3.97,
+      "realCI": [
+       2.86,
+       5.24
+      ],
+      "shareReal": 0.99,
+      "shareRealCI": [
+       0.74,
+       1.28
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 4.01,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.9,
+      "real": 3.8,
+      "realCI": [
+       2.58,
+       5.03
+      ],
+      "shareReal": 0.78,
+      "shareRealCI": [
+       0.52,
+       1.02
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 4.9,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.42,
+      "real": 5.93,
+      "realCI": [
+       4.67,
+       7.21
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.86,
+       1.3
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 5.42,
+      "trades": 100
+     }
+    },
+    "two sources must agree": {
+     "1": {
+      "promised": -2.17,
+      "real": -1.03,
+      "realCI": [
+       -1.95,
+       0.05
+      ],
+      "shareReal": 0.47,
+      "shareRealCI": [
+       -0.02,
+       0.89
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2,
+      "real": 1.02,
+      "realCI": [
+       -0.03,
+       2.03
+      ],
+      "shareReal": 0.51,
+      "shareRealCI": [
+       -0.01,
+       1.01
+      ],
+      "badForOwner": 0.41,
+      "fitPart": 1.06,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.97,
+      "real": 2.29,
+      "realCI": [
+       1.06,
+       3.57
+      ],
+      "shareReal": 0.46,
+      "shareRealCI": [
+       0.22,
+       0.72
+      ],
+      "badForOwner": 0.39,
+      "fitPart": 2.34,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 7.07,
+      "real": 1.92,
+      "realCI": [
+       0.7,
+       3.25
+      ],
+      "shareReal": 0.27,
+      "shareRealCI": [
+       0.1,
+       0.45
+      ],
+      "badForOwner": 0.4,
+      "fitPart": 2.71,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 8.34,
+      "real": 3.37,
+      "realCI": [
+       2.12,
+       4.85
+      ],
+      "shareReal": 0.4,
+      "shareRealCI": [
+       0.25,
+       0.58
+      ],
+      "badForOwner": 0.31,
+      "fitPart": 3.22,
+      "trades": 100
+     }
+    },
+    "average of two sources": {
+     "1": {
+      "promised": -0.67,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       -0.01
+      ],
+      "shareReal": 1.53,
+      "shareRealCI": [
+       -2.21,
+       7.9
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 3.39,
+      "real": 1.48,
+      "realCI": [
+       0.38,
+       2.69
+      ],
+      "shareReal": 0.44,
+      "shareRealCI": [
+       0.12,
+       0.76
+      ],
+      "badForOwner": 0.4,
+      "fitPart": 1.27,
+      "trades": 100
+     },
+     "100": {
+      "promised": 6.32,
+      "real": 2.47,
+      "realCI": [
+       1.29,
+       4
+      ],
+      "shareReal": 0.39,
+      "shareRealCI": [
+       0.21,
+       0.65
+      ],
+      "badForOwner": 0.37,
+      "fitPart": 2.36,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 8.35,
+      "real": 2.69,
+      "realCI": [
+       1.42,
+       4.16
+      ],
+      "shareReal": 0.32,
+      "shareRealCI": [
+       0.18,
+       0.49
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 2.92,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 9.67,
+      "real": 3.63,
+      "realCI": [
+       2.22,
+       4.88
+      ],
+      "shareReal": 0.38,
+      "shareRealCI": [
+       0.24,
+       0.5
+      ],
+      "badForOwner": 0.31,
+      "fitPart": 3.18,
+      "trades": 100
+     }
+    },
+    "penalty for the number searched": {
+     "1": {
+      "promised": -2.58,
+      "real": -1.03,
+      "realCI": [
+       -1.92,
+       0
+      ],
+      "shareReal": 0.4,
+      "shareRealCI": [
+       0,
+       0.75
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 1.9,
+      "real": 1.15,
+      "realCI": [
+       0.02,
+       2.31
+      ],
+      "shareReal": 0.61,
+      "shareRealCI": [
+       0.01,
+       1.17
+      ],
+      "badForOwner": 0.38,
+      "fitPart": 1.08,
+      "trades": 100
+     },
+     "100": {
+      "promised": 3.54,
+      "real": 1.59,
+      "realCI": [
+       0.24,
+       2.93
+      ],
+      "shareReal": 0.45,
+      "shareRealCI": [
+       0.07,
+       0.82
+      ],
+      "badForOwner": 0.44,
+      "fitPart": 1.58,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.42,
+      "real": 2.69,
+      "realCI": [
+       1.41,
+       4.04
+      ],
+      "shareReal": 0.61,
+      "shareRealCI": [
+       0.33,
+       0.9
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 2.18,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 4.84,
+      "real": 3.3,
+      "realCI": [
+       1.99,
+       4.59
+      ],
+      "shareReal": 0.68,
+      "shareRealCI": [
+       0.41,
+       0.96
+      ],
+      "badForOwner": 0.34,
+      "fitPart": 2.33,
+      "trades": 100
+     }
+    },
+    "only if promised 3 or more": {
+     "1": {
+      "promised": 6.48,
+      "real": -0.46,
+      "realCI": [
+       -5.18,
+       4.1
+      ],
+      "shareReal": -0.07,
+      "shareRealCI": [
+       -1.01,
+       0.51
+      ],
+      "badForOwner": 0.58,
+      "fitPart": 1.41,
+      "trades": 12
+     },
+     "10": {
+      "promised": 5.74,
+      "real": 2,
+      "realCI": [
+       0.38,
+       3.45
+      ],
+      "shareReal": 0.35,
+      "shareRealCI": [
+       0.07,
+       0.59
+      ],
+      "badForOwner": 0.38,
+      "fitPart": 1.32,
+      "trades": 73
+     },
+     "100": {
+      "promised": 8.12,
+      "real": 2.35,
+      "realCI": [
+       0.9,
+       3.74
+      ],
+      "shareReal": 0.29,
+      "shareRealCI": [
+       0.11,
+       0.45
+      ],
+      "badForOwner": 0.41,
+      "fitPart": 1.88,
+      "trades": 98
+     },
+     "1000": {
+      "promised": 10.38,
+      "real": 2.11,
+      "realCI": [
+       0.61,
+       3.57
+      ],
+      "shareReal": 0.2,
+      "shareRealCI": [
+       0.06,
+       0.34
+      ],
+      "badForOwner": 0.43,
+      "fitPart": 2.26,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.23,
+      "real": 2.71,
+      "realCI": [
+       1.25,
+       4.12
+      ],
+      "shareReal": 0.22,
+      "shareRealCI": [
+       0.1,
+       0.33
+      ],
+      "badForOwner": 0.33,
+      "fitPart": 2.69,
+      "trades": 100
+     }
+    }
+   },
+   "realGainAgainstNoCorrection": {
+    "market only (share 0)": [
+     3.22,
+     1.86,
+     4.8
+    ],
+    "no correction (share 1)": [
+     0,
+     0,
+     0
+    ],
+    "measured share": [
+     3.22,
+     1.75,
+     4.72
+    ],
+    "twice the measured share": [
+     3.22,
+     1.74,
+     4.78
+    ],
+    "half the measured share": [
+     3.22,
+     1.71,
+     4.64
+    ],
+    "two sources must agree": [
+     0.65,
+     -0.7,
+     2.05
+    ],
+    "average of two sources": [
+     0.91,
+     -0.65,
+     2.51
+    ],
+    "penalty for the number searched": [
+     0.59,
+     -0.36,
+     1.5
+    ],
+    "only if promised 3 or more": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "reliability 0.15, opinions differ by 1 points": {
+   "units": 100,
+   "unit": "made-up league",
+   "methods": {
+    "market only (share 0)": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -2.11,
+       -0.1
+      ],
+      "shareReal": 2.19,
+      "shareRealCI": [
+       -1.06,
+       12.78
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.37,
+      "real": 2.59,
+      "realCI": [
+       1.32,
+       3.82
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.57,
+       1.62
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 2.37,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.01,
+      "real": 3.97,
+      "realCI": [
+       2.82,
+       5.36
+      ],
+      "shareReal": 0.99,
+      "shareRealCI": [
+       0.7,
+       1.29
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 4.01,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.9,
+      "real": 3.8,
+      "realCI": [
+       2.49,
+       5
+      ],
+      "shareReal": 0.78,
+      "shareRealCI": [
+       0.52,
+       1.02
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 4.9,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.42,
+      "real": 5.93,
+      "realCI": [
+       4.59,
+       7.11
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.87,
+       1.31
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 5.42,
+      "trades": 100
+     }
+    },
+    "no correction (share 1)": {
+     "1": {
+      "promised": -0.56,
+      "real": -1.03,
+      "realCI": [
+       -2.08,
+       0.03
+      ],
+      "shareReal": 1.82,
+      "shareRealCI": [
+       -3.92,
+       13.88
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 3.05,
+      "real": 2.05,
+      "realCI": [
+       0.92,
+       3.26
+      ],
+      "shareReal": 0.67,
+      "shareRealCI": [
+       0.31,
+       1.03
+      ],
+      "badForOwner": 0.33,
+      "fitPart": 1.58,
+      "trades": 100
+     },
+     "100": {
+      "promised": 5.33,
+      "real": 3.56,
+      "realCI": [
+       2.13,
+       4.89
+      ],
+      "shareReal": 0.67,
+      "shareRealCI": [
+       0.4,
+       0.88
+      ],
+      "badForOwner": 0.34,
+      "fitPart": 2.85,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 6.94,
+      "real": 3.5,
+      "realCI": [
+       2.24,
+       4.95
+      ],
+      "shareReal": 0.5,
+      "shareRealCI": [
+       0.32,
+       0.71
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 3.57,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 8.1,
+      "real": 4.42,
+      "realCI": [
+       3.04,
+       5.73
+      ],
+      "shareReal": 0.55,
+      "shareRealCI": [
+       0.38,
+       0.7
+      ],
+      "badForOwner": 0.29,
+      "fitPart": 3.98,
+      "trades": 100
+     }
+    },
+    "measured share": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -1.97,
+       -0.01
+      ],
+      "shareReal": 2.19,
+      "shareRealCI": [
+       -4.12,
+       13.43
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.38,
+      "real": 2.16,
+      "realCI": [
+       0.87,
+       3.25
+      ],
+      "shareReal": 0.91,
+      "shareRealCI": [
+       0.4,
+       1.36
+      ],
+      "badForOwner": 0.37,
+      "fitPart": 2.34,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.07,
+      "real": 4.11,
+      "realCI": [
+       2.83,
+       5.3
+      ],
+      "shareReal": 1.01,
+      "shareRealCI": [
+       0.72,
+       1.3
+      ],
+      "badForOwner": 0.29,
+      "fitPart": 3.96,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.98,
+      "real": 4.28,
+      "realCI": [
+       2.98,
+       5.56
+      ],
+      "shareReal": 0.86,
+      "shareRealCI": [
+       0.59,
+       1.13
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 4.79,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.54,
+      "real": 5.02,
+      "realCI": [
+       3.62,
+       6.36
+      ],
+      "shareReal": 0.91,
+      "shareRealCI": [
+       0.66,
+       1.13
+      ],
+      "badForOwner": 0.23,
+      "fitPart": 5.32,
+      "trades": 100
+     }
+    },
+    "twice the measured share": {
+     "1": {
+      "promised": -0.49,
+      "real": -1.03,
+      "realCI": [
+       -2.01,
+       0.02
+      ],
+      "shareReal": 2.11,
+      "shareRealCI": [
+       -8.01,
+       7.82
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.42,
+      "real": 2.21,
+      "realCI": [
+       0.9,
+       3.55
+      ],
+      "shareReal": 0.91,
+      "shareRealCI": [
+       0.41,
+       1.42
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 2.29,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.18,
+      "real": 3.88,
+      "realCI": [
+       2.62,
+       5.07
+      ],
+      "shareReal": 0.93,
+      "shareRealCI": [
+       0.63,
+       1.2
+      ],
+      "badForOwner": 0.31,
+      "fitPart": 3.89,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 5.21,
+      "real": 4.24,
+      "realCI": [
+       2.86,
+       5.67
+      ],
+      "shareReal": 0.81,
+      "shareRealCI": [
+       0.55,
+       1.07
+      ],
+      "badForOwner": 0.27,
+      "fitPart": 4.68,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.83,
+      "real": 5.26,
+      "realCI": [
+       3.97,
+       6.59
+      ],
+      "shareReal": 0.9,
+      "shareRealCI": [
+       0.69,
+       1.11
+      ],
+      "badForOwner": 0.21,
+      "fitPart": 5.04,
+      "trades": 100
+     }
+    },
+    "half the measured share": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       0.01
+      ],
+      "shareReal": 2.2,
+      "shareRealCI": [
+       -6.68,
+       9.61
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.36,
+      "real": 2.35,
+      "realCI": [
+       1.1,
+       3.6
+      ],
+      "shareReal": 0.99,
+      "shareRealCI": [
+       0.51,
+       1.49
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 2.36,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.03,
+      "real": 4.14,
+      "realCI": [
+       3.02,
+       5.4
+      ],
+      "shareReal": 1.03,
+      "shareRealCI": [
+       0.77,
+       1.32
+      ],
+      "badForOwner": 0.27,
+      "fitPart": 3.99,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.92,
+      "real": 4.48,
+      "realCI": [
+       3.22,
+       5.74
+      ],
+      "shareReal": 0.91,
+      "shareRealCI": [
+       0.66,
+       1.16
+      ],
+      "badForOwner": 0.26,
+      "fitPart": 4.88,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.45,
+      "real": 5.36,
+      "realCI": [
+       3.87,
+       6.86
+      ],
+      "shareReal": 0.98,
+      "shareRealCI": [
+       0.74,
+       1.22
+      ],
+      "badForOwner": 0.2,
+      "fitPart": 5.39,
+      "trades": 100
+     }
+    },
+    "two sources must agree": {
+     "1": {
+      "promised": -1.36,
+      "real": -1.03,
+      "realCI": [
+       -1.95,
+       0.05
+      ],
+      "shareReal": 0.75,
+      "shareRealCI": [
+       -0.04,
+       1.52
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 1.84,
+      "real": 1.69,
+      "realCI": [
+       0.56,
+       2.86
+      ],
+      "shareReal": 0.92,
+      "shareRealCI": [
+       0.33,
+       1.5
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 1.79,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.05,
+      "real": 3.37,
+      "realCI": [
+       2.05,
+       4.67
+      ],
+      "shareReal": 0.83,
+      "shareRealCI": [
+       0.51,
+       1.15
+      ],
+      "badForOwner": 0.32,
+      "fitPart": 3.2,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 5.35,
+      "real": 3.57,
+      "realCI": [
+       2.37,
+       4.73
+      ],
+      "shareReal": 0.67,
+      "shareRealCI": [
+       0.44,
+       0.88
+      ],
+      "badForOwner": 0.26,
+      "fitPart": 3.9,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 6.32,
+      "real": 4.89,
+      "realCI": [
+       3.6,
+       6.27
+      ],
+      "shareReal": 0.77,
+      "shareRealCI": [
+       0.57,
+       0.98
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 4.29,
+      "trades": 100
+     }
+    },
+    "average of two sources": {
+     "1": {
+      "promised": -0.56,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       -0.01
+      ],
+      "shareReal": 1.81,
+      "shareRealCI": [
+       -1.21,
+       9.91
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.64,
+      "real": 2.19,
+      "realCI": [
+       1.02,
+       3.41
+      ],
+      "shareReal": 0.83,
+      "shareRealCI": [
+       0.41,
+       1.23
+      ],
+      "badForOwner": 0.37,
+      "fitPart": 1.89,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.84,
+      "real": 4.15,
+      "realCI": [
+       3.06,
+       5.39
+      ],
+      "shareReal": 0.86,
+      "shareRealCI": [
+       0.64,
+       1.12
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 3.35,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 6.19,
+      "real": 3.95,
+      "realCI": [
+       2.6,
+       5.57
+      ],
+      "shareReal": 0.64,
+      "shareRealCI": [
+       0.41,
+       0.87
+      ],
+      "badForOwner": 0.27,
+      "fitPart": 4.01,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 7.05,
+      "real": 4.93,
+      "realCI": [
+       3.42,
+       6.36
+      ],
+      "shareReal": 0.7,
+      "shareRealCI": [
+       0.49,
+       0.89
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 4.45,
+      "trades": 100
+     }
+    },
+    "penalty for the number searched": {
+     "1": {
+      "promised": -1.56,
+      "real": -1.03,
+      "realCI": [
+       -1.92,
+       0
+      ],
+      "shareReal": 0.66,
+      "shareRealCI": [
+       0,
+       1.26
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 1.65,
+      "real": 1.3,
+      "realCI": [
+       0.11,
+       2.49
+      ],
+      "shareReal": 0.79,
+      "shareRealCI": [
+       0.06,
+       1.41
+      ],
+      "badForOwner": 0.38,
+      "fitPart": 1.54,
+      "trades": 100
+     },
+     "100": {
+      "promised": 2.99,
+      "real": 3.51,
+      "realCI": [
+       2.2,
+       4.77
+      ],
+      "shareReal": 1.18,
+      "shareRealCI": [
+       0.77,
+       1.58
+      ],
+      "badForOwner": 0.34,
+      "fitPart": 2.73,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 3.86,
+      "real": 4.27,
+      "realCI": [
+       2.91,
+       5.62
+      ],
+      "shareReal": 1.11,
+      "shareRealCI": [
+       0.77,
+       1.45
+      ],
+      "badForOwner": 0.26,
+      "fitPart": 3.46,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 4.34,
+      "real": 4.81,
+      "realCI": [
+       3.47,
+       6.03
+      ],
+      "shareReal": 1.11,
+      "shareRealCI": [
+       0.81,
+       1.4
+      ],
+      "badForOwner": 0.24,
+      "fitPart": 3.97,
+      "trades": 100
+     }
+    },
+    "only if promised 3 or more": {
+     "1": {
+      "promised": 6.78,
+      "real": 6.08,
+      "realCI": [
+       0.75,
+       11.23
+      ],
+      "shareReal": 0.9,
+      "shareRealCI": [
+       0.17,
+       2.12
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 5.31,
+      "trades": 6
+     },
+     "10": {
+      "promised": 4.97,
+      "real": 3.85,
+      "realCI": [
+       1.94,
+       5.79
+      ],
+      "shareReal": 0.77,
+      "shareRealCI": [
+       0.41,
+       1.14
+      ],
+      "badForOwner": 0.31,
+      "fitPart": 3.03,
+      "trades": 39
+     },
+     "100": {
+      "promised": 5.6,
+      "real": 3.58,
+      "realCI": [
+       2.13,
+       4.98
+      ],
+      "shareReal": 0.64,
+      "shareRealCI": [
+       0.39,
+       0.86
+      ],
+      "badForOwner": 0.34,
+      "fitPart": 3,
+      "trades": 91
+     },
+     "1000": {
+      "promised": 6.94,
+      "real": 3.5,
+      "realCI": [
+       2.14,
+       4.82
+      ],
+      "shareReal": 0.5,
+      "shareRealCI": [
+       0.31,
+       0.68
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 3.57,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 8.1,
+      "real": 4.42,
+      "realCI": [
+       2.9,
+       5.76
+      ],
+      "shareReal": 0.55,
+      "shareRealCI": [
+       0.36,
+       0.71
+      ],
+      "badForOwner": 0.29,
+      "fitPart": 3.98,
+      "trades": 100
+     }
+    }
+   },
+   "realGainAgainstNoCorrection": {
+    "market only (share 0)": [
+     1.51,
+     0.02,
+     2.91
+    ],
+    "no correction (share 1)": [
+     0,
+     0,
+     0
+    ],
+    "measured share": [
+     0.6,
+     -0.74,
+     1.97
+    ],
+    "twice the measured share": [
+     0.83,
+     -0.35,
+     2
+    ],
+    "half the measured share": [
+     0.94,
+     -0.44,
+     2.45
+    ],
+    "two sources must agree": [
+     0.47,
+     -1.03,
+     1.9
+    ],
+    "average of two sources": [
+     0.51,
+     -0.85,
+     1.9
+    ],
+    "penalty for the number searched": [
+     0.39,
+     -0.61,
+     1.43
+    ],
+    "only if promised 3 or more": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "reliability 0.15, opinions differ by 2 points": {
+   "units": 100,
+   "unit": "made-up league",
+   "methods": {
+    "market only (share 0)": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -2.11,
+       -0.1
+      ],
+      "shareReal": 2.19,
+      "shareRealCI": [
+       -1.06,
+       12.78
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.37,
+      "real": 2.59,
+      "realCI": [
+       1.32,
+       3.82
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.57,
+       1.62
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 2.37,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.01,
+      "real": 3.97,
+      "realCI": [
+       2.82,
+       5.36
+      ],
+      "shareReal": 0.99,
+      "shareRealCI": [
+       0.7,
+       1.29
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 4.01,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.9,
+      "real": 3.8,
+      "realCI": [
+       2.49,
+       5
+      ],
+      "shareReal": 0.78,
+      "shareRealCI": [
+       0.52,
+       1.02
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 4.9,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.42,
+      "real": 5.93,
+      "realCI": [
+       4.59,
+       7.11
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.87,
+       1.31
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 5.42,
+      "trades": 100
+     }
+    },
+    "no correction (share 1)": {
+     "1": {
+      "promised": -0.65,
+      "real": -1.03,
+      "realCI": [
+       -2.08,
+       0.03
+      ],
+      "shareReal": 1.58,
+      "shareRealCI": [
+       -5.54,
+       8.4
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 4.69,
+      "real": 1.47,
+      "realCI": [
+       0.3,
+       2.71
+      ],
+      "shareReal": 0.31,
+      "shareRealCI": [
+       0.07,
+       0.57
+      ],
+      "badForOwner": 0.38,
+      "fitPart": 1.01,
+      "trades": 100
+     },
+     "100": {
+      "promised": 8.04,
+      "real": 3.64,
+      "realCI": [
+       2.31,
+       4.99
+      ],
+      "shareReal": 0.45,
+      "shareRealCI": [
+       0.29,
+       0.62
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 1.84,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 10.38,
+      "real": 3.77,
+      "realCI": [
+       2.63,
+       5.21
+      ],
+      "shareReal": 0.36,
+      "shareRealCI": [
+       0.26,
+       0.49
+      ],
+      "badForOwner": 0.33,
+      "fitPart": 2.27,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.25,
+      "real": 4.01,
+      "realCI": [
+       2.55,
+       5.31
+      ],
+      "shareReal": 0.33,
+      "shareRealCI": [
+       0.21,
+       0.44
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 2.58,
+      "trades": 100
+     }
+    },
+    "measured share": {
+     "1": {
+      "promised": -0.49,
+      "real": -1.03,
+      "realCI": [
+       -1.97,
+       -0.01
+      ],
+      "shareReal": 2.09,
+      "shareRealCI": [
+       -3.46,
+       11.27
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.42,
+      "real": 2.21,
+      "realCI": [
+       0.89,
+       3.3
+      ],
+      "shareReal": 0.91,
+      "shareRealCI": [
+       0.39,
+       1.34
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 2.29,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.18,
+      "real": 4.25,
+      "realCI": [
+       3,
+       5.47
+      ],
+      "shareReal": 1.02,
+      "shareRealCI": [
+       0.73,
+       1.29
+      ],
+      "badForOwner": 0.29,
+      "fitPart": 3.86,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 5.2,
+      "real": 4.52,
+      "realCI": [
+       3.06,
+       5.8
+      ],
+      "shareReal": 0.87,
+      "shareRealCI": [
+       0.6,
+       1.14
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 4.65,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.83,
+      "real": 5.64,
+      "realCI": [
+       4.19,
+       6.94
+      ],
+      "shareReal": 0.97,
+      "shareRealCI": [
+       0.74,
+       1.17
+      ],
+      "badForOwner": 0.19,
+      "fitPart": 5.03,
+      "trades": 100
+     }
+    },
+    "twice the measured share": {
+     "1": {
+      "promised": -0.54,
+      "real": -1.03,
+      "realCI": [
+       -2.01,
+       0.02
+      ],
+      "shareReal": 1.89,
+      "shareRealCI": [
+       -3.34,
+       7.73
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.58,
+      "real": 2.48,
+      "realCI": [
+       1.22,
+       3.61
+      ],
+      "shareReal": 0.96,
+      "shareRealCI": [
+       0.51,
+       1.39
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 2.01,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.59,
+      "real": 4.46,
+      "realCI": [
+       3.35,
+       5.73
+      ],
+      "shareReal": 0.97,
+      "shareRealCI": [
+       0.73,
+       1.27
+      ],
+      "badForOwner": 0.29,
+      "fitPart": 3.5,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 5.84,
+      "real": 4.34,
+      "realCI": [
+       2.97,
+       5.76
+      ],
+      "shareReal": 0.74,
+      "shareRealCI": [
+       0.51,
+       0.98
+      ],
+      "badForOwner": 0.26,
+      "fitPart": 4.22,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 6.68,
+      "real": 5.73,
+      "realCI": [
+       4.35,
+       7.16
+      ],
+      "shareReal": 0.86,
+      "shareRealCI": [
+       0.66,
+       1.06
+      ],
+      "badForOwner": 0.22,
+      "fitPart": 4.61,
+      "trades": 100
+     }
+    },
+    "half the measured share": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       0.01
+      ],
+      "shareReal": 2.18,
+      "shareRealCI": [
+       -7.67,
+       10.64
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.38,
+      "real": 2.28,
+      "realCI": [
+       1,
+       3.47
+      ],
+      "shareReal": 0.96,
+      "shareRealCI": [
+       0.44,
+       1.47
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 2.34,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.07,
+      "real": 4.15,
+      "realCI": [
+       3.03,
+       5.38
+      ],
+      "shareReal": 1.02,
+      "shareRealCI": [
+       0.77,
+       1.31
+      ],
+      "badForOwner": 0.29,
+      "fitPart": 3.96,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.98,
+      "real": 4.33,
+      "realCI": [
+       3.1,
+       5.48
+      ],
+      "shareReal": 0.87,
+      "shareRealCI": [
+       0.63,
+       1.11
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 4.8,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.54,
+      "real": 5.24,
+      "realCI": [
+       3.93,
+       6.6
+      ],
+      "shareReal": 0.95,
+      "shareRealCI": [
+       0.72,
+       1.17
+      ],
+      "badForOwner": 0.22,
+      "fitPart": 5.31,
+      "trades": 100
+     }
+    },
+    "two sources must agree": {
+     "1": {
+      "promised": -2.18,
+      "real": -1.03,
+      "realCI": [
+       -1.95,
+       0.05
+      ],
+      "shareReal": 0.47,
+      "shareRealCI": [
+       -0.02,
+       0.87
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.01,
+      "real": 1.72,
+      "realCI": [
+       0.6,
+       2.82
+      ],
+      "shareReal": 0.86,
+      "shareRealCI": [
+       0.31,
+       1.41
+      ],
+      "badForOwner": 0.37,
+      "fitPart": 1.19,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.95,
+      "real": 3.19,
+      "realCI": [
+       2.16,
+       4.37
+      ],
+      "shareReal": 0.64,
+      "shareRealCI": [
+       0.44,
+       0.88
+      ],
+      "badForOwner": 0.31,
+      "fitPart": 2.27,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 7.07,
+      "real": 3.56,
+      "realCI": [
+       2.2,
+       4.99
+      ],
+      "shareReal": 0.5,
+      "shareRealCI": [
+       0.32,
+       0.69
+      ],
+      "badForOwner": 0.34,
+      "fitPart": 2.58,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 8.38,
+      "real": 5.49,
+      "realCI": [
+       4.02,
+       7.1
+      ],
+      "shareReal": 0.65,
+      "shareRealCI": [
+       0.49,
+       0.84
+      ],
+      "badForOwner": 0.2,
+      "fitPart": 3.26,
+      "trades": 100
+     }
+    },
+    "average of two sources": {
+     "1": {
+      "promised": -0.72,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       -0.01
+      ],
+      "shareReal": 1.43,
+      "shareRealCI": [
+       -1.55,
+       5.34
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 3.45,
+      "real": 2.06,
+      "realCI": [
+       0.95,
+       3.23
+      ],
+      "shareReal": 0.6,
+      "shareRealCI": [
+       0.29,
+       0.92
+      ],
+      "badForOwner": 0.37,
+      "fitPart": 1.33,
+      "trades": 100
+     },
+     "100": {
+      "promised": 6.32,
+      "real": 3.17,
+      "realCI": [
+       2.03,
+       4.62
+      ],
+      "shareReal": 0.5,
+      "shareRealCI": [
+       0.33,
+       0.74
+      ],
+      "badForOwner": 0.33,
+      "fitPart": 2.27,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 8.33,
+      "real": 3.77,
+      "realCI": [
+       2.5,
+       5.14
+      ],
+      "shareReal": 0.45,
+      "shareRealCI": [
+       0.3,
+       0.61
+      ],
+      "badForOwner": 0.29,
+      "fitPart": 2.94,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 9.7,
+      "real": 5.11,
+      "realCI": [
+       3.71,
+       6.47
+      ],
+      "shareReal": 0.53,
+      "shareRealCI": [
+       0.39,
+       0.67
+      ],
+      "badForOwner": 0.23,
+      "fitPart": 2.99,
+      "trades": 100
+     }
+    },
+    "penalty for the number searched": {
+     "1": {
+      "promised": -2.64,
+      "real": -1.03,
+      "realCI": [
+       -1.92,
+       0
+      ],
+      "shareReal": 0.39,
+      "shareRealCI": [
+       0,
+       0.72
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 1.92,
+      "real": 1.2,
+      "realCI": [
+       0.07,
+       2.4
+      ],
+      "shareReal": 0.62,
+      "shareRealCI": [
+       0.05,
+       1.15
+      ],
+      "badForOwner": 0.37,
+      "fitPart": 1.07,
+      "trades": 100
+     },
+     "100": {
+      "promised": 3.55,
+      "real": 2.91,
+      "realCI": [
+       1.67,
+       4.22
+      ],
+      "shareReal": 0.82,
+      "shareRealCI": [
+       0.49,
+       1.19
+      ],
+      "badForOwner": 0.37,
+      "fitPart": 1.51,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.47,
+      "real": 4.08,
+      "realCI": [
+       2.92,
+       5.41
+      ],
+      "shareReal": 0.91,
+      "shareRealCI": [
+       0.67,
+       1.22
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 2.03,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 4.89,
+      "real": 4.71,
+      "realCI": [
+       3.54,
+       5.9
+      ],
+      "shareReal": 0.96,
+      "shareRealCI": [
+       0.72,
+       1.22
+      ],
+      "badForOwner": 0.24,
+      "fitPart": 2.16,
+      "trades": 100
+     }
+    },
+    "only if promised 3 or more": {
+     "1": {
+      "promised": 6.34,
+      "real": 1.98,
+      "realCI": [
+       -2.8,
+       6.15
+      ],
+      "shareReal": 0.31,
+      "shareRealCI": [
+       -0.49,
+       0.96
+      ],
+      "badForOwner": 0.42,
+      "fitPart": 1.58,
+      "trades": 12
+     },
+     "10": {
+      "promised": 5.8,
+      "real": 2.18,
+      "realCI": [
+       0.59,
+       3.62
+      ],
+      "shareReal": 0.38,
+      "shareRealCI": [
+       0.11,
+       0.6
+      ],
+      "badForOwner": 0.37,
+      "fitPart": 1.31,
+      "trades": 73
+     },
+     "100": {
+      "promised": 8.15,
+      "real": 3.59,
+      "realCI": [
+       2.18,
+       4.94
+      ],
+      "shareReal": 0.44,
+      "shareRealCI": [
+       0.27,
+       0.59
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 1.87,
+      "trades": 98
+     },
+     "1000": {
+      "promised": 10.38,
+      "real": 3.77,
+      "realCI": [
+       2.44,
+       5.22
+      ],
+      "shareReal": 0.36,
+      "shareRealCI": [
+       0.24,
+       0.49
+      ],
+      "badForOwner": 0.33,
+      "fitPart": 2.27,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.25,
+      "real": 4.01,
+      "realCI": [
+       2.67,
+       5.26
+      ],
+      "shareReal": 0.33,
+      "shareRealCI": [
+       0.22,
+       0.43
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 2.58,
+      "trades": 100
+     }
+    }
+   },
+   "realGainAgainstNoCorrection": {
+    "market only (share 0)": [
+     1.92,
+     0.56,
+     3.31
+    ],
+    "no correction (share 1)": [
+     0,
+     0,
+     0
+    ],
+    "measured share": [
+     1.64,
+     0.26,
+     3.15
+    ],
+    "twice the measured share": [
+     1.73,
+     0.36,
+     2.95
+    ],
+    "half the measured share": [
+     1.24,
+     -0.32,
+     2.69
+    ],
+    "two sources must agree": [
+     1.48,
+     -0.07,
+     3.03
+    ],
+    "average of two sources": [
+     1.1,
+     -0.55,
+     2.76
+    ],
+    "penalty for the number searched": [
+     0.7,
+     -0.38,
+     1.78
+    ],
+    "only if promised 3 or more": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "reliability 0.15, opinions differ by 3 points": {
+   "units": 100,
+   "unit": "made-up league",
+   "methods": {
+    "market only (share 0)": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -2.11,
+       -0.1
+      ],
+      "shareReal": 2.19,
+      "shareRealCI": [
+       -1.06,
+       12.78
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.37,
+      "real": 2.59,
+      "realCI": [
+       1.32,
+       3.82
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.57,
+       1.62
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 2.37,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.01,
+      "real": 3.97,
+      "realCI": [
+       2.82,
+       5.36
+      ],
+      "shareReal": 0.99,
+      "shareRealCI": [
+       0.7,
+       1.29
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 4.01,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.9,
+      "real": 3.8,
+      "realCI": [
+       2.49,
+       5
+      ],
+      "shareReal": 0.78,
+      "shareRealCI": [
+       0.52,
+       1.02
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 4.9,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.42,
+      "real": 5.93,
+      "realCI": [
+       4.59,
+       7.11
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.87,
+       1.31
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 5.42,
+      "trades": 100
+     }
+    },
+    "no correction (share 1)": {
+     "1": {
+      "promised": -0.81,
+      "real": -1.03,
+      "realCI": [
+       -2.08,
+       0.03
+      ],
+      "shareReal": 1.26,
+      "shareRealCI": [
+       -7.44,
+       8.46
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 6.39,
+      "real": 1.84,
+      "realCI": [
+       0.71,
+       3.16
+      ],
+      "shareReal": 0.29,
+      "shareRealCI": [
+       0.12,
+       0.49
+      ],
+      "badForOwner": 0.41,
+      "fitPart": 0.59,
+      "trades": 100
+     },
+     "100": {
+      "promised": 10.93,
+      "real": 3.25,
+      "realCI": [
+       2.06,
+       4.39
+      ],
+      "shareReal": 0.3,
+      "shareRealCI": [
+       0.19,
+       0.41
+      ],
+      "badForOwner": 0.34,
+      "fitPart": 1.43,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 14.13,
+      "real": 3.17,
+      "realCI": [
+       1.98,
+       4.4
+      ],
+      "shareReal": 0.22,
+      "shareRealCI": [
+       0.14,
+       0.3
+      ],
+      "badForOwner": 0.31,
+      "fitPart": 1.42,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 16.54,
+      "real": 4.5,
+      "realCI": [
+       2.93,
+       6.01
+      ],
+      "shareReal": 0.27,
+      "shareRealCI": [
+       0.18,
+       0.36
+      ],
+      "badForOwner": 0.27,
+      "fitPart": 1.86,
+      "trades": 100
+     }
+    },
+    "measured share": {
+     "1": {
+      "promised": -0.52,
+      "real": -1.03,
+      "realCI": [
+       -1.97,
+       -0.01
+      ],
+      "shareReal": 1.97,
+      "shareRealCI": [
+       -3.07,
+       9.66
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.48,
+      "real": 2.29,
+      "realCI": [
+       1.08,
+       3.34
+      ],
+      "shareReal": 0.92,
+      "shareRealCI": [
+       0.46,
+       1.31
+      ],
+      "badForOwner": 0.32,
+      "fitPart": 2.21,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.36,
+      "real": 4.41,
+      "realCI": [
+       3.17,
+       5.65
+      ],
+      "shareReal": 1.01,
+      "shareRealCI": [
+       0.74,
+       1.28
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 3.65,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 5.5,
+      "real": 4.98,
+      "realCI": [
+       3.66,
+       6.29
+      ],
+      "shareReal": 0.91,
+      "shareRealCI": [
+       0.65,
+       1.16
+      ],
+      "badForOwner": 0.23,
+      "fitPart": 4.47,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 6.24,
+      "real": 6.53,
+      "realCI": [
+       5.05,
+       7.91
+      ],
+      "shareReal": 1.05,
+      "shareRealCI": [
+       0.83,
+       1.26
+      ],
+      "badForOwner": 0.16,
+      "fitPart": 4.87,
+      "trades": 100
+     }
+    },
+    "twice the measured share": {
+     "1": {
+      "promised": -0.59,
+      "real": -1.03,
+      "realCI": [
+       -2.01,
+       0.02
+      ],
+      "shareReal": 1.73,
+      "shareRealCI": [
+       -2.74,
+       5.44
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.92,
+      "real": 2.42,
+      "realCI": [
+       1.15,
+       3.63
+      ],
+      "shareReal": 0.83,
+      "shareRealCI": [
+       0.41,
+       1.23
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 1.74,
+      "trades": 100
+     },
+     "100": {
+      "promised": 5.13,
+      "real": 5.22,
+      "realCI": [
+       3.99,
+       6.52
+      ],
+      "shareReal": 1.02,
+      "shareRealCI": [
+       0.8,
+       1.27
+      ],
+      "badForOwner": 0.23,
+      "fitPart": 3.14,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 6.64,
+      "real": 4.9,
+      "realCI": [
+       3.54,
+       6.37
+      ],
+      "shareReal": 0.74,
+      "shareRealCI": [
+       0.54,
+       0.96
+      ],
+      "badForOwner": 0.23,
+      "fitPart": 3.77,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 7.71,
+      "real": 5.39,
+      "realCI": [
+       4.08,
+       6.84
+      ],
+      "shareReal": 0.7,
+      "shareRealCI": [
+       0.54,
+       0.86
+      ],
+      "badForOwner": 0.24,
+      "fitPart": 4.15,
+      "trades": 100
+     }
+    },
+    "half the measured share": {
+     "1": {
+      "promised": -0.48,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       0.01
+      ],
+      "shareReal": 2.13,
+      "shareRealCI": [
+       -7,
+       9.76
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.39,
+      "real": 2.2,
+      "realCI": [
+       0.95,
+       3.42
+      ],
+      "shareReal": 0.92,
+      "shareRealCI": [
+       0.42,
+       1.4
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 2.3,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.12,
+      "real": 4.14,
+      "realCI": [
+       3,
+       5.36
+      ],
+      "shareReal": 1,
+      "shareRealCI": [
+       0.74,
+       1.28
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 3.95,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 5.08,
+      "real": 4.61,
+      "realCI": [
+       3.14,
+       5.75
+      ],
+      "shareReal": 0.91,
+      "shareRealCI": [
+       0.63,
+       1.12
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 4.72,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.66,
+      "real": 5.79,
+      "realCI": [
+       4.32,
+       7.16
+      ],
+      "shareReal": 1.02,
+      "shareRealCI": [
+       0.78,
+       1.26
+      ],
+      "badForOwner": 0.21,
+      "fitPart": 5.21,
+      "trades": 100
+     }
+    },
+    "two sources must agree": {
+     "1": {
+      "promised": -2.99,
+      "real": -1.03,
+      "realCI": [
+       -1.95,
+       0.05
+      ],
+      "shareReal": 0.34,
+      "shareRealCI": [
+       -0.01,
+       0.63
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.37,
+      "real": 1.43,
+      "realCI": [
+       0.33,
+       2.55
+      ],
+      "shareReal": 0.6,
+      "shareRealCI": [
+       0.14,
+       1.05
+      ],
+      "badForOwner": 0.4,
+      "fitPart": 0.85,
+      "trades": 100
+     },
+     "100": {
+      "promised": 6.17,
+      "real": 3.24,
+      "realCI": [
+       2.18,
+       4.29
+      ],
+      "shareReal": 0.52,
+      "shareRealCI": [
+       0.35,
+       0.7
+      ],
+      "badForOwner": 0.33,
+      "fitPart": 1.45,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 9.32,
+      "real": 3.95,
+      "realCI": [
+       2.69,
+       5.43
+      ],
+      "shareReal": 0.42,
+      "shareRealCI": [
+       0.29,
+       0.57
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 1.98,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 10.91,
+      "real": 5.66,
+      "realCI": [
+       4.36,
+       7.13
+      ],
+      "shareReal": 0.52,
+      "shareRealCI": [
+       0.4,
+       0.66
+      ],
+      "badForOwner": 0.2,
+      "fitPart": 2.34,
+      "trades": 100
+     }
+    },
+    "average of two sources": {
+     "1": {
+      "promised": -0.79,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       -0.01
+      ],
+      "shareReal": 1.29,
+      "shareRealCI": [
+       -1.62,
+       5.95
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 4.46,
+      "real": 2.18,
+      "realCI": [
+       1.11,
+       3.42
+      ],
+      "shareReal": 0.49,
+      "shareRealCI": [
+       0.25,
+       0.73
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 0.91,
+      "trades": 100
+     },
+     "100": {
+      "promised": 8.19,
+      "real": 3.44,
+      "realCI": [
+       2.3,
+       4.92
+      ],
+      "shareReal": 0.42,
+      "shareRealCI": [
+       0.28,
+       0.59
+      ],
+      "badForOwner": 0.32,
+      "fitPart": 1.75,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 10.86,
+      "real": 4.7,
+      "realCI": [
+       3.6,
+       5.9
+      ],
+      "shareReal": 0.43,
+      "shareRealCI": [
+       0.33,
+       0.55
+      ],
+      "badForOwner": 0.22,
+      "fitPart": 2.17,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.64,
+      "real": 5.43,
+      "realCI": [
+       4.06,
+       6.88
+      ],
+      "shareReal": 0.43,
+      "shareRealCI": [
+       0.32,
+       0.54
+      ],
+      "badForOwner": 0.24,
+      "fitPart": 2.5,
+      "trades": 100
+     }
+    },
+    "penalty for the number searched": {
+     "1": {
+      "promised": -3.81,
+      "real": -1.03,
+      "realCI": [
+       -1.92,
+       0
+      ],
+      "shareReal": 0.27,
+      "shareRealCI": [
+       0,
+       0.51
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.17,
+      "real": 1.51,
+      "realCI": [
+       0.33,
+       2.73
+      ],
+      "shareReal": 0.7,
+      "shareRealCI": [
+       0.19,
+       1.18
+      ],
+      "badForOwner": 0.37,
+      "fitPart": 0.72,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.22,
+      "real": 2.27,
+      "realCI": [
+       0.93,
+       3.63
+      ],
+      "shareReal": 0.54,
+      "shareRealCI": [
+       0.21,
+       0.85
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 0.92,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 5.34,
+      "real": 3.73,
+      "realCI": [
+       2.56,
+       5.01
+      ],
+      "shareReal": 0.7,
+      "shareRealCI": [
+       0.48,
+       0.94
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 1.24,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.86,
+      "real": 4.08,
+      "realCI": [
+       2.63,
+       5.39
+      ],
+      "shareReal": 0.7,
+      "shareRealCI": [
+       0.46,
+       0.95
+      ],
+      "badForOwner": 0.26,
+      "fitPart": 1.33,
+      "trades": 100
+     }
+    },
+    "only if promised 3 or more": {
+     "1": {
+      "promised": 6.71,
+      "real": 1.22,
+      "realCI": [
+       -2.68,
+       4.65
+      ],
+      "shareReal": 0.18,
+      "shareRealCI": [
+       -0.45,
+       0.67
+      ],
+      "badForOwner": 0.44,
+      "fitPart": 1.08,
+      "trades": 16
+     },
+     "10": {
+      "promised": 7.35,
+      "real": 2.2,
+      "realCI": [
+       0.65,
+       3.51
+      ],
+      "shareReal": 0.3,
+      "shareRealCI": [
+       0.1,
+       0.46
+      ],
+      "badForOwner": 0.39,
+      "fitPart": 0.85,
+      "trades": 83
+     },
+     "100": {
+      "promised": 10.93,
+      "real": 3.25,
+      "realCI": [
+       2,
+       4.41
+      ],
+      "shareReal": 0.3,
+      "shareRealCI": [
+       0.19,
+       0.41
+      ],
+      "badForOwner": 0.34,
+      "fitPart": 1.43,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 14.13,
+      "real": 3.17,
+      "realCI": [
+       1.88,
+       4.45
+      ],
+      "shareReal": 0.22,
+      "shareRealCI": [
+       0.13,
+       0.31
+      ],
+      "badForOwner": 0.31,
+      "fitPart": 1.42,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 16.54,
+      "real": 4.5,
+      "realCI": [
+       3.09,
+       6.14
+      ],
+      "shareReal": 0.27,
+      "shareRealCI": [
+       0.19,
+       0.37
+      ],
+      "badForOwner": 0.27,
+      "fitPart": 1.86,
+      "trades": 100
+     }
+    }
+   },
+   "realGainAgainstNoCorrection": {
+    "market only (share 0)": [
+     1.43,
+     -0.11,
+     3
+    ],
+    "no correction (share 1)": [
+     0,
+     0,
+     0
+    ],
+    "measured share": [
+     2.04,
+     0.44,
+     3.63
+    ],
+    "twice the measured share": [
+     0.89,
+     -0.43,
+     2.17
+    ],
+    "half the measured share": [
+     1.29,
+     -0.49,
+     3.13
+    ],
+    "two sources must agree": [
+     1.16,
+     -0.59,
+     2.76
+    ],
+    "average of two sources": [
+     0.93,
+     -0.64,
+     2.53
+    ],
+    "penalty for the number searched": [
+     -0.42,
+     -1.45,
+     0.59
+    ],
+    "only if promised 3 or more": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "reliability 0.3, opinions differ by 2 points": {
+   "units": 100,
+   "unit": "made-up league",
+   "methods": {
+    "market only (share 0)": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -2.11,
+       -0.1
+      ],
+      "shareReal": 2.19,
+      "shareRealCI": [
+       -1.06,
+       12.78
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.37,
+      "real": 2.59,
+      "realCI": [
+       1.32,
+       3.82
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.57,
+       1.62
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 2.37,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.01,
+      "real": 3.97,
+      "realCI": [
+       2.82,
+       5.36
+      ],
+      "shareReal": 0.99,
+      "shareRealCI": [
+       0.7,
+       1.29
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 4.01,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.9,
+      "real": 3.8,
+      "realCI": [
+       2.49,
+       5
+      ],
+      "shareReal": 0.78,
+      "shareRealCI": [
+       0.52,
+       1.02
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 4.9,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.42,
+      "real": 5.93,
+      "realCI": [
+       4.59,
+       7.11
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.87,
+       1.31
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 5.42,
+      "trades": 100
+     }
+    },
+    "no correction (share 1)": {
+     "1": {
+      "promised": -0.7,
+      "real": -1.03,
+      "realCI": [
+       -2.08,
+       0.03
+      ],
+      "shareReal": 1.46,
+      "shareRealCI": [
+       -7.77,
+       6.79
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 4.71,
+      "real": 1.78,
+      "realCI": [
+       0.52,
+       3.17
+      ],
+      "shareReal": 0.38,
+      "shareRealCI": [
+       0.12,
+       0.65
+      ],
+      "badForOwner": 0.39,
+      "fitPart": 0.87,
+      "trades": 100
+     },
+     "100": {
+      "promised": 8.06,
+      "real": 4.19,
+      "realCI": [
+       2.99,
+       5.39
+      ],
+      "shareReal": 0.52,
+      "shareRealCI": [
+       0.37,
+       0.66
+      ],
+      "badForOwner": 0.31,
+      "fitPart": 1.67,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 10.42,
+      "real": 5.21,
+      "realCI": [
+       4,
+       6.53
+      ],
+      "shareReal": 0.5,
+      "shareRealCI": [
+       0.39,
+       0.63
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 2.32,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.25,
+      "real": 5.37,
+      "realCI": [
+       3.84,
+       6.74
+      ],
+      "shareReal": 0.44,
+      "shareRealCI": [
+       0.32,
+       0.55
+      ],
+      "badForOwner": 0.19,
+      "fitPart": 2.52,
+      "trades": 100
+     }
+    },
+    "measured share": {
+     "1": {
+      "promised": -0.56,
+      "real": -1.03,
+      "realCI": [
+       -1.97,
+       -0.01
+      ],
+      "shareReal": 1.82,
+      "shareRealCI": [
+       -2.68,
+       9.47
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.58,
+      "real": 2.77,
+      "realCI": [
+       1.64,
+       3.86
+      ],
+      "shareReal": 1.07,
+      "shareRealCI": [
+       0.66,
+       1.48
+      ],
+      "badForOwner": 0.27,
+      "fitPart": 1.99,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.59,
+      "real": 4.93,
+      "realCI": [
+       3.69,
+       6.14
+      ],
+      "shareReal": 1.08,
+      "shareRealCI": [
+       0.81,
+       1.33
+      ],
+      "badForOwner": 0.26,
+      "fitPart": 3.5,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 5.83,
+      "real": 5.37,
+      "realCI": [
+       4.03,
+       6.66
+      ],
+      "shareReal": 0.92,
+      "shareRealCI": [
+       0.67,
+       1.17
+      ],
+      "badForOwner": 0.2,
+      "fitPart": 4.26,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 6.67,
+      "real": 6.5,
+      "realCI": [
+       4.94,
+       7.85
+      ],
+      "shareReal": 0.97,
+      "shareRealCI": [
+       0.76,
+       1.17
+      ],
+      "badForOwner": 0.18,
+      "fitPart": 4.63,
+      "trades": 100
+     }
+    },
+    "twice the measured share": {
+     "1": {
+      "promised": -0.6,
+      "real": -1.03,
+      "realCI": [
+       -2.01,
+       0.02
+      ],
+      "shareReal": 1.7,
+      "shareRealCI": [
+       -1.38,
+       8.7
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 3.38,
+      "real": 2.49,
+      "realCI": [
+       1.38,
+       3.67
+      ],
+      "shareReal": 0.74,
+      "shareRealCI": [
+       0.45,
+       1.05
+      ],
+      "badForOwner": 0.32,
+      "fitPart": 1.36,
+      "trades": 100
+     },
+     "100": {
+      "promised": 5.84,
+      "real": 4.91,
+      "realCI": [
+       3.79,
+       6.07
+      ],
+      "shareReal": 0.84,
+      "shareRealCI": [
+       0.66,
+       1.04
+      ],
+      "badForOwner": 0.26,
+      "fitPart": 2.53,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 7.58,
+      "real": 5.56,
+      "realCI": [
+       4.17,
+       6.99
+      ],
+      "shareReal": 0.73,
+      "shareRealCI": [
+       0.56,
+       0.9
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 3.15,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 8.83,
+      "real": 6.03,
+      "realCI": [
+       4.51,
+       7.63
+      ],
+      "shareReal": 0.68,
+      "shareRealCI": [
+       0.52,
+       0.85
+      ],
+      "badForOwner": 0.2,
+      "fitPart": 3.67,
+      "trades": 100
+     }
+    },
+    "half the measured share": {
+     "1": {
+      "promised": -0.49,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       0.01
+      ],
+      "shareReal": 2.07,
+      "shareRealCI": [
+       -5.35,
+       8.89
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.42,
+      "real": 2.43,
+      "realCI": [
+       1.24,
+       3.58
+      ],
+      "shareReal": 1,
+      "shareRealCI": [
+       0.54,
+       1.48
+      ],
+      "badForOwner": 0.34,
+      "fitPart": 2.29,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.18,
+      "real": 4.62,
+      "realCI": [
+       3.45,
+       5.83
+      ],
+      "shareReal": 1.11,
+      "shareRealCI": [
+       0.84,
+       1.38
+      ],
+      "badForOwner": 0.26,
+      "fitPart": 3.85,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 5.2,
+      "real": 5,
+      "realCI": [
+       3.62,
+       6.29
+      ],
+      "shareReal": 0.96,
+      "shareRealCI": [
+       0.7,
+       1.22
+      ],
+      "badForOwner": 0.22,
+      "fitPart": 4.63,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.83,
+      "real": 6.53,
+      "realCI": [
+       5.11,
+       7.85
+      ],
+      "shareReal": 1.12,
+      "shareRealCI": [
+       0.88,
+       1.33
+      ],
+      "badForOwner": 0.16,
+      "fitPart": 5.04,
+      "trades": 100
+     }
+    },
+    "two sources must agree": {
+     "1": {
+      "promised": -2.19,
+      "real": -1.03,
+      "realCI": [
+       -1.95,
+       0.05
+      ],
+      "shareReal": 0.47,
+      "shareRealCI": [
+       -0.02,
+       0.86
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.06,
+      "real": 2.29,
+      "realCI": [
+       1.2,
+       3.44
+      ],
+      "shareReal": 1.11,
+      "shareRealCI": [
+       0.6,
+       1.74
+      ],
+      "badForOwner": 0.33,
+      "fitPart": 1.21,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.99,
+      "real": 4.5,
+      "realCI": [
+       3.44,
+       5.59
+      ],
+      "shareReal": 0.9,
+      "shareRealCI": [
+       0.69,
+       1.13
+      ],
+      "badForOwner": 0.22,
+      "fitPart": 2.19,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 7.1,
+      "real": 4.85,
+      "realCI": [
+       3.54,
+       6.08
+      ],
+      "shareReal": 0.68,
+      "shareRealCI": [
+       0.51,
+       0.85
+      ],
+      "badForOwner": 0.26,
+      "fitPart": 2.61,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 8.5,
+      "real": 7.1,
+      "realCI": [
+       5.6,
+       8.57
+      ],
+      "shareReal": 0.83,
+      "shareRealCI": [
+       0.67,
+       0.99
+      ],
+      "badForOwner": 0.12,
+      "fitPart": 3.12,
+      "trades": 100
+     }
+    },
+    "average of two sources": {
+     "1": {
+      "promised": -0.75,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       -0.01
+      ],
+      "shareReal": 1.36,
+      "shareRealCI": [
+       -0.32,
+       5.84
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 3.53,
+      "real": 2.91,
+      "realCI": [
+       1.66,
+       4.18
+      ],
+      "shareReal": 0.82,
+      "shareRealCI": [
+       0.49,
+       1.14
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 1.2,
+      "trades": 100
+     },
+     "100": {
+      "promised": 6.34,
+      "real": 4.83,
+      "realCI": [
+       3.67,
+       6.13
+      ],
+      "shareReal": 0.76,
+      "shareRealCI": [
+       0.59,
+       0.96
+      ],
+      "badForOwner": 0.24,
+      "fitPart": 2.19,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 8.38,
+      "real": 5.88,
+      "realCI": [
+       4.71,
+       7.06
+      ],
+      "shareReal": 0.7,
+      "shareRealCI": [
+       0.57,
+       0.85
+      ],
+      "badForOwner": 0.18,
+      "fitPart": 2.91,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 9.79,
+      "real": 7.48,
+      "realCI": [
+       6.27,
+       8.93
+      ],
+      "shareReal": 0.76,
+      "shareRealCI": [
+       0.65,
+       0.91
+      ],
+      "badForOwner": 0.11,
+      "fitPart": 3.13,
+      "trades": 100
+     }
+    },
+    "penalty for the number searched": {
+     "1": {
+      "promised": -2.69,
+      "real": -1.03,
+      "realCI": [
+       -1.92,
+       0
+      ],
+      "shareReal": 0.38,
+      "shareRealCI": [
+       0,
+       0.71
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 1.93,
+      "real": 1.45,
+      "realCI": [
+       0.26,
+       2.72
+      ],
+      "shareReal": 0.75,
+      "shareRealCI": [
+       0.15,
+       1.27
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 1.06,
+      "trades": 100
+     },
+     "100": {
+      "promised": 3.55,
+      "real": 3.7,
+      "realCI": [
+       2.46,
+       5.1
+      ],
+      "shareReal": 1.04,
+      "shareRealCI": [
+       0.7,
+       1.39
+      ],
+      "badForOwner": 0.31,
+      "fitPart": 1.53,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.55,
+      "real": 5.28,
+      "realCI": [
+       4.14,
+       6.52
+      ],
+      "shareReal": 1.16,
+      "shareRealCI": [
+       0.92,
+       1.44
+      ],
+      "badForOwner": 0.24,
+      "fitPart": 2,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 4.95,
+      "real": 6.03,
+      "realCI": [
+       4.84,
+       7.31
+      ],
+      "shareReal": 1.22,
+      "shareRealCI": [
+       0.98,
+       1.5
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 2.1,
+      "trades": 100
+     }
+    },
+    "only if promised 3 or more": {
+     "1": {
+      "promised": 6.61,
+      "real": 3.26,
+      "realCI": [
+       -0.53,
+       6.91
+      ],
+      "shareReal": 0.49,
+      "shareRealCI": [
+       -0.07,
+       1.07
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 2.02,
+      "trades": 11
+     },
+     "10": {
+      "promised": 5.77,
+      "real": 2.85,
+      "realCI": [
+       1.37,
+       4.3
+      ],
+      "shareReal": 0.49,
+      "shareRealCI": [
+       0.24,
+       0.71
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 1.24,
+      "trades": 75
+     },
+     "100": {
+      "promised": 8.17,
+      "real": 4.09,
+      "realCI": [
+       2.81,
+       5.32
+      ],
+      "shareReal": 0.5,
+      "shareRealCI": [
+       0.35,
+       0.65
+      ],
+      "badForOwner": 0.32,
+      "fitPart": 1.72,
+      "trades": 98
+     },
+     "1000": {
+      "promised": 10.42,
+      "real": 5.21,
+      "realCI": [
+       3.97,
+       6.81
+      ],
+      "shareReal": 0.5,
+      "shareRealCI": [
+       0.39,
+       0.64
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 2.32,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.25,
+      "real": 5.37,
+      "realCI": [
+       3.96,
+       6.64
+      ],
+      "shareReal": 0.44,
+      "shareRealCI": [
+       0.33,
+       0.54
+      ],
+      "badForOwner": 0.19,
+      "fitPart": 2.52,
+      "trades": 100
+     }
+    }
+   },
+   "realGainAgainstNoCorrection": {
+    "market only (share 0)": [
+     0.56,
+     -0.79,
+     2.05
+    ],
+    "no correction (share 1)": [
+     0,
+     0,
+     0
+    ],
+    "measured share": [
+     1.12,
+     -0.08,
+     2.54
+    ],
+    "twice the measured share": [
+     0.66,
+     -0.43,
+     1.68
+    ],
+    "half the measured share": [
+     1.16,
+     -0.29,
+     2.64
+    ],
+    "two sources must agree": [
+     1.73,
+     0.41,
+     3.13
+    ],
+    "average of two sources": [
+     2.11,
+     0.62,
+     3.64
+    ],
+    "penalty for the number searched": [
+     0.66,
+     -0.41,
+     1.76
+    ],
+    "only if promised 3 or more": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "reliability 0.5, opinions differ by 2 points": {
+   "units": 100,
+   "unit": "made-up league",
+   "methods": {
+    "market only (share 0)": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -2.11,
+       -0.1
+      ],
+      "shareReal": 2.19,
+      "shareRealCI": [
+       -1.06,
+       12.78
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.37,
+      "real": 2.59,
+      "realCI": [
+       1.32,
+       3.82
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.57,
+       1.62
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 2.37,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.01,
+      "real": 3.97,
+      "realCI": [
+       2.82,
+       5.36
+      ],
+      "shareReal": 0.99,
+      "shareRealCI": [
+       0.7,
+       1.29
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 4.01,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.9,
+      "real": 3.8,
+      "realCI": [
+       2.49,
+       5
+      ],
+      "shareReal": 0.78,
+      "shareRealCI": [
+       0.52,
+       1.02
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 4.9,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.42,
+      "real": 5.93,
+      "realCI": [
+       4.59,
+       7.11
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.87,
+       1.31
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 5.42,
+      "trades": 100
+     }
+    },
+    "no correction (share 1)": {
+     "1": {
+      "promised": -0.75,
+      "real": -1.03,
+      "realCI": [
+       -2.08,
+       0.03
+      ],
+      "shareReal": 1.37,
+      "shareRealCI": [
+       -7.41,
+       5.92
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 4.7,
+      "real": 2.13,
+      "realCI": [
+       0.89,
+       3.5
+      ],
+      "shareReal": 0.45,
+      "shareRealCI": [
+       0.21,
+       0.71
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 0.97,
+      "trades": 100
+     },
+     "100": {
+      "promised": 8.07,
+      "real": 5.26,
+      "realCI": [
+       4.13,
+       6.41
+      ],
+      "shareReal": 0.65,
+      "shareRealCI": [
+       0.52,
+       0.79
+      ],
+      "badForOwner": 0.21,
+      "fitPart": 1.86,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 10.45,
+      "real": 6.31,
+      "realCI": [
+       5.19,
+       7.66
+      ],
+      "shareReal": 0.6,
+      "shareRealCI": [
+       0.51,
+       0.73
+      ],
+      "badForOwner": 0.18,
+      "fitPart": 2.3,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.22,
+      "real": 7.2,
+      "realCI": [
+       6.02,
+       8.42
+      ],
+      "shareReal": 0.59,
+      "shareRealCI": [
+       0.5,
+       0.69
+      ],
+      "badForOwner": 0.09,
+      "fitPart": 2.63,
+      "trades": 100
+     }
+    },
+    "measured share": {
+     "1": {
+      "promised": -0.65,
+      "real": -1.03,
+      "realCI": [
+       -1.97,
+       -0.01
+      ],
+      "shareReal": 1.57,
+      "shareRealCI": [
+       -0.47,
+       7.56
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 3.05,
+      "real": 2.95,
+      "realCI": [
+       1.74,
+       4.1
+      ],
+      "shareReal": 0.97,
+      "shareRealCI": [
+       0.59,
+       1.29
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 1.6,
+      "trades": 100
+     },
+     "100": {
+      "promised": 5.36,
+      "real": 6.19,
+      "realCI": [
+       5.02,
+       7.42
+      ],
+      "shareReal": 1.16,
+      "shareRealCI": [
+       0.95,
+       1.35
+      ],
+      "badForOwner": 0.2,
+      "fitPart": 2.9,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 6.91,
+      "real": 6.6,
+      "realCI": [
+       5.33,
+       7.88
+      ],
+      "shareReal": 0.95,
+      "shareRealCI": [
+       0.77,
+       1.15
+      ],
+      "badForOwner": 0.14,
+      "fitPart": 3.51,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 8.05,
+      "real": 8.8,
+      "realCI": [
+       7.33,
+       10.04
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.92,
+       1.23
+      ],
+      "badForOwner": 0.08,
+      "fitPart": 3.99,
+      "trades": 100
+     }
+    },
+    "twice the measured share": {
+     "1": {
+      "promised": -0.75,
+      "real": -1.03,
+      "realCI": [
+       -2.01,
+       0.02
+      ],
+      "shareReal": 1.37,
+      "shareRealCI": [
+       -0.74,
+       5.35
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 4.7,
+      "real": 2.13,
+      "realCI": [
+       1,
+       3.44
+      ],
+      "shareReal": 0.45,
+      "shareRealCI": [
+       0.22,
+       0.7
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 0.97,
+      "trades": 100
+     },
+     "100": {
+      "promised": 8.07,
+      "real": 5.26,
+      "realCI": [
+       4.19,
+       6.49
+      ],
+      "shareReal": 0.65,
+      "shareRealCI": [
+       0.53,
+       0.8
+      ],
+      "badForOwner": 0.21,
+      "fitPart": 1.86,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 10.45,
+      "real": 6.31,
+      "realCI": [
+       4.97,
+       7.56
+      ],
+      "shareReal": 0.6,
+      "shareRealCI": [
+       0.48,
+       0.72
+      ],
+      "badForOwner": 0.18,
+      "fitPart": 2.3,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.22,
+      "real": 7.2,
+      "realCI": [
+       5.91,
+       8.54
+      ],
+      "shareReal": 0.59,
+      "shareRealCI": [
+       0.48,
+       0.69
+      ],
+      "badForOwner": 0.09,
+      "fitPart": 2.63,
+      "trades": 100
+     }
+    },
+    "half the measured share": {
+     "1": {
+      "promised": -0.55,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       0.01
+      ],
+      "shareReal": 1.87,
+      "shareRealCI": [
+       -5.42,
+       7.08
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.5,
+      "real": 2.88,
+      "realCI": [
+       1.74,
+       4.04
+      ],
+      "shareReal": 1.15,
+      "shareRealCI": [
+       0.72,
+       1.59
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 2.11,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.43,
+      "real": 5.25,
+      "realCI": [
+       4.1,
+       6.37
+      ],
+      "shareReal": 1.18,
+      "shareRealCI": [
+       0.93,
+       1.43
+      ],
+      "badForOwner": 0.23,
+      "fitPart": 3.59,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 5.59,
+      "real": 6.16,
+      "realCI": [
+       4.68,
+       7.51
+      ],
+      "shareReal": 1.1,
+      "shareRealCI": [
+       0.86,
+       1.34
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 4.4,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 6.36,
+      "real": 7.74,
+      "realCI": [
+       6.37,
+       9.14
+      ],
+      "shareReal": 1.22,
+      "shareRealCI": [
+       1.01,
+       1.44
+      ],
+      "badForOwner": 0.12,
+      "fitPart": 4.81,
+      "trades": 100
+     }
+    },
+    "two sources must agree": {
+     "1": {
+      "promised": -2.19,
+      "real": -1.03,
+      "realCI": [
+       -1.95,
+       0.05
+      ],
+      "shareReal": 0.47,
+      "shareRealCI": [
+       -0.02,
+       0.84
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.15,
+      "real": 3.19,
+      "realCI": [
+       2.01,
+       4.54
+      ],
+      "shareReal": 1.48,
+      "shareRealCI": [
+       0.98,
+       2.14
+      ],
+      "badForOwner": 0.29,
+      "fitPart": 1.17,
+      "trades": 100
+     },
+     "100": {
+      "promised": 5.13,
+      "real": 6.02,
+      "realCI": [
+       5.06,
+       7.06
+      ],
+      "shareReal": 1.17,
+      "shareRealCI": [
+       0.97,
+       1.4
+      ],
+      "badForOwner": 0.14,
+      "fitPart": 2.14,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 7.22,
+      "real": 6.54,
+      "realCI": [
+       5.33,
+       7.6
+      ],
+      "shareReal": 0.91,
+      "shareRealCI": [
+       0.75,
+       1.05
+      ],
+      "badForOwner": 0.16,
+      "fitPart": 2.57,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 8.69,
+      "real": 9.32,
+      "realCI": [
+       7.83,
+       10.78
+      ],
+      "shareReal": 1.07,
+      "shareRealCI": [
+       0.91,
+       1.23
+      ],
+      "badForOwner": 0.07,
+      "fitPart": 3.09,
+      "trades": 100
+     }
+    },
+    "average of two sources": {
+     "1": {
+      "promised": -0.8,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       -0.01
+      ],
+      "shareReal": 1.28,
+      "shareRealCI": [
+       -0.07,
+       4.11
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 3.62,
+      "real": 3.56,
+      "realCI": [
+       2.37,
+       4.83
+      ],
+      "shareReal": 0.98,
+      "shareRealCI": [
+       0.68,
+       1.3
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 1.17,
+      "trades": 100
+     },
+     "100": {
+      "promised": 6.44,
+      "real": 5.98,
+      "realCI": [
+       4.87,
+       7.16
+      ],
+      "shareReal": 0.93,
+      "shareRealCI": [
+       0.78,
+       1.1
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 2.19,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 8.51,
+      "real": 7.85,
+      "realCI": [
+       6.77,
+       9.1
+      ],
+      "shareReal": 0.92,
+      "shareRealCI": [
+       0.8,
+       1.06
+      ],
+      "badForOwner": 0.07,
+      "fitPart": 2.73,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 10.02,
+      "real": 10.18,
+      "realCI": [
+       8.89,
+       11.56
+      ],
+      "shareReal": 1.02,
+      "shareRealCI": [
+       0.89,
+       1.15
+      ],
+      "badForOwner": 0.04,
+      "fitPart": 3.08,
+      "trades": 100
+     }
+    },
+    "penalty for the number searched": {
+     "1": {
+      "promised": -2.74,
+      "real": -1.03,
+      "realCI": [
+       -1.92,
+       0
+      ],
+      "shareReal": 0.37,
+      "shareRealCI": [
+       0,
+       0.69
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 1.9,
+      "real": 1.96,
+      "realCI": [
+       0.65,
+       3.19
+      ],
+      "shareReal": 1.03,
+      "shareRealCI": [
+       0.41,
+       1.54
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 0.95,
+      "trades": 100
+     },
+     "100": {
+      "promised": 3.52,
+      "real": 4.7,
+      "realCI": [
+       3.58,
+       6.02
+      ],
+      "shareReal": 1.34,
+      "shareRealCI": [
+       1.02,
+       1.69
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 1.53,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.6,
+      "real": 6.29,
+      "realCI": [
+       5.09,
+       7.53
+      ],
+      "shareReal": 1.37,
+      "shareRealCI": [
+       1.11,
+       1.64
+      ],
+      "badForOwner": 0.18,
+      "fitPart": 1.94,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 4.99,
+      "real": 7.53,
+      "realCI": [
+       6.16,
+       8.8
+      ],
+      "shareReal": 1.51,
+      "shareRealCI": [
+       1.23,
+       1.8
+      ],
+      "badForOwner": 0.13,
+      "fitPart": 2.44,
+      "trades": 100
+     }
+    },
+    "only if promised 3 or more": {
+     "1": {
+      "promised": 6.54,
+      "real": 3.26,
+      "realCI": [
+       -0.53,
+       6.91
+      ],
+      "shareReal": 0.5,
+      "shareRealCI": [
+       -0.07,
+       1.05
+      ],
+      "badForOwner": 0.36,
+      "fitPart": 2.02,
+      "trades": 11
+     },
+     "10": {
+      "promised": 5.88,
+      "real": 3.27,
+      "realCI": [
+       1.72,
+       4.63
+      ],
+      "shareReal": 0.56,
+      "shareRealCI": [
+       0.3,
+       0.76
+      ],
+      "badForOwner": 0.32,
+      "fitPart": 1.33,
+      "trades": 73
+     },
+     "100": {
+      "promised": 8.07,
+      "real": 5.26,
+      "realCI": [
+       4.04,
+       6.29
+      ],
+      "shareReal": 0.65,
+      "shareRealCI": [
+       0.5,
+       0.78
+      ],
+      "badForOwner": 0.21,
+      "fitPart": 1.86,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 10.45,
+      "real": 6.31,
+      "realCI": [
+       5.01,
+       7.91
+      ],
+      "shareReal": 0.6,
+      "shareRealCI": [
+       0.49,
+       0.74
+      ],
+      "badForOwner": 0.18,
+      "fitPart": 2.3,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.22,
+      "real": 7.2,
+      "realCI": [
+       5.86,
+       8.47
+      ],
+      "shareReal": 0.59,
+      "shareRealCI": [
+       0.48,
+       0.68
+      ],
+      "badForOwner": 0.09,
+      "fitPart": 2.63,
+      "trades": 100
+     }
+    }
+   },
+   "realGainAgainstNoCorrection": {
+    "market only (share 0)": [
+     -1.27,
+     -2.62,
+     0.11
+    ],
+    "no correction (share 1)": [
+     0,
+     0,
+     0
+    ],
+    "measured share": [
+     1.61,
+     0.61,
+     2.69
+    ],
+    "twice the measured share": [
+     0,
+     0,
+     0
+    ],
+    "half the measured share": [
+     0.54,
+     -0.78,
+     1.9
+    ],
+    "two sources must agree": [
+     2.12,
+     0.77,
+     3.53
+    ],
+    "average of two sources": [
+     2.98,
+     1.53,
+     4.45
+    ],
+    "penalty for the number searched": [
+     0.33,
+     -0.57,
+     1.21
+    ],
+    "only if promised 3 or more": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "reliability 0.8, opinions differ by 2 points": {
+   "units": 100,
+   "unit": "made-up league",
+   "methods": {
+    "market only (share 0)": {
+     "1": {
+      "promised": -0.47,
+      "real": -1.03,
+      "realCI": [
+       -2.11,
+       -0.1
+      ],
+      "shareReal": 2.19,
+      "shareRealCI": [
+       -1.06,
+       12.78
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.37,
+      "real": 2.59,
+      "realCI": [
+       1.32,
+       3.82
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.57,
+       1.62
+      ],
+      "badForOwner": 0.35,
+      "fitPart": 2.37,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.01,
+      "real": 3.97,
+      "realCI": [
+       2.82,
+       5.36
+      ],
+      "shareReal": 0.99,
+      "shareRealCI": [
+       0.7,
+       1.29
+      ],
+      "badForOwner": 0.28,
+      "fitPart": 4.01,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.9,
+      "real": 3.8,
+      "realCI": [
+       2.49,
+       5
+      ],
+      "shareReal": 0.78,
+      "shareRealCI": [
+       0.52,
+       1.02
+      ],
+      "badForOwner": 0.3,
+      "fitPart": 4.9,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.42,
+      "real": 5.93,
+      "realCI": [
+       4.59,
+       7.11
+      ],
+      "shareReal": 1.09,
+      "shareRealCI": [
+       0.87,
+       1.31
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 5.42,
+      "trades": 100
+     }
+    },
+    "no correction (share 1)": {
+     "1": {
+      "promised": -0.83,
+      "real": -1.03,
+      "realCI": [
+       -2.08,
+       0.03
+      ],
+      "shareReal": 1.24,
+      "shareRealCI": [
+       -0.42,
+       8.27
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 4.68,
+      "real": 3.71,
+      "realCI": [
+       2.46,
+       4.82
+      ],
+      "shareReal": 0.79,
+      "shareRealCI": [
+       0.57,
+       0.99
+      ],
+      "badForOwner": 0.23,
+      "fitPart": 0.97,
+      "trades": 100
+     },
+     "100": {
+      "promised": 8.01,
+      "real": 7.14,
+      "realCI": [
+       6.1,
+       8.27
+      ],
+      "shareReal": 0.89,
+      "shareRealCI": [
+       0.76,
+       1.02
+      ],
+      "badForOwner": 0.13,
+      "fitPart": 1.94,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 10.48,
+      "real": 8.89,
+      "realCI": [
+       7.78,
+       10.02
+      ],
+      "shareReal": 0.85,
+      "shareRealCI": [
+       0.74,
+       0.95
+      ],
+      "badForOwner": 0.08,
+      "fitPart": 2.08,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.19,
+      "real": 10.3,
+      "realCI": [
+       9.04,
+       11.49
+      ],
+      "shareReal": 0.84,
+      "shareRealCI": [
+       0.75,
+       0.94
+      ],
+      "badForOwner": 0.02,
+      "fitPart": 2.54,
+      "trades": 100
+     }
+    },
+    "measured share": {
+     "1": {
+      "promised": -0.78,
+      "real": -1.03,
+      "realCI": [
+       -1.97,
+       -0.01
+      ],
+      "shareReal": 1.32,
+      "shareRealCI": [
+       -0.06,
+       4.43
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 4,
+      "real": 3.98,
+      "realCI": [
+       2.73,
+       5.16
+      ],
+      "shareReal": 1,
+      "shareRealCI": [
+       0.73,
+       1.24
+      ],
+      "badForOwner": 0.22,
+      "fitPart": 1.13,
+      "trades": 100
+     },
+     "100": {
+      "promised": 6.95,
+      "real": 7.3,
+      "realCI": [
+       6.23,
+       8.42
+      ],
+      "shareReal": 1.05,
+      "shareRealCI": [
+       0.9,
+       1.21
+      ],
+      "badForOwner": 0.12,
+      "fitPart": 2.15,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 8.96,
+      "real": 8.98,
+      "realCI": [
+       7.79,
+       10.08
+      ],
+      "shareReal": 1,
+      "shareRealCI": [
+       0.89,
+       1.12
+      ],
+      "badForOwner": 0.08,
+      "fitPart": 2.53,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 10.52,
+      "real": 11.04,
+      "realCI": [
+       9.63,
+       12.39
+      ],
+      "shareReal": 1.05,
+      "shareRealCI": [
+       0.93,
+       1.17
+      ],
+      "badForOwner": 0.03,
+      "fitPart": 3.06,
+      "trades": 100
+     }
+    },
+    "twice the measured share": {
+     "1": {
+      "promised": -0.83,
+      "real": -1.03,
+      "realCI": [
+       -2.01,
+       0.02
+      ],
+      "shareReal": 1.24,
+      "shareRealCI": [
+       -0.54,
+       3.34
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 4.68,
+      "real": 3.71,
+      "realCI": [
+       2.6,
+       4.86
+      ],
+      "shareReal": 0.79,
+      "shareRealCI": [
+       0.57,
+       1.01
+      ],
+      "badForOwner": 0.23,
+      "fitPart": 0.97,
+      "trades": 100
+     },
+     "100": {
+      "promised": 8.01,
+      "real": 7.14,
+      "realCI": [
+       5.96,
+       8.31
+      ],
+      "shareReal": 0.89,
+      "shareRealCI": [
+       0.75,
+       1.04
+      ],
+      "badForOwner": 0.13,
+      "fitPart": 1.94,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 10.48,
+      "real": 8.89,
+      "realCI": [
+       7.85,
+       9.99
+      ],
+      "shareReal": 0.85,
+      "shareRealCI": [
+       0.76,
+       0.95
+      ],
+      "badForOwner": 0.08,
+      "fitPart": 2.08,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.19,
+      "real": 10.3,
+      "realCI": [
+       9.02,
+       11.59
+      ],
+      "shareReal": 0.84,
+      "shareRealCI": [
+       0.75,
+       0.95
+      ],
+      "badForOwner": 0.02,
+      "fitPart": 2.54,
+      "trades": 100
+     }
+    },
+    "half the measured share": {
+     "1": {
+      "promised": -0.66,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       0.01
+      ],
+      "shareReal": 1.55,
+      "shareRealCI": [
+       -0.1,
+       6.57
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.77,
+      "real": 3.69,
+      "realCI": [
+       2.52,
+       4.88
+      ],
+      "shareReal": 1.33,
+      "shareRealCI": [
+       0.97,
+       1.72
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 1.78,
+      "trades": 100
+     },
+     "100": {
+      "promised": 4.99,
+      "real": 8.43,
+      "realCI": [
+       7.37,
+       9.38
+      ],
+      "shareReal": 1.69,
+      "shareRealCI": [
+       1.47,
+       1.92
+      ],
+      "badForOwner": 0.11,
+      "fitPart": 3.11,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 6.31,
+      "real": 9.19,
+      "realCI": [
+       7.99,
+       10.38
+      ],
+      "shareReal": 1.46,
+      "shareRealCI": [
+       1.29,
+       1.64
+      ],
+      "badForOwner": 0.04,
+      "fitPart": 3.82,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 7.33,
+      "real": 10.56,
+      "realCI": [
+       9.2,
+       11.98
+      ],
+      "shareReal": 1.44,
+      "shareRealCI": [
+       1.27,
+       1.62
+      ],
+      "badForOwner": 0.04,
+      "fitPart": 4.21,
+      "trades": 100
+     }
+    },
+    "two sources must agree": {
+     "1": {
+      "promised": -2.14,
+      "real": -1.03,
+      "realCI": [
+       -1.95,
+       0.05
+      ],
+      "shareReal": 0.48,
+      "shareRealCI": [
+       -0.02,
+       0.83
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 2.45,
+      "real": 4.67,
+      "realCI": [
+       3.71,
+       5.77
+      ],
+      "shareReal": 1.91,
+      "shareRealCI": [
+       1.58,
+       2.33
+      ],
+      "badForOwner": 0.19,
+      "fitPart": 1.05,
+      "trades": 100
+     },
+     "100": {
+      "promised": 5.44,
+      "real": 7.82,
+      "realCI": [
+       6.86,
+       8.92
+      ],
+      "shareReal": 1.44,
+      "shareRealCI": [
+       1.26,
+       1.65
+      ],
+      "badForOwner": 0.08,
+      "fitPart": 2.15,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 7.55,
+      "real": 9.74,
+      "realCI": [
+       8.64,
+       10.77
+      ],
+      "shareReal": 1.29,
+      "shareRealCI": [
+       1.16,
+       1.41
+      ],
+      "badForOwner": 0.03,
+      "fitPart": 2.62,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 9.2,
+      "real": 11.37,
+      "realCI": [
+       10.12,
+       12.55
+      ],
+      "shareReal": 1.24,
+      "shareRealCI": [
+       1.1,
+       1.36
+      ],
+      "badForOwner": 0.04,
+      "fitPart": 3.05,
+      "trades": 100
+     }
+    },
+    "average of two sources": {
+     "1": {
+      "promised": -0.89,
+      "real": -1.03,
+      "realCI": [
+       -1.99,
+       -0.01
+      ],
+      "shareReal": 1.16,
+      "shareRealCI": [
+       0.02,
+       3.25
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 3.82,
+      "real": 4.94,
+      "realCI": [
+       3.75,
+       6.18
+      ],
+      "shareReal": 1.29,
+      "shareRealCI": [
+       1.04,
+       1.56
+      ],
+      "badForOwner": 0.2,
+      "fitPart": 1.05,
+      "trades": 100
+     },
+     "100": {
+      "promised": 6.77,
+      "real": 8.82,
+      "realCI": [
+       7.71,
+       10.1
+      ],
+      "shareReal": 1.3,
+      "shareRealCI": [
+       1.15,
+       1.45
+      ],
+      "badForOwner": 0.06,
+      "fitPart": 2.24,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 8.93,
+      "real": 10.32,
+      "realCI": [
+       9.29,
+       11.45
+      ],
+      "shareReal": 1.16,
+      "shareRealCI": [
+       1.04,
+       1.28
+      ],
+      "badForOwner": 0.03,
+      "fitPart": 2.55,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 10.5,
+      "real": 12.21,
+      "realCI": [
+       10.85,
+       13.62
+      ],
+      "shareReal": 1.16,
+      "shareRealCI": [
+       1.05,
+       1.3
+      ],
+      "badForOwner": 0.01,
+      "fitPart": 3.01,
+      "trades": 100
+     }
+    },
+    "penalty for the number searched": {
+     "1": {
+      "promised": -2.82,
+      "real": -1.03,
+      "realCI": [
+       -1.92,
+       0
+      ],
+      "shareReal": 0.36,
+      "shareRealCI": [
+       0,
+       0.67
+      ],
+      "badForOwner": 0.55,
+      "fitPart": -0.47,
+      "trades": 100
+     },
+     "10": {
+      "promised": 1.81,
+      "real": 3.03,
+      "realCI": [
+       1.78,
+       4.01
+      ],
+      "shareReal": 1.67,
+      "shareRealCI": [
+       1.14,
+       2.27
+      ],
+      "badForOwner": 0.23,
+      "fitPart": 0.97,
+      "trades": 100
+     },
+     "100": {
+      "promised": 3.46,
+      "real": 6.35,
+      "realCI": [
+       5.17,
+       7.63
+      ],
+      "shareReal": 1.83,
+      "shareRealCI": [
+       1.51,
+       2.23
+      ],
+      "badForOwner": 0.13,
+      "fitPart": 1.46,
+      "trades": 100
+     },
+     "1000": {
+      "promised": 4.65,
+      "real": 8.79,
+      "realCI": [
+       7.6,
+       9.98
+      ],
+      "shareReal": 1.89,
+      "shareRealCI": [
+       1.63,
+       2.19
+      ],
+      "badForOwner": 0.07,
+      "fitPart": 1.84,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 5.01,
+      "real": 9.58,
+      "realCI": [
+       8.38,
+       10.8
+      ],
+      "shareReal": 1.91,
+      "shareRealCI": [
+       1.63,
+       2.2
+      ],
+      "badForOwner": 0.07,
+      "fitPart": 2.28,
+      "trades": 100
+     }
+    },
+    "only if promised 3 or more": {
+     "1": {
+      "promised": 6.18,
+      "real": 4.53,
+      "realCI": [
+       1.09,
+       7.95
+      ],
+      "shareReal": 0.73,
+      "shareRealCI": [
+       0.23,
+       1.35
+      ],
+      "badForOwner": 0.25,
+      "fitPart": 2.22,
+      "trades": 12
+     },
+     "10": {
+      "promised": 6.2,
+      "real": 4.8,
+      "realCI": [
+       3.43,
+       6.19
+      ],
+      "shareReal": 0.77,
+      "shareRealCI": [
+       0.55,
+       0.98
+      ],
+      "badForOwner": 0.17,
+      "fitPart": 1.41,
+      "trades": 66
+     },
+     "100": {
+      "promised": 8.06,
+      "real": 7.23,
+      "realCI": [
+       6.09,
+       8.4
+      ],
+      "shareReal": 0.9,
+      "shareRealCI": [
+       0.76,
+       1.05
+      ],
+      "badForOwner": 0.12,
+      "fitPart": 1.96,
+      "trades": 99
+     },
+     "1000": {
+      "promised": 10.48,
+      "real": 8.89,
+      "realCI": [
+       7.7,
+       10
+      ],
+      "shareReal": 0.85,
+      "shareRealCI": [
+       0.74,
+       0.95
+      ],
+      "badForOwner": 0.08,
+      "fitPart": 2.08,
+      "trades": 100
+     },
+     "10000": {
+      "promised": 12.19,
+      "real": 10.3,
+      "realCI": [
+       8.99,
+       11.57
+      ],
+      "shareReal": 0.84,
+      "shareRealCI": [
+       0.75,
+       0.95
+      ],
+      "badForOwner": 0.02,
+      "fitPart": 2.54,
+      "trades": 100
+     }
+    }
+   },
+   "realGainAgainstNoCorrection": {
+    "market only (share 0)": [
+     -4.37,
+     -5.63,
+     -3.01
+    ],
+    "no correction (share 1)": [
+     0,
+     0,
+     0
+    ],
+    "measured share": [
+     0.75,
+     0.04,
+     1.5
+    ],
+    "twice the measured share": [
+     0,
+     0,
+     0
+    ],
+    "half the measured share": [
+     0.26,
+     -0.82,
+     1.45
+    ],
+    "two sources must agree": [
+     1.07,
+     0,
+     2.19
+    ],
+    "average of two sources": [
+     1.91,
+     0.82,
+     3.12
+    ],
+    "penalty for the number searched": [
+     -0.71,
+     -1.58,
+     0.17
+    ],
+    "only if promised 3 or more": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

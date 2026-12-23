@@ -1,0 +1,57 @@
+{
+ "h2h_games": {
+  "13.0": 10992,
+  "0.0": 1456,
+  "1.0": 12
+ },
+ "split_2019": {
+  "teams": 3792,
+  "schedule (wins minus all-play)": [
+   0.3322,
+   0.3184,
+   0.3467
+  ],
+  "persistent team strength (odd x even weeks)": [
+   0.443,
+   0.4195,
+   0.4663
+  ],
+  "week-to-week luck in the points (rest)": 0.2248
+ },
+ "split_2020": {
+  "teams": 7068,
+  "schedule (wins minus all-play)": [
+   0.304,
+   0.2934,
+   0.3138
+  ],
+  "persistent team strength (odd x even weeks)": [
+   0.5396,
+   0.5232,
+   0.5552
+  ],
+  "line-up choices against experts inside a position": [
+   0.036,
+   0.0319,
+   0.0402
+  ],
+  "week-to-week luck in the points (rest)": 0.1564,
+  "preseason roster: r2 with wins / with points": [
+   0.1692,
+   0.2582
+  ]
+ },
+ "playoffs": {
+  "leagues": 905,
+  "told_all": 0.1313,
+  "by_week": {
+   "8": 0.1865,
+   "9": 0.1614,
+   "10": 0.1464,
+   "11": 0.1235,
+   "12": 0.0971,
+   "13": 0.0726
+  },
+  "level_on_wins_with_last_seed": 0.33
+ }
+}

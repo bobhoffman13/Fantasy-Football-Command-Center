@@ -1,0 +1,102 @@
+{
+ "_meta": {
+  "evidence": "REAL",
+  "source": "FantasyPros superflex dynasty consensus via the DynastyProcess archive, mapped to values (expert consensus, not trades)",
+  "pairs": 4415,
+  "startDates": 21,
+  "startYears": [
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "floor": 25.0,
+  "minValue": 800
+ },
+ "spread": [
+  {
+   "months": 1,
+   "pairs": 4415,
+   "typicalGap": "12%",
+   "sdLogRatio": 0.454,
+   "swapsToProve10pctEdge": 178,
+   "swapsToProve25pctEdge": 32
+  },
+  {
+   "months": 3,
+   "pairs": 4415,
+   "typicalGap": "26%",
+   "sdLogRatio": 0.606,
+   "swapsToProve10pctEdge": 317,
+   "swapsToProve25pctEdge": 58
+  },
+  {
+   "months": 6,
+   "pairs": 4415,
+   "typicalGap": "51%",
+   "sdLogRatio": 0.896,
+   "swapsToProve10pctEdge": 694,
+   "swapsToProve25pctEdge": 127
+  },
+  {
+   "months": 12,
+   "pairs": 4415,
+   "typicalGap": "106%",
+   "sdLogRatio": 1.361,
+   "swapsToProve10pctEdge": 1598,
+   "swapsToProve25pctEdge": 292
+  },
+  {
+   "months": 24,
+   "pairs": 3589,
+   "typicalGap": "239%",
+   "sdLogRatio": 2.036,
+   "swapsToProve10pctEdge": 3576,
+   "swapsToProve25pctEdge": 652
+  }
+ ],
+ "earlyVsLate": [
+  {
+   "monthsAfterTrade": 1,
+   "pairs": 3572,
+   "corrWith24Months": 0.25,
+   "sameWinnerAt24Months": 0.572,
+   "ci": [
+    0.553,
+    0.596
+   ]
+  },
+  {
+   "monthsAfterTrade": 3,
+   "pairs": 3580,
+   "corrWith24Months": 0.42,
+   "sameWinnerAt24Months": 0.628,
+   "ci": [
+    0.617,
+    0.65
+   ]
+  },
+  {
+   "monthsAfterTrade": 6,
+   "pairs": 3583,
+   "corrWith24Months": 0.56,
+   "sameWinnerAt24Months": 0.687,
+   "ci": [
+    0.673,
+    0.7
+   ]
+  },
+  {
+   "monthsAfterTrade": 12,
+   "pairs": 3581,
+   "corrWith24Months": 0.73,
+   "sameWinnerAt24Months": 0.777,
+   "ci": [
+    0.759,
+    0.795
+   ]
+  }
+ ]
+}

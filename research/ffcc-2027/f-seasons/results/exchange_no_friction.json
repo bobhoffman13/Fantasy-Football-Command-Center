@@ -1,0 +1,1734 @@
+{
+ "label": "SYNTHETIC",
+ "worlds": 190,
+ "teams": 2280,
+ "note": "title chance in points of 1 = 100%; bySeason[0] is the season of the trade; at the deadline the chance is the one that remains with the results of 11 weeks known",
+ "may": {
+  "sellOldStarterForYounger": [
+   {
+    "group": "May strength rank 1",
+    "chanceNow": 0.2073,
+    "n": 82,
+    "assetPrice": 1799.9845,
+    "bySeason": [
+     [
+      -0.0432,
+      0.0101
+     ],
+     [
+      -0.029,
+      0.0125
+     ],
+     [
+      -0.0147,
+      0.0127
+     ],
+     [
+      -0.0218,
+      0.0148
+     ],
+     [
+      0.0081,
+      0.013
+     ]
+    ],
+    "sum3": [
+     -0.0869,
+     0.0242
+    ],
+    "sum5": [
+     -0.1006,
+     0.034
+    ],
+    "laterPerPointNow3": -1.0118,
+    "laterPerPointNow5": -1.3294,
+    "playoffsNow": -0.0198
+   },
+   {
+    "group": "May strength rank 2",
+    "chanceNow": 0.1503,
+    "n": 89,
+    "assetPrice": 1635.5827,
+    "bySeason": [
+     [
+      -0.0108,
+      0.0083
+     ],
+     [
+      -0.0094,
+      0.0095
+     ],
+     [
+      0.0164,
+      0.0112
+     ],
+     [
+      0.0276,
+      0.0126
+     ],
+     [
+      0.0187,
+      0.0159
+     ]
+    ],
+    "sum3": [
+     -0.0037,
+     0.0186
+    ],
+    "sum5": [
+     0.0426,
+     0.0313
+    ],
+    "laterPerPointNow3": 0.6522,
+    "laterPerPointNow5": 4.9565,
+    "playoffsNow": -0.0468
+   },
+   {
+    "group": "May strength rank 3",
+    "chanceNow": 0.1241,
+    "n": 91,
+    "assetPrice": 1583.5676,
+    "bySeason": [
+     [
+      -0.0243,
+      0.0094
+     ],
+     [
+      -0.0096,
+      0.0097
+     ],
+     [
+      0.006,
+      0.0116
+     ],
+     [
+      0.0023,
+      0.0138
+     ],
+     [
+      0.0215,
+      0.0163
+     ]
+    ],
+    "sum3": [
+     -0.0279,
+     0.0205
+    ],
+    "sum5": [
+     -0.0041,
+     0.0362
+    ],
+    "laterPerPointNow3": -0.1509,
+    "laterPerPointNow5": 0.8302,
+    "playoffsNow": -0.0582
+   },
+   {
+    "group": "May strength rank 4 to 5",
+    "chanceNow": 0.1088,
+    "n": 201,
+    "assetPrice": 1473.2211,
+    "bySeason": [
+     [
+      -0.023,
+      0.0055
+     ],
+     [
+      -0.0044,
+      0.0056
+     ],
+     [
+      0.0095,
+      0.0084
+     ],
+     [
+      -0.0006,
+      0.0067
+     ],
+     [
+      0.0189,
+      0.0073
+     ]
+    ],
+    "sum3": [
+     -0.0178,
+     0.0119
+    ],
+    "sum5": [
+     0.0004,
+     0.0155
+    ],
+    "laterPerPointNow3": 0.2252,
+    "laterPerPointNow5": 1.018,
+    "playoffsNow": -0.0524
+   },
+   {
+    "group": "May strength rank 6 to 7",
+    "chanceNow": 0.0605,
+    "n": 197,
+    "assetPrice": 1345.557,
+    "bySeason": [
+     [
+      -0.0095,
+      0.0044
+     ],
+     [
+      -0.0121,
+      0.0057
+     ],
+     [
+      0.0085,
+      0.0062
+     ],
+     [
+      0.003,
+      0.0076
+     ],
+     [
+      0.0087,
+      0.0091
+     ]
+    ],
+    "sum3": [
+     -0.0131,
+     0.0098
+    ],
+    "sum5": [
+     -0.0015,
+     0.0164
+    ],
+    "laterPerPointNow3": -0.3778,
+    "laterPerPointNow5": 0.8444,
+    "playoffsNow": -0.0626
+   },
+   {
+    "group": "May strength rank 8 to 9",
+    "chanceNow": 0.0336,
+    "n": 181,
+    "assetPrice": 1355.6577,
+    "bySeason": [
+     [
+      -0.006,
+      0.0037
+     ],
+     [
+      -0.0081,
+      0.0054
+     ],
+     [
+      0.0087,
+      0.0073
+     ],
+     [
+      0.0205,
+      0.0081
+     ],
+     [
+      0.0177,
+      0.0091
+     ]
+    ],
+    "sum3": [
+     -0.0053,
+     0.0099
+    ],
+    "sum5": [
+     0.0329,
+     0.0176
+    ],
+    "laterPerPointNow3": 0.1154,
+    "laterPerPointNow5": 6.5,
+    "playoffsNow": -0.0414
+   },
+   {
+    "group": "May strength rank 10 to 12",
+    "chanceNow": 0.0331,
+    "n": 308,
+    "assetPrice": 1035.529,
+    "bySeason": [
+     [
+      -0.008,
+      0.0022
+     ],
+     [
+      -0.0007,
+      0.0035
+     ],
+     [
+      -0.0028,
+      0.0041
+     ],
+     [
+      0.0114,
+      0.0056
+     ],
+     [
+      -0.0055,
+      0.0062
+     ]
+    ],
+    "sum3": [
+     -0.0115,
+     0.0061
+    ],
+    "sum5": [
+     -0.0057,
+     0.0122
+    ],
+    "laterPerPointNow3": -0.4407,
+    "laterPerPointNow5": 0.2881,
+    "playoffsNow": -0.0402
+   }
+  ],
+  "buyOldStarterWithYoungPlayer": [
+   {
+    "group": "May strength rank 1",
+    "chanceNow": 0.1958,
+    "n": 50,
+    "assetPrice": 554.197,
+    "bySeason": [
+     [
+      0.0025,
+      0.0098
+     ],
+     [
+      -0.0042,
+      0.0111
+     ],
+     [
+      -0.0092,
+      0.0135
+     ],
+     [
+      -0.005,
+      0.0145
+     ],
+     [
+      -0.0233,
+      0.0131
+     ]
+    ],
+    "sum3": [
+     -0.0108,
+     0.0194
+    ],
+    "sum5": [
+     -0.0392,
+     0.0305
+    ],
+    "laterPerPointNow3": 5.3333,
+    "laterPerPointNow5": 16.6667,
+    "playoffsNow": 0.0342
+   },
+   {
+    "group": "May strength rank 2",
+    "chanceNow": 0.1595,
+    "n": 58,
+    "assetPrice": 491.7471,
+    "bySeason": [
+     [
+      0.0086,
+      0.0078
+     ],
+     [
+      0.0065,
+      0.0095
+     ],
+     [
+      -0.0129,
+      0.0119
+     ],
+     [
+      -0.0172,
+      0.0148
+     ],
+     [
+      0.0201,
+      0.0193
+     ]
+    ],
+    "sum3": [
+     0.0022,
+     0.0172
+    ],
+    "sum5": [
+     0.005,
+     0.0309
+    ],
+    "laterPerPointNow3": 0.75,
+    "laterPerPointNow5": 0.4167,
+    "playoffsNow": 0.0216
+   },
+   {
+    "group": "May strength rank 3",
+    "chanceNow": 0.1381,
+    "n": 54,
+    "assetPrice": 476.1485,
+    "bySeason": [
+     [
+      0.01,
+      0.0091
+     ],
+     [
+      0.0147,
+      0.0128
+     ],
+     [
+      -0.0085,
+      0.0135
+     ],
+     [
+      -0.0008,
+      0.0155
+     ],
+     [
+      0.0046,
+      0.02
+     ]
+    ],
+    "sum3": [
+     0.0162,
+     0.0241
+    ],
+    "sum5": [
+     0.0201,
+     0.0406
+    ],
+    "laterPerPointNow3": -0.6154,
+    "laterPerPointNow5": -1,
+    "playoffsNow": 0.0201
+   },
+   {
+    "group": "May strength rank 4 to 5",
+    "chanceNow": 0.1092,
+    "n": 129,
+    "assetPrice": 482.1805,
+    "bySeason": [
+     [
+      0.0081,
+      0.0051
+     ],
+     [
+      0.0074,
+      0.007
+     ],
+     [
+      -0.0184,
+      0.0076
+     ],
+     [
+      -0.0126,
+      0.0072
+     ],
+     [
+      0.0003,
+      0.0095
+     ]
+    ],
+    "sum3": [
+     -0.0029,
+     0.0123
+    ],
+    "sum5": [
+     -0.0152,
+     0.0163
+    ],
+    "laterPerPointNow3": 1.36,
+    "laterPerPointNow5": 2.88,
+    "playoffsNow": 0.0236
+   },
+   {
+    "group": "May strength rank 6 to 7",
+    "chanceNow": 0.061,
+    "n": 127,
+    "assetPrice": 524.5372,
+    "bySeason": [
+     [
+      0.0072,
+      0.0035
+     ],
+     [
+      0.0023,
+      0.0049
+     ],
+     [
+      -0.0072,
+      0.0081
+     ],
+     [
+      -0.0085,
+      0.011
+     ],
+     [
+      0.0128,
+      0.0105
+     ]
+    ],
+    "sum3": [
+     0.0023,
+     0.0098
+    ],
+    "sum5": [
+     0.0066,
+     0.019
+    ],
+    "laterPerPointNow3": 0.6818,
+    "laterPerPointNow5": 0.0909,
+    "playoffsNow": 0.0371
+   },
+   {
+    "group": "May strength rank 8 to 9",
+    "chanceNow": 0.0445,
+    "n": 119,
+    "assetPrice": 476.301,
+    "bySeason": [
+     [
+      0.0084,
+      0.0032
+     ],
+     [
+      0.0042,
+      0.0048
+     ],
+     [
+      -0.0007,
+      0.0057
+     ],
+     [
+      -0.0004,
+      0.0083
+     ],
+     [
+      0.0077,
+      0.0109
+     ]
+    ],
+    "sum3": [
+     0.0119,
+     0.0085
+    ],
+    "sum5": [
+     0.0193,
+     0.0179
+    ],
+    "laterPerPointNow3": -0.4167,
+    "laterPerPointNow5": -1.2917,
+    "playoffsNow": 0.0371
+   },
+   {
+    "group": "May strength rank 10 to 12",
+    "chanceNow": 0.0395,
+    "n": 155,
+    "assetPrice": 454.1586,
+    "bySeason": [
+     [
+      -0.0019,
+      0.0032
+     ],
+     [
+      -0.0083,
+      0.0049
+     ],
+     [
+      -0.0046,
+      0.0059
+     ],
+     [
+      -0.0083,
+      0.0076
+     ],
+     [
+      0.0073,
+      0.0093
+     ]
+    ],
+    "sum3": [
+     -0.0148,
+     0.0087
+    ],
+    "sum5": [
+     -0.0159,
+     0.0181
+    ],
+    "laterPerPointNow3": -6.8571,
+    "laterPerPointNow5": -7.4286,
+    "playoffsNow": 0.0204
+   }
+  ]
+ },
+ "deadline": {
+  "payNextYearsFirstForOlderPlayer": [
+   {
+    "group": "place 1 to 2, strong line-up",
+    "chanceNow": 0.2703,
+    "n": 162,
+    "assetPrice": 872.3041,
+    "bySeason": [
+     [
+      0.0414,
+      0.0058
+     ],
+     [
+      0.0159,
+      0.0071
+     ],
+     [
+      -0.0067,
+      0.0061
+     ],
+     [
+      0.001,
+      0.0079
+     ],
+     [
+      -0.0149,
+      0.008
+     ]
+    ],
+    "sum3": [
+     0.0507,
+     0.0119
+    ],
+    "sum5": [
+     0.0368,
+     0.0185
+    ],
+    "laterPerPointNow3": -0.2236,
+    "laterPerPointNow5": 0.1118,
+    "playoffsNow": 0.001
+   },
+   {
+    "group": "place 1 to 2, average line-up",
+    "chanceNow": 0.2069,
+    "n": 29,
+    "assetPrice": 954.7513,
+    "bySeason": [
+     [
+      0.0316,
+      0.012
+     ],
+     [
+      0.0115,
+      0.01
+     ],
+     [
+      0.0086,
+      0.0137
+     ],
+     [
+      0.0129,
+      0.0159
+     ],
+     [
+      -0.0201,
+      0.0181
+     ]
+    ],
+    "sum3": [
+     0.0517,
+     0.0282
+    ],
+    "sum5": [
+     0.0445,
+     0.046
+    ],
+    "laterPerPointNow3": -0.6364,
+    "laterPerPointNow5": -0.4091,
+    "playoffsNow": 0.0014
+   },
+   {
+    "group": "place 1 to 2, weak line-up",
+    "chanceNow": 0.0833,
+    "n": 3,
+    "assetPrice": 1076.1037,
+    "bySeason": [
+     [
+      0.0417,
+      0.052
+     ],
+     [
+      -0.0278,
+      0.0227
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0.0556,
+      0.0454
+     ],
+     [
+      -0.125,
+      0.1021
+     ]
+    ],
+    "sum3": [
+     0.0139,
+     0.0744
+    ],
+    "sum5": [
+     -0.0556,
+     0.1008
+    ],
+    "laterPerPointNow3": 0.6667,
+    "laterPerPointNow5": 2.3333,
+    "playoffsNow": 0
+   },
+   {
+    "group": "place 3 to 4, strong line-up",
+    "chanceNow": 0.1686,
+    "n": 106,
+    "assetPrice": 903.9685,
+    "bySeason": [
+     [
+      0.0483,
+      0.0059
+     ],
+     [
+      0.0291,
+      0.0095
+     ],
+     [
+      -0.0204,
+      0.0084
+     ],
+     [
+      -0.0216,
+      0.0091
+     ],
+     [
+      -0.0326,
+      0.0111
+     ]
+    ],
+    "sum3": [
+     0.057,
+     0.0128
+    ],
+    "sum5": [
+     0.0028,
+     0.0215
+    ],
+    "laterPerPointNow3": -0.1789,
+    "laterPerPointNow5": 0.9431,
+    "playoffsNow": 0.0083
+   },
+   {
+    "group": "place 3 to 4, average line-up",
+    "chanceNow": 0.0812,
+    "n": 58,
+    "assetPrice": 954.213,
+    "bySeason": [
+     [
+      0.0381,
+      0.0069
+     ],
+     [
+      -0.0158,
+      0.0096
+     ],
+     [
+      -0.0187,
+      0.0147
+     ],
+     [
+      -0.0187,
+      0.0118
+     ],
+     [
+      -0.0309,
+      0.0158
+     ]
+    ],
+    "sum3": [
+     0.0036,
+     0.0181
+    ],
+    "sum5": [
+     -0.046,
+     0.0327
+    ],
+    "laterPerPointNow3": 0.9057,
+    "laterPerPointNow5": 2.2075,
+    "playoffsNow": 0.023
+   },
+   {
+    "group": "place 3 to 4, weak line-up",
+    "chanceNow": 0.0365,
+    "n": 24,
+    "assetPrice": 1027.3289,
+    "bySeason": [
+     [
+      0.0208,
+      0.0069
+     ],
+     [
+      0.026,
+      0.0122
+     ],
+     [
+      0.0087,
+      0.0104
+     ],
+     [
+      0.033,
+      0.0195
+     ],
+     [
+      0,
+      0.0163
+     ]
+    ],
+    "sum3": [
+     0.0556,
+     0.0138
+    ],
+    "sum5": [
+     0.0885,
+     0.0364
+    ],
+    "laterPerPointNow3": -1.6667,
+    "laterPerPointNow5": -3.25,
+    "playoffsNow": 0.0191
+   },
+   {
+    "group": "place 5 to 6, strong line-up",
+    "chanceNow": 0.1267,
+    "n": 75,
+    "assetPrice": 896.8106,
+    "bySeason": [
+     [
+      0.0367,
+      0.0065
+     ],
+     [
+      0.0044,
+      0.0093
+     ],
+     [
+      0.0139,
+      0.0102
+     ],
+     [
+      -0.0539,
+      0.0179
+     ],
+     [
+      -0.0317,
+      0.0128
+     ]
+    ],
+    "sum3": [
+     0.055,
+     0.0169
+    ],
+    "sum5": [
+     -0.0306,
+     0.0302
+    ],
+    "laterPerPointNow3": -0.5,
+    "laterPerPointNow5": 1.8333,
+    "playoffsNow": 0.0372
+   },
+   {
+    "group": "place 5 to 6, average line-up",
+    "chanceNow": 0.0675,
+    "n": 95,
+    "assetPrice": 970.4969,
+    "bySeason": [
+     [
+      0.0316,
+      0.0076
+     ],
+     [
+      -0.0022,
+      0.0079
+     ],
+     [
+      -0.0232,
+      0.0085
+     ],
+     [
+      -0.0316,
+      0.0104
+     ],
+     [
+      -0.0228,
+      0.0112
+     ]
+    ],
+    "sum3": [
+     0.0061,
+     0.0145
+    ],
+    "sum5": [
+     -0.0482,
+     0.0235
+    ],
+    "laterPerPointNow3": 0.8056,
+    "laterPerPointNow5": 2.5278,
+    "playoffsNow": 0.0671
+   },
+   {
+    "group": "place 5 to 6, weak line-up",
+    "chanceNow": 0.0285,
+    "n": 41,
+    "assetPrice": 1028.4981,
+    "bySeason": [
+     [
+      0.0163,
+      0.0061
+     ],
+     [
+      0.0152,
+      0.009
+     ],
+     [
+      -0.002,
+      0.0081
+     ],
+     [
+      -0.0254,
+      0.0142
+     ],
+     [
+      -0.0061,
+      0.0166
+     ]
+    ],
+    "sum3": [
+     0.0295,
+     0.016
+    ],
+    "sum5": [
+     -0.002,
+     0.0316
+    ],
+    "laterPerPointNow3": -0.8125,
+    "laterPerPointNow5": 1.125,
+    "playoffsNow": 0.0864
+   },
+   {
+    "group": "place 7 to 8, strong line-up",
+    "chanceNow": 0.0769,
+    "n": 39,
+    "assetPrice": 899.2758,
+    "bySeason": [
+     [
+      0.0235,
+      0.0058
+     ],
+     [
+      0.0021,
+      0.0142
+     ],
+     [
+      -0.0235,
+      0.0203
+     ],
+     [
+      -0.0331,
+      0.0169
+     ],
+     [
+      -0.0577,
+      0.0195
+     ]
+    ],
+    "sum3": [
+     0.0021,
+     0.0301
+    ],
+    "sum5": [
+     -0.0887,
+     0.0451
+    ],
+    "laterPerPointNow3": 0.9091,
+    "laterPerPointNow5": 4.7727,
+    "playoffsNow": 0.0534
+   },
+   {
+    "group": "place 7 to 8, average line-up",
+    "chanceNow": 0.0304,
+    "n": 89,
+    "assetPrice": 958.5725,
+    "bySeason": [
+     [
+      0.0159,
+      0.0031
+     ],
+     [
+      -0.0023,
+      0.0066
+     ],
+     [
+      0.0023,
+      0.0089
+     ],
+     [
+      -0.0262,
+      0.0098
+     ],
+     [
+      0.0028,
+      0.01
+     ]
+    ],
+    "sum3": [
+     0.0159,
+     0.0127
+    ],
+    "sum5": [
+     -0.0075,
+     0.0194
+    ],
+    "laterPerPointNow3": 0,
+    "laterPerPointNow5": 1.4706,
+    "playoffsNow": 0.0501
+   },
+   {
+    "group": "place 7 to 8, weak line-up",
+    "chanceNow": 0.0078,
+    "n": 86,
+    "assetPrice": 1039.8039,
+    "bySeason": [
+     [
+      0.0073,
+      0.0021
+     ],
+     [
+      0.0005,
+      0.0063
+     ],
+     [
+      -0.0005,
+      0.0089
+     ],
+     [
+      0.0078,
+      0.0087
+     ],
+     [
+      -0.0281,
+      0.0119
+     ]
+    ],
+    "sum3": [
+     0.0073,
+     0.0111
+    ],
+    "sum5": [
+     -0.0131,
+     0.0198
+    ],
+    "laterPerPointNow3": 0,
+    "laterPerPointNow5": 2.8,
+    "playoffsNow": 0.0601
+   },
+   {
+    "group": "place 9 to 12, strong line-up",
+    "chanceNow": 0.0117,
+    "n": 32,
+    "assetPrice": 895.9605,
+    "bySeason": [
+     [
+      0.0104,
+      0.0041
+     ],
+     [
+      -0.0299,
+      0.0133
+     ],
+     [
+      0.0013,
+      0.0122
+     ],
+     [
+      0.0143,
+      0.0177
+     ],
+     [
+      0.0299,
+      0.0222
+     ]
+    ],
+    "sum3": [
+     -0.0182,
+     0.0174
+    ],
+    "sum5": [
+     0.026,
+     0.0354
+    ],
+    "laterPerPointNow3": 2.75,
+    "laterPerPointNow5": -1.5,
+    "playoffsNow": 0.0273
+   },
+   {
+    "group": "place 9 to 12, average line-up",
+    "chanceNow": 0.006,
+    "n": 104,
+    "assetPrice": 961.2037,
+    "bySeason": [
+     [
+      0.0048,
+      0.0017
+     ],
+     [
+      -0.0024,
+      0.0061
+     ],
+     [
+      0.002,
+      0.0092
+     ],
+     [
+      -0.0236,
+      0.0116
+     ],
+     [
+      0.0088,
+      0.0106
+     ]
+    ],
+    "sum3": [
+     0.0044,
+     0.0122
+    ],
+    "sum5": [
+     -0.0104,
+     0.0197
+    ],
+    "laterPerPointNow3": 0.0833,
+    "laterPerPointNow5": 3.1667,
+    "playoffsNow": 0.0224
+   },
+   {
+    "group": "place 9 to 12, weak line-up",
+    "chanceNow": 0.0009,
+    "n": 277,
+    "assetPrice": 1059.4831,
+    "bySeason": [
+     [
+      0.0017,
+      0.0007
+     ],
+     [
+      -0.0017,
+      0.0032
+     ],
+     [
+      -0.0096,
+      0.0039
+     ],
+     [
+      -0.0203,
+      0.0056
+     ],
+     [
+      -0.0167,
+      0.0058
+     ]
+    ],
+    "sum3": [
+     -0.0096,
+     0.0052
+    ],
+    "sum5": [
+     -0.0466,
+     0.0111
+    ],
+    "laterPerPointNow3": 6.8182,
+    "laterPerPointNow5": 29.1818,
+    "playoffsNow": 0.0116
+   }
+  ],
+  "sellOldStarterForAFirst": [
+   {
+    "group": "place 1 to 2, strong line-up",
+    "chanceNow": 0.2917,
+    "n": 49,
+    "assetPrice": 1120.2496,
+    "bySeason": [
+     [
+      -0.0536,
+      0.0098
+     ],
+     [
+      -0.023,
+      0.0162
+     ],
+     [
+      0.0119,
+      0.0151
+     ],
+     [
+      0.0051,
+      0.014
+     ],
+     [
+      0.0476,
+      0.0181
+     ]
+    ],
+    "sum3": [
+     -0.0646,
+     0.0231
+    ],
+    "sum5": [
+     -0.0119,
+     0.0406
+    ],
+    "laterPerPointNow3": -0.2063,
+    "laterPerPointNow5": 0.7778,
+    "playoffsNow": 0
+   },
+   {
+    "group": "place 1 to 2, average line-up",
+    "chanceNow": 0.1276,
+    "n": 16,
+    "assetPrice": 1094.8914,
+    "bySeason": [
+     [
+      -0.0417,
+      0.0188
+     ],
+     [
+      0.0078,
+      0.0134
+     ],
+     [
+      0.0078,
+      0.0112
+     ],
+     [
+      0.0052,
+      0.0214
+     ],
+     [
+      0.0313,
+      0.0375
+     ]
+    ],
+    "sum3": [
+     -0.026,
+     0.027
+    ],
+    "sum5": [
+     0.0104,
+     0.0592
+    ],
+    "laterPerPointNow3": 0.375,
+    "laterPerPointNow5": 1.25,
+    "playoffsNow": -0.013
+   },
+   {
+    "group": "place 1 to 2, weak line-up",
+    "chanceNow": 0.1111,
+    "n": 3,
+    "assetPrice": 1143.3127,
+    "bySeason": [
+     [
+      -0.0417,
+      0.0196
+     ],
+     [
+      0.0139,
+      0.0113
+     ],
+     [
+      -0.0139,
+      0.0113
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      -0.125,
+      0.1361
+     ]
+    ],
+    "sum3": [
+     -0.0417,
+     0.0196
+    ],
+    "sum5": [
+     -0.1667,
+     0.1195
+    ],
+    "laterPerPointNow3": 0,
+    "laterPerPointNow5": -3,
+    "playoffsNow": 0
+   },
+   {
+    "group": "place 3 to 4, strong line-up",
+    "chanceNow": 0.1756,
+    "n": 42,
+    "assetPrice": 1129.7988,
+    "bySeason": [
+     [
+      -0.0367,
+      0.0093
+     ],
+     [
+      -0.0347,
+      0.0142
+     ],
+     [
+      0.006,
+      0.0164
+     ],
+     [
+      0.0069,
+      0.0155
+     ],
+     [
+      0.0268,
+      0.0197
+     ]
+    ],
+    "sum3": [
+     -0.0655,
+     0.029
+    ],
+    "sum5": [
+     -0.0317,
+     0.0492
+    ],
+    "laterPerPointNow3": -0.7838,
+    "laterPerPointNow5": 0.1351,
+    "playoffsNow": -0.0159
+   },
+   {
+    "group": "place 3 to 4, average line-up",
+    "chanceNow": 0.0905,
+    "n": 29,
+    "assetPrice": 1124.5036,
+    "bySeason": [
+     [
+      -0.0417,
+      0.0145
+     ],
+     [
+      -0.0201,
+      0.0111
+     ],
+     [
+      -0.0129,
+      0.0096
+     ],
+     [
+      0.0057,
+      0.0206
+     ],
+     [
+      0.023,
+      0.0192
+     ]
+    ],
+    "sum3": [
+     -0.0747,
+     0.0181
+    ],
+    "sum5": [
+     -0.046,
+     0.0361
+    ],
+    "laterPerPointNow3": -0.7931,
+    "laterPerPointNow5": -0.1034,
+    "playoffsNow": -0.0374
+   },
+   {
+    "group": "place 3 to 4, weak line-up",
+    "chanceNow": 0.025,
+    "n": 5,
+    "assetPrice": 1113.151,
+    "bySeason": [
+     [
+      -0.025,
+      0.0091
+     ],
+     [
+      -0.0083,
+      0.0247
+     ],
+     [
+      0.0333,
+      0.0217
+     ],
+     [
+      -0.0083,
+      0.0075
+     ],
+     [
+      -0.0417,
+      0.0391
+     ]
+    ],
+    "sum3": [
+     0,
+     0.0373
+    ],
+    "sum5": [
+     -0.05,
+     0.0681
+    ],
+    "laterPerPointNow3": 1,
+    "laterPerPointNow5": -1,
+    "playoffsNow": -0.075
+   },
+   {
+    "group": "place 5 to 6, strong line-up",
+    "chanceNow": 0.1042,
+    "n": 18,
+    "assetPrice": 1147.8773,
+    "bySeason": [
+     [
+      -0.0509,
+      0.0141
+     ],
+     [
+      -0.0185,
+      0.0154
+     ],
+     [
+      -0.0139,
+      0.0248
+     ],
+     [
+      0.0093,
+      0.015
+     ],
+     [
+      0.0162,
+      0.0223
+     ]
+    ],
+    "sum3": [
+     -0.0833,
+     0.0378
+    ],
+    "sum5": [
+     -0.0579,
+     0.0437
+    ],
+    "laterPerPointNow3": -0.6364,
+    "laterPerPointNow5": -0.1364,
+    "playoffsNow": -0.044
+   },
+   {
+    "group": "place 5 to 6, average line-up",
+    "chanceNow": 0.0677,
+    "n": 32,
+    "assetPrice": 1106.0303,
+    "bySeason": [
+     [
+      -0.0286,
+      0.0084
+     ],
+     [
+      -0.0169,
+      0.0098
+     ],
+     [
+      0.0013,
+      0.016
+     ],
+     [
+      0.0104,
+      0.0135
+     ],
+     [
+      0.0195,
+      0.0246
+     ]
+    ],
+    "sum3": [
+     -0.0443,
+     0.0208
+    ],
+    "sum5": [
+     -0.0143,
+     0.0363
+    ],
+    "laterPerPointNow3": -0.5455,
+    "laterPerPointNow5": 0.5,
+    "playoffsNow": -0.0885
+   },
+   {
+    "group": "place 5 to 6, weak line-up",
+    "chanceNow": 0.0227,
+    "n": 11,
+    "assetPrice": 1162.84,
+    "bySeason": [
+     [
+      -0.0227,
+      0.0116
+     ],
+     [
+      0.0038,
+      0.0084
+     ],
+     [
+      -0.0038,
+      0.0399
+     ],
+     [
+      0.0379,
+      0.0114
+     ],
+     [
+      0.072,
+      0.0192
+     ]
+    ],
+    "sum3": [
+     -0.0227,
+     0.0452
+    ],
+    "sum5": [
+     0.0871,
+     0.0523
+    ],
+    "laterPerPointNow3": 0,
+    "laterPerPointNow5": 4.8333,
+    "playoffsNow": -0.0985
+   },
+   {
+    "group": "place 7 to 8, strong line-up",
+    "chanceNow": 0.1005,
+    "n": 17,
+    "assetPrice": 1129.0847,
+    "bySeason": [
+     [
+      -0.049,
+      0.0121
+     ],
+     [
+      -0.0025,
+      0.0191
+     ],
+     [
+      -0.0172,
+      0.0222
+     ],
+     [
+      -0.0049,
+      0.0219
+     ],
+     [
+      0.0294,
+      0.0192
+     ]
+    ],
+    "sum3": [
+     -0.0686,
+     0.0362
+    ],
+    "sum5": [
+     -0.0441,
+     0.0535
+    ],
+    "laterPerPointNow3": -0.4,
+    "laterPerPointNow5": 0.1,
+    "playoffsNow": -0.0564
+   },
+   {
+    "group": "place 7 to 8, average line-up",
+    "chanceNow": 0.0278,
+    "n": 18,
+    "assetPrice": 1132.8174,
+    "bySeason": [
+     [
+      -0.0069,
+      0.0037
+     ],
+     [
+      -0.0093,
+      0.0181
+     ],
+     [
+      -0.0046,
+      0.0243
+     ],
+     [
+      0.0162,
+      0.021
+     ],
+     [
+      0.0046,
+      0.0209
+     ]
+    ],
+    "sum3": [
+     -0.0208,
+     0.0284
+    ],
+    "sum5": [
+     0,
+     0.0458
+    ],
+    "laterPerPointNow3": -2,
+    "laterPerPointNow5": 1,
+    "playoffsNow": -0.0972
+   },
+   {
+    "group": "place 7 to 8, weak line-up",
+    "chanceNow": 0.015,
+    "n": 25,
+    "assetPrice": 1114.1898,
+    "bySeason": [
+     [
+      -0.0083,
+      0.0039
+     ],
+     [
+      -0.0133,
+      0.0128
+     ],
+     [
+      0.01,
+      0.0235
+     ],
+     [
+      0.025,
+      0.03
+     ],
+     [
+      0.0283,
+      0.0229
+     ]
+    ],
+    "sum3": [
+     -0.0117,
+     0.0328
+    ],
+    "sum5": [
+     0.0417,
+     0.0575
+    ],
+    "laterPerPointNow3": -0.4,
+    "laterPerPointNow5": 6,
+    "playoffsNow": -0.055
+   },
+   {
+    "group": "place 9 to 12, strong line-up",
+    "chanceNow": 0.0231,
+    "n": 9,
+    "assetPrice": 1097.4938,
+    "bySeason": [
+     [
+      -0.0093,
+      0.0058
+     ],
+     [
+      -0.0556,
+      0.0227
+     ],
+     [
+      -0.037,
+      0.0303
+     ],
+     [
+      -0.0324,
+      0.0243
+     ],
+     [
+      0.0556,
+      0.0307
+     ]
+    ],
+    "sum3": [
+     -0.1019,
+     0.0341
+    ],
+    "sum5": [
+     -0.0787,
+     0.0616
+    ],
+    "laterPerPointNow3": -10,
+    "laterPerPointNow5": -7.5,
+    "playoffsNow": -0.0231
+   },
+   {
+    "group": "place 9 to 12, average line-up",
+    "chanceNow": 0.0044,
+    "n": 38,
+    "assetPrice": 1086.2991,
+    "bySeason": [
+     [
+      -0.0022,
+      0.0022
+     ],
+     [
+      -0.0022,
+      0.0099
+     ],
+     [
+      -0.0011,
+      0.016
+     ],
+     [
+      0.0296,
+      0.0182
+     ],
+     [
+      0.0548,
+      0.023
+     ]
+    ],
+    "sum3": [
+     -0.0055,
+     0.0192
+    ],
+    "sum5": [
+     0.0789,
+     0.0372
+    ],
+    "laterPerPointNow3": -1.5,
+    "laterPerPointNow5": 37,
+    "playoffsNow": -0.0329
+   },
+   {
+    "group": "place 9 to 12, weak line-up",
+    "chanceNow": 0,
+    "n": 95,
+    "assetPrice": 1097.7906,
+    "bySeason": [
+     [
+      0,
+      0
+     ],
+     [
+      -0.0123,
+      0.0051
+     ],
+     [
+      0.0096,
+      0.0084
+     ],
+     [
+      0.014,
+      0.0097
+     ],
+     [
+      0.0325,
+      0.0116
+     ]
+    ],
+    "sum3": [
+     -0.0026,
+     0.0096
+    ],
+    "sum5": [
+     0.0439,
+     0.0192
+    ],
+    "laterPerPointNow3": null,
+    "laterPerPointNow5": null,
+    "playoffsNow": -0.0075
+   }
+  ]
+ }
+}

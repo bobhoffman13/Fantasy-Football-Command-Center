@@ -1,0 +1,209 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "script": "exp_real.py + exp-real.mjs",
+  "source": "dynastyprocess/data-mfl_public (CC0): public 12-team leagues of one operator, full PPR; FantasyPros consensus via DynastyProcess",
+  "caveats": "Real weekly team scores with random schedules (no opponents in the archive). Two seasons only. Consensus is expert opinion, not what these managers believed. Rejected offers are not in the archive: this shows what the app would not have shown, not how often an offer is accepted.",
+  "intervals": "posture: resampling whole leagues; trades: resampling trades"
+ },
+ "thisYearIsGone": {
+  "leagueSeasons": 834,
+  "seasons": [
+   2019,
+   2020
+  ],
+  "schedulesPerLeague": 20,
+  "teamsToldGone": 594214,
+  "shareOfOutsideTeamsToldGone": 0.99,
+  "madeThePlayoffsAnyway": 0.13,
+  "ci": [
+   0.127,
+   0.132
+  ],
+  "byWeek": {
+   "8": {
+    "told": 97596,
+    "made": 0.18
+   },
+   "9": {
+    "told": 98960,
+    "made": 0.163
+   },
+   "10": {
+    "told": 98888,
+    "made": 0.142
+   },
+   "11": {
+    "told": 99522,
+    "made": 0.124
+   },
+   "12": {
+    "told": 99516,
+    "made": 0.098
+   },
+   "13": {
+    "told": 99732,
+    "made": 0.072
+   }
+  },
+  "tiedOnWinsWithTheLastSeed": {
+   "told": 99998,
+   "shareOfAllToldGone": 0.168,
+   "made": 0.326,
+   "ci": [
+    0.321,
+    0.331
+   ]
+  },
+  "oneGameBehindTheLastSeed": {
+   "told": 191366,
+   "made": 0.197,
+   "ci": [
+    0.195,
+    0.2
+   ]
+  },
+  "simplerRule": {
+   "rule": "behind the last play-off seed by at least half of the games left (and at least 2)",
+   "told": 252480,
+   "made": 0.012,
+   "ci": [
+    0.011,
+    0.012
+   ]
+  },
+  "mathematicallyOnlyByTiebreak": {
+   "told": 179567,
+   "made": 0.018
+  }
+ },
+ "lineupLeftUntouched": {
+  "leagueSeasons": 905,
+  "teamWeeks": 129610,
+  "startersPerTeam": 9.82,
+  "idleNextWeekPerTeam": 1.82,
+  "teamWeeksWithAnIdleStarter": 0.843,
+  "pointsLostPerWeek": 19.28,
+  "ci": [
+   19.092,
+   19.451
+  ],
+  "whenSomebodyIsIdle": 22.43,
+  "whenNobodyIsIdle": 2.39
+ },
+ "trades": {
+  "ofAllAcceptedTrades": {
+   "haveAShapeThePageCanShow": 0.12,
+   "wouldHaveBeenListed": 0.044
+  },
+  "acceptedTwoTeamTrades": 27597,
+  "shareWithDraftPicks": 0.813,
+  "sharePlayersOnly": 0.181,
+  "bands": {
+   "finderCeiling": 1.5,
+   "packageFloor": 0.75,
+   "targetsOffer": [
+    0.95,
+    1.35
+   ]
+  },
+  "sf": {
+   "playersOnly": 1456,
+   "largerSideWorthTimesSmaller": {
+    "p25": 1.24,
+    "median": 1.56,
+    "p75": 2.44
+   },
+   "oneSideGetsASinglePlayer": 957,
+   "theFinderWouldHaveListed": {
+    "ofAll": 0.242,
+    "ofSinglePlayerDeals": 0.368,
+    "ci": [
+     0.336,
+     0.397
+    ]
+   },
+   "amongRealAssets": {
+    "rule": "both sides worth at least 1,000 points",
+    "n": 850,
+    "larger": 1.38,
+    "singlePlayerDeals": 440,
+    "listed": 0.52,
+    "oneForOneBeyondPlus50Percent": 0.438
+   },
+   "fourOrMoreForOne": {
+    "n": 5,
+    "share": 0.003
+   },
+   "oneForOne": {
+    "n": 622,
+    "medianRatio": 1.84,
+    "beyondPlus50Percent": 0.637,
+    "listed": 0.362
+   },
+   "twoForOne": {
+    "n": 284,
+    "listed": 0.37,
+    "starWorthMoreThanBothTogether": 0.637,
+    "starCi": [
+     0.581,
+     0.694
+    ],
+    "insideTheTargetsOfferBand": 0.208,
+    "ci": [
+     0.162,
+     0.257
+    ]
+   }
+  },
+  "1qb": {
+   "playersOnly": 319,
+   "largerSideWorthTimesSmaller": {
+    "p25": 1.18,
+    "median": 1.56,
+    "p75": 2.55
+   },
+   "oneSideGetsASinglePlayer": 219,
+   "theFinderWouldHaveListed": {
+    "ofAll": 0.26,
+    "ofSinglePlayerDeals": 0.379,
+    "ci": [
+     0.315,
+     0.443
+    ]
+   },
+   "amongRealAssets": {
+    "rule": "both sides worth at least 1,000 points",
+    "n": 156,
+    "larger": 1.28,
+    "singlePlayerDeals": 78,
+    "listed": 0.577,
+    "oneForOneBeyondPlus50Percent": 0.268
+   },
+   "fourOrMoreForOne": {
+    "n": 1,
+    "share": 0.003
+   },
+   "oneForOne": {
+    "n": 152,
+    "medianRatio": 1.77,
+    "beyondPlus50Percent": 0.586,
+    "listed": 0.414
+   },
+   "twoForOne": {
+    "n": 60,
+    "listed": 0.267,
+    "starWorthMoreThanBothTogether": 0.617,
+    "starCi": [
+     0.483,
+     0.733
+    ],
+    "insideTheTargetsOfferBand": 0.15,
+    "ci": [
+     0.067,
+     0.233
+    ]
+   }
+  }
+ }
+}

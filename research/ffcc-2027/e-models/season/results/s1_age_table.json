@@ -1,0 +1,883 @@
+{
+ "_meta": {
+  "evidence": "REAL, descriptive, decisions every month",
+  "age_groups": {
+   "QB": "young under 26, old from 33",
+   "RB": "young under 24, old from 26",
+   "WR": "young under 25, old from 29",
+   "TE": "young under 25, old from 30"
+  },
+  "interval": "t interval, one number per league year",
+  "relative": "value won over other players at the same price / price",
+  "kept": "value 12 months later per 1.00 paid",
+  "points": "half-PPR points above replacement in the 12 months per 1000 value"
+ },
+ "dsf": {
+  "QB_old": {
+   "n_rows": 319,
+   "players": 12,
+   "kept_after_12_months": 0.5716,
+   "points_per_1000": 24.471,
+   "relative_3m": {
+    "est": -0.0871,
+    "ci95": [
+     -0.1414,
+     -0.0328
+    ],
+    "p": 0.0092,
+    "seasons": 6,
+    "positive": 0
+   },
+   "relative_6m": {
+    "est": -0.115,
+    "ci95": [
+     -0.2829,
+     0.0528
+    ],
+    "p": 0.1385,
+    "seasons": 6,
+    "positive": 1
+   },
+   "relative_12m": {
+    "est": -0.2685,
+    "ci95": [
+     -0.4187,
+     -0.1182
+    ],
+    "p": 0.0077,
+    "seasons": 5,
+    "positive": 0
+   }
+  },
+  "QB_prime": {
+   "n_rows": 722,
+   "players": 36,
+   "kept_after_12_months": 0.9178,
+   "points_per_1000": 14.5095,
+   "relative_3m": {
+    "est": 0.0038,
+    "ci95": [
+     -0.013,
+     0.0207
+    ],
+    "p": 0.5844,
+    "seasons": 6,
+    "positive": 4
+   },
+   "relative_6m": {
+    "est": 0.0103,
+    "ci95": [
+     -0.0237,
+     0.0443
+    ],
+    "p": 0.4717,
+    "seasons": 6,
+    "positive": 3
+   },
+   "relative_12m": {
+    "est": 0.0379,
+    "ci95": [
+     -0.0304,
+     0.1062
+    ],
+    "p": 0.1985,
+    "seasons": 5,
+    "positive": 3
+   }
+  },
+  "QB_young": {
+   "n_rows": 885,
+   "players": 47,
+   "kept_after_12_months": 1.009,
+   "points_per_1000": 12.2269,
+   "relative_3m": {
+    "est": 0.0359,
+    "ci95": [
+     0.015,
+     0.0569
+    ],
+    "p": 0.0069,
+    "seasons": 6,
+    "positive": 5
+   },
+   "relative_6m": {
+    "est": 0.0715,
+    "ci95": [
+     0.0215,
+     0.1214
+    ],
+    "p": 0.0143,
+    "seasons": 6,
+    "positive": 5
+   },
+   "relative_12m": {
+    "est": 0.1522,
+    "ci95": [
+     0.0572,
+     0.2472
+    ],
+    "p": 0.0113,
+    "seasons": 5,
+    "positive": 5
+   }
+  },
+  "RB_old": {
+   "n_rows": 869,
+   "players": 51,
+   "kept_after_12_months": 0.5902,
+   "points_per_1000": 37.1114,
+   "relative_3m": {
+    "est": -0.0732,
+    "ci95": [
+     -0.1175,
+     -0.0289
+    ],
+    "p": 0.0081,
+    "seasons": 6,
+    "positive": 0
+   },
+   "relative_6m": {
+    "est": -0.134,
+    "ci95": [
+     -0.2099,
+     -0.0581
+    ],
+    "p": 0.0062,
+    "seasons": 6,
+    "positive": 0
+   },
+   "relative_12m": {
+    "est": -0.2416,
+    "ci95": [
+     -0.3247,
+     -0.1585
+    ],
+    "p": 0.0013,
+    "seasons": 5,
+    "positive": 0
+   }
+  },
+  "RB_prime": {
+   "n_rows": 800,
+   "players": 61,
+   "kept_after_12_months": 0.7567,
+   "points_per_1000": 26.7633,
+   "relative_3m": {
+    "est": -0.0121,
+    "ci95": [
+     -0.0733,
+     0.0491
+    ],
+    "p": 0.6325,
+    "seasons": 6,
+    "positive": 2
+   },
+   "relative_6m": {
+    "est": -0.0154,
+    "ci95": [
+     -0.1418,
+     0.111
+    ],
+    "p": 0.767,
+    "seasons": 6,
+    "positive": 3
+   },
+   "relative_12m": {
+    "est": -0.0487,
+    "ci95": [
+     -0.2388,
+     0.1413
+    ],
+    "p": 0.5158,
+    "seasons": 5,
+    "positive": 2
+   }
+  },
+  "RB_young": {
+   "n_rows": 817,
+   "players": 64,
+   "kept_after_12_months": 0.8536,
+   "points_per_1000": 19.6517,
+   "relative_3m": {
+    "est": 0.0043,
+    "ci95": [
+     -0.0305,
+     0.0391
+    ],
+    "p": 0.7619,
+    "seasons": 6,
+    "positive": 3
+   },
+   "relative_6m": {
+    "est": -0.0023,
+    "ci95": [
+     -0.061,
+     0.0565
+    ],
+    "p": 0.9249,
+    "seasons": 6,
+    "positive": 3
+   },
+   "relative_12m": {
+    "est": -0.0026,
+    "ci95": [
+     -0.0834,
+     0.0781
+    ],
+    "p": 0.9325,
+    "seasons": 5,
+    "positive": 3
+   }
+  },
+  "TE_old": {
+   "n_rows": 144,
+   "players": 8,
+   "kept_after_12_months": 0.6401,
+   "points_per_1000": 30.7598,
+   "relative_3m": {
+    "est": -0.0605,
+    "ci95": [
+     -0.1733,
+     0.0523
+    ],
+    "p": 0.2266,
+    "seasons": 6,
+    "positive": 2
+   },
+   "relative_6m": {
+    "est": -0.1122,
+    "ci95": [
+     -0.304,
+     0.0796
+    ],
+    "p": 0.1929,
+    "seasons": 6,
+    "positive": 1
+   },
+   "relative_12m": {
+    "est": -0.1969,
+    "ci95": [
+     -0.472,
+     0.0782
+    ],
+    "p": 0.1178,
+    "seasons": 5,
+    "positive": 1
+   }
+  },
+  "TE_prime": {
+   "n_rows": 485,
+   "players": 28,
+   "kept_after_12_months": 0.7547,
+   "points_per_1000": 20.2338,
+   "relative_3m": {
+    "est": -0.0178,
+    "ci95": [
+     -0.0418,
+     0.0062
+    ],
+    "p": 0.1153,
+    "seasons": 6,
+    "positive": 1
+   },
+   "relative_6m": {
+    "est": -0.039,
+    "ci95": [
+     -0.1024,
+     0.0245
+    ],
+    "p": 0.1752,
+    "seasons": 6,
+    "positive": 1
+   },
+   "relative_12m": {
+    "est": -0.0901,
+    "ci95": [
+     -0.1585,
+     -0.0216
+    ],
+    "p": 0.0217,
+    "seasons": 5,
+    "positive": 0
+   }
+  },
+  "TE_young": {
+   "n_rows": 364,
+   "players": 26,
+   "kept_after_12_months": 0.9696,
+   "points_per_1000": 12.4187,
+   "relative_3m": {
+    "est": 0.0562,
+    "ci95": [
+     -0.0128,
+     0.1253
+    ],
+    "p": 0.0906,
+    "seasons": 6,
+    "positive": 5
+   },
+   "relative_6m": {
+    "est": 0.0829,
+    "ci95": [
+     -0.0208,
+     0.1865
+    ],
+    "p": 0.095,
+    "seasons": 6,
+    "positive": 5
+   },
+   "relative_12m": {
+    "est": 0.1188,
+    "ci95": [
+     -0.0711,
+     0.3087
+    ],
+    "p": 0.1573,
+    "seasons": 5,
+    "positive": 4
+   }
+  },
+  "WR_old": {
+   "n_rows": 508,
+   "players": 26,
+   "kept_after_12_months": 0.4896,
+   "points_per_1000": 35.1722,
+   "relative_3m": {
+    "est": -0.147,
+    "ci95": [
+     -0.2133,
+     -0.0807
+    ],
+    "p": 0.0023,
+    "seasons": 6,
+    "positive": 0
+   },
+   "relative_6m": {
+    "est": -0.2525,
+    "ci95": [
+     -0.3596,
+     -0.1454
+    ],
+    "p": 0.0018,
+    "seasons": 6,
+    "positive": 0
+   },
+   "relative_12m": {
+    "est": -0.3804,
+    "ci95": [
+     -0.5605,
+     -0.2004
+    ],
+    "p": 0.0042,
+    "seasons": 5,
+    "positive": 0
+   }
+  },
+  "WR_prime": {
+   "n_rows": 1242,
+   "players": 71,
+   "kept_after_12_months": 0.7709,
+   "points_per_1000": 23.5158,
+   "relative_3m": {
+    "est": -0.013,
+    "ci95": [
+     -0.0328,
+     0.0067
+    ],
+    "p": 0.1502,
+    "seasons": 6,
+    "positive": 2
+   },
+   "relative_6m": {
+    "est": -0.028,
+    "ci95": [
+     -0.0748,
+     0.0188
+    ],
+    "p": 0.1843,
+    "seasons": 6,
+    "positive": 1
+   },
+   "relative_12m": {
+    "est": -0.0677,
+    "ci95": [
+     -0.1513,
+     0.0159
+    ],
+    "p": 0.0879,
+    "seasons": 5,
+    "positive": 1
+   }
+  },
+  "WR_young": {
+   "n_rows": 1543,
+   "players": 94,
+   "kept_after_12_months": 1.0123,
+   "points_per_1000": 19.9116,
+   "relative_3m": {
+    "est": 0.047,
+    "ci95": [
+     0.0145,
+     0.0796
+    ],
+    "p": 0.0138,
+    "seasons": 6,
+    "positive": 6
+   },
+   "relative_6m": {
+    "est": 0.0872,
+    "ci95": [
+     0.0219,
+     0.1525
+    ],
+    "p": 0.0186,
+    "seasons": 6,
+    "positive": 6
+   },
+   "relative_12m": {
+    "est": 0.167,
+    "ci95": [
+     0.0586,
+     0.2755
+    ],
+    "p": 0.0129,
+    "seasons": 5,
+    "positive": 5
+   }
+  }
+ },
+ "oneqb": {
+  "QB_old": {
+   "n_rows": 215,
+   "players": 11,
+   "kept_after_12_months": 0.5214,
+   "points_per_1000": 83.1875,
+   "relative_3m": {
+    "est": -0.0783,
+    "ci95": [
+     -0.1516,
+     -0.005
+    ],
+    "p": 0.0399,
+    "seasons": 7,
+    "positive": 1
+   },
+   "relative_6m": {
+    "est": -0.153,
+    "ci95": [
+     -0.3609,
+     0.055
+    ],
+    "p": 0.1219,
+    "seasons": 7,
+    "positive": 3
+   },
+   "relative_12m": {
+    "est": -0.4214,
+    "ci95": [
+     -0.6798,
+     -0.1629
+    ],
+    "p": 0.0086,
+    "seasons": 6,
+    "positive": 1
+   }
+  },
+  "QB_prime": {
+   "n_rows": 672,
+   "players": 28,
+   "kept_after_12_months": 0.9275,
+   "points_per_1000": 37.9142,
+   "relative_3m": {
+    "est": -0.0083,
+    "ci95": [
+     -0.0743,
+     0.0577
+    ],
+    "p": 0.7746,
+    "seasons": 8,
+    "positive": 5
+   },
+   "relative_6m": {
+    "est": -0.0043,
+    "ci95": [
+     -0.1226,
+     0.1141
+    ],
+    "p": 0.9345,
+    "seasons": 8,
+    "positive": 6
+   },
+   "relative_12m": {
+    "est": 0.0305,
+    "ci95": [
+     -0.1655,
+     0.2265
+    ],
+    "p": 0.7167,
+    "seasons": 7,
+    "positive": 5
+   }
+  },
+  "QB_young": {
+   "n_rows": 878,
+   "players": 38,
+   "kept_after_12_months": 1.0423,
+   "points_per_1000": 40.0283,
+   "relative_3m": {
+    "est": 0.0519,
+    "ci95": [
+     0.0342,
+     0.0696
+    ],
+    "p": 0.0002,
+    "seasons": 8,
+    "positive": 8
+   },
+   "relative_6m": {
+    "est": 0.0924,
+    "ci95": [
+     0.0508,
+     0.1341
+    ],
+    "p": 0.0012,
+    "seasons": 8,
+    "positive": 7
+   },
+   "relative_12m": {
+    "est": 0.193,
+    "ci95": [
+     0.1167,
+     0.2692
+    ],
+    "p": 0.0008,
+    "seasons": 7,
+    "positive": 7
+   }
+  },
+  "RB_old": {
+   "n_rows": 1241,
+   "players": 69,
+   "kept_after_12_months": 0.561,
+   "points_per_1000": 27.505,
+   "relative_3m": {
+    "est": -0.0808,
+    "ci95": [
+     -0.1171,
+     -0.0445
+    ],
+    "p": 0.0012,
+    "seasons": 8,
+    "positive": 0
+   },
+   "relative_6m": {
+    "est": -0.1518,
+    "ci95": [
+     -0.2304,
+     -0.0731
+    ],
+    "p": 0.0026,
+    "seasons": 8,
+    "positive": 0
+   },
+   "relative_12m": {
+    "est": -0.2831,
+    "ci95": [
+     -0.4084,
+     -0.1578
+    ],
+    "p": 0.0015,
+    "seasons": 7,
+    "positive": 0
+   }
+  },
+  "RB_prime": {
+   "n_rows": 1256,
+   "players": 85,
+   "kept_after_12_months": 0.8094,
+   "points_per_1000": 21.6333,
+   "relative_3m": {
+    "est": -0.0101,
+    "ci95": [
+     -0.0417,
+     0.0215
+    ],
+    "p": 0.4754,
+    "seasons": 8,
+    "positive": 1
+   },
+   "relative_6m": {
+    "est": -0.0046,
+    "ci95": [
+     -0.0699,
+     0.0607
+    ],
+    "p": 0.8725,
+    "seasons": 8,
+    "positive": 5
+   },
+   "relative_12m": {
+    "est": -0.0019,
+    "ci95": [
+     -0.1119,
+     0.1082
+    ],
+    "p": 0.968,
+    "seasons": 7,
+    "positive": 4
+   }
+  },
+  "RB_young": {
+   "n_rows": 1361,
+   "players": 93,
+   "kept_after_12_months": 0.8736,
+   "points_per_1000": 15.7024,
+   "relative_3m": {
+    "est": 0.0145,
+    "ci95": [
+     -0.0159,
+     0.0448
+    ],
+    "p": 0.2975,
+    "seasons": 8,
+    "positive": 6
+   },
+   "relative_6m": {
+    "est": 0.0151,
+    "ci95": [
+     -0.0312,
+     0.0613
+    ],
+    "p": 0.4662,
+    "seasons": 8,
+    "positive": 5
+   },
+   "relative_12m": {
+    "est": 0.0289,
+    "ci95": [
+     -0.0203,
+     0.0781
+    ],
+    "p": 0.2002,
+    "seasons": 7,
+    "positive": 5
+   }
+  },
+  "TE_old": {
+   "n_rows": 192,
+   "players": 11,
+   "kept_after_12_months": 0.7389,
+   "points_per_1000": 25.7018,
+   "relative_3m": {
+    "est": -0.0297,
+    "ci95": [
+     -0.112,
+     0.0526
+    ],
+    "p": 0.422,
+    "seasons": 8,
+    "positive": 4
+   },
+   "relative_6m": {
+    "est": -0.0357,
+    "ci95": [
+     -0.1886,
+     0.1172
+    ],
+    "p": 0.5983,
+    "seasons": 8,
+    "positive": 5
+   },
+   "relative_12m": {
+    "est": -0.0682,
+    "ci95": [
+     -0.3105,
+     0.1742
+    ],
+    "p": 0.517,
+    "seasons": 7,
+    "positive": 3
+   }
+  },
+  "TE_prime": {
+   "n_rows": 750,
+   "players": 39,
+   "kept_after_12_months": 0.7565,
+   "points_per_1000": 14.7375,
+   "relative_3m": {
+    "est": -0.0169,
+    "ci95": [
+     -0.0349,
+     0.0011
+    ],
+    "p": 0.0615,
+    "seasons": 8,
+    "positive": 1
+   },
+   "relative_6m": {
+    "est": -0.0267,
+    "ci95": [
+     -0.0748,
+     0.0214
+    ],
+    "p": 0.2305,
+    "seasons": 8,
+    "positive": 1
+   },
+   "relative_12m": {
+    "est": -0.063,
+    "ci95": [
+     -0.1189,
+     -0.0072
+    ],
+    "p": 0.0328,
+    "seasons": 7,
+    "positive": 2
+   }
+  },
+  "TE_young": {
+   "n_rows": 571,
+   "players": 41,
+   "kept_after_12_months": 1.0023,
+   "points_per_1000": 11.059,
+   "relative_3m": {
+    "est": 0.0737,
+    "ci95": [
+     0.015,
+     0.1324
+    ],
+    "p": 0.0209,
+    "seasons": 8,
+    "positive": 7
+   },
+   "relative_6m": {
+    "est": 0.1132,
+    "ci95": [
+     0.0221,
+     0.2043
+    ],
+    "p": 0.0218,
+    "seasons": 8,
+    "positive": 7
+   },
+   "relative_12m": {
+    "est": 0.1589,
+    "ci95": [
+     0.038,
+     0.2798
+    ],
+    "p": 0.0182,
+    "seasons": 7,
+    "positive": 6
+   }
+  },
+  "WR_old": {
+   "n_rows": 741,
+   "players": 36,
+   "kept_after_12_months": 0.4589,
+   "points_per_1000": 25.5743,
+   "relative_3m": {
+    "est": -0.1509,
+    "ci95": [
+     -0.1968,
+     -0.1049
+    ],
+    "p": 0.0001,
+    "seasons": 8,
+    "positive": 0
+   },
+   "relative_6m": {
+    "est": -0.2569,
+    "ci95": [
+     -0.3305,
+     -0.1833
+    ],
+    "p": 0.0001,
+    "seasons": 8,
+    "positive": 0
+   },
+   "relative_12m": {
+    "est": -0.3959,
+    "ci95": [
+     -0.5091,
+     -0.2828
+    ],
+    "p": 0.0001,
+    "seasons": 7,
+    "positive": 0
+   }
+  },
+  "WR_prime": {
+   "n_rows": 1943,
+   "players": 90,
+   "kept_after_12_months": 0.7915,
+   "points_per_1000": 18.9272,
+   "relative_3m": {
+    "est": -0.008,
+    "ci95": [
+     -0.0275,
+     0.0114
+    ],
+    "p": 0.3605,
+    "seasons": 8,
+    "positive": 2
+   },
+   "relative_6m": {
+    "est": -0.0191,
+    "ci95": [
+     -0.0517,
+     0.0136
+    ],
+    "p": 0.2094,
+    "seasons": 8,
+    "positive": 2
+   },
+   "relative_12m": {
+    "est": -0.0425,
+    "ci95": [
+     -0.0956,
+     0.0106
+    ],
+    "p": 0.098,
+    "seasons": 7,
+    "positive": 2
+   }
+  },
+  "WR_young": {
+   "n_rows": 2330,
+   "players": 128,
+   "kept_after_12_months": 1.0144,
+   "points_per_1000": 16.4757,
+   "relative_3m": {
+    "est": 0.0507,
+    "ci95": [
+     0.0238,
+     0.0777
+    ],
+    "p": 0.003,
+    "seasons": 8,
+    "positive": 8
+   },
+   "relative_6m": {
+    "est": 0.0987,
+    "ci95": [
+     0.0328,
+     0.1646
+    ],
+    "p": 0.0094,
+    "seasons": 8,
+    "positive": 8
+   },
+   "relative_12m": {
+    "est": 0.1863,
+    "ci95": [
+     0.0822,
+     0.2904
+    ],
+    "p": 0.0047,
+    "seasons": 7,
+    "positive": 7
+   }
+  }
+ }
+}

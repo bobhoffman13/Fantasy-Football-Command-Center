@@ -1,0 +1,70 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC data, measured in Chromium",
+  "script": "browser/offline.mjs",
+  "leagues": 5,
+  "note": "Chromium; iOS follows the same service worker rules but its timing differs. Delay is per request; HTTP/2 like GitHub Pages."
+ },
+ "one_visit": {
+  "modules_saved_of_47": 1,
+  "offline_start": "blank screen"
+ },
+ "two_visits": {
+  "modules_saved_of_47": 47,
+  "offline_start": "app starts",
+  "banner": "⚠ Offline — showing cached data where available.",
+  "home": "2026 Season (estimated) | Week 16 | 0",
+  "leagues_shown": "0",
+  "lineup": "Connect your account in Setup to see your leagues.",
+  "rankings_still_there": true
+ },
+ "start_time": {
+  "good_signal": {
+   "first_content_ms": 481,
+   "home_complete_ms": 548
+  },
+  "weak_signal_400ms_400kbps": {
+   "first_content_ms": 4988,
+   "home_complete_ms": 5544
+  },
+  "very_weak_signal_1500ms_400kbps": {
+   "first_content_ms": 13812,
+   "home_complete_ms": 15494
+  },
+  "website_of_the_app_does_not_answer": {
+   "limit_s": 20,
+   "first_content_ms": null,
+   "home_complete_ms": null
+  }
+ },
+ "updates": {
+  "all_files_kept_10_minutes": {
+   "reloaded_three_times": [
+    "old version",
+    "old version",
+    "old version"
+   ],
+   "then_closed_and_opened_three_times": [
+    "NEW VERSION 1",
+    "NEW VERSION 1",
+    "NEW VERSION 1"
+   ],
+   "saved_files_before_and_after_five_releases": [
+    51,
+    51
+   ]
+  },
+  "main_js_expired_first": {
+   "reloaded_three_times": [
+    "blank screen, no message",
+    "blank screen, no message",
+    "blank screen, no message"
+   ],
+   "then_closed_and_opened_three_times": [
+    "NEW VERSION 1",
+    "NEW VERSION 1",
+    "NEW VERSION 1"
+   ]
+  }
+ }
+}

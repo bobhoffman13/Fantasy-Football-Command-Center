@@ -1,0 +1,542 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "test_seasons": "2021-2026 (2026 to week 15)",
+  "outcome": "half-PPR points per game, weeks W+1 to 17, 3 or more games, weighted by games",
+  "experts": "rest-of-season positional consensus archived Thursday of week W+1",
+  "intervals": "95% t interval over 6 seasons"
+ },
+ "n_player_seasons": {
+  "4": 1005,
+  "6": 980,
+  "8": 970,
+  "10": 933
+ },
+ "rmse": {
+  "4": {
+   "preseason": 3.4413,
+   "points so far": 3.6492,
+   "usage so far": 3.6173,
+   "mix without usage": 3.1729,
+   "mix": 3.1808,
+   "experts": 3.1349,
+   "experts + mix": 3.112
+  },
+  "6": {
+   "preseason": 3.6038,
+   "points so far": 3.6475,
+   "usage so far": 3.7129,
+   "mix without usage": 3.3031,
+   "mix": 3.328,
+   "experts": 3.2269,
+   "experts + mix": 3.2178
+  },
+  "8": {
+   "preseason": 3.7933,
+   "points so far": 3.6724,
+   "usage so far": 3.7488,
+   "mix without usage": 3.4233,
+   "mix": 3.4368,
+   "experts": 3.3889,
+   "experts + mix": 3.3604
+  },
+  "10": {
+   "preseason": 4.0614,
+   "points so far": 3.8523,
+   "usage so far": 3.9491,
+   "mix without usage": 3.6582,
+   "mix": 3.6802,
+   "experts": 3.6693,
+   "experts + mix": 3.6331
+  },
+  "all": {
+   "preseason": 3.6803,
+   "points so far": 3.6921,
+   "usage so far": 3.7338,
+   "mix without usage": 3.3555,
+   "mix": 3.3718,
+   "experts": 3.3175,
+   "experts + mix": 3.2945
+  }
+ },
+ "rmse_change_vs_experts": {
+  "4": {
+   "preseason": {
+    "mean": 0.3064,
+    "lo": 0.1689,
+    "hi": 0.4438,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "points so far": {
+    "mean": 0.5143,
+    "lo": 0.3895,
+    "hi": 0.6391,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "usage so far": {
+    "mean": 0.4824,
+    "lo": 0.2765,
+    "hi": 0.6883,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "mix without usage": {
+    "mean": 0.038,
+    "lo": -0.0339,
+    "hi": 0.1099,
+    "seasons": 6,
+    "positive_seasons": 5
+   },
+   "mix": {
+    "mean": 0.0459,
+    "lo": -0.0573,
+    "hi": 0.149,
+    "seasons": 6,
+    "positive_seasons": 5
+   },
+   "experts + mix": {
+    "mean": -0.0229,
+    "lo": -0.0554,
+    "hi": 0.0095,
+    "seasons": 6,
+    "positive_seasons": 1
+   }
+  },
+  "6": {
+   "preseason": {
+    "mean": 0.3769,
+    "lo": 0.2549,
+    "hi": 0.4988,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "points so far": {
+    "mean": 0.4206,
+    "lo": 0.2625,
+    "hi": 0.5787,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "usage so far": {
+    "mean": 0.486,
+    "lo": 0.2727,
+    "hi": 0.6993,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "mix without usage": {
+    "mean": 0.0761,
+    "lo": 0.0014,
+    "hi": 0.1509,
+    "seasons": 6,
+    "positive_seasons": 5
+   },
+   "mix": {
+    "mean": 0.1011,
+    "lo": -0.0118,
+    "hi": 0.214,
+    "seasons": 6,
+    "positive_seasons": 5
+   },
+   "experts + mix": {
+    "mean": -0.0092,
+    "lo": -0.0422,
+    "hi": 0.0239,
+    "seasons": 6,
+    "positive_seasons": 2
+   }
+  },
+  "8": {
+   "preseason": {
+    "mean": 0.4044,
+    "lo": 0.2728,
+    "hi": 0.5361,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "points so far": {
+    "mean": 0.2835,
+    "lo": 0.112,
+    "hi": 0.455,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "usage so far": {
+    "mean": 0.3599,
+    "lo": 0.1449,
+    "hi": 0.5748,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "mix without usage": {
+    "mean": 0.0344,
+    "lo": -0.0837,
+    "hi": 0.1525,
+    "seasons": 6,
+    "positive_seasons": 3
+   },
+   "mix": {
+    "mean": 0.0479,
+    "lo": -0.0916,
+    "hi": 0.1874,
+    "seasons": 6,
+    "positive_seasons": 3
+   },
+   "experts + mix": {
+    "mean": -0.0285,
+    "lo": -0.0773,
+    "hi": 0.0203,
+    "seasons": 6,
+    "positive_seasons": 2
+   }
+  },
+  "10": {
+   "preseason": {
+    "mean": 0.3921,
+    "lo": 0.2242,
+    "hi": 0.56,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "points so far": {
+    "mean": 0.183,
+    "lo": -0.014,
+    "hi": 0.3799,
+    "seasons": 6,
+    "positive_seasons": 5
+   },
+   "usage so far": {
+    "mean": 0.2798,
+    "lo": 0.0456,
+    "hi": 0.514,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "mix without usage": {
+    "mean": -0.0111,
+    "lo": -0.1224,
+    "hi": 0.1002,
+    "seasons": 6,
+    "positive_seasons": 3
+   },
+   "mix": {
+    "mean": 0.0109,
+    "lo": -0.1268,
+    "hi": 0.1486,
+    "seasons": 6,
+    "positive_seasons": 3
+   },
+   "experts + mix": {
+    "mean": -0.0362,
+    "lo": -0.0871,
+    "hi": 0.0146,
+    "seasons": 6,
+    "positive_seasons": 1
+   }
+  },
+  "all": {
+   "preseason": {
+    "mean": 0.3627,
+    "lo": 0.2484,
+    "hi": 0.477,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "points so far": {
+    "mean": 0.3746,
+    "lo": 0.2315,
+    "hi": 0.5177,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "usage so far": {
+    "mean": 0.4163,
+    "lo": 0.2188,
+    "hi": 0.6138,
+    "seasons": 6,
+    "positive_seasons": 6
+   },
+   "mix without usage": {
+    "mean": 0.038,
+    "lo": -0.0343,
+    "hi": 0.1103,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "mix": {
+    "mean": 0.0543,
+    "lo": -0.0522,
+    "hi": 0.1607,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "experts + mix": {
+    "mean": -0.023,
+    "lo": -0.0604,
+    "hi": 0.0144,
+    "seasons": 6,
+    "positive_seasons": 2
+   }
+  }
+ },
+ "rank_correlation": {
+  "4": {
+   "preseason": 0.5627,
+   "points so far": 0.4394,
+   "usage so far": 0.4521,
+   "mix without usage": 0.6217,
+   "mix": 0.614,
+   "experts": 0.6393,
+   "experts + mix": 0.6374
+  },
+  "6": {
+   "preseason": 0.537,
+   "points so far": 0.4636,
+   "usage so far": 0.4361,
+   "mix without usage": 0.5969,
+   "mix": 0.5743,
+   "experts": 0.6401,
+   "experts + mix": 0.6361
+  },
+  "8": {
+   "preseason": 0.4945,
+   "points so far": 0.4938,
+   "usage so far": 0.4753,
+   "mix without usage": 0.5762,
+   "mix": 0.575,
+   "experts": 0.6027,
+   "experts + mix": 0.6017
+  },
+  "10": {
+   "preseason": 0.4546,
+   "points so far": 0.4969,
+   "usage so far": 0.4564,
+   "mix without usage": 0.5604,
+   "mix": 0.5413,
+   "experts": 0.5559,
+   "experts + mix": 0.5651
+  },
+  "all": {
+   "preseason": 0.5122,
+   "points so far": 0.4734,
+   "usage so far": 0.455,
+   "mix without usage": 0.5888,
+   "mix": 0.5761,
+   "experts": 0.6095,
+   "experts + mix": 0.6101
+  }
+ },
+ "close_pairs_gain_vs_experts": {
+  "preseason": {
+   "mean": -0.0927,
+   "lo": -0.3378,
+   "hi": 0.1525,
+   "seasons": 6,
+   "positive_seasons": 3,
+   "week_lo": -0.1886,
+   "week_hi": 0.0019,
+   "n": 15257
+  },
+  "points so far": {
+   "mean": -0.2151,
+   "lo": -0.3558,
+   "hi": -0.0745,
+   "seasons": 6,
+   "positive_seasons": 0,
+   "week_lo": -0.2852,
+   "week_hi": -0.1408,
+   "n": 15257
+  },
+  "usage so far": {
+   "mean": -0.2483,
+   "lo": -0.3746,
+   "hi": -0.122,
+   "seasons": 6,
+   "positive_seasons": 0,
+   "week_lo": -0.3262,
+   "week_hi": -0.1651,
+   "n": 15257
+  },
+  "mix without usage": {
+   "mean": -0.0053,
+   "lo": -0.1254,
+   "hi": 0.1148,
+   "seasons": 6,
+   "positive_seasons": 3,
+   "week_lo": -0.0625,
+   "week_hi": 0.0504,
+   "n": 15257
+  },
+  "mix": {
+   "mean": -0.0394,
+   "lo": -0.1635,
+   "hi": 0.0848,
+   "seasons": 6,
+   "positive_seasons": 3,
+   "week_lo": -0.0962,
+   "week_hi": 0.0167,
+   "n": 15257
+  },
+  "experts + mix": {
+   "mean": 0.0266,
+   "lo": -0.0095,
+   "hi": 0.0626,
+   "seasons": 6,
+   "positive_seasons": 4,
+   "week_lo": -0.0035,
+   "week_hi": 0.0611,
+   "n": 15257
+  }
+ },
+ "rule": {
+  "by_position": {
+   "QB": {
+    "k": 6,
+    "usage_share": 0.25,
+    "k_within_half_percent_of_best": [
+     5,
+     8
+    ],
+    "k_season_by_season": [
+     8,
+     13,
+     5,
+     4,
+     6,
+     13,
+     10
+    ],
+    "line": [
+     2.8035,
+     0.821
+    ],
+    "n": 825
+   },
+   "RB": {
+    "k": 4,
+    "usage_share": 0,
+    "k_within_half_percent_of_best": [
+     4,
+     5
+    ],
+    "k_season_by_season": [
+     2,
+     3,
+     13,
+     2,
+     6,
+     6,
+     2
+    ],
+    "line": [
+     1.3351,
+     0.8824
+    ],
+    "n": 1287
+   },
+   "WR": {
+    "k": 6,
+    "usage_share": 0.25,
+    "k_within_half_percent_of_best": [
+     5,
+     8
+    ],
+    "k_season_by_season": [
+     13,
+     4,
+     8,
+     6,
+     8,
+     8,
+     6
+    ],
+    "line": [
+     0.0358,
+     0.9825
+    ],
+    "n": 1782
+   },
+   "TE": {
+    "k": 8,
+    "usage_share": 0.25,
+    "k_within_half_percent_of_best": [
+     6,
+     8
+    ],
+    "k_season_by_season": [
+     5,
+     5,
+     25,
+     10,
+     3,
+     8,
+     6
+    ],
+    "line": [
+     1.0345,
+     0.9154
+    ],
+    "n": 729
+   }
+  },
+  "one_number_for_all": {
+   "k": 5,
+   "error_versus_position_specific": 0.0063
+  },
+  "trust_in_season_so_far": {
+   "QB": {
+    "2 games": 0.25,
+    "4 games": 0.4,
+    "6 games": 0.5,
+    "8 games": 0.5714,
+    "10 games": 0.625
+   },
+   "RB": {
+    "2 games": 0.3333,
+    "4 games": 0.5,
+    "6 games": 0.6,
+    "8 games": 0.6667,
+    "10 games": 0.7143
+   },
+   "WR": {
+    "2 games": 0.25,
+    "4 games": 0.4,
+    "6 games": 0.5,
+    "8 games": 0.5714,
+    "10 games": 0.625
+   },
+   "TE": {
+    "2 games": 0.2,
+    "4 games": 0.3333,
+    "6 games": 0.4286,
+    "8 games": 0.5,
+    "10 games": 0.5556
+   }
+  }
+ },
+ "rule_rmse_out_of_sample": {
+  "rule": 3.3705,
+  "fitted mix": 3.3718,
+  "experts": 3.3175
+ },
+ "params": {
+  "rule": "rest-of-season points per game = (k * preseason + games * half points, half expected points) / (k + games)",
+  "k": {
+   "QB": 6,
+   "RB": 4,
+   "WR": 6,
+   "TE": 8,
+   "all": 5
+  },
+  "usageShare": {
+   "QB": 0.25,
+   "RB": 0,
+   "WR": 0.25,
+   "TE": 0.25,
+   "all": 0.5
+  },
+  "label": "REAL, 2020-2026"
+ }
+}

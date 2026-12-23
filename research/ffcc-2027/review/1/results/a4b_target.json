@@ -1,0 +1,226 @@
+{
+ "sf": {
+  "every week, above replacement": {
+   "est": 0.104,
+   "ci": [
+    0.06,
+    0.148
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0029,
+   "2026": 0.087
+  },
+  "every week, above replacement, same position": {
+   "est": 0.112,
+   "ci": [
+    0.091,
+    0.132
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0001,
+   "2026": 0.053
+  },
+  "weeks started by form, above replacement": {
+   "est": 0.108,
+   "ci": [
+    0.061,
+    0.156
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0031,
+   "2026": 0.081
+  },
+  "weeks started by form, above replacement, same position": {
+   "est": 0.104,
+   "ci": [
+    0.075,
+    0.132
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0005,
+   "2026": 0.068
+  },
+  "weeks started by the report rule": {
+   "est": 0.112,
+   "ci": [
+    0.071,
+    0.153
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0016,
+   "2026": 0.094
+  },
+  "weeks started by the report rule, same position": {
+   "est": 0.119,
+   "ci": [
+    0.089,
+    0.149
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0004,
+   "2026": 0.063
+  },
+  "points": {
+   "est": 0.106,
+   "ci": [
+    0.064,
+    0.148
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0022,
+   "2026": 0.079
+  },
+  "points, same position": {
+   "est": 0.081,
+   "ci": [
+    0.003,
+    0.16
+   ],
+   "n_units": 5,
+   "positive": 4,
+   "p": 0.045,
+   "2026": -0.005
+  },
+  "points per game played": {
+   "est": 0.148,
+   "ci": [
+    0.12,
+    0.176
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0001,
+   "2026": 0.146
+  },
+  "points per game played, same position": {
+   "est": 0.153,
+   "ci": [
+    0.122,
+    0.184
+   ],
+   "n_units": 5,
+   "positive": 5,
+   "p": 0.0002,
+   "2026": 0.058
+  }
+ },
+ "1qb": {
+  "every week, above replacement": {
+   "est": 0.119,
+   "ci": [
+    0.085,
+    0.153
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0003,
+   "2026": 0.14
+  },
+  "every week, above replacement, same position": {
+   "est": 0.093,
+   "ci": [
+    0.031,
+    0.155
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.012,
+   "2026": 0.08
+  },
+  "weeks started by form, above replacement": {
+   "est": 0.129,
+   "ci": [
+    0.108,
+    0.15
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0,
+   "2026": 0.142
+  },
+  "weeks started by form, above replacement, same position": {
+   "est": 0.106,
+   "ci": [
+    0.072,
+    0.139
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0005,
+   "2026": 0.086
+  },
+  "weeks started by the report rule": {
+   "est": 0.132,
+   "ci": [
+    0.096,
+    0.168
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0002,
+   "2026": 0.151
+  },
+  "weeks started by the report rule, same position": {
+   "est": 0.107,
+   "ci": [
+    0.042,
+    0.172
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0084,
+   "2026": 0.092
+  },
+  "points": {
+   "est": 0.089,
+   "ci": [
+    0.053,
+    0.124
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0013,
+   "2026": 0.035
+  },
+  "points, same position": {
+   "est": 0.087,
+   "ci": [
+    0.03,
+    0.143
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0109,
+   "2026": -0.006
+  },
+  "points per game played": {
+   "est": 0.111,
+   "ci": [
+    0.076,
+    0.146
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0004,
+   "2026": 0.077
+  },
+  "points per game played, same position": {
+   "est": 0.139,
+   "ci": [
+    0.1,
+    0.178
+   ],
+   "n_units": 6,
+   "positive": 6,
+   "p": 0.0003,
+   "2026": 0.063
+  }
+ }
+}

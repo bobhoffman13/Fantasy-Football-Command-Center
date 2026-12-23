@@ -1,0 +1,1655 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "nflverse injuries, weekly rosters, snap counts, stats; consensus via DynastyProcess",
+  "scoring": "half-PPR",
+  "intervals": "95% t interval over seasons unless called Wilson (by position)"
+ },
+ "play_probability_2016_2024": {
+  "Questionable": {
+   "all": {
+    "p": 0.6764,
+    "lo": 0.6399,
+    "hi": 0.707,
+    "n": 3279,
+    "seasons": 9
+   },
+   "by_practice": {
+    "Full": {
+     "p": 0.8208,
+     "lo": 0.7816,
+     "hi": 0.8467,
+     "n": 636,
+     "seasons": 9
+    },
+    "Limited": {
+     "p": 0.6879,
+     "lo": 0.6383,
+     "hi": 0.7271,
+     "n": 2121,
+     "seasons": 9
+    },
+    "DNP": {
+     "p": 0.4344,
+     "lo": 0.4084,
+     "hi": 0.4644,
+     "n": 488,
+     "seasons": 9
+    }
+   },
+   "by_pos": {
+    "QB": {
+     "p": 0.4891,
+     "lo": 0.4307,
+     "hi": 0.5478,
+     "n": 276
+    },
+    "RB": {
+     "p": 0.6287,
+     "lo": 0.5962,
+     "hi": 0.66,
+     "n": 878
+    },
+    "WR": {
+     "p": 0.7281,
+     "lo": 0.7053,
+     "hi": 0.7498,
+     "n": 1530
+    },
+    "TE": {
+     "p": 0.7008,
+     "lo": 0.6629,
+     "hi": 0.7362,
+     "n": 595
+    }
+   },
+   "by_pos_practice": {
+    "QB": {
+     "Full": {
+      "p": 0.7368,
+      "lo": 0.6102,
+      "hi": 0.8335,
+      "n": 57
+     },
+     "Limited": {
+      "p": 0.4586,
+      "lo": 0.3876,
+      "hi": 0.5313,
+      "n": 181
+     },
+     "DNP": {
+      "p": 0.2778,
+      "lo": 0.1585,
+      "hi": 0.4399,
+      "n": 36
+     }
+    },
+    "RB": {
+     "Full": {
+      "p": 0.7193,
+      "lo": 0.6477,
+      "hi": 0.7813,
+      "n": 171
+     },
+     "Limited": {
+      "p": 0.6549,
+      "lo": 0.6147,
+      "hi": 0.6929,
+      "n": 565
+     },
+     "DNP": {
+      "p": 0.3721,
+      "lo": 0.2935,
+      "hi": 0.4581,
+      "n": 129
+     }
+    },
+    "WR": {
+     "Full": {
+      "p": 0.8881,
+      "lo": 0.8447,
+      "hi": 0.9205,
+      "n": 268
+     },
+     "Limited": {
+      "p": 0.7423,
+      "lo": 0.7144,
+      "hi": 0.7684,
+      "n": 1005
+     },
+     "DNP": {
+      "p": 0.5,
+      "lo": 0.4382,
+      "hi": 0.5618,
+      "n": 248
+     }
+    },
+    "TE": {
+     "Full": {
+      "p": 0.85,
+      "lo": 0.7816,
+      "hi": 0.8998,
+      "n": 140
+     },
+     "Limited": {
+      "p": 0.7027,
+      "lo": 0.6542,
+      "hi": 0.747,
+      "n": 370
+     },
+     "DNP": {
+      "p": 0.4,
+      "lo": 0.2966,
+      "hi": 0.5131,
+      "n": 75
+     }
+    }
+   }
+  },
+  "Doubtful": {
+   "all": {
+    "p": 0.015,
+    "lo": 0.0043,
+    "hi": 0.0325,
+    "n": 400,
+    "seasons": 9
+   },
+   "by_practice": {
+    "Full": {
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 16,
+     "seasons": 5
+    },
+    "Limited": {
+     "p": 0.0215,
+     "lo": -0.0118,
+     "hi": 0.055,
+     "n": 93,
+     "seasons": 9
+    },
+    "DNP": {
+     "p": 0.0138,
+     "lo": 0.001,
+     "hi": 0.0339,
+     "n": 290,
+     "seasons": 9
+    }
+   },
+   "by_pos": {
+    "QB": {
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.07,
+     "n": 51
+    },
+    "RB": {
+     "p": 0.0156,
+     "lo": 0.0043,
+     "hi": 0.0552,
+     "n": 128
+    },
+    "WR": {
+     "p": 0.0199,
+     "lo": 0.0068,
+     "hi": 0.0568,
+     "n": 151
+    },
+    "TE": {
+     "p": 0.0143,
+     "lo": 0.0025,
+     "hi": 0.0766,
+     "n": 70
+    }
+   },
+   "by_pos_practice": {
+    "QB": {
+     "Full": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.4899,
+      "n": 4
+     },
+     "Limited": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1843,
+      "n": 17
+     },
+     "DNP": {
+      "p": 0.0,
+      "lo": -0.0,
+      "hi": 0.1135,
+      "n": 30
+     }
+    },
+    "RB": {
+     "Full": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.3903,
+      "n": 6
+     },
+     "Limited": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0989,
+      "n": 35
+     },
+     "DNP": {
+      "p": 0.0233,
+      "lo": 0.0064,
+      "hi": 0.0809,
+      "n": 86
+     }
+    },
+    "WR": {
+     "Full": {
+      "p": 0.0,
+      "lo": -0.0,
+      "hi": 0.4345,
+      "n": 5
+     },
+     "Limited": {
+      "p": 0.08,
+      "lo": 0.0222,
+      "hi": 0.2497,
+      "n": 25
+     },
+     "DNP": {
+      "p": 0.0083,
+      "lo": 0.0015,
+      "hi": 0.0453,
+      "n": 121
+     }
+    },
+    "TE": {
+     "Full": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.7935,
+      "n": 1
+     },
+     "Limited": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1936,
+      "n": 16
+     },
+     "DNP": {
+      "p": 0.0189,
+      "lo": 0.0033,
+      "hi": 0.0994,
+      "n": 53
+     }
+    }
+   }
+  },
+  "Out": {
+   "all": {
+    "p": 0.0009,
+    "lo": -0.0011,
+    "hi": 0.0029,
+    "n": 2215,
+    "seasons": 9
+   },
+   "by_practice": {
+    "Full": {
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 24,
+     "seasons": 6
+    },
+    "Limited": {
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 151,
+     "seasons": 9
+    },
+    "DNP": {
+     "p": 0.0005,
+     "lo": -0.0006,
+     "hi": 0.0015,
+     "n": 2028,
+     "seasons": 9
+    }
+   },
+   "by_pos": {
+    "QB": {
+     "p": 0.0,
+     "lo": -0.0,
+     "hi": 0.0141,
+     "n": 269
+    },
+    "RB": {
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.0066,
+     "n": 575
+    },
+    "WR": {
+     "p": 0.0011,
+     "lo": 0.0002,
+     "hi": 0.0062,
+     "n": 914
+    },
+    "TE": {
+     "p": 0.0022,
+     "lo": 0.0004,
+     "hi": 0.0123,
+     "n": 457
+    }
+   },
+   "by_pos_practice": {
+    "QB": {
+     "Full": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.3543,
+      "n": 7
+     },
+     "Limited": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0918,
+      "n": 38
+     },
+     "DNP": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0169,
+      "n": 224
+     }
+    },
+    "RB": {
+     "Full": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.5615,
+      "n": 3
+     },
+     "Limited": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.117,
+      "n": 29
+     },
+     "DNP": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0071,
+      "n": 539
+     }
+    },
+    "WR": {
+     "Full": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.3543,
+      "n": 7
+     },
+     "Limited": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0621,
+      "n": 58
+     },
+     "DNP": {
+      "p": 0.0012,
+      "lo": 0.0002,
+      "hi": 0.0067,
+      "n": 843
+     }
+    },
+    "TE": {
+     "Full": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.3543,
+      "n": 7
+     },
+     "Limited": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1287,
+      "n": 26
+     },
+     "DNP": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.009,
+      "n": 422
+     }
+    }
+   }
+  },
+  "NoDesignation": {
+   "all": {
+    "p": 0.9487,
+    "lo": 0.9371,
+    "hi": 0.9601,
+    "n": 6257,
+    "seasons": 9
+   },
+   "by_practice": {
+    "Full": {
+     "p": 0.9506,
+     "lo": 0.9425,
+     "hi": 0.9582,
+     "n": 4996,
+     "seasons": 9
+    },
+    "Limited": {
+     "p": 0.9549,
+     "lo": 0.9138,
+     "hi": 0.9894,
+     "n": 842,
+     "seasons": 9
+    },
+    "DNP": {
+     "p": 0.9139,
+     "lo": 0.8273,
+     "hi": 0.9557,
+     "n": 418,
+     "seasons": 9
+    }
+   }
+  }
+ },
+ "worth_starting_2016_2026": {
+  "Questionable": {
+   "all": {
+    "p": 0.7506,
+    "lo": 0.7169,
+    "hi": 0.7743,
+    "n": 1668,
+    "seasons": 11
+   },
+   "Full": {
+    "p": 0.9424,
+    "lo": 0.8765,
+    "hi": 0.9718,
+    "n": 243,
+    "seasons": 11
+   },
+   "Limited": {
+    "p": 0.7603,
+    "lo": 0.7115,
+    "hi": 0.7906,
+    "n": 1143,
+    "seasons": 11
+   },
+   "DNP": {
+    "p": 0.5299,
+    "lo": 0.4839,
+    "hi": 0.5828,
+    "n": 268,
+    "seasons": 11
+   }
+  },
+  "Doubtful": {
+   "p": 0.0105,
+   "lo": -0.0143,
+   "hi": 0.0547,
+   "n": 191,
+   "seasons": 11
+  },
+  "Out": {
+   "p": 0.001,
+   "lo": -0.0012,
+   "hi": 0.0032,
+   "n": 1027,
+   "seasons": 11
+  },
+  "NoDesignation": {
+   "Full": {
+    "p": 0.991,
+    "lo": 0.9878,
+    "hi": 0.9942,
+    "n": 3208,
+    "seasons": 11
+   },
+   "Limited": {
+    "p": 0.9934,
+    "lo": 0.9865,
+    "hi": 1.0027,
+    "n": 603,
+    "seasons": 11
+   },
+   "DNP": {
+    "p": 0.9671,
+    "lo": 0.9357,
+    "hi": 0.9923,
+    "n": 304,
+    "seasons": 10
+   }
+  },
+  "notListed": {
+   "p": 0.9929,
+   "lo": 0.9892,
+   "hi": 0.9971,
+   "n": 15588,
+   "seasons": 11
+  },
+  "questionable_by_pos": {
+   "QB": {
+    "p": 0.6178,
+    "lo": 0.5234,
+    "hi": 0.7447,
+    "n": 191,
+    "seasons": 11
+   },
+   "RB": {
+    "p": 0.7056,
+    "lo": 0.6563,
+    "hi": 0.7497,
+    "n": 496,
+    "seasons": 11
+   },
+   "WR": {
+    "p": 0.7971,
+    "lo": 0.7746,
+    "hi": 0.8099,
+    "n": 749,
+    "seasons": 11
+   },
+   "TE": {
+    "p": 0.806,
+    "lo": 0.7362,
+    "hi": 0.8442,
+    "n": 232,
+    "seasons": 11
+   }
+  },
+  "level": {
+   "QB": 14,
+   "RB": 9,
+   "WR": 9,
+   "TE": 7
+  }
+ },
+ "thursday_startable_2021_2026": {
+  "Questionable": {
+   "all": {
+    "p": 0.7747,
+    "lo": 0.7388,
+    "hi": 0.8097,
+    "n": 697,
+    "seasons": 6
+   },
+   "Full": {
+    "p": 0.9634,
+    "lo": 0.9002,
+    "hi": 1.0099,
+    "n": 82,
+    "seasons": 6
+   },
+   "Limited": {
+    "p": 0.7921,
+    "lo": 0.747,
+    "hi": 0.8218,
+    "n": 481,
+    "seasons": 6
+   },
+   "DNP": {
+    "p": 0.5656,
+    "lo": 0.4575,
+    "hi": 0.6861,
+    "n": 122,
+    "seasons": 6
+   }
+  },
+  "Doubtful": {
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 38,
+   "seasons": 6
+  },
+  "Out": {
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 137,
+   "seasons": 6
+  },
+  "NoDesignation": {
+   "Full": {
+    "p": 0.9981,
+    "lo": 0.9931,
+    "hi": 1.0031,
+    "n": 1605,
+    "seasons": 6
+   },
+   "Limited": {
+    "p": 0.9942,
+    "lo": 0.9825,
+    "hi": 1.0077,
+    "n": 347,
+    "seasons": 6
+   },
+   "DNP": {
+    "p": 0.9949,
+    "lo": 0.991,
+    "hi": 1.004,
+    "n": 198,
+    "seasons": 6
+   }
+  },
+  "notListed": {
+   "p": 0.9985,
+   "lo": 0.9972,
+   "hi": 0.9997,
+   "n": 7866,
+   "seasons": 6
+  }
+ },
+ "sunday_startable_2021_2026": {
+  "Questionable": {
+   "all": {
+    "p": 0.8397,
+    "lo": 0.8089,
+    "hi": 0.8701,
+    "n": 736,
+    "seasons": 6
+   },
+   "Full": {
+    "p": 0.9588,
+    "lo": 0.8825,
+    "hi": 1.0155,
+    "n": 97,
+    "seasons": 6
+   },
+   "Limited": {
+    "p": 0.8407,
+    "lo": 0.7983,
+    "hi": 0.8712,
+    "n": 521,
+    "seasons": 6
+   },
+   "DNP": {
+    "p": 0.7075,
+    "lo": 0.6046,
+    "hi": 0.8457,
+    "n": 106,
+    "seasons": 6
+   }
+  },
+  "Doubtful": {
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 3,
+   "seasons": 2
+  },
+  "Out": {
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 5,
+   "seasons": 3
+  },
+  "NoDesignation": {
+   "Full": {
+    "p": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 1749,
+    "seasons": 6
+   },
+   "Limited": {
+    "p": 0.9974,
+    "lo": 0.9923,
+    "hi": 1.0034,
+    "n": 379,
+    "seasons": 6
+   },
+   "DNP": {
+    "p": 0.9953,
+    "lo": 0.9871,
+    "hi": 1.0057,
+    "n": 213,
+    "seasons": 6
+   }
+  },
+  "notListed": {
+   "p": 0.9983,
+   "lo": 0.997,
+   "hi": 0.9996,
+   "n": 8619,
+   "seasons": 6
+  }
+ },
+ "sunday_startable_questionable_by_window": {
+  "Monday": {
+   "p": 0.766,
+   "lo": 0.6443,
+   "hi": 0.9109,
+   "n": 47,
+   "seasons": 6
+  },
+  "Sunday night": {
+   "p": 0.8148,
+   "lo": 0.6362,
+   "hi": 0.9628,
+   "n": 54,
+   "seasons": 6
+  },
+  "early": {
+   "p": 0.842,
+   "lo": 0.8139,
+   "hi": 0.8758,
+   "n": 424,
+   "seasons": 6
+  },
+  "late afternoon": {
+   "p": 0.8578,
+   "lo": 0.8176,
+   "hi": 0.9045,
+   "n": 211,
+   "seasons": 6
+  }
+ },
+ "sunday_startable_that_play": {
+  "all": {
+   "p": 0.9876,
+   "lo": 0.9834,
+   "hi": 0.9919,
+   "n": 11708,
+   "seasons": 6
+  },
+  "by_status": {
+   "Questionable": {
+    "p": 0.8397,
+    "lo": 0.8089,
+    "hi": 0.8701,
+    "n": 736,
+    "seasons": 6
+   },
+   "none": {
+    "p": 0.9983,
+    "lo": 0.9967,
+    "hi": 0.9999,
+    "n": 10964,
+    "seasons": 6
+   }
+  }
+ },
+ "thursday_startable_that_play": {
+  "all": {
+   "p": 0.9663,
+   "lo": 0.9586,
+   "hi": 0.9743,
+   "n": 10909,
+   "seasons": 6
+  }
+ },
+ "file_check": {
+  "by_season": {
+   "2016": {
+    "questionable": 434,
+    "p_play_q": 0.7696,
+    "doubtful": 62,
+    "out": 256,
+    "p_play_out": 0.0,
+    "p_play_none_dnp": 0.6571
+   },
+   "2017": {
+    "questionable": 314,
+    "p_play_q": 0.6656,
+    "doubtful": 28,
+    "out": 207,
+    "p_play_out": 0.0,
+    "p_play_none_dnp": 0.5526
+   },
+   "2018": {
+    "questionable": 337,
+    "p_play_q": 0.6409,
+    "doubtful": 34,
+    "out": 226,
+    "p_play_out": 0.0,
+    "p_play_none_dnp": 0.3333
+   },
+   "2019": {
+    "questionable": 293,
+    "p_play_q": 0.6621,
+    "doubtful": 32,
+    "out": 285,
+    "p_play_out": 0.0,
+    "p_play_none_dnp": 0.78
+   },
+   "2020": {
+    "questionable": 335,
+    "p_play_q": 0.6836,
+    "doubtful": 44,
+    "out": 239,
+    "p_play_out": 0.0,
+    "p_play_none_dnp": 0.622
+   },
+   "2021": {
+    "questionable": 402,
+    "p_play_q": 0.7015,
+    "doubtful": 58,
+    "out": 254,
+    "p_play_out": 0.0079,
+    "p_play_none_dnp": 0.7724
+   },
+   "2022": {
+    "questionable": 414,
+    "p_play_q": 0.6763,
+    "doubtful": 42,
+    "out": 289,
+    "p_play_out": 0.0,
+    "p_play_none_dnp": 0.7857
+   },
+   "2023": {
+    "questionable": 421,
+    "p_play_q": 0.6413,
+    "doubtful": 42,
+    "out": 243,
+    "p_play_out": 0.0,
+    "p_play_none_dnp": 0.8043
+   },
+   "2024": {
+    "questionable": 329,
+    "p_play_q": 0.6201,
+    "doubtful": 58,
+    "out": 216,
+    "p_play_out": 0.0,
+    "p_play_none_dnp": 0.6667
+   },
+   "2025": {
+    "questionable": 261,
+    "p_play_q": 0.6513,
+    "doubtful": 21,
+    "out": 281,
+    "p_play_out": 0.0,
+    "p_play_none_dnp": 0.6792
+   },
+   "2026": {
+    "questionable": 251,
+    "p_play_q": 0.6733,
+    "doubtful": 21,
+    "out": 231,
+    "p_play_out": 0.0,
+    "p_play_none_dnp": 0.8
+   }
+  },
+  "q_rate_2016_2024": 0.6764,
+  "q_rate_2025_2026": 0.6621,
+  "difference": -0.0143,
+  "difference_95": [
+   -0.0583,
+   0.0297
+  ],
+  "time_stamp": "2013-2024 yes (final report median 47-55 h before kickoff); 2025 and 2026 none, so point-in-time cannot be proven"
+ },
+ "production_when_playing_2018_2026": {
+  "not_listed": {
+   "n": 35613,
+   "expected": 7.3938,
+   "diff_vs_own_expectation": {
+    "mean": 0.011,
+    "lo": -0.1012,
+    "hi": 0.1232,
+    "seasons": 9,
+    "positive_seasons": 5
+   },
+   "snap_share_change": {
+    "mean": 0.0026,
+    "lo": -0.0,
+    "hi": 0.0052,
+    "seasons": 9,
+    "positive_seasons": 6
+   },
+   "diff_vs_sunday_consensus": {
+    "mean": -0.1033,
+    "lo": -0.3287,
+    "hi": 0.1222,
+    "seasons": 6,
+    "positive_seasons": 1
+   },
+   "n_consensus": 13629
+  },
+  "listed_no_designation": {
+   "n": 6268,
+   "expected": 9.292,
+   "diff_vs_own_expectation": {
+    "mean": -0.0752,
+    "lo": -0.3155,
+    "hi": 0.1651,
+    "seasons": 9,
+    "positive_seasons": 5
+   },
+   "snap_share_change": {
+    "mean": -0.003,
+    "lo": -0.0077,
+    "hi": 0.0017,
+    "seasons": 9,
+    "positive_seasons": 3
+   },
+   "diff_vs_sunday_consensus": {
+    "mean": -0.3504,
+    "lo": -0.7437,
+    "hi": 0.0429,
+    "seasons": 6,
+    "positive_seasons": 2
+   },
+   "n_consensus": 3042
+  },
+  "questionable": {
+   "n": 2027,
+   "expected": 8.2519,
+   "diff_vs_own_expectation": {
+    "mean": -0.7647,
+    "lo": -1.0331,
+    "hi": -0.4964,
+    "seasons": 9,
+    "positive_seasons": 0
+   },
+   "snap_share_change": {
+    "mean": -0.0534,
+    "lo": -0.0664,
+    "hi": -0.0405,
+    "seasons": 9,
+    "positive_seasons": 0
+   },
+   "diff_vs_sunday_consensus": {
+    "mean": -0.4999,
+    "lo": -0.824,
+    "hi": -0.1758,
+    "seasons": 6,
+    "positive_seasons": 0
+   },
+   "n_consensus": 937
+  },
+  "questionable_by_practice": {
+   "Full": {
+    "n": 448,
+    "expected": 7.2752,
+    "diff_vs_own_expectation": {
+     "mean": -0.2907,
+     "lo": -1.0089,
+     "hi": 0.4275,
+     "seasons": 9,
+     "positive_seasons": 3
+    },
+    "snap_share_change": {
+     "mean": -0.0397,
+     "lo": -0.0684,
+     "hi": -0.011,
+     "seasons": 9,
+     "positive_seasons": 1
+    },
+    "diff_vs_sunday_consensus": {
+     "mean": -0.2313,
+     "lo": -0.7982,
+     "hi": 0.3356,
+     "seasons": 6,
+     "positive_seasons": 2
+    },
+    "n_consensus": 184
+   },
+   "Limited": {
+    "n": 1341,
+    "expected": 8.4937,
+    "diff_vs_own_expectation": {
+     "mean": -0.7156,
+     "lo": -1.0593,
+     "hi": -0.3719,
+     "seasons": 9,
+     "positive_seasons": 0
+    },
+    "snap_share_change": {
+     "mean": -0.0526,
+     "lo": -0.0657,
+     "hi": -0.0396,
+     "seasons": 9,
+     "positive_seasons": 0
+    },
+    "diff_vs_sunday_consensus": {
+     "mean": -0.3328,
+     "lo": -0.8124,
+     "hi": 0.1469,
+     "seasons": 6,
+     "positive_seasons": 2
+    },
+    "n_consensus": 634
+   },
+   "DNP": {
+    "n": 206,
+    "expected": 8.9779,
+    "diff_vs_own_expectation": {
+     "mean": -2.0554,
+     "lo": -2.9716,
+     "hi": -1.1392,
+     "seasons": 9,
+     "positive_seasons": 0
+    },
+    "snap_share_change": {
+     "mean": -0.0888,
+     "lo": -0.1213,
+     "hi": -0.0563,
+     "seasons": 9,
+     "positive_seasons": 0
+    },
+    "diff_vs_sunday_consensus": {
+     "mean": -2.0691,
+     "lo": -3.5448,
+     "hi": -0.5934,
+     "seasons": 6,
+     "positive_seasons": 1
+    },
+    "n_consensus": 102
+   }
+  },
+  "questionable_by_pos": {
+   "QB": {
+    "n": 122,
+    "expected": 15.9453,
+    "diff_vs_own_expectation": {
+     "mean": -1.2055,
+     "lo": -3.3356,
+     "hi": 0.9246,
+     "seasons": 9,
+     "positive_seasons": 2
+    },
+    "snap_share_change": {
+     "mean": -0.0414,
+     "lo": -0.0828,
+     "hi": -0.0001,
+     "seasons": 9,
+     "positive_seasons": 3
+    }
+   },
+   "RB": {
+    "n": 519,
+    "expected": 8.9964,
+    "diff_vs_own_expectation": {
+     "mean": -0.5279,
+     "lo": -0.8816,
+     "hi": -0.1741,
+     "seasons": 9,
+     "positive_seasons": 2
+    },
+    "snap_share_change": {
+     "mean": -0.0372,
+     "lo": -0.056,
+     "hi": -0.0185,
+     "seasons": 9,
+     "positive_seasons": 0
+    },
+    "diff_vs_sunday_consensus": {
+     "mean": 0.1044,
+     "lo": -0.5834,
+     "hi": 0.7923,
+     "seasons": 6,
+     "positive_seasons": 3
+    },
+    "n_consensus": 263
+   },
+   "WR": {
+    "n": 1007,
+    "expected": 8.0723,
+    "diff_vs_own_expectation": {
+     "mean": -0.9271,
+     "lo": -1.4154,
+     "hi": -0.4388,
+     "seasons": 9,
+     "positive_seasons": 1
+    },
+    "snap_share_change": {
+     "mean": -0.0593,
+     "lo": -0.0751,
+     "hi": -0.0435,
+     "seasons": 9,
+     "positive_seasons": 0
+    },
+    "diff_vs_sunday_consensus": {
+     "mean": -0.9274,
+     "lo": -1.4529,
+     "hi": -0.4019,
+     "seasons": 6,
+     "positive_seasons": 0
+    },
+    "n_consensus": 465
+   },
+   "TE": {
+    "n": 379,
+    "expected": 5.2331,
+    "diff_vs_own_expectation": {
+     "mean": -0.5715,
+     "lo": -0.9605,
+     "hi": -0.1824,
+     "seasons": 9,
+     "positive_seasons": 1
+    },
+    "snap_share_change": {
+     "mean": -0.0645,
+     "lo": -0.0997,
+     "hi": -0.0293,
+     "seasons": 9,
+     "positive_seasons": 1
+    },
+    "diff_vs_sunday_consensus": {
+     "mean": -0.2351,
+     "lo": -1.2762,
+     "hi": 0.806,
+     "seasons": 6,
+     "positive_seasons": 3
+    },
+    "n_consensus": 151
+   }
+  }
+ },
+ "injured_reserve_by_rule": {
+  "2016-2019 (eight weeks, few returns)": {
+   "n": 156,
+   "returned": 18,
+   "median_games_missed": null,
+   "p_back_after_1": 0.0,
+   "p_back_after_1_95": [
+    0.0,
+    0.0
+   ],
+   "p_back_within": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "6": 0.0,
+    "8": 0.1774
+   },
+   "return_hazard_by_games_missed": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.038,
+    "8": 0.1449,
+    "9": 0.0196,
+    "10": 0.0465
+   }
+  },
+  "2022-2026 (four games)": {
+   "n": 239,
+   "returned": 82,
+   "median_games_missed": null,
+   "p_back_after_1": 0.0126,
+   "p_back_after_1_95": [
+    0.004,
+    0.0218
+   ],
+   "p_back_within": {
+    "1": 0.0126,
+    "2": 0.017,
+    "3": 0.017,
+    "4": 0.199,
+    "6": 0.3647,
+    "8": 0.4417
+   },
+   "return_hazard_by_games_missed": {
+    "1": 0.0126,
+    "2": 0.0045,
+    "3": 0.0,
+    "4": 0.1852,
+    "5": 0.1268,
+    "6": 0.0917,
+    "7": 0.0556,
+    "8": 0.0694,
+    "9": 0.069,
+    "10": 0.0227
+   }
+  }
+ },
+ "games_missed_2016_2026": {
+  "all": {
+   "n": 1888,
+   "returned": 1334,
+   "median_games_missed": 2,
+   "p_back_after_1": 0.3432,
+   "p_back_after_1_95": [
+    0.3141,
+    0.3756
+   ],
+   "p_back_within": {
+    "1": 0.3432,
+    "2": 0.5361,
+    "3": 0.6461,
+    "4": 0.7228,
+    "6": 0.7945,
+    "8": 0.8215
+   },
+   "return_hazard_by_games_missed": {
+    "1": 0.3432,
+    "2": 0.2937,
+    "3": 0.2371,
+    "4": 0.2166,
+    "5": 0.16,
+    "6": 0.1176,
+    "7": 0.0656,
+    "8": 0.0704,
+    "9": 0.0435,
+    "10": 0.0602,
+    "11": 0.0,
+    "12": 0.0
+   }
+  },
+  "by_kind": {
+   "injured reserve": {
+    "n": 239,
+    "returned": 82,
+    "median_games_missed": null,
+    "p_back_after_1": 0.0126,
+    "p_back_after_1_95": [
+     0.004,
+     0.0218
+    ],
+    "p_back_within": {
+     "1": 0.0126,
+     "2": 0.017,
+     "3": 0.017,
+     "4": 0.199,
+     "6": 0.3647,
+     "8": 0.4417
+    },
+    "return_hazard_by_games_missed": {
+     "1": 0.0126,
+     "2": 0.0045,
+     "3": 0.0,
+     "4": 0.1852,
+     "5": 0.1268,
+     "6": 0.0917,
+     "7": 0.0556,
+     "8": 0.0694,
+     "9": 0.069,
+     "10": 0.0227
+    }
+   },
+   "questionable, sat": {
+    "n": 513,
+    "returned": 404,
+    "median_games_missed": 1,
+    "p_back_after_1": 0.5439,
+    "p_back_after_1_95": [
+     0.4868,
+     0.5977
+    ],
+    "p_back_within": {
+     "1": 0.5439,
+     "2": 0.7329,
+     "3": 0.8177,
+     "4": 0.8438,
+     "6": 0.8996,
+     "8": 0.9209
+    },
+    "return_hazard_by_games_missed": {
+     "1": 0.5439,
+     "2": 0.4144,
+     "3": 0.3176,
+     "4": 0.1429
+    }
+   },
+   "ruled out (active roster)": {
+    "n": 1136,
+    "returned": 848,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.3222,
+    "p_back_after_1_95": [
+     0.2943,
+     0.3464
+    ],
+    "p_back_within": {
+     "1": 0.3222,
+     "2": 0.5648,
+     "3": 0.7155,
+     "4": 0.7895,
+     "6": 0.8496,
+     "8": 0.8688
+    },
+    "return_hazard_by_games_missed": {
+     "1": 0.3222,
+     "2": 0.3579,
+     "3": 0.3463,
+     "4": 0.2603,
+     "5": 0.1769,
+     "6": 0.1321,
+     "7": 0.0641,
+     "8": 0.0678,
+     "9": 0.0204
+    }
+   }
+  },
+  "by_pos": {
+   "QB": {
+    "n": 208,
+    "returned": 140,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.3221,
+    "p_back_after_1_95": [
+     0.2574,
+     0.3966
+    ],
+    "p_back_within": {
+     "1": 0.3221,
+     "2": 0.5033,
+     "3": 0.6243,
+     "4": 0.6869,
+     "6": 0.8099,
+     "8": 0.8416
+    },
+    "return_hazard_by_games_missed": {
+     "1": 0.3221,
+     "2": 0.2672,
+     "3": 0.2436,
+     "4": 0.1667
+    }
+   },
+   "RB": {
+    "n": 455,
+    "returned": 345,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.3451,
+    "p_back_after_1_95": [
+     0.3002,
+     0.3986
+    ],
+    "p_back_within": {
+     "1": 0.3451,
+     "2": 0.607,
+     "3": 0.7582,
+     "4": 0.8388,
+     "6": 0.8814,
+     "8": 0.8969
+    },
+    "return_hazard_by_games_missed": {
+     "1": 0.3451,
+     "2": 0.4,
+     "3": 0.3846,
+     "4": 0.3333,
+     "5": 0.1628
+    }
+   },
+   "TE": {
+    "n": 281,
+    "returned": 216,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.4484,
+    "p_back_after_1_95": [
+     0.3873,
+     0.5075
+    ],
+    "p_back_within": {
+     "1": 0.4484,
+     "2": 0.6336,
+     "3": 0.7745,
+     "4": 0.8027,
+     "6": 0.8411,
+     "8": 0.868
+    },
+    "return_hazard_by_games_missed": {
+     "1": 0.4484,
+     "2": 0.3358,
+     "3": 0.3846,
+     "4": 0.125
+    }
+   },
+   "WR": {
+    "n": 705,
+    "returned": 551,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.4184,
+    "p_back_after_1_95": [
+     0.3817,
+     0.4492
+    ],
+    "p_back_within": {
+     "1": 0.4184,
+     "2": 0.6487,
+     "3": 0.7658,
+     "4": 0.8249,
+     "6": 0.8816,
+     "8": 0.8961
+    },
+    "return_hazard_by_games_missed": {
+     "1": 0.4184,
+     "2": 0.396,
+     "3": 0.3333,
+     "4": 0.2523,
+     "5": 0.1918,
+     "6": 0.1633
+    }
+   }
+  },
+  "by_injury": {
+   "Ankle": {
+    "n": 261,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.3027,
+    "p_back_within": {
+     "1": 0.3027,
+     "2": 0.5262,
+     "3": 0.7045,
+     "4": 0.7889,
+     "6": 0.8777,
+     "8": 0.9097
+    }
+   },
+   "Calf/quad/thigh": {
+    "n": 93,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.3333,
+    "p_back_within": {
+     "1": 0.3333,
+     "2": 0.5897,
+     "3": 0.7595,
+     "4": 0.8647,
+     "6": 0.9324,
+     "8": 0.9324
+    }
+   },
+   "Concussion": {
+    "n": 200,
+    "median_games_missed": 1,
+    "p_back_after_1": 0.53,
+    "p_back_within": {
+     "1": 0.53,
+     "2": 0.7249,
+     "3": 0.7784,
+     "4": 0.8086,
+     "6": 0.8305,
+     "8": 0.8602
+    }
+   },
+   "Foot/toe": {
+    "n": 126,
+    "median_games_missed": 3,
+    "p_back_after_1": 0.3175,
+    "p_back_within": {
+     "1": 0.3175,
+     "2": 0.4927,
+     "3": 0.6034,
+     "4": 0.6728,
+     "6": 0.7448,
+     "8": 0.7953
+    }
+   },
+   "Groin/hip": {
+    "n": 112,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.4375,
+    "p_back_within": {
+     "1": 0.4375,
+     "2": 0.6318,
+     "3": 0.7076,
+     "4": 0.7712,
+     "6": 0.8017,
+     "8": 0.8017
+    }
+   },
+   "Hamstring": {
+    "n": 239,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.3808,
+    "p_back_within": {
+     "1": 0.3808,
+     "2": 0.6196,
+     "3": 0.7652,
+     "4": 0.8382,
+     "6": 0.8959,
+     "8": 0.9135
+    }
+   },
+   "Hand/wrist/arm": {
+    "n": 77,
+    "median_games_missed": 3,
+    "p_back_after_1": 0.2987,
+    "p_back_within": {
+     "1": 0.2987,
+     "2": 0.4156,
+     "3": 0.5419,
+     "4": 0.6401,
+     "6": 0.8021,
+     "8": 0.868
+    }
+   },
+   "Knee": {
+    "n": 258,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.2791,
+    "p_back_within": {
+     "1": 0.2791,
+     "2": 0.5016,
+     "3": 0.6418,
+     "4": 0.7416,
+     "6": 0.804,
+     "8": 0.8226
+    }
+   },
+   "Other/unknown": {
+    "n": 207,
+    "median_games_missed": 8,
+    "p_back_after_1": 0.1256,
+    "p_back_within": {
+     "1": 0.1256,
+     "2": 0.1713,
+     "3": 0.1834,
+     "4": 0.2972,
+     "6": 0.4358,
+     "8": 0.5029
+    }
+   },
+   "Ribs/chest/back": {
+    "n": 134,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.4776,
+    "p_back_within": {
+     "1": 0.4776,
+     "2": 0.6156,
+     "3": 0.7174,
+     "4": 0.7944,
+     "6": 0.8785,
+     "8": 0.8785
+    }
+   },
+   "Shoulder": {
+    "n": 146,
+    "median_games_missed": 2,
+    "p_back_after_1": 0.363,
+    "p_back_within": {
+     "1": 0.363,
+     "2": 0.6038,
+     "3": 0.696,
+     "4": 0.731,
+     "6": 0.7806,
+     "8": 0.7989
+    }
+   }
+  }
+ },
+ "first_game_back": {
+  "missed 1": {
+   "n": 539,
+   "expected": 8.0899,
+   "diff_vs_own_expectation": {
+    "mean": -0.0154,
+    "lo": -0.5008,
+    "hi": 0.47,
+    "seasons": 9,
+    "positive_seasons": 3
+   },
+   "snap_share_change": {
+    "mean": -0.0333,
+    "lo": -0.0443,
+    "hi": -0.0223,
+    "seasons": 9,
+    "positive_seasons": 0
+   },
+   "diff_vs_sunday_consensus": {
+    "mean": 0.593,
+    "lo": -0.0869,
+    "hi": 1.2729,
+    "seasons": 6,
+    "positive_seasons": 4
+   },
+   "n_consensus": 252
+  },
+  "missed 2-3": {
+   "n": 411,
+   "expected": 8.2831,
+   "diff_vs_own_expectation": {
+    "mean": -0.2545,
+    "lo": -1.1942,
+    "hi": 0.6851,
+    "seasons": 9,
+    "positive_seasons": 4
+   },
+   "snap_share_change": {
+    "mean": -0.0725,
+    "lo": -0.0958,
+    "hi": -0.0493,
+    "seasons": 9,
+    "positive_seasons": 0
+   },
+   "diff_vs_sunday_consensus": {
+    "mean": -0.2107,
+    "lo": -1.8037,
+    "hi": 1.3822,
+    "seasons": 6,
+    "positive_seasons": 2
+   },
+   "n_consensus": 199
+  },
+  "missed 4+": {
+   "n": 183,
+   "expected": 7.5826,
+   "diff_vs_own_expectation": {
+    "mean": -0.6095,
+    "lo": -1.9505,
+    "hi": 0.7315,
+    "seasons": 9,
+    "positive_seasons": 3
+   },
+   "snap_share_change": {
+    "mean": -0.1375,
+    "lo": -0.1925,
+    "hi": -0.0825,
+    "seasons": 9,
+    "positive_seasons": 0
+   },
+   "diff_vs_sunday_consensus": {
+    "mean": -0.0054,
+    "lo": -1.4289,
+    "hi": 1.4181,
+    "seasons": 6,
+    "positive_seasons": 3
+   },
+   "n_consensus": 78
+  }
+ }
+}

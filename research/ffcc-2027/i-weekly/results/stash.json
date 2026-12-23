@@ -1,0 +1,1154 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "seasons": "2020 to 2026 week 15",
+  "intervals": "95% t interval over seasons",
+  "value": "points above the line L that he scores in later weeks in which experts rank him above L (so he would have been started). No hindsight on points.",
+  "line": "weekly expert rank of the free replacement: {'shallow': {'QB': 18, 'RB': 36, 'WR': 48, 'TE': 15}, 'deep': {'QB': 30, 'RB': 54, 'WR': 72, 'TE': 24}}"
+ },
+ "byType": {
+  "injured, was a starter (expert rank still top 36 RB, 48 WR, 12 TE, 18 QB)": {
+   "weeks 2 to 5": {
+    "n": 89,
+    "players": 66,
+    "shallow": {
+     "points": {
+      "mean": 24.4011,
+      "lo": 12.3956,
+      "hi": 36.4065,
+      "seasons": 6,
+      "positive_seasons": 6
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8609,
+      "lo": 0.7069,
+      "hi": 1.015,
+      "seasons": 6,
+      "positive_seasons": 6
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 44.1447,
+      "lo": 29.8472,
+      "hi": 58.4422,
+      "seasons": 6,
+      "positive_seasons": 6
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.9321,
+      "lo": 0.8739,
+      "hi": 0.9903,
+      "seasons": 6,
+      "positive_seasons": 6
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 90,
+    "players": 65,
+    "shallow": {
+     "points": {
+      "mean": 17.873,
+      "lo": 11.9029,
+      "hi": 23.8431,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.6934,
+      "lo": 0.564,
+      "hi": 0.8228,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 28.6924,
+      "lo": 20.9752,
+      "hi": 36.4096,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.815,
+      "lo": 0.7478,
+      "hi": 0.8822,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "injured, ranked just below that": {
+   "weeks 2 to 5": {
+    "n": 90,
+    "players": 63,
+    "shallow": {
+     "points": {
+      "mean": 2.6894,
+      "lo": -1.0743,
+      "hi": 6.4531,
+      "seasons": 6,
+      "positive_seasons": 5
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.5237,
+      "lo": 0.3494,
+      "hi": 0.6981,
+      "seasons": 6,
+      "positive_seasons": 6
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 14.1309,
+      "lo": 3.4734,
+      "hi": 24.7883,
+      "seasons": 6,
+      "positive_seasons": 5
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8201,
+      "lo": 0.6872,
+      "hi": 0.9529,
+      "seasons": 6,
+      "positive_seasons": 6
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 91,
+    "players": 66,
+    "shallow": {
+     "points": {
+      "mean": 1.9003,
+      "lo": 0.5747,
+      "hi": 3.2259,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.2322,
+      "lo": 0.1528,
+      "hi": 0.3115,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 5.6627,
+      "lo": 2.6534,
+      "hi": 8.672,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.4956,
+      "lo": 0.3796,
+      "hi": 0.6117,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "RB 25 to 36, healthy": {
+   "weeks 2 to 5": {
+    "n": 283,
+    "players": 82,
+    "shallow": {
+     "points": {
+      "mean": 27.1842,
+      "lo": 18.0791,
+      "hi": 36.2894,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8836,
+      "lo": 0.8218,
+      "hi": 0.9454,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 56.5402,
+      "lo": 45.1295,
+      "hi": 67.9509,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.9514,
+      "lo": 0.9129,
+      "hi": 0.99,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 204,
+    "players": 76,
+    "shallow": {
+     "points": {
+      "mean": 12.4653,
+      "lo": 8.7435,
+      "hi": 16.1871,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.7908,
+      "lo": 0.7091,
+      "hi": 0.8724,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 30.0441,
+      "lo": 24.5938,
+      "hi": 35.4944,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.9269,
+      "lo": 0.872,
+      "hi": 0.9818,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "RB 37 to 60, backup of a top-24 back (handcuff)": {
+   "weeks 2 to 5": {
+    "n": 299,
+    "players": 85,
+    "shallow": {
+     "points": {
+      "mean": 6.0196,
+      "lo": 0.4832,
+      "hi": 11.5559,
+      "seasons": 7,
+      "positive_seasons": 6
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.4578,
+      "lo": 0.3756,
+      "hi": 0.54,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 20.3434,
+      "lo": 15.3875,
+      "hi": 25.2993,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8403,
+      "lo": 0.7223,
+      "hi": 0.9583,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 220,
+    "players": 77,
+    "shallow": {
+     "points": {
+      "mean": 3.5869,
+      "lo": 1.0726,
+      "hi": 6.1012,
+      "seasons": 7,
+      "positive_seasons": 6
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.3061,
+      "lo": 0.2141,
+      "hi": 0.3981,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 11.9429,
+      "lo": 7.1201,
+      "hi": 16.7656,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.794,
+      "lo": 0.6989,
+      "hi": 0.8891,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "RB 37 to 60, not a handcuff": {
+   "weeks 2 to 5": {
+    "n": 249,
+    "players": 103,
+    "shallow": {
+     "points": {
+      "mean": 11.6701,
+      "lo": 8.1285,
+      "hi": 15.2117,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.4878,
+      "lo": 0.4211,
+      "hi": 0.5546,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 27.2107,
+      "lo": 20.965,
+      "hi": 33.4564,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8917,
+      "lo": 0.8297,
+      "hi": 0.9537,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 181,
+    "players": 80,
+    "shallow": {
+     "points": {
+      "mean": 4.5128,
+      "lo": 1.9959,
+      "hi": 7.0298,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.3171,
+      "lo": 0.2348,
+      "hi": 0.3995,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 12.97,
+      "lo": 7.3794,
+      "hi": 18.5606,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.7482,
+      "lo": 0.6273,
+      "hi": 0.8691,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "RB 61 to 80, handcuff": {
+   "weeks 2 to 5": {
+    "n": 137,
+    "players": 58,
+    "shallow": {
+     "points": {
+      "mean": 5.1271,
+      "lo": 1.3937,
+      "hi": 8.8605,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.3087,
+      "lo": 0.1523,
+      "hi": 0.4652,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 15.1508,
+      "lo": 8.749,
+      "hi": 21.5527,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.7051,
+      "lo": 0.5358,
+      "hi": 0.8743,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 101,
+    "players": 48,
+    "shallow": {
+     "points": {
+      "mean": 1.6445,
+      "lo": 0.3096,
+      "hi": 2.9794,
+      "seasons": 7,
+      "positive_seasons": 6
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.1471,
+      "lo": 0.0002,
+      "hi": 0.2941,
+      "seasons": 7,
+      "positive_seasons": 5
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 4.4012,
+      "lo": 1.9117,
+      "hi": 6.8906,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.4736,
+      "lo": 0.3171,
+      "hi": 0.6301,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "RB 61 to 80, not a handcuff": {
+   "weeks 2 to 5": {
+    "n": 301,
+    "players": 111,
+    "shallow": {
+     "points": {
+      "mean": 2.7461,
+      "lo": 1.383,
+      "hi": 4.1092,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.1326,
+      "lo": 0.0562,
+      "hi": 0.209,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 8.0696,
+      "lo": 2.6334,
+      "hi": 13.5058,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.4721,
+      "lo": 0.3667,
+      "hi": 0.5775,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 214,
+    "players": 99,
+    "shallow": {
+     "points": {
+      "mean": 0.4356,
+      "lo": -0.5408,
+      "hi": 1.412,
+      "seasons": 7,
+      "positive_seasons": 5
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.0442,
+      "lo": -0.0026,
+      "hi": 0.091,
+      "seasons": 7,
+      "positive_seasons": 4
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 2.7089,
+      "lo": -0.4328,
+      "hi": 5.8506,
+      "seasons": 7,
+      "positive_seasons": 5
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.2982,
+      "lo": 0.1711,
+      "hi": 0.4253,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "WR 37 to 48, healthy": {
+   "weeks 2 to 5": {
+    "n": 281,
+    "players": 97,
+    "shallow": {
+     "points": {
+      "mean": 11.0187,
+      "lo": 6.1922,
+      "hi": 15.8451,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8729,
+      "lo": 0.818,
+      "hi": 0.9278,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 29.1284,
+      "lo": 21.8315,
+      "hi": 36.4253,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.9533,
+      "lo": 0.9156,
+      "hi": 0.991,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 207,
+    "players": 77,
+    "shallow": {
+     "points": {
+      "mean": 7.5733,
+      "lo": 0.4137,
+      "hi": 14.733,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8094,
+      "lo": 0.7423,
+      "hi": 0.8765,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 19.7715,
+      "lo": 10.2931,
+      "hi": 29.2499,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.9265,
+      "lo": 0.8546,
+      "hi": 0.9985,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "WR 49 to 60": {
+   "weeks 2 to 5": {
+    "n": 265,
+    "players": 98,
+    "shallow": {
+     "points": {
+      "mean": 7.3654,
+      "lo": 0.156,
+      "hi": 14.5748,
+      "seasons": 7,
+      "positive_seasons": 6
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.6734,
+      "lo": 0.5729,
+      "hi": 0.7738,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 21.4261,
+      "lo": 11.5793,
+      "hi": 31.2729,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.9662,
+      "lo": 0.9178,
+      "hi": 1.0147,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 194,
+    "players": 101,
+    "shallow": {
+     "points": {
+      "mean": 1.9203,
+      "lo": -2.5443,
+      "hi": 6.3849,
+      "seasons": 7,
+      "positive_seasons": 4
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.4948,
+      "lo": 0.3709,
+      "hi": 0.6187,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 10.174,
+      "lo": 3.8213,
+      "hi": 16.5268,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.9376,
+      "lo": 0.8847,
+      "hi": 0.9904,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "WR 61 to 80": {
+   "weeks 2 to 5": {
+    "n": 432,
+    "players": 140,
+    "shallow": {
+     "points": {
+      "mean": 1.8293,
+      "lo": -0.7721,
+      "hi": 4.4307,
+      "seasons": 7,
+      "positive_seasons": 5
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.3212,
+      "lo": 0.2186,
+      "hi": 0.4237,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 8.8654,
+      "lo": 3.1513,
+      "hi": 14.5796,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8234,
+      "lo": 0.7474,
+      "hi": 0.8995,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 315,
+    "players": 127,
+    "shallow": {
+     "points": {
+      "mean": 1.0435,
+      "lo": -0.7984,
+      "hi": 2.8853,
+      "seasons": 7,
+      "positive_seasons": 4
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.2142,
+      "lo": 0.1248,
+      "hi": 0.3035,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 4.2311,
+      "lo": 1.0462,
+      "hi": 7.416,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8034,
+      "lo": 0.7281,
+      "hi": 0.8786,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "rookie WR 49 to 80": {
+   "weeks 2 to 5": {
+    "n": 140,
+    "players": 61,
+    "shallow": {
+     "points": {
+      "mean": 8.2976,
+      "lo": -0.4607,
+      "hi": 17.0559,
+      "seasons": 7,
+      "positive_seasons": 6
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.4901,
+      "lo": 0.3019,
+      "hi": 0.6783,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 17.8626,
+      "lo": 5.0489,
+      "hi": 30.6763,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.7726,
+      "lo": 0.5686,
+      "hi": 0.9766,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 95,
+    "players": 46,
+    "shallow": {
+     "points": {
+      "mean": 4.2071,
+      "lo": -3.7433,
+      "hi": 12.1575,
+      "seasons": 7,
+      "positive_seasons": 5
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.2764,
+      "lo": 0.1046,
+      "hi": 0.4481,
+      "seasons": 7,
+      "positive_seasons": 6
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 8.0373,
+      "lo": -0.4428,
+      "hi": 16.5175,
+      "seasons": 7,
+      "positive_seasons": 6
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8556,
+      "lo": 0.7385,
+      "hi": 0.9726,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "QB 13 to 18": {
+   "weeks 2 to 5": {
+    "n": 147,
+    "players": 40,
+    "shallow": {
+     "points": {
+      "mean": 15.992,
+      "lo": 8.667,
+      "hi": 23.317,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.7866,
+      "lo": 0.6707,
+      "hi": 0.9025,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 47.5495,
+      "lo": 40.9546,
+      "hi": 54.1444,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.9748,
+      "lo": 0.9531,
+      "hi": 0.9966,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 104,
+    "players": 39,
+    "shallow": {
+     "points": {
+      "mean": 7.0268,
+      "lo": -1.1977,
+      "hi": 15.2513,
+      "seasons": 7,
+      "positive_seasons": 6
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.7737,
+      "lo": 0.6234,
+      "hi": 0.9239,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 25.542,
+      "lo": 13.0004,
+      "hi": 38.0835,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8954,
+      "lo": 0.7862,
+      "hi": 1.0047,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "QB 19 to 30": {
+   "weeks 2 to 5": {
+    "n": 279,
+    "players": 58,
+    "shallow": {
+     "points": {
+      "mean": 4.199,
+      "lo": -2.3544,
+      "hi": 10.7524,
+      "seasons": 7,
+      "positive_seasons": 6
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.4762,
+      "lo": 0.4012,
+      "hi": 0.5512,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 26.6198,
+      "lo": 17.802,
+      "hi": 35.4376,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.9273,
+      "lo": 0.8999,
+      "hi": 0.9547,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 218,
+    "players": 55,
+    "shallow": {
+     "points": {
+      "mean": 0.1809,
+      "lo": -2.1953,
+      "hi": 2.5572,
+      "seasons": 7,
+      "positive_seasons": 4
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.2803,
+      "lo": 0.1863,
+      "hi": 0.3743,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 12.1112,
+      "lo": 6.5604,
+      "hi": 17.6619,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.7752,
+      "lo": 0.7145,
+      "hi": 0.8358,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "TE 9 to 14": {
+   "weeks 2 to 5": {
+    "n": 144,
+    "players": 35,
+    "shallow": {
+     "points": {
+      "mean": 11.8188,
+      "lo": 8.4353,
+      "hi": 15.2024,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8617,
+      "lo": 0.7683,
+      "hi": 0.9552,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 27.7257,
+      "lo": 22.182,
+      "hi": 33.2693,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.9938,
+      "lo": 0.9786,
+      "hi": 1.009,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 108,
+    "players": 37,
+    "shallow": {
+     "points": {
+      "mean": 7.1891,
+      "lo": 2.245,
+      "hi": 12.1331,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8238,
+      "lo": 0.718,
+      "hi": 0.9296,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 16.483,
+      "lo": 10.5389,
+      "hi": 22.427,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.9814,
+      "lo": 0.9518,
+      "hi": 1.011,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  },
+  "TE 15 to 24": {
+   "weeks 2 to 5": {
+    "n": 241,
+    "players": 56,
+    "shallow": {
+     "points": {
+      "mean": 4.3072,
+      "lo": 2.1078,
+      "hi": 6.5065,
+      "seasons": 7,
+      "positive_seasons": 6
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.5505,
+      "lo": 0.4708,
+      "hi": 0.6302,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 15.94,
+      "lo": 10.0515,
+      "hi": 21.8285,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8525,
+      "lo": 0.7869,
+      "hi": 0.9181,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   },
+   "weeks 8 to 10": {
+    "n": 170,
+    "players": 43,
+    "shallow": {
+     "points": {
+      "mean": 3.3066,
+      "lo": 0.2073,
+      "hi": 6.4059,
+      "seasons": 7,
+      "positive_seasons": 5
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.368,
+      "lo": 0.2656,
+      "hi": 0.4703,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    },
+    "deep": {
+     "points": {
+      "mean": 9.6524,
+      "lo": 3.5855,
+      "hi": 15.7192,
+      "seasons": 7,
+      "positive_seasons": 7
+     },
+     "threeOrMoreStarts": {
+      "mean": 0.8524,
+      "lo": 0.7819,
+      "hi": 0.9228,
+      "seasons": 7,
+      "positive_seasons": 7
+     }
+    }
+   }
+  }
+ },
+ "handcuff": {
+  "chanceStarterMissesAGivenWeek": {
+   "mean": 0.1439,
+   "lo": 0.0885,
+   "hi": 0.1994,
+   "seasons": 7,
+   "positive_seasons": 7
+  },
+  "backupPointsWhenStarterOut": {
+   "mean": 9.1046,
+   "lo": 8.2675,
+   "hi": 9.9418,
+   "seasons": 7,
+   "positive_seasons": 7
+  },
+  "backupPointsOtherwise": {
+   "mean": 4.7967,
+   "lo": 4.2773,
+   "hi": 5.316,
+   "seasons": 7,
+   "positive_seasons": 7
+  },
+  "backupStartWorthyWhenOut": {
+   "mean": 0.5705,
+   "lo": 0.4675,
+   "hi": 0.6736,
+   "seasons": 7,
+   "positive_seasons": 7
+  },
+  "n": 1832,
+  "out": 265,
+  "rolesFixed": "three weeks before the game"
+ }
+}

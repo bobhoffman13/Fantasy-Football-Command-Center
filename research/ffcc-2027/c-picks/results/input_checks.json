@@ -1,0 +1,587 @@
+{
+ "_meta": {
+  "evidence": "REAL",
+  "what": "input checks, no player-level data"
+ },
+ "identities": {
+  "players": 1586,
+  "several_ids": 22,
+  "renamed": 28,
+  "joined_across_3_or_more_draft_years": 0
+ },
+ "rookie_draft_lists": {
+  "2016_adp_1qb": {
+   "missing_ranks_to_48": [
+    2,
+    8,
+    29,
+    30,
+    39,
+    40,
+    41,
+    42,
+    44,
+    46,
+    48
+   ],
+   "placeholder_rows": 70
+  },
+  "2016_adp_sf": {
+   "missing_ranks_to_48": [
+    23,
+    28,
+    37,
+    38,
+    42,
+    43,
+    44,
+    45
+   ],
+   "placeholder_rows": 0
+  },
+  "2017_adp_1qb": {
+   "missing_ranks_to_48": [
+    27,
+    48
+   ],
+   "placeholder_rows": 82
+  },
+  "2017_adp_sf": {
+   "missing_ranks_to_48": [
+    30,
+    43,
+    46
+   ],
+   "placeholder_rows": 0
+  },
+  "2018_adp_1qb": {
+   "missing_ranks_to_48": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+   ],
+   "placeholder_rows": 100
+  },
+  "2018_adp_sf": {
+   "missing_ranks_to_48": [
+    42
+   ],
+   "placeholder_rows": 0
+  }
+ },
+ "expert_coverage": {
+  "oneqb": {
+   "2019": {
+    "early": {
+     "date": "2019-02-26",
+     "rookie_sd": 58.46,
+     "veteran_sd": 18.63,
+     "value_top3": 414.6,
+     "value_top12": 1226.4
+    },
+    "pre": {
+     "date": "2019-04-23",
+     "rookie_sd": 62.22,
+     "veteran_sd": 22.55,
+     "value_top3": 1267.1,
+     "value_top12": 2684.8
+    },
+    "post": {
+     "date": "2019-05-07",
+     "rookie_sd": 44.37,
+     "veteran_sd": 17.35,
+     "value_top3": 6252.3,
+     "value_top12": 13768.7
+    },
+    "june": {
+     "date": "2019-06-11",
+     "rookie_sd": 32.21,
+     "veteran_sd": 13.8,
+     "value_top3": 7439.6,
+     "value_top12": 16886.5
+    },
+    "camp": {
+     "date": "2019-08-27",
+     "rookie_sd": 18.03,
+     "veteran_sd": 13.86,
+     "value_top3": 10530.6,
+     "value_top12": 21736.1
+    }
+   },
+   "2020": {
+    "pre": {
+     "date": "2020-04-16",
+     "rookie_sd": 22.12,
+     "veteran_sd": 13.08,
+     "value_top3": 9838.9,
+     "value_top12": 20178.3
+    },
+    "post": {
+     "date": "2020-05-07",
+     "rookie_sd": 21.12,
+     "veteran_sd": 11.34,
+     "value_top3": 13888.7,
+     "value_top12": 36403.0
+    },
+    "june": {
+     "date": "2020-06-11",
+     "rookie_sd": 10.8,
+     "veteran_sd": 8.886,
+     "value_top3": 17359.4,
+     "value_top12": 42470.4
+    },
+    "camp": {
+     "date": "2020-08-13",
+     "rookie_sd": 15.05,
+     "veteran_sd": 9.3,
+     "value_top3": 17497.8,
+     "value_top12": 41704.8
+    }
+   },
+   "2021": {
+    "pre": {
+     "date": "2021-04-28",
+     "rookie_sd": 43.23,
+     "veteran_sd": 17.3,
+     "value_top3": 8477.7,
+     "value_top12": 16643.2
+    },
+    "post": {
+     "date": "2021-05-14",
+     "rookie_sd": 19.54,
+     "veteran_sd": 11.69,
+     "value_top3": 14100.4,
+     "value_top12": 29360.2
+    },
+    "june": {
+     "date": "2021-06-18",
+     "rookie_sd": 17.23,
+     "veteran_sd": 9.449,
+     "value_top3": 14804.3,
+     "value_top12": 32554.9
+    },
+    "camp": {
+     "date": "2021-08-27",
+     "rookie_sd": 13.69,
+     "veteran_sd": 9.717,
+     "value_top3": 16055.9,
+     "value_top12": 35615.5
+    }
+   },
+   "2022": {
+    "early": {
+     "date": "2022-02-25",
+     "rookie_sd": 16.86,
+     "veteran_sd": 14.0,
+     "value_top3": 10845.9,
+     "value_top12": 25097.7
+    },
+    "pre": {
+     "date": "2022-04-22",
+     "rookie_sd": 82.14,
+     "veteran_sd": 19.17,
+     "value_top3": 3004.5,
+     "value_top12": 6856.5
+    },
+    "post": {
+     "date": "2022-05-13",
+     "rookie_sd": 22.25,
+     "veteran_sd": 11.64,
+     "value_top3": 14604.4,
+     "value_top12": 31245.1
+    },
+    "june": {
+     "date": "2022-06-17",
+     "rookie_sd": 19.66,
+     "veteran_sd": 12.52,
+     "value_top3": 14620.8,
+     "value_top12": 31712.4
+    },
+    "camp": {
+     "date": "2022-08-26",
+     "rookie_sd": 14.38,
+     "veteran_sd": 11.17,
+     "value_top3": 14778.6,
+     "value_top12": 32414.1
+    }
+   },
+   "2023": {
+    "early": {
+     "date": "2023-02-24",
+     "rookie_sd": 27.32,
+     "veteran_sd": 13.43,
+     "value_top3": 12040.4,
+     "value_top12": 23415.7
+    },
+    "pre": {
+     "date": "2023-04-21",
+     "rookie_sd": 66.0,
+     "veteran_sd": 13.92,
+     "value_top3": 10429.0,
+     "value_top12": 16873.3
+    },
+    "post": {
+     "date": "2023-05-12",
+     "rookie_sd": 13.15,
+     "veteran_sd": 10.45,
+     "value_top3": 20664.7,
+     "value_top12": 36018.1
+    },
+    "june": {
+     "date": "2023-06-16",
+     "rookie_sd": 13.57,
+     "veteran_sd": 11.69,
+     "value_top3": 21327.0,
+     "value_top12": 36472.0
+    },
+    "camp": {
+     "date": "2023-08-25",
+     "rookie_sd": 9.244,
+     "veteran_sd": 8.206,
+     "value_top3": 22513.2,
+     "value_top12": 39489.8
+    }
+   },
+   "2024": {
+    "early": {
+     "date": "2024-02-23",
+     "rookie_sd": 58.76,
+     "veteran_sd": 15.03,
+     "value_top3": 18657.9,
+     "value_top12": 25949.9
+    },
+    "pre": {
+     "date": "2024-04-19",
+     "rookie_sd": 22.08,
+     "veteran_sd": 11.78,
+     "value_top3": 18864.7,
+     "value_top12": 30230.8
+    },
+    "post": {
+     "date": "2024-05-10",
+     "rookie_sd": 12.21,
+     "veteran_sd": 10.2,
+     "value_top3": 20443.2,
+     "value_top12": 40722.2
+    },
+    "june": {
+     "date": "2024-06-14",
+     "rookie_sd": 14.93,
+     "veteran_sd": 11.05,
+     "value_top3": 20808.1,
+     "value_top12": 41630.5
+    },
+    "camp": {
+     "date": "2024-08-30",
+     "rookie_sd": 10.93,
+     "veteran_sd": 7.468,
+     "value_top3": 22585.2,
+     "value_top12": 44908.3
+    }
+   },
+   "2025": {
+    "early": {
+     "date": "2025-02-21",
+     "rookie_sd": 39.63,
+     "veteran_sd": 16.37,
+     "value_top3": 12931.8,
+     "value_top12": 21159.2
+    },
+    "pre": {
+     "date": "2025-04-11",
+     "rookie_sd": 23.11,
+     "veteran_sd": 15.55,
+     "value_top3": 14363.1,
+     "value_top12": 28126.3
+    },
+    "post": {
+     "date": "2025-05-09",
+     "rookie_sd": 22.88,
+     "veteran_sd": 10.39,
+     "value_top3": 18104.4,
+     "value_top12": 39752.6
+    },
+    "june": {
+     "date": "2025-06-13",
+     "rookie_sd": 24.82,
+     "veteran_sd": 10.82,
+     "value_top3": 17916.9,
+     "value_top12": 38428.5
+    },
+    "camp": {
+     "date": "2025-08-29",
+     "rookie_sd": 7.956,
+     "veteran_sd": 7.345,
+     "value_top3": 21266.9,
+     "value_top12": 48628.5
+    }
+   },
+   "2026": {
+    "early": {
+     "date": "2026-02-20",
+     "rookie_sd": 19.41,
+     "veteran_sd": 16.76,
+     "value_top3": 14256.1,
+     "value_top12": 25297.1
+    },
+    "pre": {
+     "date": "2026-04-17",
+     "rookie_sd": 21.26,
+     "veteran_sd": 13.69,
+     "value_top3": 16099.2,
+     "value_top12": 26777.3
+    },
+    "post": {
+     "date": "2026-05-08",
+     "rookie_sd": 17.25,
+     "veteran_sd": 12.8,
+     "value_top3": 16160.2,
+     "value_top12": 28797.4
+    },
+    "june": {
+     "date": "2026-06-12",
+     "rookie_sd": 17.12,
+     "veteran_sd": 15.44,
+     "value_top3": 16947.0,
+     "value_top12": 31237.5
+    },
+    "camp": {
+     "date": "2026-08-28",
+     "rookie_sd": 17.31,
+     "veteran_sd": 10.66,
+     "value_top3": 16527.9,
+     "value_top12": 29720.6
+    }
+   }
+  },
+  "sf": {
+   "2021": {
+    "pre": {
+     "date": "2021-04-28",
+     "rookie_sd": 37.44,
+     "veteran_sd": 15.49,
+     "value_top3": 8284.2,
+     "value_top12": 18492.7
+    },
+    "post": {
+     "date": "2021-05-14",
+     "rookie_sd": 17.15,
+     "veteran_sd": 11.85,
+     "value_top3": 12985.1,
+     "value_top12": 31259.9
+    },
+    "june": {
+     "date": "2021-06-18",
+     "rookie_sd": 16.05,
+     "veteran_sd": 9.806,
+     "value_top3": 13798.5,
+     "value_top12": 33436.6
+    },
+    "camp": {
+     "date": "2021-08-27",
+     "rookie_sd": 11.97,
+     "veteran_sd": 9.69,
+     "value_top3": 15223.3,
+     "value_top12": 37671.6
+    }
+   },
+   "2022": {
+    "early": {
+     "date": "2022-02-25",
+     "rookie_sd": 14.37,
+     "veteran_sd": 14.47,
+     "value_top3": 8183.6,
+     "value_top12": 20559.1
+    },
+    "pre": {
+     "date": "2022-04-22",
+     "rookie_sd": 55.8,
+     "veteran_sd": 16.52,
+     "value_top3": 3667.5,
+     "value_top12": 8698.9
+    },
+    "post": {
+     "date": "2022-05-13",
+     "rookie_sd": 21.18,
+     "veteran_sd": 12.37,
+     "value_top3": 11518.0,
+     "value_top12": 24243.6
+    },
+    "june": {
+     "date": "2022-06-17",
+     "rookie_sd": 19.06,
+     "veteran_sd": 13.08,
+     "value_top3": 11731.5,
+     "value_top12": 24848.5
+    },
+    "camp": {
+     "date": "2022-08-26",
+     "rookie_sd": 14.14,
+     "veteran_sd": 11.75,
+     "value_top3": 11467.6,
+     "value_top12": 24882.6
+    }
+   },
+   "2023": {
+    "early": {
+     "date": "2023-02-24",
+     "rookie_sd": 21.56,
+     "veteran_sd": 12.24,
+     "value_top3": 11276.3,
+     "value_top12": 28029.0
+    },
+    "pre": {
+     "date": "2023-04-21",
+     "rookie_sd": 49.56,
+     "veteran_sd": 13.95,
+     "value_top3": 11925.9,
+     "value_top12": 22085.2
+    },
+    "post": {
+     "date": "2023-05-12",
+     "rookie_sd": 17.15,
+     "veteran_sd": 10.94,
+     "value_top3": 18027.6,
+     "value_top12": 37927.9
+    },
+    "june": {
+     "date": "2023-06-16",
+     "rookie_sd": 13.58,
+     "veteran_sd": 11.24,
+     "value_top3": 18869.7,
+     "value_top12": 39209.6
+    },
+    "camp": {
+     "date": "2023-08-25",
+     "rookie_sd": 10.57,
+     "veteran_sd": 8.72,
+     "value_top3": 20281.0,
+     "value_top12": 41086.8
+    }
+   },
+   "2024": {
+    "early": {
+     "date": "2024-02-23",
+     "rookie_sd": 45.92,
+     "veteran_sd": 13.65,
+     "value_top3": 16874.3,
+     "value_top12": 31154.1
+    },
+    "pre": {
+     "date": "2024-04-19",
+     "rookie_sd": 19.7,
+     "veteran_sd": 12.76,
+     "value_top3": 17461.4,
+     "value_top12": 33354.1
+    },
+    "post": {
+     "date": "2024-05-10",
+     "rookie_sd": 11.89,
+     "veteran_sd": 10.03,
+     "value_top3": 18798.7,
+     "value_top12": 43179.9
+    },
+    "june": {
+     "date": "2024-06-14",
+     "rookie_sd": 14.13,
+     "veteran_sd": 10.47,
+     "value_top3": 18902.6,
+     "value_top12": 43388.5
+    },
+    "camp": {
+     "date": "2024-08-30",
+     "rookie_sd": 7.582,
+     "veteran_sd": 6.382,
+     "value_top3": 20978.6,
+     "value_top12": 46274.2
+    }
+   },
+   "2025": {
+    "early": {
+     "date": "2025-02-21",
+     "rookie_sd": 26.07,
+     "veteran_sd": 14.95,
+     "value_top3": 9663.5,
+     "value_top12": 18160.2
+    },
+    "pre": {
+     "date": "2025-04-11",
+     "rookie_sd": 21.57,
+     "veteran_sd": 14.65,
+     "value_top3": 10904.2,
+     "value_top12": 23339.6
+    },
+    "post": {
+     "date": "2025-05-09",
+     "rookie_sd": 18.04,
+     "veteran_sd": 11.28,
+     "value_top3": 14255.3,
+     "value_top12": 32693.5
+    },
+    "june": {
+     "date": "2025-06-13",
+     "rookie_sd": 22.81,
+     "veteran_sd": 11.47,
+     "value_top3": 13443.2,
+     "value_top12": 30246.5
+    },
+    "camp": {
+     "date": "2025-08-29",
+     "rookie_sd": 7.706,
+     "veteran_sd": 8.306,
+     "value_top3": 16186.4,
+     "value_top12": 37473.1
+    }
+   },
+   "2026": {
+    "early": {
+     "date": "2026-02-20",
+     "rookie_sd": 15.48,
+     "veteran_sd": 16.82,
+     "value_top3": 10515.1,
+     "value_top12": 21511.0
+    },
+    "pre": {
+     "date": "2026-04-17",
+     "rookie_sd": 18.42,
+     "veteran_sd": 13.66,
+     "value_top3": 12103.5,
+     "value_top12": 22679.0
+    },
+    "post": {
+     "date": "2026-05-08",
+     "rookie_sd": 17.2,
+     "veteran_sd": 10.78,
+     "value_top3": 11935.8,
+     "value_top12": 23707.3
+    },
+    "june": {
+     "date": "2026-06-12",
+     "rookie_sd": 14.14,
+     "veteran_sd": 11.51,
+     "value_top3": 13053.3,
+     "value_top12": 27353.9
+    },
+    "camp": {
+     "date": "2026-08-28",
+     "rookie_sd": 15.68,
+     "veteran_sd": 9.302,
+     "value_top3": 12557.2,
+     "value_top12": 25343.3
+    }
+   }
+  }
+ }
+}

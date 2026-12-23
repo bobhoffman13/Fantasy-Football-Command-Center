@@ -1,0 +1,822 @@
+{
+ "_meta": {"label": "REAL", "intervals": "multiway bootstrap over best asset of side A, best asset of side B and calendar quarter", "sample": "no best-ball leagues; larger side worth at least 500 consensus points (about rank 130)", "unit": "share of the consensus value traded on day 0"},
+ "all": {
+  "n": 15698,
+  "effectiveAssets": 58.02,
+  "quarters": 10,
+  "byMonths": {
+   "1": {
+    "survives": 0.7627,
+    "ci": [0.7164, 0.8038],
+    "lookAlikes": 0.8319,
+    "realMinusLookAlikes": -0.06993,
+    "realMinusLookAlikesCi": [-0.1092, -0.0433],
+    "marketCurveScale": 0.7931,
+    "logRatioSlope": 0.7508,
+    "leaderStillAhead": 0.8319,
+    "leaderStillAheadLookAlikes": 0.8347,
+    "sdLater": 0.1816
+   },
+   "6": {
+    "survives": 0.5525,
+    "ci": [0.4544, 0.6341],
+    "lookAlikes": 0.6913,
+    "realMinusLookAlikes": -0.1365,
+    "realMinusLookAlikesCi": [-0.2153, -0.04915],
+    "marketCurveScale": 0.653,
+    "logRatioSlope": 0.5857,
+    "leaderStillAhead": 0.6717,
+    "leaderStillAheadLookAlikes": 0.6979,
+    "sdLater": 0.4095
+   },
+   "12": {
+    "survives": 0.4712,
+    "ci": [0.2891, 0.6142],
+    "lookAlikes": 0.6368,
+    "realMinusLookAlikes": -0.1624,
+    "realMinusLookAlikesCi": [-0.2619, -0.01763],
+    "marketCurveScale": 0.5236,
+    "logRatioSlope": 0.4922,
+    "leaderStillAhead": 0.5875,
+    "leaderStillAheadLookAlikes": 0.6199,
+    "sdLater": 0.6502
+   },
+   "24": {
+    "survives": 0.3354,
+    "ci": [0.111, 0.5169],
+    "lookAlikes": 0.4924,
+    "realMinusLookAlikes": -0.1462,
+    "realMinusLookAlikesCi": [-0.3087, 0.007373],
+    "marketCurveScale": 0.4079,
+    "logRatioSlope": 0.3874,
+    "leaderStillAhead": 0.5436,
+    "leaderStillAheadLookAlikes": 0.5658,
+    "sdLater": 0.9532
+   }
+  },
+  "bySize": {
+   "0.00-0.10": {
+    "n": 5367,
+    "meanPaperGain": 0.04772,
+    "survives1": 0.7631,
+    "survives6": 0.566,
+    "survives12": 0.5536,
+    "survives24": 0.2732,
+    "ci12": [-0.3469, 1.333],
+    "ci24": [-1.044, 1.284],
+    "lookAlikes12": 0.6344,
+    "lookAlikes24": 0.4316
+   },
+   "0.10-0.20": {
+    "n": 3511,
+    "meanPaperGain": 0.146,
+    "survives1": 0.7451,
+    "survives6": 0.5042,
+    "survives12": 0.3612,
+    "survives24": 0.1598,
+    "ci12": [-0.02649, 0.6949],
+    "ci24": [-0.4238, 0.6441],
+    "lookAlikes12": 0.6618,
+    "lookAlikes24": 0.463
+   },
+   "0.20-0.35": {
+    "n": 3133,
+    "meanPaperGain": 0.2671,
+    "survives1": 0.7967,
+    "survives6": 0.5865,
+    "survives12": 0.5251,
+    "survives24": 0.2636,
+    "ci12": [0.2155, 0.7872],
+    "ci24": [-0.1707, 0.6262],
+    "lookAlikes12": 0.5891,
+    "lookAlikes24": 0.369
+   },
+   "0.35-0.60": {
+    "n": 2372,
+    "meanPaperGain": 0.4563,
+    "survives1": 0.7759,
+    "survives6": 0.5539,
+    "survives12": 0.4858,
+    "survives24": 0.3575,
+    "ci12": [0.2535, 0.712],
+    "ci24": [-0.02932, 0.6606],
+    "lookAlikes12": 0.676,
+    "lookAlikes24": 0.6223
+   },
+   "0.60-1.00": {
+    "n": 1315,
+    "meanPaperGain": 0.7511,
+    "survives1": 0.751,
+    "survives6": 0.5515,
+    "survives12": 0.4493,
+    "survives24": 0.3284,
+    "ci12": [0.2374, 0.6526],
+    "ci24": [0.05869, 0.5844],
+    "lookAlikes12": 0.6282,
+    "lookAlikes24": 0.4423
+   }
+  }
+ },
+ "superflex": {
+  "n": 11409,
+  "effectiveAssets": 56.34,
+  "quarters": 10,
+  "byMonths": {
+   "1": {
+    "survives": 0.7606,
+    "ci": [0.7052, 0.8074],
+    "lookAlikes": 0.8327,
+    "realMinusLookAlikes": -0.07292,
+    "realMinusLookAlikesCi": [-0.1103, -0.04006],
+    "marketCurveScale": 0.7942,
+    "logRatioSlope": 0.7399,
+    "leaderStillAhead": 0.8392,
+    "leaderStillAheadLookAlikes": 0.8366,
+    "sdLater": 0.1812
+   },
+   "6": {
+    "survives": 0.5627,
+    "ci": [0.4468, 0.6546],
+    "lookAlikes": 0.6993,
+    "realMinusLookAlikes": -0.1359,
+    "realMinusLookAlikesCi": [-0.2081, -0.06049],
+    "marketCurveScale": 0.6596,
+    "logRatioSlope": 0.5734,
+    "leaderStillAhead": 0.6772,
+    "leaderStillAheadLookAlikes": 0.7001,
+    "sdLater": 0.4045
+   },
+   "12": {
+    "survives": 0.4594,
+    "ci": [0.3056, 0.6467],
+    "lookAlikes": 0.6465,
+    "realMinusLookAlikes": -0.1807,
+    "realMinusLookAlikesCi": [-0.3327, -0.02211],
+    "marketCurveScale": 0.523,
+    "logRatioSlope": 0.4624,
+    "leaderStillAhead": 0.5875,
+    "leaderStillAheadLookAlikes": 0.6199,
+    "sdLater": 0.6499
+   },
+   "24": {
+    "survives": 0.2957,
+    "ci": [0.02913, 0.5486],
+    "lookAlikes": 0.485,
+    "realMinusLookAlikes": -0.1816,
+    "realMinusLookAlikesCi": [-0.3551, -0.009842],
+    "marketCurveScale": 0.3893,
+    "logRatioSlope": 0.3578,
+    "leaderStillAhead": 0.5377,
+    "leaderStillAheadLookAlikes": 0.5632,
+    "sdLater": 0.9534
+   }
+  },
+  "bySize": {
+   "0.00-0.10": {
+    "n": 3767,
+    "meanPaperGain": 0.04764,
+    "survives1": 0.801,
+    "survives6": 0.6501,
+    "survives12": 0.531,
+    "survives24": 0.1786,
+    "ci12": [-0.4819, 1.665],
+    "ci24": [-1.221, 1.291],
+    "lookAlikes12": 0.5481,
+    "lookAlikes24": 0.3279
+   },
+   "0.10-0.20": {
+    "n": 2520,
+    "meanPaperGain": 0.1461,
+    "survives1": 0.7556,
+    "survives6": 0.5171,
+    "survives12": 0.3715,
+    "survives24": 0.02883,
+    "ci12": [-0.04667, 0.7396],
+    "ci24": [-0.5656, 0.5554],
+    "lookAlikes12": 0.6437,
+    "lookAlikes24": 0.3989
+   },
+   "0.20-0.35": {
+    "n": 2356,
+    "meanPaperGain": 0.2667,
+    "survives1": 0.8004,
+    "survives6": 0.6005,
+    "survives12": 0.5506,
+    "survives24": 0.3008,
+    "ci12": [0.1805, 0.8279],
+    "ci24": [-0.169, 0.665],
+    "lookAlikes12": 0.6196,
+    "lookAlikes24": 0.4093
+   },
+   "0.35-0.60": {
+    "n": 1802,
+    "meanPaperGain": 0.4556,
+    "survives1": 0.7747,
+    "survives6": 0.5572,
+    "survives12": 0.4913,
+    "survives24": 0.3202,
+    "ci12": [0.2008, 0.75],
+    "ci24": [-0.1807, 0.6546],
+    "lookAlikes12": 0.699,
+    "lookAlikes24": 0.6619
+   },
+   "0.60-1.00": {
+    "n": 964,
+    "meanPaperGain": 0.7516,
+    "survives1": 0.7453,
+    "survives6": 0.5622,
+    "survives12": 0.4182,
+    "survives24": 0.2779,
+    "ci12": [0.233, 0.6747],
+    "ci24": [0.04214, 0.5615],
+    "lookAlikes12": 0.6324,
+    "lookAlikes24": 0.3977
+   }
+  }
+ },
+ "oneqb": {
+  "n": 4289,
+  "effectiveAssets": 59.74,
+  "quarters": 10,
+  "byMonths": {
+   "1": {
+    "survives": 0.7687,
+    "ci": [0.6836, 0.8499],
+    "lookAlikes": 0.8296,
+    "realMinusLookAlikes": -0.06064,
+    "realMinusLookAlikesCi": [-0.1257, 0.004036],
+    "marketCurveScale": 0.7897,
+    "logRatioSlope": 0.782,
+    "leaderStillAhead": 0.8123,
+    "leaderStillAheadLookAlikes": 0.8293,
+    "sdLater": 0.1828
+   },
+   "6": {
+    "survives": 0.5232,
+    "ci": [0.3407, 0.6582],
+    "lookAlikes": 0.6665,
+    "realMinusLookAlikes": -0.1386,
+    "realMinusLookAlikesCi": [-0.3418, -0.004322],
+    "marketCurveScale": 0.6332,
+    "logRatioSlope": 0.621,
+    "leaderStillAhead": 0.6571,
+    "leaderStillAheadLookAlikes": 0.6914,
+    "sdLater": 0.4223
+   },
+   "12": {
+    "survives": 0.5051,
+    "ci": [0.2574, 0.8048],
+    "lookAlikes": 0.6069,
+    "realMinusLookAlikes": -0.1057,
+    "realMinusLookAlikesCi": [-0.3303, 0.07987],
+    "marketCurveScale": 0.5257,
+    "logRatioSlope": 0.5776,
+    "leaderStillAhead": 0.5875,
+    "leaderStillAheadLookAlikes": 0.6199,
+    "sdLater": 0.6508
+   },
+   "24": {
+    "survives": 0.4499,
+    "ci": [0.125, 0.8457],
+    "lookAlikes": 0.5152,
+    "realMinusLookAlikes": -0.03602,
+    "realMinusLookAlikesCi": [-0.2888, 0.2218],
+    "marketCurveScale": 0.464,
+    "logRatioSlope": 0.4724,
+    "leaderStillAhead": 0.5594,
+    "leaderStillAheadLookAlikes": 0.5736,
+    "sdLater": 0.9516
+   }
+  },
+  "bySize": {
+   "0.00-0.10": {
+    "n": 1600,
+    "meanPaperGain": 0.04789,
+    "survives1": 0.6745,
+    "survives6": 0.369,
+    "survives12": 0.6065,
+    "survives24": 0.4947,
+    "ci12": [-0.9652, 2.241],
+    "ci24": [-1.385, 2.526],
+    "lookAlikes12": 0.8571,
+    "lookAlikes24": 0.6995
+   },
+   "0.10-0.20": {
+    "n": 991,
+    "meanPaperGain": 0.1457,
+    "survives1": 0.7182,
+    "survives6": 0.4712,
+    "survives12": 0.3351,
+    "survives24": 0.4938,
+    "ci12": [-0.1328, 1.014],
+    "ci24": [-0.2105, 1.36],
+    "lookAlikes12": 0.714,
+    "lookAlikes24": 0.6477
+   },
+   "0.20-0.35": {
+    "n": 777,
+    "meanPaperGain": 0.2683,
+    "survives1": 0.7858,
+    "survives6": 0.5443,
+    "survives12": 0.4481,
+    "survives24": 0.1514,
+    "ci12": [0.008266, 0.9045],
+    "ci24": [-0.546, 0.9583],
+    "lookAlikes12": 0.4918,
+    "lookAlikes24": 0.24
+   },
+   "0.35-0.60": {
+    "n": 570,
+    "meanPaperGain": 0.4588,
+    "survives1": 0.7796,
+    "survives6": 0.5436,
+    "survives12": 0.4683,
+    "survives24": 0.4745,
+    "ci12": [0.06764, 0.8879],
+    "ci24": [-0.1485, 1.03],
+    "lookAlikes12": 0.601,
+    "lookAlikes24": 0.494
+   },
+   "0.60-1.00": {
+    "n": 351,
+    "meanPaperGain": 0.75,
+    "survives1": 0.7668,
+    "survives6": 0.5221,
+    "survives12": 0.5349,
+    "survives24": 0.4674,
+    "ci12": [0.1345, 1.047],
+    "ci24": [-0.02571, 1.161],
+    "lookAlikes12": 0.6158,
+    "lookAlikes24": 0.5756
+   }
+  }
+ },
+ "playersOnly": {
+  "n": 3899,
+  "effectiveAssets": 57.79,
+  "quarters": 10,
+  "byMonths": {
+   "1": {
+    "survives": 0.7864,
+    "ci": [0.7109, 0.87],
+    "lookAlikes": 0.86,
+    "realMinusLookAlikes": -0.07358,
+    "realMinusLookAlikesCi": [-0.1355, -0.01303],
+    "marketCurveScale": 0.7836,
+    "logRatioSlope": 0.7661,
+    "leaderStillAhead": 0.875,
+    "leaderStillAheadLookAlikes": 0.8766,
+    "sdLater": 0.1875
+   },
+   "6": {
+    "survives": 0.5334,
+    "ci": [0.3426, 0.6829],
+    "lookAlikes": 0.6947,
+    "realMinusLookAlikes": -0.1556,
+    "realMinusLookAlikesCi": [-0.3116, -0.01793],
+    "marketCurveScale": 0.6125,
+    "logRatioSlope": 0.618,
+    "leaderStillAhead": 0.7006,
+    "leaderStillAheadLookAlikes": 0.7191,
+    "sdLater": 0.4643
+   },
+   "12": {
+    "survives": 0.3658,
+    "ci": [0.1562, 0.539],
+    "lookAlikes": 0.5845,
+    "realMinusLookAlikes": -0.1922,
+    "realMinusLookAlikesCi": [-0.3926, -0.03249],
+    "marketCurveScale": 0.4361,
+    "logRatioSlope": 0.5135,
+    "leaderStillAhead": 0.6055,
+    "leaderStillAheadLookAlikes": 0.6413,
+    "sdLater": 0.6269
+   },
+   "24": {
+    "survives": 0.2503,
+    "ci": [-0.003855, 0.5272],
+    "lookAlikes": 0.3681,
+    "realMinusLookAlikes": -0.1026,
+    "realMinusLookAlikesCi": [-0.3639, 0.116],
+    "marketCurveScale": 0.2558,
+    "logRatioSlope": 0.4348,
+    "leaderStillAhead": 0.5599,
+    "leaderStillAheadLookAlikes": 0.5872,
+    "sdLater": 0.7638
+   }
+  },
+  "bySize": {
+   "0.00-0.10": {
+    "n": 1150,
+    "meanPaperGain": 0.04848,
+    "survives1": 0.8071,
+    "survives6": 0.4816,
+    "survives12": 0.3085,
+    "survives24": -0.1167,
+    "ci12": [-1.393, 2.081],
+    "ci24": [-2.133, 1.896],
+    "lookAlikes12": 1.1,
+    "lookAlikes24": 1.025
+   },
+   "0.10-0.20": {
+    "n": 856,
+    "meanPaperGain": 0.1463,
+    "survives1": 0.7978,
+    "survives6": 0.5139,
+    "survives12": 0.3781,
+    "survives24": 0.002447,
+    "ci12": [-0.1941, 1.06],
+    "ci24": [-0.8768, 0.7934],
+    "lookAlikes12": 0.57,
+    "lookAlikes24": 0.3442
+   },
+   "0.20-0.35": {
+    "n": 774,
+    "meanPaperGain": 0.2683,
+    "survives1": 0.8223,
+    "survives6": 0.6136,
+    "survives12": 0.3944,
+    "survives24": 0.2166,
+    "ci12": [-0.2035, 0.8572],
+    "ci24": [-0.4179, 0.7241],
+    "lookAlikes12": 0.5819,
+    "lookAlikes24": 0.3616
+   },
+   "0.35-0.60": {
+    "n": 694,
+    "meanPaperGain": 0.4595,
+    "survives1": 0.7774,
+    "survives6": 0.5487,
+    "survives12": 0.3998,
+    "survives24": 0.3223,
+    "ci12": [-0.01342, 0.6489],
+    "ci24": [-0.185, 0.7515],
+    "lookAlikes12": 0.6385,
+    "lookAlikes24": 0.5151
+   },
+   "0.60-1.00": {
+    "n": 425,
+    "meanPaperGain": 0.7695,
+    "survives1": 0.7855,
+    "survives6": 0.5112,
+    "survives12": 0.3332,
+    "survives24": 0.2308,
+    "ci12": [-0.007879, 0.5702],
+    "ci24": [-0.1094, 0.4782],
+    "lookAlikes12": 0.5704,
+    "lookAlikes24": 0.3019
+   }
+  }
+ },
+ "before March 2020": {
+  "n": 4328,
+  "effectiveAssets": 43.76,
+  "quarters": 5,
+  "byMonths": {
+   "1": {
+    "survives": 0.756,
+    "ci": [0.6644, 0.8503],
+    "lookAlikes": 0.8305,
+    "realMinusLookAlikes": -0.07569,
+    "realMinusLookAlikesCi": [-0.1361, 0.001448],
+    "marketCurveScale": 0.7409,
+    "logRatioSlope": 0.7185,
+    "leaderStillAhead": 0.8469,
+    "leaderStillAheadLookAlikes": 0.854,
+    "sdLater": 0.1865
+   },
+   "6": {
+    "survives": 0.5047,
+    "ci": [0.3934, 0.6457],
+    "lookAlikes": 0.6854,
+    "realMinusLookAlikes": -0.1623,
+    "realMinusLookAlikesCi": [-0.2908, -0.01509],
+    "marketCurveScale": 0.5657,
+    "logRatioSlope": 0.4813,
+    "leaderStillAhead": 0.6305,
+    "leaderStillAheadLookAlikes": 0.6774,
+    "sdLater": 0.4702
+   },
+   "12": {
+    "survives": 0.3671,
+    "ci": [0.1393, 0.6775],
+    "lookAlikes": 0.5651,
+    "realMinusLookAlikes": -0.1843,
+    "realMinusLookAlikesCi": [-0.369, 0.02357],
+    "marketCurveScale": 0.4401,
+    "logRatioSlope": 0.3294,
+    "leaderStillAhead": 0.559,
+    "leaderStillAheadLookAlikes": 0.6055,
+    "sdLater": 0.7019
+   },
+   "24": {
+    "survives": 0.1393,
+    "ci": [-0.1984, 0.6422],
+    "lookAlikes": 0.3167,
+    "realMinusLookAlikes": -0.1641,
+    "realMinusLookAlikesCi": [-0.4364, 0.1438],
+    "marketCurveScale": 0.3515,
+    "logRatioSlope": 0.1713,
+    "leaderStillAhead": 0.5162,
+    "leaderStillAheadLookAlikes": 0.5478,
+    "sdLater": 1.081
+   }
+  },
+  "bySize": {
+   "0.00-0.10": {
+    "n": 1282,
+    "meanPaperGain": 0.04867,
+    "survives1": 0.6637,
+    "survives6": 0.4071,
+    "survives12": 0.7314,
+    "survives24": 0.2117,
+    "ci12": [-1.382, 1.967],
+    "ci24": [-2.708, 2.078],
+    "lookAlikes12": 1.248,
+    "lookAlikes24": 0.8796
+   },
+   "0.10-0.20": {
+    "n": 915,
+    "meanPaperGain": 0.1467,
+    "survives1": 0.6864,
+    "survives6": 0.2189,
+    "survives12": 0.1303,
+    "survives24": 0.1114,
+    "ci12": [-0.6308, 0.8522],
+    "ci24": [-0.9396, 1.127],
+    "lookAlikes12": 0.3655,
+    "lookAlikes24": 0.3725
+   },
+   "0.20-0.35": {
+    "n": 879,
+    "meanPaperGain": 0.2692,
+    "survives1": 0.7707,
+    "survives6": 0.3966,
+    "survives12": 0.2871,
+    "survives24": -0.04132,
+    "ci12": [-0.3429, 0.6974],
+    "ci24": [-0.9081, 0.7231],
+    "lookAlikes12": 0.3286,
+    "lookAlikes24": 0.0314
+   },
+   "0.35-0.60": {
+    "n": 744,
+    "meanPaperGain": 0.459,
+    "survives1": 0.7915,
+    "survives6": 0.4672,
+    "survives12": 0.3816,
+    "survives24": 0.08452,
+    "ci12": [-0.0287, 0.8142],
+    "ci24": [-0.5468, 0.895],
+    "lookAlikes12": 0.5507,
+    "lookAlikes24": 0.4142
+   },
+   "0.60-1.00": {
+    "n": 508,
+    "meanPaperGain": 0.7596,
+    "survives1": 0.7458,
+    "survives6": 0.5641,
+    "survives12": 0.362,
+    "survives24": 0.1572,
+    "ci12": [0.1174, 0.8394],
+    "ci24": [-0.2139, 0.5269],
+    "lookAlikes12": 0.6385,
+    "lookAlikes24": 0.3245
+   }
+  }
+ },
+ "from March 2020": {
+  "n": 11370,
+  "effectiveAssets": 64.44,
+  "quarters": 6,
+  "byMonths": {
+   "1": {
+    "survives": 0.7662,
+    "ci": [0.6865, 0.8283],
+    "lookAlikes": 0.8326,
+    "realMinusLookAlikes": -0.067,
+    "realMinusLookAlikesCi": [-0.1108, -0.01704],
+    "marketCurveScale": 0.8169,
+    "logRatioSlope": 0.7699,
+    "leaderStillAhead": 0.8261,
+    "leaderStillAheadLookAlikes": 0.8277,
+    "sdLater": 0.1797
+   },
+   "6": {
+    "survives": 0.5779,
+    "ci": [0.4394, 0.697],
+    "lookAlikes": 0.6942,
+    "realMinusLookAlikes": -0.1235,
+    "realMinusLookAlikesCi": [-0.1964, -0.0418],
+    "marketCurveScale": 0.6929,
+    "logRatioSlope": 0.6476,
+    "leaderStillAhead": 0.6877,
+    "leaderStillAheadLookAlikes": 0.7053,
+    "sdLater": 0.3836
+   },
+   "12": {
+    "survives": 0.5263,
+    "ci": [0.3529, 0.7134],
+    "lookAlikes": 0.6729,
+    "realMinusLookAlikes": -0.1512,
+    "realMinusLookAlikesCi": [-0.2612, -0.01788],
+    "marketCurveScale": 0.5618,
+    "logRatioSlope": 0.5886,
+    "leaderStillAhead": 0.5986,
+    "leaderStillAheadLookAlikes": 0.6251,
+    "sdLater": 0.6286
+   },
+   "24": {
+    "survives": 0.4393,
+    "ci": [0.2493, 0.6118],
+    "lookAlikes": 0.5807,
+    "realMinusLookAlikes": -0.1368,
+    "realMinusLookAlikesCi": [-0.2705, 0.007912],
+    "marketCurveScale": 0.4336,
+    "logRatioSlope": 0.5155,
+    "leaderStillAhead": 0.5542,
+    "leaderStillAheadLookAlikes": 0.5724,
+    "sdLater": 0.8976
+   }
+  },
+  "bySize": {
+   "0.00-0.10": {
+    "n": 4085,
+    "meanPaperGain": 0.04742,
+    "survives1": 0.7952,
+    "survives6": 0.6172,
+    "survives12": 0.4963,
+    "survives24": 0.293,
+    "ci12": [-0.509, 1.297],
+    "ci24": [-0.7723, 1.559],
+    "lookAlikes12": 0.4486,
+    "lookAlikes24": 0.2961
+   },
+   "0.10-0.20": {
+    "n": 2596,
+    "meanPaperGain": 0.1458,
+    "survives1": 0.7659,
+    "survives6": 0.6053,
+    "survives12": 0.4431,
+    "survives24": 0.1769,
+    "ci12": [0.1358, 0.8248],
+    "ci24": [-0.3086, 0.7203],
+    "lookAlikes12": 0.7606,
+    "lookAlikes24": 0.4931
+   },
+   "0.20-0.35": {
+    "n": 2254,
+    "meanPaperGain": 0.2663,
+    "survives1": 0.807,
+    "survives6": 0.6613,
+    "survives12": 0.6189,
+    "survives24": 0.3838,
+    "ci12": [0.2672, 0.9454],
+    "ci24": [-0.03042, 0.788],
+    "lookAlikes12": 0.6808,
+    "lookAlikes24": 0.4878
+   },
+   "0.35-0.60": {
+    "n": 1628,
+    "meanPaperGain": 0.4551,
+    "survives1": 0.7688,
+    "survives6": 0.5939,
+    "survives12": 0.5338,
+    "survives24": 0.4833,
+    "ci12": [0.3308, 0.8491],
+    "ci24": [0.152, 0.7872],
+    "lookAlikes12": 0.73,
+    "lookAlikes24": 0.7121
+   },
+   "0.60-1.00": {
+    "n": 807,
+    "meanPaperGain": 0.7459,
+    "survives1": 0.7544,
+    "survives6": 0.5435,
+    "survives12": 0.5053,
+    "survives24": 0.4382,
+    "ci12": [0.2605, 0.8401],
+    "ci24": [0.1849, 0.8314],
+    "lookAlikes12": 0.6218,
+    "lookAlikes24": 0.5161
+   }
+  }
+ },
+ "bestBall": {
+  "n": 1261,
+  "effectiveAssets": 65.01,
+  "quarters": 9,
+  "byMonths": {
+   "1": {
+    "survives": 0.7684,
+    "ci": [0.6224, 0.9373],
+    "lookAlikes": 0.82,
+    "realMinusLookAlikes": -0.05087,
+    "realMinusLookAlikesCi": [-0.1521, 0.03337],
+    "marketCurveScale": 0.8334,
+    "logRatioSlope": 0.812,
+    "leaderStillAhead": 0.8259,
+    "leaderStillAheadLookAlikes": 0.8224,
+    "sdLater": 0.1611
+   },
+   "6": {
+    "survives": 0.5672,
+    "ci": [0.228, 0.797],
+    "lookAlikes": 0.6965,
+    "realMinusLookAlikes": -0.1278,
+    "realMinusLookAlikesCi": [-0.5604, 0.05823],
+    "marketCurveScale": 0.7024,
+    "logRatioSlope": 0.6499,
+    "leaderStillAhead": 0.7084,
+    "leaderStillAheadLookAlikes": 0.739,
+    "sdLater": 0.3587
+   },
+   "12": {
+    "survives": 0.5501,
+    "ci": [-0.1281, 0.9793],
+    "lookAlikes": 0.7348,
+    "realMinusLookAlikes": -0.1753,
+    "realMinusLookAlikesCi": [-0.7261, 0.2758],
+    "marketCurveScale": 0.5669,
+    "logRatioSlope": 0.5651,
+    "leaderStillAhead": 0.6063,
+    "leaderStillAheadLookAlikes": 0.6081,
+    "sdLater": 0.6253
+   },
+   "24": {
+    "survives": 0.4829,
+    "ci": [-0.6266, 1.15],
+    "lookAlikes": 0.6035,
+    "realMinusLookAlikes": -0.1189,
+    "realMinusLookAlikesCi": [-0.8265, 0.4178],
+    "marketCurveScale": 0.4923,
+    "logRatioSlope": 0.4558,
+    "leaderStillAhead": 0.5489,
+    "leaderStillAheadLookAlikes": 0.5516,
+    "sdLater": 0.9369
+   }
+  },
+  "bySize": {
+   "0.00-0.10": {
+    "n": 416,
+    "meanPaperGain": 0.04683,
+    "survives1": 0.6362,
+    "survives6": 0.4476,
+    "survives12": 0.179,
+    "survives24": -0.9074,
+    "ci12": [-2.736, 2.527],
+    "ci24": [-5.264, 2.625],
+    "lookAlikes12": 0.9396,
+    "lookAlikes24": 0.9591
+   },
+   "0.10-0.20": {
+    "n": 295,
+    "meanPaperGain": 0.1468,
+    "survives1": 0.884,
+    "survives6": 1.007,
+    "survives12": 0.8377,
+    "survives24": 0.6922,
+    "ci12": [-0.2049, 2.086],
+    "ci24": [-0.9158, 2.749],
+    "lookAlikes12": 0.5841,
+    "lookAlikes24": 0.2069
+   },
+   "0.20-0.35": {
+    "n": 251,
+    "meanPaperGain": 0.2667,
+    "survives1": 0.7704,
+    "survives6": 0.5805,
+    "survives12": 0.5166,
+    "survives24": 0.3172,
+    "ci12": [-0.6708, 1.384],
+    "ci24": [-1.057, 1.639],
+    "lookAlikes12": 0.62,
+    "lookAlikes24": 0.8325
+   },
+   "0.35-0.60": {
+    "n": 213,
+    "meanPaperGain": 0.4502,
+    "survives1": 0.7774,
+    "survives6": 0.6037,
+    "survives12": 0.6569,
+    "survives24": 0.5919,
+    "ci12": [0.1317, 1.138],
+    "ci24": [-0.1173, 1.622],
+    "lookAlikes12": 0.5622,
+    "lookAlikes24": 0.4622
+   },
+   "0.60-1.00": {
+    "n": 86,
+    "meanPaperGain": 0.7312,
+    "survives1": 0.7526,
+    "survives6": 0.4985,
+    "survives12": 0.4938,
+    "survives24": 0.5141,
+    "ci12": [-0.6824, 1.452],
+    "ci24": [-1.39, 1.967],
+    "lookAlikes12": 0.9616,
+    "lookAlikes24": 0.7514
+   }
+  }
+ }
+}

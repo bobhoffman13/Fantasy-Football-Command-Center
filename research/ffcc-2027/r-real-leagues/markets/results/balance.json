@@ -1,0 +1,271 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "unit": "log price; multiply a rank: (rank + 12) x exp(-effect / a)",
+  "steepness": {"superflex": 1.333, "oneqb": 1.498},
+  "trades": 21602,
+  "intervals": "60 bootstrap draws of leagues; they do not cover that only three draft classes were seen"
+ },
+ "averageLabelOfAPlayer": {"superflex": 0.1899, "oneqb": 0.1623},
+ "manyOverFewWithLabels": {
+  "superflex 2 for 1": [1.062, 615],
+  "superflex 3 for 1": [0.9577, 99],
+  "superflex 3 for 2": [0.9737, 193],
+  "oneqb 2 for 1": [1.046, 235],
+  "oneqb 3 for 1": [1.027, 33],
+  "oneqb 3 for 2": [0.92, 52]
+ },
+ "effects": {
+  "QB, Superflex": {
+   "log": 0.1978,
+   "ci": [0.1725, 0.2179],
+   "trades": 4658
+  },
+  "QB, 1QB": {
+   "log": 0.3618,
+   "ci": [0.3026, 0.415],
+   "trades": 950
+  },
+  "TE, TE premium": {
+   "log": 0.4045,
+   "ci": [0.3688, 0.4284],
+   "trades": 2864
+  },
+  "TE, no premium": {
+   "log": 0.1409,
+   "ci": [0.1097, 0.1681],
+   "trades": 2585
+  },
+  "RB": {
+   "log": 0.03825,
+   "ci": [0.0221, 0.05135],
+   "trades": 10755
+  },
+  "per year of age above 26": {
+   "log": 0.01829,
+   "ci": [0.01614, 0.02098],
+   "trades": 19771
+  },
+  "unranked player": {
+   "log": 0.8549,
+   "ci": [0.8011, 0.8938],
+   "trades": 1289
+  },
+  "rookie, May to August": {
+   "log": 0.5782,
+   "ci": [0.5316, 0.6212],
+   "trades": 1565
+  },
+  "rookie, September to November": {
+   "log": 0.3598,
+   "ci": [0.3222, 0.3968],
+   "trades": 2374
+  },
+  "second year, January to April": {
+   "log": 0.352,
+   "ci": [0.3326, 0.3765],
+   "trades": 3754
+  },
+  "second year, May to November": {
+   "log": 0.2109,
+   "ci": [0.1852, 0.2359],
+   "trades": 4489
+  },
+  "slot 1.01 SF": {
+   "log": -1.046,
+   "ci": [-1.11, -0.9617],
+   "trades": 6020
+  },
+  "slot slope SF": {
+   "log": -0.3542,
+   "ci": [-0.4067, -0.2994],
+   "trades": 6006
+  },
+  "slot curve SF": {
+   "log": -0.2666,
+   "ci": [-0.2849, -0.2524],
+   "trades": 6006
+  },
+  "class 2019 SF": {
+   "log": -0.2821,
+   "ci": [-0.3332, -0.2339],
+   "trades": 632
+  },
+  "class 2021 SF": {
+   "log": -0.01047,
+   "ci": [-0.05459, 0.0242],
+   "trades": 3656
+  },
+  "class 2021 slope SF": {
+   "log": -0.1472,
+   "ci": [-0.1813, -0.1186],
+   "trades": 3656
+  },
+  "last 4 weeks before NFL Draft SF": {
+   "log": -0.04432,
+   "ci": [-0.08208, -0.003045],
+   "trades": 1640
+  },
+  "after NFL Draft SF": {
+   "log": 0.1818,
+   "ci": [0.1463, 0.2341],
+   "trades": 2515
+  },
+  "next year round 1 SF": {
+   "log": -2.114,
+   "ci": [-2.142, -2.072],
+   "trades": 2402
+  },
+  "next year round 2 SF": {
+   "log": -2.967,
+   "ci": [-2.996, -2.924],
+   "trades": 3368
+  },
+  "next year round 3 SF": {
+   "log": -3.488,
+   "ci": [-3.527, -3.451],
+   "trades": 2835
+  },
+  "next year round 4 SF": {
+   "log": -3.794,
+   "ci": [-3.845, -3.75],
+   "trades": 1536
+  },
+  "slot 1.01 1QB": {
+   "log": -1.101,
+   "ci": [-1.177, -0.9941],
+   "trades": 2146
+  },
+  "slot slope 1QB": {
+   "log": -0.3773,
+   "ci": [-0.4671, -0.2892],
+   "trades": 2131
+  },
+  "slot curve 1QB": {
+   "log": -0.2974,
+   "ci": [-0.3299, -0.2662],
+   "trades": 2131
+  },
+  "class 2019 1QB": {
+   "log": -0.1918,
+   "ci": [-0.2568, -0.1027],
+   "trades": 532
+  },
+  "class 2021 1QB": {
+   "log": -0.03663,
+   "ci": [-0.113, 0.0351],
+   "trades": 725
+  },
+  "class 2021 slope 1QB": {
+   "log": -0.08663,
+   "ci": [-0.1796, -0.01491],
+   "trades": 725
+  },
+  "last 4 weeks before NFL Draft 1QB": {
+   "log": -0.1412,
+   "ci": [-0.2105, -0.08802],
+   "trades": 616
+  },
+  "after NFL Draft 1QB": {
+   "log": 0.1315,
+   "ci": [0.06256, 0.2039],
+   "trades": 974
+  },
+  "next year round 1 1QB": {
+   "log": -2.136,
+   "ci": [-2.197, -2.08],
+   "trades": 852
+  },
+  "next year round 2 1QB": {
+   "log": -3.177,
+   "ci": [-3.239, -3.115],
+   "trades": 1180
+  },
+  "next year round 3 1QB": {
+   "log": -3.793,
+   "ci": [-3.849, -3.731],
+   "trades": 1024
+  },
+  "next year round 4 1QB": {
+   "log": -4.067,
+   "ci": [-4.157, -3.953],
+   "trades": 654
+  },
+  "next year round 5 or 6": {
+   "log": -2.609,
+   "ci": [-3.06, -2.035],
+   "trades": 52
+  },
+  "next year round 1, January, February of the draft year": {
+   "log": 0.4086,
+   "ci": [0.3417, 0.4592],
+   "trades": 421
+  },
+  "next year round 1, 10 October to end of November": {
+   "log": 0.06641,
+   "ci": [-0.00127, 0.1456],
+   "trades": 811
+  },
+  "next year round 1, 10 August to 9 October": {
+   "log": -0.1327,
+   "ci": [-0.2206, -0.0513],
+   "trades": 559
+  },
+  "next year round 1, 10 June to 9 August": {
+   "log": -0.1514,
+   "ci": [-0.2318, -0.06719],
+   "trades": 259
+  },
+  "next year round 1, before 10 April, a year ahead": {
+   "log": -0.2044,
+   "ci": [-0.2614, -0.1418],
+   "trades": 393
+  },
+  "next year rounds 2-4, January, February of the draft year": {
+   "log": 0.09337,
+   "ci": [0.02296, 0.1496],
+   "trades": 918
+  },
+  "next year rounds 2-4, 10 October to end of November": {
+   "log": -0.2294,
+   "ci": [-0.2799, -0.1755],
+   "trades": 2189
+  },
+  "next year rounds 2-4, 10 August to 9 October": {
+   "log": -0.3418,
+   "ci": [-0.4203, -0.2893],
+   "trades": 1639
+  },
+  "next year rounds 2-4, 10 June to 9 August": {
+   "log": -0.2418,
+   "ci": [-0.3081, -0.1592],
+   "trades": 667
+  },
+  "next year rounds 2-4, before 10 April, a year ahead": {
+   "log": -0.2572,
+   "ci": [-0.3288, -0.201],
+   "trades": 697
+  },
+  "round 1: original owner best instead of worst, season known": {
+   "log": -0.5701,
+   "ci": [-0.6854, -0.4098],
+   "trades": 478
+  },
+  "round 1: same, during the season": {
+   "log": -0.2547,
+   "ci": [-0.3884, -0.0717],
+   "trades": 1242
+  },
+  "round 1: same, March to August": {
+   "log": -0.1015,
+   "ci": [-0.2323, 0.01963],
+   "trades": 767
+  },
+  "next year: startup league": {
+   "log": -0.009826,
+   "ci": [-0.04961, 0.02537],
+   "trades": 3117
+  }
+ },
+ "medianAbsLogRatioAfterFit": 0.2847
+}

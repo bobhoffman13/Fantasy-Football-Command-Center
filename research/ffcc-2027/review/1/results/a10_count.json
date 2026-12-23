@@ -1,0 +1,63 @@
+{
+ "by workstream": {
+  "B valuation": {
+   "tests": 463,
+   "below_5pct": 248,
+   "after_fdr": 218,
+   "after_bonferroni": 26,
+   "intervals in the files": 2129
+  },
+  "C picks": {
+   "tests": 112,
+   "below_5pct": 75,
+   "after_fdr": 66,
+   "after_bonferroni": 3,
+   "intervals in the files": 448
+  },
+  "D trades": {
+   "tests": 791,
+   "below_5pct": 670,
+   "after_fdr": 641,
+   "after_bonferroni": 444,
+   "intervals in the files": 1144
+  },
+  "E season": {
+   "tests": 442,
+   "below_5pct": 373,
+   "after_fdr": 368,
+   "after_bonferroni": 149,
+   "intervals in the files": 1632
+  },
+  "E weekly": {
+   "tests": 194,
+   "below_5pct": 118,
+   "after_fdr": 109,
+   "after_bonferroni": 30,
+   "intervals in the files": 1019
+  },
+  "R1 markets": {
+   "tests": 493,
+   "below_5pct": 261,
+   "after_fdr": 248,
+   "after_bonferroni": 130,
+   "intervals in the files": 1140
+  },
+  "R2 behaviour": {
+   "tests": 57,
+   "below_5pct": 43,
+   "after_fdr": 42,
+   "after_bonferroni": 32,
+   "intervals in the files": 165
+  },
+  "all": {
+   "tests": 2552,
+   "below_5pct": 1788,
+   "after_fdr": 1692,
+   "after_bonferroni": 814,
+   "intervals in the files": 7681
+  }
+ },
+ "share_true_null": 0.2382,
+ "p_limit_fdr": 0.0331,
+ "p_limit_bonferroni": 0.0
+}

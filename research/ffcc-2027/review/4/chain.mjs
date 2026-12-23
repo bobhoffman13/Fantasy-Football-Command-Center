@@ -1,0 +1,19 @@
+// Check 9. Can the instruction be carried out in Sleeper as it is written? A tight end cannot go into a running back's spot: someone else has to slide first.
+//   node review/4/chain.mjs
+import { chromium, CONCEPTS, open, go, hurt } from './lib.mjs';
+const b = await chromium.launch(), T = (pg) => pg.evaluate(() => document.querySelector('main').innerText.replace(/\s*\n\s*/g, ' / ').replace(/\s+/g, ' '));
+const FIX = { 'war-room': '.dock .btn', broadcast: '#strap .cap', desk: "[data-do='cover']" };
+let pg = await open(b, 'war-room', {}); // the facts, from the sample itself
+console.log('facts:', await pg.evaluate(() => FFCC.leagues.filter((l) => l.matchup.current.starters.some((s) => s.id === 'p053')).map((l) => { const s = l.matchup.current.starters, slot = s.find((x) => x.id === 'p053').slot; return `${l.name.split(' ')[0]}: Mossgrove sits in ${slot}; lineup ${s.map((x) => `${x.slot} ${FFCC.players[x.id].name.split(' ').pop()} (${FFCC.players[x.id].pos})`).join(', ')}`; }).join('\n       ')));
+for (const c of CONCEPTS) {
+  pg = await open(b, c, {}); await pg.evaluate(() => { window.__copied = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => { window.__copied.push(t); return Promise.resolve(); } } }); });
+  await hurt(pg, c); await pg.locator(FIX[c]).first().click(); await pg.waitForTimeout(500); const t = await T(pg), toast = await pg.evaluate(() => [...document.querySelectorAll('#toast,.toast')].map((e) => e.innerText).join(' '));
+  const told = (x) => (x.match(/[^/.]{0,40}(Eastmarch|Inglefort|Tolliverson|Nightwell)[^/.]{0,60}/g) || []).slice(0, 4).map((s) => s.trim()).join(' | '); console.log(`\n${c}\n  told on Home: ${told(t + ' / ' + toast)}`);
+  await go(pg, 'lineup'); const l = { 'war-room': "#ledge [data-id='syn-d2']", broadcast: '[data-k=c-syn-d2]', desk: "[data-do='lg:syn-d2']" }[c]; await pg.locator(l).first().click().catch(() => {}); await pg.waitForTimeout(400); const cap = c === 'broadcast' ? pg.locator('#strap button', { hasText: 'Copy' }) : null; if (cap && (await cap.count())) await cap.first().click(); await pg.waitForTimeout(200);
+  const u = await T(pg); console.log('  Harbor lineup page, lines with the men who move:', (u.match(/[^/]*(slide|slides|move|moves|goes to|shift)[^/]*/gi) || ['nothing about who slides']).slice(0, 4).join(' | ').slice(0, 400)); if (c === 'broadcast') console.log('  copied:', JSON.stringify(await pg.evaluate(() => window.__copied)).slice(0, 600));
+  if (c === 'desk') { await go(pg, 'next'); for (let i = 0; i < 8; i++) { const a = pg.locator("[data-do='accept']"); if (await a.count()) await a.first().click(); await pg.waitForTimeout(100); } await pg.locator('[data-do^="copy"]').first().click(); await pg.waitForTimeout(200); console.log('  copied:', JSON.stringify(await pg.evaluate(() => window.__copied)).slice(0, 700)); }
+  if (c !== 'desk') console.log('  who stands where after the fix (Harbor):', await pg.evaluate((c) => { const S = c === 'war-room' ? null : lineupState(LG['syn-d2']); if (!S) return [...document.querySelectorAll('#board .strip[aria-label], #board [data-act="spot"]')].slice(0, 12).map((e) => e.getAttribute('aria-label') || e.innerText.replace(/\s+/g, ' ')).join('; ').slice(0, 500); const k = S.now || S.cur || S.S || S.best; return Array.isArray(k) ? k.map((s) => `${s.slot} ${PL[s.id]?.name.split(' ').pop()}`).join(', ') : Object.keys(S).join(); }, c));
+}
+// Broadcast: what is left for the owner once every decision is made on Next?
+pg = await open(b, 'broadcast', {}); await go(pg, 'next'); for (let i = 0; i < 9; i++) { const a = pg.locator('#strap .cap'); if (!(await a.count())) break; const n = (await a.first().innerText()).trim(); if (!/Use|Start|lineup/i.test(n)) { console.log('\nbroadcast Next stops at button:', n); break; } await a.first().click(); await pg.waitForTimeout(250); } console.log('broadcast after all lineups:', (await T(pg)).slice(0, 420));
+await b.close();

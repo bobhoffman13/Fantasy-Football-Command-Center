@@ -1,0 +1,28 @@
+{
+ "_meta": {"label": "REAL results of real players, trades and leagues are simulated drafts from the August consensus", "seasons": [2020, 2025], "target": "change of the average weekly lineup score over the season; starters chosen each week on a pre-week forecast", "inputs": "projection = preseason positional rank mapped to points with earlier seasons only; nothing after August", "interval": "t interval over 6 seasons", "shape": "players given - players received, seen from this side", "reproduce": "py/engine_real.py export; node engine_real.mjs; py/engine_real.py score"},
+ "n": {"sides": 5760, "trades": 2880, "seasons": 6},
+ "engine: exact lineup": {"rankCorrelation": 0.364, "ci": [0.299, 0.429], "rightSign": 0.619, "signCi": [0.6, 0.637], "rightSignLargestQuarter": 0.739, "largestCi": [0.685, 0.793], "slopeRealOnPredicted": 0.71, "slopeCi": [0.549, 0.874], "meanPredicted": -0.22, "meanReal": -0.29},
+ "engine with in-season learning": {"rankCorrelation": 0.369, "ci": [0.304, 0.435], "rightSign": 0.616, "signCi": [0.596, 0.636], "rightSignLargestQuarter": 0.734, "largestCi": [0.675, 0.793], "slopeRealOnPredicted": 0.8, "slopeCi": [0.62, 0.987], "meanPredicted": -0.16, "meanReal": -0.29},
+ "sum of points above replacement": {"rankCorrelation": 0.299, "ci": [0.233, 0.365], "rightSign": 0.592, "signCi": [0.57, 0.614], "rightSignLargestQuarter": 0.699, "largestCi": [0.649, 0.749]},
+ "sum of points per game": {"rankCorrelation": 0.126, "ci": [0.081, 0.171], "rightSign": 0.547, "signCi": [0.533, 0.561], "rightSignLargestQuarter": 0.592, "largestCi": [0.548, 0.636]},
+ "consensus price": {"rankCorrelation": 0.116, "ci": [0.071, 0.16], "rightSign": 0.537, "signCi": [0.513, 0.561], "rightSignLargestQuarter": 0.565, "largestCi": [0.521, 0.61]},
+ "engine minus vor": {"rankCorrelation": 0.065, "ci": [0.046, 0.083], "rightSign": 0.028, "signCi": [0.022, 0.034]},
+ "engine minus market": {"rankCorrelation": 0.248, "ci": [0.181, 0.315], "rightSign": 0.081, "signCi": [0.052, 0.11]},
+ "learning minus plain engine": {"rankCorrelation": 0.0058, "ci": [0.001, 0.011], "signFlips": 0.048},
+ "byShape": {
+  "1-1": {"engineSlope": 0.65, "meanPredicted": -0.22, "meanWithLearning": -0.22, "meanReal": -0.43, "n": 694},
+  "1-2": {"engineSlope": 0.71, "meanPredicted": 0.05, "meanWithLearning": 0.12, "meanReal": -0.33, "n": 631},
+  "1-3": {"engineSlope": 0.73, "meanPredicted": 0.28, "meanWithLearning": 0.42, "meanReal": 0.57, "n": 786},
+  "2-1": {"engineSlope": 0.76, "meanPredicted": -0.39, "meanWithLearning": -0.3, "meanReal": -0.02, "n": 631},
+  "2-2": {"engineSlope": 0.72, "meanPredicted": -0.24, "meanWithLearning": -0.23, "meanReal": -0.5, "n": 2232},
+  "3-1": {"engineSlope": 0.67, "meanPredicted": -0.74, "meanWithLearning": -0.57, "meanReal": -0.66, "n": 786}
+ },
+ "bothSidesGain": {"really": 0.089, "ci": [0.077, 0.1], "whenEngineSaysBoth": 0.312, "whenCi": [0.129, 0.495], "engineSaysBothShare": 0.022, "nEngineBoth": 62},
+ "bySizeOfPrediction": {
+  "0 to 0.5 points a week": {"rightSign": 0.526, "ci": [0.503, 0.55], "n": 937},
+  "0.5 to 1 points a week": {"rightSign": 0.545, "ci": [0.495, 0.594], "n": 808},
+  "1 to 2 points a week": {"rightSign": 0.59, "ci": [0.549, 0.632], "n": 1438},
+  "2 to 4 points a week": {"rightSign": 0.643, "ci": [0.581, 0.705], "n": 1685},
+  "4 to 50 points a week": {"rightSign": 0.78, "ci": [0.712, 0.848], "n": 891}
+ }
+}

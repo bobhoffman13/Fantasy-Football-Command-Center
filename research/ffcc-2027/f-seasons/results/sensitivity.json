@@ -1,0 +1,499 @@
+{
+ "label": "SYNTHETIC",
+ "central": {
+  "strong": {
+   "best3": "consolidate",
+   "best5": "consolidate"
+  },
+  "middle": {
+   "best3": "consolidate",
+   "best5": "rebuild"
+  },
+  "weak": {
+   "best3": "consolidate",
+   "best5": "rebuild"
+  }
+ },
+ "draws": 30,
+ "bestPlanInPlausibleWorlds": {
+  "strong": {
+   "three": {
+    "compete": 0.6333,
+    "consolidate": 0.3667
+   },
+   "five": {
+    "compete": 0.4333,
+    "consolidate": 0.2667,
+    "rebuild": 0.2333,
+    "picks": 0.0667
+   },
+   "threeNoise": {
+    "compete": 0.4444,
+    "consolidate": 0.5556
+   },
+   "fiveNoise": {
+    "consolidate": 0.7778,
+    "rebuild": 0.1111,
+    "compete": 0.1111
+   }
+  },
+  "middle": {
+   "three": {
+    "compete": 0.8,
+    "consolidate": 0.1667,
+    "retool": 0.0333
+   },
+   "five": {
+    "compete": 0.1667,
+    "rebuild": 0.5333,
+    "consolidate": 0.2667,
+    "picks": 0.0333
+   },
+   "threeNoise": {
+    "consolidate": 0.7778,
+    "compete": 0.2222
+   },
+   "fiveNoise": {
+    "rebuild": 0.8889,
+    "consolidate": 0.1111
+   }
+  },
+  "weak": {
+   "three": {
+    "consolidate": 0.2,
+    "compete": 0.7333,
+    "rebuild": 0.0667
+   },
+   "five": {
+    "consolidate": 0.1333,
+    "rebuild": 0.7333,
+    "picks": 0.0667,
+    "compete": 0.0667
+   },
+   "threeNoise": {
+    "compete": 0.4444,
+    "consolidate": 0.5556
+   },
+   "fiveNoise": {
+    "rebuild": 1
+   }
+  }
+ },
+ "oneAtATime": {
+  "carry low": {
+   "best3": [
+    "compete",
+    "compete",
+    "compete"
+   ],
+   "best5": [
+    "rebuild",
+    "consolidate",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.1241,
+   "competeMinusHold3": 0.2715,
+   "consolidateMinusHold3": 0.2542,
+   "retoolMinusCompete5": -0.0412,
+   "picksMinusHold5": 0.2118
+  },
+  "carry high": {
+   "best3": [
+    "consolidate",
+    "compete",
+    "compete"
+   ],
+   "best5": [
+    "consolidate",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.0734,
+   "competeMinusHold3": 0.262,
+   "consolidateMinusHold3": 0.2565,
+   "retoolMinusCompete5": -0.0477,
+   "picksMinusHold5": 0.1725
+  },
+  "youngVol low": {
+   "best3": [
+    "compete",
+    "compete",
+    "consolidate"
+   ],
+   "best5": [
+    "consolidate",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.0414,
+   "competeMinusHold3": 0.2588,
+   "consolidateMinusHold3": 0.2778,
+   "retoolMinusCompete5": 0.0146,
+   "picksMinusHold5": 0.1171
+  },
+  "youngVol high": {
+   "best3": [
+    "consolidate",
+    "compete",
+    "compete"
+   ],
+   "best5": [
+    "rebuild",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.11,
+   "competeMinusHold3": 0.2245,
+   "consolidateMinusHold3": 0.2315,
+   "retoolMinusCompete5": -0.0132,
+   "picksMinusHold5": 0.181
+  },
+  "rookieGrowth low": {
+   "best3": [
+    "consolidate",
+    "compete",
+    "consolidate"
+   ],
+   "best5": [
+    "consolidate",
+    "compete",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.0044,
+   "competeMinusHold3": 0.2687,
+   "consolidateMinusHold3": 0.2667,
+   "retoolMinusCompete5": 0.0104,
+   "picksMinusHold5": -0.0123
+  },
+  "rookieGrowth high": {
+   "best3": [
+    "consolidate",
+    "consolidate",
+    "consolidate"
+   ],
+   "best5": [
+    "rebuild",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.225,
+   "competeMinusHold3": 0.1556,
+   "consolidateMinusHold3": 0.2308,
+   "retoolMinusCompete5": 0.038,
+   "picksMinusHold5": 0.4303
+  },
+  "discount low": {
+   "best3": [
+    "consolidate",
+    "consolidate",
+    "compete"
+   ],
+   "best5": [
+    "consolidate",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.1044,
+   "competeMinusHold3": 0.2176,
+   "consolidateMinusHold3": 0.2549,
+   "retoolMinusCompete5": -0.0109,
+   "picksMinusHold5": 0.2215
+  },
+  "discount high": {
+   "best3": [
+    "consolidate",
+    "consolidate",
+    "compete"
+   ],
+   "best5": [
+    "consolidate",
+    "compete",
+    "compete"
+   ],
+   "rebuildMinusConsolidate5": -0.0771,
+   "competeMinusHold3": 0.2789,
+   "consolidateMinusHold3": 0.2766,
+   "retoolMinusCompete5": -0.0641,
+   "picksMinusHold5": 0.0069
+  },
+  "friction low": {
+   "best3": [
+    "consolidate",
+    "compete",
+    "compete"
+   ],
+   "best5": [
+    "rebuild",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.137,
+   "competeMinusHold3": 0.2447,
+   "consolidateMinusHold3": 0.2382,
+   "retoolMinusCompete5": -0.031,
+   "picksMinusHold5": 0.2352
+  },
+  "friction high": {
+   "best3": [
+    "consolidate",
+    "consolidate",
+    "compete"
+   ],
+   "best5": [
+    "consolidate",
+    "consolidate",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.0016,
+   "competeMinusHold3": 0.2032,
+   "consolidateMinusHold3": 0.2319,
+   "retoolMinusCompete5": -0.0079,
+   "picksMinusHold5": 0.085
+  },
+  "block low": {
+   "best3": [
+    "consolidate",
+    "consolidate",
+    "consolidate"
+   ],
+   "best5": [
+    "consolidate",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.0343,
+   "competeMinusHold3": 0.1854,
+   "consolidateMinusHold3": 0.2058,
+   "retoolMinusCompete5": 0.0109,
+   "picksMinusHold5": 0.1227
+  },
+  "block high": {
+   "best3": [
+    "consolidate",
+    "consolidate",
+    "compete"
+   ],
+   "best5": [
+    "consolidate",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.1366,
+   "competeMinusHold3": 0.2741,
+   "consolidateMinusHold3": 0.2889,
+   "retoolMinusCompete5": -0.0046,
+   "picksMinusHold5": 0.184
+  },
+  "naturalTrades low": {
+   "best3": [
+    "consolidate",
+    "compete",
+    "consolidate"
+   ],
+   "best5": [
+    "consolidate",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.1319,
+   "competeMinusHold3": 0.2681,
+   "consolidateMinusHold3": 0.2815,
+   "retoolMinusCompete5": 0.016,
+   "picksMinusHold5": 0.1947
+  },
+  "naturalTrades high": {
+   "best3": [
+    "compete",
+    "consolidate",
+    "consolidate"
+   ],
+   "best5": [
+    "compete",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.1336,
+   "competeMinusHold3": 0.2106,
+   "consolidateMinusHold3": 0.2132,
+   "retoolMinusCompete5": -0.0373,
+   "picksMinusHold5": 0.1676
+  },
+  "stance low": {
+   "best3": [
+    "consolidate",
+    "consolidate",
+    "consolidate"
+   ],
+   "best5": [
+    "rebuild",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.1826,
+   "competeMinusHold3": 0.1838,
+   "consolidateMinusHold3": 0.2058,
+   "retoolMinusCompete5": -0.0449,
+   "picksMinusHold5": 0.1623
+  },
+  "stance high": {
+   "best3": [
+    "compete",
+    "consolidate",
+    "consolidate"
+   ],
+   "best5": [
+    "consolidate",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.0741,
+   "competeMinusHold3": 0.2988,
+   "consolidateMinusHold3": 0.3211,
+   "retoolMinusCompete5": -0.0262,
+   "picksMinusHold5": 0.219
+  },
+  "skill low": {
+   "best3": [
+    "compete",
+    "compete",
+    "consolidate"
+   ],
+   "best5": [
+    "rebuild",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.0764,
+   "competeMinusHold3": 0.2322,
+   "consolidateMinusHold3": 0.247,
+   "retoolMinusCompete5": -0.0333,
+   "picksMinusHold5": 0.119
+  },
+  "skill high": {
+   "best3": [
+    "compete",
+    "compete",
+    "consolidate"
+   ],
+   "best5": [
+    "rebuild",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.1539,
+   "competeMinusHold3": 0.2417,
+   "consolidateMinusHold3": 0.2322,
+   "retoolMinusCompete5": -0.0421,
+   "picksMinusHold5": 0.1847
+  },
+  "nextYearRatio low": {
+   "best3": [
+    "consolidate",
+    "consolidate",
+    "consolidate"
+   ],
+   "best5": [
+    "rebuild",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.1937,
+   "competeMinusHold3": 0.19,
+   "consolidateMinusHold3": 0.2225,
+   "retoolMinusCompete5": 0.0266,
+   "picksMinusHold5": 0.212
+  },
+  "nextYearRatio high": {
+   "best3": [
+    "compete",
+    "compete",
+    "compete"
+   ],
+   "best5": [
+    "compete",
+    "compete",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.0324,
+   "competeMinusHold3": 0.3734,
+   "consolidateMinusHold3": 0.2752,
+   "retoolMinusCompete5": -0.0734,
+   "picksMinusHold5": 0.0069
+  },
+  "ageShift low": {
+   "best3": [
+    "consolidate",
+    "consolidate",
+    "consolidate"
+   ],
+   "best5": [
+    "consolidate",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.1387,
+   "competeMinusHold3": 0.181,
+   "consolidateMinusHold3": 0.2225,
+   "retoolMinusCompete5": 0.0287,
+   "picksMinusHold5": 0.181
+  },
+  "ageShift high": {
+   "best3": [
+    "consolidate",
+    "compete",
+    "consolidate"
+   ],
+   "best5": [
+    "consolidate",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.0079,
+   "competeMinusHold3": 0.2127,
+   "consolidateMinusHold3": 0.2359,
+   "retoolMinusCompete5": -0.0394,
+   "picksMinusHold5": 0.0704
+  },
+  "classScale low": {
+   "best3": [
+    "compete",
+    "compete",
+    "compete"
+   ],
+   "best5": [
+    "rebuild",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.1292,
+   "competeMinusHold3": 0.2405,
+   "consolidateMinusHold3": 0.2169,
+   "retoolMinusCompete5": -0.0389,
+   "picksMinusHold5": 0.14
+  },
+  "classScale high": {
+   "best3": [
+    "consolidate",
+    "compete",
+    "consolidate"
+   ],
+   "best5": [
+    "rebuild",
+    "rebuild",
+    "rebuild"
+   ],
+   "rebuildMinusConsolidate5": 0.1836,
+   "competeMinusHold3": 0.2009,
+   "consolidateMinusHold3": 0.1914,
+   "retoolMinusCompete5": 0.0245,
+   "picksMinusHold5": 0.1664
+  }
+ },
+ "centralDifferences": {
+  "rebuildMinusConsolidate5": 0.0934,
+  "competeMinusHold3": 0.2238,
+  "consolidateMinusHold3": 0.2341,
+  "retoolMinusCompete5": -0.0225,
+  "picksMinusHold5": 0.1638
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "_meta": {
+  "label": "REAL rosters, players, points and scoring (one season: resampled by week)",
+  "question": "highest chance to win against highest projection, opponent plays his highest projection",
+  "units": "percentage points of win probability per matchup; wins = 14 matchups",
+  "seasons": [
+   2020
+  ]
+ },
+ "all": {
+  "matchups": 70422,
+  "shareDifferent": 0.034,
+  "playersMovedWhenDifferent": 1.0171,
+  "promisedWinPctPoints": 0.0035,
+  "promisedWhenDifferent": 0.1034,
+  "realWinPctPoints": {
+   "seasons": 1,
+   "pooled": -0.0028,
+   "weekLo": -0.0445,
+   "weekHi": 0.0386,
+   "n": 70422,
+   "weeks": 26
+  },
+  "realSmoothed": {
+   "seasons": 1,
+   "pooled": -0.0086,
+   "weekLo": -0.0189,
+   "weekHi": 0.0028,
+   "n": 70422,
+   "weeks": 26
+  },
+  "projectedPointsGivenUp": 0.0077,
+  "realPointsChange": {
+   "seasons": 1,
+   "pooled": -0.0154,
+   "weekLo": -0.0276,
+   "weekHi": -0.0028,
+   "n": 70422,
+   "weeks": 26
+  },
+  "resultFlippedPer1000": 2.3572
+ },
+ "winsPerSeason": {
+  "promised": 0.0005,
+  "real": {
+   "seasons": 1,
+   "pooled": -0.0004,
+   "weekLo": -0.0062,
+   "weekHi": 0.0054,
+   "n": 70422,
+   "weeks": 26
+  },
+  "smoothed": {
+   "seasons": 1,
+   "pooled": -0.0012,
+   "weekLo": -0.0026,
+   "weekHi": 0.0004,
+   "n": 70422,
+   "weeks": 26
+  }
+ },
+ "byMargin": {
+  "underdog by 30 or more": {
+   "matchups": 5018,
+   "shareDifferent": 0.0986,
+   "playersMovedWhenDifferent": 1.0182,
+   "promisedWinPctPoints": 0.0104,
+   "promisedWhenDifferent": 0.1057,
+   "realWinPctPoints": {
+    "seasons": 1,
+    "pooled": -0.1395,
+    "weekLo": -0.3195,
+    "weekHi": 0.041,
+    "n": 5018,
+    "weeks": 26
+   },
+   "realSmoothed": {
+    "seasons": 1,
+    "pooled": -0.118,
+    "weekLo": -0.1613,
+    "weekHi": -0.074,
+    "n": 5018,
+    "weeks": 26
+   },
+   "projectedPointsGivenUp": 0.0277,
+   "realPointsChange": {
+    "seasons": 1,
+    "pooled": -0.2066,
+    "weekLo": -0.2631,
+    "weekHi": -0.1414,
+    "n": 5018,
+    "weeks": 26
+   },
+   "resultFlippedPer1000": 4.5835
+  },
+  "underdog by 20 to 30": {
+   "matchups": 6300,
+   "shareDifferent": 0.0557,
+   "playersMovedWhenDifferent": 1.0142,
+   "promisedWinPctPoints": 0.0059,
+   "promisedWhenDifferent": 0.1065,
+   "realWinPctPoints": {
+    "seasons": 1,
+    "pooled": 0.0159,
+    "weekLo": -0.1605,
+    "weekHi": 0.191,
+    "n": 6300,
+    "weeks": 26
+   },
+   "realSmoothed": {
+    "seasons": 1,
+    "pooled": -0.0517,
+    "weekLo": -0.1411,
+    "weekHi": 0.041,
+    "n": 6300,
+    "weeks": 26
+   },
+   "projectedPointsGivenUp": 0.0104,
+   "realPointsChange": {
+    "seasons": 1,
+    "pooled": -0.0571,
+    "weekLo": -0.1532,
+    "weekHi": 0.0382,
+    "n": 6300,
+    "weeks": 26
+   },
+   "resultFlippedPer1000": 4.2857
+  },
+  "underdog by 10 to 20": {
+   "matchups": 10421,
+   "shareDifferent": 0.0288,
+   "playersMovedWhenDifferent": 1.0133,
+   "promisedWinPctPoints": 0.0019,
+   "promisedWhenDifferent": 0.0673,
+   "realWinPctPoints": {
+    "seasons": 1,
+    "pooled": -0.048,
+    "weekLo": -0.1322,
+    "weekHi": 0.0591,
+    "n": 10421,
+    "weeks": 26
+   },
+   "realSmoothed": {
+    "seasons": 1,
+    "pooled": -0.0294,
+    "weekLo": -0.0714,
+    "weekHi": 0.0181,
+    "n": 10421,
+    "weeks": 26
+   },
+   "projectedPointsGivenUp": 0.0035,
+   "realPointsChange": {
+    "seasons": 1,
+    "pooled": -0.0263,
+    "weekLo": -0.0648,
+    "weekHi": 0.0181,
+    "n": 10421,
+    "weeks": 26
+   },
+   "resultFlippedPer1000": 2.0152
+  },
+  "underdog by 0 to 10": {
+   "matchups": 13387,
+   "shareDifferent": 0.0063,
+   "playersMovedWhenDifferent": 1,
+   "promisedWinPctPoints": 0.0002,
+   "promisedWhenDifferent": 0.0365,
+   "realWinPctPoints": {
+    "seasons": 1,
+    "pooled": -0.0224,
+    "weekLo": -0.0602,
+    "weekHi": 0.0151,
+    "n": 13387,
+    "weeks": 26
+   },
+   "realSmoothed": {
+    "seasons": 1,
+    "pooled": -0.0083,
+    "weekLo": -0.0252,
+    "weekHi": 0.0092,
+    "n": 13387,
+    "weeks": 26
+   },
+   "projectedPointsGivenUp": 0.0003,
+   "realPointsChange": {
+    "seasons": 1,
+    "pooled": -0.0069,
+    "weekLo": -0.0212,
+    "weekHi": 0.008,
+    "n": 13387,
+    "weeks": 26
+   },
+   "resultFlippedPer1000": 0.5229
+  },
+  "favourite by 0 to 10": {
+   "matchups": 13563,
+   "shareDifferent": 0.0074,
+   "playersMovedWhenDifferent": 1,
+   "promisedWinPctPoints": 0.0003,
+   "promisedWhenDifferent": 0.0341,
+   "realWinPctPoints": {
+    "seasons": 1,
+    "pooled": 0.0074,
+    "weekLo": -0.029,
+    "weekHi": 0.0471,
+    "n": 13563,
+    "weeks": 26
+   },
+   "realSmoothed": {
+    "seasons": 1,
+    "pooled": 0.0034,
+    "weekLo": -0.0128,
+    "weekHi": 0.0209,
+    "n": 13563,
+    "weeks": 26
+   },
+   "projectedPointsGivenUp": 0.0003,
+   "realPointsChange": {
+    "seasons": 1,
+    "pooled": 0.0025,
+    "weekLo": -0.0118,
+    "weekHi": 0.0177,
+    "n": 13563,
+    "weeks": 26
+   },
+   "resultFlippedPer1000": 0.811
+  },
+  "favourite by 10 to 20": {
+   "matchups": 10464,
+   "shareDifferent": 0.0294,
+   "playersMovedWhenDifferent": 1.0065,
+   "promisedWinPctPoints": 0.0025,
+   "promisedWhenDifferent": 0.0854,
+   "realWinPctPoints": {
+    "seasons": 1,
+    "pooled": 0.0191,
+    "weekLo": -0.1006,
+    "weekHi": 0.1342,
+    "n": 10464,
+    "weeks": 26
+   },
+   "realSmoothed": {
+    "seasons": 1,
+    "pooled": 0.0436,
+    "weekLo": 0.0078,
+    "weekHi": 0.0812,
+    "n": 10464,
+    "weeks": 26
+   },
+   "projectedPointsGivenUp": 0.0041,
+   "realPointsChange": {
+    "seasons": 1,
+    "pooled": 0.0409,
+    "weekLo": 0.0054,
+    "weekHi": 0.0785,
+    "n": 10464,
+    "weeks": 26
+   },
+   "resultFlippedPer1000": 2.4847
+  },
+  "favourite by 20 or more": {
+   "matchups": 11269,
+   "shareDifferent": 0.067,
+   "playersMovedWhenDifferent": 1.0278,
+   "promisedWinPctPoints": 0.0093,
+   "promisedWhenDifferent": 0.1388,
+   "realWinPctPoints": {
+    "seasons": 1,
+    "pooled": 0.0799,
+    "weekLo": 0,
+    "weekHi": 0.1507,
+    "n": 11269,
+    "weeks": 26
+   },
+   "realSmoothed": {
+    "seasons": 1,
+    "pooled": 0.0201,
+    "weekLo": -0.0126,
+    "weekHi": 0.053,
+    "n": 11269,
+    "weeks": 26
+   },
+   "projectedPointsGivenUp": 0.0223,
+   "realPointsChange": {
+    "seasons": 1,
+    "pooled": 0.0191,
+    "weekLo": -0.0343,
+    "weekHi": 0.0706,
+    "n": 11269,
+    "weeks": 26
+   },
+   "resultFlippedPer1000": 4.5257
+  }
+ }
+}

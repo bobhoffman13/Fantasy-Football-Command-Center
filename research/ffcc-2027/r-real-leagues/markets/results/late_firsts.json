@@ -1,0 +1,239 @@
+{
+ "_meta": {
+  "label": "REAL, described",
+  "script": "late_firsts.py",
+  "question": "slot of traded next-year firsts, 12-team scale; an average first has slot 6.5 and worth 1"
+ },
+ "all": {
+  "picks": 2477,
+  "leagues": 559,
+  "meanSlotOf12": [
+   7.68,
+   7.56,
+   7.79
+  ],
+  "worthAgainstAverageFirst": [
+   0.828,
+   0.811,
+   0.846
+  ],
+  "topFour": 0.219,
+  "lastFour": 0.483
+ },
+ "when": {
+  "May to August": {
+   "picks": 680,
+   "leagues": 309,
+   "meanSlotOf12": [
+    7.19,
+    6.96,
+    7.42
+   ],
+   "worthAgainstAverageFirst": [
+    0.892,
+    0.856,
+    0.928
+   ],
+   "topFour": 0.259,
+   "lastFour": 0.41
+  },
+  "September to December": {
+   "picks": 1075,
+   "leagues": 445,
+   "meanSlotOf12": [
+    8.31,
+    8.13,
+    8.47
+   ],
+   "worthAgainstAverageFirst": [
+    0.733,
+    0.71,
+    0.758
+   ],
+   "topFour": 0.152,
+   "lastFour": 0.559
+  },
+  "January to April": {
+   "picks": 722,
+   "leagues": 324,
+   "meanSlotOf12": [
+    7.19,
+    6.95,
+    7.41
+   ],
+   "worthAgainstAverageFirst": [
+    0.91,
+    0.872,
+    0.951
+   ],
+   "topFour": 0.283,
+   "lastFour": 0.439
+  }
+ },
+ "byRecordOfItsFirstOwner": {
+  "March to August, last season": {
+   "weak third": {
+    "picks": 108,
+    "leagues": 86,
+    "meanSlotOf12": [
+     6.38,
+     5.71,
+     7.05
+    ],
+    "worthAgainstAverageFirst": [
+     1.061,
+     0.938,
+     1.185
+    ],
+    "topFour": 0.343,
+    "lastFour": 0.306
+   },
+   "middle third": {
+    "picks": 136,
+    "leagues": 108,
+    "meanSlotOf12": [
+     7.68,
+     7.13,
+     8.22
+    ],
+    "worthAgainstAverageFirst": [
+     0.81,
+     0.729,
+     0.894
+    ],
+    "topFour": 0.206,
+    "lastFour": 0.493
+   },
+   "strong third": {
+    "picks": 141,
+    "leagues": 113,
+    "meanSlotOf12": [
+     8.66,
+     8.15,
+     9.16
+    ],
+    "worthAgainstAverageFirst": [
+     0.69,
+     0.621,
+     0.765
+    ],
+    "topFour": 0.121,
+    "lastFour": 0.617
+   }
+  },
+  "September to December, final record (hindsight)": {
+   "weak third": {
+    "picks": 151,
+    "leagues": 136,
+    "meanSlotOf12": [
+     3.45,
+     3.14,
+     3.78
+    ],
+    "worthAgainstAverageFirst": [
+     1.473,
+     1.394,
+     1.551
+    ],
+    "topFour": 0.768,
+    "lastFour": 0.02
+   },
+   "middle third": {
+    "picks": 301,
+    "leagues": 222,
+    "meanSlotOf12": [
+     7.14,
+     6.86,
+     7.39
+    ],
+    "worthAgainstAverageFirst": [
+     0.798,
+     0.767,
+     0.831
+    ],
+    "topFour": 0.136,
+    "lastFour": 0.262
+   },
+   "strong third": {
+    "picks": 613,
+    "leagues": 354,
+    "meanSlotOf12": [
+     10.08,
+     9.96,
+     10.21
+    ],
+    "worthAgainstAverageFirst": [
+     0.517,
+     0.505,
+     0.529
+    ],
+    "topFour": 0.007,
+    "lastFour": 0.838
+   }
+  },
+  "January and February, season over": {
+   "weak third": {
+    "picks": 130,
+    "leagues": 105,
+    "meanSlotOf12": [
+     3.12,
+     2.84,
+     3.41
+    ],
+    "worthAgainstAverageFirst": [
+     1.58,
+     1.498,
+     1.664
+    ],
+    "topFour": 0.792,
+    "lastFour": 0.015
+   },
+   "middle third": {
+    "picks": 117,
+    "leagues": 94,
+    "meanSlotOf12": [
+     7.23,
+     6.82,
+     7.68
+    ],
+    "worthAgainstAverageFirst": [
+     0.791,
+     0.739,
+     0.84
+    ],
+    "topFour": 0.154,
+    "lastFour": 0.274
+   },
+   "strong third": {
+    "picks": 136,
+    "leagues": 103,
+    "meanSlotOf12": [
+     10.05,
+     9.81,
+     10.28
+    ],
+    "worthAgainstAverageFirst": [
+     0.51,
+     0.493,
+     0.529
+    ],
+    "topFour": 0.0,
+    "lastFour": 0.838
+   }
+  }
+ },
+ "allTeams": {
+  "weak third": {
+   "teams": 1185,
+   "meanSlotOf12": 5.31
+  },
+  "middle third": {
+   "teams": 1206,
+   "meanSlotOf12": 6.56
+  },
+  "strong third": {
+   "teams": 1221,
+   "meanSlotOf12": 7.59
+  }
+ }
+}

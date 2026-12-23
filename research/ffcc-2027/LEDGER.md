@@ -46,8 +46,8 @@ about 950 searches for an edge, so about 48 "significant" results are expected f
 |---|---|---|---|---|---|---|
 | A search over thousands of trades finds real gains | Best of 10,000 trades, 7 seasons | REAL points, invented leagues, tested | Promised 11.9 points a week, 6.5 arrived. With opinions weighted at 24% ([13, 34] once players are resampled ¹): 8.0 and 7.0. For choosing inside one position the weight is 15% ¹. It is the lab's model that was weighed, not the owner's ranking | The honest promise is proven, better trades are not (+0.5 [-1.5, 2.1]) | High | Keep the weight |
 | Trades people accept are balanced in price | 3,363 real trades against made-up ones | REAL, described | **No.** Price balance is a coin flip (0.51). Need and timeline 0.63 to 0.66 | One operator, 2019 and 2020 | High | Reasons, not balance |
-| A manager's habits can be learned from his trades | Variance between and within managers | REAL, described | **Hardly.** 6% [4, 9]; about 15 trades needed | | High | No acceptance chances |
-| The engine finds good trades | Hidden truth, invented leagues | SYNTHETIC | Dynasty +4.9 points a week [3.9, 6.0], 3% bad. **Redraft not convincing:** +1.0 [-0.4, 2.3], 36% bad. The app's finder: -0.2 | | Medium | Dynasty first |
+| A manager's habits can be learned from past trades | Variance between and within managers | REAL, described | **Hardly.** 6% [4, 9]; about 15 trades needed | | High | No acceptance chances |
+| The engine finds good trades | Hidden truth, invented leagues | SYNTHETIC | Dynasty +4.7 points a week [3.7, 5.8] of 5.3 promised, 6% bad (measured again with the corrected engines; first version +4.9). **Redraft not convincing:** +1.1 [-0.2, 2.3], 33% bad. The app's finder: -0.2 | | Medium | Dynasty first |
 
 ## E. Predictive models (`e-models/`)
 | Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
@@ -91,13 +91,13 @@ about 950 searches for an edge, so about 48 "significant" results are expected f
 ## M. Competitors (`m-competitive/`)
 | Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
 |---|---|---|---|---|---|---|
-| A commercial product already does what the owner wants | About 25 products, claims from search excerpts | Reading | Every single feature exists, mostly free. None found that joins his list, his leagues and his decision history | No product was tried | Medium | Buy nothing |
+| A commercial product already does what the owner wants | About 25 products, claims from search excerpts | Reading | Every single feature exists, mostly free. None found that joins the owner's list, leagues and decision history | No product was tried | Medium | Buy nothing |
 | A new name at the top of the depth chart is an early signal | Dated depth charts, two seasons | REAL, described | **Weak.** +1.7 points [0.05, 3.4] for one game after a first promotion, nothing later. The first version had looked into the future; corrected | 55 cases | Low | One line in the Tuesday list |
 
 ## H. Opponents and the five-league portfolio (`h-opponents/`)
 | Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
 |---|---|---|---|---|---|---|
-| A rival's habits repeat | Constants from 2019, judged on the later year, 559 dynasty leagues; pass rule fixed before the first run | REAL, tested | **Four do:** how often he trades and picks up, size of winning bids, starting absent players. Positions he buys or sells: noise | One operator, no redraft data | High | Show activity only |
+| A rival's habits repeat | Constants from 2019, judged on the later year, 559 dynasty leagues; pass rule fixed before the first run | REAL, tested | **Four do:** how often somebody trades and picks up, size of winning bids, starting absent players. Positions he buys or sells: noise | One operator, no redraft data | High | Show activity only |
 | "He traded twice, so he is a trader" | Raw count against "everybody is average" | REAL, tested | **False.** The raw count is 32% [25, 39] worse than knowing nothing, the pulled count 9% [8, 11] better | | High | Always pull toward the average |
 | Asking the most active trader first saves time | Order of rivals, trades of the next four weeks | REAL, tested | First name traded in 31% [30, 32], an average one in 19%. Says who trades, not who accepts | | High | Order the trade desk's list by it |
 | Rivals' bidding habits help you bid | Forecast of the winning price | REAL, tested | **No.** 3% worse. The league's own price level helps (4 to 11%) | | High | League level into the bid |
@@ -114,6 +114,36 @@ about 950 searches for an edge, so about 48 "significant" results are expected f
 | A language model improves the app | Six jobs, prices, a check on free text | SYNTHETIC, prices REAL | **No.** The check let 20 of 22 false texts through even after a repair. Plain code writes the explanations | | High | None in the app; copy the briefing |
 | The trade search freezes the phone | Timed with the processor slowed down four times | SYNTHETIC, Chromium | 3.1 s frozen on the page, 0.02 s in a background worker | No iPhone | Medium | Worker for trades only |
 
+## F. Several seasons ahead (`f-seasons/`)
+Title points are percentage points of title chance, added up over the seasons named and compared with doing nothing special.
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| A simulated league can forget as fast as real ones | 700 invented leagues against 275 real ones, 2019 to 2020 | REAL against SYNTHETIC, partly tuned | Yes for one year: all-play 0.39 against 0.38, bottom four stay 45% against 45%. Rosters persist too well (0.68 against 0.51) | One year is all that can be checked | High for one year, none after it | Say so wherever a plan is shown |
+| There is one best plan for a dynasty team | Seven plans, three starts, five versions of the market, same players and luck for every plan | SYNTHETIC | **No, it depends on how many seasons count.** Three: turn depth into elite players or go for it (+28/+24/+19 and +27/+22/+19 for a strong, middling, weak team). Five: strong teams go on, the others sell for a year or two and then buy (+44/+44) | The lead over doing nothing is an upper bound; about two thirds remain if any fitting deal is taken | Low to medium | Owner decision: three, five or eight |
+| A rebuild pays by itself | Sell and buy, sell and wait, never stop selling | SYNTHETIC | **Only with an end.** +29/+48/+42 if it then buys, +5/+22/+16 if it waits, -20/-2/-4 if it never ends | | Medium | Decide the end when you start |
+| Selling an older starter for a younger one of equal price wins titles later | Same leagues, every title chance | SYNTHETIC | **No**, not within three seasons; level after five | | Medium | Sell for need, not for age |
+| Next year's first for an older producer at the deadline | From playoff places and from outside | SYNTHETIC | From a playoff place +3 points this season, nothing left after five. From outside it costs | | Medium | One line in the trade advice |
+| The app needs this simulator | Two-line rule against a simulation made for one team, five seasons | SYNTHETIC | **No.** Rule +43.8 (error 1.3), simulation +40.3 (error 1.5) | | High | Rule only |
+| A first bought cheaply returns 0.8 of a known one | F's cross-check of two of our own results | REAL, two sources | **Open.** Bought at 0.54 and 1.34 times dearer a year later is 0.72, not 0.8. Traded firsts probably come from good teams and turn out late | 25 trades | Low | Prefer firsts of weak rosters |
+
+## I. Weekly decisions (`i-weekly/`)
+Wins are per league and season of 14 games.
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| Sunday pickups win games | Free player who would start, added to rosters dealt from dated ranks, six seasons; real rosters for deep dynasty | REAL points, SYNTHETIC rosters; dynasty REAL | **Redraft yes:** +0.64 [0.40, 0.88], and +0.32 if nobody good is ever left. **Deep dynasty no:** -0.01 [-0.08, 0.06] | Compared with a roster nobody touches | High | One Sunday list for all leagues |
+| A clever bidding plan beats a simple share | Exact plan against "a third of what is left, two backups" | REAL bids of 2020 | **No difference.** Mistakes that cost: saving the money, bids of 1%, no backup | One season | Medium | One line of advice, no planner |
+| A defence chosen by the betting line scores more | 17 seasons | REAL, tested | Yes, +1.3 points a week [0.6, 2.1], better in 15 of 17 seasons, about +0.24 wins; gone if two rivals do it too | The app has no source for lines | High | After a free source is found |
+| Sunday line-ups beat Thursday's | Same players, two dates | REAL, tested | +0.38 wins in Superflex, +0.24 in 1QB; inactives +0.06 and +0.04 more | | High | Morning list on Sunday |
+| Refusing questionable starters is prudent | The app's "Cautious" setting | REAL, tested | **It loses:** 0.28 and 0.21 wins a season | | High | Remove or explain the setting |
+| Line-ups by win probability, ceiling and floor, play-off schedule, kickers, handcuffs, blocking a rival, late kickoffs in the flex | Exact search and six to seventeen seasons | REAL, tested | **Nothing in every test** (at most 0.01 wins) | | High | Do not build |
+
+## From the app to the engines (`adapter/`)
+| Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
+|---|---|---|---|---|---|---|
+| The engines can work on what the app already knows | Rankings, rosters and prices of the app turned into the engines' input; 60 tests | EXECUTED on invented leagues in Sleeper's form | Yes, with a gate that names what is missing and refuses. Eight faults of the engines found this way, all corrected | No real answer from Sleeper was tried here | Medium | Compare the first real league by eye |
+| Ranks are good enough to judge a trade | Dated August ranks against points scored, six seasons | REAL, tested | Right side in 53/57/68/86% of trades at a gap under 1, 1 to 2, 2 to 4, over 4 points a week. A points forecast is no better | August trades | High | **Do not call gains under 2 points a week better or worse** |
+| The title chance shown is honest | Chance in August against the season's result | REAL points | Correlation 0.39 | | Medium | Words, no decimals |
+
 ## N. Can you prove a recommendation was good? (`n-accountability/`)
 | Hypothesis | Method | Evidence | Result | Limits | Confidence | Next |
 |---|---|---|---|---|---|---|
@@ -128,9 +158,15 @@ about 950 searches for an edge, so about 48 "significant" results are expected f
 | The prototypes handle the moment a starter is ruled out | Independent critic, by touch | EXECUTED | **No, in none of the three.** All stop before the line-ups in Sleeper are right | | High | Sleeper list stays until ticked |
 | Three honest designs give the same advice on the same trade | Same sample trade in all three | SYNTHETIC | **No.** "Send it", "too close", "offer". Differences came from an untouched slider and from which count decides | | High | One shared verdict |
 
+## Contradictions settled by a measurement
+| Hypothesis | Methodology | Evidence | Result | Limitations | Confidence | Next action |
+|---|---|---|---|---|---|---|
+| Next year's firsts that change hands turn out late (F's 0.72 against C's 0.8) | Slots recovered from who drafted where; thirds by last season's record against all teams with the same record | REAL, 2,477 firsts, 559 leagues, 2019 to 2021 | **Yes.** Slot 7.2 [7.0, 7.4] when sold in summer, 8.3 [8.1, 8.5] in season; one slot later than the owner's record says, in every third | Three classes; the trade itself makes the seller better, so part of it is cause | Medium to high | Trade page: take about a tenth off a first that a rival offers |
+
 ## Reviews (`review/`)
 | Reviewer | Claims rechecked | Confirmed | Corrected | Still open |
 |---|---|---|---|---|
 | 1 Statistics | Seven headline results, about 950 searches counted | All seven are real, no look into the future | Smaller effects for age and rookies; four results withdrawn as chance (rookie edge shrinks in Superflex, NFL draft position against rookie rank, momentum, summer price of picks) | The owner's own rankings were never tested; no forecast has been written down in advance |
-| 3 Software | Both app patches in two rounds, engines, architecture | Line-ups, title odds, finished weeks, trade legality; the plan without a server | 17 faults in the first merged patches, repaired and tested; one more cannot be decided by code. Missing projections broke the shared line-up core, corrected | Nothing ran on a real iPhone |
+| 3 Software | Both app patches in two rounds, engines, architecture | Line-ups, title odds, finished weeks, trade legality; the plan without a server | 17 faults in the first merged patches, repaired and tested; one more cannot be decided by code. Missing projections broke the shared line-up core, corrected. League type, used picks, real schedule, play-off weeks and players with two positions in the engines, corrected and tested | Nothing ran on a real iPhone |
+| 5 Data and privacy | App, repairs and public texts attacked with ten scenes | No key and no foreign code found; backup restores completely | Half answers no longer replace good ones (all scenes harmless now); texts that concerned only the owner removed from this repository | How Sleeper answers when it is overloaded |
 | 4 Mobile design | 14 claims of the three designs | Buttons large enough, every control has a spoken name | 11 claims weaker or wrong, see `review/4-mobile-design.md` | The owner's own phone decides |

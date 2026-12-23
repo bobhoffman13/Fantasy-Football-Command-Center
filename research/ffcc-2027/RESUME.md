@@ -11,26 +11,25 @@ Updated by the PI after every phase. If a session stops, start with this file.
 - Raw data: recreate outside the repository with `FFCC_DATA=<dir> bash research/ffcc-2027/shared/py/fetch_data.sh` (about 2 minutes, includes the
   dated git history), then `shared/py/extract_dp_history.py`, `e-models/weekly/extract_weekly_history.py` and `e-models/season/extract_archive_2019.py`.
 
-## State (2026-12-23 10:30 UTC)
+## State (2026-12-23 11:35 UTC)
 | Workstream | State | Where |
 |---|---|---|
 | Foundation, data rebuild, real-league loader | done | `shared/`, `CONTRACTS.md`, `BRIEFS.md` |
-| A audit: core, decisions, platform | **done**. One merged repair set, corrected after the software review, proven on `main` and `lead/next` | `a-audit/combined/README.md`, `DEFECTS.md` |
-| B valuation, C picks and rookies | **done**, corrected after the statistics review (measured pick prices, paper gains shrink) | `b-valuation/`, `c-picks/` |
-| D trades | done; the author is building in the same corrections | `d-trades/` |
-| E weekly and season models, R real leagues, N accountability | **done** | `e-models/`, `r-real-leagues/`, `n-accountability/` |
-| G live draft, H opponents and portfolio, J data, L architecture, M competitors | **done** | `g-draft/`, `h-opponents/`, `j-data/`, `l-architecture/`, `m-competitive/` |
-| F several seasons, I weekly decisions | running | `f-seasons/`, `i-weekly/` |
-| K three designs and gallery | designs done, design critic running. Then: fix the shared sample data, revision by the three authors, pictures and videos again (`node k-ux/gallery/shoot.mjs`), `gallery/review.html`, build, check, publish | `k-ux/` |
-| Reviews | 1 statistics done and built in. 3 software, 4 mobile design, 5 data and privacy running. 2 football after F and I. 6 cost and 7 "does it win" last | `review/` |
-| Roadmap, handoff | first versions, to be updated with F, I and the reviews | `ROADMAP.md`, `HANDOFF.md` |
-| Summary, `review/DISAGREEMENTS.md` | not started; all results so far are in `LEDGER.md` | - |
+| A audit | **done**. One merged repair set, corrected in three rounds, tried step by step on `main` and `lead/next` (every test passes after each step) | `a-audit/combined/README.md`, `DEFECTS.md` |
+| B valuation, C picks, D trades | **done**, corrected after the statistics and the software review; D's experiments repeated with the corrected engines | `b-valuation/`, `c-picks/`, `d-trades/` |
+| Bridge from the app's data to the engines | **done**, 60 tests; never saw a real answer from Sleeper | `adapter/` |
+| E models, R real leagues, N accountability, G draft, H opponents, J data, L architecture, M competitors | **done** | their directories |
+| F several seasons, I weekly decisions | **done** | `f-seasons/`, `i-weekly/` |
+| K three designs and gallery | Sample league rebuilt (`k-ux/shared/make-demo.mjs`, ten tests). **Next: revision by the three authors** (`k-ux/REVISION.md`). Until then `index.html` of each design still shows the old sample data and the tests of the three designs fail with the new one. Then pictures and videos (`node k-ux/gallery/shoot.mjs`), `gallery/build.mjs`, `check.mjs`, publish | `k-ux/` |
+| Reviews | 1, 3, 4, 5 done and built in, see `review/DISAGREEMENTS.md`. **Open: 2 football, 6 cost and complexity, 7 does it win** | `review/` |
+| Roadmap, handoff | written; adapt after reviews 2, 6, 7 | `ROADMAP.md`, `HANDOFF.md` |
+| Summary | **next** | `SUMMARY.md` |
 
-Known and not yet corrected:
-- `shared/js/lineup.mjs`: `makeLineupScorer` returns a wrong total when a projection is missing (NaN); treat it as 0, then rerun the tests that use it.
-- `j-data/ladder.mjs`: `sitOutState` says "clear" for a check dated in the future; pass the time of the web server (`l-architecture/phone.mjs`).
-- `k-ux/shared/make-demo.mjs`: Harbor's draft needs contradict its depth ranks, the trade lacks the partner's roster and a price for a first and a third, no starter is ruled out,
-  Lantern "is set" while a swap waits, one injured player is called healthy, one kickoff window, one best line-up needs a man who has already played, "oldest" roster is the youngest.
+Known and open:
+- Nothing has run on a real iPhone or against the real Sleeper (its address is blocked in this environment).
+- The checksum of a rankings file is not compared in the repaired app, only its number of rows.
+- The engines ignore scoring rules they do not know (six points per passing touchdown, bonuses for backs); `adapter/check()` names them.
+- App, `js/api/fantasycalc.js:71` still throws the pick rows away.
 
 ## How to continue after an interruption
 1. Rebuild the data (above), create the Python environment (`python3 -m venv`, then numpy pandas scipy scikit-learn lightgbm statsmodels

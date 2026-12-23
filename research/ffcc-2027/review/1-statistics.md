@@ -40,7 +40,7 @@ Most of R1, R2, the audit and the season rules are descriptions, not tests.
 - **Do not survive:** the shrinking of the rookie edge in Superflex, NFL pick against rookie rank (0.08 after its own 26 tests), momentum in real swaps (p 0.02, one of ten rules), the summer price of next year's first and the pick side's lead (too few cycles and classes to test).
 
 ## What nobody tested
-1. **The owner's own rankings.** Every "own opinion" result is about a box-score model. The app exists for his rankings, and no dated copy has been scored.
+1. **The owner's own rankings.** Every "own opinion" result is about a box-score model. The app exists for those rankings, and no dated copy has been scored.
 2. **Any real trade after May 2021**, or outside one operator's paid leagues. Whether R1's prices hold today cannot be checked with public data.
 3. **Whether 0.5, 0.78, 0.54 and the pick prices hold on FantasyCalc values.** They were measured on DynastyProcess values. The app shows FantasyCalc.
 4. **Price and points together.** Buying young gains price and costs 20 points above replacement a season. None of the reviewed workstreams asked whether a team that does it wins more over two or three years (F was still running).

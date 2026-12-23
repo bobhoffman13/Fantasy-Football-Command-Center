@@ -1,0 +1,41 @@
+{
+ "label": "REAL",
+ "source": "real league archive (shared/py/realleagues.py, standings)",
+ "ddof": 1,
+ "all 12-team leagues": {
+  "2019": {
+   "leagues": 319,
+   "teamSdOverMean": 0.1088,
+   "ci": [
+    0.1058,
+    0.1116
+   ]
+  },
+  "2020": {
+   "leagues": 685,
+   "teamSdOverMean": 0.1107,
+   "ci": [
+    0.1088,
+    0.1127
+   ]
+  }
+ },
+ "dynasty, Superflex, TE premium": {
+  "2019": {
+   "leagues": 94,
+   "teamSdOverMean": 0.1022,
+   "ci": [
+    0.0969,
+    0.1074
+   ]
+  },
+  "2020": {
+   "leagues": 333,
+   "teamSdOverMean": 0.1084,
+   "ci": [
+    0.1058,
+    0.1111
+   ]
+  }
+ }
+}

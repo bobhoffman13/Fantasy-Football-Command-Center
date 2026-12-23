@@ -136,6 +136,9 @@ Next year's picks, Superflex, consensus value of the price:
 - **Price and worth are two numbers.** Right after the NFL Draft a first of next year costs 0.54 of an average known first (0.46 to 0.67 by class; 1QB 0.60), a second 0.70, a third 0.87.
   Two years later it had 153 of 100 points, a known first 108. So it was charged at 0.56 on the consensus scale and turned out to be worth about 0.56 x 153 / 108 = 0.8 of a known one.
   Use 0.54 for what the other manager will ask, and the 0.8 or 0.85 of the app only for what the pick is worth to you.
+- **Firsts that change hands turn out late** (`late_firsts.py`, REAL, 2,477 firsts of next year in 559 leagues, slots on a 12-team scale, average 6.5). Sold in summer they became slot 7.2 [7.0, 7.4] and were
+  worth 0.89 [0.86, 0.93] of an average first; sold from September to December slot 8.3 [8.1, 8.5] and 0.73 [0.71, 0.76]. Sellers get better: sorted by last season's record, sold firsts landed at 6.4, 7.7
+  and 8.7 (weak, middle, strong third), the firsts of all teams with the same records at 5.3, 6.6 and 7.6. So expect a first that is offered to you about **one slot later** than its owner's record says.
 - **Check on 2021** (prices from earlier trades only, 1,375 picks-for-players deals): pick side over player side 1.08 [1.04, 1.12] with this table, 0.78 [0.77, 0.81] with the
   lab's older market prices, 0.89 [0.88, 0.92] with its expected values. Managers paid about a quarter more for picks than the older table says, mostly from 1.04 on.
 - Check without any model: one pick for one player. This year's 1.10 to 1.12 brought a player of median rank 68 [55, 87] (model 63), next year's first 72 [60, 80] (model 63), next year's second 146 [131, 161] (model 154).
@@ -226,6 +229,7 @@ The budget is not recorded. In 73% of league years the biggest spender used 95 t
 | Range of accepted inequality as a plausibility check | 19,979 trades; the most extreme deals are partly missing | Ready for production integration review |
 | Market price curve for packages | Balanced on average on unseen trades, but not in every star tier | Promising but requires further validation |
 | Prices of known slots and next year's picks | Beats the older table on 2021; only three classes, five years old | Promising but requires further validation |
+| A first that is offered to you lands one slot later than its owner's record says | Same shift in all three thirds, 385 summer trades; one or two seasons per league | Promising but requires further validation |
 | Buy next year's firsts from June to early October | Same shape in both yearly cycles, but only two | Promising but requires further validation |
 | Surcharges for rookies, quarterbacks and tight ends | Stable for quarterbacks and tight ends; experts have caught up on rookies | Promising but requires further validation |
 | Bid advice: early, and what beats three of four leagues | 45,300 bids in season, but budgets inferred and full PPR | Promising but requires further validation |

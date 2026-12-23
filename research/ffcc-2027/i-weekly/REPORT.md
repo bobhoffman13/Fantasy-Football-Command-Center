@@ -121,7 +121,7 @@ points a week above the roster of week 1).
 better than real managers". With the correct pool the rule is 0.08 wins *worse* than what the managers did [0.02, 0.15]. Beware of such claims elsewhere.
 
 ## 4. Bids
-An extra manager enters each REAL league of 2020. To get a player he must beat the winning bid, which is exactly the price as long as nobody reacts. One roster spot a week.
+An extra manager enters each REAL league of 2020. To get a player this manager must beat the winning bid, which is exactly the price as long as nobody reacts. One roster spot a week.
 The value of a player is the points he later scored above a free replacement. For 2021 to 2026 the prices are drawn from the 2020 bids (SYNTHETIC).
 
 | How the money is spent | Deep leagues 2020 (277) | Smaller rosters 2020 (36) | 2021 to 2026, made-up leagues |
@@ -199,7 +199,7 @@ Defences are the exception, but you do not need to plan: the eight easiest sched
 by the line of the week itself +2.4.
 
 ## 8. Taking a player only so that the opponent cannot
-REAL players, dealt rosters. Taking the best pickup away leaves the opponent the second best. That costs him about 0.26 projected points
+REAL players, dealt rosters. Taking the best pickup away leaves the opponent the second best. That costs the opponent about 0.26 projected points
 on average (really scored: 0.35 [-0.27, 0.97] in 1QB, 0.63 [0.37, 0.88] in superflex), less than one percentage point of win chance. In 12 to 13% of weeks it is one point of win chance or more.
 Even done every week it stays under 0.1 wins, and only if he would always have claimed the player and you did not need the move yourself.
 

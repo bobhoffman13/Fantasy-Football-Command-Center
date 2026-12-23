@@ -55,16 +55,17 @@ REAL, right in % at a predicted gap of under 1 / 1 to 2 / 2 to 4 / over 4 points
 ## What it refuses
 Unknown league type, keeper and best-ball leagues, slots or scoring rules without numbers, rules worth 0.5 points a game between positions (six points per passing touchdown: 3.6 for a quarterback, REAL), a finished regular season, a week without schedule, unknown players, a player on two rosters, a list with too few players at a position, a weekly file for another week, trades after the deadline. Used picks are left out. It refuses only the questions that are touched.
 
-## For the engines (1 to 6 shown by `run.mjs`; 3 and 4 cannot be repaired from outside)
-1. `b-valuation/engine.mjs:162`, `d-trades/desk.mjs:68, 121`, `d-trades/node.mjs:11`: `settings.type` 2 without `league.type` silently runs as redraft. Throw unless `league.type` is `'redraft'` or `'dynasty'`.
-2. `desk.mjs:69`: season as text lets a used pick through. Use `Number(a.season) === Number(L.season)`, the same for `<`.
-3. `desk.mjs:139`: ignores the real schedule. Add `schedule: L.schedule ?? null` to `createEngine({ ... })`.
-4. `desk.mjs:175`: median games give two results a week. Use `w / (played * (league.settings.league_average_match ? 2 : 1))`.
-5. `desk.mjs:138`: before the rookie draft next year's first costs as much as this year's. Add `nextDraft: L.season + (draftDone ? 1 : 0)` to `picksFromParams`.
-6. `desk.mjs:180, 190`: `taxi: null` or `reserve: null` crashes. Use `(t.taxi ?? [])`, `(t.reserve ?? [])`.
-7. `trades.mjs:12`: sort before `join('/')`, or RB/WR and WR/RB are two kinds.
-8. `engine.mjs:90`: in the play-off weeks beaten teams play again. Throw if `week >= start`. `engine.mjs:164`: count `wins + ties / 2`.
-9. App, `js/api/fantasycalc.js:71`: `if (!sid) continue;` drops the pick rows. Collect `{ name: entry.player.name, value: entry.value }` and return them as `map.picks`. Until then picks cost what they did in real trades.
+## For the engines: found here, corrected since
+Points 1 to 8 are corrected in the engines, each with a test (`b-valuation/engine.test.mjs`, `c-picks/picks.test.mjs`, `d-trades/trades.test.mjs`); only 9 is open, because it is a change of the app.
+1. A dynasty league known only by `settings.type: 2` silently ran as redraft. The engines now read Sleeper's own number and refuse a league whose kind nobody states (`leagueKind`).
+2. A season written as text let a used pick through. Seasons are compared as numbers.
+3. The desk ignored the real schedule. It is passed on.
+4. A league with the extra game against the median gives two results a week. The pace counts both.
+5. Before the rookie draft next year's first cost as much as this year's. The year of the next draft follows from the picks somebody still holds (`nextDraftOf`).
+6. `taxi: null` or `reserve: null` crashed the desk. Both count as empty.
+7. RB/WR and WR/RB were two kinds of player. Kinds are sorted and hold only positions the league starts. Eight such players now cost 1.3 seconds a search; six cost 103 before.
+8. In the play-off weeks beaten teams played again. The season simulation refuses to run after the first play-off week; ties count half a win.
+9. **Open.** App, `js/api/fantasycalc.js:71`: `if (!sid) continue;` drops the pick rows. Collect `{ name: entry.player.name, value: entry.value }` and return them as `map.picks`. Until then picks cost what they did in real trades.
 
 ## Limits
 - No archive of projections exists. The forecast is a stand-in and contains the ranks, so it agrees too easily. One without ranks disagrees on 41 / 31 / 18 / 4% of trades, but is right less often (49 / 54 / 64 / 85).

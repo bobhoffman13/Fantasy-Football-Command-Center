@@ -185,6 +185,7 @@ what it is worth. Picks more than 14 months ahead were never traded in the data,
 
 - In summer managers hardly care whose pick it is: the best team's first costs only 10% less than the worst team's, although it is worth less than half. **Buy firsts of weak rosters from June to early October.**
 - In January the same picks cost more than they are worth to us. **That is the time to sell.** It rests on 25 trades in two winters, so check FantasyCalc's prices in January and in July first.
+- **Offered firsts come later than they look:** about one slot later than their owner's record says, and in season worth 0.73 of an average first (REAL, [R1](../r-real-leagues/markets/REPORT.md), section 4). The engine does not take that off yet.
 - "Weakest" means the weakest roster. Last year's record says much less (R2: 14% against 28% of next season).
 
 ## 7. Real rookie drafts: how far managers stray (REAL)
@@ -232,7 +233,7 @@ Runs in the browser without files or network. `createPicks({ params, league, tea
 - `evaluate(pick)`: chances of every slot, early/middle/late, **worth** and **price as separate numbers**, the gap, ranges on draft day and a year later, starter
   and bust chances, and a list of everything that is assumed. A gap is called cheap or expensive only if it is larger than our own error.
 - `equivalents(pick, players)`, `moveUp({ from, to, targetValue })`, `stillThere(rank, slot)`, and `capitalCheck(rookies)` for section 3.
-- `pickValue`: plugs into B's `createEngine({ pickValue })`.
+- `pickValue`: plugs into B's `createEngine({ pickValue })`, with the price now and in 12 and 24 months. A used pick is worth nothing in both engines; a test keeps them within 5%.
 
 Any league size, 1QB or Superflex, 5 or more rounds (slots after 48 are continued and flagged), used picks, picks whose original owner is bad.
 

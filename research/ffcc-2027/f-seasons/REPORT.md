@@ -37,7 +37,7 @@ This test came first. A league in which nobody follows a special plan must forge
 | Share of luck in the differences in wins | 48% (2020; a review of 2019 gets 56%) | 50% | fits (tuned) |
 | Share of the day-one roster in the differences in wins | 17% | 24% | **too high**, although tuned |
 | Preseason line-up strength, this year against next year | 0.51 [0.48, 0.54] | 0.68 | **too steady** |
-| Spread between teams, share of the average score | 9.0% and 9.9% | 10.6% | slightly wide |
+| Spread between teams, share of the average score (Superflex, TE premium) | 10.2% [9.7, 10.7] in 2019, 10.8% [10.6, 11.1] in 2020 | 10.6% | fits |
 | First half against second half of a season (all-play) | 0.52 and 0.65 | 0.48 | slightly loose |
 | Trades per league and year | 17.7 to 19.8 | 19.5 | tuned |
 
@@ -66,7 +66,7 @@ No real number was changed. Points, spreads, ageing, prices, pick prices and roo
 
 ## 3. Seven plans from three starting positions
 
-580 simulated leagues. Every plan plays in the same leagues with the same players and the same luck, so differences are not luck. Every trade costs the market price plus 10% (ASSUMED); because pieces never fit exactly, our team really paid 13 to 20% more than it received. The partner must want the deal from his own point of view. Rivals trade, draft, use waivers and decide each year whether they go for it.
+580 simulated leagues. Every plan plays in the same leagues with the same players and the same luck, so differences are not luck. Every trade costs the market price plus 10% (ASSUMED; 0 to 25% tested in section 8); because pieces never fit exactly, our team really paid 13 to 20% more than it received. The partner must want the deal from his own point of view. Rivals trade, draft, use waivers and decide each year whether they go for it.
 
 | Plan | What it does |
 |---|---|
@@ -107,9 +107,9 @@ The best plan in other versions of the market, with title points over hold, stro
 | Version | leagues | three seasons | five seasons |
 |---|---|---|---|
 | Main case | 580 | consolidate +28 (or go for it now) / consolidate +24 (or go for it now) / consolidate +19 (or go for it now) | consolidate +35 (or rebuild, then buy) / rebuild, then buy +44 / rebuild, then buy +44 |
-| Rivals do not trade with each other | 310 | consolidate +26 / consolidate +25 (or go for it now) / consolidate +20 (or go for it now) | consolidate +35 / rebuild, then buy +42 / rebuild, then buy +46 |
+| Rivals do not trade with each other | 300 | consolidate +26 / consolidate +25 (or go for it now) / consolidate +20 (or go for it now) | consolidate +35 / rebuild, then buy +42 / rebuild, then buy +46 |
 | Three rivals follow the same plan, 15% friction | 280 | consolidate +12 (or go for it now) / consolidate +13 (or go for it now) / consolidate +10 (or go for it now) | consolidate +13 (or balanced, go for it now, retool) / consolidate +17 (or go for it now, rebuild, then buy) / rebuild, then buy +17 (or balanced, consolidate) |
-| Next year's first at 0.70 instead of 0.54 of a known first | 320 | go for it now +31 (or consolidate) / go for it now +31 / go for it now +25 | consolidate +44 (or go for it now) / rebuild, then buy +44 (or go for it now, consolidate) / rebuild, then buy +50 |
+| Next year's first at 0.70 instead of 0.54 of a known first | 300 | go for it now +32 (or consolidate) / go for it now +31 / go for it now +25 | consolidate +42 (or go for it now) / rebuild, then buy +44 (or go for it now, consolidate) / rebuild, then buy +49 |
 | Next year's first at 0.80 | 160 | go for it now +34 / go for it now +33 / go for it now +28 (or consolidate) | go for it now +49 (or consolidate) / rebuild, then buy +41 (or go for it now, consolidate) / rebuild, then buy +48 (or go for it now) |
 | Rookies gain as in 2019 to 2021 (1.5 times) | 300 | consolidate +22 (or go for it now) / consolidate +23 (or go for it now) / consolidate +19 (or go for it now) | rebuild, then buy +40 / rebuild, then buy +46 (or collect picks) / rebuild, then buy +47 (or collect picks) |
 | Our trader takes any fitting deal, not the best one | 300 | consolidate +19 (or go for it now) / consolidate +19 / consolidate +14 | consolidate +24 (or retool) / rebuild, then buy +27 (or consolidate) / rebuild, then buy +29 |
@@ -121,7 +121,7 @@ The best plan in other versions of the market, with title points over hold, stro
 
 **Depends on the version**
 - Which of consolidate and go for it leads. With dearer picks it is go for it, otherwise consolidate or neither.
-- How safe the rebuild's lead is for a middling team. With dearer picks or three copycats it cannot be told apart from going on.
+- How safe the rebuild's lead is for a middling team. With dearer picks, with three copycats, or if our trader takes any fitting deal, it cannot be told apart from going on.
 - A strong team over five seasons: going on leads in five versions. The rebuild is level in the main case and leads only if rookies gain as much as in 2019 to 2021.
 
 **Do not trust the size of the lead over hold**
@@ -146,7 +146,7 @@ The best plan in other versions of the market, with title points over hold, stro
 | Consolidate | +36 / +32 / +27 | -13 / -15 / -14 | +24 / +16 / +12 |
 
 **Going for it now is partly a loan.** In seasons 6 to 8 the two plans that win now give back 35 to 73% of what they had gained. Their title chance in season 8 is about 1%.
-If you go all-in for one year only and trade in a balanced way afterwards, little is left after five seasons: +0.5 ± 2.3 from a strong, +2.1 ± 2.2 from a middling and -3.0 ± 1.9 from a weak start, compared with a team that waits for that one year and then trades in the same way.
+If you go all-in for one year only and trade in a balanced way afterwards, little is left after five seasons: +1.3 ± 2.4 from a strong, +3.4 ± 2.2 from a middling and -1.9 ± 1.9 from a weak start, compared with a team that waits for that one year and then trades in the same way.
 
 **When is patience worth it?** Over eight seasons the rebuild beats consolidating if a title next year is worth at least 0.85 of a title this year for a strong team, 0.78 for a middling and 0.67 for a weak one. In the four other versions below these numbers are 0.89 to 0.93, 0.76 to 0.93 and 0.76 to 0.82. How much a later title is worth to you is a question of taste, not of data.
 
@@ -218,7 +218,7 @@ The rebuild leads clearly in three versions and for a strong team only narrowly 
 
 **Rule to remember: in a playoff place after week 11, next year's first may go for an older producer. Outside, keep it.**
 Average per team and year (SYNTHETIC): the rule gains +0.82 ± 0.09 title points over three seasons. A table with 15 cells, fitted on other leagues, gains +0.84 ± 0.11. So the simple rule loses nothing. Over five seasons the rule is level (-0.08 ± 0.14) and buying in any position loses (-0.94 ± 0.19).
-**Selling at the deadline:** a team in last places with a weak line-up that sells an old starter for a first loses 0.1 points this season and is -0.5 ± 0.6 after three and +1.9 ± 1.0 after five seasons. It costs nothing now and brings little unless the pick is turned into points later.
+**Selling at the deadline:** a team in places 9 to 12 with a weak line-up that sells an old starter for a first loses 0.1 points this season and is -0.5 ± 0.6 after three and +1.9 ± 1.0 after five seasons. It costs nothing now and brings little unless the pick is turned into points later.
 
 ## 7. "The middle is the worst place to be"
 
@@ -283,19 +283,19 @@ A perfect simulation would add 1 to 2 title points over three to five years, and
 
 ## 11. Cost
 
-- Intel(R) Xeon(R) Processor @ 2.10GHz, one core: 24 ms for a player world, 1.6 to 6.3 ms for one league season with one plan, about 71 MB of memory.
+- Intel(R) Xeon(R) Processor @ 2.10GHz, one core: 15 ms for a player world, 1.3 to 2.6 ms for one league season with one plan, about 75 MB of memory.
 - To see a difference of 5 title points with 80% certainty, 160 to 1,010 matched leagues are needed. With unmatched leagues and counted titles it takes 1,695 to 4,018.
-- Seven plans for one team with 480 leagues: 81 seconds here, about 5 minutes on a phone that is four times slower. That does not belong on a phone. The rule needs no computing. If the tables of section 3 are wanted, ship them precomputed and in words. Nothing has to be simulated live.
+- Seven plans for one team with 480 leagues: 42 seconds here, about 3 minutes on a phone that is four times slower. That does not belong on a phone. The rule needs no computing. If the tables of section 3 are wanted, ship them precomputed and in words. Nothing has to be simulated live.
 - Title chances are averages of 24 replays of the season's luck. They agree with counted titles in all ten groups (`title_model.json`; top group 34.8% against 35.4%).
 
 ## 12. What failed, and limits
 
 - **The day-one misfit stayed.** I found no setting in which the preseason roster matters as little as in real leagues (17% of the differences in wins) and results still persist as they should. Noise in the real measurement of preseason strength could explain it. I have not tested that.
-- **Next year's first gains too much** (1.74 and 1.59 against 1.34 real). The real number itself rests on very few classes. I kept the real price as main case and show dearer picks beside it. Those are the fairer versions for rebuilding and collecting picks.
+- **Next year's first gains too much** (1.74 and 1.59 against 1.34 real). The real number itself rests on very few classes. The two real numbers also say something about the picks that change hands: bought at 0.54 and worth 1.34 times as much a year later makes 0.72 of an average known first. So real traded firsts turn out late. **Measured afterwards** (`r-real-leagues/markets/late_firsts.py`): sold in summer they became slot 7.2 [7.0, 7.4] and were worth 0.89 of an average first, and 0.72 / 0.89 = 0.81, which is the 0.8 of workstream C. My simulated ones land at slot 7 to 8, like the real ones. I kept the real price as main case and show dearer picks beside it. Those are the fairer versions for rebuilding and collecting picks.
 - **The first version overstated trading.** It let us pick from every player of every rival. Rivals now discuss 40% of their roster (ASSUMED), and a casual trader is reported too.
 - **A fitted title formula was too simple.** It was replaced by replays of the luck.
 - Not modelled: injured reserve, trades during the draft, FAAB, veto, kickers and defences, price reactions inside a league, line-up skill of the owner, trades of more than three for one, changed rules.
-- The other versions of the market have only 80 to 320 leagues. Differences under 5 points mean nothing there.
+- The other versions of the market have only 80 to 300 leagues. Differences under 5 points mean nothing there.
 - No plan was tested on real leagues. Nobody has followed real dynasty teams by plan over several seasons.
 - One format is reported (12 teams, Superflex, TE premium). The code also runs the deep Superflex and the ten-team 1QB preset.
 
@@ -318,8 +318,10 @@ A perfect simulation would add 1 to 2 title points over three to five years, and
 ```bash
 cd research/ffcc-2027/f-seasons
 bash run_all.sh quick   # tests, credibility test, player world: about 2 minutes
-bash run_all.sh         # everything, two processes, about 30 minutes
+bash run_all.sh         # everything, two processes, 20 to 30 minutes
 ```
 
-`model.mjs` (parameters, all ASSUMED values with ranges), `world.mjs` (players), `league.mjs` (league and trades), `policies.mjs` (the plans) run in a browser too. `strategies.mjs`, `exchange.mjs`, `long.mjs`, `sensitivity.mjs`, `rule_runs.mjs`, `rebuild_ends.mjs` are the experiments; `analyse.mjs`, `aggregate.mjs`, `exchange_table.mjs`, `audit.mjs`, `check_world.mjs`, `credibility.mjs`, `title_model.mjs`, `cost.mjs`, `charts.py` write `results/`.
+The whole script ran once from scratch with the lab's final parameter files. Apart from run times, every result came out identical to the first run, except where the script uses 300 instead of 310 to 320 leagues.
+
+`model.mjs` (parameters, all ASSUMED values with ranges), `world.mjs` (players), `league.mjs` (league and trades), `policies.mjs` (the plans) run in a browser too. `strategies.mjs`, `exchange.mjs`, `long.mjs`, `sensitivity.mjs`, `rule_runs.mjs`, `rebuild_ends.mjs` are the experiments; `analyse.mjs`, `aggregate.mjs`, `exchange_table.mjs`, `audit.mjs`, `check_world.mjs`, `credibility.mjs`, `title_model.mjs`, `cost.mjs`, `spread_real.py` (needs the real league archive), `charts.py` write `results/`.
 Tests: one owner per player and pick, legal rosters, exact line-ups, same seed same result, matched worlds, equal teams win one title in twelve, no trade below market price plus friction, infinite friction equals hold.

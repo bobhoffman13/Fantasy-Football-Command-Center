@@ -15,7 +15,7 @@ that show it. **Nothing here is part of the app and nothing here is approved.** 
 | 3 | Defects in order of importance, with tested repairs | [DEFECTS.md](DEFECTS.md), [the merged repairs](a-audit/combined/README.md) |
 | 4 | Dynasty valuation prototype | [b-valuation](b-valuation/REPORT.md) |
 | 5 | Draft pick and rookie valuation prototype | [c-picks](c-picks/REPORT.md) |
-| 6 | Trade discovery prototype | [d-trades](d-trades/REPORT.md) |
+| 6 | Trade discovery prototype | [d-trades](d-trades/REPORT.md); the bridge from the app's data to the engines: [adapter](adapter/REPORT.md) |
 | 7 | Predictive models and their test bench | [weekly](e-models/weekly/REPORT.md), [season and dynasty value](e-models/season/REPORT.md) |
 | 8 | Historical backtests | the two above, plus real leagues: [markets](r-real-leagues/markets/REPORT.md), [behaviour](r-real-leagues/behaviour/REPORT.md) |
 | 9 | Several seasons, seven strategies | [f-seasons](f-seasons/REPORT.md) |
@@ -32,7 +32,7 @@ that show it. **Nothing here is part of the app and nothing here is approved.** 
 | 20 | Instructions for the desktop session | [HANDOFF.md](HANDOFF.md) |
 
 Every capability with its class: [CAPABILITIES.md](CAPABILITIES.md). Every tested idea, including the failures: [LEDGER.md](LEDGER.md).
-Can your own results prove a method works? [n-accountability](n-accountability/REPORT.md).
+Can your own results prove a method works? [n-accountability](n-accountability/REPORT.md). Renewing the measured numbers once a year: [shared/params](shared/params/README.md).
 
 ## How to read the numbers
 | Label | Meaning |
@@ -50,9 +50,17 @@ bash research/ffcc-2027/review/verify.sh            # safety scan, every test, a
 node research/ffcc-2027/a-audit/combined/prove.mjs  # the merged repairs on a copy of the app
 bash research/ffcc-2027/a-audit/combined/browser.sh # the same in a real browser, before and after
 ```
-Tests need Node 22 and no packages. The studies need Python 3.12 with numpy, pandas, scipy, scikit-learn, lightgbm, statsmodels, pyarrow, matplotlib, lifelines
+Tests need Node 22 and no packages. The studies need Python 3.12 or newer with numpy, pandas, scipy, scikit-learn, lightgbm, statsmodels, pyarrow, matplotlib, lifelines
 and numba, plus public data that is not stored here: `FFCC_DATA=<dir> bash research/ffcc-2027/shared/py/fetch_data.sh`. Every report ends with the commands that rebuild its numbers.
 
 ## What is not in here
 No private rankings, no provider files, no league, team or manager names, no keys. Players in tests and designs are invented.
-Data licences and sources: [j-data](j-data/REPORT.md). Real leagues: DynastyProcess `data-mfl_public` (CC0) and the Best Ball Data Bowl set, used in totals only.
+
+## Sources and licences
+Every table here holds totals and averages that this lab calculated; no source file is copied.
+- Player statistics, snap counts, injuries, rosters, schedules and betting lines: [nflverse](https://github.com/nflverse/nflverse-data), CC BY 4.0. Changed: scored in half-PPR, joined, averaged.
+- Dated expert ranks and dynasty values: [DynastyProcess](https://github.com/dynastyprocess/data), whose lists rest on FantasyPros' consensus. Used in totals only.
+- Real leagues: [data-mfl_public](https://github.com/dynastyprocess/data-mfl_public) (CC0) and the Best Ball Data Bowl set. No name and no id of a league, team or manager.
+- College numbers: cfbfastR-data / CollegeFootballData (CC BY 4.0). Expected points: ffverse `ffopportunity`.
+
+Details, and what each licence asks for: [j-data](j-data/REPORT.md) and [review 5](review/5-data-privacy.md).

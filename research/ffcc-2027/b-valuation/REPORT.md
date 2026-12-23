@@ -158,7 +158,9 @@ engine.rosterAfter(3, { add, drop }); engine.baseline(); engine.leverage(3);
 ```
 Options added: `market` (price curve, package rule, range), `learning` (managers find out during the season who is better than projected), `reality` (share of a predicted change that really arrives). By default the last two are off. For a final decision use `learning: 12, reality: 0.8`; without learning `reality: 0.7`.
 **Added after the reviews.** Picks run through the same price curve as players. A future pick has a price (what it costs) and an expected value (what it is worth). In the long-term view the paper gap
-between the two sides shrinks to 47% after a year and 34% after two (`MARKET.lasting`, REAL, R1), for the winner and the loser of the trade; ageing is added in full.
+between the two sides shrinks to 47% after a year and 34% after two (`MARKET.lasting`, REAL, R1), for the winner and the loser of the trade; of the expected ageing 65% is added and of the growth of a pick 50% (REAL, workstream D: 98% [79, 114] of the promise arrived on 15,698 trades; with both in full it was 66% [50, 85]).
+**Corrected after the software review.** The engine reads Sleeper's own league type and refuses a league whose kind nobody states; ties count half; a used pick is worth nothing; before this year's rookie draft next year's first is priced as a pick two drafts away; the season simulation refuses to run after the first play-off week, because beaten teams would play again. Players with two positions no longer slow it down: only line-ups that fit into the slots are kept (a trade search with six such players took 103 seconds, now 1.4; still exact, largest error 7e-14 points in 250 rosters).
+**Still silent:** scoring rules it does not know, such as six points per passing touchdown or bonuses for backs. The projections handed in must already contain them; `adapter/check()` names them.
 
 The range comes from accepted real trades, where the larger side was worth a median 1.58 times the smaller one (REAL, measured in this lab on 32,000 accepted trades; R1's final figure is 1.49).
 

@@ -47,23 +47,23 @@
   }
  },
  "passive": {
-  "worlds": 310,
+  "worlds": 300,
   "seasons3": {
    "strong": {
     "best": "consolidate",
-    "overHold": 0.2638,
+    "overHold": 0.264,
     "or": []
    },
    "middle": {
     "best": "consolidate",
-    "overHold": 0.2507,
+    "overHold": 0.2538,
     "or": [
      "compete"
     ]
    },
    "weak": {
     "best": "consolidate",
-    "overHold": 0.2022,
+    "overHold": 0.2025,
     "or": [
      "compete"
     ]
@@ -72,17 +72,17 @@
   "seasons5": {
    "strong": {
     "best": "consolidate",
-    "overHold": 0.3487,
+    "overHold": 0.3479,
     "or": []
    },
    "middle": {
     "best": "rebuild",
-    "overHold": 0.416,
+    "overHold": 0.4192,
     "or": []
    },
    "weak": {
     "best": "rebuild",
-    "overHold": 0.4582,
+    "overHold": 0.455,
     "or": []
    }
   }
@@ -141,37 +141,37 @@
   }
  },
  "growth": {
-  "worlds": 320,
+  "worlds": 300,
   "seasons3": {
    "strong": {
     "best": "compete",
-    "overHold": 0.3124,
+    "overHold": 0.3167,
     "or": [
      "consolidate"
     ]
    },
    "middle": {
     "best": "compete",
-    "overHold": 0.3057,
+    "overHold": 0.3058,
     "or": []
    },
    "weak": {
     "best": "compete",
-    "overHold": 0.2542,
+    "overHold": 0.2479,
     "or": []
    }
   },
   "seasons5": {
    "strong": {
     "best": "consolidate",
-    "overHold": 0.441,
+    "overHold": 0.4246,
     "or": [
      "compete"
     ]
    },
    "middle": {
     "best": "rebuild",
-    "overHold": 0.4449,
+    "overHold": 0.4358,
     "or": [
      "compete",
      "consolidate"
@@ -179,7 +179,7 @@
    },
    "weak": {
     "best": "rebuild",
-    "overHold": 0.4991,
+    "overHold": 0.4906,
     "or": []
    }
   }

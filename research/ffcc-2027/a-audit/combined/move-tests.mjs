@@ -1,5 +1,5 @@
 // Copies the tests that prove the repairs into the app's own test folder, so that a lost repair makes `node --test` fail.
-//   node research/ffcc-2027/a-audit/combined/move-tests.mjs <folder of the app>      after repairs.patch (and offline.patch)
+//   node research/ffcc-2027/a-audit/combined/move-tests.mjs <folder of the app>      after repairs.patch, and once more after offline.patch
 // Writes <app>/test/audit and <app>/test/shared. Nothing else is touched. Every player and league in them is invented.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,10 +15,11 @@ rmSync(out, { recursive: true, force: true });
 for (const dir of ['core', 'decisions', 'platform', 'combined']) {
   mkdirSync(join(out, dir), { recursive: true });
   const files = readdirSync(join(audits, dir)).filter((f) => f.endsWith('.test.mjs') || ['harness.mjs', 'world.mjs'].includes(f));
-  for (const f of files) writeFileSync(join(out, dir, f), readFileSync(join(audits, dir, f), 'utf8').replace(/(['`])\.\.\/\.\.\/\.\.\/\.\.\//g, '$1../../../'));
+  for (const f of files) writeFileSync(join(out, dir, f), readFileSync(join(audits, dir, f), 'utf8').replace(/(['`])\.\.\/\.\.\/\.\.\/\.\.\//g, '$1../../../')
+    .replace(/defect\('A3-34', 'connected but/, offline ? '$&' : "defect('A3-34b', 'connected but")); // only offline.patch repairs the second half of A3-34
 }
 const platformIds = [...new Set(readdirSync(join(audits, 'platform')).filter((f) => f.endsWith('.test.mjs')).flatMap((f) => [...readFileSync(join(audits, 'platform', f), 'utf8').matchAll(/^defect\('(A3-\d+)'/gm)].map((m) => m[1])))];
-const known = [...open, ...platformIds.filter((id) => !unfixed.includes(id)), ...(offline ? [] : ['A3-36', 'A3-37'])];
+const known = [...open, ...platformIds.filter((id) => !unfixed.includes(id)), ...(offline ? [] : ['A3-34b', 'A3-36', 'A3-37'])];
 writeFileSync(join(out, 'defect.mjs'), readFileSync(join(audits, 'defect.mjs'), 'utf8')
   .replace(/^\/\/ One test per defect[\s\S]*?(?=import)/, `// Tests of the 2026 audit. Each one describes the right behaviour, except for the known defects below: those tests describe\n// what the app still does wrong. Repaired one? Delete its id from OPEN and the test turns around.\n`)
   .replace(/const flag = .*\nconst fixed = .*\n/, `const OPEN = ${JSON.stringify(known)};\nconst fixed = (id) => !OPEN.includes(id);\n`));

@@ -8,10 +8,10 @@ This directory holds totals only: no league, no team, no name.
 
 ## 1. The short version
 
-1. **Few habits of a rival repeat.** (REAL) How often somebody trades, how often he picks up players, how high his winning bids are, and how often he starts somebody who does not play.
-   Which positions he buys or sells in trades is noise. A "favourite partner" tells you nothing that his activity does not.
+1. **Few habits of a rival repeat.** (REAL) How often managers trade, how often they pick up players, how high their winning bids are, and how often they start somebody who does not play.
+   Which positions they buy or sell in trades is noise. A "favourite partner" tells you nothing that activity alone does not.
 2. **A raw trade count is worse than knowing nothing.** (REAL) If you predict a manager's trades from his plain count, you are 32% [25, 39] further off than if you call everybody average.
-   Pulled toward the average, the same count is 9% [8, 11] closer. A manager with two trades looks average on our card, and he should.
+   Pulled toward the average, the same count is 9% [8, 11] closer. A manager with two trades looks average on our card, and that is right.
 3. **Ask the most active trader first.** (REAL, finished module) The first name on our list made a trade within four weeks in 31% [30, 32] of the cases,
    an average manager in 19%, the last three in 13%. This says who trades. It does not say who accepts your offer.
 4. **For your bid, watch the league, not the rival.** (REAL) What your league has paid so far makes the price forecast better; the money left helped in one of two tests. Adding every rival's own habit makes it 3% worse.
@@ -108,7 +108,7 @@ Workstream D finds the trades. This order says where to start asking.
 | Money the rivals have left | 4.5% [2.8, 6.2] | 0.0% [-0.1, 0.2] |
 | Every rival's own bidding habit | -2.8% [-4.3, -1.4] | -0.1% [-0.1, 0.0] |
 
-If you knew beforehand *who* wins the player, his own record would help (6% [5, 7]). You do not know that.
+If you knew beforehand *who* wins the player, that manager's own record would help (6% [5, 7]). You do not know that.
 
 **A new manager.** (REAL) 22% and 15% of the teams had a new name after a year. For trades, last year's record then removed 6% [-2, 13] and -12% [-22, -1] of the error.
 Under the same name it was 21% and 12%. A new name is often the same person, so a real change costs more than this.
@@ -179,7 +179,7 @@ In 2019 the pile-up cost a little more, in 2020 it did not. Even the bad year is
 | Never own a player twice | 0.0 | 116.79 (-1.61 [-1.65, -1.57]) | 0.62 (-0.14 [-0.16, -0.13]) | 50.1% (-3.6 [-4.5, -2.5]) | 1.0% (-1.0 [-1.2, -0.7]) |
 | The opposite: prefer players you already own (10%) | 2.8 | 118.01 (-0.39 [-0.41, -0.36]) | 0.73 (-0.03 [-0.05, -0.02]) | 50.3% (-3.4 [-4.2, -2.5]) | 3.1% (+1.2 [+0.9, +1.5]) |
 
-- The invented owner drafts better than his rivals: 15% titles per league and year, an average team has 9%.
+- The invented owner drafts better than the rivals: 15% titles per league and year, an average team has 9%.
 - Up to 3%: free. It gains next to nothing.
 - Up to 10%: about one percentage point more often at least one title, for 1.5% fewer titles (not distinguishable from zero). A matter of taste.
 - Beyond that, you lose twice: fewer titles, and less often at least one. The weaker line-ups cost more than the spread brings.
@@ -208,7 +208,7 @@ To get from two to none you could afford to lose 1.9 percentage points per leagu
 
 - **Positions on the waiver wire passed our own rule, narrowly, and we still left them out.** The habit is as strong under a new manager's name as under the old one. So it describes the roster, not the person. The card shows roster needs instead. This was decided after seeing the numbers.
 - **Bids per rival** looked like the obvious use of the bid habit. It made the forecast worse.
-- **Recognising a new manager from his behaviour** does not work, after 4, 8 or 13 weeks.
+- **Recognising a new manager from behaviour** does not work, after 4, 8 or 13 weeks.
 - **The first fit pulled quiet managers too little.** It minimised squared error. It was redone with a count model, still on 2019 only.
 - **The first range check was wrong.** It compared the range with one noisy later stretch and made it look far too wide. The new check removes that luck. It shows the opposite: plain counting luck is too narrow. The ranges in the module are widened by the measured amount (variance times 1.26 for trades, 2.12 for pick-ups, 1.42 for line-ups).
 - **"Did not play" was first counted too often**, because players without a statistic were taken as absent. Snap counts fixed it.

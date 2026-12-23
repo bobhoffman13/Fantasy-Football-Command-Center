@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reruns everything with the parameter files as they are now. Two processes at a time, every part under about a minute, about 30 minutes in total.
+# Reruns everything with the parameter files as they are now. Two processes at a time, every part under about a minute, 20 to 30 minutes in total.
 # Raw parts go to /tmp/f-seasons, summaries to results/. "bash run_all.sh quick" only runs the tests and the credibility test (about 2 minutes).
 set -e; cd "$(dirname "$0")"; PY=${PY:-/home/user/ffcc-venv/bin/python}; two() { bash -c "$1" & local a=$!; bash -c "$2" & local b=$!; wait $a; wait $b; } # stops the script if one part fails
 node --test tests/seasons.test.mjs | grep -E "^# (pass|fail)"
@@ -19,4 +19,4 @@ two "node rule_runs.mjs 0 16 10" "node rule_runs.mjs 16 16 10"; two "node rule_r
 two "node long.mjs 0 70" "node long.mjs 70 70"; two "node long.mjs 140 70" "node long.mjs 210 70"; two "node long.mjs 280 70" "node long.mjs 350 70"; two "node long.mjs 420 35" "node long.mjs 455 35"; node long.mjs table long.json > /dev/null
 two "node long.mjs 0 70 '{\"rookieGrowth\":0.81}' Lowrookie" "node long.mjs 70 70 '{\"rookieGrowth\":0.81}' Lowrookie"; two "node long.mjs 0 80 '{\"discount\":0.8}' Patient" "node long.mjs 0 80 '{\"nextYearRatio\":0.8}' Dearpicks"; node long.mjs 0 80 '{"discount":0.8,"nextYearRatio":0.8,"rookieGrowth":0.81}' Fairmarket
 for t in Lowrookie Patient Dearpicks Fairmarket; do node long.mjs table long_$t.json $t > /dev/null; done
-node analyse.mjs > /dev/null; node audit.mjs 90 '{}' audit.json > /dev/null; node cost.mjs > /dev/null; $PY -W ignore charts.py
+node analyse.mjs > /dev/null; node audit.mjs 90 '{}' audit.json > /dev/null; node cost.mjs > /dev/null; $PY -W ignore spread_real.py > /dev/null; $PY -W ignore charts.py

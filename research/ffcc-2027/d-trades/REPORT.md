@@ -20,8 +20,8 @@ Updated on December 23 after the statistics review: section 4a says what changed
 6. **People who trade do not split the difference, and they rarely both get a better line-up.** (REAL) The price balance tells you almost nothing about which deal happened
    (51 to 52 out of 100, 50 is a coin flip). "Both line-ups must get better" is even a bad rule (44 out of 100). What tells you more: the points flow to the team with the better record (64 to 65 out of 100).
 7. **You cannot learn one manager's habits from his trades.** (REAL) Only 6% [4, 9] of how one-sided a trade is belongs to the person. You would need about
-   15 trades from him; the average manager makes fewer than 4 a year. So the engine gives reasons and levels, never "72% chance he accepts".
-8. **Against simple rules (SYNTHETIC):** in dynasty the proposals gained 4.9 points a week in truth [+4.1, +6.0] and 6% left you worse off. The simple rule "equal price, sorted by my line-up gain" arrives at 5.6, but the other side should refuse 75% of its deals.
+   15 trades of one person; the average manager makes fewer than 4 a year. So the engine gives reasons and levels, never "72% chance of a yes".
+8. **Against simple rules (SYNTHETIC):** in dynasty the proposals gained 4.7 points a week in truth [+3.7, +5.8] and 6% left you worse off. The simple rule "equal price, sorted by my line-up gain" arrives at 5.6, but the other side should refuse 75% of its deals.
    In redraft the engine is not convincing: +1.1 [-0.2, +2.3], 33% bad for you.
 9. **Give the engine the price list of your app, but only its order.** Real managers paid a stable price per rank (REAL). With `list` the desk uses that price, and packages add up without a star factor.
    Never tested: whether FantasyCalc's order is as good as the experts' order that was measured.
@@ -83,22 +83,22 @@ On that curve packages add up without a star factor: two players for one star co
 
 **3. Own opinions get two weights.** 24% for how high a whole position is seen, 15% for one player against others at his position. REAL points, invented leagues, best of 10,000: 7.8 promised, 7.1 arrived; with one weight 8.0 and 7.0.
 
-**Before and after** (SYNTHETIC, points a week; "same code today" separates my changes from the new pick prices and the weaker opinions of the test world):
+**Before and after** (SYNTHETIC, points a week; "same code today" separates my changes from the new pick prices and the weaker opinions of the test world). The last column was measured again after the reviews: the invented leagues stand before their rookie draft, and a first of next year is now worth 0.56 of a first of this year until that draft is over, as it is in real leagues:
 
 | | First version, as reported | Same code today | **Now** |
 |---|---|---|---|
 | Dynasty, win now: proposals | 144 | 142 | 142 |
-| ... promised, arrived | +5.1, +4.9 [+3.9, +6.0] | +4.9, +4.6 [+3.7, +5.6] | +5.6, +4.9 [+4.1, +6.0] |
+| ... promised, arrived | +5.1, +4.9 [+3.9, +6.0] | +4.9, +4.6 [+3.7, +5.6] | +5.3, +4.7 [+3.7, +5.8] |
 | ... bad for you | 3% | 4% | 6% |
-| Dynasty, later: proposals | 141 | 141 | 123 |
-| ... next-year value shown | +2,015 | +1,937 | +1,492 |
-| ... of that likely to last | not known | +1,391 | +1,492 |
-| ... points a week that arrived | -1.1 [-2.1, -0.1] | -1.2 [-2.2, -0.2] | -1.5 [-2.8, -0.1] |
+| Dynasty, later: proposals | 141 | 141 | 129 |
+| ... next-year value shown | +2,015 | +1,937 | +1,354 |
+| ... of that likely to last | not known | +1,391 | +1,354 |
+| ... points a week that arrived | -1.1 [-2.1, -0.1] | -1.2 [-2.2, -0.2] | -1.4 [-2.5, -0.2] |
 | Redraft: proposals, arrived, bad for you | 72, +1.0 [-0.4, +2.3], 36% | 67, +1.1 [-0.2, +2.4], 33% | 68, +1.1 [-0.2, +2.3], 33% |
-| Search: best gain found, best ten found | 87%, 68% | not run | 90%, 69% |
+| Search: best gain found, best ten found | 87%, 68% | not run | 92%, 73% |
 
-**Better:** the next-year numbers now hold. Counted that way the proposals for later gain a little more than the old ones (+1,492 against +1,391 points of value that is likely to last). Only 28% of the old proposals for later would still be made (the same check passes 100% of the new ones).
-**Worse:** there are fewer proposals for later (123 instead of 141), the gain they show is 23% smaller, and they cost 1.5 instead of 1.2 points a week.
+**Better:** the next-year numbers now hold. Counted that way the proposals for later gain about as much as the old ones (+1,354 against +1,391 points of value that is likely to last). Only 28% of the old proposals for later would still be made (the same check passes 100% of the new ones).
+**Worse:** there are fewer proposals for later (129 instead of 141), the gain they show is 30% smaller, and they cost 1.4 instead of 1.2 points a week.
 Win-now proposals promise 0.6 points more than arrives instead of 0.3, and 6% instead of 4% are bad for you. The intervals overlap, so none of the differences in points is proven. This is the honest version, so it stays.
 
 **What your three limits mean now**
@@ -109,17 +109,17 @@ Win-now proposals promise 0.6 points more than arrives instead of 0.3, and 6% in
 - **Share of your roster one trade may cost (`spend`, 6%, 2%, 0%): kept.** It now means what it says: value that is really gone a year later. It matters: 58% of the win-now proposals cost more than half of the limit.
 
 ## 5. Does it find the best trades?
-SYNTHETIC. All possible trades in the price window were checked in 20 small and full leagues (34 searches by goal; in 15 of them at least one trade passed all rules), then compared with the fast search.
+SYNTHETIC. All possible trades in the price window were checked in 20 small and full leagues (34 searches by goal; in 16 of them at least one trade passed all rules), then compared with the fast search.
 
 | Pieces per team in the search | Best trade: gain found | Of the ten best targets found | Worst league |
 |---|---|---|---|
-| 7 | 80% [66, 90] | 51% [33, 66] | nothing |
-| **11 (used)** | **90% [84, 96]** | **69% [55, 82]** | 61% |
-| 18 | 93% [86, 98] | 81% [71, 90] | 61% |
+| 7 | 82% [70, 92] | 54% [41, 67] | nothing |
+| **11 (used)** | **92% [86, 98]** | **73% [62, 83]** | 61% |
+| 18 | 93% [86, 98] | 80% [71, 88] | 61% |
 
-Read it like this: the best proposal is usually nearly as good as the best trade that exists. The list of ten misses about a third. In the worst league the best proposal reached 61% of the best trade.
-In 4 of 4 small Superflex leagues no win-now trade passed the rules at all, and in 3 of 4 no trade for later. The stricter next-year rule leaves fewer trades to find, so these numbers are not fully comparable with the first version (87% and 68%).
-The fast line-up estimate agrees with B's engine (correlation 0.97, average difference 0.34 points a week, 1,386 trades).
+Read it like this: the best proposal is usually nearly as good as the best trade that exists. The list of ten misses about a quarter. In the worst league the best proposal reached 61% of the best trade.
+In 3 of 4 small Superflex leagues no trade passed the rules at all, for either goal. The stricter next-year rule leaves fewer trades to find, so these numbers are not fully comparable with the first version (87% and 68%).
+The fast line-up estimate agrees with B's engine (correlation 0.97, average difference 0.36 points a week, 1,372 trades).
 
 Time in a real browser (Chromium; the lab machine was busy, so these are upper values). 4 times slower stands for a phone.
 
@@ -185,7 +185,7 @@ The number is how often the real trade scores higher than its fake. 50 means the
 | Need and timeline | 61 [60, 62] | 63 [62, 65] | 66 [66, 68] |
 | Everything together | 80 [79, 80] | 64 [63, 65] | 67 [66, 68] |
 
-- **Need and timeline add a little beyond value, not a lot.** They help choose the partner. They cannot tell you whether he will say yes.
+- **Need and timeline add a little beyond value, not a lot.** They help choose the partner. They cannot tell you whether that manager will say yes.
 - The best single sign: line-up points go to the team with the better record (64 [63, 66] and 65 [64, 66]). In 68% [66, 70] of real trades they did.
 - "Both line-ups gain" scores 44 [43, 46]: worse than a coin flip. Real managers rarely think like that.
 - Next-year value goes to the team with the worse record (59 [57, 60] and 60 [59, 62]). With the next-year values of the first version it was 56 and 57, so the corrected values also describe real trades better.
@@ -197,9 +197,9 @@ SYNTHETIC. Fixture leagues know the true strength of every player; the finder do
 
 | Format | Finder | n | Promised | Arrived in truth | Bad for you | Partner should refuse | Partner loses on both counts in truth |
 |---|---|---|---|---|---|---|---|
-| Dynasty, win now | **This engine** | 142 | +5.6 | +4.9 [+4.1, +6.0] | 6% | 0% | 8% |
-| Dynasty, win now | This engine, own opinions in full | 144 | +8.7 | +4.3 [+3.3, +5.3] | 6% | 0% | 13% |
-| Dynasty, win now | This engine, consensus only | 139 | +5.5 | +4.7 [+3.8, +5.8] | 6% | 0% | 4% |
+| Dynasty, win now | **This engine** | 142 | +5.3 | +4.7 [+3.7, +5.8] | 6% | 0% | 4% |
+| Dynasty, win now | This engine, own opinions in full | 144 | +8.6 | +4.1 [+3.2, +5.2] | 8% | 0% | 14% |
+| Dynasty, win now | This engine, consensus only | 140 | +5.2 | +4.6 [+3.8, +5.7] | 4% | 0% | 4% |
 | Dynasty, win now | Simple rule: equal price, sorted by your line-up gain | 144 | +5.8 | +5.6 [+4.5, +6.8] | 12% | 75% | 1% |
 | Dynasty, win now | Simple rule: equal price, sorted by the smaller of both gains | 144 | +1.4 | +1.1 [+0.4, +1.8] | 20% | 15% | 13% |
 | Dynasty, win now | The app's finder today | 144 | +0.2 | -0.3 [-0.9, +0.3] | 22% | 52% | 26% |
@@ -210,58 +210,58 @@ SYNTHETIC. Fixture leagues know the true strength of every player; the finder do
 | Redraft | Simple rule: equal price, sorted by the smaller of both gains | 72 | +0.8 | +0.9 [+0.1, +1.8] | 33% | 21% | 29% |
 | Redraft | The app's finder today | 72 | +0.3 | -0.7 [-1.5, +0.1] | 54% | 57% | 45% |
 
-Goal "later" in dynasty (123 proposals): +1,492 next-year value that is likely to last, for -1.5 points a week [-2.8, -0.1]. None of them made you worse off in both.
+Goal "later" in dynasty (129 proposals): +1,354 next-year value that is likely to last, for -1.4 points a week [-2.5, -0.2]. None of them made you worse off in both.
 
-- **Dynasty: most of the promise arrives.** +5.6 promised, +4.9 [+4.1, +6.0] arrived (89%), 6% of the proposals leave you worse off. Small promises are the weak ones:
-  those of 1 to 2 points a week brought 0.1 in truth (10 trades), and 30% of them cost you points. From 4 points on it is 8% (108 trades).
-- **The simple rule finds more for you, because it ignores the other side.** +5.6 points a week in truth, but 75% of its deals are ones they should refuse, and in truth they cost him 6.1 points a week.
+- **Dynasty: most of the promise arrives.** +5.3 promised, +4.7 [+3.7, +5.8] arrived (88%), 6% of the proposals leave you worse off. Small promises are the weak ones:
+  of those of 2 to 4 points a week 19% cost you points (31 trades), from 4 points on it is 8% (104 trades). Promises of 1 to 2 points were rare (7 trades); at real prices there were 18, and 33% of them cost you points.
+- **The simple rule finds more for you, because it ignores the other side.** +5.6 points a week in truth, but 75% of its deals are ones they should refuse, and in truth they cost the partner 6.1 points a week.
   Sorting by the smaller of both gains repairs that, and then +1.1 points are left for you.
 - **Redraft: not convincing.** Without future value a trade helps both sides only when both rosters fit badly. +1.1 points a week [-0.2, +2.3], 33% of the deals are bad for you, and a bigger promise did not make them safer.
   The simple rule arrives at +2.1, but 92% of its deals should be refused.
 - **The app's finder** finds trades worth about nothing: -0.3 [-0.9, +0.3] in dynasty, -0.7 [-1.5, +0.1] in redraft; 52% and 57% should be refused.
-- "Partner should refuse" is 0% for this engine by construction: it only shows deals that make sense from his own point of view. The last column is the truth he cannot see.
+- "Partner should refuse" is 0% for this engine by construction: it only shows deals that make sense from the partner's own point of view. The last column is the truth the partner cannot see.
 
 **The same test judged at prices real managers paid** (`prices: 'real'`, workstream R1; packages add up, no star tax, window 1.14 to 1.34 times). SYNTHETIC, 24 dynasty leagues.
 
 | Finder, dynasty, win now | Consensus values: arrived | bad for you | partner should refuse | Real prices: arrived | bad for you | partner should refuse |
 |---|---|---|---|---|---|---|
-| **This engine** | +4.9 [+4.1, +6.0] | 6% | 0% | +4.6 [+3.6, +5.6] | 5% | 0% |
+| **This engine** | +4.7 [+3.7, +5.8] | 6% | 0% | +4.1 [+3.2, +5.2] | 6% | 0% |
 | Simple rule: equal price, your line-up gain | +5.6 [+4.5, +6.8] | 12% | 75% | +6.3 [+5.4, +7.2] | 4% | 68% |
 | Simple rule: equal price, the smaller of both gains | +1.1 [+0.4, +1.8] | 20% | 15% | +0.9 [+0.4, +1.5] | 18% | 24% |
 | The app's finder today | -0.3 [-0.9, +0.3] | 22% | 52% | -0.6 [-1.1, -0.2] | 28% | 31% |
 
-The gain for you changed from +4.9 to +4.6 points a week; the intervals overlap, so this test does not say which price scale is better. The goal "later" gave -1.5 and -2.2 points a week.
+The gain for you changed from +4.7 to +4.1 points a week; the intervals overlap, so this test does not say which price scale is better. The goal "later" gave -1.4 and -1.7 points a week.
 This test cannot judge the prices themselves: its invented leagues are priced on the consensus scale. The evidence for the real prices is R1's: given one side of a real trade and 19 possible other sides, they pick the side that was really
 exchanged better than consensus values do (held out, +0.21 bits per pick [0.18, 0.23] in Superflex, REAL). So use them to judge what a partner will find fair.
 
 ## 9. The ten worst trades it still proposes
 SYNTHETIC. The ten proposals that turned out worst for you in truth, out of all proposals above.
 
-| | Format | You send | You get | Promised | In truth for you | In truth for him |
+| | Format | You send | You get | Promised | In truth for you | In truth for the partner |
 |---|---|---|---|---|---|---|
 | 1 | Redraft | Zeke Drumheller-Fox (TE, 28) + Dray Inglefort (RB, 23) | Luca Vostrikova (WR, 26) + Lior Rookwoode (RB, 25) | +1.1 | -8.3 | +6.1 |
 | 2 | Redraft | Knox Northrupe (RB, 21) | Soren Eastmarch (QB, 30) + Dash Tolliverson (WR, 28) + Dash Hargrave-Lowe (WR, 24) | +1.9 | -7.2 | +12.9 |
-| 3 | Superflex dynasty | your 2027 1st-round pick + your 2028 1st-round pick + Orin Zellwinger (QB, 28) | Cade Pemberwick (WR, 27) + Jax Hollinswood (QB, 28) | +5.5 | -6.9 | +6.8 |
-| 4 | Superflex dynasty | Emery Pemberwick (QB, 24) + Tavo Jessamine (QB, 28) | Boone Umberfield (RB, 24) + Marlo Tolliverson (QB, 21) + Team H's 2029 1st-round pick | +1.4 | -6.0 | +8.1 |
-| 5 | Superflex dynasty | your 2029 1st-round pick + Remy Galbreathe (RB, 22) | Remy Greymantle (TE, 27) + Team I's 2027 1st-round pick + Vance Tolliverson (QB, 34) | +2.0 | -5.7 | +7.7 |
-| 6 | Redraft | Deshan Cobblestone (WR, 25) + Teague Dunmarrow (RB, 21) | Deshan Brightmoor (RB, 27) + Cade Drumheller-Fox (RB, 22) + Malik Pellegrave (WR, 22) | +1.3 | -5.2 | +4.6 |
-| 7 | Superflex dynasty | your 2027 1st-round pick + Knox Birchwood-Osei (WR, 24) | Malik Galbreathe (WR, 28) + Zeke Holloway-Reyes (QB, 21) + Team E's 2027 2nd-round pick | +1.2 | -4.7 | +6.6 |
-| 8 | 1QB dynasty | Teague Cobblestone (RB, 22) + Rafe Mossgrove (TE, 22) + Corin Kettleburn (RB, 22) | Kesh Vandermeel (TE, 23) + Ty Oyelarin (WR, 26) | +5.7 | -4.6 | +10.2 |
-| 9 | Redraft | Quade Hollinswood (TE, 21) + Soren Kettleburn (WR, 21) | Rook Yarborne (WR, 21) + Knox Umberfield (WR, 23) + Silas Cobblestone (RB, 21) | +1.4 | -3.6 | +6.4 |
-| 10 | Redraft | Luca Birchwood-Osei (WR, 25) + Vance Ashgrove (RB, 22) + Tavo Ravensholt (TE, 29) | Jorell Brightmoor (RB, 23) + Tavo Eastmarch (TE, 29) | +0.7 | -3.2 | +5.8 |
+| 3 | Redraft | Deshan Cobblestone (WR, 25) + Teague Dunmarrow (RB, 21) | Deshan Brightmoor (RB, 27) + Cade Drumheller-Fox (RB, 22) + Malik Pellegrave (WR, 22) | +1.3 | -5.2 | +4.6 |
+| 4 | 1QB dynasty | Teague Cobblestone (RB, 22) + Rafe Mossgrove (TE, 22) + Corin Kettleburn (RB, 22) | Kesh Vandermeel (TE, 23) + Ty Oyelarin (WR, 26) | +5.7 | -4.6 | +10.2 |
+| 5 | Redraft | Quade Hollinswood (TE, 21) + Soren Kettleburn (WR, 21) | Rook Yarborne (WR, 21) + Knox Umberfield (WR, 23) + Silas Cobblestone (RB, 21) | +1.4 | -3.6 | +6.4 |
+| 6 | Redraft | Luca Birchwood-Osei (WR, 25) + Vance Ashgrove (RB, 22) + Tavo Ravensholt (TE, 29) | Jorell Brightmoor (RB, 23) + Tavo Eastmarch (TE, 29) | +0.7 | -3.2 | +5.8 |
+| 7 | 1QB dynasty | Kesh Oyelarin (RB, 21) + Tavo Oakenshaw (WR, 21) | Team J's 2027 1st-round pick + Boone Dunmarrow (TE, 25) + Emery Rookwoode (QB, 33) | +2.6 | -3.2 | +6.4 |
+| 8 | Redraft | Marlo Pinecroft (WR, 26) | Zeke Cobblestone (WR, 27) + Knox Juniperro (WR, 24) | +0.7 | -3.1 | +6.2 |
+| 9 | Redraft | Silas Holloway-Reyes (TE, 31) + Bram Hargrave-Lowe (WR, 27) | Quade Wrenfield (QB, 24) + Halden Greymantle (WR, 24) + Jorell Iverdale (WR, 27) | +2.3 | -2.4 | +8.1 |
+| 10 | Superflex dynasty | Remy Galbreathe (RB, 22) + Jules Drumheller-Fox (WR, 21) | Remy Greymantle (TE, 27) + Team I's 2027 1st-round pick + Orin Eastmarch (TE, 25) | +2.1 | -2.3 | +5.8 |
 
-**Why the engine believed them.** The experts were wrong about at least one key player, and the engine cannot know that. Three things repeat: 5 of 10 are redraft trades (redraft is 20% of all proposals), in 4 of 10 you give up the best player of the deal, and 8 of 10 promised less than 2.5 points a week. The remedy is not a cleverer score. Do not send redraft proposals without your own reason, and treat small promises as noise.
+**Why the engine believed them.** The experts were wrong about at least one key player, and the engine cannot know that. Three things repeat: 7 of 10 are redraft trades (redraft is 20% of all proposals), in 8 of 10 you give up the best player of the deal, and 8 of 10 promised less than 2.5 points a week. The remedy is not a cleverer score. Do not send redraft proposals without your own reason, and treat small promises as noise.
 
 ## 10. Negotiation, three teams, sequences
 - **Negotiation sheet.** The opening offer favours you by about as much as single experts disagree about such a package; when it goes further, the sheet says so.
   The fair target is about even at market price and still gives both sides a reason. The walk-away point is the last package that still keeps your goal, your spending limit and beats your next best deal. No fixed percentages.
-  SYNTHETIC: 95% of 88 proposals had room to negotiate. In the typical one they get 19% less than they give at market price in the opening offer, 5% less at the target, and 11% more at the walk-away point. Single experts differ by about 20% on such a package, so the opening is low but not absurd.
-- **Three teams.** Every team must gain, and the trade is only shown when it beats the best two-team deal. SYNTHETIC: three-team deals existed for almost every team, but they beat the best two-team deal for only 25% (win now) and 31% (later) of the dynasty teams, and on average they were worse (6.6 against 7.3 points a week). In redraft, where good two-team deals are rare, they won for 88%. Use them there, or when two teams cannot agree.
-- **Sequences.** "Do B only if A was accepted." After A, both rosters are changed and B is checked again from the start. If A fails, B disappears. SYNTHETIC: a useful second step existed for 69% of the dynasty teams; the two steps together promised 9.8 points a week against 7.3 for the best single trade (on paper).
+  SYNTHETIC: 91% of 88 proposals had room to negotiate. In the typical one they get 19% less than they give at market price in the opening offer, 3% less at the target, and 15% more at the walk-away point. Single experts differ by about 20% on such a package, so the opening is low but not absurd.
+- **Three teams.** Every team must gain, and the trade is only shown when it beats the best two-team deal. SYNTHETIC: three-team deals existed for almost every team, but they beat the best two-team deal for only 19% (win now) and 25% (later) of the dynasty teams, and on average they were worse (6.3 against 7.2 points a week). In redraft, where good two-team deals are rare, they won for 88%. Use them there, or when two teams cannot agree.
+- **Sequences.** "Do B only if A was accepted." After A, both rosters are changed and B is checked again from the start. If A fails, B disappears. SYNTHETIC: a useful second step existed for 88% of the dynasty teams that play for this season; the two steps together promised 10.6 points a week against 7.2 for the best single trade (on paper).
 
 ## 11. When would a probability of acceptance be honest?
-- (ASSUMED rates, exact arithmetic) If managers differ by 5 points around an average yes rate of 20%, you need 64 offers *per manager* before his own rate beats the average. If they differ by 10 points, 16.
-- (REAL) How much a manager overpays is only 6% [4, 9] his own habit (4,541 trades, 3,816 managers). About 15 trades per person are needed, at least 10. Managers make about 1.1 trades during the season and 2.6 before it.
+- (ASSUMED rates, exact arithmetic) If managers differ by 5 points around an average yes rate of 20%, you need 64 offers *per manager* before the manager's own rate beats the average. If they differ by 10 points, 16.
+- (REAL) How much a manager overpays is only 6% [4, 9] a personal habit (4,541 trades, 3,816 managers). About 15 trades per person are needed, at least 10. Managers make about 1.1 trades during the season and 2.6 before it.
 - (SYNTHETIC offers with the real signal strength) One model for the whole league beats "everybody says yes equally often" in 65% of cases after 25 offers, 90% after 50, 97% after 100.
 - **Refused offers are recorded nowhere we can legally read.** The first source would be your own log of offers and answers.
 
@@ -288,8 +288,8 @@ SYNTHETIC. The ten proposals that turned out worst for you in truth, out of all 
 ## 14. For other workstreams
 - **App, prices:** pass the app's own FantasyCalc values as `list`. Do not use the star factors 0.78 and 0.85 or `prices: 'real'` with them: both belong to the DynastyProcess scale and to expert ranks.
 - **App, picks:** build the board with `createPicks({ ..., prices: pricesFromTrades(pick_prices, { now, ownerStrength }) })` from `c-picks/picks.mjs` and pass `pickValue: board.pickValue`. Then a first costs what managers paid at that time of year and for that original owner (REAL, 2019 to 2021). Tested together with the desk.
-- C: `board.pickValue` returns no `price12` and `price24`. B's engine then takes today's worth as next year's value, and a first loses its growth. The desk fills the gap from the pick table; every other user of the board gets it wrong until C returns both.
-- B: `trade().longTerm` now takes 53% off the price gap, but adds ageing and the path of picks in full. REAL: 66% [50, 85] of that promise arrived, 59% [44, 78] in trades with picks. With ageing trusted to 65% and picks to 50%, as here, it is 98% [79, 114].
+- C: `board.pickValue` now returns `price12` and `price24` as well, so every user of the board sees how a first grows in a year. A pick that has been used is worth nothing in both engines.
+- B: `trade().longTerm` had the same fault (59% [44, 78] of its promise arrived in trades with picks). It now trusts ageing to 65% and picks to 50%, the same rule as here, and a test keeps the two equal.
 - B: `linear` underestimates large title gains (4.6 against 6.6 to 7.0 points in one case). The desk uses it only to sort, the shown trades are simulated.
 - Data traps we hit: the 1QB page `dynasty-offense` mixes ranking types (use type `do`); the 1QB consensus starts on 2020-10-16; the raw Superflex page had a single expert before March 2021.
 
@@ -297,14 +297,14 @@ SYNTHETIC. The ten proposals that turned out worst for you in truth, out of all 
 
 | Capability | Class | Why |
 |---|---|---|
-| Legal two-team proposals with cuts, reasons for both sides and rule checks (dynasty) | Ready for production integration review | 27 tests including all adversarial cases, 90% of the best gain found, SYNTHETIC truth +4.9 points a week, 6% bad for you |
+| Legal two-team proposals with cuts, reasons for both sides and rule checks (dynasty) | Ready for production integration review | 27 tests including all adversarial cases, 92% of the best gain found, SYNTHETIC truth +4.7 points a week, 6% bad for you |
 | Next-year value that counts only what lasts | Ready for production integration review | REAL: 98% [79, 114] of the promised gain arrived in 15,698 accepted trades; the first version reached 65% [48, 77] |
 | Any price list by rank (`list`), for the app's own values | Promising but requires further validation | Same proposals on every scale (tested); the price per rank is REAL but measured with expert ranks, dynasty only |
 | Pulling own opinions toward the consensus by a measured share, smaller inside a position | Ready for production integration review | REAL points, invented leagues: 7 seasons, promise and result agree (7.8 and 7.1); measured on workstream E's model, so measure it for your ranking |
 | Same finder in redraft leagues | Promising but requires further validation | SYNTHETIC truth +1.1 points a week [-0.2, +2.3], 33% of the deals are bad for you |
 | Choosing the partner by need, record and age | Promising but requires further validation | REAL 66 out of 100, but it shows who trades with whom, not who says yes |
 | Negotiation sheet with opening, target and walk-away | Promising but requires further validation | Built from both sides' values and expert disagreement; no real negotiation to test it on |
-| Judging fairness at prices real managers paid (`prices: 'real'`) | Promising but requires further validation | REAL evidence comes from R1; SYNTHETIC truth +4.6 points a week [+3.6, +5.6], 5% bad for you |
+| Judging fairness at prices real managers paid (`prices: 'real'`) | Promising but requires further validation | REAL evidence comes from R1; SYNTHETIC truth +4.1 points a week [+3.3, +5.2], 6% bad for you |
 | Three-team trades and conditional sequences | Promising but requires further validation | Correct and re-checked after each step; three-team deals beat the best two-team deal for 25% to 31% of the synthetic dynasty teams |
 | Probability that a manager accepts | Blocked by data availability | Needs about 15 trades per person, or about 50 logged offers in your league for a league-wide model; refused offers are not public |
 | What a weekly point is worth to you, how much of your roster's future one trade may cost, and the smallest gain worth a message | Requires an owner decision | Set to the quartiles of real trades (560, 320, 170), 6%, 2%, 0% of the roster and 10% of the bigger side in `PARAMS` |

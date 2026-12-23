@@ -60,8 +60,8 @@ export function engineFaults() {
   const flip = lab.schedule.map((w) => w.map((_, i) => i ^ 1)), odds = (schedule) => JSON.stringify(desk({ ...lab, schedule }).engine.baseline());
   out['the trade desk ignores the real schedule'] = odds(lab.schedule) === odds(flip);
   // Half the wins of a median league are the same record in games: the direction of a trade must not change.
-  const half = { ...lab, teams: lab.teams.map((t) => ({ ...t, record: { ...t.record, wins: t.record.wins / 2 } })) }, D = desk(lab), p = findTrades(D, { show: 1 })[0];
-  out['with median games the trade desk counts wins double'] = Math.abs(p.direction.flow - desk(half).judge(p.trade, p.goal).direction.flow) > 1e-9;
+  const half = { ...lab, teams: lab.teams.map((t) => ({ ...t, record: { ...t.record, wins: t.record.wins / 2 } })) }, D = desk(lab), H = desk(half);
+  out['with median games the trade desk counts wins double'] = findTrades(D, { show: 6 }).some((p) => Math.abs(p.direction.flow - H.judge(p.trade, p.goal).direction.flow) > 1e-9);
   return out;
 }
 

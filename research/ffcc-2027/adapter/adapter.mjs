@@ -13,7 +13,8 @@
 //   season       { name, rows, byPlayerId, diagnostic, uploadedAt }: the owner's list for THIS season. A dynasty
 //                league needs it next to the dynasty list; in a redraft league `ranking` already is that list
 //   tradedPicks  getLeagueTradedPicks(id)    drafts  getLeagueDrafts(id)    draft  getDraft(...), for the order
-//   matchups     { 9: await getMatchups(id, 9), ... }: this week and every week that is left
+//   matchups     { 1: await getMatchups(id, 1), ... } for EVERY week of the regular season: weeks that are over give the
+//                points scored so far, this week who has already played, the rest the schedule
 //   consensus    getConsensusValues(...) of this league      crowd  the same with isDynasty false
 //   pickRows     [{ name, value }]: FantasyCalc's rows for picks, js/api/fantasycalc.js drops them today
 //   kickoffs { KC: ms }, byes { KC: 10 }, now: optional; the app has neither kickoffs nor byes }
@@ -37,6 +38,11 @@ export const WIDER = { season: 1.1, crowd: 1.1, dynasty: 1.15, none: 1.2 };
 // A dynasty list ranks careers. For this season it puts young players this many points too high and old ones too
 // low (REAL, results/ranks.json, 906 RB, WR and TE of 2021 to 2026; quarterbacks show no clear pattern).
 const ageShift = (age) => (age == null ? 0 : age <= 24 ? 1.4 : age > 28 ? -1.1 : 0);
+
+// Games after which a player's own points count as much as the list (REAL, shared/params/weekly_dist.json). A list
+// from August is 10 to 15% further off in mid-season than a fresh one. Mixed with the points scored since, it is as
+// good as the fresh one, and so is a dynasty list (REAL, results/ranks.json).
+export const GAMES_LIKE_THE_LIST = { QB: 6, RB: 4, WR: 6, TE: 8 };
 
 // The average kicker and defence (REAL, i-weekly/results/streaming.json, 2020 to 2026). Everybody gets the same
 // one: ranks say little about them, and a trade search must not live on them.
@@ -160,6 +166,28 @@ function positionRanks({ list, positionsOf }) {
   return { ranks, count };
 }
 
+// What players have scored so far. Sleeper sends it with the games of every week, for everybody on a roster, in the
+// scoring of this league. 0 means "did not play" nearly always, so a real zero is not counted either.
+function scoredSoFar({ app, cal }) {
+  const seen = new Map();
+  for (let week = 1; week < cal.week; week++) for (const m of app.matchups?.[week] || []) {
+    for (const [id, x] of Object.entries(m?.players_points || {})) {
+      if (number(x) === 0) continue;
+      const s = seen.get(id) || { games: 0, points: 0 };
+      s.games++; s.points += number(x); seen.set(id, s);
+    }
+  }
+  return seen;
+}
+
+// The list speaks half-PPR without a premium, Sleeper's points speak this league's scoring.
+function mixed(ppg, pos, seen, curve, scoring) {
+  if (!seen) return ppg;
+  const extra = number(scoring.rec) - 0.5 + (pos === 'TE' ? number(scoring.bonus_rec_te) : 0), k = GAMES_LIKE_THE_LIST[pos];
+  const own = seen.points / seen.games / (1 + extra * curve.recPerPoint);
+  return (k * ppg + seen.games * own) / (k + seen.games);
+}
+
 // ---------------------------------------------------------------- prices: only the order of the list is used
 
 // FantasyCalc has its own scale. The pick table, the share of value kept with age, the spread between experts and
@@ -243,7 +271,7 @@ function slotsOf(draft, next) {
 
 // ---------------------------------------------------------------- players and teams
 
-function playerMaker({ app, base, league, cal, list, ranks, count, prices, fmt, startable, positionsOf }) {
+function playerMaker({ app, base, league, cal, list, ranks, count, prices, fmt, startable, scored, positionsOf }) {
   const left = Math.max(1, cal.last + 3 - cal.week); // weeks to the final
   // Somebody who can never start here gets a position nobody starts: the trade search skips kickers and
   // defences, and one more position would double its time.
@@ -265,7 +293,9 @@ function playerMaker({ app, base, league, cal, list, ranks, count, prices, fmt, 
     // Not on the list: behind everybody who is, and at least behind the end of the curve.
     const rank = r?.rank ?? Math.max((count[pos] || 0) + 1, curve.ppgByPreseasonRank.length + 1);
     const shift = x.from === 'dynasty' && pos !== 'QB' ? ageShift(x.age) : 0;
-    x.ppg = Math.max(0.8, pointsAtRank(base, pos, rank) - shift);
+    const listed = Math.max(0.8, pointsAtRank(base, pos, rank) - shift);
+    x.games = scored.get(id)?.games || 0;
+    x.ppg = Math.max(0, mixed(listed, pos, scored.get(id), curve, league.scoring_settings));
     x.recPerGame = curve.recPerPoint * x.ppg;
     x.sdWeek = curve.weeklySd.intercept + curve.weeklySd.slope * x.ppg;
     x.seasonSd = curve.seasonPpgSd * WIDER[x.from];
@@ -343,6 +373,7 @@ export function toLab(app, { base, pickPrices = null }) {
   c.positionsOf = positionReader(app.players, startable);
   c.list = pickList(app, dynasty);
   Object.assign(c, positionRanks(c));
+  c.scored = scoredSoFar(c);
   c.prices = pricesOf(c);
   c.teams = teamsOf(c);
   c.owned = new Set(c.teams.flatMap((t) => t.players));
@@ -403,7 +434,7 @@ const deskOptions = ({ me, cal, draft, prices, dynasty }) => ({
 
 // ---------------------------------------------------------------- facts: what is there and what is not. gate.mjs judges
 
-function factsOf({ app, league, cal, slots, startable, list, ranks, count, prices, draft, plan, me, teams, universe, pickSource, now }) {
+function factsOf({ app, league, cal, slots, startable, list, ranks, count, scored, prices, draft, plan, me, teams, universe, pickSource, now }) {
   const owner = new Map(), twice = [], unknown = [], healthy = (p) => p?.team && !p.weeksOut;
   for (const t of teams) for (const id of t.players) {
     if (owner.has(id)) twice.push(id); else owner.set(id, t.rosterId);
@@ -430,7 +461,7 @@ function factsOf({ app, league, cal, slots, startable, list, ranks, count, price
     },
     prices: prices ? { players: prices.rank.size, raised: prices.raised } : null, pickSource: pickSource?.source || null,
     draft: { next: draft.next, running: draft.running, used: draft.used }, schedule: { missing: plan.missing, drawn: plan.drawn },
-    startable, kickoffs: !!app.kickoffs, byes: !!app.byes, hurt: universe.players.filter((p) => owner.has(p.id) && p.weeksOut).length,
+    startable, scored: scored.size > 0, kickoffs: !!app.kickoffs, byes: !!app.byes, hurt: universe.players.filter((p) => owner.has(p.id) && p.weeksOut).length,
     noAge: universe.players.filter((p) => owner.has(p.id) && p.age == null && SKILL.includes(p.pos)).length,
   };
 }

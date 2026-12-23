@@ -138,7 +138,7 @@ def points():
 
 def during(pre):
     """A list for the rest of the season, or the August lists, through the preseason curve; and the August lists mixed with the points
-    scored since, weight games / (games + k), k from shared/params/weekly_dist.json (fitted on seasons up to 2025)."""
+    scored since, weight games / (games + k), k from shared/params/weekly_dist.json (four round numbers fitted on 2020 to 2026, so slightly in-sample)."""
     weeks, out = f.player_weeks(2020, 2026), {}
     k = json.loads((HERE.parent / 'shared/params/weekly_dist.json').read_text())['restOfSeason']; k = {p: float(k['k'][p] if 'k' in k else k[p]['k']) for p in f.SKILL}
     for W in (4, 8, 12):

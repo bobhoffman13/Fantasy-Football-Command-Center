@@ -105,7 +105,7 @@ function derived(f) {
     crowd: "the position ranks in FantasyCalc's order for this season", dynasty: 'the position ranks in your dynasty list, corrected for age',
   }[f.list.source];
   return [
-    from && `Points per game: ${from}, through what players at these ranks scored in 2020 to 2025.`,
+    from && `Points per game: ${from}, through what players at these ranks scored in 2020 to 2025${f.scored ? ', mixed with what they have scored this season' : ''}.`,
     from && 'Catches, weekly spread, season risk and games played: averages for position and rank.',
     f.startable.some((p) => p === 'K' || p === 'DEF') && 'Kickers and defences: all the same, the average of 2020 to 2026.',
     f.hurt && `Injuries (${count(f.hurt, 'player')}): "Out" counts as 2 weeks, injured reserve as 9, other marks as 1.`,
@@ -120,9 +120,9 @@ function derived(f) {
 function careful(f, answers, w) {
   return [
     (answers.points.ok || answers.trades.ok) && `Say "better" or "worse" only from ${CLEAR} points a game up. Below, the sign was right in 53 to 57 of 100 trades.`,
-    f.list.source === 'dynasty' && 'You have no list for this season. A dynasty list was right a little less often, even corrected for age.',
+    f.list.source === 'dynasty' && !f.scored && 'You have no list for this season. A dynasty list was right a little less often, even corrected for age.',
     f.list.source === 'crowd' && "FantasyCalc's order stands in for a season list of yours. How good it is has not been tested.",
-    f.cal.inSeason && f.list.days > 28 && `Your season list is ${Math.round(f.list.days / 7)} weeks old. In mid-season an August list is 10 to 15% further off than a fresh one.`,
+    f.cal.inSeason && !f.scored && f.list.days > 28 && `Your list is ${Math.round(f.list.days / 7)} weeks old and the games since are missing: 10 to 15% further off than a fresh list.`,
     f.list.lost.length > 0 && f.list.lost.length <= 8 && `Expensive but not on your ranking: ${names(f.list.lost, 8)}. They count as bench players.`,
     f.list.mine.length > 0 && `Your own players without a rank count as bench players: ${names(f.list.mine, 6)}.`,
     f.rules.odd.length && f.rules.spread < BIG_RULE && `Small scoring differences are ignored: ${names(f.rules.odd)}.`,

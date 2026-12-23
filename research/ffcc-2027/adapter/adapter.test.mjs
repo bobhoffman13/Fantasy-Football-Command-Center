@@ -24,7 +24,7 @@ const plain = (l) => JSON.stringify({ ...l, universe: l.universe.players, board:
 
 for (const [name, [preset, options]] of Object.entries(CASES)) {
   test(`round trip: ${name}`, () => {
-    const { app, truth } = sleeperApp(preset, options), before = JSON.stringify([app.league, app.rosters, app.tradedPicks]), l = lab(app), week = options.week || 1;
+    const { app, truth } = sleeperApp(preset, { ...options, past: false }), before = JSON.stringify([app.league, app.rosters, app.tradedPicks]), l = lab(app), week = options.week || 1;
     assert.equal(JSON.stringify([app.league, app.rosters, app.tradedPicks]), before, 'the app\'s objects are not changed');
     assert.deepEqual(validateLeague(l), [], 'the lab\'s own check of a league');
     assert.equal(l.season, 2027); assert.equal(l.week, week); assert.equal(l.league.type, truth.L.league.type);
@@ -89,13 +89,25 @@ test('a row the app could not match keeps its place in the ranks', () => {
   assert.equal(before.universe.byId.get(id).posRank, 11); assert.equal(lab(app).universe.byId.get(id).posRank, 12);
 });
 
+const sleeperOnly = () => ({ ...week9(() => {}, 'dynastySfTep', { past: false }), season: null, crowd: null });
 test('which list tells the points: season list, then FantasyCalc for this season, then the dynasty list with the age', () => {
   const app = week9(), source = (a) => lab(a).facts.list.source;
   assert.equal(source(app), 'season'); assert.equal(source({ ...app, season: null }), 'crowd');
-  const only = lab({ ...app, season: null, crowd: null }), gate = check(only); assert.equal(only.facts.list.source, 'dynasty'); assert.ok(gate.answers.trades.ok); assert.match(gate.careful.join(' '), /no list for this season/);
-  const wr = only.universe.players.filter((p) => p.pos === 'WR' && p.posRank && p.posRank <= 60), gap = (f) => { const l = wr.filter(f).map((p) => p.ppg - pointsAtRank(params.base, 'WR', p.posRank)); return l.reduce((a, b) => a + b, 0) / l.length; };
+  const only = lab(sleeperOnly()), gate = check(only); assert.equal(only.facts.list.source, 'dynasty'); assert.ok(gate.answers.trades.ok); assert.match(gate.careful.join(' '), /no list for this season/);
+  const wr = lab(sleeperOnly()).universe.players.filter((p) => p.pos === 'WR' && p.posRank && p.posRank <= 60), gap = (f) => { const l = wr.filter(f).map((p) => p.ppg - pointsAtRank(params.base, 'WR', p.posRank)); return l.reduce((a, b) => a + b, 0) / l.length; };
   assert.ok(near(gap((p) => p.age <= 24), -1.4)); assert.ok(near(gap((p) => p.age > 28), 1.1)); assert.ok(near(gap((p) => p.age > 24 && p.age <= 28), 0));
   assert.ok(only.universe.players.find((p) => p.pos === 'WR' && p.posRank).seasonSd > params.base.pos.WR.seasonPpgSd, 'derived points carry more risk');
+});
+
+test('points scored so far are mixed in, in this league\'s own scoring; a free agent keeps his place on the list', () => {
+  const { app, truth } = sleeperApp('dynastySfTep', { seed: 1, week: 9 }), l = lab(app), k = JSON.parse(readFileSync(new URL('../shared/params/weekly_dist.json', import.meta.url))).restOfSeason.k;
+  let seen = 0;
+  for (const p of l.universe.players.filter((x) => x.posRank)) {
+    const t = truth.byId.get(p.id), listed = pointsAtRank(params.base, p.pos, p.posRank);
+    if (p.games) { seen++; assert.ok(near(p.ppg, (k[p.pos] * listed + p.games * t.truth.ppg) / (k[p.pos] + p.games), 0.02), p.name); assert.ok(p.games === 7 || p.games === 8); } // 7: his bye is over
+    else assert.ok(near(p.ppg, listed), p.name);
+  }
+  assert.ok(seen > 200); assert.match(check(l).derived.join(' '), /mixed with what they have scored/);
 });
 
 // ---------------------------------------------------------------- picks, calendar, this week
@@ -168,7 +180,8 @@ test('refuses only what is touched, and says so', () => {
   const small = check(lab(week9((a) => { a.league.scoring_settings.fum = -1; }))); assert.ok(small.answers.trades.ok); assert.match(small.careful.join(' '), /fum = -1/);
   assert.equal(check(lab(week9((a) => { a.kickoffs = Object.fromEntries(Object.values(a.players).map((p) => [p.team, a.now + 5e8])); }))).answers.scratch.ok, true);
   assert.equal(ignoredRules({ ...week9().league.scoring_settings, rec: 1, bonus_rec_te: 1 }).spread, 0, 'points per catch and the premium are read by the engines');
-  const old = check(lab(week9((a) => { a.season.uploadedAt -= 60 * 864e5; }))); assert.match(old.careful.join(' '), /9 weeks old/);
+  const age = (a) => { a.season.uploadedAt -= 60 * 864e5; }, old = check(lab(week9(age, 'dynastySfTep', { past: false }))); assert.match(old.careful.join(' '), /9 weeks old/);
+  assert.doesNotMatch(check(lab(week9(age))).careful.join(' '), /weeks old/, 'with the points scored since, an old list is as good as a fresh one');
 });
 
 test('nothing crashes on what may be missing', () => {
@@ -196,5 +209,8 @@ test('the numbers in the code come from results/ranks.json', () => {
   for (const pos of ['QB', 'RB', 'WR', 'TE']) { // the risk we hand to the engines is at least the error on seasons the curves had not seen, within 4%
     const base = params.base.pos[pos].seasonPpgSd, o = P[pos]; assert.ok(WIDER.season * base >= 0.96 * o.ranks.rmse[0], pos); assert.ok(WIDER.dynasty * base >= 0.96 * o.ranks.rmse[0] * o['dynasty list']['with a correction for age, 2023 on'], pos);
   }
+  let mix = 0, fresh = 0, august = 0; // mixing: as good as a fresh list, clearly better than the August list alone
+  for (const o of Object.values(real.points['during the season'])) for (const x of Object.values(o)) { mix += x['August list and points since'][0]; fresh += x['fresh list, same players'][0]; august += x['August list, same players'][0]; }
+  assert.ok(mix <= fresh && mix < 0.93 * august, `${mix} ${fresh} ${august}`);
   close(ignoredRules({ pass_yd: 0.04, pass_td: 5, pass_int: -1, rush_yd: 0.1, rush_td: 6, rec_yd: 0.1, rec_td: 6, fum_lost: -2 }).spread, real.rules.pass_td.QB, 0.05);
 });

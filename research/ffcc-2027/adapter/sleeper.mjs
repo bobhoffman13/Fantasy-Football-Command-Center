@@ -10,6 +10,9 @@ import { makeLeague, PRO_TEAMS } from '../shared/js/fixtures.mjs';
 import { PRESETS, startingSlots, isSuperflex } from '../shared/js/league.mjs';
 import { optimalLineup } from '../shared/js/lineup.mjs';
 import { rng, hashSeed, normal } from '../shared/js/prng.mjs';
+import { readFileSync } from 'node:fs';
+
+const BASE = JSON.parse(readFileSync(new URL('../shared/params/base.json', import.meta.url)));
 
 // FFCC_APP points at another copy of the app's js folder, for example the repaired one.
 const JS = process.env.FFCC_APP ? new URL(`file://${process.env.FFCC_APP}/`) : new URL('../../../js/', import.meta.url);
@@ -26,8 +29,8 @@ const YEAR = 2027, DAY = 864e5, json = (x) => JSON.parse(JSON.stringify(x));
 /** Sleeper's ids: digits as text for players, the club for a team defence. */
 export const sleeperId = (id) => (id[0] === 'd' ? PRO_TEAMS[id.slice(1) - 1] : String((id[0] === 'k' ? 9000 : 4000) + Number(id.slice(1))));
 
-/** week: null = preseason. draft: is this year's rookie draft 'open' or 'done'? drawn: is there a schedule? */
-export function sleeperApp(preset, { seed = 1, week = null, teams = null, bench = null, draft = week ? 'done' : 'open', drawn = true, order = false, begun = [] } = {}) {
+/** week: null = preseason. past: send the weeks that are over, with what everybody really scored. draft: is this year's rookie draft 'open' or 'done'? drawn: is there a schedule? */
+export function sleeperApp(preset, { seed = 1, week = null, teams = null, bench = null, draft = week ? 'done' : 'open', drawn = true, order = false, begun = [], past = true } = {}) {
   const plan = structuredClone(typeof preset === 'string' ? PRESETS[preset] : preset);
   if (teams) plan.total_rosters = plan.settings.num_teams = teams;
   if (bench != null) plan.roster_positions = [...startingSlots(plan), ...Array(bench).fill('BN')];
@@ -130,10 +133,15 @@ export function sleeperApp(preset, { seed = 1, week = null, teams = null, bench 
       players_points: Object.fromEntries(t.players.map((id) => [id, w === week && begun.includes(players[id]?.team) ? 6.4 : 0])) }));
   }
 
+  // Weeks that are over: everybody scores his hidden true level, in the scoring of this league. No game in the bye week.
+  const catches = plan.scoring_settings, own = (id) => { const p = truth.byId.get(id), c = p && BASE.pos[p.pos]; return !p ? 0 : c ? p.truth.ppg * (1 + ((catches.rec ?? 0.5) - 0.5 + (p.pos === 'TE' ? catches.bonus_rec_te || 0 : 0)) * c.recPerPoint) : p.ppg; };
+  for (let w = 1; past && w < (week || 1); w++) matchups[w] = rosters.map((t) => ({ roster_id: t.roster_id, matchup_id: pairs(w).findIndex((p) => p.includes(t.roster_id)) + 1, points: 0,
+    players_points: Object.fromEntries(t.players.map((id) => [id, truth.byId.has(id) && L.universe.byeOf[truth.byId.get(id).team] === w ? 0 : own(id)])) }));
+
   // ---- FantasyCalc: its own scale; this looks like it, the numbers are invented
   const calc = (value) => new Map([...skill].sort((a, b) => value(b) - value(a)).slice(0, 340).map((p, i) => [sleeperId(p.id), { value: Math.round(10300 * ((i + 13) / 13) ** -0.8), overallRank: i + 1, positionRank: 0, trend: 0 }]));
   const pickRows = [0, 1, 2].flatMap((y) => [2900, 1300, 650, 350].map((v, q) => ({ name: `${next + y} ${['1st', '2nd', '3rd', '4th'][q]}`, value: Math.round(v * 0.85 ** y) })));
-  const { type, ...rest } = plan, own = dynasty ? careers : season;
+  const { type, ...rest } = plan, list_ = dynasty ? careers : season;
   const league = { ...rest, league_id: `10000000000000${seed}`, season: String(YEAR), season_type: 'regular', sport: 'nfl', status: draft === 'open' ? 'pre_draft' : 'in_season', draft_id: drafts[0].draft_id,
     previous_league_id: null, metadata: null, avatar: null, scoring_settings: { ...SCORING, ...plan.scoring_settings },
     settings: { ...plan.settings, type: { redraft: 0, keeper: 1, dynasty: 2 }[type], leg: week || 1, start_week: 1, best_ball: 0, trade_deadline: 12, draft_rounds: rounds, playoff_round_type: 0 } };
@@ -142,7 +150,7 @@ export function sleeperApp(preset, { seed = 1, week = null, teams = null, bench 
     ...json({ league, rosters, users, usersById: Object.fromEntries(users.map((u) => [u.user_id, u])), tradedPicks, drafts, matchups, pickRows: dynasty ? pickRows : [],
       draft: order ? { ...drafts[0], slot_to_roster_id: Object.fromEntries(ids.map((id, i) => [i + 1, id])) } : drafts[0],
       nflState: { season: String(YEAR), league_season: String(YEAR), previous_season: String(YEAR - 1), season_type: week ? 'regular' : 'pre', week: week || 1, display_week: week || 1, leg: week || 1 } }),
-    players, now, riskMode: 'balanced', ranking: own.ranking, rankingLookup: own.byPlayerId, diagnostic: own.diagnostic,
+    players, now, riskMode: 'balanced', ranking: list_.ranking, rankingLookup: list_.byPlayerId, diagnostic: list_.diagnostic,
     season: dynasty ? { ...season.ranking, byPlayerId: season.byPlayerId, diagnostic: season.diagnostic } : null,
     weekly: { set: { id: 'w' }, name: 'My week', source: 'default', uploadedAt, ...merged, byPlayerId: found.byPlayerId, diagnostic: found.diagnostic },
     consensus: calc((p) => p.market[fmt]), crowd: calc(above),

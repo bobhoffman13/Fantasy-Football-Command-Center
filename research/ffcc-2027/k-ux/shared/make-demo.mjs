@@ -1,6 +1,6 @@
 // Builds demo.js: one consistent SYNTHETIC world for all three designs. Every team, manager and player is invented. Every number is
 // calculated from the invented rosters by the lab's own engines, and every sentence that states a fact is written from those numbers.
-//   node k-ux/shared/make-demo.mjs        checked by demo.test.mjs
+//   node k-ux/shared/make-demo.mjs        checked by demo.test.mjs; --check compares only, --show prints a summary
 import { readFileSync, writeFileSync } from 'node:fs';
 import { startingSlots, leaguePpg, isSuperflex, tePremiumOf } from '../../shared/js/league.mjs';
 import { optimalLineup } from '../../shared/js/lineup.mjs';
@@ -22,7 +22,7 @@ for (const { key, phase, L, byStrength, me, standings, proj, active, r } of buil
   const view = (p) => { card(p); const w = wk.get(p.id), m = proj(p), sd = w.played ? 0 : p.sdWeek; return { id: p.id, proj: m, floor: r1(Math.max(0, m - 0.8 * sd)), ceil: r1(m ? m + 1.05 * sd : 0), sd: r1(sd), status: w.status, practice: w.practice, plays: w.plays, played: w.played, kick: w.status === 'Bye' ? '' : w.kick, order: w.order, opp: w.status === 'Bye' ? '' : w.opp }; };
   const before = (p) => (wk.get(p.id).played ? leaguePpg(p, L.league) * wk.get(p.id).mult : proj(p)); // Thursday's men were chosen before they played
   const bestOf = (t) => optimalLineup(active(t), slots, (p) => before(p) || null);
-  const opp = standings.filter((t) => t !== me)[Math.floor(r() * (n - 2))], theirs = bestOf(opp).starters.map((s) => s.player), pl = (p) => wk.get(p.id).plays;
+  const full = standings.filter((t) => t !== me && bestOf(t).starters.every((s) => s.player)), opp = full[Math.floor(r() * (full.length - 1))], theirs = bestOf(opp).starters.map((s) => s.player), pl = (p) => wk.get(p.id).plays;
   const league = {
     id: L.league.league_id, name: L.league.name, type: L.league.type, phase, format: `${n} teams, ${sf ? 'Superflex' : '1 QB'}, half PPR${tePremiumOf(L.league) ? ', TE +0.5' : ''}`,
     roster: me.players.map(P).sort((a, b) => marketValue(b, L.league) - marketValue(a, L.league)).map((p) => ({ ...view(p), value: dynasty ? marketValue(p, L.league) : null, taxi: me.taxi.includes(p.id) })),
@@ -43,7 +43,7 @@ for (const { key, phase, L, byStrength, me, standings, proj, active, r } of buil
   for (const b of league.roster.filter((p) => !p.taxi && !p.played && p.proj > 4 && !better.includes(p.id))) for (const id of better) { const s = id && B.man(league, id); if (!s || s.played || players[id].pos !== players[b.id].pos || b.proj >= s.proj) continue; const w = B.chance(league, better.map((x) => (x === id ? b.id : x))).win, d = r1(w - M.best.win); if (!risk || d > risk.win) risk = { start: b.id, sit: id, points: r1(b.proj - s.proj), win: d }; }
   M.risk = risk;
   // Chances for the season: 4,000 simulated ends of the season from today's records (b-valuation/engine.mjs).
-  const eng = engineFor({ ...L, season: 2027 }, { week: WEEK, sims: 4000, useRecords: true }), odds = eng.baseline()[me.rosterId], pct = (x) => (100 * x < 1 ? r1(100 * x) : Math.round(100 * x));
+  const eng = engineFor({ ...L, season: 2027 }, { week: WEEK, sims: 4000, useRecords: true }), odds = eng.baseline()[me.rosterId], pct = (x) => (100 * x < 1 ? r1(100 * x) : Math.min(99, Math.round(100 * x))); // a simulation never proves 100%
   const need = { QB: sf ? 2 : 1, RB: 3, WR: 4, TE: 1 }, group = (t, pos, m) => active(t).filter((p) => p.pos === pos).map((p) => leaguePpg(p, L.league)).sort((a, b) => b - a).slice(0, m).reduce((a, b) => a + b, 0);
   const ages = active(me).filter((p) => p.age), worth = (t) => active(t).reduce((s, p) => s + marketValue(p, L.league), 0);
   Object.assign(league, {
@@ -110,13 +110,14 @@ const actions = {
   offseason: [
     { id: 'pick', league: H.id, kind: 'Draft', title: `You are on the clock at ${order[8].label}`, impact: `Top of your list: ${top.name}, ${top.pos}`, due: '90 seconds', minutes: 1, confidence: 'Medium', why: [`He leads your list, tier ${top.tier}. Taking the top of the list beat every other rule we tried on real drafts.`, `Chance that he lasts until your next pick at ${order[20].label}: ${lasts(top, 21) < 0.05 ? 'under 5' : Math.round(100 * lasts(top, 21))}%.`], unknown: `Of players picked here, ${top.starter}% became starters and ${table[8].pBust ? Math.round(100 * table[8].pBust) : '?'}% never helped anybody.`, view: 'draft' },
     { ...deal, impact: `${signed(T.points.delta, (x) => x.toFixed(1))} points a week, ${signed(T.future.delta)} value next year`, due: 'Before the rookie draft' },
-    { id: 'window', league: leagues[2].id, kind: 'Strategy', title: `Decide the direction of ${leagues[2].name}`, impact: `Playoffs ${leagues[2].playoffPct}%, title ${leagues[2].titlePct < 1 ? 'under 1' : leagues[2].titlePct}%`, due: 'This week', minutes: 10, confidence: 'Medium', why: [`${leagues[2].starterAgeRank === 1 ? 'Oldest' : `${nth(leagues[2].starterAgeRank)} oldest`} starters in the league and ${nth(leagues[2].strengthRank)} of ${leagues[2].of} in strength.`, 'Older starters lose the most value between two seasons.'], unknown: 'Outlooks over three years are wide. Treat them as a direction, not as odds.', view: 'team' },
+    { id: 'window', league: leagues[2].id, kind: 'Strategy', title: `Decide the direction of ${leagues[2].name}`, impact: `Playoffs ${leagues[2].playoffPct}%, title ${leagues[2].titlePct < 1 ? 'under 1' : leagues[2].titlePct}%`, due: 'This week', minutes: 10, confidence: 'Medium', why: [`${leagues[2].starterAgeRank === 1 ? 'Oldest' : `${nth(leagues[2].starterAgeRank)} oldest`} starters in the league and ${nth(leagues[2].strengthRank)} of ${leagues[2].of} in strength.`, 'Older starters lose the most value between two seasons.'], unknown: 'Only one year ahead was ever checked on real leagues. Everything after that is a guess.', view: 'team' },
   ],
 };
-const outlook = sampleOutlook(leagues[2].id);
+const outlook = sampleOutlook(leagues[2]);
 const demo = { synthetic: true, notice: 'Sample data. Every player, team and number is invented.', week: WEEK, season: 2027, now: { gameday: 'Sunday, November 21, 8:12 AM', offseason: 'Tuesday, May 11, 8:04 PM' }, leagues, players, exposure, moments: { ruledOut }, actions, trade, draft, intel, outlook,
   records: { decided: 41, followed: 29, note: 'Of 29 followed calls, 17 beat the alternative. That is not yet enough to tell skill from luck.' } };
-writeFileSync(new URL('./demo.js', import.meta.url), `// Generated by make-demo.mjs. SYNTHETIC: every player, team, manager and number is invented.\nwindow.FFCC = ${JSON.stringify(demo)};\n`);
+const file = new URL('./demo.js', import.meta.url), text = `// Generated by make-demo.mjs. SYNTHETIC: every player, team, manager and number is invented.\nwindow.FFCC = ${JSON.stringify(demo)};\n`;
+if (process.argv.includes('--check')) { if (readFileSync(file, 'utf8') !== text) { console.error('demo.js is not what the generator makes today: run node k-ux/shared/make-demo.mjs'); process.exit(1); } } else writeFileSync(file, text);
 if (process.argv.includes('--show')) {
   console.log('players', Object.keys(players).length, 'bytes', JSON.stringify(demo).length);
   for (const L of leagues) console.log(L.name, L.record, `${L.place}/${L.of}`, `play-offs ${L.playoffPct}% title ${L.titlePct}%`, 'win', L.matchup.current.win, '->', L.matchup.best.win, 'total', L.matchup.current.total, '->', L.matchup.best.total, 'vs', L.matchup.oppProj, 'changes', L.matchup.changes.map((c) => `${N(c.start)}/${c.sit && N(c.sit)} +${c.points} +${c.win}`).join('; '), 'depth', Object.entries(L.depth).map(([p, d]) => p + d.rank).join(' '));

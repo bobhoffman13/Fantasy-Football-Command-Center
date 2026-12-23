@@ -101,8 +101,8 @@ test('bands contain the average, widen with an unknown slot, and one year later 
   assert.ok(known.band.draftDay.p10 < known.worth && known.worth < known.band.draftDay.p90); assert.ok(w(open.band.draftDay) > w(known.band.draftDay)); assert.ok(w(known.band.afterOneYear) > w(known.band.draftDay)); assert.ok(open.sd > 0);
 });
 test('fits the valuation engine: same shape and same number at a known slot', () => {
-  const league = lg(12), teams = squad(12), mine = createPicks({ params, league, teams, nextDraft: 2027 }).pickValue, theirs = picksFromParams(params, { league, teams, season: 2027 }), p = { season: 2027, round: 2, slot: 7, origRosterId: 3 };
-  for (const k of ['price', 'expected', 'sd', 'years']) near(mine(p)[k], theirs(p)[k], 1e-6);
+  const league = lg(12), teams = squad(12), mine = createPicks({ params, league, teams, nextDraft: 2027 }).pickValue, theirs = picksFromParams(params, { league, teams, season: 2027, nextDraft: 2027 }), p = { season: 2027, round: 2, slot: 7, origRosterId: 3 };
+  for (const k of ['price', 'expected', 'sd', 'years', 'price12', 'price24']) near(mine(p)[k], theirs(p)[k], 1e-6);
 });
 test('browser-safe: no Node modules in the engine', () => { assert.doesNotMatch(readFileSync(new URL('./picks.mjs', import.meta.url), 'utf8'), /node:|require\(|process\./); near(normalCdf(1.96), 0.975, 1e-4); });
 test('equivalent players work without any option (an option called valueOf would silently pick up the inherited one)', () => {

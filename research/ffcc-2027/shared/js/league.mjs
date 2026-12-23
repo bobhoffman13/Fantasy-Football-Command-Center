@@ -1,11 +1,24 @@
-// League rules in Sleeper's own shape, so research engines can be pointed at real league
-// objects later without an adapter. All presets are synthetic.
+// League rules, close to Sleeper's own shape. A real league goes through adapter/, which also says what is missing. All presets are synthetic.
 
 export const SLOT_ELIGIBILITY = {
   QB: ['QB'], RB: ['RB'], WR: ['WR'], TE: ['TE'], K: ['K'], DEF: ['DEF'],
   FLEX: ['RB', 'WR', 'TE'], SUPER_FLEX: ['QB', 'RB', 'WR', 'TE'], REC_FLEX: ['WR', 'TE'], WRRB_FLEX: ['RB', 'WR'],
 };
 export const NON_STARTING = new Set(['BN', 'IR', 'TAXI']);
+
+// 'dynasty' or 'redraft': league.type if the caller set one, else Sleeper's settings.type (0 redraft, 1 keeper, 2 dynasty). Anything else is
+// refused, because a dynasty league that silently runs as redraft loses every pick and every goal beyond this season.
+export function leagueKind(league) {
+  const type = league.type ?? { 0: 'redraft', 2: 'dynasty' }[league.settings?.type];
+  if (type !== 'dynasty' && type !== 'redraft') throw new Error(`League type "${league.type ?? league.settings?.type}" is not supported: only redraft and dynasty.`);
+  return type;
+}
+export const gamesPerWeek = (league) => (league.settings?.league_average_match ? 2 : 1); // Sleeper's extra game against the league median
+export const winsOf = (team) => Number(team.record?.wins ?? 0) + Number(team.record?.ties ?? 0) / 2;
+// Year of the next rookie draft: this season's while somebody still holds an unused pick of it, else next season's.
+export const nextDraftOf = ({ teams, season }) => Number(season) + (teams.some((t) => (t.picks ?? []).some((p) => !p.used && Number(p.season) === Number(season))) ? 0 : 1);
+// The positions that matter for this league, always in the same order: RB/WR and WR/RB are one kind, and a position nobody starts is no kind.
+export const kindsOf = (player, slots) => { const all = player.positions?.length ? player.positions : [player.pos], ok = all.filter((p) => slots.some((s) => (SLOT_ELIGIBILITY[s] || [s]).includes(p))); return [...new Set(ok.length ? ok : [player.pos])].sort(); };
 
 export const startingSlots = (league) => league.roster_positions.filter((s) => !NON_STARTING.has(s));
 export const activeRosterLimit = (league) => league.roster_positions.length; // Sleeper keeps IR/taxi in settings

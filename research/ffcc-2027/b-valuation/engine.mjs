@@ -4,7 +4,7 @@
 //   utility     what it changes for ONE team this season: lineup points, wins, playoff and title odds, forced cuts
 //   longTerm    what is left after this season: expected price in 12 and 24 months, points above replacement in years 2+
 // Plain ES module, no dependencies, no file access (pass the JSON parameters in; Node helper: params.mjs).
-import { startingSlots, activeRosterLimit, isSuperflex, leaguePpg, SLOT_ELIGIBILITY } from '../shared/js/league.mjs';
+import { startingSlots, activeRosterLimit, isSuperflex, leaguePpg, leagueKind, winsOf, kindsOf, nextDraftOf, SLOT_ELIGIBILITY } from '../shared/js/league.mjs';
 import { rng, hashSeed, normal, shuffle } from '../shared/js/prng.mjs';
 
 const sum = (a) => a.reduce((x, y) => x + y, 0);
@@ -32,17 +32,16 @@ export function lineupModel(slots, kinds = [['QB'], ['RB'], ['WR'], ['TE'], ['K'
     const hit = parts.filter((g) => g.some((x) => x & m)); for (const h of hit) parts.splice(parts.indexOf(h), 1);
     parts.push([m, ...hit.flat()]);
   }
-  const groups = parts.map((masks) => {
-    const cap = masks.map(bits), step = []; const size = cap.reduce((a, c, i) => { step[i] = a; return a * (c + 1); }, 1), count = (s, i) => Math.floor(s / step[i]) % (cap[i] + 1), legal = new Uint8Array(size);
-    for (let s = 0; s < size; s++) {
-      legal[s] = 1;
-      for (let sub = 1; sub < 1 << masks.length && legal[s]; sub++) { // Hall: every subset of kinds needs enough slots
-        let need = 0, have = 0; masks.forEach((m, i) => { if (sub >> i & 1) { need += count(s, i); have |= m; } });
-        if (need > bits(have)) legal[s] = 0;
-      }
-    }
-    const next = new Int32Array(size * masks.length).fill(-1);
-    for (let s = 0; s < size; s++) for (let i = 0; i < masks.length; i++) if (legal[s] && count(s, i) < cap[i] && legal[s + step[i]]) next[s * masks.length + i] = s + step[i];
+  const plain = new Set(kinds.filter((k) => k.length === 1).map(maskOf));
+  const groups = parts.map((found) => {
+    // A state says how many starters of each kind there are. Only states that fit into the slots are kept (Hall: every subset of kinds needs enough slots), and
+    // all of them can be reached one starter at a time. Players with two positions come last, so a team without any stays in the first few states.
+    const masks = [...found].sort((x, y) => plain.has(y) - plain.has(x)), K = masks.length, cap = masks.map(bits), step = []; cap.reduce((a, c, i) => { step[i] = a; return a * (c + 1); }, 1);
+    const room = Array.from({ length: 1 << K }, (_, g) => bits(masks.reduce((u, m, i) => (g >> i & 1 ? u | m : u), 0))), fits = (c) => room.every((r, g) => { let n = 0; for (let i = 0; i < K; i++) if (g >> i & 1) n += c[i]; return n <= r; });
+    const seen = new Map([[0, masks.map(() => 0)]]); // a Map also visits what is added on the way
+    for (const [s, c] of seen) for (let i = 0; i < K; i++) if (c[i] < cap[i] && !seen.has(s + step[i])) { const q = [...c]; q[i]++; if (fits(q)) seen.set(s + step[i], q); }
+    const order = [...seen.keys()].sort((x, y) => x - y), at = new Map(order.map((s, j) => [s, j])), size = order.length, next = new Int32Array(size * K).fill(-1);
+    order.forEach((s, j) => { const c = seen.get(s); for (let i = 0; i < K; i++) if (c[i] < cap[i]) next[j * K + i] = at.get(s + step[i]) ?? -1; });
     return { masks, next, size, p: new Float64Array(size), a: new Float64Array(size), b: new Float64Array(size) };
   });
   const place = (positions) => { const m = maskOf(positions); for (let g = 0; g < groups.length; g++) { const k = groups[g].masks.indexOf(m); if (k >= 0) return { g, k }; } return { g: -1, k: -1 }; };
@@ -85,7 +84,10 @@ export function roundRobin(n, weeks, r) { // random opponents, everyone plays on
 
 // Team-level season simulator with common random numbers: the same luck is replayed before and after a move. The regular season is
 // simulated; the playoff bracket is computed exactly for every simulated season, which removes most of the noise from title odds.
-export function seasonSimulator({ league, nTeams, week = 1, sims = 1500, seed = 1, records = null, schedule = null }) {
+// records: wins so far, scored: points so far (the tie-break). In the first play-off week the seeds follow from both; later the engine would let
+// beaten teams play again, so it refuses.
+export function seasonSimulator({ league, nTeams, week = 1, sims = 1500, seed = 1, records = null, scored = null, schedule = null }) {
+  if (week > (Number(league.settings.playoff_week_start) || 15)) throw new Error(`Week ${week}: the play-offs are under way. This engine only knows the season up to their first week.`);
   const start = Number(league.settings.playoff_week_start) || 15, P = Math.min(nTeams, Number(league.settings.playoff_teams) || 6), rounds = Math.ceil(Math.log2(P)), type = Number(league.settings.playoff_round_type) || 0;
   const reg = Math.max(0, start - week), long = (k) => (type === 2 || (type === 1 && k === rounds - 1) ? 2 : 1), W = reg + Array.from({ length: rounds }, (_, k) => long(k)).reduce((x, y) => x + y, 0); // Sleeper: 1 = two-week final, 2 = two weeks per round
   const median = !!league.settings.league_average_match, r = rng(hashSeed('season', seed)), zw = new Float32Array(sims * nTeams * reg), zs = new Float32Array(sims * nTeams);
@@ -97,7 +99,7 @@ export function seasonSimulator({ league, nTeams, week = 1, sims = 1500, seed = 
     const out = stats.map(() => ({ wins: 0, playoffs: 0, title: 0 })), M = new Float64Array(rounds * nTeams), S = new Float64Array(rounds * nTeams), V = new Float64Array(rounds * nTeams);
     for (let t = 0; t < nTeams; t++) for (let k = 0, w = reg; k < rounds; k++) for (let j = long(k); j > 0; j--, w++) { M[k * nTeams + t] += stats[t].mean[w]; S[k * nTeams + t] += stats[t].sdSeason[w]; V[k * nTeams + t] += stats[t].sdWeek[w] ** 2; }
     for (let s = 0; s < sims; s++) {
-      const plan = plans[s % plans.length], luck = s * nTeams; for (let t = 0; t < nTeams; t++) { wins[t] = records ? records[t] : 0; pts[t] = 0; }
+      const plan = plans[s % plans.length], luck = s * nTeams; for (let t = 0; t < nTeams; t++) { wins[t] = records ? records[t] : 0; pts[t] = scored ? scored[t] : 0; }
       for (let w = 0; w < reg; w++) {
         for (let t = 0; t < nTeams; t++) { const q = stats[t]; pts[t] += wk[t] = q.mean[w] + q.sdSeason[w] * zs[luck + t] + q.sdWeek[w] * zw[(luck + t) * reg + w]; }
         const opp = plan[w]; for (let t = 0; t < nTeams; t++) if (wk[t] > wk[opp[t]]) wins[t]++;
@@ -126,11 +128,12 @@ const seedOrder = (n) => { let a = [0]; while (a.length < n) { const m = a.lengt
 // An unknown future slot is a distribution. params.slotOutlook.correlation says how well today's strength predicts the final order, by seasons
 // ahead; at 0 every slot is equally likely. Later price: waiting pays the discount back, after the draft the class's own path counts.
 // price is what a future pick COSTS (discount.charged, by round, from real trades), expected what it is WORTH (discount.perYear). They differ.
-export function picksFromParams(params, { league, teams, season, nextDraft = season + 1, discount = params.discount?.perYear ?? 0.85, correlation = params.slotOutlook?.correlation ?? [0.75, 0.35, 0.15, 0] }) {
+export function picksFromParams(params, { league, teams, season, nextDraft = nextDraftOf({ teams, season }), discount = params.discount?.perYear ?? 0.85, correlation = params.slotOutlook?.correlation ?? [0.75, 0.35, 0.15, 0] }) {
   const table = params[isSuperflex(league) ? 'superflex' : 'oneQb'], charged = params.discount?.charged?.[isSuperflex(league) ? 'superflex' : 'oneQb'], n = teams.length, rank = [...teams].sort((a, b) => (a.strength ?? 0) - (b.strength ?? 0)).map((t) => t.rosterId);
   const z = Array.from({ length: n }, (_, i) => { let lo = -5, hi = 5; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (cdf(m) < (i + 0.5) / n) lo = m; else hi = m; } return lo; });
   return (pick) => {
-    const years = Math.max(0, pick.season - nextDraft), mid = rank.indexOf(pick.origRosterId), rho = mid < 0 ? 0 : correlation[Math.min(years, correlation.length - 1)];
+    if (pick.used || Number(pick.season) < Number(nextDraft)) return { price: 0, expected: 0, sd: 0, years: 0, price12: 0, price24: 0 }; // used: value the player who was drafted
+    const years = pick.season - nextDraft, mid = rank.indexOf(pick.origRosterId), rho = mid < 0 ? 0 : correlation[Math.min(years, correlation.length - 1)];
     const w = z.map((x, i) => (pick.slot ? +(pick.slot === i + 1) : Math.exp(0.5 * x * x - 0.5 * (x - rho * (mid < 0 ? 0 : z[mid])) ** 2 / (1 - rho * rho)))), W = sum(w);
     const at = (i) => table[Math.min(table.length - 1, (pick.round - 1) * n + i)], E = (f) => w.reduce((s, x, i) => s + x * f(at(i)), 0) / W, d = discount ** years, ev = E((x) => x.expectedValue), price = E((x) => x.consensusAtDraft);
     const cost = (y) => (y > 0 ? (charged?.[pick.round] ?? discount) * discount ** (y - 1) : 1), later = (h) => (years >= h ? price * cost(years - h) : E((x) => x[`value${h - years}y`] ?? x.expectedValue));
@@ -142,8 +145,10 @@ export function picksFromParams(params, { league, teams, season, nextDraft = sea
 // curve: consensus price -> market points. rule: how several assets on one side are added up. medianGap: in half of all accepted trades the
 // larger side was worth at least this many times the smaller one, so a price is a range. Replace the whole object when better evidence exists.
 // lasting: share of a paper gain that is left after 12 and 24 months (r-real-leagues/markets/results/shrinkage.json, REAL: 0.47 [0.29, 0.61] and 0.34 [0.11, 0.52]).
-// It shrinks the gap between the two sides of a trade in longTerm, in both directions; ageing and the path of picks are added in full.
-export const MARKET = { label: 'consensus-based, plain sum (ASSUMED rule)', source: 'expert consensus on the DynastyProcess scale; gap from 32,000 accepted trades (r-real-leagues)', curve: (v) => v, rule: { kind: 'sum' }, medianGap: 1.58, lasting: [0.47, 0.34] };
+// trust: share of what the age curve and the pick table say about next year that comes true (d-trades/results/lasting_check.json, REAL, 15,698 accepted
+// trades, 12 months; for 24 months ASSUMED the same). Both shrink the gap between the two sides of a trade in longTerm. With ageing and picks in
+// full only 65 [48, 77] of 100 points promised arrived, like this 98 [79, 114].
+export const MARKET = { label: 'consensus-based, plain sum (ASSUMED rule)', source: 'expert consensus on the DynastyProcess scale; gap from 32,000 accepted trades (r-real-leagues)', curve: (v) => v, rule: { kind: 'sum' }, medianGap: 1.58, lasting: [0.47, 0.34], trust: { age: 0.65, picks: 0.5 } };
 export function sideValue(prices, others, rule = MARKET.rule) { // prices of one side, prices of the other side
   const s = sum(prices), extra = Math.max(0, prices.length - others.length), t = rule.value ?? 0, top = Math.max(0, ...prices);
   switch (rule.kind) {
@@ -159,11 +164,11 @@ export function sideValue(prices, others, rule = MARKET.rule) { // prices of one
 // learning: number of possible player levels averaged over (0 = off, 12 = recommended for a final decision). reality: share of a predicted lineup
 // change that really arrives; on real players 0.71 [0.55, 0.87], with learning 0.80 [0.62, 0.99] (results/engine_real.json). 1 = take projections at face value.
 export function createEngine({ league, universe, teams, freeAgents = [], aging, pickValue = null, week = 1, seed = 1, sims = 1500, discount = 0.85, horizon = 5, schedule = null, useRecords = week > 1, market = MARKET, learning = 0, learnShare = 0.5, reality = 1 }) {
-  const byId = universe.byId ?? new Map(universe.players.map((p) => [p.id, p])), slots = startingSlots(league), limit = activeRosterLimit(league), dynasty = league.type === 'dynasty', fmt = isSuperflex(league) ? 'superflex' : 'oneQb';
-  const kindSets = [...new Set(universe.players.map((p) => (p.positions ?? [p.pos]).join()))].map((s) => s.split(',')), model = lineupModel(slots, kindSets), index = new Map(teams.map((t, i) => [t.rosterId, i]));
-  const sim = seasonSimulator({ league, nTeams: teams.length, week, sims, seed, schedule, records: useRecords ? teams.map((t) => t.record?.wins ?? 0) : null });
+  const byId = universe.byId ?? new Map(universe.players.map((p) => [p.id, p])), slots = startingSlots(league), limit = activeRosterLimit(league), dynasty = leagueKind(league) === 'dynasty', fmt = isSuperflex(league) ? 'superflex' : 'oneQb';
+  const kindSets = [...new Set(universe.players.map((p) => kindsOf(p, slots).join()))].map((s) => s.split(',')), model = lineupModel(slots, kindSets), index = new Map(teams.map((t, i) => [t.rosterId, i]));
+  const sim = seasonSimulator({ league, nTeams: teams.length, week, sims, seed, schedule, records: useRecords ? teams.map(winsOf) : null, scored: useRecords ? teams.map((t) => Number(t.pointsFor ?? 0)) : null });
   const price = (p) => market.curve(p.market?.[fmt] ?? 0, p), ppg = new Map(), points = (p) => { let v = ppg.get(p.id); if (v === undefined) ppg.set(p.id, v = leaguePpg(p, league)); return v; };
-  const entries = new Map(universe.players.map((p) => [p.id, { id: p.id, ...model.place(p.positions ?? [p.pos]), v: points(p), avail: p.pActive ?? 1, sd: p.sdWeek ?? 7, ssd: p.seasonSd ?? 0, bye: p.bye }]));
+  const entries = new Map(universe.players.map((p) => [p.id, { id: p.id, ...model.place(kindsOf(p, slots)), v: points(p), avail: p.pActive ?? 1, sd: p.sdWeek ?? 7, ssd: p.seasonSd ?? 0, bye: p.bye }]));
   const free = freeAgents.map((id) => byId.get(id)).filter((p) => p && slots.some((s) => (SLOT_ELIGIBILITY[s] || [s]).includes(p.pos)));
   const kinds = [...new Set(slots.flatMap((s) => SLOT_ELIGIBILITY[s] || [s]))];
   // A slot nobody on the roster can fill is streamed from waivers: the third-best free agent, because others want the best two.
@@ -241,7 +246,7 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
   function parts(a) {
     if (isPick(a)) { // a pick goes through the same curve as a player, or it would look too cheap or too dear next to him
       const v = pickValue ? pickValue(a) : { price: 0, expected: 0, sd: 0 }, c = (x) => (x > 0 ? market.curve(x, a) : 0);
-      return { market: c(v.price), production: { ppg: 0, points: 0, aboveReplacement: 0 }, longTerm: { price12: c(v.price12 ?? v.expected), price24: c(v.price24 ?? v.expected), sd: v.sd, futureAboveReplacement: null } };
+      return { pick: true, market: c(v.price), production: { ppg: 0, points: 0, aboveReplacement: 0 }, longTerm: { price12: c(v.price12 ?? v.expected), price24: c(v.price24 ?? v.expected), sd: v.sd, futureAboveReplacement: null } };
     }
     if (!byId.has(typeof a === 'object' ? a.id : a)) throw new Error(`unknown player ${typeof a === 'object' ? a.id : a}`);
     const p = byId.get(typeof a === 'object' ? a.id : a), v = points(p), avail = p.pActive ?? 1, games = sim.weeks - (p.bye >= week && p.bye < sim.start ? 1 : 0), bar = replacement[p.pos] ?? 0, cur = aging?.pos?.[p.pos];
@@ -254,6 +259,11 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
     }
     return { market: price(p), production, longTerm: { price12: price(p) * k1, price24: price(p) * k2, sd: null, futureAboveReplacement: future } };
   }
+  // Next year as far as it comes true, for trades. drift: what a point of price in this league becomes on average. owned: an asset a team cuts or picks
+  // up counts whole; gap: what an asset adds to the difference between two sides, of which only `lasting` stays. Same rule as d-trades/desk.mjs.
+  let driftOf = null; const YEARS = ['price12', 'price24'];
+  const drift = () => (driftOf ??= (() => { const q = teams.flatMap((t) => t.players).map(parts), m = sum(q.map((x) => x.market)) || 1; return YEARS.map((k) => sum(q.map((x) => x.longTerm[k])) / m || 1); })());
+  const nextYear = (x, h, gap) => { const m = x.market; if (!dynasty || !(m > 0)) return 0; const k = drift()[h], T = market.trust ?? { age: 1, picks: 1 }, tilt = Math.max(-1, (x.pick ? T.picks : T.age) * (x.longTerm[YEARS[h]] / m / k - 1)); return m * (gap ? (market.lasting?.[h] ?? k) + k * tilt : k * (1 + tilt)); };
   const oneSide = (market.medianGap ?? 1) ** Math.SQRT1_2; // both sides of a trade are equally uncertain (ASSUMED), so one side carries 1/sqrt(2) of the gap
   const total = (list) => {
     const q = list.map(parts), add = (f) => sum(q.map(f));
@@ -277,8 +287,8 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
     const u = utility({ [a]: { add: playersOf(bGives), drop: playersOf(aGives) }, [b]: { add: playersOf(aGives), drop: playersOf(bGives) } }, opts), side = (id, get, give) => {
       const [g, l, c, f] = [get, give, u[id].cuts, u[id].pickups].map(total), net = (q) => Object.fromEntries(['value', 'points', 'aboveReplacement', 'price12', 'price24', 'futureAboveReplacement'].filter((k) => k in g[q]).map((k) => [k, g[q][k] - l[q][k] - c[q][k] + f[q][k]]));
       const m = [get, give].map((q) => q.map((x) => parts(x).market)), R = sideValue(m[0], m[1], market.rule), G = sideValue(m[1], m[0], market.rule), ratio = G > 0 && R > 0 ? R / G : null;
-      const long = net('longTerm'), gap = g.market.value - l.market.value, stay = dynasty ? market.lasting ?? [1, 1] : [1, 1]; // paper gains fade
-      long.price12 -= (1 - stay[0]) * gap; long.price24 -= (1 - stay[1]) * gap;
+      const long = net('longTerm'), at = (list, h, gap) => sum(list.map((x) => nextYear(parts(x), h, gap))); // paper gains fade
+      YEARS.forEach((k, h) => { long[k] = at(get, h, true) - at(give, h, true) - at(u[id].cuts, h, false) + at(u[id].pickups, h, false); });
       return { market: { value: net('market').value, received: R, given: G, ratio, asLopsided: ratio && market.medianGap > 1 ? 2 * (1 - cdf(Math.abs(Math.log(ratio)) * 0.6745 / Math.log(market.medianGap))) : null, source: market.label }, production: net('production'), longTerm: long, utility: u[id] };
     };
     return { [a]: side(a, bGives, aGives), [b]: side(b, aGives, bGives) };

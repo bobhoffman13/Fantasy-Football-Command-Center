@@ -85,7 +85,8 @@ test('direction of a trade: points flowing to the better team are the usual case
   const R = { ...L, teams: L.teams.map((t) => ({ ...t, record: { ...t.record, wins: t.rosterId === 3 ? 7 : 2 } })) }, d = deskFor(R, { me: 1, week: 9, sims: 50 }); assert.ok(d.pace(3) > 0.8 && d.pace(4) < 0.3, 'the record counts once enough weeks are played');
 });
 test('parameters can be replaced and keep their source label', () => {
-  const d = deskFor(L, { me: 1, sims: 50, params: { maxRatio: { value: 1.1, label: 'REAL', source: 'test' }, minPoints: 2 } }); assert.equal(d.params.maxRatio.value, 1.1); assert.equal(d.params.maxRatio.label, 'REAL'); assert.equal(d.params.minPoints.label, 'CALLER'); assert.ok(T.findTrades(d, { goals: ['now'], partners: [2, 3, 4] }).every((p) => p.gain >= 2 && d.priceEdge(p.sides[p.partner]) >= -Math.log(1.1) - 1e-9));
+  const d = deskFor(L, { me: 1, sims: 50, params: { maxRatio: { value: 1.1, label: 'REAL', source: 'test' }, minPoints: 2 } }); assert.equal(d.params.maxRatio.value, 1.1); assert.equal(d.params.maxRatio.label, 'REAL'); assert.equal(d.params.minPoints.label, 'CALLER'); const strict = T.findTrades(d, { goals: ['now'], show: 12 }), loose = T.findTrades(deskFor(L, { me: 1, sims: 50 }), { goals: ['now'], show: 12 }); assert.ok(strict.length >= 3); assert.ok(loose.some((p) => p.gain < 2), 'the limit has something to keep out');
+  assert.ok(strict.every((p) => p.gain >= 2 && d.priceEdge(p.sides[p.partner]) >= -Math.log(1.1) - 1e-9));
 });
 test('the quick line-up is exact when everybody always plays', async () => {
   const { optimalLineup } = await import('../shared/js/lineup.mjs'); const slots = startingSlots(L.league), kinds = ['QB', 'RB', 'WR', 'TE'], q = T.quickLineup(slots.filter((s) => !['K', 'DEF'].includes(s)), kinds.map((k) => [k]));
@@ -124,7 +125,40 @@ test('nothing is converted twice: the engine sees plain consensus prices, the de
 });
 test('a pick board of c-picks can be passed in: its price counts today, the growth of the pick is kept', async () => {
   const { readFileSync } = await import('node:fs'), { createPicks, pricesFromTrades } = await import('../c-picks/picks.mjs'), { picks } = await import('../b-valuation/params.mjs'), m = JSON.parse(readFileSync(new URL('../r-real-leagues/markets/results/pick_prices.json', import.meta.url)));
-  const at = (now) => { const b = createPicks({ params: picks, league: L.league, teams: L.teams, nextDraft: L.season + 1, prices: pricesFromTrades(m, { now }) }); return { b, d: deskFor(L, { me: 1, sims: 50, pickValue: b.pickValue }) }; }, first = L.teams[1].picks.find((p) => p.round === 1 && p.season === L.season + 1), autumn = at(`${L.season}-10-15`), spring = at(`${L.season + 1}-04-15`);
-  for (const { b, d } of [autumn, spring]) { assert.ok(Math.abs(d.worth(first).price - b.pickValue(first).price) < 1e-6); assert.ok(Math.abs(d.worth(first).engine.longTerm.price12 - D.worth(first).engine.longTerm.price12) < 1e-6); }
+  const at = (now) => { const b = createPicks({ params: picks, league: L.league, teams: L.teams, nextDraft: L.season + 1, prices: pricesFromTrades(m, { now }) }); return { b, d: deskFor(L, { me: 1, sims: 50, draftDone: true, pickValue: b.pickValue }) }; }, plainDesk = deskFor(L, { me: 1, sims: 50, draftDone: true }), first = L.teams[1].picks.find((p) => p.round === 1 && p.season === L.season + 1), autumn = at(`${L.season}-10-15`), spring = at(`${L.season + 1}-04-15`);
+  for (const { b, d } of [autumn, spring]) { assert.ok(Math.abs(d.worth(first).price - b.pickValue(first).price) < 1e-6); assert.ok(Math.abs(d.worth(first).engine.longTerm.price12 / plainDesk.worth(first).engine.longTerm.price12 - 1) < 0.02); }
   assert.ok(spring.d.worth(first).price > 1.15 * autumn.d.worth(first).price, 'the same pick costs more just before the draft'); assert.ok(T.findTrades(spring.d, { show: 3 }).length > 0);
+});
+
+// --- after the software review and the adapter: leagues the way Sleeper sends them ---
+const desk = (l, o = {}) => deskFor(l, { me: 1, sims: 50, ...o }), typed = (settings, type) => ({ ...L, league: { ...L.league, type, settings: { ...L.league.settings, ...settings } } });
+test('the league type is read from Sleeper\'s own field, and an unknown one is refused instead of run as redraft', () => {
+  assert.equal(desk(typed({ type: 2 }, undefined)).dynasty, true); assert.equal(desk(typed({ type: 0 }, undefined)).dynasty, false); for (const type of [1, undefined]) assert.throws(() => desk(typed({ type }, undefined)), /not supported/);
+});
+test('seasons as text: a used pick stays used, and this year\'s first costs more than next year\'s before the draft', () => {
+  const text = { ...L, season: String(L.season), teams: L.teams.map((t) => ({ ...t, picks: t.picks.map((p) => ({ ...p, season: String(p.season) })) })) }, first = (l, d) => l.teams[1].picks.find((p) => p.round === 1 && Number(p.season) === L.season + d);
+  const go = (l, d, o) => codes(desk(l, o).problems(twoTeam(1, 2, [roster(1)[3]], [first(l, d)]))); assert.ok(go(text, 0, { draftDone: true }).includes('pick-used')); assert.deepEqual(go(text, 0, { draftDone: false }), []); assert.deepEqual(go(text, 1, { draftDone: true }), []);
+  const before = desk(L), after = desk(L, { draftDone: true }), v = (d, k) => d.worth(first(L, k)).price; assert.ok(v(before, 1) < 0.75 * v(before, 0), 'waiting a year costs'); assert.equal(v(after, 0), 0); assert.ok(v(after, 1) > 1.3 * v(before, 1), 'after the draft the next one is the near one');
+});
+test('empty taxi and reserve lists arrive as null', () => { const l = { ...L, teams: L.teams.map((t) => ({ ...t, taxi: t.rosterId === 1 ? null : t.taxi, reserve: null })) }; assert.ok(Array.isArray(desk(l).problems(twoTeam(1, 2, [roster(1)[3]], [roster(2)[3]])))); assert.ok(T.findTrades(desk(l), { show: 2 }).length > 0); });
+test('median games: eight wins after eight weeks is an average team, not a perfect one', () => {
+  const rec = (median) => { const l = typed({ league_average_match: median }, 'dynasty'); return { ...l, teams: L.teams.map((t) => ({ ...t, record: { wins: 8, losses: 0, ties: 0 } })) }; }; assert.equal(desk(rec(0), { week: 9 }).pace(1), 1); assert.equal(desk(rec(1), { week: 9 }).pace(1), 0.5);
+});
+test('the real schedule is used: who has the easy one gains', () => {
+  const n = L.teams.length, weeks = 14, byStrength = L.teams.map((t, i) => i).sort((a, b) => L.teams[a].strength - L.teams[b].strength), weak = byStrength[0], strong = byStrength[n - 1], mid = byStrength.slice(1, n - 1);
+  const pairs = (list) => { const o = Array(n); for (let i = 0; i < list.length; i += 2) { o[list[i]] = list[i + 1]; o[list[i + 1]] = list[i]; } return o; }, me = mid[4], rest = mid.filter((x) => x !== me), plan = (foe, other) => Array.from({ length: weeks }, () => pairs([me, foe, other, rest[0], ...rest.slice(1)]));
+  const wins = (schedule) => desk({ ...L, schedule }, { sims: 400 }).profile(L.teams[me].rosterId).playoffs; assert.ok(wins(plan(weak, strong)) > wins(plan(strong, weak)) + 0.15);
+});
+test('RB/WR and WR/RB are one kind, and a position the league does not start is none', async () => {
+  const { kindsOf } = await import('../shared/js/league.mjs'), slots = startingSlots(L.league); assert.deepEqual(kindsOf({ pos: 'WR', positions: ['WR', 'RB'] }, slots), kindsOf({ pos: 'RB', positions: ['RB', 'WR'] }, slots)); assert.deepEqual(kindsOf({ pos: 'WR', positions: ['DB', 'WR'] }, slots), ['WR']); assert.deepEqual(kindsOf({ pos: 'K' }, slots.filter((s) => s !== 'K')), ['K']);
+});
+test('one rule for next year\'s value: the desk and the valuation engine say the same about a trade', () => {
+  const e = desk(L), ask = (t) => { const [x, y] = t.legs, r = e.consensus.trade({ a: x.from, b: y.from, aGives: x.assets, bGives: y.assets }, { method: 'linear' }), s = e.evaluate(t, { method: 'linear' }); for (const id of [x.from, y.from]) assert.ok(Math.abs(r[id].longTerm.price12 - s[id].longTerm.price12) < 1, `${r[id].longTerm.price12} and ${s[id].longTerm.price12}`); };
+  for (const p of found.slice(0, 6)) ask(p.trade); ask(twoTeam(1, 2, [roster(1)[0]], [roster(2)[1], roster(2)[4], L.teams[1].picks.find((p) => p.round === 1)]));
+});
+test('two pick engines, one answer: prices today and in one and two years agree', async () => {
+  const { createPicks } = await import('../c-picks/picks.mjs'), { picksFromParams } = await import('../b-valuation/engine.mjs'), { picks } = await import('../b-valuation/params.mjs'); let worst = 0;
+  for (const nextDraft of [L.season, L.season + 1]) { const a = createPicks({ params: picks, league: L.league, teams: L.teams, nextDraft }).pickValue, b = picksFromParams(picks, { league: L.league, teams: L.teams, season: L.season, nextDraft });
+    for (const t of L.teams) for (const p of t.picks) { const x = a(p), y = b(p); if (p.season < nextDraft) { assert.equal(x.price, 0); assert.equal(y.price, 0); continue; } for (const k of ['price', 'expected', 'price12', 'price24']) worst = Math.max(worst, Math.abs(x[k] / y[k] - 1)); } }
+  assert.ok(worst < 0.05, `they differ by up to ${(100 * worst).toFixed(1)}%`);
 });

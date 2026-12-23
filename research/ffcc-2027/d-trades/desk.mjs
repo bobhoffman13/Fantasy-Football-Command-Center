@@ -4,10 +4,10 @@
 //   2. The four quantities (market, production, utility, longTerm) are reported side by side and never summed.
 //   3. No probability that somebody accepts. Only an ordinal plausibility with its reasons.
 //   4. Every opinion that differs from the market is shrunk towards it BEFORE searching (see REPORT.md, winner's curse).
-//   5. A price gap between the two sides counts only as far as it lasts (47 of 100 after a year). What we know about age and picks counts in full.
+//   5. A price gap between the two sides counts only as far as it lasts (47 of 100 after a year), and so does what we know about age and picks.
 // Plain ES module, no dependencies, no file access. Node helper with the shared JSON parameters: node.mjs.
 import { createEngine, picksFromParams, MARKET } from '../b-valuation/engine.mjs';
-import { startingSlots, activeRosterLimit, SLOT_ELIGIBILITY, leaguePpg, isSuperflex } from '../shared/js/league.mjs';
+import { startingSlots, activeRosterLimit, SLOT_ELIGIBILITY, leaguePpg, isSuperflex, leagueKind, gamesPerWeek, winsOf, nextDraftOf } from '../shared/js/league.mjs';
 import { optimalLineup } from '../shared/js/lineup.mjs';
 
 // ---------------------------------------------------------------- parameters: every number a decision hangs on, with its source
@@ -15,7 +15,7 @@ export const PARAMS = {
   fairRatio: { value: 1.24, label: 'REAL', source: 'price ratio that still counts as even: one in four accepted dynasty trades is at least this close (32,000 trades, 2019 to 2021, consensus of the day)' },
   maxRatio: { value: 1.58, label: 'REAL', source: 'largest ratio against the partner that is proposed: half of all accepted trades are closer than this. Real managers accept much more (one in four above 2.5); a proposal should not count on it' },
   starPremium: { value: { superflex: { 2: 0.78, 3: 0.83 }, oneQb: { 2: 0.85, 3: 0.85 }, redraft: { 2: 1, 3: 1 } }, label: 'REAL', source: 'what the smaller pieces add up to when they buy the best asset, on the consensus scale: 0.78 [0.71, 0.85] for two, 0.83 [0.67, 1.03] for three in Superflex, 0.85 [0.72, 0.95] for two in 1QB (r-real-leagues/markets/results/premium.json). Three pieces in 1QB and all of redraft: ASSUMED. The factor belongs to the DynastyProcess value scale; for any other price list pass `list`, which needs no factor' },
-  trust: { value: { points: 0.24, within: 0.15, value: 0, age: 0.65, picks: 0.5 }, label: 'REAL', source: 'share of a private deviation from the consensus that comes true, measured on workstream E\'s model, not on the owner\'s ranking. points: 0.24 [0.13, 0.34] for how high a whole position is seen. within: 0.15 [0.04, 0.27] for one player against others at his position (review/1, a9_curse.json). value: own rankings as a forecast of next year\'s price, about 0 (curse_real_resale.json). age, picks: see REPORT.md' },
+  trust: { value: { points: 0.24, within: 0.15, value: 0, ...MARKET.trust }, label: 'REAL', source: 'share of a private deviation from the consensus that comes true, measured on workstream E\'s model, not on the owner\'s ranking. points: 0.24 [0.13, 0.34] for how high a whole position is seen. within: 0.15 [0.04, 0.27] for one player against others at his position (review/1, a9_curse.json). value: own rankings as a forecast of next year\'s price, about 0 (curse_real_resale.json). age, picks: see REPORT.md' },
   arrives: { value: 0.87, label: 'REAL', source: 'share of a corrected weekly line-up gain that arrived on real players, best of 1,000 and more trades (curse_real_points.json)' },
   lasting: { value: MARKET.lasting?.[0] ?? 0.47, label: 'REAL', interval: [0.29, 0.61], source: 'share of a price gap between two sides that is left 12 months later, the drift of the whole market included: 15,698 accepted trades (r-real-leagues/markets/results/shrinkage.json; one source with b-valuation MARKET.lasting). 0.34 [0.11, 0.52] after 24 months, 0.36 to 0.46 when only players change hands. Checked with the age and pick part in place: results/lasting_check.json' },
   direction: { value: { cuts: [-0.2, 0.2, 1], often: [0.6, 0.85, 1.35, 1.8] }, label: 'REAL', source: 'line-up points flowing to the team with the better record: how often real trades fall into each band compared with value-matched fakes (real_accept_auc.json)' },
@@ -50,7 +50,7 @@ export function sidesOf(trade) { // rosterId -> { gives, gets }
 export const tradeKey = (trade) => trade.legs.map((l) => `${l.from}>${l.to}:${l.assets.map(keyOf).sort().join('+')}`).sort().join('|');
 
 // Rules of the platform that need no valuation. Sleeper closes trading after the last game of the deadline week; 0 or 99 means no deadline.
-export function ruleProblems(trade, L, { week = 1, inSeason = true, draftDone = false } = {}) {
+export function ruleProblems(trade, L, { week = 1, inSeason = true, draftDone = nextDraftOf(L) > Number(L.season) } = {}) {
   const out = [], add = (code, text, team) => out.push({ code, text, team }), set = L.league.settings ?? {}, owner = ownersOf(L.teams), ids = new Set(L.teams.map((t) => t.rosterId)), seen = new Set(), sides = sidesOf(trade);
   const last = Number(set.trade_deadline) || 99;
   if (set.disable_trades) add('trades-off', 'Trading is switched off in this league.');
@@ -65,8 +65,8 @@ export function ruleProblems(trade, L, { week = 1, inSeason = true, draftDone = 
     if (l.from === l.to) add('shape', 'A team cannot trade with itself.', l.from);
     if (seen.has(k)) add('twice', `${k} is in the trade twice.`, l.from); seen.add(k);
     if (isPick(a)) {
-      if (L.league.type !== 'dynasty' || set.pick_trading === 0) add('no-picks', 'Draft picks cannot be traded in this league.', l.from);
-      if (a.season < L.season || (a.season === L.season && draftDone)) add('pick-used', `The ${a.season} draft is over.`, l.from);
+      if (leagueKind(L.league) !== 'dynasty' || set.pick_trading === 0) add('no-picks', 'Draft picks cannot be traded in this league.', l.from);
+      if (Number(a.season) < Number(L.season) || (Number(a.season) === Number(L.season) && draftDone)) add('pick-used', `The ${a.season} draft is over.`, l.from);
       if (o === undefined) add('pick-unknown', `Pick ${k} does not exist in this league.`, l.from);
       else if (o !== l.from) add('pick-gone', `Pick ${k} now belongs to roster ${o}.`, l.from);
     } else if (!L.universe.byId.has(k)) add('no-player', `Unknown player ${k}.`, l.from);
@@ -117,8 +117,8 @@ export function quickLineup(slots, kinds) {
 
 // ---------------------------------------------------------------- the desk
 export function createTradeDesk(L, opts = {}) {
-  const { me = L.teams[0].rosterId, week = 1, inSeason = true, draftDone = false, aging = null, picks = null, sims = 1500, seed = 1, views = null, modes = {}, priceOf = null } = opts;
-  const { league, teams, freeAgents = [] } = L, dynasty = league.type === 'dynasty', slots = startingSlots(league), limit = activeRosterLimit(league), fmt = isSuperflex(league) ? 'superflex' : 'oneQb';
+  const { me = L.teams[0].rosterId, week = 1, inSeason = true, draftDone = nextDraftOf(L) > Number(L.season), aging = null, picks = null, sims = 1500, seed = 1, views = null, modes = {}, priceOf = null } = opts;
+  const { league, teams, freeAgents = [] } = L, dynasty = leagueKind(league) === 'dynasty', slots = startingSlots(league), limit = activeRosterLimit(league), fmt = isSuperflex(league) ? 'superflex' : 'oneQb';
   // opts.list: a price list of any source. Its ranks go through the price curve of real trades (dynasty only); the engine sees the consensus value of the same rank, so cuts and ageing follow the list too.
   const LIST = opts.list && dynasty ? ranksOf(opts.list) : null, unlisted = LIST ? Math.max(LIST.size + 1, CURVE.unlisted) : 0, atRank = (r) => 10000 * ((r + CURVE.c) / (1 + CURVE.c)) ** -CURVE.a[fmt], real = (value, source) => ({ value, label: 'REAL', source });
   const P = mergeParams({ ...(LIST ? { starPremium: real({ superflex: { 2: 1, 3: 1 }, oneQb: { 2: 1, 3: 1 } }, 'pieces add up on the rank curve'), fairRatio: real(CURVE.band[fmt][0], 'closest quarter of accepted trades on the rank curve'), maxRatio: real(CURVE.band[fmt][1], 'closest half of accepted trades on the rank curve') } : {}), ...opts.params }), V = (k) => P[k].value;
@@ -135,8 +135,8 @@ export function createTradeDesk(L, opts = {}) {
   const team = new Map(teams.map((t) => [t.rosterId, t])), owner = ownersOf(teams), who = (id) => base.byId.get(id);
   // opts.pickValue: prices from another source, for example createPicks({ prices: pricesFromTrades(...) }).pickValue of c-picks. A board gives today's price only; what the
   // pick is worth in one and two years then comes from the pick table, or a first would look as if it never grew.
-  const table = picks && dynasty ? picksFromParams(picks, { league, teams, season: L.season }) : null, pickValue = opts.pickValue && table ? (a) => { const v = opts.pickValue(a); if (!v || v.price12 !== undefined) return v; const t = table(a); return { ...v, price12: t.price12, price24: t.price24 }; } : opts.pickValue ?? table;
-  const extra = opts.market && !opts.realPrice && !LIST ? { market: opts.market } : {}, make = (universe) => createEngine({ league, universe, teams, freeAgents, aging, pickValue, week, sims, seed, ...extra });
+  const table = picks && dynasty ? picksFromParams(picks, { league, teams, season: Number(L.season), nextDraft: Number(L.season) + (draftDone ? 1 : 0) }) : null, pickValue = opts.pickValue && table ? (a) => { const v = opts.pickValue(a); if (!v || v.price12 !== undefined) return v; const t = table(a); return { ...v, price12: t.price12, price24: t.price24 }; } : opts.pickValue ?? table;
+  const extra = opts.market && !opts.realPrice && !LIST ? { market: opts.market } : {}, make = (universe) => createEngine({ league, universe, teams, freeAgents, aging, pickValue, week, sims, seed, schedule: L.schedule ?? null, ...extra });
   const engine = make(base), mine = changed ? make(adapted) : engine; // engine: consensus, how partners see it. mine: with the owner's trusted projections.
   const pointsOf = (id, id2) => leaguePpg((id2 === me ? adapted : base).byId.get(id), league);
 
@@ -172,12 +172,12 @@ export function createTradeDesk(L, opts = {}) {
   }
 
   // How a team's season looks to its manager, 0 (last) to 1 (first): the record once four weeks are played, the projected line-up before. Real managers follow the record.
-  const byLineup = teams.map((t) => odds[t.rosterId].lineup).sort((a, b) => a - b), pace = (id) => { const played = inSeason ? week - 1 : 0, w = team.get(id).record?.wins; return played >= 4 && w !== undefined ? clamp(w / played, 0, 1) : byLineup.indexOf(odds[id].lineup) / Math.max(1, n - 1); };
+  const byLineup = teams.map((t) => odds[t.rosterId].lineup).sort((a, b) => a - b), pace = (id) => { const played = inSeason ? week - 1 : 0, t = team.get(id); return played >= 4 && t.record ? clamp(winsOf(t) / (played * gamesPerWeek(league)), 0, 1) : byLineup.indexOf(odds[id].lineup) / Math.max(1, n - 1); };
   // Points flow to the better team in most real trades. Not a chance of a yes: only how often accepted trades look like this compared with other deals of the same value.
   function direction(sides) { const d = V('direction'), flow = sum(Object.values(sides), (e) => (pace(e.rosterId) - 0.5) * clamp(e.utility.lineupPerWeek, -5, 5)), i = d.cuts.filter((c) => flow > c).length; return { flow, often: d.often[i], words: ['against the usual direction', 'neutral direction', 'usual direction', 'clearly the usual direction'][i] }; }
 
   // ---- hard constraints
-  const playable = (t) => t.players.filter((id) => !t.taxi.includes(id) && !t.reserve.includes(id));
+  const taxi = (t) => t.taxi ?? [], reserve = (t) => t.reserve ?? [], playable = (t) => t.players.filter((id) => !taxi(t).includes(id) && !reserve(t).includes(id)); // Sleeper sends null for an empty list
   const holes = (ids) => optimalLineup(ids.map(who).filter(Boolean), slots, (p) => leaguePpg(p, league)).unfilled;
   const onlyPlayers = (l) => l.filter((a) => !isPick(a)).map(keyOf);
   function problems(trade) {
@@ -187,7 +187,7 @@ export function createTradeDesk(L, opts = {}) {
       if (a.ids.length > limit) out.push({ code: 'roster', team: id, text: `${t.name} would be over the limit of ${limit} active players.` });
       if (after.length > before.length) out.push({ code: 'no-lineup', team: id, text: `${t.name} could not fill ${after.join(', ')} after this trade.` });
       if (a.cuts.some((c) => add.includes(c) && worth(c).price > 0)) out.push({ code: 'pointless', team: id, text: `${t.name} would have to cut ${who(a.cuts.find((c) => add.includes(c))).name}, whom they just received.` });
-      if (t.reserve.length > (set.reserve_slots ?? 0) || t.taxi.length > (set.taxi_slots ?? 0)) out.push({ code: 'illegal-now', team: id, text: `${t.name} already breaks the injured reserve or taxi limit and must fix that first.` });
+      if (reserve(t).length > (set.reserve_slots ?? 0) || taxi(t).length > (set.taxi_slots ?? 0)) out.push({ code: 'illegal-now', team: id, text: `${t.name} already breaks the injured reserve or taxi limit and must fix that first.` });
     }
     return out;
   }
@@ -225,7 +225,7 @@ export function createTradeDesk(L, opts = {}) {
     if (goal === 'now') return now >= V('minPoints') && later >= -Math.min(V('spend')[e.mode] * pr.later, V('perPoint')[e.mode] * now) ? now : null;
     return dynasty && later >= Math.max(V('minLater') * size, -V('perPoint')[e.mode] * now) && now >= -V('giveUp')[e.mode] ? later : null;
   }
-  // Ordinal plausibility for one partner: 3 good reason to say yes, 2 could go either way, 1 long shot, 0 he should refuse.
+  // Ordinal plausibility for one partner: 3 good reason to say yes, 2 could go either way, 1 long shot, 0 they should refuse.
   // levelOf is the arithmetic (bits: which reasons apply), used for every quick candidate; plausibility adds the words. A partner has to pass the same
   // test as the owner: more points now without spending too much of his future, or more future without losing more points than his season allows.
   // star: 1 = he gets the best piece for several of his, -1 = he gives the best piece for several others. cut: price of whom he has to drop.
@@ -238,11 +238,11 @@ export function createTradeDesk(L, opts = {}) {
     if (star < 0) m |= 4; else if (star > 0) p |= 32; if (cut > 0.05 * size) m |= 8;
     const a = count(p), b = count(m), level = edge < -LIM.max || !(p & 29) ? 0 : !(p & 28) ? 1 : b === 0 && a >= 2 ? 3 : a > b ? 2 : 1; return level | p << 2 | m << 8;
   }
-  const starOf = (e) => (e.givesBest && e.pieces.gets > 1 ? -1 : e.getsBest && e.pieces.gives > 1 ? 1 : 0), WORDS = ['he should refuse', 'long shot', 'could go either way', 'good reason to say yes'];
+  const starOf = (e) => (e.givesBest && e.pieces.gets > 1 ? -1 : e.getsBest && e.pieces.gives > 1 ? 1 : 0), WORDS = ['they should refuse', 'long shot', 'could go either way', 'good reason to say yes'];
   function plausibility(e) {
     const edge = priceEdge(e), now = e.utility.lineupPerWeek, bits = levelOf(edge, now, e.longTerm.price12, Math.max(e.market.get, e.market.give), e.mode, starOf(e), sum(e.utility.cuts, (c) => worth(c).price), profile(e.rosterId).later), times = Math.exp(Math.abs(edge)).toFixed(2), pack = Math.abs(premium(e)) > 0.01 ? ' after the usual package discount' : '', pick = (list, m) => list.filter((_, i) => m >> i & 1).map(([code, text]) => ({ code, text }));
-    const plus = pick([['price', `gets ${times} times what he gives at market price${pack}`], ['even', `about even at market price${pack}`], ['need', `his line-up gains ${now.toFixed(1)} points a week`], ['timeline', 'he gains value for next year without hurting this season more than he can afford'], ['window', `he is a title contender and gains ${now.toFixed(1)} points a week`], ['star', 'he gets the best player in the deal']], bits >> 2 & 63);
-    const minus = pick([['price', `gives ${times} times what he gets at market price${pack}`], ['need', `his line-up loses ${(-now).toFixed(1)} points a week`], ['star', 'he gives up the best player in the deal for several smaller pieces'], ['cut', 'he has to cut somebody useful']], bits >> 8);
+    const plus = pick([['price', `get ${times} times what they give at market price${pack}`], ['even', `about even at market price${pack}`], ['need', `their line-up gains ${now.toFixed(1)} points a week`], ['timeline', 'they gain value for next year without hurting this season more than they can afford'], ['window', `they are a title contender and gain ${now.toFixed(1)} points a week`], ['star', 'they get the best player in the deal']], bits >> 2 & 63);
+    const minus = pick([['price', `give ${times} times what they get at market price${pack}`], ['need', `their line-up loses ${(-now).toFixed(1)} points a week`], ['star', 'they give up the best player in the deal for several smaller pieces'], ['cut', 'they have to cut somebody useful']], bits >> 8);
     return { level: bits & 3, words: WORDS[bits & 3], plus, minus };
   }
   function judge(trade, goal, opt = { method: 'linear' }) { // exact evaluation plus verdict; null when it is not worth showing

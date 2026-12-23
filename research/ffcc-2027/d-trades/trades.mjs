@@ -2,6 +2,7 @@
 // findTrades: 1. shortlist per direction (who can spare what, who needs what, who plays for when), 2. packages of one to three pieces, 3. price window,
 // 4. cheap constraints, 5. a line-up estimate of about a microsecond for both teams, 6. the valuation engine for the few hundred survivors.
 import { keyOf, isPick, twoTeam, sidesOf, tradeKey, quickLineup, createTradeDesk } from './desk.mjs';
+import { kindsOf } from '../shared/js/league.mjs';
 export * from './desk.mjs';
 
 const by = (f) => (a, b) => f(b) - f(a), sum = (l, f = (x) => x) => l.reduce((s, x) => s + f(x), 0), SKIP = new Set(['K', 'DEF', 'DST']);
@@ -9,13 +10,13 @@ const by = (f) => (a, b) => f(b) - f(a), sum = (l, f = (x) => x) => l.reduce((s,
 // ---------------------------------------------------------------- fast state: rosters as sorted arrays, single gains and losses
 function fastState(D) {
   if (D.fast) return D.fast;
-  const skill = D.L.universe.players.filter((p) => !SKIP.has(p.pos)), kindOf = (p) => (p.positions?.length ? p.positions : [p.pos]).join('/'), kinds = [...new Set(skill.map(kindOf))], kindIx = new Map(kinds.map((k, i) => [k, i]));
+  const skill = D.L.universe.players.filter((p) => !SKIP.has(p.pos)), kindOf = (p) => kindsOf(p, D.slots).join('/'), kinds = [...new Set(skill.map(kindOf))], kindIx = new Map(kinds.map((k, i) => [k, i]));
   const quick = quickLineup(D.slots.filter((s) => !SKIP.has(s)), kinds.map((k) => k.split('/'))), teams = new Map(), entries = new Map();
   const entry = (a, rid) => { // what an asset adds to a line-up, seen by team rid
     if (isPick(a)) return null; const p = D.who(a); if (!p || SKIP.has(p.pos)) return null;
     const own = rid === D.me, k = own ? `m${a}` : a; let e = entries.get(k); if (!e) entries.set(k, e = { id: a, v: D.pointsOf(a, own ? D.me : -1), s: p.pActive ?? 1, k: kindIx.get(kindOf(p)) }); return e;
   };
-  const wire = kinds.map((k, i) => ({ id: null, v: Math.max(...k.split('/').map((q) => D.consensus.replacement[q] ?? 0)), s: 1, k: i }));
+  const wire = kinds.flatMap((k, i) => (k.includes('/') && k.split('/').every((q) => kindIx.has(q)) ? [] : { id: null, v: Math.max(...k.split('/').map((q) => D.consensus.replacement[q] ?? 0)), s: 1, k: i })); // a free agent for each position
   for (const t of D.L.teams) {
     const list = [...D.playable(t).map((id) => entry(id, t.rosterId)).filter(Boolean), ...wire].sort(by((e) => e.v)), base = { n: list.length, v: Float64Array.from(list, (e) => e.v), s: Float64Array.from(list, (e) => e.s), k: Uint8Array.from(list, (e) => e.k) };
     const act = D.playable(t), cheap = act.map((id) => D.worth(id)).sort((a, b) => a.price - b.price).slice(0, 4), cut = [[0, 0]]; for (const w of cheap) cut.push([cut.at(-1)[0] + w.price, cut.at(-1)[1] + w.later]); // price and next-year value of the 1, 2, .. cheapest players: a forced cut costs about that
@@ -189,7 +190,7 @@ export function negotiate(D, p, { others = [], size = 13, spreadShare = 1 } = {}
   const alt = others.filter((o) => o.goal === goal && o.partner !== j && !o.trade.legs.some((l) => l.assets.some((a) => wantKeys.includes(keyOf(a))))).sort(by((o) => o.gain))[0], limit = (x) => !alt || (goal === 'now' ? x.now >= alt.gain || x.keep >= alt.sides[D.me].longTerm.price12 : x.keep >= alt.gain);
   scan(D, j, goal, A, B, { total: 6, minLevel: 1 }, (gain, level, a, b, now, later, his) => { const rel = Math.sqrt(sum([...a.set, ...b.set], (x) => x.w.spread ** 2)) / Math.max(1, (a.price + b.price) / 2); all.push({ level, a, b, now, keep: b[cost] - a[cost], his, rel, plain: b.n === core.length }); }, stats);
   const fine = (x) => { x.trade ??= twoTeam(D.me, j, x.a.assets, x.b.assets); x.v ??= D.judge(x.trade, goal) ?? 0; return x.v && !D.problems(x.trade).length; }, first = (l) => { for (const x of l.slice(0, 25)) if (fine(x)) return x; return null; };
-  const good = all.filter((x) => x.level >= 2 && x.plain), top = first(good.filter(limit).sort(by((x) => x.his))); if (!top) return { zone: false, why: alt ? `No package he has a reason to accept beats your other deal for ${label(D, alt.trade.legs.find((l) => l.to === D.me).assets[0])}.` : 'No package gives both sides a reason.', alt };
+  const good = all.filter((x) => x.level >= 2 && x.plain), top = first(good.filter(limit).sort(by((x) => x.his))); if (!top) return { zone: false, why: alt ? `No package they have a reason to accept beats your other deal for ${label(D, alt.trade.legs.find((l) => l.to === D.me).assets[0])}.` : 'No package gives both sides a reason.', alt };
   const low = first(good.sort((a, b) => a.his - b.his || b.keep - a.keep)) ?? top, open = first(all.filter((x) => x.his >= -spreadShare * x.rel - 1e-9 && x.his <= low.his + 1e-9 && x.keep >= low.keep - 1e-9).sort(by((x) => x.keep))) ?? low, mid = (low.his + top.his) / 2, near = (x) => -Math.abs(x.his - mid);
   const target = first(good.filter((x) => x.his >= low.his && x.his <= top.his).sort(by((x) => near(x) + (x.a.assets.some((a) => give0.includes(keyOf(a))) ? 0.02 : 0)))) ?? low, has = new Set(target.a.assets.map(keyOf));
   const sweet = first(good.filter((x) => x.a.n === target.a.n + 1 && [...has].every((k) => x.a.assets.some((a) => keyOf(a) === k)) && x.his > target.his && limit(x)).sort(by((x) => (x.his - target.his) / (target.keep - x.keep + 1)))), swap = first(good.filter((x) => x.a.head !== target.a.head && !x.a.assets.some((a) => keyOf(a) === target.a.head) && Math.abs(x.his - target.his) < 0.15).sort(by((x) => x.keep)));
@@ -214,7 +215,7 @@ export function describe(D, p) {
   return lines;
 }
 export function describeDeal(D, d) {
-  if (!d.zone) return [`No deal: ${d.why}`]; const side = (x) => `send ${names(D, x.a.assets)} for ${names(D, x.b.assets)}`, edge = (x) => (Math.abs(x.his) < 0.02 ? 'even for him' : `he ${x.his > 0 ? 'gets' : 'gives'} ${Math.exp(Math.abs(x.his)).toFixed(2)} times the other side`), out = [`Open with: ${side(d.open)} (${edge(d.open)}; single experts differ by about ${pct(d.open.rel)} on such a package, so this ${d.open.his >= -d.open.rel ? 'is a normal difference of opinion' : 'is low: expect a counter-offer'}).`, `Fair target: ${side(d.target)} (${edge(d.target)}).`, `Walk away beyond: ${side(d.stop)} (${edge(d.stop)})${d.alt ? `; after that your other deal for ${names(D, d.alt.trade.legs.find((l) => l.to === D.me).assets)} is better` : ''}.`];
-  if (d.more) out.push(`If he wants a little more: ${side(d.more)} (${edge(d.more)}).`); if (d.other) out.push(`If he does not like the main piece: ${side(d.other)} (${edge(d.other)}).`); return out;
+  if (!d.zone) return [`No deal: ${d.why}`]; const side = (x) => `send ${names(D, x.a.assets)} for ${names(D, x.b.assets)}`, edge = (x) => (Math.abs(x.his) < 0.02 ? 'even for them' : `they ${x.his > 0 ? 'get' : 'give'} ${Math.exp(Math.abs(x.his)).toFixed(2)} times the other side`), out = [`Open with: ${side(d.open)} (${edge(d.open)}; single experts differ by about ${pct(d.open.rel)} on such a package, so this ${d.open.his >= -d.open.rel ? 'is a normal difference of opinion' : 'is low: expect a counter-offer'}).`, `Fair target: ${side(d.target)} (${edge(d.target)}).`, `Walk away beyond: ${side(d.stop)} (${edge(d.stop)})${d.alt ? `; after that your other deal for ${names(D, d.alt.trade.legs.find((l) => l.to === D.me).assets)} is better` : ''}.`];
+  if (d.more) out.push(`If they want a little more: ${side(d.more)} (${edge(d.more)}).`); if (d.other) out.push(`If they do not like the main piece: ${side(d.other)} (${edge(d.other)}).`); return out;
 }
 export const internals = { fastState, packages, scan, goalOf, shortlist };

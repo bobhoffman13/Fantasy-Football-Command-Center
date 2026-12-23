@@ -77,3 +77,15 @@ test('one score cannot judge both sides: the counterexample holds', () => {
 });
 
 test('the engine runs in a browser: no Node modules, no file access', () => { const s = readFileSync(new URL('engine.mjs', import.meta.url), 'utf8'); assert.ok(!/from 'node:|require\(|process\./.test(s)); });
+
+// --- after the software review and the adapter ---
+test('after the first play-off week the engine refuses instead of letting beaten teams play again; points so far break ties', () => {
+  const L = makeLeague('dynastySfTep', { seed: 4 }), start = L.league.settings.playoff_week_start; assert.throws(() => engineFor(L, { week: start + 1, sims: 50 }), /play-offs/);
+  const same = { ...L, teams: L.teams.map((t, i) => ({ ...t, record: { wins: 7, losses: 7, ties: 0 }, pointsFor: 1500 + 10 * i })) }, odds = Object.values(engineFor(same, { week: start, sims: 200 }).baseline()).map((o) => Math.round(o.playoffs)); // the regular season is over: seeds follow from the points
+  assert.deepEqual(odds, L.teams.map((_, i) => (i >= L.teams.length - L.league.settings.playoff_teams ? 1 : 0)));
+  const tie = { ...L, teams: L.teams.map((t, i) => ({ ...t, record: { wins: 7, losses: 6, ties: i === 0 ? 1 : 0 }, pointsFor: 1500 })) }; assert.equal(engineFor(tie, { week: start, sims: 50 }).baseline()[1].playoffs, 1, 'a tie counts half a win');
+});
+test('a used pick is worth nothing, and an open one of this season comes first', () => {
+  const L = makeLeague('dynastySfTep', { seed: 4 }), at = (l) => engineFor(l, { sims: 50 }), v = (e, y) => e.evaluate({ season: y, round: 1, origRosterId: 3 }, 1, { method: 'linear' }).market.value, open = at(L), done = at({ ...L, teams: L.teams.map((t) => ({ ...t, picks: t.picks.filter((p) => p.season > L.season) })) });
+  assert.ok(v(open, L.season) > 1.3 * v(open, L.season + 1)); assert.equal(v(done, L.season), 0); assert.ok(v(done, L.season + 1) > 1.3 * v(open, L.season + 1)); assert.equal(v(done, String(L.season)), 0);
+});

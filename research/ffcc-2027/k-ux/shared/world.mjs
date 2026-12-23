@@ -19,7 +19,8 @@ export function world() {
   const u = makeUniverse({ seed: 4, season: 2027 }), P = (id) => u.byId.get(id), sf = (id) => P(id).market.superflex;
   const age = (L, t) => { const s = optimalLineup(t.players.map(P), startingSlots(L.league), (p) => leaguePpg(p, L.league)).starters.map((x) => x.player).filter((p) => p?.age); return s.reduce((a, p) => a + p.age, 0) / s.length; };
   const built = CFG.map(([key, seed, phase]) => {
-    const L = makeLeague(key, { seed, universe: u }), n = L.teams.length; L.league.settings.trade_deadline = 12;
+    const L = makeLeague(key, { seed, universe: u }), n = L.teams.length; L.league.settings.trade_deadline = 12; L.league.settings.league_average_match = 0; // one game a week, or the records below would be wrong
+   
     for (const t of L.teams) for (const p of t.picks) p.season++; // it is November 2027: the next draft is that of 2028
     const byStrength = [...L.teams].sort((a, b) => b.strength - a.strength);
     // Your team: second best, just above the middle, or the oldest of the four weakest.
@@ -57,8 +58,11 @@ export function world() {
     for (const t of L.teams) {
       t.isMe = t === me; if (t === me) { t.name = TEAM_NAMES[0]; t.manager = 'You'; } else { t.name = TEAM_NAMES[k]; t.manager = MANAGERS[k]; k++; }
       t.pf = Math.round(10 * (t.strength * 10 * 1.02 + 30 * normal(r))) / 10; const p = 1 / (1 + Math.exp(-(t.strength - mean) / 8)); let w = 0; for (let g = 0; g < WEEK - 1; g++) if (r() < p) w++;
-      if (t === me) w = RECORD[phase]; t.record = { wins: w, losses: WEEK - 1 - w }; t.starterAge = age(L, t);
+      if (t === me) w = RECORD[phase]; t.record = { wins: w }; t.starterAge = age(L, t); t.luck = w - p * (WEEK - 1);
     }
+    // Every game has one winner: the luckiest team gives a win back, or the unluckiest gets one, until the wins add up.
+    for (let off; (off = L.teams.reduce((s, t) => s + t.record.wins, 0) - n * (WEEK - 1) / 2); ) { const s = Math.sign(off), t = L.teams.filter((x) => x !== me && x.record.wins - s >= 0 && x.record.wins - s < WEEK).sort((x, y) => s * (y.luck - x.luck))[0]; t.record.wins -= s; t.luck -= s; }
+    for (const t of L.teams) t.record.losses = WEEK - 1 - t.record.wins;
     b.standings = [...L.teams].sort((x, y) => y.record.wins - x.record.wins || y.pf - x.pf); b.r = r;
     b.proj = (p) => { const w = wk.get(p.id); if (!w.plays) return 0; const m = leaguePpg(p, L.league) * w.mult * (w.practice ? 0.93 : 1); return r1(w.played ? Math.max(0, m + p.sdWeek * w.luck) : m); };
     b.active = (t) => t.players.map(P).filter((p) => !t.taxi.includes(p.id));

@@ -39,7 +39,7 @@ a walk-away point; never invent a probability of acceptance. Then try to break i
 - **Finding.** For each rival the 11 most useful pieces of both teams are combined up to 3 for 2. A fast line-up check (exact when everybody always plays) removes most of them.
   Then the engine of B checks the best ones exactly, and the best version of each target is improved piece by piece over both full rosters.
 - **Rules are assertions.** One owner per player and pick, roster size with cuts, injured reserve and taxi, picks already traded away, a legal line-up for both teams, trade deadline. A trade that breaks one is not shown.
-- **Reasons in words** for both sides, a level (he should refuse, long shot, could go either way, good reason) and the direction: how often accepted trades look like this one.
+- **Reasons in words** for both sides, a level (they should refuse, long shot, could go either way, good reason) and the direction: how often accepted trades look like this one.
 
 ## 4. The numbers it runs on
 All are in `PARAMS` in `desk.mjs`, with a label, and can be replaced without touching the code. The first four rows belong to the DynastyProcess value scale (expert consensus).
@@ -214,7 +214,7 @@ Goal "later" in dynasty (123 proposals): +1,492 next-year value that is likely t
 
 - **Dynasty: most of the promise arrives.** +5.6 promised, +4.9 [+4.1, +6.0] arrived (89%), 6% of the proposals leave you worse off. Small promises are the weak ones:
   those of 1 to 2 points a week brought 0.1 in truth (10 trades), and 30% of them cost you points. From 4 points on it is 8% (108 trades).
-- **The simple rule finds more for you, because it ignores the other side.** +5.6 points a week in truth, but 75% of its deals are ones he should refuse, and in truth they cost him 6.1 points a week.
+- **The simple rule finds more for you, because it ignores the other side.** +5.6 points a week in truth, but 75% of its deals are ones they should refuse, and in truth they cost him 6.1 points a week.
   Sorting by the smaller of both gains repairs that, and then +1.1 points are left for you.
 - **Redraft: not convincing.** Without future value a trade helps both sides only when both rosters fit badly. +1.1 points a week [-0.2, +2.3], 33% of the deals are bad for you, and a bigger promise did not make them safer.
   The simple rule arrives at +2.1, but 92% of its deals should be refused.
@@ -255,7 +255,7 @@ SYNTHETIC. The ten proposals that turned out worst for you in truth, out of all 
 ## 10. Negotiation, three teams, sequences
 - **Negotiation sheet.** The opening offer favours you by about as much as single experts disagree about such a package; when it goes further, the sheet says so.
   The fair target is about even at market price and still gives both sides a reason. The walk-away point is the last package that still keeps your goal, your spending limit and beats your next best deal. No fixed percentages.
-  SYNTHETIC: 95% of 88 proposals had room to negotiate. In the typical one he gets 19% less than he gives at market price in the opening offer, 5% less at the target, and 11% more at the walk-away point. Single experts differ by about 20% on such a package, so the opening is low but not absurd.
+  SYNTHETIC: 95% of 88 proposals had room to negotiate. In the typical one they get 19% less than they give at market price in the opening offer, 5% less at the target, and 11% more at the walk-away point. Single experts differ by about 20% on such a package, so the opening is low but not absurd.
 - **Three teams.** Every team must gain, and the trade is only shown when it beats the best two-team deal. SYNTHETIC: three-team deals existed for almost every team, but they beat the best two-team deal for only 25% (win now) and 31% (later) of the dynasty teams, and on average they were worse (6.6 against 7.3 points a week). In redraft, where good two-team deals are rare, they won for 88%. Use them there, or when two teams cannot agree.
 - **Sequences.** "Do B only if A was accepted." After A, both rosters are changed and B is checked again from the start. If A fails, B disappears. SYNTHETIC: a useful second step existed for 69% of the dynasty teams; the two steps together promised 9.8 points a week against 7.3 for the best single trade (on paper).
 

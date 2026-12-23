@@ -108,7 +108,7 @@ export function createPicks({ params, league, teams = [], nextDraft, prices = nu
   function atSlot(overall) {
     if (overall <= last) return { ...table[overall - 1], extrapolated: false };
     const a = table[last - 13], b = table[last - 1], f = (k) => b[k] * (b[k] / a[k]) ** ((overall - last) / 12), o = { ...b, slot: overall, label: null, extrapolated: true };
-    for (const k of ['expectedValue', 'consensusAtDraft', 'sd', 'pElite', 'pStarter', 'pUseful', 'lo95', 'hi95']) o[k] = a[k] > 0 ? f(k) : 0;
+    for (const k of ['expectedValue', 'consensusAtDraft', 'sd', 'pElite', 'pStarter', 'pUseful', 'lo95', 'hi95', 'value1y', 'value2y']) o[k] = a[k] > 0 ? f(k) : 0;
     o.pBust = 1 - o.pElite - o.pStarter - o.pUseful; return o;
   }
   /** Chances of each slot. A known slot is certain; an unknown original owner gives every slot the same chance. */
@@ -123,7 +123,7 @@ export function createPicks({ params, league, teams = [], nextDraft, prices = nu
   function evaluate(pick) {
     if (!(pick.round >= 1)) throw new Error('A pick needs a round of 1 or more');
     if (pick.slot && pick.slot > n) throw new Error(`Slot ${pick.slot} does not exist in a league with ${n} teams`);
-    if (pick.used || pick.season < nextDraft) return { status: 'used', label: label(pick), worth: 0, price: 0, market: null, gap: null, clear: false, slots: [], assumed: [], text: `${label(pick)} has already been used. It has no value of its own; value the player who was drafted.` };
+    if (pick.used || Number(pick.season) < Number(nextDraft)) return { status: 'used', label: label(pick), worth: 0, price: 0, market: null, gap: null, clear: false, slots: [], assumed: [], text: `${label(pick)} has already been used. It has no value of its own; value the player who was drafted.` };
     const years = pick.season - nextDraft, d = discount ** years, slots = slotsOf(pick), rows = slots.map((s) => ({ ...s, v: atSlot(s.overall) })), E = (k) => sum(rows.map((r) => r.p * r.v[k]));
     const charged = discount === params.discount.perYear ? params.discount.charged?.[format]?.[pick.round] : null; // what waiting costs is not what it is worth
     const ev = E('expectedValue'), worth = ev * d, price = E('consensusAtDraft') * (years > 0 ? (charged ?? discount) * discount ** (years - 1) : 1), market = prices?.price({ format, season: pick.season, round: pick.round, slots, n, years, origRosterId: pick.origRosterId }) ?? null;
@@ -176,7 +176,13 @@ export function createPicks({ params, league, teams = [], nextDraft, prices = nu
     const s = [...a].sort((x, y) => y.gap - x.gap), k = Math.floor(s.length / 3); return s.map((r, i) => ({ ...r, signal: i < k ? 'NFL likes him more' : i >= s.length - k ? 'NFL likes him less' : 'in line' }));
   }
 
-  /** Same shape as picksFromParams() in b-valuation/engine.mjs, so createEngine({ pickValue: board.pickValue }) works. */
-  const pickValue = (pick) => { const e = evaluate(pick); return { price: e.market ?? e.price, expected: e.worth, sd: e.sd ?? 0, years: e.years ?? 0 }; };
+  /** Same shape as picksFromParams() in b-valuation/engine.mjs, so createEngine({ pickValue: board.pickValue }) works. price12, price24: what the pick
+   *  costs one and two years later, on the scale of the pick table. Without them a first would look as if it never grew. */
+  const pickValue = (pick) => {
+    const e = evaluate(pick); if (e.status === 'used') return { price: 0, expected: 0, sd: 0, years: 0, price12: 0, price24: 0 };
+    const mean = (f) => sum(e.slots.map((s) => s.p * f(atSlot(s.overall)))), charged = params.discount.charged?.[format]?.[pick.round] ?? discount, cost = (y) => (y > 0 ? charged * discount ** (y - 1) : 1);
+    const later = (h) => (e.years >= h ? mean((v) => v.consensusAtDraft) * cost(e.years - h) : mean((v) => v[`value${h - e.years}y`] ?? v.expectedValue));
+    return { price: e.market ?? e.price, expected: e.worth, sd: e.sd, years: e.years, price12: later(1), price24: later(2) };
+  };
   return { format, teams: n, evaluate, equivalents, stillThere, moveUp, capitalCheck, atSlot, slotsOf, pickValue };
 }

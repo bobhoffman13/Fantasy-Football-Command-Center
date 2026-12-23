@@ -6,6 +6,7 @@ REAL = measured on real history: **tested** = the method had not seen the season
 the future. SYNTHETIC = invented leagues. EXECUTED = the app's own code was run. Details and commands: the report of each workstream.
 Rows marked ¹ were corrected after the independent statistics review (`review/1-statistics.md`), which repeated the main results with its own code. By its count the lab ran
 about 950 searches for an edge, so about 48 "significant" results are expected from chance alone. What survives a 5% false-discovery rate is named there.
+After that count about 90 more were tried (landing spot, look-alikes, sold firsts, liquidity).
 
 ## 0. Foundation (PI)
 | Hypothesis | Method | Evidence | Result | Confidence | Next |

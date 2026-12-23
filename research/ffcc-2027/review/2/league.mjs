@@ -57,8 +57,10 @@ export function build(W, { seed = 1, stage = 'august', me = 1, distort = null, c
   return { W, app, P, slots, scored, posNow, posRank: posNow, dyn, value, line, me, stage, week: week || 1, age: (i) => age(P[i], W.dates[today]), rows, rec, ppg };
 }
 export function desk(B, { me = B.me, sims = 300, ...over } = {}) {
-  B.app.myRoster = B.app.rosters.find((x) => x.roster_id === me); const lab = toLab(B.app, params), gate = check(lab), board = createPicks({ params: picks, ...lab.board });
-  return { lab, gate, board, D: deskFor(lab, { ...lab.desk, sims, pickValue: board.pickValue, ...over }) };
+  B.app.myRoster = B.app.rosters.find((x) => x.roster_id === me); const lab = toLab(B.app, params), gate = check(lab), board = createPicks({ params: picks, ...lab.board }), rank = (v) => Math.max(1, Math.min(400, Math.log(10376 / v) / 0.02343)), curve = (v) => (rank(v) + 12) ** -1.333;
+  // FIX=2: the smallest correction of fault 1. The growth of a pick is measured on the same rank curve as its price, not on the consensus scale.
+  const pickValue = process.env.FIX === '2' ? (a) => { const v = board.pickValue(a); return v?.price > 0 && v.price12 > 0 ? { ...v, price12: v.price * curve(v.price12) / curve(v.price) } : v; } : board.pickValue;
+  return { lab, gate, board, D: deskFor(lab, { ...lab.desk, sims, pickValue, ...over }) };
 }
 // What really happened (REAL points): every week the line-up with the best season rank among those who played; mean points a week from week a to b.
 export function truth(B, ids, a, b) { let s = 0; for (let w = a; w <= b; w++) { const can = ids.filter((i) => B.scored(i, w) !== null).map((i) => ({ id: i, positions: [B.P[i].pos], pos: B.P[i].pos, v: B.ppg(i, B.posNow) + (B.P[i].pos === 'TE' ? 1.5 : 0) })); s += optimalLineup(can, B.slots, (p) => p.v).starters.reduce((t, x) => t + (x.player ? B.scored(x.player.id, w) : 0), 0); } return s / (b - a + 1); }

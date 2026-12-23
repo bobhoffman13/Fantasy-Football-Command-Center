@@ -1,0 +1,22 @@
+// Two questions about the owner's own list and the Sunday pickup, on leagues of real players (positions and ranks on the screen, never names).
+// A. The report says an own opinion counts 24% / 15%. What does it count on the adapter's path?   B. Whom does the Sunday pickup drop in a dynasty league?
+import { build, desk, world, findTrades, isPick, keyOf } from './league.mjs';
+import { pickups } from '../../i-weekly/weekly.mjs';
+import { leaguePpg } from '../../shared/js/league.mjs';
+const W = world(2026), id = (pos, k, stage = 'august') => W.seasonal[stage][pos].filter((i) => W.players[i])[k - 1];
+// ---- A. the owner likes one receiver: 45th on the market's season list, 5th on his own
+const like = id('WR', 45), plain = build(W, { seed: 1, stage: 'august' }), own = build(W, { seed: 1, stage: 'august', distort: (k, p, i) => (i === like ? 4.5 : k) });
+const holder = plain.rows.find((t) => t.players.includes(like)), me = plain.rows.find((t) => t.id !== holder?.id && t.style === 'market').id;
+const a = desk(plain, { me, sims: 200 }), b = desk(own, { me, sims: 200 }), pts = (d, who) => leaguePpg((who ? d.D.engine : d.D.consensus) && d.lab.universe.byId.get(like), d.lab.league);
+console.log(`A. receiver 45 on the market list, 5 on the owner's: ${pts(a).toFixed(1)} points a game before, ${pts(b).toFixed(1)} after. With the promised 15% it would be about ${(pts(a) + 0.15 * (pts(b) - pts(a))).toFixed(1)}.`);
+console.log(`   the partner's view (consensus engine) of the same player: ${b.D.pointsOf(like, holder.id).toFixed(1)}; own opinion handed over as an opinion: ${b.D.opts.views ? 'yes' : 'no (opts.views is empty)'}`);
+const buys = (d) => findTrades(d.D, { goals: ['now'], show: 10, variants: 3 }).filter((x) => x.sides[me].gets.some((g) => keyOf(g) === like)); const x0 = buys(a), x1 = buys(b), best = x1[0];
+console.log(`   proposals of the best ten that buy him: ${x0.length} before, ${x1.length} after` + (best ? `; the best one promises ${best.gain.toFixed(1)} points a week; judged with the market's list the same trade is worth ${a.D.evaluate(best.trade, { method: 'linear' })[me].utility.lineupPerWeek.toFixed(1)}` : ''));
+// a whole noisy own list: every rank moved by about 35% (as far as single experts differ), eight versions
+let p = 0, q = 0, n = 0; for (let s = 1; s <= 8; s++) { let u = s * 7919; const rnd = () => ((u = (u * 48271) % 2147483647) / 2147483647), z = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(6.283 * rnd()), M = build(W, { seed: 1, stage: 'august', distort: (k) => k * Math.exp(0.35 * z()) }), d = desk(M, { me, sims: 100 }); for (const x of findTrades(d.D, { goals: ['now'], show: 3 })) { p += x.sides[me].utility.lineupPerWeek; q += a.D.evaluate(x.trade, { method: 'linear' })[me].utility.lineupPerWeek; n++; } }
+console.log(`   eight own lists that differ from the market by about a third of a rank: ${n} win-now proposals promise ${(p / n).toFixed(1)} points a week, the market's list sees ${(q / n).toFixed(1)} in the same trades`);
+// ---- B. Sunday, week 9: weekly projections from the season rank, nothing for a bye or an injured player
+let bad = 0, all = 0; const lines = []; for (const y of [2024, 2025, 2026]) for (const seed of [1, 2]) { const V = world(y), B = build(V, { seed, stage: 'week9' }), rows = new Map(); for (const [i, k] of B.posNow) { const P = B.P[i]; if (P.team && V.byes[P.team] !== 9 && !['IR', 'Out', 'Doubtful'].includes(P.status)) rows.set(i, { proj: B.ppg(i, B.posNow) * (0.85 + 0.3 * ((Number(String(i).slice(-2)) * 37 % 100) / 100)), team: P.team, week: 9 }); }
+  B.app.weekly = { set: { id: 'w' }, name: 'week', source: 'league', uploadedAt: B.app.now, week: 9, rows: [], byPlayerId: rows, diagnostic: null };
+  for (let t = 1; t <= 12; t++) { const { lab, D } = desk(B, { me: t, sims: 50 }), one = pickups({ ...lab.weekly, seasonValue: (z) => z.season })[0]; if (!one?.drop) continue; all++; const v = (i) => D.worth(i).price, o = one.drop, w = one.add; if (v(o.id) > 1.25 * v(w.id)) { bad++; lines.push({ price: v(o.id), text: `drop ${o.pos}, ${B.age(o.id).toFixed(0)}, overall ${B.dyn.get(o.id) ?? '-'}, price ${Math.round(v(o.id))} for ${w.pos}, ${B.age(w.id).toFixed(0)}, overall ${B.dyn.get(w.id) ?? '-'}, price ${Math.round(v(w.id))}, +${one.gain.toFixed(1)} points this week` }); } } }
+console.log(`B. dynasty, week 9: ${all} first pickup suggestions, ${bad} drop somebody worth at least a quarter more than the man picked up. The dearest:`); for (const l of lines.sort((x, z) => z.price - x.price).slice(0, 6)) console.log('   ' + l.text);

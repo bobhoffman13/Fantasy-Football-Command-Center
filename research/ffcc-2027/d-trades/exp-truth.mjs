@@ -8,9 +8,9 @@ import { rng, normal, hashSeed } from '../shared/js/prng.mjs';
 import { deskFor } from './node.mjs';
 import { findTrades, twoTeam, describe, tradeKey } from './trades.mjs';
 
-const PRICES = process.argv.includes('--real-prices') ? 'real' : undefined, LITERAL = process.argv.includes('--old-limits') ? { perPoint: { contend: 1500, middle: 750, build: 250 } } : {}, TAG = PRICES ? '_real_prices' : LITERAL.perPoint ? '_old_limits' : ''; // judge fairness with R1's measured prices
+const PRICES = process.argv.includes('--real-prices') ? 'real' : undefined, LITERAL = process.argv.includes('--old-limits') ? { perPoint: { contend: 1500, middle: 750, build: 250 } } : {}, FROM = Number(process.env.FROM || 0), TAG = (PRICES ? '_real_prices' : LITERAL.perPoint ? '_old_limits' : '') + (FROM ? '_fresh' : ''); // FROM=100: other leagues, never seen while the desk was built; // judge fairness with R1's measured prices
 const leagues = Number(process.argv[2] || 14), K = 0.15, SO = 1.7, TOP = 3, rows = [], worst = [], mean = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : NaN), SK = ['QB', 'RB', 'WR', 'TE'];
-for (const preset of ['dynastySfTep', 'dynasty1QbTep', 'redraftHalf']) for (let seed = 1; seed <= leagues; seed++) {
+for (const preset of ['dynastySfTep', 'dynasty1QbTep', 'redraftHalf']) for (let seed = FROM + 1; seed <= FROM + leagues; seed++) {
   const L = makeLeague(preset, { seed: 500 + seed }), rand = rng(hashSeed('truth', preset, seed)), sd = (p) => Math.min(3.1, p.ppg / 2.2), truth = Object.fromEntries(L.universe.players.map((p) => [p.id, Math.max(0, p.ppg + sd(p) * normal(rand))]));
   const a = K * SO * SO / 9.61, e = Math.sqrt(SO * SO - a * a * 9.61), own = Object.fromEntries(L.universe.players.filter((p) => SK.includes(p.pos)).map((p) => [p.id, Math.max(0, p.ppg + a * (truth[p.id] - p.ppg) + (sd(p) / 3.1) * e * normal(rand))]));
   const players = L.universe.players.map((p) => ({ ...p, ppg: truth[p.id] })), T = deskFor({ ...L, universe: { ...L.universe, players, byId: new Map(players.map((p) => [p.id, p])) } }, { me: 1, sims: 200 });

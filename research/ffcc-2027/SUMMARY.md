@@ -55,7 +55,7 @@ Trade results come from invented leagues, because nobody publishes how trades wo
 
 ## What failed
 - An own weekly forecast: worse than the experts of Sunday morning in six of six seasons.
-- Breakout lists, touchdown luck, buying the dip, contract years, college and athletic scores after the NFL draft: nothing.
+- Breakout lists, touchdown luck, buying the dip, contract years: nothing. For rookies, once the draft pick is known: college scores, athletic scores, the landing spot, "he reminds me of": nothing.
 - A new live draft engine, learning during the draft, famous draft strategies: no better than your assistant.
 - Reading rival managers. Only four habits repeat: how often they trade, how often they pick up players, how much they bid, whether they start absent players.
 - Line-ups by win chance, "ceiling" and "floor", planning for the play-off schedule, handcuffs, a bid planner: 0.00 to 0.01 wins.

@@ -90,6 +90,20 @@ All sixteen ideas with every field are in `innovations.json`.
 Next in line: quiet weeks (this week's list promises under 1 point over the season list in 78% to 81% of team-weeks), the price tag on substitutes (ready), an offer clock
 (six times as many trades in the week of the NFL Draft as at the end of June), a gap watch between trade prices and experts (small, one season).
 
+### All original ideas of the lab in one ranking (added at the end, with the results of the other workstreams)
+Every idea costs $0 a month. Hours are for a supervised session, after the bridge from Sleeper to the engines exists (about 25 hours for all of them together).
+
+| Rank | Idea nobody offers in this form | Expected value | Evidence | Complexity | Hours |
+|---|---|---|---|---|---|
+| 1 | **One Sunday list for five leagues:** who is out, which slot is empty, which free player would start, what to type into Sleeper | up to +0.64 wins per redraft league and season [0.40, 0.88], +0.10 per dynasty league | REAL points, SYNTHETIC rosters (I, R2) | medium: needs kickoff times and one fresh list | 6 |
+| 2 | **A trade page that does not believe its best idea:** own opinion at its earned weight, both sides, picks and cuts | +4.7 points a week [3.7, 5.8] per dynasty trade that is accepted, about two thirds of a win | SYNTHETIC league, REAL error sizes (D) | high | 14 |
+| 3 | **Pick calendar with the original owner** | a first costs 0.56 and is worth about 0.8 right after the draft; offered ones a tenth less | REAL, three classes (R1, C) | low | 2 |
+| 4 | **One line per dynasty team: which seasons count** | up to +28 to +44 title points over three or five seasons against sitting still; two thirds of it if any fitting trade is taken | SYNTHETIC, checked for one year (F) | low: two lines of rules | 2 |
+| 5 | **Dated forecasts: does my list beat the market?** | nothing in 2027; afterwards the right weight for the own opinion | method tested, no own data yet (N) | low, but only if saved from now on | 5 |
+| 6 | **Two prices per player** | 62% right at equal price, 72% if the forecasts differ by two points | REAL (B) | part of 2 | - |
+| 7 | **What is left after a year** beside every gain | keeps you out of bad trades; 47 [29, 61] of 100 | REAL (R1) | part of 2 | - |
+| 8 | **"Not checked" instead of silence** | trust; no wins of its own | EXECUTED (A, J) | low | 1 |
+
 **My own doubts.** Ideas 5, 6 and the quiet weeks will not win games by themselves. They stop you from spending effort where nothing is to be gained. Ideas 1 to 4 can win
 something, but in tenths of a win. My rough conversion for idea 2: 21 points a season are 1.2 a week, and by workstream E's table (2.4 points a week equal 2.7% win probability) that
 is about 0.2 wins in 14 weeks, if the player starts. One lucky week is worth five times as much.

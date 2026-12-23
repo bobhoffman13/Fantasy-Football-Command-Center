@@ -17,7 +17,7 @@ Updated by the PI after every phase. If a session stops, start with this file.
 | Foundation, data rebuild, real-league loader | done | `shared/`, `CONTRACTS.md`, `BRIEFS.md` |
 | A audit | **done**. Three patches in this order: repairs, pickups, offline. All release steps tried on `main` and `lead/next` (`a-audit/combined/steps.sh`), twenty untidy league states on all screens (`states.sh`) | `a-audit/combined/README.md`, `DEFECTS.md` |
 | B valuation, C picks, D trades | **done**, corrected after the statistics, software and football reviews (three looks). `d-trades/run_all.sh replay` rebuilds the results with real players | `b-valuation/`, `c-picks/`, `d-trades/` |
-| Bridge from the app's data to the engines, try-out script | **done**, rehearsed with 20 untidy league states and 41 real dynasty leagues from public files; never saw a live answer from Sleeper | `adapter/` |
+| Bridge from the app's data to the engines, try-out script | **done**, rehearsed with 21 untidy league states and 41 real dynasty leagues from public files; never saw a live answer from Sleeper | `adapter/` |
 | E models, R real leagues, N accountability, G draft, H opponents, J data, L architecture, M competitors | **done** | their directories |
 | F several seasons, I weekly decisions | **done** | `f-seasons/`, `i-weekly/` |
 | K three designs and gallery | **done**: revised after the critique, 48 pictures, three videos. After a change of a design: `node k-ux/shared/inline.mjs <design>`, `node k-ux/gallery/shoot.mjs --only=<design>`, `node k-ux/gallery/build.mjs`, `node k-ux/gallery/check.mjs` | `k-ux/` |

@@ -180,7 +180,8 @@ function derived(f) {
   }[f.list.source];
   return [
     f.after &&
-      `The season of ${f.after} is over. This is your league as it goes into ${f.after + 1}, before its rookie draft: no games, no injuries, everybody a year older.`,
+      `The ${f.playing == null ? '' : 'regular '}season of ${f.after} is over. This is your league as it goes into ${f.after + 1}, before its rookie draft: no games, no injuries, everybody a year older.` +
+        (f.playing == null ? '' : ` Your play-offs still run${f.playing ? `, and the deadline was week ${f.playing}: Sleeper may take no trade until they are over` : ''}.`),
     from &&
       `Points per game: ${from}, through what players at these ranks scored in 2020 to 2025${f.scored ? ', mixed with what they have scored this season' : ''}.`,
     f.own &&

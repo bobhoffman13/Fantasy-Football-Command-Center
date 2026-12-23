@@ -147,6 +147,7 @@ export function comingSeason(app) {
   return {
     ...app,
     ahead: true,
+    playing: app.league.status === 'in_season' && app.nflState?.season_type !== 'off' ? number(league.settings.trade_deadline) % 99 : null, // the play-offs still run
     league: { ...app.league, season: String(next), status: 'pre_draft' },
     nflState: { season: String(next), season_type: 'off', week: 0, display_week: 0 },
     rosters: app.rosters.map(fresh),
@@ -756,6 +757,7 @@ function factsOf({
     // The owner's list when it is an opinion beside the market's order.
     listIsTruth: ownListIs === 'truth',
     after: app.ahead ? league.season - 1 : null, // seen as next season, see comingSeason()
+    playing: app.playing ?? null, // null: finished, otherwise the deadline that has passed (0: none)
     // A dynasty list says nothing about this season, and as a forecast of next year's prices it was worth nothing either.
     unused: list.source !== 'dynasty' && app.ranking?.rows?.length && app.ranking.type === 'dynasty' ? app.ranking.name || 'Your dynasty list' : null,
     own: own ? { name: own.list.name || null, players: own.ranks.size, days: own.list.uploadedAt ? (now - own.list.uploadedAt) / 864e5 : null } : null,

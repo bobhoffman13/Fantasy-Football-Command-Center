@@ -240,6 +240,12 @@ const STATES = {
   'nobody has traded a pick': [league((a) => (a.tradedPicks = [])), JANUARY],
   'team names with stars, pipes and line breaks': [league((a) => a.users.forEach((u, i) => (u.metadata = { team_name: ['**Win\nNow**', 'A | B', '# 1 _Team_', '`code`'][i % 4] }))), JANUARY],
   'a kicker and a defence in the line-up': [league((a) => a.league.roster_positions.splice(-2, 2, 'K', 'DEF')), JANUARY],
+  // the week before Christmas, when somebody reads the report and tries the script the same evening
+  'play-offs are running': [
+    league((a) => (a.rosters.forEach((r, i) => Object.assign(r.settings, { wins: 12 - i, losses: 2 + i, ties: 0 })), (a.league.settings.trade_deadline = 12)), { ...OVER, status: 'in_season' }),
+    { ...NOVEMBER, week: 16, display_week: 16 },
+    /The regular season of 2027 is over\. This is your league as it goes into 2028.*Your play-offs still run, and the deadline was week 12: Sleeper may take no trade until they are over\./,
+  ],
   // The case above has the slots but nobody owns a kicker, so it missed that the engine cut him to make room. Real leagues found it.
   'a kicker and a defence on every full roster': [league(withKickers), JANUARY],
   // 12 of 19 real dynasty scorings take two points for an interception; the script used to refuse all of them

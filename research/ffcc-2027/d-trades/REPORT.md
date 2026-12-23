@@ -1,48 +1,48 @@
 # D. Trades: finding them, judging them, negotiating them
 
 Labels: **REAL** = historical data. **SYNTHETIC** = invented leagues with a hidden truth; it shows whether the arithmetic works, not that it
-wins in real football. **ASSUMED** = a choice, not a measurement. Intervals in square brackets are 95%.
+wins in real football. **ASSUMED** = a choice, not a measurement. Square brackets are 95% intervals.
 The real trades come from public dynasty leagues of one operator with paying members (full PPR, mostly 12 teams, 2019 to 2021). Your leagues may behave differently.
-Updated on December 23 after the statistics review: section 4a says what changed and what it did to the results.
+Last version, December 23, after the statistics review and two looks of the football review. Section 4a says what changed and what it did to the results.
 
 ## 1. The short version
 
-1. **Own opinions about players make a trade finder look much better than it is.** (REAL points, invented leagues) Let it choose the best of 10,000 possible trades with
-   own projections at full weight, and it promises 11.9 points a week. 6.5 arrive. The more trades it searches, the bigger the gap. The opinion tested was workstream E's model, not your ranking.
-2. **The cure is simple: believe an opinion only as much as it has earned.** (REAL) That is 24% [13, 34] over all players and 15% [4, 27] for one player against others at his position.
-   With both shares the promise becomes honest (REAL points, invented leagues): 7.8 promised, 7.1 arrived [5.7, 8.3]. It did not prove that it finds *better* trades (+0.6 points [-1.4, +2.5]).
-   Most of the gain comes from fitting rosters together, not from knowing players better than the experts.
-3. **Half of a price advantage is gone after a year. The engine now counts it that way.** (REAL) In 15,698 accepted trades 47% [29, 61] of the price gap between the two sides was left 12 months later.
-   The next-year numbers of the first version delivered 65% [48, 77] of what they promised. The new ones deliver 98% [79, 114]. It cuts both ways: the future value you pay to win now also costs only about half.
-4. **Do not punish a trade because many were searched.** (REAL points, invented leagues) That popular correction made the real result worse: -1.0 points [-1.7, -0.3].
-5. **For resale value a year later, a ranking from last season's production is worthless and buying dips loses.** (REAL) Of the disagreement with the
-   market, -4% [-9, +1] came true for production, -26% [-39, -15] for buying players whose price fell. Age is the opinion that works: 64% [40, 86].
-6. **People who trade do not split the difference, and they rarely both get a better line-up.** (REAL) The price balance tells you almost nothing about which deal happened
-   (51 to 52 out of 100, 50 is a coin flip). "Both line-ups must get better" is even a bad rule (44 out of 100). What tells you more: the points flow to the team with the better record (64 to 65 out of 100).
-7. **You cannot learn one manager's habits from his trades.** (REAL) Only 6% [4, 9] of how one-sided a trade is belongs to the person. You would need about
-   15 trades of one person; the average manager makes fewer than 4 a year. So the engine gives reasons and levels, never "72% chance of a yes".
-8. **Against simple rules (SYNTHETIC):** in dynasty the proposals gained 4.7 points a week in truth [+3.7, +5.8] and 6% left you worse off. The simple rule "equal price, sorted by my line-up gain" arrives at 5.6, but the other side should refuse 75% of its deals.
-   In redraft the engine is not convincing: +1.1 [-0.2, +2.3], 33% bad for you.
-9. **Give the engine the price list of your app, but only its order.** Real managers paid a stable price per rank (REAL). With `list` the desk uses that price, and packages add up without a star factor.
-   Never tested: whether FantasyCalc's order is as good as the experts' order that was measured.
-10. **The app's current finder** (SYNTHETIC): its trades are worth about nothing in truth (-0.3 points a week [-0.9, +0.3] in dynasty), and the other side should refuse 52% of them.
+1. **The promises now hold in real football.** (REAL players, points and prices; invented rosters; six seasons, 72 leagues) To win now: 4.9 points a week promised in August and 4.9 [4.4, 5.3] arrived; before week 9 6.3 and 6.0 [5.3, 6.7]. For later: +728 next-year value promised in August and +823 [490, 1,156] arrived; before week 9 +937 and +1,172 [935, 1,410]. (On that scale the 24th player of the list is worth about 2,600, the 60th about 1,000.)
+2. **On real rosters too.** (REAL, 520 dynasty leagues of 2020) To win now 5.8 promised and 4.7 [4.5, 5.0] arrived, so about 81% of it; for later +902 and +1,062 [982, 1,150]. Managers who bought points that same day got 3.9 [3.2, 4.6] from their own trade, and the engine's best idea for the same team would have brought 5.1 [4.3, 5.8]. The difference, +1.2 [0.1, 2.1], is just outside chance, for the third version of the engine that was tried on these leagues. Nobody was asked whether they would have said yes.
+3. **One in five still goes wrong.** Injuries and surprises stay. Under two points a week a proposal is a coin flip, so none is shown.
+4. **Own opinions make a trade finder look much better than it is.** (REAL points, invented leagues) Let it choose the best of 10,000 possible trades with own projections at full weight, and it promises 11.9 points a week. 6.5 arrive.
+   The cure is to believe an opinion only as far as it has earned: 24% [13, 34] over all players, 15% [4, 27] for one player against others at his position. Then 7.8 are promised and 7.1 [5.7, 8.3] arrive. The opinion tested was workstream E's model, not your ranking.
+5. **Half of a price advantage is gone after a year, and age counts in full.** (REAL) In 15,698 accepted trades 47% [29, 61] of the price gap between the two sides was left 12 months later. What the age table says comes on top, and half of what the pick table says.
+   Of 100 points of next-year value promised that way 107 [89, 124] arrived. The first version delivered 65.
+6. **Do not punish a trade because many were searched, and do not search wider.** (REAL points) The popular penalty made the result worse: -1.0 points a week [-1.7, -0.3]. A search five times as large finds prettier trades on paper and no better ones in reality.
+7. **For resale value a year later, a ranking from last season's production is worthless and buying dips loses.** (REAL) Of the disagreement with the market, -4% [-9, +1] came true for production, -26% [-39, -15] for buying players whose price fell.
+8. **People who trade do not split the difference, and they rarely both get a better line-up.** (REAL) The price balance tells you almost nothing about which deal happened (51 to 52 out of 100, 50 is a coin flip).
+   What tells you more: the points flow to the team with the better record (64 to 65 out of 100).
+9. **You cannot learn one manager's habits from his trades.** (REAL) Only 6% [4, 9] of how one-sided a trade is belongs to the person. You would need about 15 trades of one person; the average manager makes fewer than 4 a year.
+   So the engine gives reasons and levels, never "72% chance of a yes".
+10. **Give the engine the order of your app's market prices, and your own list as an opinion.** Real managers paid a stable price per rank (REAL). Never tested: whether FantasyCalc's order is as good as the experts' order that was measured.
+11. **The app's current finder** (SYNTHETIC): its trades are worth about nothing in truth (-0.1 [-0.5, 0.3] points a week in dynasty).
 
 ## 2. What was asked
 Find trades without checking every combination; judge them from every side; handle three teams and "do B only if A worked"; give an opening offer, a fair target and
 a walk-away point; never invent a probability of acceptance. Then try to break it: missed trades, trades that are bad in truth, the winner's curse, real accepted trades against fakes.
 
 ## 3. How it works
-- **Values come from workstream B.** The partner is judged with the expert consensus only, you with your own projections after they have been pulled toward the consensus.
-- **Next-year value** counts a price gap only as far as it lasts: 47% (section 4a).
-- **Two goals, never added up.** "Win now" means at least 0.5 points a week more, paid for with a limited amount of next-year value. "Later" means more next-year value for a limited loss of points.
+- **Everybody is judged with the market's order** (the app's FantasyCalc list; in these tests the expert consensus). Your own list and projections are an opinion: they move only your side, and only by the share an opinion has earned. A switch counts your list in full (`ownListIs: 'truth'` in the adapter).
+- **Next-year value** counts a price gap only as far as it lasts (section 4a).
+- **Two goals, never added up.** "Win now" means at least 2 points a week more for you, paid for with a limited amount of next-year value. "Later" means more next-year value for a limited loss of points.
   Which goals make sense depends on the title chance: contender, middle, rebuilder. In redraft leagues only "win now" exists.
+- **Quarterbacks.** In Superflex no proposal leaves you or a partner with fewer than two of the 26 best quarterbacks. One that leaves you fewer than three says what the third is worth: about 2 points a week on real players, most of it not in the numbers.
+- **What the numbers leave out stands under the proposal, in one sentence each:** you give clearly more than you get ("open at the full price"); a player counts as out until the end (four in ten such players came back); a team without a chance pays with its own first.
+- **A shorter version of every deal** (`simpler`): the fewest pieces that keep both main players and three quarters of the gain. REAL points: 19% of the proposals have one, with 4.9 pieces cut to 3.6. Followed instead of the long version it brought -0.36 points a week [-0.65, -0.07] in a trade to win now, and -245 [-328, -161] next-year value in a trade for later (72 league dates)
+- **Untouchable players and picks** can be named, yours and theirs (`untouchable`).
 - **Finding.** For each rival the 11 most useful pieces of both teams are combined up to 3 for 2. A fast line-up check (exact when everybody always plays) removes most of them.
   Then the engine of B checks the best ones exactly, and the best version of each target is improved piece by piece over both full rosters.
 - **Rules are assertions.** One owner per player and pick, roster size with cuts, injured reserve and taxi, picks already traded away, a legal line-up for both teams, trade deadline. A trade that breaks one is not shown.
 - **Reasons in words** for both sides, a level (they should refuse, long shot, could go either way, good reason) and the direction: how often accepted trades look like this one.
 
 ## 4. The numbers it runs on
-All are in `PARAMS` in `desk.mjs`, with a label, and can be replaced without touching the code. The first four rows belong to the DynastyProcess value scale (expert consensus).
+All are in `PARAMS` in `desk.mjs`, with a label, and can be replaced without touching the code. The first four rows belong to the DynastyProcess value scale (expert consensus) and are not used when the engine gets a list.
 
 | Parameter | Value | Label | Source |
 |---|---|---|---|
@@ -54,85 +54,88 @@ All are in `PARAMS` in `desk.mjs`, with a label, and can be replaced without tou
 | Weight of own points projections, whole position | 24% [13, 34] | REAL | overall share of workstream E's model, players resampled (`review/1/results/a9_curse.json`). It mixes both kinds of opinion, so for a whole position it is a cautious value |
 | Weight of own points projections, one player against his position | 15% [4, 27] | REAL | same file; measured on earlier seasons only it was 13 to 16% in every year (`results/curse_real_points.json`) |
 | Weight of your own dynasty values | 0% | REAL | `results/curse_real_resale.json` |
-| Weight of the age effect | 65% | REAL | same file, 64% Superflex, 68% 1QB |
-| Weight of workstream C's pick edge | 50% | REAL in part | fits the +15.6% that picks gained in a year at equal price (`who_wins.json`) |
+| Weight of the age table | 100% | REAL | 1.20 [0.97, 1.45] when the judged season is left out of the table, 1.12 [0.91, 1.41] when its neighbours are left out too (`results/age_trust.json`). Until December 23: 65%, measured on a coarser table |
+| Weight of workstream C's pick edge | 50% | REAL in part | fits the +15.6% that picks gained in a year at equal price (`who_wins.json`); measured on the scale of the price |
 | Price advantage left after 12 months | 47% [29, 61] | REAL | R1, 15,698 trades; the number is read from B's `MARKET.lasting`, so there is one source. Used for every difference between what a side gets and gives, for both sides |
 | Part of a predicted line-up gain that arrives | 87% | REAL | `results/curse_real_points.json` |
+| Smallest gain shown to win now (`minPoints`) | 2 points a week | REAL | below that a proposal was a coin flip on real players (review 2) |
+| Gain that counts as a reason for the partner (`partnerPoints`) | 0.5 points a week | ASSUMED | |
+| Starting quarterbacks in Superflex (`quarterbacks`) | never under 2 for you and the partner, warning under 3, the 26 best count | REAL | 40 proposals that left fewer than two promised 4.3 points, 1.4 arrived (review 2) |
 | What a weekly point is worth in next-year value (`perPoint`) | 560 contender, 320 middle, 170 rebuilder | ASSUMED, the numbers are REAL quartiles | **your decision**, see 4a; best player is about 10,400 |
 | Share of the roster's next-year value one trade may cost (`spend`) | 6%, 2%, 0% | ASSUMED | **your decision** |
-| Smallest gain worth a message | 0.5 points a week, or 10% of the bigger side in next-year value (`minPoints`, `minLater`) | ASSUMED | **your decision** |
+| Smallest gain for later (`minLater`, `leastLater`) | 10% of the bigger side in next-year value, and at least 150 | ASSUMED, JUDGEMENT | **your decision**; under 150 it is noise (review 2) |
+| "Open at the full price" (`openAt`) | under 87% of the market price | JUDGEMENT | 67 of 1,441 win-now proposals on real players (review 2) |
 
 `deskFor(L, { prices: 'real' })` judges every deal with R1's measured prices (dynasty only): packages then add up without a star factor, and the window is 1.14 to 1.34 times.
-With `list` (section 4a) they add up too, and the window is 1.13 to 1.32 times: the closest quarter and half of the accepted trades on the rank curve (REAL, `results/lasting_check.json`).
-All other numbers in this report use consensus values. On that scale R1's larger sample gives 1.19 and 1.50 for deals with players and picks (n 13,460), close to the two values above.
+With `list` they add up too, and the window is 1.13 to 1.32 times: the closest quarter and half of the accepted trades on the rank curve (REAL, `results/lasting_check.json`).
 
-## 4a. What the review changed, and what it did to the results
-**1. Next-year value counts only what lasts.** The first version added up paper gains in full. Now the price gap between the two sides counts 47%. What is known about age and picks is added on top, as before.
-A player you have to cut counts in full, and so does what a team owns. The rule holds for you and for the partner, in the search and in the exact check. REAL test on 15,698 accepted trades, one year later:
+## 4a. What the reviews changed, and what it did to the results
+**After the statistics review**
+- *Next-year value counts only what lasts.* The first version added up paper gains in full. Now the price gap between the two sides counts 47%, and what is known about age and picks is added on top. A player you have to cut counts in full, and so does what a team owns.
+- *Any price list works.* `deskFor(L, { list })` takes a list in order, or values on any scale, and uses only the ranks (dynasty). R1's curve turns a rank into a price: `10000 x ((rank + 12) / 13) ^ -1.333` in Superflex, `^ -1.498` in 1QB.
+  On that curve two players for one star come to 94% [87, 106] of him in Superflex and 90% [76, 110] in 1QB (REAL, `review/1/results/a6_market.json`), so no star factor is needed.
+- *Own opinions get two weights*, 24% and 15%.
 
-| Next-year gain counted as | Part of the promise that arrived |
-|---|---|
-| First version: the whole gap | 65% [48, 77] |
-| 47% of the gap, market drift taken off a second time (first suggestion) | 106% [82, 125] |
-| **47% of the gap (used now)** | **98% [79, 114]** |
+**After the football review** (`review/2-football.md`)
+- *Picks grew on the wrong scale.* The growth of a pick was measured on one price scale and its price on another. A fourth-round pick bought for 148 counted 806 a year later, so the goal "later" sold good players for late picks. Growth is now measured on the scale of the price.
+- *Your list was believed completely* on the way through the adapter. Now the market's order sets the prices and yours is an opinion.
+- *Gains under 2 points are gone*, quarterbacks are protected, players can be untouchable.
 
-The 47% was measured with the drift of the whole market in it, so the drift must not be taken off again. Trades of players only: 97% [53, 140].
+**The last correction.** The replay of two seasons nobody had looked at (2021 and 2022) showed that August trades for now cost more next-year value than promised: -438 promised, -615 real. The weight of ageing, 65%, came from another, coarser table. The table in use earns full weight.
 
-**2. Any price list works.** `deskFor(L, { list })` takes a list in order, or values on any scale, and uses only the ranks (dynasty). R1's curve turns a rank into a price: `10000 x ((rank + 12) / 13) ^ -1.333` in Superflex, `^ -1.498` in 1QB.
-On that curve packages add up without a star factor: two players for one star come to 94% [87, 106] of him in Superflex and 90% [76, 110] in 1QB (REAL, `review/1/results/a6_market.json`). Two lists with the same order and different scales give the same proposals (tested).
+**After the reviewer's second look** (24 other leagues at both dates, 3,021 proposals, `review/2/second.mjs`)
+- The reviewer would now follow both lists, but not take one proposal for a sure thing.
+- *One of the corrections was wrong and is out again.* Middle teams paid less for a point late in the season. That was the reviewer's own idea. Without it their win-now trades before week 9 bring 1.0 points a week more [0.1, 2.0], at no visible price (-30 [-119, 104] next-year value). Likely, not proved.
+- *The partner keeps two quarterbacks too.* Before, 92 of the 3,021 proposals left them fewer, 13 none. It costs you 0.2 points a week in August and nothing before week 9.
+- *Sentences for what the numbers leave out*, and no "later" proposal under 150.
+- *No gain, not built:* a price floor of 95%, at most three pieces in a deal (-1.5 points), counting the third quarterback or injured reserve in the numbers, bye weeks (0.03 wins a season).
 
-**3. Own opinions get two weights.** 24% for how high a whole position is seen, 15% for one player against others at his position. REAL points, invented leagues, best of 10,000: 7.8 promised, 7.1 arrived; with one weight 8.0 and 7.0.
+**What it did.** REAL players, points and prices, rosters drafted at random, every team once the owner, its three best proposals per goal followed to week 15 and to the prices of the next summer.
 
-**Before and after** (SYNTHETIC, points a week; "same code today" separates my changes from the new pick prices and the weaker opinions of the test world). The last column was measured again after the reviews: the invented leagues stand before their rookie draft, and a first of next year is now worth 0.56 of a first of this year until that draft is over, as it is in real leagues:
-
-| | First version, as reported | Same code today | **Now** |
+| | Before the football review | After it | **Now** |
 |---|---|---|---|
-| Dynasty, win now: proposals | 144 | 142 | 142 |
-| ... promised, arrived | +5.1, +4.9 [+3.9, +6.0] | +4.9, +4.6 [+3.7, +5.6] | +5.3, +4.7 [+3.7, +5.8] |
-| ... bad for you | 3% | 4% | 6% |
-| Dynasty, later: proposals | 141 | 141 | 129 |
-| ... next-year value shown | +2,015 | +1,937 | +1,354 |
-| ... of that likely to last | not known | +1,391 | +1,354 |
-| ... points a week that arrived | -1.1 [-2.1, -0.1] | -1.2 [-2.2, -0.2] | -1.4 [-2.5, -0.2] |
-| Redraft: proposals, arrived, bad for you | 72, +1.0 [-0.4, +2.3], 36% | 67, +1.1 [-0.2, +2.4], 33% | 68, +1.1 [-0.2, +2.3], 33% |
-| Search: best gain found, best ten found | 87%, 68% | not run | 92%, 73% |
+| Seasons, leagues, proposals | 4, 12, 835 for now | 6, 36, 2,224 for now | 6, 36, 2,227 for now |
+| August, win now: points promised, arrived | 4.6, 4.4 | 4.9, 4.9 | **4.9, 4.9 [4.4, 5.3]** |
+| ... line-up worse | 28% | 19% | **19%** |
+| ... next-year value promised, arrived | -545, -514 | -448, -670 | **-462, -472 [-648, -296]** |
+| Week 9, win now: points promised, arrived | 5.6, 5.2 | 5.9, 5.6 | **6.3, 6.0 [5.3, 6.7]** |
+| ... line-up worse | 24% | 21% | **20%** |
+| August, later: next-year value promised, arrived | +900, **-34** | +685, +754 | **+728, +823 [490, 1,156]** |
+| Week 9, later: next-year value promised, arrived | +1,032, +448 | +838, +1,154 | **+937, +1,172 [935, 1,410]** |
 
-**Better:** the next-year numbers now hold. Counted that way the proposals for later gain about as much as the old ones (+1,354 against +1,391 points of value that is likely to last). Only 28% of the old proposals for later would still be made (the same check passes 100% of the new ones).
-**Worse:** there are fewer proposals for later (129 instead of 141), the gain they show is 30% smaller, and they cost 1.4 instead of 1.2 points a week.
-Win-now proposals promise 0.6 points more than arrives instead of 0.3, and 6% instead of 4% are bad for you. The intervals overlap, so none of the differences in points is proven. This is the honest version, so it stays.
+The first column is the reviewer's sample (2023 to 2026), the others have six seasons and other leagues, so compare promise with result, not column with column.
+On 15,698 accepted trades 90 [76, 107] of 100 promised points of next-year value arrived with the old pick growth, 117 [98, 133] after the pick correction and 107 [89, 124] now (REAL, `results/lasting_check_curve.json`).
 
-**What your three limits mean now**
-- **What a weekly point is worth in next-year value (`perPoint`): changed.** The old 1,500, 750 and 250 were paper value. The limit has two jobs: the most a team pays for a point, and the least it takes for one.
-  New: 560 for a contender, 320 in the middle, 170 for a rebuilder. These are the quartiles of 1,141 accepted trades in which one side bought line-up points (REAL: 167, 316, 556).
+**What your limits mean**
+- **What a weekly point is worth in next-year value (`perPoint`).** The most a team pays for a point, and the least it takes for one: 560 for a contender, 320 in the middle, 170 for a rebuilder. These are the quartiles of 1,141 accepted trades in which one side bought line-up points (REAL: 167, 316, 556).
   So a contender pays no more than three of four buyers did, and a rebuilder takes no less than three of four sellers got.
-- **Smallest next-year gain worth a message (`minLater`, 10% of the bigger side): kept.** It is stricter now, because the gain must be one that is likely to last. In 80% of accepted trades one side gained that much (REAL).
-- **Share of your roster one trade may cost (`spend`, 6%, 2%, 0%): kept.** It now means what it says: value that is really gone a year later. It matters: 58% of the win-now proposals cost more than half of the limit.
+- **Share of your roster one trade may cost (`spend`, 6%, 2%, 0%).** Value that is really gone a year later.
+- **Smallest next-year gain worth a message (`minLater`, 10% of the bigger side).** In 80% of accepted trades one side gained that much (REAL).
 
 ## 5. Does it find the best trades?
-SYNTHETIC. All possible trades in the price window were checked in 20 small and full leagues (34 searches by goal; in 16 of them at least one trade passed all rules), then compared with the fast search.
+SYNTHETIC. All possible trades up to 2 for 2 in the price window were checked in 32 full leagues, up to 580,000 per team, and compared with the fast search.
 
 | Pieces per team in the search | Best trade: gain found | Of the ten best targets found | Worst league |
 |---|---|---|---|
-| 7 | 82% [70, 92] | 54% [41, 67] | nothing |
-| **11 (used)** | **92% [86, 98]** | **73% [62, 83]** | 61% |
-| 18 | 93% [86, 98] | 80% [71, 88] | 61% |
+| 7 | 90% [83, 95] | 57% [49, 66] | nothing |
+| **11 (used)** | **98% [96, 99]** | **80% [73, 87]** | 85% |
+| 18 | 98% [96, 99] | 90% [84, 96] | 81% |
 
-Read it like this: the best proposal is usually nearly as good as the best trade that exists. The list of ten misses about a quarter. In the worst league the best proposal reached 61% of the best trade.
-In 3 of 4 small Superflex leagues no trade passed the rules at all, for either goal. The stricter next-year rule leaves fewer trades to find, so these numbers are not fully comparable with the first version (87% and 68%).
-The fast line-up estimate agrees with B's engine (correlation 0.97, average difference 0.36 points a week, 1,372 trades).
+**Wider is not better.** With 18 pieces and more tries the list of ten is more complete, but on real players it earned nothing: 5.1 points a week arrived in August with both, before week 9 5.4 instead of 5.8 (REAL players, 24 leagues, four seasons). It takes 2.5 times as long. The extra finds are the ones that look good by accident.
 
 Time in a real browser (Chromium; the lab machine was busy, so these are upper values). 4 times slower stands for a phone.
 
-| Step | Superflex dynasty | Same, 4 times slower | Redraft | Same, 4 times slower |
+| Milliseconds | Superflex dynasty, desktop speed | Superflex dynasty, 4 times slower | Redraft, desktop speed | Redraft, 4 times slower |
 |---|---|---|---|---|
-| Load the league and all teams | 0.29 s | 1.06 s | 0.10 s | 0.36 s |
-| Find proposals with all partners | 0.71 s | 2.56 s | 0.25 s | 0.96 s |
-| ... longest pause for one partner | 0.09 s | 0.32 s | 0.03 s | 0.13 s |
-| Check five proposals in full, with title odds | 0.11 s | 0.47 s | 0.06 s | 0.24 s |
-| One negotiation sheet | 0.01 s | 0.04 s | 3 ms | 0.01 s |
-| Three-team trades | 0.06 s | 0.23 s | 0.03 s | 0.11 s |
+| Set up the league | 257 | 931 | 126 | 423 |
+| Find trades with all partners | 815 | 3,180 | 69 | 235 |
+| ... the slowest single partner | 102 | 659 | 25 | 67 |
+| Full check of five proposals (title odds) | 107 | 434 | 0 | 1 |
+| One negotiation sheet | 7 | 17 | - | - |
+| Answer to an offer, slowest of 20 | - | - | - | - |
+| Three-team trades | 68 | 188 | 42 | 215 |
 
-Memory: 15 MB in the browser. Searching sequences takes 3.4 s in Node, so run it only when asked. Search one partner at a time in the app, so the screen never freezes for the whole search.
+Memory: 15 MB in the browser. Searching sequences takes a few seconds in Node, so run it only when asked. Search one partner at a time in the app, so the screen never freezes for the whole search.
 
 ## 6. The winner's curse
 The finder shows the best of thousands of trades. The best-looking one is partly the best and partly the one whose errors happen to point upward.
@@ -164,13 +167,12 @@ disagreements with the market, and there averaging gained nothing (+0.1 [-0.6, +
 | Opinion that disagrees with the market | Part that came true, Superflex | 1QB |
 |---|---|---|
 | Ranking from last season's production | -4% [-9, +1] | -2% [-5, +2] |
-| Age: young up, old down | 64% [40, 86] | 68% [49, 84] |
+| Age, coarse groups from earlier years only | 64% [40, 86] | 68% [49, 84] |
+| Age, the table of workstream B, judged season left out | 120% [97, 145] | not measured |
 | Momentum: rose in the last 3 months | 26% [14, 41] | 31% [16, 47] |
 | Buying the dip | -26% [-39, -15] | -31% [-49, -16] |
 
-Shrinking turns the two worthless opinions from losses into gains. For the good ones it made no clear difference.
-
-**Recommendation:** pull every opinion toward the consensus by the share it has earned, measured every year; no penalty for the number of trades searched, no higher minimum gain.
+**Recommendation:** pull every opinion toward the consensus by the share it has earned, measured every year; no penalty for the number of trades searched.
 
 ## 7. Do real trades look like the ones we propose?
 REAL. 3,363 accepted trades from the 2020 season, both rosters rebuilt as they were just before the trade. Each real trade is compared with fakes.
@@ -188,76 +190,134 @@ The number is how often the real trade scores higher than its fake. 50 means the
 - **Need and timeline add a little beyond value, not a lot.** They help choose the partner. They cannot tell you whether that manager will say yes.
 - The best single sign: line-up points go to the team with the better record (64 [63, 66] and 65 [64, 66]). In 68% [66, 70] of real trades they did.
 - "Both line-ups gain" scores 44 [43, 46]: worse than a coin flip. Real managers rarely think like that.
-- Next-year value goes to the team with the worse record (59 [57, 60] and 60 [59, 62]). With the next-year values of the first version it was 56 and 57, so the corrected values also describe real trades better.
+- Next-year value goes to the team with the worse record (59 [57, 60] and 60 [59, 62]).
 - Only 3.4% of real trades get "could go either way" or better from us on both sides, fakes of equal price 2.0%. The engine is much pickier than people are. It ranks trades; it does not imitate managers.
 - Old veterans go to good teams (60 [58, 62]), young packages go to bad teams (42 [41, 44] to the team with the better record).
+This section was measured before the football review; the parts it uses (price balance, need, record, age) have not changed.
 
-## 8. Are the proposals good in truth?
-SYNTHETIC. Fixture leagues know the true strength of every player; the finder does not. 12 leagues each of Superflex dynasty, 1QB dynasty and half-PPR redraft. Numbers are points a week for you.
+## 8. Are the proposals good?
+Three tests. They all assume that everybody accepts.
+
+### 8.1 Real players, six seasons
+REAL players, expert lists of the day, points and prices a year later; SYNTHETIC rosters: 36 leagues of twelve teams, drafted at random from what experts thought two years earlier, with two rookie drafts after that. 2021 to 2026.
+Every team is once the owner; its best three proposals per goal are followed to week 15 and to the prices of the next summer (not known yet for 2026). The engine sees only what was known on that day. Intervals: seasons.
+
+| | Proposals | Points a week promised | Arrived | Line-up worse | Next-year value promised | Arrived |
+|---|---|---|---|---|---|---|
+| **August, win now** | 1,140 | 4.9 | 4.9 [4.4, 5.3] | 19% | -462 | -472 [-648, -296] |
+| ... contender | 300 | 6.3 | 7.2 [4.8, 9.5] | 9% | -940 | -731 [-1,168, -294] |
+| ... middle | 639 | 4.5 | 4.1 [3.3, 4.8] | 21% | -410 | -472 [-751, -192] |
+| ... rebuilder | 201 | 3.8 | 4.0 [2.7, 5.4] | 28% | +108 | +24 [-592, 641] |
+| ... promised 2 to 4 | 400 | 3.2 | 3.2 [2.5, 3.9] | 26% | -248 | -372 [-602, -141] |
+| ... promised 4 or more | 740 | 5.7 | 5.7 [5.1, 6.3] | 16% | -582 | -521 [-730, -312] |
+| **Before week 9, win now** | 1,087 | 6.3 | 6.0 [5.3, 6.7] | 20% | -418 | -276 [-629, 77] |
+| ... contender | 354 | 8.6 | 8.2 [6.1, 10.4] | 13% | -1,028 | -955 [-1,483, -427] |
+| ... middle | 357 | 5.9 | 5.5 [5.1, 5.9] | 21% | -389 | -275 [-739, 190] |
+| ... rebuilder | 376 | 4.4 | 4.5 [3.2, 5.8] | 26% | +127 | +386 [194, 578] |
+| ... promised 2 to 4 | 258 | 3.1 | 3.3 [1.9, 4.7] | 29% | +0 | +132 [21, 243] |
+| ... promised 4 or more | 829 | 7.3 | 6.8 [5.9, 7.7] | 17% | -546 | -411 [-901, 79] |
+| **August, later** | 1,203 | -1.4 | -1.1 [-2.1, 0.0] | 55% | +728 | +823 [490, 1,156] |
+| ... contender | 240 | 0.5 | 0.6 [-1.0, 2.1] | 41% | +489 | +557 [326, 788] |
+| ... middle | 606 | 0.0 | 0.2 [-0.3, 0.6] | 49% | +543 | +636 [267, 1,004] |
+| ... rebuilder | 357 | -5.3 | -4.3 [-6.7, -1.9] | 74% | +1,217 | +1,316 [707, 1,925] |
+| **Before week 9, later** | 1,260 | -2.6 | -2.6 [-4.3, -0.9] | 62% | +937 | +1,172 [935, 1,410] |
+| ... contender | 327 | 0.7 | 0.7 [-0.4, 1.7] | 46% | +575 | +766 [573, 959] |
+| ... middle | 348 | 0.4 | 0.5 [-1.4, 2.4] | 47% | +676 | +1,037 [602, 1,472] |
+| ... rebuilder | 585 | -6.2 | -6.4 [-9.0, -3.7] | 80% | +1,287 | +1,455 [1,133, 1,777] |
+
+- **Points: what is promised arrives, on average.** Single trades miss widely: about one in five leaves you with a worse line-up, one in four when only 2 to 4 points were promised.
+- **Next-year value: right on average since the last correction.** About four of five proposals "for later" are really worth more a year later (76% in August, 82% before week 9).
+- **A rebuilder pays for the future with 4 to 7 points a week.** That is a lost season. It is only worth it if five seasons count for you (`f-seasons/REPORT.md`).
+- Trades that bring in a third or fourth-round pick were rare (42 in August) and brought less than they promised (+654 promised and +252 [-448, 953] arrived). Take such picks as a bonus, not as payment.
+
+### 8.2 Real rosters, one season
+REAL: 520 dynasty leagues of 2020 (421 Superflex) as they stood before their first accepted trade of weeks 2 to 9: real rosters, records, expert lists of that day, points to week 16, prices a year later. For four teams per league, the two that traded that day and two others.
+ASSUMED: every team still owned its picks of 2021 and 2022. One season only, so the intervals cover leagues, not years.
+
+| | n | Points a week promised | Arrived | Line-up worse | Next-year value promised | Arrived |
+|---|---|---|---|---|---|---|
+| **The engine, win now** | 4,124 | 5.8 | 4.7 [4.5, 5.0] | 22% | -527 | -201 [-294, -113] |
+| ... contender | 1,623 | 7.7 | 6.8 [6.4, 7.2] | 14% | -1,039 | -582 [-739, -427] |
+| ... middle | 1,495 | 5.0 | 4.0 [3.6, 4.3] | 22% | -413 | -204 [-337, -69] |
+| ... rebuilder | 1,006 | 4.0 | 2.5 [1.9, 3.0] | 37% | +112 | +403 [216, 592] |
+| ... promised 2 to 4 | 1,050 | 3.1 | 2.3 [1.9, 2.7] | 34% | -120 | +125 [-31, 290] |
+| ... promised 4 or more | 3,074 | 6.8 | 5.6 [5.3, 5.8] | 18% | -667 | -314 [-422, -212] |
+| **The engine, later** | 5,457 | -3.5 | -3.1 [-3.4, -2.8] | 67% | +902 | +1,062 [982, 1,150] |
+| ... contender | 1,042 | 0.4 | -0.1 [-0.5, 0.3] | 50% | +465 | +738 [588, 877] |
+| ... middle | 1,310 | 0.0 | -0.3 [-0.7, 0.0] | 50% | +515 | +607 [474, 751] |
+| ... rebuilder | 3,105 | -6.3 | -5.3 [-5.6, -4.9] | 79% | +1,214 | +1,365 [1,253, 1,487] |
+| **The managers' own trades,** side that bought 2 points or more | 303 | 5.0 | 3.8 [3.2, 4.4] | 25% | -543 | -605 [-852, -361] |
+| ... side that bought next-year value (100 or more) | 447 | -2.0 | -1.8 [-2.4, -1.3] | 60% | +704 | +552 [336, 751] |
+
+- 72% of the teams get a proposal to win now (100% of the contenders, 45% of the rebuilders) and 92% one for later. So the engine nearly always has something to say. That is no reason to trade: its first idea was no better than its third.
+- **On real rosters 81% of the promised points arrived**, not all of them. The managers' own trades had the same shortfall: 5.0 on paper, 3.9 arrived (78%). The price was lower than promised in this year (-527 and -201).
+- **What the partner gets is thinner than we show.** When you buy points, the partner gives up points (-4.5 and -3.7 a week, promised and arrived) for next-year value, and in 2020 only about half of that value came: +613 promised, +319 [228, 409] arrived.
+  Over six seasons it came in full (section 8.1 is the mirror image). So their reason is real, but do not oversell it. When you sell for later, the partner gains points as promised (3.7 promised, 3.4 arrived) and pays the price (-806 and -926).
+
+| Same team, same day (244 teams) | Points a week arrived | Next-year value arrived |
+|---|---|---|
+| Their own trade | 3.9 [3.2, 4.6] | -467 [-795, -218] |
+| The engine's best proposal | 5.1 [4.3, 5.8] | -196 [-535, 146] |
+| Difference | +1.2 [0.1, 2.1] | +220 [-142, 608] |
+
+- **Against people who made a trade that day** the engine's best idea would have brought +1.2 [0.1, 2.1] points a week more; what it cost less (+220 [-142, 608] next-year value) can be chance. Do not lean on it: this is the third version of the engine on the same leagues, the one before showed +0.7 [-0.4, 1.6], and their trade had a partner who said yes. Ours did not.
+
+### 8.3 Invented leagues with a hidden truth
+SYNTHETIC. The true strength of every player is known there; the finder does not see it. 40 leagues of each kind that were never used while the engine was built (Superflex dynasty, 1QB dynasty, half-PPR redraft).
 
 | Format | Finder | n | Promised | Arrived in truth | Bad for you | Partner should refuse | Partner loses on both counts in truth |
 |---|---|---|---|---|---|---|---|
-| Dynasty, win now | **This engine** | 142 | +5.3 | +4.7 [+3.7, +5.8] | 6% | 0% | 4% |
-| Dynasty, win now | This engine, own opinions in full | 144 | +8.6 | +4.1 [+3.2, +5.2] | 8% | 0% | 14% |
-| Dynasty, win now | This engine, consensus only | 140 | +5.2 | +4.6 [+3.8, +5.7] | 4% | 0% | 4% |
-| Dynasty, win now | Simple rule: equal price, sorted by your line-up gain | 144 | +5.8 | +5.6 [+4.5, +6.8] | 12% | 75% | 1% |
-| Dynasty, win now | Simple rule: equal price, sorted by the smaller of both gains | 144 | +1.4 | +1.1 [+0.4, +1.8] | 20% | 15% | 13% |
-| Dynasty, win now | The app's finder today | 144 | +0.2 | -0.3 [-0.9, +0.3] | 22% | 52% | 26% |
-| Redraft | **This engine** | 68 | +1.7 | +1.1 [-0.2, +2.3] | 33% | 0% | 37% |
-| Redraft | This engine, own opinions in full | 72 | +6.0 | -0.2 [-1.6, +1.2] | 55% | 0% | 25% |
-| Redraft | This engine, consensus only | 58 | +1.6 | +1.1 [-0.4, +2.2] | 38% | 0% | 36% |
-| Redraft | Simple rule: equal price, sorted by your line-up gain | 72 | +1.4 | +2.1 [+0.9, +3.1] | 29% | 92% | 53% |
-| Redraft | Simple rule: equal price, sorted by the smaller of both gains | 72 | +0.8 | +0.9 [+0.1, +1.8] | 33% | 21% | 29% |
-| Redraft | The app's finder today | 72 | +0.3 | -0.7 [-1.5, +0.1] | 54% | 57% | 45% |
+| Dynasty, win now | **This engine** | 449 | +5.8 | +5.7 [+5.2, +6.2] | 5% | 0% | 7% |
+| Dynasty, win now | This engine, own opinions in full | 480 | +8.2 | +4.1 [+3.6, +4.6] | 12% | 0% | 9% |
+| Dynasty, win now | This engine, consensus only | 441 | +5.7 | +5.5 [+5.0, +6.0] | 5% | 0% | 5% |
+| Dynasty, win now | Simple rule: equal price, sorted by your line-up gain | 480 | +5.8 | +5.2 [+4.7, +5.8] | 11% | 71% | 2% |
+| Dynasty, win now | Simple rule: equal price, sorted by the smaller of both gains | 480 | +1.3 | +1.4 [+0.9, +1.8] | 17% | 14% | 16% |
+| Dynasty, win now | The app's finder today | 480 | +0.2 | -0.1 [-0.5, +0.3] | 16% | 56% | 30% |
+| Redraft | **This engine** | 87 | +3.4 | +2.6 [+1.7, +3.5] | 29% | 0% | 31% |
+| Redraft | This engine, own opinions in full | 240 | +6.1 | +1.4 [+0.5, +2.2] | 37% | 0% | 36% |
+| Redraft | This engine, consensus only | 66 | +3.6 | +3.2 [+1.7, +4.7] | 26% | 0% | 36% |
+| Redraft | Simple rule: equal price, sorted by your line-up gain | 240 | +1.7 | +3.9 [+3.2, +4.6] | 18% | 88% | 62% |
+| Redraft | Simple rule: equal price, sorted by the smaller of both gains | 240 | +1.0 | +1.4 [+0.9, +1.9] | 31% | 13% | 31% |
+| Redraft | The app's finder today | 240 | +0.2 | +0.1 [-0.3, +0.6] | 46% | 59% | 53% |
 
-Goal "later" in dynasty (129 proposals): +1,354 next-year value that is likely to last, for -1.4 points a week [-2.5, -0.2]. None of them made you worse off in both.
+Goal "later" in dynasty (425 proposals): +1,134 next-year value for -0.7 [-1.2, -0.3] points a week. None made you worse off in both.
 
-- **Dynasty: most of the promise arrives.** +5.3 promised, +4.7 [+3.7, +5.8] arrived (88%), 6% of the proposals leave you worse off. Small promises are the weak ones:
-  of those of 2 to 4 points a week 19% cost you points (31 trades), from 4 points on it is 8% (104 trades). Promises of 1 to 2 points were rare (7 trades); at real prices there were 18, and 33% of them cost you points.
-- **The simple rule finds more for you, because it ignores the other side.** +5.6 points a week in truth, but 75% of its deals are ones they should refuse, and in truth they cost the partner 6.1 points a week.
-  Sorting by the smaller of both gains repairs that, and then +1.1 points are left for you.
-- **Redraft: not convincing.** Without future value a trade helps both sides only when both rosters fit badly. +1.1 points a week [-0.2, +2.3], 33% of the deals are bad for you, and a bigger promise did not make them safer.
-  The simple rule arrives at +2.1, but 92% of its deals should be refused.
-- **The app's finder** finds trades worth about nothing: -0.3 [-0.9, +0.3] in dynasty, -0.7 [-1.5, +0.1] in redraft; 52% and 57% should be refused.
+- **Dynasty: the promise arrives.** +5.8 promised, +5.7 [5.2, 6.2] arrived, 5% of the proposals leave you worse off. Real football is harsher (8.1: one in five), because real injuries and roles are wilder than our invented ones.
+- **The simple rule finds about as much for you, because it ignores the other side.** +5.2 points a week, but 71% of its deals are ones the partner should refuse; in truth they cost the partner 5.3 points a week.
+- **Redraft: not convincing.** Without future value a trade helps both sides only when both rosters fit badly. +3.4 promised, +2.6 [1.7, 3.5] arrived, 29% of the deals are bad for you, and the partner loses in 31%. The simple rule arrives at +3.9, but 88% of its deals should be refused.
+- **The app's finder** finds trades worth about nothing: -0.1 [-0.5, 0.3] in dynasty, +0.1 [-0.3, 0.6] in redraft.
 - "Partner should refuse" is 0% for this engine by construction: it only shows deals that make sense from the partner's own point of view. The last column is the truth the partner cannot see.
-
-**The same test judged at prices real managers paid** (`prices: 'real'`, workstream R1; packages add up, no star tax, window 1.14 to 1.34 times). SYNTHETIC, 24 dynasty leagues.
-
-| Finder, dynasty, win now | Consensus values: arrived | bad for you | partner should refuse | Real prices: arrived | bad for you | partner should refuse |
-|---|---|---|---|---|---|---|
-| **This engine** | +4.7 [+3.7, +5.8] | 6% | 0% | +4.1 [+3.2, +5.2] | 6% | 0% |
-| Simple rule: equal price, your line-up gain | +5.6 [+4.5, +6.8] | 12% | 75% | +6.3 [+5.4, +7.2] | 4% | 68% |
-| Simple rule: equal price, the smaller of both gains | +1.1 [+0.4, +1.8] | 20% | 15% | +0.9 [+0.4, +1.5] | 18% | 24% |
-| The app's finder today | -0.3 [-0.9, +0.3] | 22% | 52% | -0.6 [-1.1, -0.2] | 28% | 31% |
-
-The gain for you changed from +4.7 to +4.1 points a week; the intervals overlap, so this test does not say which price scale is better. The goal "later" gave -1.4 and -1.7 points a week.
-This test cannot judge the prices themselves: its invented leagues are priced on the consensus scale. The evidence for the real prices is R1's: given one side of a real trade and 19 possible other sides, they pick the side that was really
-exchanged better than consensus values do (held out, +0.21 bits per pick [0.18, 0.23] in Superflex, REAL). So use them to judge what a partner will find fair.
+- **Judged at prices real managers paid** (`prices: 'real'`, packages add up, no star tax): 5.2 promised, 4.9 [4.3, 5.5] arrived, 8% bad (433 proposals); the simple rule should be refused in 68%. The intervals overlap, so this test does not say which price scale is better.
+  The evidence for the real prices is R1's: given one side of a real trade and 19 possible other sides, they pick the side that was really exchanged better than consensus values do (held out, +0.21 bits per pick [0.18, 0.23] in Superflex, REAL).
 
 ## 9. The ten worst trades it still proposes
-SYNTHETIC. The ten proposals that turned out worst for you in truth, out of all proposals above.
+SYNTHETIC. The ten proposals of the 40 fresh leagues that turned out worst for you in truth.
 
 | | Format | You send | You get | Promised | In truth for you | In truth for the partner |
 |---|---|---|---|---|---|---|
-| 1 | Redraft | Zeke Drumheller-Fox (TE, 28) + Dray Inglefort (RB, 23) | Luca Vostrikova (WR, 26) + Lior Rookwoode (RB, 25) | +1.1 | -8.3 | +6.1 |
-| 2 | Redraft | Knox Northrupe (RB, 21) | Soren Eastmarch (QB, 30) + Dash Tolliverson (WR, 28) + Dash Hargrave-Lowe (WR, 24) | +1.9 | -7.2 | +12.9 |
-| 3 | Redraft | Deshan Cobblestone (WR, 25) + Teague Dunmarrow (RB, 21) | Deshan Brightmoor (RB, 27) + Cade Drumheller-Fox (RB, 22) + Malik Pellegrave (WR, 22) | +1.3 | -5.2 | +4.6 |
-| 4 | 1QB dynasty | Teague Cobblestone (RB, 22) + Rafe Mossgrove (TE, 22) + Corin Kettleburn (RB, 22) | Kesh Vandermeel (TE, 23) + Ty Oyelarin (WR, 26) | +5.7 | -4.6 | +10.2 |
-| 5 | Redraft | Quade Hollinswood (TE, 21) + Soren Kettleburn (WR, 21) | Rook Yarborne (WR, 21) + Knox Umberfield (WR, 23) + Silas Cobblestone (RB, 21) | +1.4 | -3.6 | +6.4 |
-| 6 | Redraft | Luca Birchwood-Osei (WR, 25) + Vance Ashgrove (RB, 22) + Tavo Ravensholt (TE, 29) | Jorell Brightmoor (RB, 23) + Tavo Eastmarch (TE, 29) | +0.7 | -3.2 | +5.8 |
-| 7 | 1QB dynasty | Kesh Oyelarin (RB, 21) + Tavo Oakenshaw (WR, 21) | Team J's 2027 1st-round pick + Boone Dunmarrow (TE, 25) + Emery Rookwoode (QB, 33) | +2.6 | -3.2 | +6.4 |
-| 8 | Redraft | Marlo Pinecroft (WR, 26) | Zeke Cobblestone (WR, 27) + Knox Juniperro (WR, 24) | +0.7 | -3.1 | +6.2 |
-| 9 | Redraft | Silas Holloway-Reyes (TE, 31) + Bram Hargrave-Lowe (WR, 27) | Quade Wrenfield (QB, 24) + Halden Greymantle (WR, 24) + Jorell Iverdale (WR, 27) | +2.3 | -2.4 | +8.1 |
-| 10 | Superflex dynasty | Remy Galbreathe (RB, 22) + Jules Drumheller-Fox (WR, 21) | Remy Greymantle (TE, 27) + Team I's 2027 1st-round pick + Orin Eastmarch (TE, 25) | +2.1 | -2.3 | +5.8 |
+| 1 | Redraft | Malik Nightwell (RB, 25) + Vance Silverlake (TE, 30) | Amari Umberfield (QB, 27) + Silas Northrupe (TE, 21) | +3.3 | -5.8 | +4.8 |
+| 2 | Redraft | Kade Vostrikova (WR, 21) + Jax Kingsbarrow (RB, 21) | Jules Hargrave-Lowe (RB, 21) + Knox Cobblestone (RB, 26) | +2.1 | -5.7 | +5.8 |
+| 3 | Redraft | Tavo Okonrae (QB, 25) + Kade Fenwicke (TE, 25) | Jax Abernale (RB, 23) + Orin Drumheller-Fox (RB, 23) + Kade Hollinswood (TE, 23) | +2.1 | -4.9 | +11.3 |
+| 4 | Redraft | Quade Pellegrave (RB, 23) + Tavo Thackerley (QB, 25) | Teague Cobblestone (WR, 24) + Rafe Lockridge-Vale (RB, 24) + Wells Wintersmere (QB, 31) | +2.7 | -4.5 | +11.2 |
+| 5 | Superflex dynasty | Tobin Pellegrave (RB, 25) + Orin Farrowgate (WR, 22) | Lior Yarborne (QB, 25) + Luca Rookwoode (WR, 27) + Quade Fenwicke (WR, 26) | +3.9 | -3.7 | +9.2 |
+| 6 | Redraft | Quade Iverdale (WR, 28) + Teague Umberfield (WR, 26) | Brix Kettleburn (TE, 22) + Rook Oyelarin (WR, 24) + Kesh Pellegrave (TE, 24) | +2.0 | -3.3 | +6.2 |
+| 7 | 1QB dynasty | your 2027 1st-round pick + Marlo Fenwicke (TE, 26) + your 2028 1st-round pick | Tobin Castellory (TE, 23) + Tavo Dunmarrow (RB, 23) | +3.4 | -3.3 | +7.4 |
+| 8 | 1QB dynasty | your 2027 1st-round pick + your 2029 1st-round pick + Dash Oakenshaw (WR, 25) | Rafe Yarborne (WR, 29) + Malik Jessamine (RB, 21) | +3.0 | -3.1 | +1.2 |
+| 9 | Redraft | Dray Farrowgate (RB, 22) + Ovie Fenwicke (WR, 25) | Halden Standish-Cole (WR, 21) + Soren Inglefort (WR, 22) | +2.7 | -3.1 | +4.2 |
+| 10 | Superflex dynasty | Kade Zellwinger (QB, 29) | Orin Ravensholt (WR, 23) + Team G's 2028 1st-round pick + Ellis Ashgrove (RB, 23) | +3.4 | -2.9 | +7.8 |
 
-**Why the engine believed them.** The experts were wrong about at least one key player, and the engine cannot know that. Three things repeat: 7 of 10 are redraft trades (redraft is 20% of all proposals), in 8 of 10 you give up the best player of the deal, and 8 of 10 promised less than 2.5 points a week. The remedy is not a cleverer score. Do not send redraft proposals without your own reason, and treat small promises as noise.
+**Why the engine believed them.** The experts were wrong about at least one key player, and the engine cannot know that. 6 of 10 are redraft trades (redraft is 9% of all proposals), and 10 of 10 promised less than 4 points a week.
+The remedy is not a cleverer score. Do not send redraft proposals without your own reason, and treat small promises as noise.
 
 ## 10. Negotiation, three teams, sequences
 - **Negotiation sheet.** The opening offer favours you by about as much as single experts disagree about such a package; when it goes further, the sheet says so.
   The fair target is about even at market price and still gives both sides a reason. The walk-away point is the last package that still keeps your goal, your spending limit and beats your next best deal. No fixed percentages.
-  SYNTHETIC: 91% of 88 proposals had room to negotiate. In the typical one they get 19% less than they give at market price in the opening offer, 3% less at the target, and 15% more at the walk-away point. Single experts differ by about 20% on such a package, so the opening is low but not absurd.
-- **Three teams.** Every team must gain, and the trade is only shown when it beats the best two-team deal. SYNTHETIC: three-team deals existed for almost every team, but they beat the best two-team deal for only 19% (win now) and 25% (later) of the dynasty teams, and on average they were worse (6.3 against 7.2 points a week). In redraft, where good two-team deals are rare, they won for 88%. Use them there, or when two teams cannot agree.
-- **Sequences.** "Do B only if A was accepted." After A, both rosters are changed and B is checked again from the start. If A fails, B disappears. SYNTHETIC: a useful second step existed for 88% of the dynasty teams that play for this season; the two steps together promised 10.6 points a week against 7.2 for the best single trade (on paper).
+  SYNTHETIC: 91% of 68 proposals had room to negotiate. In the typical one they get 17% less than they give at market price in the opening offer, 3% less at the target, and 18% more at the walk-away point. Single experts differ by about 22% on such a package, so the opening is low but not absurd.
+- **An offer comes in** (`answer.mjs`). Three answers: *take it* (it reaches your goal inside your limits, whatever the other side gets out of it: they sent it), *change it* (a version one or two pieces away does, and still gives them a reason), or *no*.
+  A counter keeps a main piece of their offer and is told as the change: "keep X, get Y as well". The first question is the best version for you at about the full price, the last word is the one closest to their offer. About a tenth of a second.
+  REAL: both sides of the 520 accepted trades of 2020, each asked as if the other side had just sent the offer (814 sides; 226 more could not be judged, mostly because the data do not say who owned a pick). "Take it, to win now" for 11%: 4.4 points a week promised, 3.0 [2.0, 4.0] arrived. "Take it, for later" for 22%: +671 promised, +423 [172, 688] arrived. **A no does not mean a bad trade** (51%): those sides came out about even, +0.5 [0.1, 1.0] points and -99 [-228, 34] value. A counter was found for 17%, mostly with two changes. If the other side had said yes, the first question would have brought +1.8 [0.8, 2.9] points a week more than the accepted deal in 82 trades to win now, and +633 [105, 1,214] more value in 55 for later. One season; both sides of one trade were judged separately, and only 3% of the trades were a "take it" for both.
+- **Three teams.** Every team must gain, and the trade is only shown when it beats the best two-team deal. SYNTHETIC: three-team deals existed for almost every dynasty team, but they beat the best two-team deal for only 38% (win now) and 38% (later) of the 16 teams, and were no better on average (5.9 against 7.0 points a week). In redraft a good deal of any kind is rare: two-team deals for 13% of 8 teams, three-team deals for 25%. Use them when two teams cannot agree.
+- **Sequences.** "Do B only if A was accepted." After A, both rosters are changed and B is checked again from the start. If A fails, B disappears. SYNTHETIC: a useful second step existed for 88% of the dynasty teams that play for this season; the two steps together promised 10.0 points a week against 7.0 for the best single trade (on paper).
 
 ## 11. When would a probability of acceptance be honest?
 - (ASSUMED rates, exact arithmetic) If managers differ by 5 points around an average yes rate of 20%, you need 64 offers *per manager* before the manager's own rate beats the average. If they differ by 10 points, 16.
@@ -266,8 +326,14 @@ SYNTHETIC. The ten proposals that turned out worst for you in truth, out of all 
 - **Refused offers are recorded nowhere we can legally read.** The first source would be your own log of offers and answers.
 
 ## 12. What failed or did not help
-- Halving the old limits for a weekly point (700, 350, 120): +5.8 promised but only +5.1 arrived, and a rebuilder would have sold a point for a price that only 16% of real sellers accepted. The quartiles of real trades replaced it.
+- **Searching wider** (18 pieces instead of 11, more tries): nicer promises, the same result on real players (section 5).
+- **Sorting by "points left after paying for them"** instead of by points: 0.2 to 0.4 points a week less, and no next-year value saved.
+- **Completing a good idea with one more small piece**: no better best trade.
+- **Offering to teams that have just lost a starter**: they do not trade more often and do not pay more (REAL, 17,784 lost starters, `r-real-leagues/markets/REPORT.md`).
+- Halving the old limits for a weekly point (700, 350, 120): a rebuilder would have sold a point for a price that only 16% of real sellers accepted. The quartiles of real trades replaced it.
 - A penalty for the number of trades searched: worse on real players.
+- **Paying less for a point late in the season**: 1 point a week less for teams in the middle (section 4a).
+- **Bye weeks in a trade**: good against bad ones are 0.03 wins a season (REAL, `review/2-football.md`).
 - "Both sides must gain line-up points": real trades look the opposite.
 - Deciding contender or rebuilder by the record so far: does not separate real trades better than title odds (52 out of 100).
 - Our level score is a weak detector of real trades (53 to 54 out of 100 against equal-price fakes).
@@ -275,40 +341,41 @@ SYNTHETIC. The ten proposals that turned out worst for you in truth, out of all 
 - Early versions called a trade "plausible" although the partner lost 16 points a week, or let a contender pay a first-round pick for less than a point a week. Both sides now have to pass the same test.
 
 ## 13. Limits
+- **Everybody says yes in all these tests.** How many of the proposals a real manager would accept is unknown, and no test of ours can tell.
+- **No engine of this lab has seen your leagues.** The league format of the real data is close, not equal: full PPR instead of half PPR, three of four Superflex, half with a tight end premium.
 - **The 47% is itself uncertain** ([29, 61]), and lower when only players change hands (36 to 46%). After two years 34% [11, 52] are left; the desk shows one year only.
-- **Your league format was not in R1's data exactly.** Its leagues pay full PPR, yours half PPR. Three of four are Superflex and half have a tight end premium. Expect small shifts between positions.
+- **The ageing weight was corrected after a look at the replay** of 2021 to 2025. The new value comes from other tests (section 4), but the last column of section 4a is no longer a blind test. Points were not touched by it. The reviewer's 24 leagues were new, their seasons were not.
 - **The price per rank was measured with expert ranks.** Nobody has tested it with FantasyCalc's order. It covers dynasty only.
 - **The weights for own opinions come from workstream E's model.** Your ranking may deserve more or less. Measure it as soon as one season of your own projections exists.
 - Title odds move by 0.86 points from one simulation to the next at 1,500 seasons. A difference of one point of title chance between two proposals is noise.
-- Synthetic teams are clumsier than people: they stack bench quarterbacks and picks. Gains of 5 points a week and more come from that. Expect less.
-- Real trades came from one operator's full-PPR leagues in 2020. No real redraft or half-PPR trades.
 - The price window of 1.58 leaves out half of the trades that real managers made. That is on purpose: about half of such a gap is still there a year later.
 - In redraft the consensus "price" is still the dynasty price. B's engine offers `redraft` values; a real redraft ranking is needed as input.
 
 ## 14. For other workstreams
 - **App, prices:** pass the app's own FantasyCalc values as `list`. Do not use the star factors 0.78 and 0.85 or `prices: 'real'` with them: both belong to the DynastyProcess scale and to expert ranks.
-- **App, picks:** build the board with `createPicks({ ..., prices: pricesFromTrades(pick_prices, { now, ownerStrength }) })` from `c-picks/picks.mjs` and pass `pickValue: board.pickValue`. Then a first costs what managers paid at that time of year and for that original owner (REAL, 2019 to 2021). Tested together with the desk.
-- C: `board.pickValue` now returns `price12` and `price24` as well, so every user of the board sees how a first grows in a year. A pick that has been used is worth nothing in both engines.
-- B: `trade().longTerm` had the same fault (59% [44, 78] of its promise arrived in trades with picks). It now trusts ageing to 65% and picks to 50%, the same rule as here, and a test keeps the two equal.
-- B: `linear` underestimates large title gains (4.6 against 6.6 to 7.0 points in one case). The desk uses it only to sort, the shown trades are simulated.
+- **App, picks:** build the board with `createPicks({ ..., prices: pricesFromTrades(pick_prices, { now, ownerStrength }) })` from `c-picks/picks.mjs` and pass `pickValue: board.pickValue`. Then a first costs what managers paid at that time of year and for that original owner (REAL, 2019 to 2021).
+- C: `board.pickValue` returns `price12` and `price24` as well, so every user of the board sees how a first grows in a year. A pick that has been used is worth nothing in both engines.
+- B: `trade().longTerm` follows the same rule as the desk (gap 47%, ageing in full, picks half), and a test keeps the two equal.
 - Data traps we hit: the 1QB page `dynasty-offense` mixes ranking types (use type `do`); the 1QB consensus starts on 2020-10-16; the raw Superflex page had a single expert before March 2021.
 
 ## 15. What each part is ready for
 
 | Capability | Class | Why |
 |---|---|---|
-| Legal two-team proposals with cuts, reasons for both sides and rule checks (dynasty) | Ready for production integration review | 27 tests including all adversarial cases, 92% of the best gain found, SYNTHETIC truth +4.7 points a week, 6% bad for you |
-| Next-year value that counts only what lasts | Ready for production integration review | REAL: 98% [79, 114] of the promised gain arrived in 15,698 accepted trades; the first version reached 65% [48, 77] |
+| Legal two-team proposals with cuts, reasons for both sides and rule checks (dynasty) | Ready for production integration review | REAL players, 36 leagues at two dates, six seasons: 4.9 promised and 4.9 arrived in August, 6.3 and 6.0 before week 9. REAL rosters, 520 leagues of one season: 5.8 and 4.7. No proposal broke a rule. Never run on your leagues; whether people accept is unknown |
+| The same deal with fewer pieces | Ready for production integration review | REAL points: 19% of the proposals have one, with 4.9 pieces cut to 3.6. Followed instead of the long version it brought -0.36 points a week [-0.65, -0.07] in a trade to win now, and -245 [-328, -161] next-year value in a trade for later (72 league dates) |
+| Next-year value that counts only what lasts | Ready for production integration review | REAL: 107 [89, 124] of 100 promised points arrived in 15,698 accepted trades; +728 promised and +823 [490, 1,156] arrived in August, +937 promised and +1,172 [935, 1,410] arrived before week 9 in 36 replayed leagues |
 | Any price list by rank (`list`), for the app's own values | Promising but requires further validation | Same proposals on every scale (tested); the price per rank is REAL but measured with expert ranks, dynasty only |
 | Pulling own opinions toward the consensus by a measured share, smaller inside a position | Ready for production integration review | REAL points, invented leagues: 7 seasons, promise and result agree (7.8 and 7.1); measured on workstream E's model, so measure it for your ranking |
-| Same finder in redraft leagues | Promising but requires further validation | SYNTHETIC truth +1.1 points a week [-0.2, +2.3], 33% of the deals are bad for you |
+| Same finder in redraft leagues | Promising but requires further validation | SYNTHETIC, 40 fresh leagues: +3.4 promised, +2.6 [1.7, 3.5] arrived, 29% of the deals bad for you, the partner loses in 31%. Needs redraft prices and your own reason |
 | Choosing the partner by need, record and age | Promising but requires further validation | REAL 66 out of 100, but it shows who trades with whom, not who says yes |
 | Negotiation sheet with opening, target and walk-away | Promising but requires further validation | Built from both sides' values and expert disagreement; no real negotiation to test it on |
-| Judging fairness at prices real managers paid (`prices: 'real'`) | Promising but requires further validation | REAL evidence comes from R1; SYNTHETIC truth +4.1 points a week [+3.3, +5.2], 6% bad for you |
-| Three-team trades and conditional sequences | Promising but requires further validation | Correct and re-checked after each step; three-team deals beat the best two-team deal for 25% to 31% of the synthetic dynasty teams |
+| Answer to an offer you receive: take it, change it, or no | Promising but requires further validation | REAL, one season: 4.4 points promised and 3.0 [2.0, 4.0] arrived for offers to take now; counters would have brought +1.8 [0.8, 2.9] points more. Written last and not yet read by a reviewer |
+| Judging fairness at prices real managers paid (`prices: 'real'`) | Promising but requires further validation | REAL evidence comes from R1; SYNTHETIC here: you gain 4.9 instead of 5.7 points a week, the intervals overlap. One operator, 2019 to 2021 |
+| Three-team trades and conditional sequences | Promising but requires further validation | Legal and quick enough, but only on paper; three teams win when two cannot agree |
 | Probability that a manager accepts | Blocked by data availability | Needs about 15 trades per person, or about 50 logged offers in your league for a league-wide model; refused offers are not public |
-| What a weekly point is worth to you, how much of your roster's future one trade may cost, and the smallest gain worth a message | Requires an owner decision | Set to the quartiles of real trades (560, 320, 170), 6%, 2%, 0% of the roster and 10% of the bigger side in `PARAMS` |
-| Penalty for the number of trades searched, higher minimum gain | Not recommended | REAL: -1.0 points a week [-1.7, -0.3] |
+| What a weekly point is worth to you, how much of your roster's future one trade may cost, and the smallest gain for later worth a message | Requires an owner decision | Set to the quartiles of real trades (560, 320, 170), 6%, 2%, 0% of the roster and 10% of the bigger side in `PARAMS` |
+| Penalty for the number of trades searched, a wider search, sorting by points minus price, a lower limit late in the season | Not recommended | REAL: -1.0 points a week [-1.7, -0.3]; no gain; 0.2 to 0.4 points less; 1.0 points less [0.1, 2.0] for middle teams |
 | "Both line-ups must gain" as a filter | Not recommended | REAL: real trades look less like that than fakes (44 out of 100) |
 | Own production ranking for resale, buying the dip | Not recommended | REAL: -4% and -26% of the disagreement came true |
 
@@ -316,9 +383,7 @@ SYNTHETIC. The ten proposals that turned out worst for you in truth, out of all 
 ```bash
 bash research/ffcc-2027/d-trades/run_all.sh synthetic      # tests, winner's curse, recall, truth test, multi-team, browser speed, demo
 bash research/ffcc-2027/d-trades/run_all.sh real           # needs the lab data, E's season forecasts and R1's working files
-node research/ffcc-2027/d-trades/exp-truth.mjs 12 --real-prices   # the truth test with R1's prices; --old-limits: with 1500, 750, 250 per weekly point
-python -W ignore research/ffcc-2027/d-trades/real_lasting.py      # what lasts, what a weekly point costs, the window on the rank curve (30 seconds, needs R1's working files)
+bash research/ffcc-2027/d-trades/run_all.sh replay         # real players 2021 to 2026 and real rosters of 2020 (about an hour of CPU)
+node research/ffcc-2027/d-trades/exp-truth.mjs 12 --real-prices   # the truth test with R1's prices; FROM=100: leagues never used while the desk was built
 node research/ffcc-2027/d-trades/demo.mjs dynastySfTep 3   # five readable proposals with negotiation sheets for a synthetic league
 ```
-
-The first version is commit a0092ca; its results in the present test world are in `results/before_after.json`.

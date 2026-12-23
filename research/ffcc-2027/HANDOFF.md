@@ -70,7 +70,7 @@ node ../ffcc-lab/research/ffcc-2027/a-audit/combined/move-tests.mjs .     # agai
 | 1 Releases | `a-audit/core/invented-fixtures.mjs`, `a-audit/combined/*.patch`, `move-tests.mjs`, `check-release.mjs` | The three single patches, they are merged already |
 | 2 Save | `l-architecture/snapshot.mjs`, `freshness.mjs`, `n-accountability/ledger.mjs` | `vault.mjs` until there are notes to keep |
 | 4 Engines | `adapter/*.mjs`, `shared/js/{league,lineup,prng}.mjs`, `b-valuation/engine.mjs`, `c-picks/picks.mjs`, `shared/params/*.json`, with their tests | Python, `exp-*.mjs`, `bench*`. The league simulation runs in a background worker |
-| 5 Trades | `d-trades/{desk,trades}.mjs` (their numbers stand in `PARAMS` at the top), the chosen design's trade page | The other two designs |
+| 5 Trades | `d-trades/{desk,trades,answer}.mjs` (their numbers stand in `PARAMS` at the top; `answer` judges an offer that comes in: take, change, no), the chosen design's trade page | The other two designs |
 | 6 Picks | `c-picks/picks.mjs`, section 9 of `f-seasons/REPORT.md` (the two-line rule) | The simulator |
 | 8 Drafts | `g-draft/draft.mjs` (only `readDraft` and the chance that a player lasts) | The draft engine's own advice |
 | 9 Sunday | `i-weekly/weekly.mjs`, `j-data/ladder.mjs`, `sunday_check.mjs`. The app needs kickoff times first | `winprob.mjs`, `bids.mjs`, language model parts of `l-architecture` |

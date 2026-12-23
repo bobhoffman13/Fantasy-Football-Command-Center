@@ -13,7 +13,7 @@ if [ "$what" = replay ] || [ "$what" = all ]; then
   replay() { for s in august week9; do node $A $s 2021,2022 1,2,3,4,5,6 "$T/$s.$1.1.json" > /dev/null & node $A $s 2023,2024,2025,2026 4,5,6,7,8,9 "$T/$s.$1.2.json" > /dev/null & done; wait; }
   replay long; node replay_table.mjs results/replay.json august="$T/august.long.1.json,$T/august.long.2.json" week9="$T/week9.long.1.json,$T/week9.long.2.json"
   SIMPLE=0.75 replay short; node simpler_table.mjs "$T"
-  $PY real_rosters_data.py; for k in 0 1 2; do node real-rosters.mjs 4 $k/3 "$T/rr$k.json" > /dev/null & done; wait; node real-rosters.mjs sum "$T"/rr[012].json > /dev/null
+  $PY real_rosters_data.py; for k in 0 1 2; do node real-rosters.mjs 4 $k/3 "$T/rr$k.json" > /dev/null & done; wait; node real-rosters.mjs sum "$T"/rr[012].json > /dev/null; for k in 0 1 2; do node real-answers.mjs $k/3 "$T/ra$k.json" > /dev/null & done; wait; node real-answers.mjs sum "$T"/ra[012].json > /dev/null
 fi
 if [ "$what" = synthetic ] || [ "$what" = all ]; then
   node --test trades.test.mjs; node exp-curse.mjs synthetic 100; node exp-recall.mjs 16; node exp-truth.mjs 12; node exp-truth.mjs 12 --real-prices; FROM=100 node exp-truth.mjs 40; FROM=100 node exp-truth.mjs 40 --real-prices; node exp-multi.mjs 8; node bench-browser.mjs; node demo.mjs

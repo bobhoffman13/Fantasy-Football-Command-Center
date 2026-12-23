@@ -19,9 +19,9 @@ Rules that stay: the app prepares and I decide; it never sends a trade, a claim 
 ```bash
 git fetch origin claude/brave-babbage-i9qtct
 git worktree add ../ffcc-lab origin/claude/brave-babbage-i9qtct   # read here, build in your own checkout
-cd ../ffcc-lab && bash research/ffcc-2027/review/verify.sh        # safety scan, every test, app untouched; about 5 minutes
+cd ../ffcc-lab && bash research/ffcc-2027/review/verify.sh        # safety scan, every test, app untouched; about a minute
 ```
-On a computer without the raw data the scan has no list of player names to compare with: it says so and needs `--without-lists`.
+On a computer without the raw data the scan cannot compare with lists of real names, and a few Python tests are skipped. It says so; the app needs neither.
 Copy the few files a step needs into your own branch; format them once while copying (they are dense). Keep `research/` off `main`, it is 17 MB of a public site.
 
 ## Step 1: three small releases

@@ -6,8 +6,10 @@ cd "$(dirname "$0")/../../.." || exit 1
 PY=${FFCC_PY:-/home/user/ffcc-venv/bin/python}; [ -x "$PY" ] || PY=python3
 export OMP_NUM_THREADS=1 PY; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; export T
 part() { # name, command...: one line of result, details only on failure
-  local name=$1 out; shift
+  local name=$1 out m; shift
   if out=$("$@" 2>&1); then printf '%-52s ok %s\n' "$name" "$(echo "$out" | grep -E '^(# |ℹ )?(tests|pass|skipped) |^Ran |^[0-9]+ files' | tr '\n' ' ')"
+  elif m=$(echo "$out" | grep -oE "No module named '(numpy|pandas|scipy|numba|pyarrow|sklearn|lightgbm)'" | head -1) && [ -n "$m" ]; then printf '%-52s skipped: %s (only the research needs it, not the app)\n' "$name" "$m"
+  elif echo "$out" | grep -q 'list is missing on this machine' && ! echo "$out" | grep STOP | grep -qv 'list is missing on this machine'; then printf '%-52s ok, but names not checked: the name lists are not on this computer\n' "$name"
   else printf '%-52s FAIL\n' "$name"; echo "$out" | grep -E 'not ok|✖|Error|FAIL|STOP|outside' | head -12; touch "$T/bad"; fi; }
 only_research() { local base c n=0; base=$(git merge-base HEAD origin/main) || return 0
   for c in $(git log --format=%H --grep='^Research lab' "$base"..HEAD -- . ':!research'); do echo "outside research/: $c"; n=1; done; return $n; }

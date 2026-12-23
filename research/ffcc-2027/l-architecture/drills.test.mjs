@@ -8,6 +8,7 @@ import { openPhone } from './phone.mjs';
 import { assess, label } from './freshness.mjs';
 import { explain, validate } from './explain.mjs';
 import { openBudget, withModel } from './budget.mjs';
+import { githubFiles, openDiary, openStore } from './vault.mjs';
 import { snapshot, fileText } from './snapshot.mjs';
 import { build, problems as briefingProblems, readProposals } from './briefing.mjs';
 import { readDraft, advise } from '../g-draft/draft.mjs';
@@ -121,7 +122,7 @@ test('9 wrong clock and other time zone', async () => {
   at.off = 9 * 24 * H; const ahead = await phone().screen(); assert.ok(ahead.inputs.every((i) => i.verdict !== 'use'), 'a clock that runs ahead makes data look older, never fresher'); w.net = true;
   // The dangerous case: at 7:00 the phone believes it is 9:00, after the final list. The status must not count as final.
   w.now = T('2026-12-27T15:00:00Z'); at.off = 2 * H; const early = phone(); await early.refresh(); assert.match((await early.screen()).status[1], /The final list comes 90 minutes before kick-off/);
-  const allClear = /Checked after the inactive lists/, words = async (x) => (await x.screen()).status.join(' '); assert.match(await words(early), /starters: /); assert.doesNotMatch(await words(early), allClear);
+  const allClear = /lists none of your starters/, words = async (x) => (await x.screen()).status.join(' '); assert.match(await words(early), /starters: /); assert.doesNotMatch(await words(early), allClear);
   w.net = false; assert.match(await words(phone()), /Not checked since the inactive lists came out/, 'no connection, clock still wrong: the copy carries the time of the server'); w.net = true;
   at.off = 0; w.now = T('2026-12-27T16:35:00Z'); await phone().refresh(); const tokyo = await phone({ zone: 'Asia/Tokyo' }).screen(); assert.equal(tokyo.decisions[0].by, right.decisions[0].by); assert.match(tokyo.decisions[0].byText, /Mon, Dec 28, 3:00 AM/);
   note('Wrong clock or other time zone', { sees: [says[0], back.status[1]], works: 'the right week and the right deadline, also in Tokyo', refused: 'the word "current" for anything while the clock is wrong and there is no connection', recovers: 'by itself at the next refresh with a connection' });
@@ -151,4 +152,52 @@ test('12 the assistant sends nonsense or orders', async () => {
   assert.equal(readProposals([ok], b, schema, { now: Date.parse(b.validUntil) + 1 }).shown.length, 0);
   assert.ok(w.calls.every((c) => /^(GET|HEAD) /.test(c)), 'nothing was written anywhere'); for (const f of ['phone', 'vault', 'snapshot', 'briefing', 'budget', 'freshness', 'explain', 'switches']) { const t = readFileSync(new URL(`./${f}.mjs`, import.meta.url), 'utf8'); assert.ok(!/['"](POST|PATCH|DELETE)['"]/.test(t), f); if (f !== 'vault') assert.ok(!/['"]PUT['"]/.test(t), f); }
   note('The assistant sends nonsense or orders', { sees: [`${r.shown[0].from}: ${r.shown[0].text}`], works: 'everything', refused: `${r.refused.length} of ${bad.length + 1} files: unknown fields, unknown options, old briefings, other versions, repeats`, recovers: 'nothing to repair: there is no code that could carry out an order' });
+});
+
+// ---- answers that lie (found by the review of data reliability, review/5-data-privacy.md)
+const sunday = '2026-12-27T16:36:00Z', morning = '2026-12-27T15:00:00Z', starters = (s) => s.status.filter((x) => x.startsWith('starters')).join(' ');
+async function liar(now = morning, schedule = SCHEDULE) {
+  const w = makeWorld(now), kv = memoryKv(), dev = { off: 0 }, x = { tap: null }, fetch = async (u, i) => (x.tap && await x.tap(String(u), i)) || w.fetch(u, i);
+  const p = openPhone({ kv, fetch, clock: () => w.now + dev.off, key: 'key-1', repo: REPO, leagues: w.leagues, owner: OWNER, policy, zone: ZONE, schedule }); await w.pcRun(); return { w, kv, dev, x, p };
+}
+const reply = (b) => new Response(typeof b === 'string' ? b : JSON.stringify(b)), raw = async (w, path) => (await w.fetch(`https://api.sleeper.app/v1${path}`)).json();
+test('a half player list, an old list from a cache and a missing starter are never "checked"', async () => {
+  const { w, x, p } = await liar(); await p.refresh(); const old = JSON.stringify(await raw(w, '/players/nfl')); w.now = T(sunday); const mine = new Set(w.leagues.flatMap((l) => l.starters));
+  x.tap = async (u) => (u.endsWith('/players/nfl') ? reply(Object.fromEntries(Object.entries(await raw(w, '/players/nfl')).slice(0, 200))) : null);
+  assert.match((await p.refresh()).join(' '), /only 200 players, last time \d+\. I keep the last copy/); assert.match(starters(await p.screen()), /Not checked since the inactive lists came out/);
+  x.tap = async (u) => (u.endsWith('/players/nfl') ? reply(old) : null); assert.deepEqual(await p.refresh(), []); assert.match(starters(await p.screen()), /Not checked since the inactive lists came out/, 'loaded at 8:36, but the newest news in it is from 6:55');
+  x.tap = async (u) => (u.endsWith('/players/nfl') ? reply(Object.fromEntries(Object.entries(await raw(w, '/players/nfl')).filter(([id]) => id !== [...mine][3] && id !== w.scratched.id))) : null);
+  await p.refresh(); assert.match(starters(await p.screen()), /Sleeper's answer lacks 2 of your starters/);
+  x.tap = null; await p.refresh(); assert.match(starters(await p.screen()), /Ruled out or doubtful\. Replace now/);
+});
+test('all clear names Sleeper and the time; an empty slot, late games and a missing schedule are said', async () => {
+  const { w, p } = await liar(sunday); for (const l of w.leagues) l.starters = l.starters.map((id) => (id === w.scratched.id ? '0' : id)); await p.refresh();
+  assert.match(starters(await p.screen()), /1 empty slot in Sleeper\..*Sleeper lists none of your starters in the next games as out \(Sun, Dec 27, 8:36 AM\)/);
+  const noon = '2026-12-27T20:00:00Z', first = SCHEDULE[16], teamsOf = (z) => Object.fromEntries([...new Set(z.players.map((q) => q.team))].map((q, i) => [q, i % 2 ? first : first + 3 * H + 25 * 6e4]));
+  const late = await liar(noon); const p2 = openPhone({ kv: late.kv, fetch: late.w.fetch, clock: () => late.w.now, key: 'key-1', repo: REPO, leagues: late.w.leagues, owner: OWNER, policy, zone: ZONE, schedule: { 16: { first, teams: teamsOf(late.w) } } });
+  await p2.refresh(); assert.doesNotMatch(starters(await p2.screen()), /All games have started/); const none = await liar(sunday, {}); await none.p.refresh(); assert.match(starters(await none.p.screen()), /kickoff times are unknown/);
+});
+test('without the time of a server nothing counts as checked', async () => {
+  const { w, dev, x, p } = await liar('2026-12-27T14:40:00Z'); dev.off = 2 * H; x.tap = async (u) => { if (u.startsWith('https://app.example')) throw new TypeError('Failed to fetch'); return null; };
+  await p.refresh(); assert.match(starters(await p.screen()), /The time could not be checked\. Not checked/); assert.ok(w.now);
+});
+test('a shrunken roster and a list with the wrong column never replace a good copy; the date of a list is its own', async () => {
+  const { w, x, p } = await liar(sunday); await p.refresh(); const l = w.leagues[0];
+  x.tap = async (u) => (u.includes('/league/L1/rosters') ? reply([{ roster_id: 1, owner_id: OWNER, players: l.players.slice(0, 1), starters: l.starters.slice(0, 1) }]) : null);
+  for (let i = 0; i < 2; i++) assert.match((await p.refresh()).join(' '), /only 1 players, last time \d+\. I keep the last copy/); assert.equal((await p.store.load('roster/L1')).value.players.length, l.players.length); x.tap = null;
+  w.ownCsv = () => ['player_id,player,projected_points', ...w.players.map((q, i) => `${q.id},${q.name},${(i * 37) % 101}`)].join('\n'); await w.pcRun(); assert.match((await p.refresh()).join(' '), /this file looks wrong: the order has nothing to do with the last good list/);
+  const other = await liar(sunday), m = JSON.parse(other.w.repo.get('manifest.json')); m.files['season.csv'].savedAt = '2026-10-28T15:00:00Z'; delete m.files['weekly.csv']; other.w.repo.set('manifest.json', JSON.stringify(m)); await other.p.refresh(); assert.match((await other.p.screen()).status[0], /No usable list/);
+  await assert.rejects(p.upload(other.w.seasonCsv(), { at: '2026-12-22T15:00:00Z', season: 2026, week: 16 }), /newer than this file/);
+});
+test('a refused note stays on the phone, a pasted key is cleaned, a late older answer changes nothing', async () => {
+  const kv = memoryKv(), d = openDiary(kv, {}), no = githubFiles({ repo: REPO, key: 'k', fetch: async () => new Response('{"message":"something else"}', { status: 422 }), wait: async () => {} }); await d.add('decisions', 'trade-1', 'my reason');
+  assert.deepEqual(await d.flush(no), { sent: 0, waiting: 1, stopped: 'refused' }); assert.equal((await d.list())[0].state, 'waiting');
+  let sent; const odd = githubFiles({ repo: REPO, key: ' github_pat_\u200bABC\n', fetch: async (u, i) => { sent = new Headers(i.headers).get('authorization'); return reply('x'); } }); await odd.read('x'); assert.equal(sent, 'Bearer github_pat_ABC');
+  await assert.rejects(githubFiles({ repo: REPO, key: 'schlüssel', fetch: async () => reply('x') }).read('x'), /not a GitHub key/);
+  let t = 1e6; const s = openStore(memoryKv(), { now: () => t++ }); await s.save('x', 'newer', { at: 1000 }); assert.equal(await s.save('x', 'older', { at: 900 }), false); assert.equal((await s.load('x')).value, 'newer');
+  await s.save('y', 'from the future', { at: 1e12 }); assert.equal(await s.save('y', 'now', { at: 1100 }), true, 'a wrong date in the future does not block the next save');
+});
+test('history job: a half league, missing picks and prices without a value are failures, not files', async () => {
+  const saved = {}, get = async (src, path) => (path === '/state/nfl' ? { season: '2026', week: 16 } : path.startsWith('/user/') ? [{ league_id: 'L', settings: { type: 2 }, roster_positions: ['QB'], total_rosters: 12 }] : path.endsWith('/rosters') ? [{ roster_id: 1, players: ['1'] }] : path.endsWith('/traded_picks') ? null : Array.from({ length: 150 }, () => ({ player: {} })));
+  const r = await snapshot({ userId: 'u', save: (f, v) => { saved[f] = v; }, get }); assert.equal(r.failed.length, 3); assert.deepEqual(Object.keys(saved), ['history/L/rules.json']);
 });

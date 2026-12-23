@@ -10,8 +10,8 @@ All pages were checked on **2026-12-23**. **REAL** = measured on public data. **
 2. **Keep the hand import on the phone working.** It is the only way that works with the PC off. How the files may be loaded and kept is in the
    owner's private notes.
 3. **Sunday morning needs a player's status, not a better ranking.** Best allowed source: Sleeper's own list, loaded at 8:35 Pacific instead of at
-   any time of the day, by the app or by the alert job on GitHub that works with PC and phone off. Second line: Sleeper's AutoSubs, set on Saturday. Nobody has shown how early Sleeper marks an absent player: one Sunday settles it.
-4. **If that check fails, the app must say "not checked".** It must never say "all clear" from an old status.
+   any time of the day. First line of defence: Sleeper's AutoSubs, set on Saturday; they work with app, phone and PC off. Nobody has shown how early Sleeper marks an absent player. That takes about four to eight Sundays to find out (section 3).
+4. **If that check fails, the app must say "not checked".** Even a good check only proves what Sleeper lists. So the sentence is "Sleeper lists none of your starters as out (8:36)", never "everybody plays".
 5. **The free weekly expert list belongs to FantasyPros.** Fine for private research. Do not build a published feature on it. It is also too late:
    in 2026 only 2 of 15 Sundays had a new copy between 6:00 and 12:54 New York time.
 6. **Two free price sources from real Sleeper trades are new to us.** Dynasty Dealer fits your format (Superflex, TE premium). Stats Guy says it
@@ -40,7 +40,7 @@ The complete inventory. Machine-readable, with fields, coverage, licences, probl
 | | Source | Decision it helps | Fresh when | Allowed for this private use | PC off | Cost | Verdict |
 |---|---|---|---|---|---|---|---|
 | 1 | Sleeper public API (documented part) | Everything about the leagues: rosters, match-ups, trades, picks, drafts; player status on Sunday | live; Tuesday night, Thursday, Sunday | yes, with a platform risk | yes | $0 | core source, keep |
-| 2 | FantasyCalc current values | Trades: dynasty price and season price of the same player | weekly is enough; daily near the NFL Draft | yes, if the link is shown | yes | $0 | core source; use redraftValue and tep, fix the credit |
+| 2 | FantasyCalc current values | Trades: dynasty price and season price of the same player | weekly is enough; daily near the NFL Draft | yes, if the link is shown, at most one request in three hours for the same settings, and not as a substitute for its calculator | yes | $0 | core source; use redraftValue and tep, fix the credit, keep the answer on the phone for three hours |
 | 3 | PlayerProfiler, files of the owner’s own membership | Owner’s reference list: line-ups, dynasty, redraft; second opinion in trades | Thursday and Sunday 90 minutes before kickoff; dynasty weekly | see the private notes | by hand on the phone yes; automatic no | paid by the owner already (page: $40 a season, another official page: $135 a year) | keep as the reference list, no extra weight before the dated test |
 | 4 | Sleeper AutoSubs and push messages | No absent player in the line-up, even if app, phone and PC are off | set on Saturday, works until kickoff | yes, a feature of the platform | yes | $0 | use as the second line of defence |
 | 5 | Stats Guy Fantasy API | Trades and picks: prices from real trades with a date | weekly | yes, for own apps and analyses; wholesale copies no | probably (phone access not checked) | $0 | most interesting new source; one-minute check first |
@@ -155,20 +155,23 @@ Who can do the check:
 | | PC off | Phone closed | Weak point |
 |---|---|---|---|
 | AutoSub in Sleeper | works | works | league setting, set by hand |
-| Alert job on GitHub (exists for waivers, switched off today) | works | works | GitHub says runs can be delayed, or dropped under high load, most at the full hour ([docs](https://docs.github.com/actions/using-workflows/events-that-trigger-workflows), excerpt). Start at 8:37 and again at 8:52 |
+| Alert job on GitHub (exists for waivers, switched off today) | works | works | **do not count on it:** of the starts planned for the old job one in ten happened, so a run falls between the lists and kickoff on about half of the Sundays (REAL, L) |
 | The app | works | no | you must open it |
 | PC job | no | works | brings a ranking file, not a status |
 
-The rule is code: `sitOutState` in `ladder.mjs`. "Clear" appears only if the last successful check is less than 85 minutes before that kickoff. A failed load, an old
-load and a broken clock all give "unknown" (tested).
+The rule is code: `sitOutState` in `ladder.mjs`. My first version was too trusting. The review of data reliability fooled it nine times (a starter still questionable, a long or unknown
+status word, a missing kickoff time, half a player list, an answer from a cache, a wrong clock). Now good news needs all of this: the load came after the lists, the newest player news inside the
+answer did too, every own starter is in it with a word the code knows, nobody is still questionable, and the time of day comes from a server. Everything else is "unknown" (tested).
 
-**Open question, one Sunday settles it.** One developer found in October 2026 that Sleeper never sets the status "Inactive"
-([pull request](https://github.com/gtonic/nfl_mcp/pull/271), read directly). If that is right, injured players show "Out", but healthy players left out show nothing (my reading). Run on the desktop on a game Sunday:
+**Open question: does Sleeper mark late absences in time?** One developer found in October 2026 that Sleeper never sets the status "Inactive"
+([pull request](https://github.com/gtonic/nfl_mcp/pull/271), read directly). If that is right, injured players show "Out", but healthy players left out show nothing (my reading). I first wrote that one Sunday settles it. That was wrong: of about 63 absent
+players a week 28% are out by Friday and 60% have no injury mark at all. Only about 7 a week are questionable on Friday and then sit out, and only those test the check (REAL, `review/5/sunday_test_power.py`). Run on the desktop on every game Sunday:
 ```bash
-node research/ffcc-2027/j-data/sunday_check.mjs collect /private/sunday 08:34 08:50 09:10 09:30 09:50
+node research/ffcc-2027/j-data/sunday_check.mjs collect /private/sunday 08:15 08:36 08:50 09:10 09:30 09:50
 node research/ffcc-2027/j-data/sunday_check.mjs report /private/sunday /private/inactives.csv
 ```
-Pass: at least 95% of the absent players are marked 45 minutes before kickoff. If not, AutoSubs are the first line and the app only reminds you to look.
+The script counts only players who were questionable before the lists came out. "In time" needs a share marked 45 minutes before kickoff that is at least 90% with 95% confidence: 29 cases without a miss,
+about four Sundays, or about eight if a few are missed. Until then AutoSubs are the first line and the app only says what Sleeper lists.
 
 **ESPN** has a list per game that was complete for all 30 teams of one week, but checked only after the games (same pull request). No permission was found and it is
 undocumented. Not for the app.
@@ -328,7 +331,7 @@ Low: anything about PlayerProfiler's quality, Stats Guy's history, Sleeper's spe
 | Source order with label, age limit and cost (`chooseList`) | Ready for production integration review | tested; costs REAL with a stand-in |
 | Sunday state that never says "clear" without a late check (`sitOutState`) | Ready for production integration review | tested; closes the silent part of defect A3-30 |
 | Sleeper status as the Sunday trigger | Promising but requires further validation | speed unknown, one-Sunday check ready |
-| Sunday check in the alert job on GitHub | Requires an owner decision | exists for waivers and is switched off; runs can be late, so AutoSubs stay the second line |
+| Sunday check in the alert job on GitHub | Not recommended | one planned start in ten happened; AutoSubs and two alarms do the job |
 | AutoSub plan on Saturday | Requires an owner decision | works with everything off, needs the league setting |
 | FantasyCalc season price, TE premium setting and proper link | Ready for production integration review | free, same call as today |
 | Second price from Dynasty Dealer | Promising but requires further validation | 111 days, small lead over the experts |

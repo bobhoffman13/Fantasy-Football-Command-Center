@@ -7,5 +7,5 @@ if [ "$what" != synthetic ]; then
   $PY real_panel.py; $PY real_resale.py; $PY real_curse_data.py; node exp-curse.mjs real 40; $PY evidence.py > /dev/null
 fi
 if [ "$what" != real ]; then
-  node --test trades.test.mjs; node exp-curse.mjs synthetic 100; node exp-recall.mjs 4; node exp-truth.mjs 12; node exp-truth.mjs 12 --real-prices; node exp-truth.mjs 12 --old-limits; node exp-multi.mjs 8; node bench-browser.mjs; node demo.mjs
+  node --test trades.test.mjs; node exp-curse.mjs synthetic 100; node exp-recall.mjs 4; node exp-truth.mjs 12; node exp-truth.mjs 12 --real-prices; node exp-multi.mjs 8; node bench-browser.mjs; node demo.mjs
 fi

@@ -24,7 +24,7 @@ Where can wins come from? One number per lever, with its label. A season has abo
 | **4. February to April** | **The chosen design**, screen by screen: Home and the trade desk first | Large | Which direction | Each screen passes the same checks as the prototype, then replaces the old one |
 | **5. Before the rookie drafts (May)** | **Rookies and picks.** Slot values, "will he last", warning when drafting for need, price against worth of next year's picks | Medium | Are rookie picks ordered by record or by potential points? | A mock draft on the phone |
 | **6. August** | **Redraft drafts.** The assistant as it is, plus an honest "will he last", which needs a real average draft position | Small | - | A mock draft, connection cut off on purpose |
-| **7. September** | **Sunday guard.** Saturday: which AutoSub to set. Sunday 85 minutes before kickoff: a check, or the words "not checked" | Small | AutoSubs switched on in the leagues | One Sunday measured with `j-data/sunday_check.mjs` |
+| **7. September** | **Sunday guard.** Saturday: which AutoSub to set. Sunday 85 minutes before kickoff: a check, or the words "not checked" | Small | AutoSubs switched on in the leagues | Four to eight Sundays measured with `j-data/sunday_check.mjs` |
 | **8. From week 1** | **Waivers.** Spend early: big bids brought 16 points in weeks 1 to 3 and 5 to 8 later. A bid over 40% brought hardly more than one of 10% (REAL) | Small | - | - |
 
 ## Not on the list, and why

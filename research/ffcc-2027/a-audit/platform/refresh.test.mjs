@@ -155,7 +155,7 @@ test('[right] a remaining week that fails to load is noticed: Playoff Race refus
 test('[right] five requests for the same data at once are one request, then nothing for 5 minutes', async () => {
   clock();
   const api = await launch()('api/sleeper.js');
-  phone.routes = [[/rosters/, () => json([])]];
+  phone.routes = [[/rosters/, () => json([{ roster_id: 1 }])]];
   await Promise.all(Array.from({ length: 5 }, () => api.getRosters('L1')));
   mock.timers.tick(5 * MIN - 1000); await api.getRosters('L1');
   assert.equal(phone.calls.length, 1);

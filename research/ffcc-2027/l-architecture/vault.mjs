@@ -28,12 +28,15 @@ export function openStore(kv, { now = Date.now } = {}) {
   }
   async function save(key, value, meta = {}) {
     const all = await both(key), good = all.filter((r) => !r.damaged).sort((a, b) => b.n - a.n)[0];
+    const t = (x) => (typeof x === 'number' ? x : Date.parse(x ?? '')), old = t(good?.meta?.at), at = t(meta.at);
+    if (at < old && old <= now() + 6e5) return false;                             // an older answer that arrived late never replaces the newer one
     const i = good ? 1 - good.i : 0, n = (good?.n || 0) + 1, savedAt = now(), text = JSON.stringify(value);
     await kv.set(`${key}#${i}`, { n, savedAt, meta, text, hash: await sha(`${n}|${savedAt}|${JSON.stringify(meta)}|${text}`) });
     const back = await slot(key, i);
     if (!back || back.damaged || back.n !== n) throw new Problem('not saved', 'The phone did not keep this. Free some space, then try again.');
     const seen = await kv.get('last-seen').catch(() => 0);
     if (!(seen >= savedAt)) await kv.set('last-seen', savedAt);
+    return true;
   }
   // Newest time this phone has written down. A clock that shows an earlier time is wrong.
   const lastSeen = async () => Number(await kv.get('last-seen').catch(() => 0)) || 0;
@@ -60,7 +63,9 @@ export function openDiary(kv, { now = Date.now } = {}) {
       const rec = await kv.get(key); if (!rec || rec.state !== 'waiting') continue;
       if (out.stopped) { out.waiting++; continue; }
       try { await remote.create(rec.path, rec.text); } catch (e) {
-        if (e.code !== 'exists') { out.stopped = e.code || 'unknown'; out.waiting++; continue; }
+        // "Already there" and "I do not like this request" are the same number at GitHub. Only a look settles it.
+        const there = e.code === 'exists' && await remote.read(rec.path).then((x) => x === rec.text, () => false);
+        if (!there) { out.stopped = e.code === 'exists' ? 'refused' : e.code || 'unknown'; out.waiting++; continue; }
       }
       await kv.set(key, { ...rec, state: 'sent' }); out.sent++;
     }
@@ -72,15 +77,17 @@ export function openDiary(kv, { now = Date.now } = {}) {
 // ---- the private repository, through GitHub's contents interface. The key may touch this one repository only.
 const SAY = {
   offline: 'No connection to GitHub.', key: 'GitHub refuses the key: expired, or not allowed for this repository. Make a new one and paste it in Setup.',
-  missing: 'Not found: wrong repository name, or the key may not see it.', limit: 'GitHub asks to wait (too many requests).', down: 'GitHub has a problem right now.', exists: 'Already there.', busy: 'Another device is writing. Try again.',
+  missing: 'Not found: wrong repository name, or the key may not see it.', shape: 'This is not a GitHub key. Copy it again.', limit: 'GitHub asks to wait (too many requests).', down: 'GitHub has a problem right now.', exists: 'Already there.', busy: 'Another device is writing. Try again.',
 };
 const problem = (code) => new Problem(code, SAY[code]);
 const base64 = (text) => { let s = ''; for (const b of new TextEncoder().encode(text)) s += String.fromCharCode(b); return btoa(s); };
 
 export function githubFiles({ repo, key, fetch: get = globalThis.fetch, timeoutMs = 10000, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)) }) {
   if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(repo || '')) throw problem('missing');
+  key = String(key ?? '').replace(/[\s\u200b-\u200f\u2060\ufeff]/g, '');             // pasted keys carry spaces and invisible characters
   async function call(path, init = {}) {
     if (path.split('/').some((x) => !x || x === '.' || x === '..')) throw problem('missing');
+    if (!/^[\x21-\x7e]+$/.test(key)) throw problem('shape');
     let res;
     try {
       res = await get(`https://api.github.com/repos/${repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`, {

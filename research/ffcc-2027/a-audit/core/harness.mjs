@@ -153,6 +153,7 @@ export async function setWorld({
     const set = await store.addWeeklySet({ name: 'Half PPR', file: { label: 'ALL', rows: weekly, week: weeklyWeek } });
     if (assignWeeklyExplicitly) store.updateMap('weeklyAssignments', leagueId, set.id);
   }
+  const last = sleeper.getCachedPlayersSync?.(); if (last && last !== players) for (const k of Object.keys(last)) delete last[k]; // another world: the repaired app would take a smaller list for half an answer
   await sleeper.getPlayers({ force: true });
   return { leagueId, league: L, rosters: R, store };
 }

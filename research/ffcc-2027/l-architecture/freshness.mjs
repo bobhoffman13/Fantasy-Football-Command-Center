@@ -88,8 +88,8 @@ export function choose(kind, candidates, ctx, policy) {
 export function chooseRanking(use, inputs, ctx, policy) {
   const have = {}, broken = [], now = instant(ctx.now), clock = Number.isFinite(ctx.lastSeen) && now < ctx.lastSeen - policy.futureToleranceMin * 6e4;
   for (const [id, x] of Object.entries(inputs)) {
-    const at = x ? instant(x.checked ?? x.at) : NaN;
-    if (x?.problem) broken.push(x.problem); else if (Number.isFinite(at) && Number.isFinite(instant(x.at)) && (x.season == null || ctx.season == null || Number(x.season) === Number(ctx.season))) have[id] = { at, week: x.week };
+    const at = x ? instant(x.at) : NaN;                                           // the age of the content: a list nobody changed for 60 days is 60 days old, even if it was looked at today
+    if (x?.problem) broken.push(x.problem); else if (Number.isFinite(at) && (x.season == null || ctx.season == null || Number(x.season) === Number(ctx.season))) have[id] = { at, week: x.week };
   }
   const pick = chooseList(use, have, { now, week: ctx.week }), says = [...broken, ...(clock ? ['the clock of this device is wrong'] : [])];
   return { kind: use, verdict: pick.id === null ? 'refuse' : clock ? 'warn' : pick.fallback ? 'fallback' : 'use', id: pick.id, input: pick.id ? inputs[pick.id] : null, says, substitute: pick.fallback ? pick.label : null, text: [pick.label, ...says.map((x) => `${x[0].toUpperCase()}${x.slice(1)}.`)].join(' ') };
@@ -111,5 +111,17 @@ export function layoutProblem(csv, { need, minRows }) {
   const lines = csv.trim().split(/\r?\n/), head = lines[0].toLowerCase().split(',').map((x) => x.replace(/"/g, '').trim());
   const gone = need.filter((c) => !head.includes(c));
   if (gone.length) return `the provider changed the file: no column ${gone.join(', ')}`;
-  return lines.length - 1 < minRows ? `only ${lines.length - 1} rows, expected at least ${minRows}` : null;
+  if (lines.length - 1 < minRows) return `only ${lines.length - 1} rows, expected at least ${minRows}`;
+  const col = head.indexOf(need[0]), ids = new Set(lines.slice(1).map((l) => l.split(',')[col]));
+  return ids.size < 0.9 * (lines.length - 1) ? `the same players several times: ${ids.size} different ones in ${lines.length - 1} rows` : null;
+}
+
+// Do the numbers make sense? values and last (the last good list): { player: number }. Catches a wrong column, not another scoring.
+const ranks = (v) => { const s = v.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]), r = []; for (let i = 0; i < s.length;) { let j = i; while (j < s.length && s[j][0] === s[i][0]) j++; for (let k = i; k < j; k++) r[s[k][1]] = (i + j - 1) / 2; i = j; } return r; };
+export function oddNumbers(values, last = null) {
+  const ids = Object.keys(values), many = new Map(); for (const i of ids) many.set(values[i], (many.get(values[i]) || 0) + 1);
+  if (Math.max(...many.values()) > ids.length / 2) return 'more than half of the players have the same number';
+  const both = last ? ids.filter((i) => Number.isFinite(last[i])) : []; if (both.length < 40) return null;
+  const a = ranks(both.map((i) => values[i])), b = ranks(both.map((i) => last[i])), m = (both.length - 1) / 2; let ab = 0, aa = 0, bb = 0; for (let i = 0; i < a.length; i++) { ab += (a[i] - m) * (b[i] - m); aa += (a[i] - m) ** 2; bb += (b[i] - m) ** 2; }
+  return ab / Math.sqrt(aa * bb) < 0.5 ? 'the order has nothing to do with the last good list' : null;
 }

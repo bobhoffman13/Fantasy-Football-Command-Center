@@ -236,8 +236,65 @@ index bde6d8b..25489eb 100644
            rosterIds: t.roster_ids || [],
          }));
        } catch {
+diff --git a/js/api/fantasycalc.js b/js/api/fantasycalc.js
+index 9faed04..3b8b36c 100644
+--- a/js/api/fantasycalc.js
++++ b/js/api/fantasycalc.js
+@@ -9,8 +9,10 @@
+ // optional: every caller must handle a null result. If the request fails (network,
+ // CORS, schema drift), the Trade Finder degrades to your own Lifetime Value only.
+ 
++import { idbGet, idbSet } from '../lib/idb.js';
++
+ const BASE = 'https://api.fantasycalc.com/values/current';
+-const CACHE_MS = 6 * 60 * 60 * 1000; // 6h — consensus moves slowly
++const CACHE_MS = 6 * 60 * 60 * 1000; // 6h — consensus moves slowly; their terms ask for at most one request in 3h per setting
+ 
+ const memCache = new Map(); // paramKey -> { ts, map }
+ const inFlight = new Map(); // paramKey -> Promise
+@@ -43,14 +45,28 @@ export function getTePremium(league) {
+   return Number.isFinite(v) && v > 0 ? v : 0;
+ }
+ 
++// Do these numbers look like prices? Most are above zero, and the players ranked first cost more than those ranked last.
++// Catches a renamed field and a turned order. Wrong prices are worse than none: every tag in the Trade Finder rests on them.
++export function pricesLookRight(map) {
++  const all = [...map.values()], priced = all.filter((x) => x.value > 0), ranked = priced.filter((x) => x.overallRank).sort((a, b) => a.overallRank - b.overallRank);
++  if (all.length < 20) return priced.length > 0;
++  const q = Math.floor(ranked.length / 4), mean = (l) => l.reduce((s, x) => s + x.value, 0) / l.length;
++  return priced.length >= all.length / 2 && (q < 1 || mean(ranked.slice(0, q)) > mean(ranked.slice(-q)));
++}
++
+ // Returns Map(sleeperId -> { value, overallRank, positionRank, trend }) or null on
+ // any failure. Never throws.
+ export async function getConsensusValues(params) {
+   const key = paramKey(params);
+ 
++  if (inFlight.has(key)) return inFlight.get(key);
++  if (!memCache.has(key)) { // the last answer stays on the phone, so opening the app again asks nobody
++    const kept = await idbGet(`consensus:${key}`);
++    if (kept?.ts <= Date.now() && kept.entries?.length && !memCache.has(key)) memCache.set(key, { ts: kept.ts, map: new Map(kept.entries) });
++    if (inFlight.has(key)) return inFlight.get(key);
++  }
+   const cached = memCache.get(key);
+   if (cached && Date.now() - cached.ts < CACHE_MS) return cached.map;
+-  if (inFlight.has(key)) return inFlight.get(key);
+ 
+   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+     return cached ? cached.map : null;
+@@ -76,8 +92,9 @@ export async function getConsensusValues(params) {
+           trend: Number(entry.trend30Day) || 0,
+         });
+       }
+-      if (!map.size) return cached ? cached.map : null;
++      if (!map.size || !pricesLookRight(map)) return cached ? cached.map : null;
+       memCache.set(key, { ts: Date.now(), map });
++      idbSet(`consensus:${key}`, { ts: Date.now(), entries: [...map] }); // fire and forget
+       return map;
+     } catch {
+       // Network error / CORS / bad JSON — consensus is optional, so swallow it.
 diff --git a/js/api/sleeper.js b/js/api/sleeper.js
-index 58d7ad7..7a0b27d 100644
+index 58d7ad7..ad07075 100644
 --- a/js/api/sleeper.js
 +++ b/js/api/sleeper.js
 @@ -10,6 +10,7 @@ import { GET_CACHE_MS, PLAYERS_CACHE_MS, SEASON_FALLBACK } from '../data/constan
@@ -248,12 +305,15 @@ index 58d7ad7..7a0b27d 100644
  const inFlight = new Map(); // url -> Promise
  
  export class ApiError extends Error {
-@@ -22,11 +23,11 @@ export class ApiError extends Error {
+@@ -21,12 +22,13 @@ export class ApiError extends Error {
+   }
  }
  
- // Core GET with dedup + short cache. cacheMs=0 disables caching.
+-// Core GET with dedup + short cache. cacheMs=0 disables caching.
 -async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {}) {
-+async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeoutMs = 10000 } = {}) {
++// Core GET with dedup + short cache. cacheMs=0 disables caching. usable: an answer of the wrong shape is no answer.
++const isList = (x) => Array.isArray(x);
++async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeoutMs = 10000, usable = () => true } = {}) {
    const url = `${BASE}${path}`;
  
    const cached = memCache.get(url);
@@ -262,7 +322,7 @@ index 58d7ad7..7a0b27d 100644
  
    if (inFlight.has(url)) return inFlight.get(url);
  
-@@ -38,7 +39,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {})
+@@ -38,7 +40,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {})
    const promise = (async () => {
      let res;
      try {
@@ -271,7 +331,7 @@ index 58d7ad7..7a0b27d 100644
      } catch (err) {
        if (cached) return cached.data;
        throw new ApiError('Network error reaching Sleeper. Check your connection.', { offline: true });
-@@ -48,6 +49,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {})
+@@ -48,6 +50,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {})
        throw new ApiError('Not found.', { status: 404 });
      }
      if (!res.ok) {
@@ -279,7 +339,18 @@ index 58d7ad7..7a0b27d 100644
        throw new ApiError(`Sleeper API error (${res.status}). Try again shortly.`, { status: res.status });
      }
      let data;
-@@ -72,6 +74,16 @@ export function clearMemCache() {
+@@ -56,6 +59,10 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {})
+     } catch {
+       throw new ApiError('Sleeper returned an unexpected response.');
+     }
++    if (!usable(data)) {
++      if (cached) return cached.data;
++      throw new ApiError('Sleeper sent an empty answer. Try again shortly.');
++    }
+     if (cacheMs > 0) memCache.set(url, { ts: Date.now(), data });
+     return data;
+   })();
+@@ -72,6 +79,16 @@ export function clearMemCache() {
    memCache.clear();
  }
  
@@ -296,17 +367,53 @@ index 58d7ad7..7a0b27d 100644
  // --- Endpoints ---
  
  export async function getUser(username) {
-@@ -178,12 +190,24 @@ export async function getPlayers({ force = false, onProgress } = {}) {
+@@ -83,15 +100,15 @@ export async function getUser(username) {
+ }
+ 
+ export function getLeagues(userId, season = SEASON_FALLBACK) {
+-  return get(`/user/${userId}/leagues/nfl/${season}`);
++  return get(`/user/${userId}/leagues/nfl/${season}`, { usable: isList });
+ }
+ 
+ export function getRosters(leagueId) {
+-  return get(`/league/${leagueId}/rosters`);
++  return get(`/league/${leagueId}/rosters`, { usable: (x) => isList(x) && x.length > 0 });
+ }
+ 
+ export function getLeagueUsers(leagueId) {
+-  return get(`/league/${leagueId}/users`);
++  return get(`/league/${leagueId}/users`, { usable: isList });
+ }
+ 
+ export function getMatchups(leagueId, week) {
+@@ -164,6 +181,8 @@ function calendarFallbackState() {
+ // --- Players (3MB) with aggressive caching ---
+ 
+ let playersMem = null; // { data, fetchedAt }
++const SHRUNK = 0.8, DOUBT_MS = 3 * 24 * 60 * 60 * 1000; // a list this much smaller than the last one is half an answer; after three days of it, it is the truth
++const count = (data) => (data && typeof data === 'object' && !Array.isArray(data) ? Object.keys(data).length : 0);
+ 
+ export async function getPlayers({ force = false, onProgress } = {}) {
+   if (!force && playersMem && Date.now() - playersMem.fetchedAt < PLAYERS_CACHE_MS) {
+@@ -171,19 +190,31 @@ export async function getPlayers({ force = false, onProgress } = {}) {
+   }
+   if (!force) {
+     const stored = await idbGet('playerCache');
+-    if (stored && stored.data && Date.now() - stored.fetchedAt < PLAYERS_CACHE_MS) {
++    if (count(stored?.data) && Date.now() - stored.fetchedAt < PLAYERS_CACHE_MS) {
+       playersMem = stored;
+       return stored.data;
+     }
    }
    if (onProgress) onProgress('Downloading NFL player database (~3MB)…');
    // Bypass the short GET cache; this is large and self-cached.
 -  const data = await get('/players/nfl', { cacheMs: 0 });
 +  let data;
++  const old = playersMem || await idbGet('playerCache');
 +  try {
-+    data = await get('/players/nfl', { cacheMs: 0, timeoutMs: 60000 });
-+  } catch (e) { // an old copy is better than none; playersFetchedAt() tells its age
-+    const old = playersMem || await idbGet('playerCache');
-+    if (!old?.data) throw e;
++    data = await get('/players/nfl', { cacheMs: 0, timeoutMs: 60000, usable: (x) => count(x) > (Date.now() - old?.fetchedAt < DOUBT_MS ? SHRUNK * count(old.data) : 0) });
++  } catch (e) { // an old copy is better than none or half a new one; playersFetchedAt() tells its age
++    if (!count(old?.data)) throw e;
 +    playersMem = old;
 +    return old.data;
 +  }
@@ -684,6 +791,30 @@ index 56e8899..ffa5736 100644
 +    playersLoaded: !!players, // without the player database there are no rankings to export
      leagues,
    };
+ }
+diff --git a/js/lib/autosync.js b/js/lib/autosync.js
+index 7188a9f..a90fe2e 100644
+--- a/js/lib/autosync.js
++++ b/js/lib/autosync.js
+@@ -15,10 +15,18 @@ export function changedFiles(manifest, applied = {}) {
+   const files = manifest?.files || {};
+   return Object.entries(files)
+     .filter(([path, f]) => f && f.sha256 && applied[path] !== f.sha256 && /^(weekly|dynasty)\/[\w.-]+\.csv$/.test(path))
+-    .map(([path, f]) => ({ path, kind: f.kind || path.split('/')[0], sha256: f.sha256, savedAt: f.savedAt || null }))
++    .map(([path, f]) => ({ path, kind: f.kind || path.split('/')[0], sha256: f.sha256, savedAt: f.savedAt || null, rows: f.rows ?? null }))
+     .sort((a, b) => a.path.localeCompare(b.path));
+ }
+ 
++// A file that arrived cut off, or is much shorter than the one it would replace, is not used. rows = rows read, promised =
++// rows the PC counted, before = rows of the list it would replace (0 = none).
++export function rowsProblem(rows, promised, before = 0) {
++  if (Number.isInteger(promised) && rows < promised) return `arrived incomplete (${rows} of ${promised} rows). Next try at the next check`;
++  if (before && rows < before / 2) return `has only ${rows} rows, the last one had ${before}. Not used; load it by hand in Setup if it is right`;
++  return null;
++}
++
+ export function syncDue(lastCheck, now, force = false) {
+   return force || !lastCheck || now - lastCheck >= SYNC_EVERY_MS;
  }
 diff --git a/js/lib/idb.js b/js/lib/idb.js
 index 39afedd..513604a 100644
@@ -1103,7 +1234,7 @@ index 6c24f2b..1226d8e 100644
      }
      const [drop] = dropPool.splice(idx, 1);
 diff --git a/js/main.js b/js/main.js
-index f5d22b8..03e94a7 100644
+index f5d22b8..14cb6c1 100644
 --- a/js/main.js
 +++ b/js/main.js
 @@ -2,9 +2,9 @@
@@ -1171,7 +1302,7 @@ index f5d22b8..03e94a7 100644
  
    // Routing.
    onRoute(renderRoute);
-@@ -62,12 +59,42 @@ async function boot() {
+@@ -62,12 +59,45 @@ async function boot() {
    // Keep activity badge + header live, scoped to their channels only.
    subscribe('activity', paintNav);
    subscribe(['nflState'], paintHeaderStatus);
@@ -1189,8 +1320,11 @@ index f5d22b8..03e94a7 100644
 +  if (nfl.status === 'fulfilled') setSession({ nflState: nfl.value });
 +  const now = getState().settings;
 +  if (!userId || now.userId !== userId || now.season !== season) return; // connected to something else meanwhile: a late answer
-+  loadError = ls.status === 'rejected' ? (ls.reason?.message || 'Sleeper did not answer.') : null;
++  const none = !ls.value?.length;
++  loadError = ls.status === 'rejected' ? (ls.reason?.message || 'Sleeper did not answer.')
++    : none && now.hadLeagues === season ? 'Sleeper sent an empty list of leagues.' : null; // there were some before: no answer, not "0 leagues"
 +  if (loadError) return;
++  if (!none && now.hadLeagues !== season) setSettings({ hadLeagues: season });
 +  const carried = inheritPatch(getState().settings, ls.value); // a renewed league takes its settings along
 +  if (Object.keys(carried).length) setSettings(carried);
 +  setSession({ leagues: ls.value || [] });
@@ -1214,7 +1348,7 @@ index f5d22b8..03e94a7 100644
  function buildShell() {
    const app = document.getElementById('app');
    bannerEl = div({ class: 'offline-banner', style: { display: 'none' } });
-@@ -86,9 +113,9 @@ function buildShell() {
+@@ -86,9 +116,9 @@ function buildShell() {
  }
  
  function paintBanner() {
@@ -1227,7 +1361,7 @@ index f5d22b8..03e94a7 100644
  }
  
  function paintHeaderStatus() {
-@@ -115,19 +142,20 @@ function paintNav() {
+@@ -115,19 +145,20 @@ function paintNav() {
  }
  
  // Error boundary around each route render.
@@ -1250,7 +1384,7 @@ index f5d22b8..03e94a7 100644
  }
  
  function recoveryScreen(err) {
-@@ -174,5 +202,8 @@ async function checkNewSeason() {
+@@ -174,5 +205,8 @@ async function checkNewSeason() {
  async function autoSync() {
    if (!syncConfigured()) return;
    const r = await syncRankings();
@@ -1261,10 +1395,10 @@ index f5d22b8..03e94a7 100644
 +  } else if (r.error && !r.repeated) toast(r.message, 'error');
  }
 diff --git a/js/rankingsync.js b/js/rankingsync.js
-index 94a9d92..e86acc4 100644
+index 94a9d92..cb56a1f 100644
 --- a/js/rankingsync.js
 +++ b/js/rankingsync.js
-@@ -5,11 +5,13 @@
+@@ -5,10 +5,12 @@
  // The token is a fine-grained, read-only token for that one repo. It is stored under its
  // own localStorage key, NOT in settings, so backups and the alert config never contain it.
  
@@ -1272,13 +1406,13 @@ index 94a9d92..e86acc4 100644
 +import { getState, NOT_SAVED, setSettings, getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, getProfiles, addProfile, updateProfile } from './store.js';
  import { parseWeeklyRankingsCsv, parseRankingsCsv } from './lib/csv.js';
  import { clearLookupCache } from './lib/players.js';
- import { changedFiles, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied, supersededFiles } from './lib/autosync.js';
- 
-+const SAY_AGAIN_MS = 20 * 60 * 60 * 1000; // an error that stays is shown once a day
+-import { changedFiles, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied, supersededFiles } from './lib/autosync.js';
++import { changedFiles, rowsProblem, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied, supersededFiles } from './lib/autosync.js';
 +
++const SAY_AGAIN_MS = 20 * 60 * 60 * 1000; // an error that stays is shown once a day
+ 
  const TOKEN_KEY = 'ffcc:rankingsToken';
  let running = null;
- 
 @@ -29,7 +31,8 @@ async function fetchRepoFile(repo, path, token) {
    const res = await fetch(`https://api.github.com/repos/${repo.trim()}/contents/${path}`, {
      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.raw+json' },
@@ -1308,17 +1442,25 @@ index 94a9d92..e86acc4 100644
          if (f.kind === 'weekly') {
            const parsed = parseWeeklyRankingsCsv(text);
            if (parsed.error || !parsed.rows.length) throw new Error(`${f.path}: ${parsed.error || 'no rows'}`);
-@@ -68,29 +76,37 @@ export function syncRankings({ force = false } = {}) {
+@@ -66,31 +74,43 @@ export function syncRankings({ force = false } = {}) {
+             setId = set.id;
+             setSettings({ autoRankings: { ...getState().settings.autoRankings, weeklySetId: setId } });
            }
-           const current = getWeeklySets().find((x) => x.id === setId);
-           for (const id of supersededFiles(current?.files, parsed.rows, label)) await removeWeeklyFile(setId, id);
+-          const current = getWeeklySets().find((x) => x.id === setId);
+-          for (const id of supersededFiles(current?.files, parsed.rows, label)) await removeWeeklyFile(setId, id);
 -          await addWeeklyFile(setId, { label, rows: parsed.rows, week: parsed.week ?? null });
++          const current = getWeeklySets().find((x) => x.id === setId), going = supersededFiles(current?.files, parsed.rows, label);
++          const odd = rowsProblem(parsed.rows.length, f.rows, Math.max(0, ...(current?.files || []).filter((x) => x.label === label || going.includes(x.id)).map((x) => x.rows.length)));
++          if (odd) throw new Error(`${f.path} ${odd}.`);
++          for (const id of going) await removeWeeklyFile(setId, id);
 +          await addWeeklyFile(setId, { label, rows: parsed.rows, week: parsed.week ?? null, uploadedAt });
            applied.push({ kind: 'weekly', label });
          } else {
            const parsed = parseRankingsCsv(text);
            if (parsed.error || !parsed.rows.length) throw new Error(`${f.path}: ${parsed.error || 'no rows'}`);
            const profileId = dynastyTarget(getState().settings.autoRankings, getProfiles());
++          const odd = rowsProblem(parsed.rows.length, f.rows, getProfiles().find((x) => x.id === profileId)?.rows?.length || 0);
++          if (odd) throw new Error(`${f.path} ${odd}.`);
            if (profileId) {
 -            await updateProfile(profileId, { rows: parsed.rows, uploadedAt: Date.now() });
 +            await updateProfile(profileId, { rows: parsed.rows, uploadedAt });
@@ -2202,7 +2344,7 @@ index 1adbb56..a55e001 100644
      ));
  
 diff --git a/js/views/tradefinder.js b/js/views/tradefinder.js
-index 6b4e426..00a1167 100644
+index 6b4e426..caf6d85 100644
 --- a/js/views/tradefinder.js
 +++ b/js/views/tradefinder.js
 @@ -11,7 +11,7 @@
@@ -2223,6 +2365,18 @@ index 6b4e426..00a1167 100644
    const params = leagueToConsensusParams(ctx.league, isDynasty);
    const consensus = await getConsensusValues(params); // null on failure — optional
    const tePremium = getTePremium(ctx.league);
+@@ -193,9 +193,9 @@ function consensusBanner(consensus, params, tePremium, teFactor) {
+     const teNote = tePremium > 0
+       ? ` TE premium isn't in the public data, so TE values are bumped ~${Math.round((teFactor - 1) * 100)}% (estimate).`
+       : '';
+-    return div({ class: 'diag diag-ok' }, `Public consensus loaded (FantasyCalc · ${fmt}). Arbitrage tags compare your rank vs the public's.${teNote}`);
++    return div({ class: 'diag diag-ok' }, 'Public consensus loaded (', el('a', { href: 'https://www.fantasycalc.com', target: '_blank', rel: 'noopener' }, 'FantasyCalc'), ` · ${fmt}). Arbitrage tags compare your rank vs the public's.${teNote}`);
+   }
+-  return div({ class: 'diag diag-warn' }, '⚠ Public consensus unavailable — showing Lifetime Value only. Buy-low / market tags are hidden.');
++  return div({ class: 'diag diag-warn' }, '⚠ Public consensus unavailable, or its prices look wrong — showing Lifetime Value only. Buy-low / market tags are hidden.');
+ }
+ 
+ function noValueHelp() {
 diff --git a/js/views/waivers.js b/js/views/waivers.js
 index f00f126..088b648 100644
 --- a/js/views/waivers.js

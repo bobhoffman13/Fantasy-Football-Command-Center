@@ -77,7 +77,7 @@ traded picks, rapid picks, pauses, lost connection, stale ownership, a star who 
 
 ## H. Opponents and portfolio (`h-opponents/`)
 What can honestly be learned about a manager from visible activity, and after how many observations does it beat the league average?
-Shrinkage, changing managers, missing data; rejected offers and failed claims are not observable and must never be inferred. Cross-league:
+Shrinkage, changing managers, missing data; rejected offers are not observable and must never be inferred. (Failed waiver claims are visible on Sleeper, H found.) Cross-league:
 exposure, shared injuries, byes, correlated outcomes; each league's own success comes first. Measure what diversification really buys.
 
 ## I. Weekly decisions (`i-weekly/`)

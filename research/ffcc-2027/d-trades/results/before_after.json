@@ -6,7 +6,8 @@
    "firstVersion": "as reported on December 22 (older pick prices, opinions that come true to 24%)",
    "firstVersionToday": "the same code in the same world as the new one: measured pick prices, opinions that come true to 15%",
    "now": "present version",
-   "nowWithOldLimits": "present version with the old limits for the price of a weekly point (1500, 750, 250)"
+   "nowWithOldLimits": "present version with the old limits for the price of a weekly point (1500, 750, 250)",
+   "halvedLimitsTriedAndRejected": "present version with 700, 350 and 120 for the price of a weekly point"
   },
   "judgedByNewDesk": "the dynasty proposals of all three, valued by the present desk: nextYearHonest = next-year value likely to be left after a year, passesNewRules = share the present desk would still propose"
  },
@@ -534,6 +535,137 @@
      0.5
     ]
    }
+  },
+  "halvedLimitsTriedAndRejected": {
+   "dynasty, goal now": {
+    "trades": 143,
+    "promisedPoints": [
+     5.81,
+     5.24,
+     6.4
+    ],
+    "realPoints": [
+     5.13,
+     4.18,
+     6.33
+    ],
+    "ownerWorseOff": [
+     0.03,
+     0.01,
+     0.07
+    ],
+    "ownerLosesPoints": [
+     0.1,
+     0.05,
+     0.16
+    ],
+    "nextYearValue": [
+     -675,
+     -830,
+     -540
+    ],
+    "partnerPoints": [
+     -2.95,
+     -4.39,
+     -1.48
+    ],
+    "partnerNextYearValue": [
+     686,
+     539,
+     857
+    ],
+    "partnerWouldBeAFool": [
+     0.08,
+     0.03,
+     0.14
+    ]
+   },
+   "dynasty, goal later": {
+    "trades": 127,
+    "promisedPoints": [
+     -1.56,
+     -2.24,
+     -0.85
+    ],
+    "realPoints": [
+     -1.77,
+     -3.09,
+     -0.42
+    ],
+    "ownerWorseOff": [
+     0,
+     0,
+     0
+    ],
+    "ownerLosesPoints": [
+     0.57,
+     0.46,
+     0.68
+    ],
+    "nextYearValue": [
+     1620,
+     1424,
+     1817
+    ],
+    "partnerPoints": [
+     3.23,
+     2.26,
+     4.16
+    ],
+    "partnerNextYearValue": [
+     -1612,
+     -1835,
+     -1417
+    ],
+    "partnerWouldBeAFool": [
+     0.21,
+     0.11,
+     0.34
+    ]
+   },
+   "redraft, goal now": {
+    "trades": 68,
+    "promisedPoints": [
+     1.74,
+     1.38,
+     2.17
+    ],
+    "realPoints": [
+     1.07,
+     -0.2,
+     2.3
+    ],
+    "ownerWorseOff": [
+     0.33,
+     0.21,
+     0.49
+    ],
+    "ownerLosesPoints": [
+     0.33,
+     0.2,
+     0.48
+    ],
+    "nextYearValue": [
+     0,
+     0,
+     0
+    ],
+    "partnerPoints": [
+     1.36,
+     0.39,
+     2.44
+    ],
+    "partnerNextYearValue": [
+     0,
+     0,
+     0
+    ],
+    "partnerWouldBeAFool": [
+     0.37,
+     0.25,
+     0.5
+    ]
+   }
   }
  },
  "judgedByNewDesk": {
@@ -541,7 +673,7 @@
    "n": 142,
    "nextYearShown": -673,
    "nextYearHonest": -903,
-   "passesNewRules": 0.63,
+   "passesNewRules": 0.68,
    "real": 4.6,
    "costsNextYearValue": 0.8,
    "costPerPoint": [
@@ -554,12 +686,12 @@
     0.046,
     0.066
    ],
-   "overPointLimit": 0.09,
-   "overSpendLimit": 0.3,
-   "overHalfOfSpendLimit": 0.65,
+   "overPointLimit": 0.05,
+   "overSpendLimit": 0.27,
+   "overHalfOfSpendLimit": 0.69,
    "byMode": {
-    "contend": 48,
-    "middle": 57,
+    "contend": 45,
+    "middle": 60,
     "build": 37
    }
   },
@@ -567,14 +699,14 @@
    "n": 141,
    "nextYearShown": 1937,
    "nextYearHonest": 1391,
-   "passesNewRules": 0.25,
+   "passesNewRules": 0.28,
    "real": -1.21
   },
   "new, now": {
    "n": 142,
    "nextYearShown": -712,
    "nextYearHonest": -712,
-   "passesNewRules": 0.87,
+   "passesNewRules": 1,
    "real": 4.94,
    "costsNextYearValue": 0.73,
    "costPerPoint": [
@@ -587,12 +719,12 @@
     0.039,
     0.053
    ],
-   "overPointLimit": 0.01,
-   "overSpendLimit": 0.06,
-   "overHalfOfSpendLimit": 0.54,
+   "overPointLimit": 0,
+   "overSpendLimit": 0,
+   "overHalfOfSpendLimit": 0.58,
    "byMode": {
-    "contend": 48,
-    "middle": 57,
+    "contend": 45,
+    "middle": 60,
     "build": 37
    }
   },
@@ -600,14 +732,14 @@
    "n": 123,
    "nextYearShown": 1492,
    "nextYearHonest": 1495,
-   "passesNewRules": 0.87,
+   "passesNewRules": 1,
    "real": -1.47
   },
   "newWithOldLimits, now": {
    "n": 142,
    "nextYearShown": -694,
    "nextYearHonest": -694,
-   "passesNewRules": 0.85,
+   "passesNewRules": 0.94,
    "real": 5.09,
    "costsNextYearValue": 0.7,
    "costPerPoint": [
@@ -620,12 +752,12 @@
     0.043,
     0.06
    ],
-   "overPointLimit": 0.04,
-   "overSpendLimit": 0.06,
-   "overHalfOfSpendLimit": 0.54,
+   "overPointLimit": 0.01,
+   "overSpendLimit": 0,
+   "overHalfOfSpendLimit": 0.58,
    "byMode": {
-    "contend": 48,
-    "middle": 57,
+    "contend": 45,
+    "middle": 60,
     "build": 37
    }
   },
@@ -633,7 +765,7 @@
    "n": 142,
    "nextYearShown": 1857,
    "nextYearHonest": 1857,
-   "passesNewRules": 0.25,
+   "passesNewRules": 0.29,
    "real": -0.86
   }
  },

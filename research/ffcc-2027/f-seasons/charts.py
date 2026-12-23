@@ -14,7 +14,7 @@ for a, (st, name) in zip(ax, (('strong', 'Strong start (rank 1 to 3)'), ('middle
     a.set_title(name, loc='left', fontsize=10.5, color=INK); a.set_xticks(x); a.set_xlabel('season'); a.set_xlim(.7, 8.4); a.set_ylim(0, 40.5); a.tick_params(length=0); a.text(6.95, 40, 'plan over,\nno more trades', ha='center', va='top', fontsize=8.5, color=INK2)
 ax[0].set_ylabel('title chance of the season, %')
 h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, loc='upper left', bbox_to_anchor=(.045, .905), ncol=4, frameon=False, fontsize=9.5, handlelength=2.2, columnspacing=1.8)
-fig.suptitle('The best plan depends on how far you look', x=.05, y=.985, ha='left', fontsize=13.5, fontweight='bold'); fig.text(.05, .012, f"SYNTHETIC: {d['worlds']} simulated leagues, same players and same luck for every plan. Real data can check only the first year or two. Light line: 1 in 12.", fontsize=8.5, color=INK2)
+fig.suptitle('The best plan depends on how far you look', x=.05, y=.985, ha='left', fontsize=13.5, fontweight='bold'); fig.text(.05, .012, f"SYNTHETIC: {d['worlds']} simulated leagues, same players and same luck for every plan. Real data can check only the first year. Light line: 1 in 12.", fontsize=8.5, color=INK2)
 fig.tight_layout(rect=(.01, .035, 1, .86)); fig.savefig(os.path.join(R, 'plans_by_season.png'), dpi=150); plt.close(fig)
 
 e = L('exchange.json'); fig, ax = plt.subplots(1, 2, figsize=(11.5, 4.5), gridspec_kw={'width_ratios': [1, 1.02]}); S = (('this season', BLUE, 'o', lambda r: r['bySeason'][0]), ('sum of 3 seasons', ORANGE, 's', lambda r: r['sum3']), ('sum of 5 seasons', AQUA, 'D', lambda r: r['sum5']))

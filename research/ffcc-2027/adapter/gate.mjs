@@ -14,7 +14,9 @@ export const QUESTIONS = {
   picks: 'What a draft pick is worth',
   trades: 'Trade proposals',
 };
-const ALL = Object.keys(QUESTIONS), WEEK = ['lineup', 'pickups', 'scratch'], NOW = ['points', 'season', 'trades'];
+const ALL = Object.keys(QUESTIONS),
+  WEEK = ['lineup', 'pickups', 'scratch'],
+  NOW = ['points', 'season', 'trades'];
 
 // How often the sign of a trade was right, by the size of the gain it promised (REAL, results/ranks.json, 72,000
 // drawn trades between teams drafted from real lists, 2021 to 2026). A forecast with points did no better.
@@ -36,99 +38,198 @@ const names = (l, n = 3) => l.slice(0, n).join(', ') + (l.length > n ? ` and ${l
 // f = facts of adapter.mjs, w = this week, c = the calendar.
 const REASONS = [
   // ---- the league itself
-  { stops: ALL, when: ({ f }) => f.twice.length, say: ({ f }) => `On two rosters: ${names(f.twice)}. Load the rosters again.` },
+  {
+    stops: ALL,
+    when: ({ f }) => f.twice.length,
+    say: ({ f }) => `On two rosters: ${names(f.twice)}. Load the rosters again.`,
+  },
   { stops: ALL, when: ({ c }) => c.old, say: () => 'This season is over. Open the league of the new season.' },
-  { stops: ALL, when: ({ f }) => f.teams.empty === f.teams.is, say: () => 'The rosters are empty: the draft is still to come.' },
-  { stops: ALL, when: ({ f }) => !f.type, say: () => 'Is this a redraft or a dynasty league? Sleeper does not say. Choose it in Setup.' },
-  { stops: ['future', 'picks', 'trades'], when: ({ f }) => f.type === 'keeper',
-    say: () => 'In a keeper league only some players stay. We have no numbers for that.' },
-  { stops: ['future', 'picks'], when: ({ f }) => f.type === 'redraft', say: () => 'A redraft league has no next year.' },
+  {
+    stops: ALL,
+    when: ({ f }) => f.teams.empty === f.teams.is,
+    say: () => 'The rosters are empty: the draft is still to come.',
+  },
+  {
+    stops: ALL,
+    when: ({ f }) => !f.type,
+    say: () => 'Is this a redraft or a dynasty league? Sleeper does not say. Choose it in Setup.',
+  },
+  {
+    stops: ['future', 'picks', 'trades'],
+    when: ({ f }) => f.type === 'keeper',
+    say: () => 'In a keeper league only some players stay. We have no numbers for that.',
+  },
+  {
+    stops: ['future', 'picks'],
+    when: ({ f }) => f.type === 'redraft',
+    say: () => 'A redraft league has no next year.',
+  },
   { stops: [...WEEK, ...NOW], when: ({ f }) => f.bestBall, say: () => 'In a best-ball league nobody sets a line-up.' },
-  { stops: [...WEEK, ...NOW], when: ({ f }) => f.slots.length,
-    say: ({ f }) => `This league starts ${names([...new Set(f.slots)])}. We have no numbers for these slots.` },
+  {
+    stops: [...WEEK, ...NOW],
+    when: ({ f }) => f.slots.length,
+    say: ({ f }) => `This league starts ${names([...new Set(f.slots)])}. We have no numbers for these slots.`,
+  },
   { stops: [...WEEK, 'trades'], when: ({ f }) => !f.me, say: () => 'You have no team in this league.' },
   // ---- scoring rules the engines do not read
-  { stops: NOW, when: ({ f }) => f.rules.unknown.length,
-    say: ({ f }) => `Scoring rules we cannot turn into points: ${names(f.rules.unknown)}.` },
-  { stops: NOW, when: ({ f }) => f.rules.spread >= BIG_RULE,
-    say: ({ f }) => `Scoring rules our curves do not know (${names(f.rules.odd)}) move positions by up to `
-      + `${f.rules.spread.toFixed(1)} points a game against each other.` },
-  { stops: ['lineup', 'pickups'], when: ({ f, w }) => f.rules.spread >= BIG_RULE && w.any && !w.own,
-    say: () => 'Your weekly file was not made for the scoring of this league. Assign one that was.' },
+  {
+    stops: NOW,
+    when: ({ f }) => f.rules.unknown.length,
+    say: ({ f }) => `Scoring rules we cannot turn into points: ${names(f.rules.unknown)}.`,
+  },
+  {
+    stops: NOW,
+    when: ({ f }) => f.rules.spread >= BIG_RULE,
+    say: ({ f }) =>
+      `Scoring rules our curves do not know (${names(f.rules.odd)}) move positions by up to ` +
+      `${f.rules.spread.toFixed(1)} points a game against each other.`,
+  },
+  {
+    stops: ['lineup', 'pickups'],
+    when: ({ f, w }) => f.rules.spread >= BIG_RULE && w.any && !w.own,
+    say: () => 'Your weekly file was not made for the scoring of this league. Assign one that was.',
+  },
   // ---- time
-  { stops: NOW, when: ({ c }) => c.over && !c.old,
-    say: () => 'The regular season is over. The engines would let beaten teams play again.' },
+  {
+    stops: NOW,
+    when: ({ c }) => c.over && !c.old,
+    say: () => 'The regular season is over. The engines would let beaten teams play again.',
+  },
   { stops: ['season'], when: ({ c }) => !c.playoffs, say: () => 'This league has no play-offs.' },
-  { stops: ['season'], when: ({ f, c }) => !c.over && f.schedule.missing.length && (c.inSeason || f.schedule.drawn),
-    say: ({ f }) => `No schedule for week ${names(f.schedule.missing)}.` },
-  { stops: ['trades'], when: ({ f, c }) => f.tradesOff || (c.inSeason && f.deadline > 0 && c.week > f.deadline),
-    say: ({ f }) => (f.tradesOff ? 'Trading is switched off in this league.' : `The trade deadline was week ${f.deadline}.`) },
+  {
+    stops: ['season'],
+    when: ({ f, c }) => !c.over && f.schedule.missing.length && (c.inSeason || f.schedule.drawn),
+    say: ({ f }) => `No schedule for week ${names(f.schedule.missing)}.`,
+  },
+  {
+    stops: ['trades'],
+    when: ({ f, c }) => f.tradesOff || (c.inSeason && f.deadline > 0 && c.week > f.deadline),
+    say: ({ f }) =>
+      f.tradesOff ? 'Trading is switched off in this league.' : `The trade deadline was week ${f.deadline}.`,
+  },
   { stops: ['picks'], when: ({ f }) => f.draft.running, say: () => 'The rookie draft is running. Use the draft page.' },
   // ---- the owner's list and the market
-  { stops: NOW, when: ({ f }) => f.unknown.length,
-    say: ({ f }) => `Not in the player list: ${names(f.unknown)}. Load the player list again.` },
+  {
+    stops: NOW,
+    when: ({ f }) => f.unknown.length,
+    say: ({ f }) => `Not in the player list: ${names(f.unknown)}. Load the player list again.`,
+  },
   { stops: NOW, when: ({ f }) => !f.list.source, say: () => 'There is no ranking, so nobody has points.' },
-  { stops: NOW, when: ({ f }) => f.list.source && f.list.thin.length,
-    say: ({ f }) => `Your ranking has too few ${f.list.thin.map((p) => `${p} (${f.list.count[p] || 0})`).join(' and ')} for this league.` },
-  { stops: NOW, when: ({ f }) => f.list.lost.length > 8,
-    say: ({ f }) => `${f.list.lost.length} expensive players are not on your ranking (${names(f.list.lost)}). The names do not match.` },
-  { stops: ['future', 'trades'], when: ({ f }) => f.type === 'dynasty' && !f.prices,
-    say: () => 'No market prices: FantasyCalc did not answer. Your own ranking is not what others pay.' },
+  {
+    stops: NOW,
+    when: ({ f }) => f.list.source && f.list.thin.length,
+    say: ({ f }) =>
+      `Your ranking has too few ${f.list.thin.map((p) => `${p} (${f.list.count[p] || 0})`).join(' and ')} for this league.`,
+  },
+  {
+    stops: NOW,
+    when: ({ f }) => f.list.lost.length > 8,
+    say: ({ f }) =>
+      `${f.list.lost.length} expensive players are not on your ranking (${names(f.list.lost)}). The names do not match.`,
+  },
+  {
+    stops: ['future', 'trades'],
+    when: ({ f }) => f.type === 'dynasty' && !f.prices,
+    say: () => 'No market prices: FantasyCalc did not answer. Your own ranking is not what others pay.',
+  },
   // ---- this week
   { stops: WEEK, when: ({ w }) => !w.any, say: () => 'There is no file for this week.' },
-  { stops: WEEK, when: ({ w }) => w.mixed, say: ({ w }) => `Your files are for different weeks (${w.mixed.join(' and ')}).` },
-  { stops: WEEK, when: ({ w }) => w.any && !w.mixed && w.fileWeek !== w.week,
-    say: ({ w }) => (w.fileWeek == null ? 'Your weekly file does not say which week it is for.'
-      : `Your file is for week ${w.fileWeek}. The next line-up is for week ${w.week}.`) },
-  { stops: WEEK, when: ({ w }) => w.any && w.blank.length,
-    say: ({ w }) => `This week's files have no ${w.blank.join(' and no ')}: a star without a number would sit behind a backup.` },
+  {
+    stops: WEEK,
+    when: ({ w }) => w.mixed,
+    say: ({ w }) => `Your files are for different weeks (${w.mixed.join(' and ')}).`,
+  },
+  {
+    stops: WEEK,
+    when: ({ w }) => w.any && !w.mixed && w.fileWeek !== w.week,
+    say: ({ w }) =>
+      w.fileWeek == null
+        ? 'Your weekly file does not say which week it is for.'
+        : `Your file is for week ${w.fileWeek}. The next line-up is for week ${w.week}.`,
+  },
+  {
+    stops: WEEK,
+    when: ({ w }) => w.any && w.blank.length,
+    say: ({ w }) =>
+      `This week's files have no ${w.blank.join(' and no ')}: a star without a number would sit behind a backup.`,
+  },
   { stops: ['scratch'], when: ({ f }) => !f.kickoffs, say: () => 'The app does not know when the games start.' },
 ];
 
 /** { ok, answers: { trades: { ok, question, why: [] }, ... }, missing: [], derived: [], careful: [] } */
 export function check(lab) {
-  const f = lab.facts, blank = f.startable.filter((p) => !lab.weekly.kinds.includes(p)), kick = (p) => p === 'K' || p === 'DEF';
-  const w = { ...lab.weekly, blank: blank.filter((p) => !kick(p)), special: blank.filter(kick) }, all = { f, w, c: f.cal };
+  const f = lab.facts,
+    blank = f.startable.filter((p) => !lab.weekly.kinds.includes(p)),
+    kick = (p) => p === 'K' || p === 'DEF';
+  const w = { ...lab.weekly, blank: blank.filter((p) => !kick(p)), special: blank.filter(kick) },
+    all = { f, w, c: f.cal };
   const found = REASONS.filter((r) => r.when(all)).map((r) => ({ stops: r.stops, text: r.say(all) }));
   const answers = {};
   for (const q of ALL) {
     const why = found.filter((r) => r.stops.includes(q)).map((r) => r.text);
     answers[q] = { ok: !why.length, question: QUESTIONS[q], why };
   }
-  return { ok: !found.length, answers, missing: found.map((r) => r.text), derived: derived(f), careful: careful(f, answers, w) };
+  return {
+    ok: !found.length,
+    answers,
+    missing: found.map((r) => r.text),
+    derived: derived(f),
+    careful: careful(f, answers, w),
+  };
 }
 
 // What we made ourselves because the app does not have it.
 function derived(f) {
   const from = {
     season: `the position ranks in ${f.list.name ? `"${f.list.name}"` : 'your season list'}`,
-    crowd: "the position ranks in FantasyCalc's order for this season", dynasty: 'the position ranks in your dynasty list, corrected for age',
+    crowd: "the position ranks in FantasyCalc's order for this season",
+    dynasty: 'the position ranks in your dynasty list, corrected for age',
   }[f.list.source];
   return [
-    from && `Points per game: ${from}, through what players at these ranks scored in 2020 to 2025${f.scored ? ', mixed with what they have scored this season' : ''}.`,
+    from &&
+      `Points per game: ${from}, through what players at these ranks scored in 2020 to 2025${f.scored ? ', mixed with what they have scored this season' : ''}.`,
     from && 'Catches, weekly spread, season risk and games played: averages for position and rank.',
-    f.startable.some((p) => p === 'K' || p === 'DEF') && 'Kickers and defences: all the same, the average of 2020 to 2026.',
-    f.hurt && `Injuries (${count(f.hurt, 'player')}): "Out" counts as 2 weeks, injured reserve as 9, other marks as 1.`,
-    f.prices && `Prices: the order of FantasyCalc's list on the lab's scale${f.prices.raised ? ', tight ends raised for your premium' : ''}.`,
+    f.startable.some((p) => p === 'K' || p === 'DEF') &&
+      'Kickers and defences: all the same, the average of 2020 to 2026.',
+    f.hurt &&
+      `Injuries (${count(f.hurt, 'player')}): "Out" counts as 2 weeks, injured reserve as 9, "Questionable" as none, other marks as 1.`,
+    f.prices &&
+      `Prices: the order of FantasyCalc's list on the lab's scale${f.prices.raised ? ', tight ends raised for your premium' : ''}.`,
     f.pickSource && f.type === 'dynasty' && `Prices of picks: ${f.pickSource}.`,
     !f.byes && 'Bye weeks: unknown, every week counts as a full week.',
-    f.schedule.missing.length && !f.cal.inSeason && !f.schedule.drawn && 'Schedule: not drawn yet, opponents are random.',
+    f.schedule.missing.length &&
+      !f.cal.inSeason &&
+      !f.schedule.drawn &&
+      'Schedule: not drawn yet, opponents are random.',
   ].filter(Boolean);
 }
 
 // Allowed, but the owner should know.
 function careful(f, answers, w) {
   return [
-    (answers.points.ok || answers.trades.ok) && `Say "better" or "worse" only from ${CLEAR} points a game up. Below, the sign was right in 53 to 57 of 100 trades.`,
-    f.list.source === 'dynasty' && !f.scored && 'You have no list for this season. A dynasty list was right a little less often, even corrected for age.',
-    f.list.source === 'crowd' && "FantasyCalc's order stands in for a season list of yours. How good it is has not been tested.",
-    f.cal.inSeason && !f.scored && f.list.days > 28 && `Your list is ${Math.round(f.list.days / 7)} weeks old and the games since are missing: 10 to 15% further off than a fresh list.`,
-    f.list.lost.length > 0 && f.list.lost.length <= 8 && `Expensive but not on your ranking: ${names(f.list.lost, 8)}. They count as bench players.`,
+    (answers.points.ok || answers.trades.ok) &&
+      `Say "better" or "worse" only from ${CLEAR} points a game up. Below, the sign was right in 53 to 57 of 100 trades.`,
+    f.list.source === 'dynasty' &&
+      !f.scored &&
+      'You have no list for this season. A dynasty list was right a little less often, even corrected for age.',
+    f.list.source === 'crowd' &&
+      "FantasyCalc's order stands in for a season list of yours. How good it is has not been tested.",
+    f.cal.inSeason &&
+      !f.scored &&
+      f.list.days > 28 &&
+      `Your list is ${Math.round(f.list.days / 7)} weeks old and the games since are missing: about 10% further off than a fresh list.`,
+    f.list.lost.length > 0 &&
+      f.list.lost.length <= 8 &&
+      `Expensive but not on your ranking: ${names(f.list.lost, 8)}. They count as bench players.`,
     f.list.mine.length > 0 && `Your own players without a rank count as bench players: ${names(f.list.mine, 6)}.`,
     f.rules.odd.length && f.rules.spread < BIG_RULE && `Small scoring differences are ignored: ${names(f.rules.odd)}.`,
     f.noAge && `Without an age, counted as 26: ${count(f.noAge, 'player')}.`,
     f.draft.used && `Already used and left out: ${count(f.draft.used, 'traded pick')}.`,
-    answers.lineup.ok && w.special.length && `This week's files have no ${w.special.join(' and no ')}: kept as they are.`,
-    f.teams.should && f.teams.is !== f.teams.should && `Sleeper says ${f.teams.should} teams, there are ${f.teams.is} rosters.`,
+    answers.lineup.ok &&
+      w.special.length &&
+      `This week's files have no ${w.special.join(' and no ')}: kept as they are.`,
+    f.teams.should &&
+      f.teams.is !== f.teams.should &&
+      `Sleeper says ${f.teams.should} teams, there are ${f.teams.is} rosters.`,
   ].filter(Boolean);
 }

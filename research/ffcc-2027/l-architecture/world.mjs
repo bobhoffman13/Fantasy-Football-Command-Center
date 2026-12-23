@@ -19,7 +19,7 @@ export function makeWorld(now = '2026-12-27T16:35:00Z') {
   const points = (p, week) => Math.round(10 * p.ppg * (1 + 0.12 * Math.sin(week * 7 + Number(p.id.slice(1))))) / 10;
   const leagues = [one, two].map((L, i) => {
     const mine = L.teams[0], active = mine.players.filter((id) => ![...(mine.taxi || []), ...(mine.reserve || [])].includes(id)).map((id) => byId.get(id));
-    return { id: `L${i + 1}`, name: ['League One', 'League Two'][i], slots: slotsOf(L.league), league: { ...L.league, league_id: `L${i + 1}` }, players: active.map((p) => p.id), starters: optimalLineup(active, slotsOf(L.league), (p) => points(p, 16)).starters.map((s) => s.player?.id ?? '0') };
+    return { id: `L${i + 1}`, others: L.teams.slice(1).map((x, k) => ({ roster_id: k + 2, owner_id: `u${k + 2}`, players: x.players, starters: [], settings: {} })), name: ['League One', 'League Two'][i], slots: slotsOf(L.league), league: { ...L.league, league_id: `L${i + 1}` }, players: active.map((p) => p.id), starters: optimalLineup(active, slotsOf(L.league), (p) => points(p, 16)).starters.map((s) => s.player?.id ?? '0') };
   });
   const w = { now: Date.parse(now), net: true, sleeper: 'up', github: 'up', pcOn: true, key: 'key-1', format: 'normal', week: 16, repo: new Map(), busy: 0, calls: [], leagues, byId, players };
   // The best starter of league one is declared inactive at 8:30 in Los Angeles; he was questionable before.
@@ -45,10 +45,10 @@ export function makeWorld(now = '2026-12-27T16:35:00Z') {
       if (w.sleeper === 'down') return answer('<html>502 Bad Gateway</html>', 502); if (w.sleeper === 'silent') throw new DOMException('timed out', 'TimeoutError'); if (w.sleeper === 'empty') return answer([]);
       const p = u.pathname.replace('/v1', '');
       if (p === '/state/nfl') return answer({ season: '2026', league_season: '2026', week: w.week, display_week: w.week, season_type: 'regular' });
-      if (p === '/players/nfl') return answer(Object.fromEntries(players.map((x) => [x.id, { full_name: x.name, position: x.pos, team: x.team, injury_status: status(x.id) }])));
+      if (p === '/players/nfl') return answer(Object.fromEntries(players.map((x) => [x.id, { full_name: x.name, position: x.pos, team: x.team, injury_status: status(x.id), news_updated: w.now - 3e5 }])));
       if (p.startsWith('/user/')) return answer(leagues.map((l) => l.league));
       const l = leagues.find((x) => p.startsWith(`/league/${x.id}/`));
-      return l && p.endsWith('/rosters') ? answer([{ roster_id: 1, owner_id: OWNER, players: l.players, starters: l.starters, settings: { waiver_budget_used: 39 } }]) : answer([]);
+      return l && p.endsWith('/rosters') ? answer([{ roster_id: 1, owner_id: OWNER, players: l.players, starters: l.starters, settings: { waiver_budget_used: 39 } }, ...l.others]) : answer([]);
     }
     if (u.host === 'api.fantasycalc.example') return answer(players.slice(0, 150).map((p) => ({ player: { sleeperId: p.id }, value: p.market.superflex })));
     if (u.host === 'api.github.com') {

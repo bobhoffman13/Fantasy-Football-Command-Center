@@ -121,7 +121,9 @@ Both formats carry a version; unknown fields and other versions are refused. A b
 - **What would change my mind:** R2D2 cannot reach GitHub, or needs answers within seconds.
 
 ### 7. Failure drills
-Twelve failures played against a small prototype (SYNTHETIC, 13 tests; exact sentences in `results/drills.json`). It is not the app.
+Twelve failures played against a small prototype (SYNTHETIC, 19 tests; exact sentences in `results/drills.json`). It is not the app.
+The review of data reliability then sent half, old and wrong answers and fooled the first version in nine ways. All nine are closed and tested: an answer that is much smaller than the last one never replaces it,
+a list whose order has nothing to do with the last one is refused, a note counts as sent only after it was read back, and without the time of a server nothing counts as checked.
 
 | Failure | You see | Still works | Refused | Recovery |
 |---|---|---|---|---|
@@ -225,16 +227,16 @@ So the PC costs more care than it saves. Do not repair it for this purpose alone
 
 - **High:** nothing essential may depend on the PC; GitHub's schedule is unfit for Sunday; no free text from a model next to a decision; which data are lost for good.
 - **Medium:** the drills (a prototype, not the app); speeds (Chromium, not your iPhone); one or three looks (five seasons).
-- **Low:** hours of care (nobody measured them); how early Sleeper marks an absent player (J has a one-Sunday test); Safari writing to GitHub.
+- **Low:** hours of care (nobody measured them); how early Sleeper marks an absent player (J has a test that needs four to eight Sundays); Safari writing to GitHub.
 - The gaps of GitHub's schedule come from June and July 2026, on a job every 15 minutes. Another time of year, or a job with two starts a week, may differ. Nobody has measured that.
 - The time of the web server: today's service worker and the repaired one let this request pass (read in the code). If GitHub answers from its own cache, the time could be some minutes old
-  (not checked, the page is blocked from here). Then "not final yet" stays a little longer; it never leads to a false "checked".
+  (not checked, the page is blocked from here). Then "not final yet" stays a little longer. If the server gives no time at all, the app says that the time could not be checked.
 - All texts for the gate were written by me. Someone else would find other holes.
 - GitHub, Cloudflare, Supabase, Neon and Pushover pages could not be opened from here. I read them as search excerpts. The Claude pages I opened.
 
 ## For the other workstreams
 
-- **J** lists the GitHub alert job (starts at 8:37 and 8:52) as a way to check on Sunday. The only measurement speaks against it: one planned start in ten happened. Do not count on it.
+- **J** first listed the GitHub alert job as a way to check on Sunday. The only measurement speaks against it: one planned start in ten happened. J's report now says so too.
 - **J:** `sitOutState` says "clear" if the phone's clock runs two hours ahead (command below). It also says "clear" for a check
   dated in the future, and "early" if the clock runs behind. J's report says a broken clock gives "unknown"; tested there is only an unreadable time. Pass the time of the web server, as `phone.mjs` does. In `chooseList`, `at` must be the time the supplier was last checked, never the time the phone received the file.
 - **A3 / app:** `--ff-only` in the PC script, see step 5. `uploadedAt` is the phone's time, so an old list looks new. The manifest has no season and week.
@@ -271,7 +273,7 @@ Search excerpts: [GitHub Actions minutes](https://docs.github.com/en/billing/ref
 ## Reproduce
 
 ```bash
-node --test "research/ffcc-2027/l-architecture/*.test.mjs"          # 39 tests; writes results/drills.json
+node --test "research/ffcc-2027/l-architecture/*.test.mjs"          # 45 tests; writes results/drills.json
 node research/ffcc-2027/l-architecture/check_texts.mjs               # results/validator.json
 node research/ffcc-2027/l-architecture/costs.mjs                     # results/costs.json, results/options.json
 node research/ffcc-2027/l-architecture/measure.mjs                   # results/speed.json (needs Playwright's Chromium, about 40 s)

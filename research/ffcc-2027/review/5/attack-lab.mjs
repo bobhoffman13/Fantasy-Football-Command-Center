@@ -68,7 +68,7 @@ const json = (b, s = 200) => new Response(JSON.stringify(b), { status: s });
   show('P4', 'Sunday 12:00 in Los Angeles, the second look that the report recommends; half of the starters play at 1:05 or later', s.status.at(-1), 'the starters of the late games are checked (the prototype knows one kickoff a week)');
 }
 { // no kickoff for this week
-  const { p } = await boot({}, undefined, { schedule: {} }); await p.refresh(); let t; try { const s = await p.screen(); t = `${s.status.length} status lines, none about the starters`; } catch (e) { t = `the whole screen fails: ${e.name}: ${e.message}`; }
+  const { p } = await boot({}, undefined, { schedule: {} }); await p.refresh(); let t; try { const s = await p.screen(); t = s.status.filter((x) => x.startsWith('starters')).join(' ') || `${s.status.length} status lines, none about the starters`; } catch (e) { t = `the whole screen fails: ${e.name}: ${e.message}`; }
   show('P5', 'kickoff times of this week are missing', t, '"kickoff times unknown, look in Sleeper", advice stays');
 }
 { // time server silent, clock ahead
@@ -78,7 +78,7 @@ const json = (b, s = 200) => new Response(JSON.stringify(b), { status: s });
 }
 { // roster shrinks, twice
   const { w, p, tap, kv } = await boot(); await p.refresh(); const l = w.leagues[0], one = json([{ roster_id: 1, owner_id: OWNER, players: l.players.slice(0, 1), starters: l.starters.slice(0, 1) }]);
-  tap(async (u) => (u.includes('/league/L1/rosters') ? one.clone() : null)); const a = await p.refresh(); await p.refresh(); const s = await p.screen(), n = (k) => JSON.parse(kv.m.get(k).text).players.length;
+  tap(async (u) => (u.includes('/league/L1/rosters') ? one.clone() : null)); const a = await p.refresh(); await p.refresh(); const s = await p.screen(), n = (k) => (kv.m.get(k) ? JSON.parse(kv.m.get(k).text).players.length : 'no');
   show('P7', `Sleeper sends one player instead of ${l.players.length}, twice`, `problems: ${JSON.stringify(a)}; saved rosters now hold ${n('roster/L1#0')} and ${n('roster/L1#1')} players; lines about it: ${s.refused.length + s.problems.length}`, 'a roster that loses most of its players is suspicious: keep the last good copy and say so');
 }
 { // manifest date
@@ -94,11 +94,11 @@ console.log('\n=== l-architecture/vault.mjs and snapshot.mjs');
 {
   const files = githubFiles({ repo: REPO, key: 'k', fetch: async () => json({ message: 'Invalid request. Something else is wrong.' }, 422), wait: async () => {} }), kv = memoryKv(), d = openDiary(kv, {}); await d.add('decisions', 'trade-1', 'my reason'); const r = await d.flush(files);
   show('V1', 'GitHub refuses a note with 422 for another reason than "already there"', `${JSON.stringify(r)}; state of the note: ${(await d.list())[0].state}`, 'waiting, or read it back before it counts as sent');
-  const odd = githubFiles({ repo: REPO, key: 'github_pat_\u200bABC', fetch: async (u, i) => { new Headers(i.headers); return json({}); }, wait: async () => {} }); let e; try { await odd.read('x'); } catch (x) { e = x.message; }
+  const odd = githubFiles({ repo: REPO, key: 'github_pat_\u200bABC', fetch: async (u, i) => { new Headers(i.headers); return json({}); }, wait: async () => {} }); let e; try { await odd.read('x'); e = `asked with the key ${JSON.stringify('github_pat_ABC')} (cleaned)`; } catch (x) { e = x.message; }
   show('V2', 'the pasted key holds an invisible character', e, '"this is not a GitHub key", not a connection problem');
   let t = 1000; const s = openStore(memoryKv(), { now: () => t++ }); await s.save('x', { at: 'newer answer' }); await s.save('x', { at: 'older answer that arrived late' }); show('V3', 'two refreshes overlap, the older answer arrives last', JSON.stringify((await s.load('x')).value), 'the newer answer');
   const saved = {}, r2 = await snapshot({ userId: 'u', save: (f, v) => { saved[f] = v; }, get: async (src, path) => (path === '/state/nfl' ? { season: '2026', week: 16 } : path.startsWith('/user/') ? [{ league_id: 'L', settings: { type: 2 }, roster_positions: ['QB'], total_rosters: 12 }] : path.endsWith('/rosters') ? [{ roster_id: 1, players: ['1'] }] : path.endsWith('/traded_picks') ? null : Array.from({ length: 150 }, () => ({ player: {}, value: undefined }))) });
-  show('S1', 'history job: 1 of 12 rosters, traded picks null, prices without a value field', `failed: ${JSON.stringify(r2.failed)}; saved ${r2.saved}; rosters ${Object.entries(saved).find(([f]) => f.endsWith('rosters.json'))[1].length} of 12; picks ${JSON.stringify(Object.entries(saved).find(([f]) => f.endsWith('traded-picks.json'))[1])}; first price ${JSON.stringify(Object.entries(saved).find(([f]) => f.includes('prices'))[1][0])}`, 'three failures in status.json');
+  show('S1', 'history job: 1 of 12 rosters, traded picks null, prices without a value field', `failed: ${JSON.stringify(r2.failed)}; saved ${r2.saved}; files written: ${Object.keys(saved).join(', ') || 'none'}`, 'three failures in status.json');
 }
 
 console.log('\n=== j-data/sunday_check.mjs');
@@ -109,5 +109,5 @@ console.log('\n=== j-data/sunday_check.mjs');
   const late = [{ at: at('18:30:00'), rows: ids.map((id) => row(id, 'Out')) }];
   process.env.TZ = 'America/Los_Angeles'; const wall = +new Date('2026-12-27 13:00');
   show('J2', "kickoff copied from nflverse's schedule (\"13:00\", New York) and read on a PC in Los Angeles; the list changed half an hour AFTER kickoff", JSON.stringify(compare(late, ids.map((id) => ({ id, kickoff: wall })))), 'no pass, or a refusal of times without a zone');
-  show('J3', "Sleeper's long status of a player on injured reserve", `slim keeps "${slim({ a: { active: true, position: 'RB', player_id: 'a', status: 'Injured Reserve', injury_status: null } })[0][2]}", marked as out: ${compare([{ at: at('16:34:00'), rows: [['a', null, 'Injured Reserve', null, null]] }], [{ id: 'a', kickoff: at('18:00:00') }]).never === 0}`, 'counts as out');
+  show('J3', "Sleeper's long status of a player on injured reserve", `slim keeps "${slim({ a: { active: true, position: 'RB', player_id: 'a', status: 'Injured Reserve', injury_status: null } })[0][2]}", marked as out: ${compare([{ at: at('16:34:00'), rows: [['a', null, 'Injured Reserve', null, null]] }], [{ id: 'a', kickoff: at('18:00:00') }]).alreadyOut === 1}`, 'counts as out');
 }

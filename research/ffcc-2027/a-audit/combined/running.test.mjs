@@ -49,3 +49,10 @@ test('a late answer for the season before does not replace the season chosen mea
 test('kickers are listed only in a league that starts one', { skip }, async () => {
   for (const [slots, want] of [[['QB', 'RB', 'WR', 'BN'], false], [['QB', 'RB', 'WR', 'K', 'BN'], true]]) { await sunday({ league: { roster_positions: slots } }); assert.equal(/Kickerone/.test((await renderView('freeagents')).text()), want, slots.join()); }
 });
+test('an empty list of leagues after there were some is "could not be loaded", not "0 leagues"', { skip }, async () => {
+  const league = { league_id: '900000000000000912', name: 'Known league', season: '2026', settings: {}, roster_positions: [], scoring_settings: {} }, store = await app('store.js');
+  await store.clearAllData(); store.setSettings({ userId: ME, username: 'tester', season: '2026' }); extraRoutes.length = 0;
+  const first = await launchApp({ seasons: { 2026: [league] }, nfl: { season: '2026', season_type: 'regular', display_week: 10 } }); assert.deepEqual(first.leagues(), ['Known league']);
+  store.setSession({ leagues: [] }); const again = await launchApp({ seasons: { 2026: [] }, nfl: { season: '2026', season_type: 'regular', display_week: 10 } }); await pause();
+  assert.match(document.getElementById('app').textContent, /could not be loaded|empty list of leagues/); assert.deepEqual(again.leagues(), []);
+});

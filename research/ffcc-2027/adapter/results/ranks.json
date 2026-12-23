@@ -1347,6 +1347,120 @@
      ]
     }
    }
+  },
+  "during the season, fair test": {
+   "n": 3463,
+   "players and seasons": 1389,
+   "weights by season, 2022 to 2026": {
+    "QB": [
+     14,
+     7,
+     5,
+     6,
+     7
+    ],
+    "RB": [
+     3,
+     6,
+     6,
+     5,
+     5
+    ],
+    "WR": [
+     6,
+     6,
+     6,
+     5,
+     6
+    ],
+    "TE": [
+     6,
+     16,
+     14,
+     11,
+     10
+    ]
+   },
+   "August list alone": [
+    3.01,
+    2.75,
+    3.28
+   ],
+   "fresh list": [
+    2.73,
+    2.6,
+    2.85
+   ],
+   "August list and points since": [
+    2.68,
+    2.54,
+    2.81
+   ],
+   "the same with the weights in the adapter": [
+    2.66,
+    2.51,
+    2.81
+   ],
+   "mixed minus August alone": [
+    -0.34,
+    -0.52,
+    -0.16
+   ],
+   "mixed minus fresh list": [
+    -0.05,
+    -0.11,
+    0.0
+   ],
+   "two players of RB, WR, TE or two QB": {
+    "0 to 1": {
+     "mixed, right": [
+      0.532,
+      0.528,
+      0.537
+     ],
+     "fresh, right": [
+      0.543,
+      0.523,
+      0.558
+     ]
+    },
+    "1 to 2": {
+     "mixed, right": [
+      0.611,
+      0.6,
+      0.623
+     ],
+     "fresh, right": [
+      0.624,
+      0.607,
+      0.638
+     ]
+    },
+    "2 to 4": {
+     "mixed, right": [
+      0.697,
+      0.688,
+      0.705
+     ],
+     "fresh, right": [
+      0.731,
+      0.715,
+      0.75
+     ]
+    },
+    "over 4": {
+     "mixed, right": [
+      0.85,
+      0.843,
+      0.857
+     ],
+     "fresh, right": [
+      0.869,
+      0.851,
+      0.887
+     ]
+    }
+   }
   }
  },
  "rules": {

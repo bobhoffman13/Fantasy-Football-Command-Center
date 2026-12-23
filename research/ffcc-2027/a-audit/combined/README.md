@@ -8,7 +8,7 @@ node research/ffcc-2027/a-audit/combined/prove.mjs             # both patches on
 node research/ffcc-2027/a-audit/combined/prove.mjs --repairs   # the first patch alone
 ```
 
-Last proof (`results/proof.json`): app tests 215 of 215, core audit 38 of 38, decisions audit 60 of 60, platform audit 78 of 78, software review 19 of 19.
+Last proof (`results/proof.json`): app tests 215 of 215, core audit 38 of 38, decisions audit 60 of 60, platform audit 78 of 78, reviews 24 of 24.
 For a repaired defect the check demands the right behaviour. For a defect that is left open it demands that the defect is still there.
 
 In a real browser (`bash research/ffcc-2027/a-audit/combined/browser.sh`, synthetic leagues, Sunday morning, a starting back has just been ruled out):
@@ -25,8 +25,8 @@ Apply on a branch: `git apply research/ffcc-2027/a-audit/combined/repairs.patch`
 If `js/` has moved on since commit `14422bf`, use `git apply --3way`.
 
 **In the same commit, move the tests that prove the repairs into the app:** `node research/ffcc-2027/a-audit/combined/move-tests.mjs .` writes `test/audit` and
-`test/shared` (0.3 MB, invented players only). The app then runs 410 tests in about 13 seconds instead of 215. Without this step 24 of 27 repaired files could be put back
-to today's version without any test failing; with it none of 28 can (`guard.mjs`). Known defects that stay open are listed at the top of `test/audit/defect.mjs`.
+`test/shared` (0.3 MB, invented players only). The app then runs 415 tests in about 13 seconds instead of 215. Without this step 24 of 27 repaired files could be put back
+to today's version without any test failing; with it none of 30 can (`guard.mjs`). Known defects that stay open are listed at the top of `test/audit/defect.mjs`.
 
 **After the release:** `node research/ffcc-2027/a-audit/combined/check-release.mjs <address of the site>` compares the published files with the fingerprint the phones expect.
 If an old file is still being served, phones keep the old version and try again at the next start (`half-release.mjs`, real Chromium).
@@ -65,6 +65,18 @@ The first merged version had faults of its own. All are repaired and tested in `
 | A quarterback who may also play tight end made the tight end file look present | Only the position in the file counts |
 | Twenty kickers listed in a league without a kicker | Only where the league starts one |
 | "This year is gone" counted one game a week in leagues that play two (median game) | Counts both: 1.7% of the teams told so still got in, before 4.3% (SYNTHETIC, 3,000 seasons) |
+
+**Third look, by the reviewer of data reliability** (`review/5-data-privacy.md`, rows 17 to 19). Answers that arrive but lie. Tested in `review.test.mjs` and
+`running.test.mjs`; the reviewer's own attacks (`review/5/attack-app.mjs`, scenes 1 to 5 and 10) now end harmlessly.
+| Found | Now |
+|---|---|
+| Sleeper sends an empty or half player list: "Fill your empty QB slot", for up to a day | A list more than a fifth smaller than the last one is not taken. The old one stays, with its true age. After three days a shorter list is believed |
+| `null` or `[]` for a league's rosters or for the league list: "0 leagues", "No team found" | No answer. The last good answer stays, or the screen says that Sleeper sent an empty list |
+| A rankings file arrives with 60 of 230 rows, and the full one an hour later is ignored | The rows are compared with the number the PC counted. A file that is cut off, or less than half as long as the last one, is not used, is named and is fetched again |
+| FantasyCalc renames a field or turns the order around: six wrong "sell high" names | Prices that do not look like prices give no tags, and the page says so |
+| FantasyCalc is asked at every start of the app | Its answer stays on the phone for six hours. Its name is now a link |
+
+Not covered: the checksum itself is not compared, only the number of rows. A file with the right number of rows and wrong content still gets in.
 
 **Left as it is:** a league where the owner already repaired one lost setting by hand does not get the others back. Nobody can tell a removed setting from a lost one. Setup shows what is missing.
 

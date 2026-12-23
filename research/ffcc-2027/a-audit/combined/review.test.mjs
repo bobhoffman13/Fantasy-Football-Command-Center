@@ -101,3 +101,33 @@ test('"this year is gone" counts two games a week in a median league', { skip },
   const me = { isDynasty: true, standings, myOwnerId: 'u7', playoffSpots: 6, week: 10, inSeason: true, playoffWeekStart: 15 }; // three games back, five weeks left
   assert.equal(leaguePosture(me).key, 'rebuilding'); assert.equal(leaguePosture({ ...me, gamesPerWeek: 2 }).key, 'bubble');
 });
+// --- third look, after the review of data reliability (review/5-data-privacy.md rows 17 to 19): answers that lie ---
+const answers = (f) => { globalThis.fetch = async (url) => { const x = f(String(url)); return { ok: true, status: 200, headers: new Headers(), json: async () => (typeof x === 'string' ? JSON.parse(x) : structuredClone(x)), text: async () => (typeof x === 'string' ? x : JSON.stringify(x)) }; }; };
+test('an empty or half player list never replaces a good one, and its age stays the true one', { skip }, async () => {
+  const S = await app('api/sleeper.js'), all = Object.fromEntries(Array.from({ length: 300 }, (_, i) => [`x${i}`, { full_name: `Syn ${i}`, position: 'WR' }])), size = async () => Object.keys(await S.getPlayers({ force: true })).length, real = Date.now;
+  answers(() => all); assert.equal(await size(), 300); const at = S.playersFetchedAt();
+  try { Date.now = () => real() + 36e5; for (const bad of [{}, null, [], Object.fromEntries(Object.entries(all).slice(0, 150))]) { answers(() => bad); assert.equal(await size(), 300); assert.equal(S.playersFetchedAt(), at); }
+    answers(() => Object.fromEntries(Object.entries(all).slice(0, 290))); assert.equal(await size(), 290, 'a few names less is an ordinary day');
+    Date.now = () => real() + 100 * 36e5; answers(() => Object.fromEntries(Object.entries(all).slice(0, 100))); assert.equal(await size(), 100, 'after three days the short list is believed'); } finally { Date.now = real; }
+});
+test('null or [] for the rosters of a league is no answer', { skip }, async () => {
+  const S = await app('api/sleeper.js'); for (const [i, bad] of [null, []].entries()) { answers(() => bad); await assert.rejects(S.getRosters(`lying${i}`), /empty answer/); }
+  answers(() => [{ roster_id: 1 }]); assert.equal((await S.getRosters('honest')).length, 1); S.askSleeperAgain(); answers(() => null); assert.equal((await S.getRosters('honest')).length, 1, 'the last good answer stays');
+});
+test('a rankings file that arrives cut off, or is much shorter than the last one, is not used and is fetched again', { skip }, async () => {
+  const S = await app('store.js'), R = await app('rankingsync.js'), list = (n) => ['Player,Pos,Team,Projected Points', ...Array.from({ length: n }, (_, i) => `Syn Number${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + Math.floor(i / 26))},WR,DET,${(30 - i / 10).toFixed(1)}`)].join('\n');
+  let file = list(60), promised = 230, hash = 'a'; answers((u) => (u.includes('manifest.json') ? { version: 1, updatedAt: '2026-12-20T15:10:00Z', files: { 'weekly/flex.csv': { kind: 'weekly', sha256: hash, rows: promised, savedAt: '2026-12-20T15:10:00Z' } } } : file));
+  S.setSettings({ autoRankings: { ...S.getState().settings.autoRankings, repo: 'someone/data', lastCheck: 0, lastResult: null, applied: {}, weeklySetId: null } }); R.setToken('t'); const rows = () => Math.max(0, ...S.getWeeklySets().flatMap((x) => x.files).filter((f) => f.uploadedAt === Date.parse('2026-12-20T15:10:00Z')).map((f) => f.rows.length));
+  const cut = await R.syncRankings({ force: true }); assert.match(cut.message, /arrived incomplete \(60 of 230 rows\)/); assert.equal(rows(), 0);
+  file = list(230); assert.equal((await R.syncRankings({ force: true })).applied.length, 1); assert.equal(rows(), 230);
+  file = list(60); promised = 60; hash = 'b'; assert.match((await R.syncRankings({ force: true })).message, /has only 60 rows, the last one had 230/); assert.equal(rows(), 230);
+  file = list(200); promised = 200; hash = 'c'; assert.equal((await R.syncRankings({ force: true })).applied.length, 1); assert.equal(rows(), 200);
+});
+test('FantasyCalc with a renamed field or a turned order gives no tags; a good answer is kept for the next start', { skip }, async () => {
+  const load = (n) => import(`${pathToFileURL(join(root, 'api/fantasycalc.js')).href}?start=${n}`), good = Array.from({ length: 80 }, (_, i) => ({ player: { sleeperId: String(i + 1) }, value: 10000 - 100 * i, overallRank: i + 1 })), ask = { isDynasty: true, numQbs: 2, numTeams: 12, ppr: 0.5 };
+  let n = 0; const from = (x) => answers(() => { n++; return x; }), one = await load(1);
+  from(good.map(({ value, ...x }) => ({ ...x, tradeValue: value }))); assert.equal(await one.getConsensusValues(ask), null);
+  from(good.map((x, i) => ({ ...x, value: good.at(-1 - i).value }))); assert.equal(await one.getConsensusValues(ask), null);
+  from(good); assert.equal((await one.getConsensusValues(ask)).get('1').value, 10000); await new Promise((ok) => setTimeout(ok, 20));
+  n = 0; const two = await load(2); assert.equal((await two.getConsensusValues(ask)).size, 80); assert.equal(n, 0, 'opened again: no second request');
+});

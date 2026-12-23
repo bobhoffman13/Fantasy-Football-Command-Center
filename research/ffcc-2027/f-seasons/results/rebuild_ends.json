@@ -1,0 +1,541 @@
+{
+ "label": "SYNTHETIC",
+ "worlds": 340,
+ "note": "title chance summed over seasons, difference to hold in the same worlds, with standard error; againstRebuild = difference to the rebuild of two years that then buys",
+ "starts": {
+  "strong": {
+   "hold": {
+    "bySeason": [
+     0.1513,
+     0.1352,
+     0.1049,
+     0.0969,
+     0.0831
+    ],
+    "sum3VsHold": [
+     0,
+     0
+    ],
+    "sum5VsHold": [
+     0,
+     0
+    ],
+    "sum5AgainstRebuild": [
+     -0.2901,
+     0.0299
+    ],
+    "assets5": 0.9968
+   },
+   "rebuild1": {
+    "bySeason": [
+     0.0197,
+     0.1761,
+     0.2423,
+     0.2498,
+     0.2071
+    ],
+    "sum3VsHold": [
+     0.0467,
+     0.0199
+    ],
+    "sum5VsHold": [
+     0.3235,
+     0.0297
+    ],
+    "sum5AgainstRebuild": [
+     0.0335,
+     0.0256
+    ],
+    "assets5": 0.767
+   },
+   "rebuild": {
+    "bySeason": [
+     0.0197,
+     0.0377,
+     0.2211,
+     0.3013,
+     0.2816
+    ],
+    "sum3VsHold": [
+     -0.1129,
+     0.0185
+    ],
+    "sum5VsHold": [
+     0.2901,
+     0.0299
+    ],
+    "sum5AgainstRebuild": [
+     0,
+     0
+    ],
+    "assets5": 0.9882
+   },
+   "rebuild3": {
+    "bySeason": [
+     0.0197,
+     0.0377,
+     0.0771,
+     0.2961,
+     0.3582
+    ],
+    "sum3VsHold": [
+     -0.2569,
+     0.017
+    ],
+    "sum5VsHold": [
+     0.2174,
+     0.0293
+    ],
+    "sum5AgainstRebuild": [
+     -0.0727,
+     0.0217
+    ],
+    "assets5": 1.2695
+   },
+   "rebuildHold": {
+    "bySeason": [
+     0.0197,
+     0.0377,
+     0.1141,
+     0.2075,
+     0.2452
+    ],
+    "sum3VsHold": [
+     -0.2199,
+     0.0171
+    ],
+    "sum5VsHold": [
+     0.0528,
+     0.0296
+    ],
+    "sum5AgainstRebuild": [
+     -0.2373,
+     0.0188
+    ],
+    "assets5": 1.4135
+   },
+   "rebuildNoEnd": {
+    "bySeason": [
+     0.0197,
+     0.0377,
+     0.0771,
+     0.1042,
+     0.1365
+    ],
+    "sum3VsHold": [
+     -0.2569,
+     0.017
+    ],
+    "sum5VsHold": [
+     -0.1962,
+     0.0269
+    ],
+    "sum5AgainstRebuild": [
+     -0.4863,
+     0.0219
+    ],
+    "assets5": 1.7563
+   },
+   "picks": {
+    "bySeason": [
+     0.0156,
+     0.0183,
+     0.0397,
+     0.2029,
+     0.335
+    ],
+    "sum3VsHold": [
+     -0.3179,
+     0.0166
+    ],
+    "sum5VsHold": [
+     0.0401,
+     0.028
+    ],
+    "sum5AgainstRebuild": [
+     -0.25,
+     0.0286
+    ],
+    "assets5": 1.5554
+   },
+   "picksHold": {
+    "bySeason": [
+     0.0156,
+     0.0183,
+     0.0397,
+     0.1521,
+     0.2616
+    ],
+    "sum3VsHold": [
+     -0.3179,
+     0.0166
+    ],
+    "sum5VsHold": [
+     -0.0842,
+     0.0271
+    ],
+    "sum5AgainstRebuild": [
+     -0.3743,
+     0.0283
+    ],
+    "assets5": 1.675
+   }
+  },
+  "middle": {
+   "hold": {
+    "bySeason": [
+     0.065,
+     0.0657,
+     0.0717,
+     0.0637,
+     0.0675
+    ],
+    "sum3VsHold": [
+     0,
+     0
+    ],
+    "sum5VsHold": [
+     0,
+     0
+    ],
+    "sum5AgainstRebuild": [
+     -0.4777,
+     0.0287
+    ],
+    "assets5": 1.0007
+   },
+   "rebuild1": {
+    "bySeason": [
+     0.0108,
+     0.1415,
+     0.2308,
+     0.2228,
+     0.1887
+    ],
+    "sum3VsHold": [
+     0.1808,
+     0.0162
+    ],
+    "sum5VsHold": [
+     0.461,
+     0.0264
+    ],
+    "sum5AgainstRebuild": [
+     -0.0167,
+     0.0269
+    ],
+    "assets5": 0.7493
+   },
+   "rebuild": {
+    "bySeason": [
+     0.0108,
+     0.0313,
+     0.2011,
+     0.2776,
+     0.2906
+    ],
+    "sum3VsHold": [
+     0.0408,
+     0.0154
+    ],
+    "sum5VsHold": [
+     0.4777,
+     0.0287
+    ],
+    "sum5AgainstRebuild": [
+     0,
+     0
+    ],
+    "assets5": 0.9772
+   },
+   "rebuild3": {
+    "bySeason": [
+     0.0108,
+     0.0313,
+     0.0577,
+     0.2563,
+     0.3294
+    ],
+    "sum3VsHold": [
+     -0.1026,
+     0.0131
+    ],
+    "sum5VsHold": [
+     0.3518,
+     0.0262
+    ],
+    "sum5AgainstRebuild": [
+     -0.1259,
+     0.0227
+    ],
+    "assets5": 1.2279
+   },
+   "rebuildHold": {
+    "bySeason": [
+     0.0108,
+     0.0313,
+     0.0958,
+     0.1809,
+     0.2342
+    ],
+    "sum3VsHold": [
+     -0.0645,
+     0.0132
+    ],
+    "sum5VsHold": [
+     0.2194,
+     0.0251
+    ],
+    "sum5AgainstRebuild": [
+     -0.2583,
+     0.02
+    ],
+    "assets5": 1.3956
+   },
+   "rebuildNoEnd": {
+    "bySeason": [
+     0.0108,
+     0.0313,
+     0.0577,
+     0.0879,
+     0.1221
+    ],
+    "sum3VsHold": [
+     -0.1026,
+     0.0131
+    ],
+    "sum5VsHold": [
+     -0.0239,
+     0.0228
+    ],
+    "sum5AgainstRebuild": [
+     -0.5016,
+     0.0232
+    ],
+    "assets5": 1.7226
+   },
+   "picks": {
+    "bySeason": [
+     0.0064,
+     0.017,
+     0.0327,
+     0.1904,
+     0.3179
+    ],
+    "sum3VsHold": [
+     -0.1462,
+     0.0126
+    ],
+    "sum5VsHold": [
+     0.2309,
+     0.0252
+    ],
+    "sum5AgainstRebuild": [
+     -0.2468,
+     0.0314
+    ],
+    "assets5": 1.4954
+   },
+   "picksHold": {
+    "bySeason": [
+     0.0064,
+     0.017,
+     0.0327,
+     0.1506,
+     0.2478
+    ],
+    "sum3VsHold": [
+     -0.1462,
+     0.0126
+    ],
+    "sum5VsHold": [
+     0.121,
+     0.0247
+    ],
+    "sum5AgainstRebuild": [
+     -0.3567,
+     0.0303
+    ],
+    "assets5": 1.6146
+   }
+  },
+  "weak": {
+   "hold": {
+    "bySeason": [
+     0.0272,
+     0.0402,
+     0.051,
+     0.065,
+     0.0651
+    ],
+    "sum3VsHold": [
+     0,
+     0
+    ],
+    "sum5VsHold": [
+     0,
+     0
+    ],
+    "sum5AgainstRebuild": [
+     -0.4235,
+     0.0237
+    ],
+    "assets5": 1.0151
+   },
+   "rebuild1": {
+    "bySeason": [
+     0.0027,
+     0.0942,
+     0.1828,
+     0.1762,
+     0.1554
+    ],
+    "sum3VsHold": [
+     0.1614,
+     0.0137
+    ],
+    "sum5VsHold": [
+     0.363,
+     0.0246
+    ],
+    "sum5AgainstRebuild": [
+     -0.0605,
+     0.0251
+    ],
+    "assets5": 0.7111
+   },
+   "rebuild": {
+    "bySeason": [
+     0.0027,
+     0.0158,
+     0.1673,
+     0.2412,
+     0.245
+    ],
+    "sum3VsHold": [
+     0.0674,
+     0.012
+    ],
+    "sum5VsHold": [
+     0.4235,
+     0.0237
+    ],
+    "sum5AgainstRebuild": [
+     0,
+     0
+    ],
+    "assets5": 0.9215
+   },
+   "rebuild3": {
+    "bySeason": [
+     0.0027,
+     0.0158,
+     0.0384,
+     0.2147,
+     0.3037
+    ],
+    "sum3VsHold": [
+     -0.0615,
+     0.0084
+    ],
+    "sum5VsHold": [
+     0.3268,
+     0.0202
+    ],
+    "sum5AgainstRebuild": [
+     -0.0967,
+     0.0206
+    ],
+    "assets5": 1.1848
+   },
+   "rebuildHold": {
+    "bySeason": [
+     0.0027,
+     0.0158,
+     0.0722,
+     0.1373,
+     0.182
+    ],
+    "sum3VsHold": [
+     -0.0277,
+     0.0094
+    ],
+    "sum5VsHold": [
+     0.1615,
+     0.0199
+    ],
+    "sum5AgainstRebuild": [
+     -0.262,
+     0.0192
+    ],
+    "assets5": 1.3098
+   },
+   "rebuildNoEnd": {
+    "bySeason": [
+     0.0027,
+     0.0158,
+     0.0384,
+     0.0634,
+     0.0914
+    ],
+    "sum3VsHold": [
+     -0.0615,
+     0.0084
+    ],
+    "sum5VsHold": [
+     -0.0368,
+     0.0176
+    ],
+    "sum5AgainstRebuild": [
+     -0.4603,
+     0.0216
+    ],
+    "assets5": 1.6206
+   },
+   "picks": {
+    "bySeason": [
+     0.0015,
+     0.0078,
+     0.0282,
+     0.1499,
+     0.263
+    ],
+    "sum3VsHold": [
+     -0.0809,
+     0.0093
+    ],
+    "sum5VsHold": [
+     0.202,
+     0.0214
+    ],
+    "sum5AgainstRebuild": [
+     -0.2216,
+     0.0279
+    ],
+    "assets5": 1.4245
+   },
+   "picksHold": {
+    "bySeason": [
+     0.0015,
+     0.0078,
+     0.0282,
+     0.1081,
+     0.1988
+    ],
+    "sum3VsHold": [
+     -0.0809,
+     0.0093
+    ],
+    "sum5VsHold": [
+     0.096,
+     0.0202
+    ],
+    "sum5AgainstRebuild": [
+     -0.3276,
+     0.0275
+    ],
+    "assets5": 1.5288
+   }
+  }
+ }
+}

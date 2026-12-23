@@ -13,5 +13,11 @@ export const make = (start) => ({
   rebuild: { plan: (L, t, y, ph) => (y - start < 2 ? TEAR : compete(L, t, ph)) },
   picks: { plan: (L, t, y, ph) => (y - start < 3 ? PICKS : balanced(L, t, ph)) },
   consolidate: { plan: () => ELITE },
+  // variants of the two patient plans, only for rebuild_ends.mjs
+  rebuild1: { plan: (L, t, y, ph) => (y - start < 1 ? TEAR : compete(L, t, ph)) },
+  rebuild3: { plan: (L, t, y, ph) => (y - start < 3 ? TEAR : compete(L, t, ph)) },
+  rebuildHold: { plan: (L, t, y) => (y - start < 2 ? TEAR : null) },
+  rebuildNoEnd: { plan: () => TEAR },
+  picksHold: { plan: (L, t, y) => (y - start < 3 ? PICKS : null) },
 });
 export const NAMES = ['hold', 'balanced', 'compete', 'retool', 'rebuild', 'picks', 'consolidate'];

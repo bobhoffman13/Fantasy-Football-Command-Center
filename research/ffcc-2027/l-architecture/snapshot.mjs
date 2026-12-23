@@ -21,9 +21,9 @@ export async function snapshot({ get, save, userId, now = () => new Date() }) {
   for (const l of leagues) {
     const id = l.league_id;
     await step(`rules ${id}`, () => save(`history/${id}/rules.json`, { roster_positions: l.roster_positions, scoring_settings: l.scoring_settings, settings: l.settings, total_rosters: l.total_rosters, status: l.status, season: l.season }));
-    await step(`rosters ${id}`, async () => save(`history/${id}/rosters.json`, some(await get('sleeper', `/league/${id}/rosters`)).map(({ roster_id, owner_id, players, starters, reserve, taxi, settings }) => ({ roster_id, owner_id, players: [...(players || [])].sort(), starters, reserve, taxi, settings }))));
-    if (isDynasty(l)) await step(`picks ${id}`, async () => save(`history/${id}/traded-picks.json`, await get('sleeper', `/league/${id}/traded_picks`)));
+    await step(`rosters ${id}`, async () => save(`history/${id}/rosters.json`, some(await get('sleeper', `/league/${id}/rosters`), l.total_rosters || 1).map(({ roster_id, owner_id, players, starters, reserve, taxi, settings }) => ({ roster_id, owner_id, players: [...(players || [])].sort(), starters, reserve, taxi, settings }))));
+    if (isDynasty(l)) await step(`picks ${id}`, async () => { const x = await get('sleeper', `/league/${id}/traded_picks`); if (!Array.isArray(x)) throw new Error('empty answer'); await save(`history/${id}/traded-picks.json`, x); });
   }
-  for (const q of new Set(leagues.map(valueQuery))) await step(`prices ${q}`, async () => save(`history/prices/${q.replace(/[=&]/g, '-')}.json`, some(await get('fantasycalc', `/values/current?${q}`), 100).map((x) => [x.player?.sleeperId ?? x.player?.name, x.value, x.redraftValue ?? null])));
+  for (const q of new Set(leagues.map(valueQuery))) await step(`prices ${q}`, async () => save(`history/prices/${q.replace(/[=&]/g, '-')}.json`, some(some(await get('fantasycalc', `/values/current?${q}`), 100).filter((x) => x.value > 0), 100).map((x) => [x.player?.sleeperId ?? x.player?.name, x.value, x.redraftValue ?? null])));
   return { ranAt: now().toISOString(), season: state?.season ?? null, week: state?.display_week ?? state?.week ?? null, saved: ok.length, failed };
 }

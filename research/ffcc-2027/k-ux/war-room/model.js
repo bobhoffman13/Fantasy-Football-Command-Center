@@ -55,10 +55,9 @@
       return { l, from: line, to, swaps, same, now: chance(l, line).win, then: chance(l, to).win, points: [chance(l, line).total, chance(l, to).total] };
     });
   }
-  // Too close to push, and the one a list of projections misses: a safer man for a starter who may well sit.
+  // Too close to push. One kind deserves a look all the same: a safer man for a starter who may well sit. Fewer points on paper, a better chance to win.
   function close(l, line) {
-    const out = plan(l, line).same.map((s) => ({ ...s, l, why: 'same' })), k = l.matchup.risk, to = k && k.win > 0 && line.includes(k.sit) && !line.includes(k.start) && !OUT.has(k.start) && !OUT.has(k.sit) ? swapIn(l, line, [k]) : null, win = to ? r1(chance(l, to).win - chance(l, line).win) : 0;
-    return win > 0 ? [...out, { ...k, l, win, why: 'safer' }] : out;
+    return plan(l, line).same.map((s) => ({ ...s, l, why: s.points < 0 && s.win > 0 ? 'safer' : 'same' }));
   }
   // Who goes in when a starter sits: the best man left whose game has not begun by then. The brain makes the same choice inside chance().
   function standIn(l, line, id) {

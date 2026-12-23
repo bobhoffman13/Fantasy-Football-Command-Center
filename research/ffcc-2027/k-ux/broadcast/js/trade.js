@@ -4,9 +4,8 @@
    A hatched strip is a range we can back up: how far experts differ on such a package (the desk prints 44%), and the part of a
    promised gain that usually does not arrive. Where we know no range, the number says "about" and has no strip. */
 const TR = { step: 'target', limit: V.limit, open: '' }, TOP = 800;
-/** How far single experts differ on each package, as a share of its price. From the trade desk (d-trades/trades.mjs, `rel` of negotiate) for this
-    very trade; the shared data does not carry it yet. */
-const EXPERTS = { open: 0.44, target: 0.4, stop: 0.4 };
+/** How far single experts differ on each package, as a share of its price: `spread` of every step of the shared trade. */
+const EXPERTS = Object.fromEntries(Object.entries(T.steps).filter(([, o]) => o).map(([k, o]) => [k, o.spread]));
 const LADDER = [['open', 'Open'], ['target', 'Settle'], ['stop', 'Stop']].filter(([k]) => T.steps[k]);
 const offer = () => T.steps[TR.step], shortAsset = (a) => (a.pick ? a.pick : last(a.id));
 const tens = (x) => Math.round(x / 10) * 10, hundreds = (x) => Math.round(x / 100) * 100;

@@ -13,7 +13,7 @@ const way = (a) => a.map((m) => `${m.at} ${m.out}>${m.in}`).sort().join(', ');
 /** One projection per team is missing, as after a download that broke off. `at` says which starter. */
 const lose = (at) => (D) => { D.gone = []; for (const l of D.leagues) { const s = l.matchup.current.starters[at]; D.gone.push(s.id); for (const o of [s, ...l.roster.filter((x) => x.id === s.id)]) for (const k of ['proj', 'floor', 'ceil', 'sd']) delete o[k]; } };
 
-test('chances and moves are the shared ones, except one swap the shared line-up misses', () => {
+test('chances and moves are the shared ones', () => {
   const w = world(), D = w('FFCC'); let extra = 0;
   for (const l of D.leagues) {
     const k = w(`week(LG['${l.id}'])`), m = l.matchup, more = k.legal.filter((c) => !m.changes.some((x) => x.start === c.start)); close(k.now.win, m.current.win, 0.06, `${l.name} now`);
@@ -23,7 +23,7 @@ test('chances and moves are the shared ones, except one swap the shared line-up 
     for (const x of k.moves) assert.ok(![x.in, x.out].some((id) => id && w(`B.man(LG['${l.id}'], '${id}')`).played), 'nobody whose game has begun is moved');
     for (const c of k.all) if (c.points < 2) assert.ok(c.same && k.off.includes(c), 'under two points a week is about the same, and stays as it is');
   }
-  assert.equal(extra, 1);
+  assert.equal(extra, 0, 'the shared line-up counts who may not play, so there is nothing to add');
 });
 test('a starter is ruled out: the three chances and the moves are the shared ones', () => {
   const w = world(), R = w('FFCC.moments.ruledOut'); w('ruleOut(true)');

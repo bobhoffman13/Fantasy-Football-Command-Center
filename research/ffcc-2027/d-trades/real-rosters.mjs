@@ -2,7 +2,7 @@
 // What would the desk have proposed, what would have arrived, and what did the trades bring that the managers really made that day?
 // node d-trades/real-rosters.mjs 3 0/4 /tmp/d-trades/rr0.json        teams per league, shard, output (after real_rosters_data.py; about 25 minutes of CPU for 3 teams)
 // node d-trades/real-rosters.mjs sum /tmp/d-trades/rr*.json          adds up -> results/real_rosters.json
-// ASSUMED: every team still owns its picks of 2021 and 2022, everybody accepts, the free agents are the players on nobody's roster. One NFL season: the intervals resample leagues, not seasons.
+// ASSUMED: every team still owns its picks of 2021 and 2022, everybody accepts, the free agents are the players on nobody's roster, except the best 150 of the list: such a player is missing in the source. One NFL season: the intervals resample leagues, not seasons.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { desk, findTrades, isPick, keyOf } from '../review/2/league.mjs';
 import { params } from '../adapter/run.mjs';
@@ -10,11 +10,12 @@ import { PRESETS } from '../shared/js/league.mjs';
 import { optimalLineup } from '../shared/js/lineup.mjs';
 import { rng, hashSeed } from '../shared/js/prng.mjs';
 
-const TMP = process.env.FFCC_TRADES_TMP || '/tmp/d-trades', LAST = 16, SIX = { QB: 6, RB: 4, WR: 6, TE: 8 }, POS = ['QB', 'RB', 'WR', 'TE'], mean = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : NaN);
+const TMP = process.env.FFCC_TRADES_TMP || '/tmp/d-trades', LAST = 16, LISTED = 150, SIX = { QB: 6, RB: 4, WR: 6, TE: 8 }, POS = ['QB', 'RB', 'WR', 'TE'], mean = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : NaN);
 const curve = (r) => 10000 * ((r + 12) / 13) ** -1.333, NEXT = { 1: 858, 2: 334, 3: 198, 4: 146 };
 export function league(r, DATA) { // the league in Sleeper's shape, as the app holds it
   const Y = DATA.season, now = Date.parse(r.day), week = r.week, order = DATA.order[r.day], age = (p) => (p.birth ? (now - Date.parse(p.birth)) / 31557600000 : p.drafted ? Y - p.drafted + 22.5 : 26);
-  const P = Object.fromEntries(Object.entries(DATA.players).map(([i, p]) => [i, { ...p, name: `p${i}`, status: p.ir.includes(week) ? 'IR' : p.report[week] ?? null }])), has = (l) => l.filter((i) => P[i]);
+  const owned = new Set(r.rosters.flat().map(String)), lost = new Set((r.sf ? order.sf : order.one).map(String).filter((i) => DATA.players[i]).slice(0, LISTED).filter((i) => !owned.has(i))); // on a roster we cannot see, so not a free agent
+  const P = Object.fromEntries(Object.entries(DATA.players).filter(([i]) => !lost.has(i)).map(([i, p]) => [i, { ...p, name: `p${i}`, status: p.ir.includes(week) ? 'IR' : p.report[week] ?? null }])), has = (l) => l.filter((i) => P[i]);
   const rows = r.rosters.map((ids, i) => ({ id: i + 1, players: has(ids) })), dyn = new Map(has(r.sf ? order.sf : order.one).map((i, k) => [i, k + 1])), list = Object.fromEntries(POS.map((p) => [p, has(order.season[p])])), posNow = new Map(POS.flatMap((p) => list[p].map((i, k) => [i, k + 1])));
   const slots = Object.entries({ QB: r.slots.QB, RB: r.slots.RB, WR: r.slots.WR, TE: r.slots.TE, FLEX: r.slots.FLEX, SUPER_FLEX: r.slots.SF }).flatMap(([s, n]) => Array(Math.max(0, n)).fill(s));
   const scored = (i, w) => { const x = P[i].weeks[w]; return x ? x[0] + 0.5 * x[1] + (r.tep && P[i].pos === 'TE' ? 0.5 * x[1] : 0) : null; }, reserve = (t) => t.players.filter((i) => P[i].status === 'IR').slice(0, 4), size = Math.max(...rows.map((t) => t.players.length - reserve(t).length));
@@ -39,7 +40,7 @@ if (import.meta.url === `file://${process.argv[1]}` && mode !== 'sum') {
   for (const r of DATA.leagues.filter((_, k) => k % shards === shard)) {
     const B = league(r, DATA), men = (l) => l.filter((a) => !isPick(a)).map(keyOf), sum = (l, f) => l.reduce((q, a) => q + f(a), 0), rand = rng(hashSeed('real-rosters', r.league)), base = new Map(), was = (D, id) => { if (!base.has(id)) base.set(id, played(B, D.playable(D.team.get(id)), B.week, LAST)); return base.get(id); };
     const worst = B.rows.map((t) => [t.id, played(B, t.players, 1, 13)]).sort((x, y) => x[1] - y[1]).map((x) => x[0]), nextYear = (a) => (!r.sf ? NaN : isPick(a) ? (Number(a.season) === DATA.season + 1 ? curve(later.get(rookies[(a.round - 1) * 12 + worst.indexOf(a.origRosterId)]) ?? 400) : NEXT[Math.min(4, a.round)]) : curve(later.get(keyOf(a)) ?? 400));
-    const follow = (D, id, s) => { const after = D.engine.rosterAfter(id, { add: men(s.gets), drop: men(s.gives) }); return { promised: s.utility.lineupPerWeek, arrived: played(B, after.ids, B.week, LAST) - was(D, id), later: s.longTerm.price12, laterReal: sum(s.gets, nextYear) - sum(s.gives, nextYear) - sum(s.utility.cuts, nextYear), ratio: s.market.ratio }; };
+    const follow = (D, id, s) => { const after = D.engine.rosterAfter(id, { add: men(s.gets), drop: men(s.gives) }); return { promised: s.utility.lineupPerWeek, arrived: played(B, after.ids, B.week, LAST) - was(D, id), later: s.longTerm.price12, laterReal: sum(s.gets, nextYear) - sum(s.gives, nextYear) - sum(s.utility.cuts, nextYear) + sum(s.utility.pickups, nextYear), ratio: s.market.ratio }; };
     const made = r.legs.map(([g]) => g), turn = [...made, ...Array.from({ length: 12 }, (_, i) => i + 1).filter((i) => !made.includes(i)).sort(() => rand() - 0.5)].slice(0, Number(mode)); // the two teams that traded that day, then others at random
     for (const me of turn) { const { D } = desk(B, { me, sims: 200 }), all = findTrades(D, { show: 3 }), pr = D.profile(me); rows.push({ kind: 'team', trader: made.includes(me), league: r.league, sf: r.sf, week: r.week, me, mode: pr.mode, now: all.filter((x) => x.goal === 'now').length, later: all.filter((x) => x.goal === 'later').length });
       for (const x of all) { const he = Number(Object.keys(x.sides).find((k) => Number(k) !== me)); rows.push({ kind: 'proposal', trader: made.includes(me), league: r.league, sf: r.sf, week: r.week, me, goal: x.goal, n: all.filter((q) => q.goal === x.goal).indexOf(x) + 1, mode: pr.mode, ...follow(D, me, x.sides[me]), his: follow(D, he, x.sides[he]) }); }

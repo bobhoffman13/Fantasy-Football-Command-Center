@@ -22,12 +22,23 @@
       }
       return out;
     }
-    // Best line-up by projection. out: players who are known to miss the game.
+    // Best line-up: by projection, then by the chance to win wherever a starter may not play. out: players who are known to miss the game.
     function best(L, { out = [], from = seats(L.matchup.current.starters) } = {}) {
       const lock = fixed(L), kept = from.filter((id, i) => lock[i]), can = L.roster.filter((p) => !p.taxi && !p.played && p.proj > 0 && !out.includes(p.id)).sort((a, b) => b.proj - a.proj);
       let take = [], now = from.map((id, i) => (lock[i] ? id : null));
       for (const p of can) { const next = seat(L, now, [...kept, ...take, p.id]); if (next) { take.push(p.id); now = next; } }
-      return seat(L, from, [...kept, ...take]);
+      return safer(L, seat(L, from, [...kept, ...take]), out);
+    }
+    // A man who may not play: does somebody certain win more often? The projection alone does not see that. One swap at a time, best first.
+    function safer(L, line, out) {
+      for (let win = chance(L, line, { out }).win; ;) {
+        let top = null;
+        for (const s of line) {
+          const sits = s && man(L, s); if (!sits || sits.played || out.includes(s) || !(sits.plays < 1)) continue;
+          for (const p of L.roster) { if (p.taxi || p.played || !(p.proj > 0) || !(p.plays > sits.plays) || out.includes(p.id) || line.includes(p.id)) continue; const next = seat(L, line, [...line.filter((x) => x && x !== s), p.id]), w = next ? chance(L, next, { out }).win : 0; if (w > win + 0.05 && w > (top ? top.w : 0)) top = { next, w }; }
+        }
+        if (!top) return line; line = top.next; win = top.w;
+      }
     }
     // What to do in Sleeper to get from one line-up to another, slot by slot. from: where the new man comes from ('BN' = bench).
     function moves(L, a, b) {

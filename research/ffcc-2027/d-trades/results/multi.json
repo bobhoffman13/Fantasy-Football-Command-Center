@@ -7,46 +7,46 @@
   "dynasty now": {
    "teams": 16,
    "withTwoTeamTrade": 1,
-   "withThreeTeamTrade": 1,
-   "threeTeamBeatsTwo": 0.19,
-   "bestTwo": 7.2,
-   "bestThreeSameTeams": 6.28,
+   "withThreeTeamTrade": 0.94,
+   "threeTeamBeatsTwo": 0.38,
+   "bestTwo": 6.95,
+   "bestThreeSameTeams": 6.04,
    "withSequence": 0.88,
-   "sequenceTotal": 10.56,
+   "sequenceTotal": 9.98,
    "onlyThreeTeam": 0
   },
   "dynasty later": {
    "teams": 16,
    "withTwoTeamTrade": 0.94,
    "withThreeTeamTrade": 0.94,
-   "threeTeamBeatsTwo": 0.25,
-   "bestTwo": 1319.43,
-   "bestThreeSameTeams": 1198.4,
-   "withSequence": 0.63,
-   "sequenceTotal": 1917.15,
+   "threeTeamBeatsTwo": 0.38,
+   "bestTwo": 1273.34,
+   "bestThreeSameTeams": 1306.47,
+   "withSequence": 0.75,
+   "sequenceTotal": 1879.8,
    "onlyThreeTeam": 0
   },
   "redraft now": {
    "teams": 8,
-   "withTwoTeamTrade": 0.88,
-   "withThreeTeamTrade": 1,
-   "threeTeamBeatsTwo": 0.88,
-   "bestTwo": 1.92,
-   "bestThreeSameTeams": 1.86,
-   "withSequence": 0.63,
-   "sequenceTotal": 2.79,
+   "withTwoTeamTrade": 0.13,
+   "withThreeTeamTrade": 0.25,
+   "threeTeamBeatsTwo": 0.25,
+   "bestTwo": 3.4,
+   "bestThreeSameTeams": 3.64,
+   "withSequence": 0,
+   "sequenceTotal": 3.4,
    "onlyThreeTeam": 1
   }
  },
  "negotiation": {
-  "proposals": 88,
+  "proposals": 68,
   "withRoomToNegotiate": 0.91,
-  "openingEqualsTarget": 0.14,
+  "openingEqualsTarget": 0.05,
   "medianRatioForPartner": {
-   "opening": 0.81,
+   "opening": 0.83,
    "target": 0.97,
-   "walkAway": 1.15
+   "walkAway": 1.19
   },
-  "medianExpertSpreadOfPackage": 0.2
+  "medianExpertSpreadOfPackage": 0.22
  }
 }

@@ -41,17 +41,16 @@
   {
    "goal": "now",
    "preset": "dynastySfTep",
-   "promised": 3,
-   "real": -4.1,
+   "promised": 2.3,
+   "real": -4.2,
    "partnerReal": 7.6,
-   "nextYear": 67,
+   "nextYear": 56,
    "text": [
     "You send Emery Brightmoor (QB, 30) + Luca Pemberwick (WR, 27).",
-    "You get Team H's 2027 1st-round pick + Ty Wrenfield (RB, 22) + Knox Larkspurr (RB, 27).",
-    "For you: +3.0 points a week on paper (expect about +2.6), title chance 3% to 5%, next-year value about +67 (+0.2% of your roster). Market price: you give 2,486, you get 2,311.",
-    "+0.4 of those points rest on your own projections instead of the consensus.",
-    "Team H (contender) sends Team H's 2027 1st-round pick + Ty Wrenfield (RB, 22) + Knox Larkspurr (RB, 27): good reason to say yes. + get 1.08 times what they give at market price; + they are a title contender and gain 1.0 points a week; + they get the best player in the deal.",
-    "Direction: against the usual direction. Accepted trades look like this 0.6 times as often as other deals of the same value."
+    "You get Team H's 2027 1st-round pick + Knox Larkspurr (RB, 27) + Quade Birchwood-Osei (RB, 21).",
+    "For you: +2.3 points a week on paper (expect about +2.0), title chance 3% to 5%, next-year value about +56 (+0.2% of your roster). Market price: you give 2,486, you get 2,343.",
+    "Team H (contender) sends Team H's 2027 1st-round pick + Knox Larkspurr (RB, 27) + Quade Birchwood-Osei (RB, 21): good reason to say yes. + get 1.06 times what they give at market price; + they are a title contender and gain 1.3 points a week; + they get the best player in the deal.",
+    "Direction: neutral direction. Accepted trades look like this 0.85 times as often as other deals of the same value."
    ]
   },
   {
@@ -60,11 +59,11 @@
    "promised": 5,
    "real": -3.6,
    "partnerReal": 5.1,
-   "nextYear": 55,
+   "nextYear": 52,
    "text": [
     "You send Teague Cobblestone (RB, 22) + Corin Kettleburn (RB, 22).",
     "You get Malik Jessamine (QB, 27) + Rafe Castellory (TE, 24) + Brix Ashgrove (WR, 29).",
-    "For you: +5.0 points a week on paper (expect about +4.4), title chance 4% to 7%, next-year value about +55 (+0.2% of your roster). Market price: you give 5,831, you get 6,183.",
+    "For you: +5.0 points a week on paper (expect about +4.4), title chance 4% to 7%, next-year value about +52 (+0.2% of your roster). Market price: you give 5,831, you get 6,183.",
     "-0.1 of those points rest on your own projections instead of the consensus.",
     "You have to cut Luca Wintersmere (WR, 25).",
     "Team I (contender) sends Malik Jessamine (QB, 27) + Rafe Castellory (TE, 24) + Brix Ashgrove (WR, 29): good reason to say yes. + about even at market price; + they are a title contender and gain 0.6 points a week; + they get the best player in the deal.",
@@ -74,32 +73,16 @@
   {
    "goal": "now",
    "preset": "dynasty1QbTep",
-   "promised": 3,
-   "real": -2.9,
-   "partnerReal": 6.2,
-   "nextYear": 78,
-   "text": [
-    "You send Cade Inglefort (QB, 23) + Knox Thackerley (WR, 25) + Team D's 2027 1st-round pick.",
-    "You get Tobin Rookwoode (WR, 21) + Quade Hargrave-Lowe (WR, 24).",
-    "For you: +3.0 points a week on paper (expect about +2.6), title chance 3% to 5%, next-year value about +78 (+0.2% of your roster). Market price: you give 8,700, you get 7,755.",
-    "+0.6 of those points rest on your own projections instead of the consensus.",
-    "Team G (middle of the league) sends Tobin Rookwoode (WR, 21) + Quade Hargrave-Lowe (WR, 24): could go either way. + get 1.12 times what they give at market price; + their line-up gains 0.9 points a week; - they give up the best player in the deal for several smaller pieces.",
-    "Direction: against the usual direction. Accepted trades look like this 0.6 times as often as other deals of the same value."
-   ]
-  },
-  {
-   "goal": "now",
-   "preset": "dynasty1QbTep",
    "promised": 3.6,
    "real": -2.9,
    "partnerReal": 0.5,
-   "nextYear": -519,
+   "nextYear": -494,
    "text": [
-    "You send Team D's 2027 1st-round pick + Amari Pemberwick (WR, 27) + your 2029 1st-round pick.",
-    "You get Dray Hollinswood (RB, 26) + Team E's 2027 2nd-round pick.",
-    "For you: +3.6 points a week on paper (expect about +3.1), title chance 11% to 17%, next-year value about -519 (-1.9% of your roster). Market price: you give 2,357, you get 2,131.",
+    "You send your 2027 1st-round pick + your 2028 1st-round pick + Amari Pemberwick (WR, 27).",
+    "You get Dray Hollinswood (RB, 26) + Team E's 2028 1st-round pick.",
+    "For you: +3.6 points a week on paper (expect about +3.1), title chance 11% to 17%, next-year value about -494 (-1.8% of your roster). Market price: you give 2,671, you get 2,663.",
     "+0.2 of those points rest on your own projections instead of the consensus.",
-    "Team E (rebuilding) sends Dray Hollinswood (RB, 26) + Team E's 2027 2nd-round pick: could go either way. + get 1.11 times what they give at market price; + they gain value for next year without hurting this season more than they can afford; - they give up the best player in the deal for several smaller pieces.",
+    "Team E (rebuilding) sends Dray Hollinswood (RB, 26) + Team E's 2028 1st-round pick: could go either way. + about even at market price; + they gain value for next year without hurting this season more than they can afford; - they give up the best player in the deal for several smaller pieces.",
     "Direction: clearly the usual direction. Accepted trades look like this 1.8 times as often as other deals of the same value."
    ]
   },
@@ -109,11 +92,11 @@
    "promised": 6.3,
    "real": -2.5,
    "partnerReal": 3.4,
-   "nextYear": -572,
+   "nextYear": -448,
    "text": [
     "You send your 2027 1st-round pick + your 2028 1st-round pick + Jules Pellegrave (TE, 28).",
     "You get Marlo Galbreathe (WR, 25) + Malik Nightwell (QB, 24).",
-    "For you: +6.3 points a week on paper (expect about +5.5), title chance 8% to 15%, next-year value about -572 (-1.9% of your roster). Market price: you give 2,701, you get 2,474.",
+    "For you: +6.3 points a week on paper (expect about +5.5), title chance 8% to 15%, next-year value about -448 (-1.5% of your roster). Market price: you give 2,701, you get 2,474.",
     "+0.6 of those points rest on your own projections instead of the consensus.",
     "You have to cut Dash Castellory (WR, 29).",
     "Team E (rebuilding) sends Marlo Galbreathe (WR, 25) + Malik Nightwell (QB, 24): could go either way. + get 1.09 times what they give at market price; + they gain value for next year without hurting this season more than they can afford; - they give up the best player in the deal for several smaller pieces.",
@@ -139,6 +122,22 @@
   },
   {
    "goal": "now",
+   "preset": "dynasty1QbTep",
+   "promised": 2.7,
+   "real": -2.4,
+   "partnerReal": 5.9,
+   "nextYear": 147,
+   "text": [
+    "You send Cade Inglefort (QB, 23) + Knox Thackerley (WR, 25) + Team D's 2027 1st-round pick.",
+    "You get Vance Pellegrave (WR, 26) + Tobin Rookwoode (WR, 21).",
+    "For you: +2.7 points a week on paper (expect about +2.4), title chance 3% to 5%, next-year value about +147 (+0.5% of your roster). Market price: you give 8,700, you get 7,303.",
+    "+0.8 of those points rest on your own projections instead of the consensus.",
+    "Team G (middle of the league) sends Vance Pellegrave (WR, 26) + Tobin Rookwoode (WR, 21): could go either way. + get 1.19 times what they give at market price; + their line-up gains 1.3 points a week; - they give up the best player in the deal for several smaller pieces.",
+    "Direction: against the usual direction. Accepted trades look like this 0.6 times as often as other deals of the same value."
+   ]
+  },
+  {
+   "goal": "now",
    "preset": "redraftHalf",
    "promised": 4.3,
    "real": -1.8,
@@ -157,18 +156,19 @@
   {
    "goal": "now",
    "preset": "dynastySfTep",
-   "promised": 8.2,
-   "real": -1.7,
-   "partnerReal": 14.9,
-   "nextYear": 129,
+   "promised": 3,
+   "real": -1.8,
+   "partnerReal": 5.2,
+   "nextYear": 306,
    "text": [
-    "You send Brix Juniperro (RB, 23) + your 2027 1st-round pick + Marlo Mossgrove (QB, 29).",
-    "You get Deshan Oakenshaw (TE, 21) + Bram Ravensholt (RB, 26).",
-    "For you: +8.2 points a week on paper (expect about +7.1), title chance 2% to 6%, next-year value about +129 (+0.5% of your roster). Market price: you give 8,357, you get 7,740.",
-    "-0.3 of those points rest on your own projections instead of the consensus.",
-    "You have to cut Halden Thackerley (WR, 29).",
-    "Team D (middle of the league) sends Deshan Oakenshaw (TE, 21) + Bram Ravensholt (RB, 26): could go either way. + get 1.08 times what they give at market price; + their line-up gains 6.1 points a week; - they give up the best player in the deal for several smaller pieces.",
-    "Direction: against the usual direction. Accepted trades look like this 0.6 times as often as other deals of the same value."
+    "You send Cade Tolliverson (QB, 30) + Pax Silverlake (WR, 28).",
+    "You get Orin Inglefort (TE, 23) + Kesh Fenwicke (RB, 24) + Rook Yarborne (WR, 21).",
+    "For you: +3.0 points a week on paper (expect about +2.6), title chance 3% to 5%, next-year value about +306 (+1.0% of your roster). Market price: you give 3,580, you get 3,253.",
+    "+0.1 of those points rest on your own projections instead of the consensus.",
+    "You would have only 2 starting quarterbacks left.",
+    "You have to cut Rook Cobblestone (WR, 27).",
+    "Team F (middle of the league) sends Orin Inglefort (TE, 23) + Kesh Fenwicke (RB, 24) + Rook Yarborne (WR, 21): good reason to say yes. + get 1.10 times what they give at market price; + their line-up gains 3.6 points a week; + they get the best player in the deal.",
+    "Direction: neutral direction. Accepted trades look like this 0.85 times as often as other deals of the same value."
    ]
   }
  ]

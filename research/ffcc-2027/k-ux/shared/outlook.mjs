@@ -6,7 +6,7 @@ const NEXT = { // REAL, 275 leagues, 2019 to 2020 (f-seasons/REPORT.md section 2
   bottom: 'Of 100 teams that finish in the bottom four, 45 stay there next year. 37 reach the play-offs.',
 };
 export function sampleOutlook(league) {
-  const { strengthRank: rank, of, playoffPct, titlePct } = league, band = rank <= 4 ? 'top' : rank > of - 4 ? 'bottom' : 'middle', title = titlePct < 5 ? 'under 5%' : titlePct < 10 ? 'about 5 to 10%' : titlePct <= 20 ? '10 to 20%' : 'over 20%';
+  const { strengthRank: rank, of, playoffPct, titlePct } = league, band = rank <= 4 ? 'top' : rank > of - 4 ? 'bottom' : 'middle', title = titlePct < 1 ? 'under 1%' : titlePct < 5 ? 'under 5%' : titlePct < 10 ? 'about 5 to 10%' : titlePct <= 20 ? '10 to 20%' : 'over 20%';
   const up = { name: 'Go up', do: 'Turn depth into one elite player, or buy producers with picks.', why: 'Over three seasons one of these two led from every start: strong, middling or weak.', cost: 'Later seasons pay for it. After five years about half of the assets are gone.' };
   const sell = { name: 'Sell, then buy', do: 'Sell older producers for youth and picks, for one year, two at most. Then buy.', why: 'Over five seasons this was best, or level with the best, for middling and weak teams.', cost: 'The seasons in which you sell are lost. If you never start buying, nothing is gained.' };
   const stay = { name: 'Go on', do: 'Keep going for it. Turn depth into elite players.', why: 'A strong team loses more by selling than it wins back.', cost: up.cost };

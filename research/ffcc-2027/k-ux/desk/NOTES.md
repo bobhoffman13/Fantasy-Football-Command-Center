@@ -31,5 +31,5 @@ Reading the line-up back from Sleeper so that ticks set themselves. A reliable s
 ## Checks
 - `node --test k-ux/desk/calc.test.mjs`: 18 of 18. One test each for the strict count, "favored", the way to Sleeper, names on Team, a page for every name, and a missing projection in every team.
 - `node k-ux/shared/check.mjs k-ux/desk/index.html <folder>`: no errors, no outside requests, no problems, dark and light, at 375, 390, 430 and 1280.
-- `node k-ux/desk/stress.mjs`: the way to Sleeper with a reload in between, 844 x 390 and 667 x 375, 320 and 195 wide (Display Zoom, 200%), names as long as the longest real ones with a projection missing in every team, several hundred random taps, screen changes about 10 to 35 ms with the processor slowed four times.
+- `node k-ux/desk/stress.mjs`: the way to Sleeper with a reload in between, 844 x 390 and 667 x 375, 320 and 195 wide (Display Zoom, 200%), names as long as the longest real ones with a projection missing in every team, several hundred random taps, screen changes with the processor slowed four times: 5 to 47 ms in the shared check, up to about 100 ms in this run while the machine was busy.
 - The shared check measures width against `innerWidth`, which grows with the page on an emulated phone; the stress run compares with the real width and found one such fault on Home at 320.

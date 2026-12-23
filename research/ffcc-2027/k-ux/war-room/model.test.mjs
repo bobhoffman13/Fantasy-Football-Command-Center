@@ -18,7 +18,11 @@ test('every number is the shared one: as it stands, everything taken, and the th
 test('a plan is legal, never moves a man who has played, and pushes nothing under 2 points', () => {
   const { M } = load(); for (const l of M.L) { const line = M.sleeper(l), p = M.plan(l, line), s = M.slots(l); assert.equal(new Set(p.to).size, p.to.length); p.to.forEach((id, i) => { assert.ok(M.B.fits(s[i], id)); assert.ok(!M.row(l, id).taxi); if (M.row(l, line[i]).played) assert.equal(id, line[i]); });
     assert.ok(p.then >= p.now); for (const x of p.swaps) assert.ok(x.points >= M.SAME); for (const x of p.same) assert.ok(x.points < M.SAME); assert.equal(M.plan(l, p.to).swaps.length, 0); }
-  assert.ok(M.L.flatMap((l) => M.close(l, M.sleeper(l))).some((c) => c.why === 'safer' && c.points < 0 && c.win > 0), 'the safer start is offered as a call, not as a swap'); });
+  // The sample line-ups already hold the safer man, since the shared line-up looks at the chance to win. Put the man who may not play back in:
+  for (const l of M.L) for (const c of M.close(l, M.sleeper(l))) assert.notEqual(c.why, 'safer', `${l.name}: nothing safer is left`);
+  const l = M.L.find((x) => x.roster.some((r) => r.plays > 0 && r.plays < 0.6 && !r.taxi)), risky = l.roster.find((r) => r.plays > 0 && r.plays < 0.6 && !r.taxi).id, line = M.sleeper(l), now = M.chance(l, line).win;
+  const worse = line.flatMap((id) => { const x = id && !M.row(l, id).played && M.B.seat(l, line, [...line.filter((y) => y && y !== id), risky]); return x && M.chance(l, x).win < now ? [x] : []; }).filter((x) => M.close(l, x).some((c) => c.why === 'safer' && c.points < 0 && c.win > 0));
+  assert.ok(worse.length > 0, 'the safer start is offered as a call, not as a swap'); });
 
 // ---------- the three changes ----------
 test('(a) one verdict: the slider starts at the shared limit and the title says the shared word', () => {

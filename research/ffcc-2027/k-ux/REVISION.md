@@ -7,7 +7,7 @@ What must be equal in all of them is the arithmetic and what they claim.
 | File | What you get |
 |---|---|
 | `shared/demo.js` | `window.FFCC`, one consistent invented world, new names. Ids are the same kind as before (`p001`), people and teams are not |
-| `shared/brain.js` | `const B = FFCC_BRAIN.make(FFCC)`: `B.best(L, { out, from })`, `B.moves(from, to)`, `B.chance(L, seats, { out })`, `B.changes(L, from, to)`, `B.seats(starters)`, `B.man(L, id)`. **Use it instead of your own line-up and win arithmetic and delete yours** |
+| `shared/brain.js` | `const B = FFCC_BRAIN.make(FFCC)`: `B.best(L, { out, from })`, `B.moves(L, from, to)`, `B.chance(L, seats, { out })`, `B.changes(L, from, to)`, `B.seats(starters)`, `B.man(L, id)`. **Use it instead of your own line-up and win arithmetic and delete yours** |
 | `node shared/make-demo.mjs --show` | one line per league, move and action, to read the data quickly |
 
 What moved in the data:

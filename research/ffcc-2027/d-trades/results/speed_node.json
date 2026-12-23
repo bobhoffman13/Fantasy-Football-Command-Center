@@ -1,99 +1,99 @@
 {
  "_meta": {
   "label": "SYNTHETIC leagues, measured CPU time in Node 22 on the lab machine (shared with other jobs)",
-  "heapMB": 34,
-  "rssMB": 176
+  "heapMB": 51,
+  "rssMB": 173
  },
  "t": {
   "dynastySfTep: set up the league": {
-   "medianMs": 302,
-   "worstMs": 390,
+   "medianMs": 266,
+   "worstMs": 486,
    "runs": 8
   },
   "dynastySfTep: find two-team trades": {
-   "medianMs": 841,
-   "worstMs": 930,
+   "medianMs": 1030,
+   "worstMs": 1394,
    "runs": 8
   },
   "dynastySfTep: full check of five": {
-   "medianMs": 138,
-   "worstMs": 166,
+   "medianMs": 170,
+   "worstMs": 208,
    "runs": 8
   },
   "dynastySfTep: three-team trades": {
-   "medianMs": 113,
-   "worstMs": 170,
+   "medianMs": 114,
+   "worstMs": 237,
    "runs": 8
   },
   "dynastySfTep: sequences": {
-   "medianMs": 2828,
-   "worstMs": 3305,
+   "medianMs": 3060,
+   "worstMs": 3518,
    "runs": 8
   },
   "dynastySfTep: one negotiation sheet": {
-   "medianMs": 7,
-   "worstMs": 59,
+   "medianMs": 8,
+   "worstMs": 27,
    "runs": 32
   },
   "dynastySfDeep: set up the league": {
-   "medianMs": 256,
-   "worstMs": 318,
+   "medianMs": 249,
+   "worstMs": 316,
    "runs": 8
   },
   "dynastySfDeep: find two-team trades": {
-   "medianMs": 1067,
-   "worstMs": 1135,
+   "medianMs": 1139,
+   "worstMs": 1373,
    "runs": 8
   },
   "dynastySfDeep: full check of five": {
-   "medianMs": 402,
-   "worstMs": 471,
+   "medianMs": 406,
+   "worstMs": 416,
    "runs": 8
   },
   "dynastySfDeep: three-team trades": {
-   "medianMs": 81,
-   "worstMs": 119,
+   "medianMs": 78,
+   "worstMs": 213,
    "runs": 8
   },
   "dynastySfDeep: sequences": {
-   "medianMs": 4137,
-   "worstMs": 4934,
+   "medianMs": 4134,
+   "worstMs": 5628,
    "runs": 8
   },
   "dynastySfDeep: one negotiation sheet": {
-   "medianMs": 6,
-   "worstMs": 17,
+   "medianMs": 5,
+   "worstMs": 23,
    "runs": 32
   },
   "redraftHalf: set up the league": {
-   "medianMs": 83,
-   "worstMs": 123,
+   "medianMs": 75,
+   "worstMs": 148,
    "runs": 8
   },
   "redraftHalf: find two-team trades": {
-   "medianMs": 259,
-   "worstMs": 328,
+   "medianMs": 60,
+   "worstMs": 298,
    "runs": 8
   },
   "redraftHalf: full check of five": {
-   "medianMs": 89,
-   "worstMs": 123,
+   "medianMs": 0,
+   "worstMs": 96,
    "runs": 8
   },
   "redraftHalf: three-team trades": {
-   "medianMs": 42,
-   "worstMs": 69,
+   "medianMs": 57,
+   "worstMs": 95,
    "runs": 8
   },
   "redraftHalf: sequences": {
-   "medianMs": 644,
-   "worstMs": 740,
+   "medianMs": 0,
+   "worstMs": 204,
    "runs": 8
   },
   "redraftHalf: one negotiation sheet": {
-   "medianMs": 1,
-   "worstMs": 10,
-   "runs": 24
+   "medianMs": 5,
+   "worstMs": 5,
+   "runs": 4
   }
  }
 }

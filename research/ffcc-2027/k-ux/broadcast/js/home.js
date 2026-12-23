@@ -10,15 +10,16 @@ function homeGameday() {
   const ids = RUN.gameday, st = ids.map((id) => lineupState(LG[id])), up = st.filter((w) => win5(w.win) >= 60).length, down = st.filter((w) => win5(w.win) <= 40).length, even = ids.filter((id, i) => win5(st[i].win) > 40 && win5(st[i].win) < 60).map((id) => shortName(LG[id])), open = st.filter((w) => w.open).length;
   const hole = holes(), hurt = ids.filter((id, i) => st[i].hole), left = toSet(), n = ids.length, who = hurt.length && st[ids.indexOf(hurt[0])].w.hole[0];
   const title = who ? `${said(who)} is out` : up === n ? `Ahead in all ${words[n]}` : down === n ? `Behind in all ${words[n]}` : even.length === n ? `All ${words[n]} are close` : Cap([up && `ahead in ${words[up]}`, down && `chasing ${words[down]}`, even.length && `${words[even.length]} even`].filter(Boolean).slice(0, 2).join(', '));
-  const target = (id, i) => (hole.includes(id) ? st[i].w.only.win : st[i].to), evenAt = ids.map((id, i) => [Math.min(...[st[i].win, target(id, i)].map((v) => Math.abs(v - 58))), i]).sort((a, b) => b[0] - a[0])[0][1];
-  const lanes = ids.map((id, i) => {
+  const target = (id, i) => (hole.includes(id) ? st[i].w.only.win : st[i].to);
+  // The 50-yard mark stands in the lane where it touches no words; if there is none, the bright line has to do.
+  const ppp = (vh() - DESK - (short() ? 300 : 370)) / 75, crowd = ids.map((id, i) => [st[i].win > 49 && st[i].win - 104 / ppp < 53 ? 3 : st[i].win <= 53 && target(id, i) >= 50 ? 1 : 0, i]).sort((a, b) => a[0] - b[0])[0], evenAt = crowd[0] < 3 ? crowd[1] : -1;  const lanes = ids.map((id, i) => {
     const l = LG[id], w = st[i], m = l.matchup, y = w.win, z = target(id, i), more = w.open || w.left > 0, was = w.hole ? chanceOf(l, w.w.base, { out: outOf(l).filter((x) => !OUT.has(x)) }).win : 0, k = w.w.legal.length, r = near(y) ? [y - GIVE, y + GIVE] : y > 90 ? [90, 100] : [0, 10];
     const job = w.left ? `${w.left} to set` : hole.includes(id) ? 'Replace him' : w.open ? plural(k, 'swap') : S.did[id] || S.set[id] ? 'Set' : 'No change';
     return `<li data-l="${col(id)}"><button class="lane ${hurt.length && !w.hole ? 'calm' : ''}" data-act="open" data-id="${id}" aria-label="${h(l.name)} against ${h(m.opponent)}. ${w.hole ? `${h(full(w.w.hole[0]))} is out. ` : ''}${Cap(odds(y))} to win${roughly(y)}. ${w.left ? `${w.left} to set in Sleeper.` : w.open ? `${Math.round(z - y)} more with ${hole.includes(id) ? 'a replacement' : plural(k, 'swap')}.` : 'Nothing to change.'} Open lineup.">
       <span class="plot">
         ${i === evenAt ? '<span class="even">50</span>' : ''}
         ${w.hole ? `<i class="ln was" style="bottom:${yp(was).toFixed(1)}%"></i>` : ''}
-        ${more ? `<i class="gz" style="bottom:${yp(y).toFixed(1)}%;height:${Math.max(0, yp(z) - yp(y)).toFixed(1)}%"></i><i class="ln top" style="bottom:${yp(z).toFixed(1)}%"></i><b class="topn" style="bottom:${yp(z).toFixed(1)}%">${plus(z - y)}</b>` : ''}
+        ${more ? `<i class="gz" style="bottom:${yp(y).toFixed(1)}%;height:${Math.max(0, yp(z) - yp(y)).toFixed(1)}%"></i><i class="ln top" style="bottom:${yp(z).toFixed(1)}%"></i>${Math.round(z - y) ? `<b class="topn" style="bottom:${yp(z).toFixed(1)}%">${plus(z - y)}</b>` : ''}` : ''}
         <i class="reach" style="bottom:${yp(r[0]).toFixed(1)}%;height:${(yp(r[1]) - yp(r[0])).toFixed(1)}%"></i><i class="ln now" style="bottom:${yp(y).toFixed(1)}%"></i>
         <span class="under patch" style="top:${(100 - yp(y)).toFixed(1)}%">${levelHtml(y)}<span>v ${h(m.manager)}</span>${wide() ? `<span class="more">${h(m.opponent)}, ${m.record}</span>` : ''}<span class="todo">${job}</span></span>
       </span></button></li>`;
@@ -31,7 +32,7 @@ function homeGameday() {
   const time = `<b>${span(minsToLock())}</b>`, lead = hole.length ? `He starts for you in ${listOf(hole.map((id) => shortName(LG[id])))} and will score zero. ${time} to replace him.`
     : hurt.length ? `He still starts in ${listOf(hurt.map((id) => shortName(LG[id])))} until Sleeper has your moves. ${time} left.`
     : `${time} until the first lineups lock. ${left ? `${Cap(plural(left, 'move'))} still to make in Sleeper.` : `${up && down && even.length ? `${listOf(even)} ${even.length > 1 ? 'are' : 'is'} even. ` : ''}${open === 0 ? 'Nothing left to change.' : open === n ? `All ${words[n]} can be better.` : `${Cap(words[open])} can still be better.`}`}`;
-  return { l3: strap, html: `<section class="wall ${st.some((w) => win5(w.win) < 35) ? 'low' : ''}" style="--n:${n}"><header class="cold"><h1 aria-label="${title}">${fitBlock(title, homeW(), { sizes: wide() ? [112, 104, 96, 88, 80, 72] : land() ? [42, 38, 34] : short() ? [52, 48, 44] : [66, 62, 58, 54, 50, 46], lines: wide() ? 1 : land() ? 3 : 2, min: 66 })}</h1><p>${lead}</p></header>${util()}
+  return { l3: strap, html: `<section class="wall ${st.some((w) => win5(w.win) < 35) ? 'low' : ''} ${ids.some((id, i) => target(id, i) > 82) ? 'high' : ''}" style="--n:${n}"><header class="cold"><h1 aria-label="${title}">${fitBlock(title, homeW(), { sizes: wide() ? [112, 104, 96, 88, 80, 72] : land() ? [42, 38, 34] : short() ? [52, 48, 44] : [66, 62, 58, 54, 50, 46], lines: wide() ? 1 : land() ? 3 : 2, min: 66 })}</h1><p>${lead}</p></header>${util()}
     <ol class="lanes">${lanes}</ol><div class="grid" aria-hidden="true">${yardLines([20, ...TENS.slice(2)].map(yp), yp(50))}</div><div class="turf"></div></section>${watchHtml('gameday')}${closing()}` };
 }
 const rankY = (r, n) => 100 * (n - r) / (n - 1);

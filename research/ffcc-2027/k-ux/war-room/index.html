@@ -425,9 +425,9 @@ input[type='range']::-moz-range-thumb { width: 34px; height: 38px; border: 0; bo
 @media (max-width: 340px) { .gauge-head .ways span { visibility: hidden; } .gauge-head .ways b { white-space: nowrap; } }
 /* ---------- text at twice the size on a phone: the wall becomes a list ---------- */
 @media (max-width: 300px) {
-  .plot { height: auto; } .lines, .feet, .aim .rise { display: none; } .plot .five { position: static; display: grid; grid-template-columns: 1fr; gap: 6px; }
+  #board { overflow-x: clip; } .top { flex-wrap: wrap; } .seg, .seg.wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; } .plot { height: auto; } .lines, .feet, .aim .rise { display: none; } .plot .five { position: static; display: grid; grid-template-columns: 1fr; gap: 6px; }
   .tag { position: static; margin: 0; width: 100%; flex-direction: row; justify-content: space-between; align-items: center; padding: 0 10px; } .aim { inset: 14px 60px auto auto; width: 30px; }
-  .five.over { display: none; } .five.roles, .men .five { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dock .row { flex-wrap: wrap; } .tail { display: block; }
+  .five.over { display: none; } .five.roles, .men .five { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dock .row { flex-wrap: wrap; } .dock .row .btn { min-width: 0; padding-inline: 10px; } .dock .row .btn:not(.quiet) { flex: 1 1 80px; } .tail { display: block; }
   .four, .drawer .four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px var(--gap); --w: calc((var(--col) - var(--gap)) / 2); } .drawer .four { --w: calc((var(--col) - 26px) / 2); }
   .stack:empty { display: none; } .stack::before { content: attr(data-pos); font: 400 16px/1 'Strip', sans-serif; color: var(--ink-2); } .draft > .heads { position: static; }
   .job { grid-template-columns: minmax(0, 1fr) auto; } .job b { grid-column: 1 / -1; } .strip .n { --fs: 16px; }
@@ -788,7 +788,7 @@ window.FFCC = {"synthetic":true,"notice":"Sample data. Every player, team and nu
       if (s.num !== undefined) { const r = box(e); out += figures(s.num, r.x + r.w / 2, r.y + r.h, r.h, { seed, delay: at + 120, draw }); }
       if (s.to !== undefined) {
         const t = $(s.to, stage); if (t) {
-          const a = box(e), b = box(t), flat = Math.abs(b.x + b.w / 2 - a.x - a.w / 2) > Math.abs(b.y + b.h / 2 - a.y - a.h / 2) || s.flat !== undefined, up = b.y < a.y, west = b.x < a.x;
+          const a = box(e), b = box(t), flat = Math.abs(b.x + b.w / 2 - a.x - a.w / 2) > Math.abs(b.y + b.h / 2 - a.y - a.h / 2) || (s.flat !== undefined && Math.abs(b.y - a.y) < b.h), up = b.y < a.y, west = b.x < a.x;
           const from = flat ? { x: west ? a.x - 2 : a.x + a.w + 2, y: a.y + a.h / 2 } : { x: a.x + a.w / 2, y: up ? a.y - 2 : a.y + a.h + 2 }, to = flat ? { x: west ? b.x + b.w + 4 : b.x - 4, y: b.y + b.h / 2 } : { x: b.x + b.w / 2, y: up ? b.y + b.h + 4 : b.y - 4 };
           const len = Math.hypot(to.x - from.x, to.y - from.y); if (len < 5) { n++; continue; }
           const pts = curve(from, to, Math.min(+s.bow || 5, len / 5)), tip = pts[pts.length - 1], back = pts[Math.max(0, pts.length - 4)], an = Math.atan2(tip.y - back.y, tip.x - back.x), wing = Math.min(11, len * 0.6);
@@ -990,20 +990,21 @@ window.FFCC = {"synthetic":true,"notice":"Sample data. Every player, team and nu
     deep: facts([['The game', `You ${r0(M.chance(l, to).expected)}, ${l.matchup.opponent} ${r0(l.matchup.oppExpected)}, counting the chance that a man sits. ${MISS} No lead is safe.`], ['Not known', 'The weather at kickoff, and who the coaches will really use.']]),
     act: btn('Take it', 'take', { id: j.id }) };
   }
+  const nil = (j) => (j.at.length > 1 ? 'His spots score nothing' : 'His spot scores nothing');
   const SHEET = {
     lineup: swapSheet,
     out(S, j) {
       const where = j.at.length === 1 ? `in ${short(j.at[0].l)}` : `in all ${word(j.at.length, true)}`;
       return { over: `Ruled out. Kickoff at ${at(j.due)}`, title: `Replace ${P[j.who].name} ${where}`, body: `<section class="list">${cover(S, j)}</section>`,
-        rows: [['In Sleeper', j.at.map((x) => `<b>${short(x.l)}</b> ${slotSay(x.l, S.lines[x.l.id], x.line).join(' ') || 'Nobody left to put in.'}`).join('<br>')], ['If you do nothing', 'His spots score nothing.'], ['Why these', 'The best man on each bench who still fits. Everything else stays as it is.']],
+        rows: [['In Sleeper', j.at.map((x) => `<b>${short(x.l)}</b> ${slotSay(x.l, S.lines[x.l.id], x.line).join(' ') || 'Nobody left to put in.'}`).join('<br>')], ['If you do nothing', `${nil(j)}.`], ['Why these', 'The best man on each bench who still fits. Everything else stays as it is.']],
         deep: facts([['Where from', `${F.moments.ruledOut.source}.`], ['Not known', 'Whether other teams change their plans now that he is out.']]), act: btn(`Replace him ${where}`, 'replace', { id: j.id }) };
     },
     check(S, j) {
       const r = row(j.l, j.who), none = j.at.some((x) => !x.who), safe = M.close(j.l, S.lines[j.l.id]).find((c) => c.why === 'safer' && c.sit === j.who);
       return { over: `Inactive list at ${at(j.news)}`, title: `Have a plan if ${P[j.who].name} sits`, body: `<section class="list">${cover(S, j)}</section>`,
         rows: [['How likely', `He is questionable (${PRACTICE[r.practice] || 'practice unknown'} on Friday). Such starters play ${rate(r)} of the time. Every win chance here counts that.`],
-          none ? ['Nobody to replace him', `When the list comes out, everybody else who fits has kicked off.${safe ? ` ${name(j.l, safe.start)} is the safer start: ${n1(-safe.points)} points less if ${name(j.l, j.who)} plays, but about ${r0(safe.win)} more wins in 100.` : ''}`] : null,
-          ['If you do nothing', 'Fine if he plays. If he sits and you miss it, his spots score nothing.']],
+          none ? ['Nobody to replace him', `When the list comes out, everybody else who fits has kicked off.${safe ? ` ${name(j.l, safe.start)} is the safer start: ${n1(-safe.points)} points less if ${name(j.l, j.who)} plays, but about ${r0(safe.win)} more wins in 100.<br>${link('Look at it in the lineup', 'call', `${j.l.id}.${j.who}`)}` : ''}`] : null,
+          ['If you do nothing', `Fine if he plays. If he sits${none ? '' : ' and you miss it'}, ${nil(j).toLowerCase()}.`]],
         deep: facts([['When', `The list comes out 90 minutes before his ${kick(r)} kickoff.`], ['Not known', 'Whether he plays his usual share if he does play.']]),
         act: btn(S.noted.has(j.id) ? `Noted for ${at(j.news)}` : `Note it for ${at(j.news)}`, 'note', { id: j.id, attr: S.noted.has(j.id) ? 'disabled' : '' }) };
     },

@@ -127,20 +127,21 @@
     deep: facts([['The game', `You ${r0(M.chance(l, to).expected)}, ${l.matchup.opponent} ${r0(l.matchup.oppExpected)}, counting the chance that a man sits. ${MISS} No lead is safe.`], ['Not known', 'The weather at kickoff, and who the coaches will really use.']]),
     act: btn('Take it', 'take', { id: j.id }) };
   }
+  const nil = (j) => (j.at.length > 1 ? 'His spots score nothing' : 'His spot scores nothing');
   const SHEET = {
     lineup: swapSheet,
     out(S, j) {
       const where = j.at.length === 1 ? `in ${short(j.at[0].l)}` : `in all ${word(j.at.length, true)}`;
       return { over: `Ruled out. Kickoff at ${at(j.due)}`, title: `Replace ${P[j.who].name} ${where}`, body: `<section class="list">${cover(S, j)}</section>`,
-        rows: [['In Sleeper', j.at.map((x) => `<b>${short(x.l)}</b> ${slotSay(x.l, S.lines[x.l.id], x.line).join(' ') || 'Nobody left to put in.'}`).join('<br>')], ['If you do nothing', 'His spots score nothing.'], ['Why these', 'The best man on each bench who still fits. Everything else stays as it is.']],
+        rows: [['In Sleeper', j.at.map((x) => `<b>${short(x.l)}</b> ${slotSay(x.l, S.lines[x.l.id], x.line).join(' ') || 'Nobody left to put in.'}`).join('<br>')], ['If you do nothing', `${nil(j)}.`], ['Why these', 'The best man on each bench who still fits. Everything else stays as it is.']],
         deep: facts([['Where from', `${F.moments.ruledOut.source}.`], ['Not known', 'Whether other teams change their plans now that he is out.']]), act: btn(`Replace him ${where}`, 'replace', { id: j.id }) };
     },
     check(S, j) {
       const r = row(j.l, j.who), none = j.at.some((x) => !x.who), safe = M.close(j.l, S.lines[j.l.id]).find((c) => c.why === 'safer' && c.sit === j.who);
       return { over: `Inactive list at ${at(j.news)}`, title: `Have a plan if ${P[j.who].name} sits`, body: `<section class="list">${cover(S, j)}</section>`,
         rows: [['How likely', `He is questionable (${PRACTICE[r.practice] || 'practice unknown'} on Friday). Such starters play ${rate(r)} of the time. Every win chance here counts that.`],
-          none ? ['Nobody to replace him', `When the list comes out, everybody else who fits has kicked off.${safe ? ` ${name(j.l, safe.start)} is the safer start: ${n1(-safe.points)} points less if ${name(j.l, j.who)} plays, but about ${r0(safe.win)} more wins in 100.` : ''}`] : null,
-          ['If you do nothing', 'Fine if he plays. If he sits and you miss it, his spots score nothing.']],
+          none ? ['Nobody to replace him', `When the list comes out, everybody else who fits has kicked off.${safe ? ` ${name(j.l, safe.start)} is the safer start: ${n1(-safe.points)} points less if ${name(j.l, j.who)} plays, but about ${r0(safe.win)} more wins in 100.<br>${link('Look at it in the lineup', 'call', `${j.l.id}.${j.who}`)}` : ''}`] : null,
+          ['If you do nothing', `Fine if he plays. If he sits${none ? '' : ' and you miss it'}, ${nil(j).toLowerCase()}.`]],
         deep: facts([['When', `The list comes out 90 minutes before his ${kick(r)} kickoff.`], ['Not known', 'Whether he plays his usual share if he does play.']]),
         act: btn(S.noted.has(j.id) ? `Noted for ${at(j.news)}` : `Note it for ${at(j.news)}`, 'note', { id: j.id, attr: S.noted.has(j.id) ? 'disabled' : '' }) };
     },

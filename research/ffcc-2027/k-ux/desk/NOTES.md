@@ -1,56 +1,35 @@
-# Desk: working notes
+# Desk: notes for whoever builds on it
 
-One line, twenty dots, past the line is good. The headline answers, the dots prove it, the button acts. Paper by day, the same paper at night.
-Blue is for you, grey-green is not, a ring is won back by a change, red is against you or can't play, yellow marks the count that decides.
+## The idea
+A research desk that covers football. Every screen is a sentence, an exhibit and an action, in this order. The exhibit is always the same: a line, twenty dots, past the line is good. Blue is past the line, grey-green is not, a ring is won back by the changes, red cannot play or is against you, the yellow marker is the count that decides. Light is printed paper, dark the same paper at night.
 
-Files: `calc.js` numbers (tests in `calc.test.mjs`), `draw.js` marks, `screens.js` the seven screens, `app.js` state, movement and taps, `desk.css`.
-Build with `node k-ux/shared/inline.mjs k-ux/desk`. `value-spread.py` makes `value-spread.json`. `walk.json` drives the video (34 seconds).
+## What the parts are for
+- **Home**: twenty Sundays per league as Sleeper has the line-ups now, and what the changes would win back. If a starter cannot play, that is the headline, in every league he starts in, with one button for all of them.
+- **The Sleeper list** (Home, Next, Lineup lead there; `#list`): league, spot, who goes in, who comes out, a box. "Now" always means Sleeper as read, plus what is ticked. Decisions change the plan, only ticks change "now".
+- **Next**: one decision at a time, grouped by the same swap in several leagues. Not now puts it aside, below. If you do nothing says what it costs.
+- **Lineup**: switches for the changes that matter, "looked at and left alone" for the rest, late games in the flex spots.
+- **Team**: starters by name against an average starter, the bench as small dots, ages at which a price usually halves, picks, and which plan fits a weak team. No yearly forecast.
+- **Trade**: four offers from the first ask to the last word, then three separate values for you or for the partner, then all of it at your price for a weekly point. Moving the slider changes headline and button.
+- **Draft**: the top of the list is the pick. Twenty drafts show who is still there at the next pick. The rehearsal button stands for Sleeper showing the pick.
+- **Player**: decision first, then this week in twenty ways, then what real players of his age and price were worth a year later.
 
-## What each interaction is for
-- **Slide along the bottom bar:** read every screen's answer, let go to open it. For two minutes before kickoff.
-- **Home, "Rehearse it":** a starter is ruled out. The bad news takes over the page, and one button replaces him in all three leagues.
-- **Next:** accept, not now, tell me more. One decision at a time, a player who fits two leagues counts once. The end sheet undoes all; a switch on Lineup undoes one.
-- **Lineup:** one switch per change moves the dots, so he sees what each is worth. "Reorder them" keeps late games in the flex spots.
-- **Team:** tap an age for the name. Summit adds three plans (compete now, balanced, rebuild) with what each costs.
-- **Trade:** pick chips, the slider between this season and two years out, You or Priya. Each changes the dots, the headline and the button.
-- **Draft:** tap a prospect to compare, draft, pause or skip ahead. Picks come in and the dots slide past the line or not.
-- **Player:** points against workload, then this week in twenty ways, then value two years out, on which teams he is, what would change our mind.
-- **Movement:** the same twenty dots travel from one exhibit to the next. Off with reduced motion.
+## Rules in `calc.js`
+Advise from 14 of 20, "favored" from 12, "too close" from 9 to 13 in trades, "about the same" under 2 points a week. The verdict on a trade is the more careful of the shared rule and the strict count. A gain is rounded itself, never as the difference of two rounded numbers.
 
-## Better than a card dashboard
-No card has to be opened to learn whether it matters. Nothing is sorted by module, only by decision. The same reading rule serves all screens, and an
-empty state is a sentence ("Nothing left to change."), not an empty box.
+## Files
+`calc.js` arithmetic on top of the shared `brain.js`; `plan.js` decisions, ticks and memory (`localStorage` key `desk-list`, bound to week and line-ups); `draw.js` dots, ranges, axes; `screens.js` seven screens and the list as plain functions of the state; `app.js` address, taps, movement; `later.js` one-year outcomes, written by `value-spread.py` from public data, aggregates only; `calc.test.mjs` 18 tests; `stress.mjs` real taps in a browser; `walk.json` the film.
 
-## Weaknesses, and what I am still unhappy with
-- Real fading rates push the sample's trade from 14 to 12 of 20, under our own bar. Shown on the page, but the headline still says offer.
-- Clumps in the draft exhibit cannot be counted; long double names in the sample cost space everywhere.
-- The Player screen has two exhibits of equal weight. It is the least decisive of the seven.
-- Rows in the draft are 40 points high on the smallest iPhone (44 elsewhere).
-- Never seen in Safari or on a real phone.
+## Better than a dashboard of cards
+The answer is a sentence, so nothing has to be compared to find it. Uncertainty is the picture itself and not a footnote. The same picture everywhere is learned once. A decision ends in Sleeper and not in this app.
+
+## Weaker
+Twenty dots are coarse: one is five points of win chance. On Home they are 8 px small and show a spread; for counting there is the number. While a screen changes, dots cross the text for less than half a second (not under reduced motion). Whoever wants every player in one table needs "All players" on Team. Sentences have to be written for every case; each new case needs its own test.
 
 ## Expensive in the real app
-A calibrated spread for a whole lineup in five leagues, live injury and lock data that is minutes old, two years of value history kept fresh, and
-movement between screens, which needs all screens drawn from one state. Sleeper has no way to write a lineup, so the last step stays a list to follow.
-
-## Where numbers come from
-SYNTHETIC: teams, players, projections, prices, draft. REAL: price spread between experts and value kept after 24 months (FantasyPros via
-DynastyProcess, 2020 to 2026: the typical one of 13 backs like Mossgrove kept 19%, of 27 receivers like Drumheller-Fox 50%), pick curve, projection errors.
-ASSUMED: bell curve for points and title rows, 15% a year off future picks, best years by position, the bar of 14.
+Reading the line-up back from Sleeper so that ticks set themselves. A reliable source for "ruled out" ninety minutes before kickoff. New one-year outcomes every spring. Good short sentences for real data with long names and gaps.
 
 ## Checks
-- `calc.test.mjs` 19 of 19. `check.mjs` on all sizes and both themes: no errors, outside requests, overflow, small text, weak contrast.
-- `stress.mjs`: 1,320 random taps at 375, 390, 1024 and 1280 wide without a fault.
-- Speed, main-thread time of a first visit at 4x throttling, median of 8 loads on a busy machine: home 49, next 34, team 40, trade 50, draft 57,
-  player 28, lineup 26 ms; slider and pick chips 50. The draft misses the 50 ms target, trade and slider sit on it, single visits reach 100.
-  Tried without gain: keeping finished screens ready, simpler dot positions. The cost is laying out about 180 dots and the text.
-
-## Gaps in the shared sample
-No starter is ruled out. No prices for 1sts and 3rds. Summit is called the oldest lineup but is the youngest. "Lantern is set" while a five-point call
-waits. "Both are healthy" for a questionable player. Harbor's draft needs disagree with its depth. Many last names appear twice.
-
-### Modern Web Guidance
-- Screen changes: "Shift focus programmatically to an updated page heading or view container (using `tabindex="-1"`)"
-- Slider: "Do not combine WebKit and Firefox pseudo-selectors into a single comma-separated list"
-- Light and dark: "the user is undoing their adjustment: remove the stored value."
-- Tap areas: "at least 44×44 on touch screens, where a fingertip is less precise than a mouse pointer"
-- Tell me more: "Do not put headings inside `summary`."
+- `node --test k-ux/desk/calc.test.mjs`: 18 of 18. One test each for the strict count, "favored", the way to Sleeper, names on Team, a page for every name, and a missing projection in every team.
+- `node k-ux/shared/check.mjs k-ux/desk/index.html <folder>`: no errors, no outside requests, no problems, dark and light, at 375, 390, 430 and 1280.
+- `node k-ux/desk/stress.mjs`: the way to Sleeper with a reload in between, 844 x 390 and 667 x 375, 320 and 195 wide (Display Zoom, 200%), names as long as the longest real ones with a projection missing in every team, several hundred random taps, screen changes about 10 to 35 ms with the processor slowed four times.
+- The shared check measures width against `innerWidth`, which grows with the page on an emulated phone; the stress run compares with the real width and found one such fault on Home at 320.

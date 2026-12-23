@@ -5,7 +5,7 @@ const openStories = () => stories(S.moment).filter((s) => !isDone(s));
 function story() { const q = stories(S.moment); return q.find((s) => s.id === S.story) || openStories()[0] || q[q.length - 1]; }
 function dock(s) {
   const st = lineupState(LG[s.league]), y = yp(st.win), z = yp(st.to), up = st.open || st.left > 0;
-  return `<div class="dock" aria-hidden="true"><div class="grid">${yardLines([20, ...TENS.slice(2)].map(yp), yp(50))}</div>${up ? `<i class="gz" style="bottom:${y.toFixed(1)}%;height:${(z - y).toFixed(1)}%"></i><i class="ln top" style="bottom:${z.toFixed(1)}%"></i><b class="topn" style="bottom:${z.toFixed(1)}%">${plus(st.gain)}</b>` : ''}<i class="ln now" data-rise="line" style="bottom:${y.toFixed(1)}%"></i><span class="under patch" data-rise="num" style="top:${(100 - y).toFixed(1)}%">${levelHtml(st.win)}</span></div>`;
+  return `<div class="dock" aria-hidden="true"><div class="grid">${yardLines([20, ...TENS.slice(2)].map(yp), yp(50))}</div>${up ? `<i class="gz" style="bottom:${y.toFixed(1)}%;height:${(z - y).toFixed(1)}%"></i><i class="ln top" style="bottom:${z.toFixed(1)}%"></i>${st.gain ? `<b class="topn" style="bottom:${z.toFixed(1)}%">${plus(st.gain)}</b>` : ''}` : ''}<i class="ln now" data-rise="line" style="bottom:${y.toFixed(1)}%"></i><span class="under patch" data-rise="num" style="top:${(100 - y).toFixed(1)}%">${levelHtml(st.win)}</span></div>`;
 }
 /** Reasons stay behind "Tell me more" when the picture already says it, unless a tall phone would be left half empty. */
 const later = (s) => ['scratch', 'check'].includes(s.kind) || (s.kind === 'lineup' && (s.minutes > 1 || vh() <= 780)) || (s.kind === 'trade' && vh() <= 780);
@@ -28,7 +28,7 @@ function nextStrap(s) {
 }
 function viewNext(strapOnly) {
   const s = story(), q = stories(S.moment); if (strapOnly) return { l3: nextStrap(s) };
-  const lane = s.kind === 'lineup' && vw() > 279, done = isDone(s), W = stageW() - (lane ? (wide() ? 150 : 96) : 0), all = [s.league, ...(s.also || [])], time = s.due === 600 ? `${span(minsToLock())} left` : s.dueText || '';
+  const lane = s.kind === 'lineup' && vw() > 279, done = isDone(s), W = stageW() - (lane ? (wide() ? 150 : 96) : 0), all = [s.league, ...(s.also || [])], time = s.due === 600 ? `${span(minsToLock())} left` : s.kind === 'check' ? '' : s.dueText || '';
   const sub = done && ['lineup', 'scratch'].includes(s.kind) ? 'You ticked it off. Sleeper has it.' : s.left ? 'Make each move in Sleeper, then tick it.' : lane ? `${span(minsToLock())} left. This takes ${plural(s.minutes, 'move')}.` : h(s.sit);
   const stage = `<section class="stage story ${lane ? 'has-dock' : ''}" data-l="${col(s.league)}"><div class="turf"></div>
     <ol class="segs" aria-label="Job ${q.indexOf(s) + 1} of ${q.length}">${q.map((x) => `<li data-l="${col(x.league)}" class="${x.id === s.id ? 'cur' : ''} ${isDone(x) ? 'done' : ''}" style="flex-grow:${x.minutes + 1.5}"></li>`).join('')}</ol>

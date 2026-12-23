@@ -11,7 +11,7 @@
   .split:has(.setv), .split:has(.set-d) { background: var(--desk-bg); }
   .dock { bottom: 8px; }
   .lu-side { background: var(--l); color: #fff; padding: 12px 14px; }
-  .wall { --pt: 34px; --pb: 104px; height: calc(100dvh - var(--desk-h)); min-height: 300px; background: var(--ink); }
+  .wall, .wall.low, .wall.high { --pt: 34px; --pb: 104px; height: calc(100dvh - var(--desk-h)); min-height: 300px; background: var(--ink); }
   .wall.off { --pt: 48px; --pb: 62px; }
   .lanes, .wall > .grid { left: calc(var(--in-l) + var(--room) * .4); right: var(--in-r); }
   .util { left: var(--in-l); right: auto; width: calc(var(--room) * .4); }
@@ -22,7 +22,6 @@
   [data-view=home] .l3-text span { display: none; }
   .watch-head, .w-name, .close { padding-left: calc(var(--in-l) + 14px); padding-right: calc(var(--in-r) + 14px); }
   .drive { --row: 30px; --big: 100px; }
-  .r-name span { white-space: normal; }
 }
 
 /* ---------- Large letters: a phone set to bigger text is 320 points wide, one zoomed to 200% only 195 ---------- */
@@ -38,7 +37,12 @@
   .cell.on .cell-name, .cell.on .cell-sub, .cell small, .desk.home .cell .cell-name { display: none; }
   .cell.on { flex-grow: 1.6; padding: 0 4px; column-gap: 4px; }
   .cell.on .mk { width: 15px; height: 15px; }
-  .cell.on b { font-size: 20px; }
+  .cell b { font-size: 13px; }
+  .cell.on b { font-size: 16px; font-stretch: 78%; }
+  .swap { grid-template-columns: 50px minmax(0, 1fr) 40px; }
+  .swaps.flat .swap { grid-template-columns: 50px minmax(0, 1fr); }
+  .sw-who { padding: 4px 6px; }
+  .sw-who .in { font-size: 16px; font-stretch: 78%; }
   .l3 { flex-wrap: wrap; left: 0; right: 0; }
   .l3-text { flex: 1 0 100%; padding: 5px 8px 6px; }
   .l3-text b { font-size: 15px; }
@@ -46,7 +50,7 @@
   .l3 .cap, .l3 .quiet { flex: 1; min-height: 44px; font-size: 15px; padding: 0 6px; }
   .util button { font-size: 13px; padding: 0 6px 0 10px; white-space: nowrap; }
   .util button svg, .util [data-k=theme] { display: none; } /* the same two switches are at the end of the page */
-  .wall, .wall.low { --pt: 300px; --pb: 170px; min-height: 680px; }
+  .wall, .wall.low, .wall.high { --pt: 300px; --pb: 170px; min-height: 680px; }
   .wall.off { --pt: 320px; }
   .wall .under span, .wall .over span, .wall .reach { display: none; }
   .wall .under b { font-size: 22px; }

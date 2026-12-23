@@ -100,7 +100,7 @@
       if (s.num !== undefined) { const r = box(e); out += figures(s.num, r.x + r.w / 2, r.y + r.h, r.h, { seed, delay: at + 120, draw }); }
       if (s.to !== undefined) {
         const t = $(s.to, stage); if (t) {
-          const a = box(e), b = box(t), flat = Math.abs(b.x + b.w / 2 - a.x - a.w / 2) > Math.abs(b.y + b.h / 2 - a.y - a.h / 2) || s.flat !== undefined, up = b.y < a.y, west = b.x < a.x;
+          const a = box(e), b = box(t), flat = Math.abs(b.x + b.w / 2 - a.x - a.w / 2) > Math.abs(b.y + b.h / 2 - a.y - a.h / 2) || (s.flat !== undefined && Math.abs(b.y - a.y) < b.h), up = b.y < a.y, west = b.x < a.x;
           const from = flat ? { x: west ? a.x - 2 : a.x + a.w + 2, y: a.y + a.h / 2 } : { x: a.x + a.w / 2, y: up ? a.y - 2 : a.y + a.h + 2 }, to = flat ? { x: west ? b.x + b.w + 4 : b.x - 4, y: b.y + b.h / 2 } : { x: b.x + b.w / 2, y: up ? b.y + b.h + 4 : b.y - 4 };
           const len = Math.hypot(to.x - from.x, to.y - from.y); if (len < 5) { n++; continue; }
           const pts = curve(from, to, Math.min(+s.bow || 5, len / 5)), tip = pts[pts.length - 1], back = pts[Math.max(0, pts.length - 4)], an = Math.atan2(tip.y - back.y, tip.x - back.x), wing = Math.min(11, len * 0.6);

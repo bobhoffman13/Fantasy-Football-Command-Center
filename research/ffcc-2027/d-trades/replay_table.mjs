@@ -1,5 +1,6 @@
 // Adds up the replays of arrived.mjs: REAL players, points and prices, SYNTHETIC rosters. The season is the unit, so the interval is a t interval over the season means.
-// node review/2/arrived.mjs august 2021,2022 1,2,3,4,5,6 /tmp/a.json ... then: node review/2/replay_table.mjs <results file> august=/tmp/a.json,/tmp/b.json week9=/tmp/c.json
+// First (two runs per date, a few minutes): node review/2/arrived.mjs august 2021,2022 1,2,3,4,5,6 /tmp/a1.json, the same with 2023,2024,2025,2026 and seeds 4 to 9, and both again with week9.
+// Then: node d-trades/replay_table.mjs d-trades/results/replay.json august=/tmp/a1.json,/tmp/a2.json week9=/tmp/w1.json,/tmp/w2.json
 import { readFileSync, writeFileSync } from 'node:fs';
 const [target, ...stages] = process.argv.slice(2), mean = (l) => l.reduce((a, b) => a + b, 0) / l.length, T = { 1: 12.7, 2: 4.3, 3: 3.18, 4: 2.78, 5: 2.57 };
 const overSeasons = (rows, f, digits) => { const ys = [...new Set(rows.map((r) => r.y))].sort(), m = ys.map((y) => mean(rows.filter((r) => r.y === y).map(f))), a = mean(m), half = m.length > 1 ? T[m.length - 1] * Math.sqrt(m.reduce((s, x) => s + (x - a) ** 2, 0) / (m.length - 1) / m.length) : NaN, q = (x) => +x.toFixed(digits); return { mean: q(a), interval: [q(a - half), q(a + half)], bySeason: Object.fromEntries(ys.map((y, i) => [y, q(m[i])])) }; };

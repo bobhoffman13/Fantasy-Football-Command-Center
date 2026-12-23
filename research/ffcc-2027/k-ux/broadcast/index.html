@@ -104,7 +104,7 @@ b, strong { font-weight: 750; }
 .mk-l { width: 26px; height: 26px; }
 .r-name { display: grid; min-width: 0; line-height: 1.2; }
 .r-name b { font-size: 17px; font-weight: 750; font-stretch: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.r-name span { font-size: 14px; color: var(--soft); font-stretch: 88%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-name span { font-size: 14px; color: var(--soft); font-stretch: 88%; }
 .r-name em { font-style: normal; font-weight: 750; color: var(--text); }
 
 /* ---------- The lower third: every screen's decision sits here, right above the thumb ---------- */
@@ -167,7 +167,7 @@ b, strong { font-weight: 750; }
   .split { display: grid; grid-template-columns: var(--split) minmax(0, 1fr); align-items: start; }
   .split > .stage { position: sticky; top: 0; height: calc(100dvh - var(--desk-h)); min-height: 0; overflow: hidden auto; scrollbar-width: none; }
   .split > .detail { min-height: calc(100dvh - var(--desk-h)); background: var(--deep); }
-  .l3 { left: var(--pad); right: auto; width: calc(var(--split) - 2 * var(--pad)); bottom: calc(var(--desk-h) + 20px); min-height: 68px; }
+  .l3 { left: var(--pad); right: auto; width: calc(var(--split) - 2 * var(--pad)); min-height: 68px; }
   .band { padding-block: 28px 30px; }
 }
 
@@ -215,6 +215,7 @@ b, strong { font-weight: 750; }
 .even { position: absolute; z-index: 4; left: 6px; bottom: calc(46.67% + 3px); font-size: 13px; font-weight: 650; font-stretch: 86%; line-height: 1.1; }
 /* A line far down needs room for its number above the lower third. */
 .wall.low { --pb: 152px; }
+.wall.high { --pt: calc(264px + var(--safe-t)); }
 .wall.off { --pt: calc(292px + var(--safe-t)); --pb: 130px; }
 .grid.ranks i { background: rgb(255 255 255 / .28); }
 .ln.val { height: 0; border-top: 4px dashed #fff; margin-bottom: -2px; }
@@ -252,12 +253,13 @@ b, strong { font-weight: 750; }
 @media (max-width: 380px), (max-height: 720px) {
   .wall { --pt: calc(196px + var(--safe-t)); --pb: 112px; }
   .wall.low { --pb: 142px; }
+  .wall.high { --pt: calc(222px + var(--safe-t)); }
   .wall.off { --pt: calc(230px + var(--safe-t)); --pb: 116px; }
   .cold h1 { margin-bottom: 9px; }
   .cold p { font-size: 15px; }
 }
 @media (min-width: 1000px) {
-  .wall { --pt: 215px; --pb: 170px; }
+  .wall, .wall.low, .wall.high { --pt: 215px; --pb: 170px; }
   .wall.off { --pt: 225px; --pb: 170px; }
   .cold { top: 26px; right: auto; }
   .cold p { font-size: 20px; max-width: 80ch; }
@@ -274,6 +276,7 @@ b, strong { font-weight: 750; }
 </style>
 <style>
 /* ---------- The Sleeper list: yellow is what to do, white is what Sleeper has ---------- */
+[data-view=set] { background: var(--desk-bg); }
 .stage.setv { background: var(--desk-bg); color: var(--desk-text); padding: calc(14px + var(--safe-t)) var(--pad) 18px; }
 .setv h1 { margin-top: 12px; }
 .set-say { font-size: 16px; font-weight: 550; line-height: 1.34; margin-top: 10px; max-width: 46ch; }
@@ -368,7 +371,6 @@ button.sw-tog:empty::before { content: ''; width: 26px; height: 26px; box-shadow
 .steps li { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 7px 0 7px 12px; font-size: 15px; line-height: 1.3; }
 .steps b { font-stretch: 88%; font-weight: 800; }
 .steps .key { background: var(--track); }
-.doubt-v { margin-top: 11px; font-weight: 700; font-size: 16px; }
 
 
 .steps .key { font-weight: 700; }
@@ -790,7 +792,7 @@ summary { min-height: 44px; display: flex; align-items: center; font-size: 15px;
   .split:has(.setv), .split:has(.set-d) { background: var(--desk-bg); }
   .dock { bottom: 8px; }
   .lu-side { background: var(--l); color: #fff; padding: 12px 14px; }
-  .wall { --pt: 34px; --pb: 104px; height: calc(100dvh - var(--desk-h)); min-height: 300px; background: var(--ink); }
+  .wall, .wall.low, .wall.high { --pt: 34px; --pb: 104px; height: calc(100dvh - var(--desk-h)); min-height: 300px; background: var(--ink); }
   .wall.off { --pt: 48px; --pb: 62px; }
   .lanes, .wall > .grid { left: calc(var(--in-l) + var(--room) * .4); right: var(--in-r); }
   .util { left: var(--in-l); right: auto; width: calc(var(--room) * .4); }
@@ -801,7 +803,6 @@ summary { min-height: 44px; display: flex; align-items: center; font-size: 15px;
   [data-view=home] .l3-text span { display: none; }
   .watch-head, .w-name, .close { padding-left: calc(var(--in-l) + 14px); padding-right: calc(var(--in-r) + 14px); }
   .drive { --row: 30px; --big: 100px; }
-  .r-name span { white-space: normal; }
 }
 
 /* ---------- Large letters: a phone set to bigger text is 320 points wide, one zoomed to 200% only 195 ---------- */
@@ -817,7 +818,12 @@ summary { min-height: 44px; display: flex; align-items: center; font-size: 15px;
   .cell.on .cell-name, .cell.on .cell-sub, .cell small, .desk.home .cell .cell-name { display: none; }
   .cell.on { flex-grow: 1.6; padding: 0 4px; column-gap: 4px; }
   .cell.on .mk { width: 15px; height: 15px; }
-  .cell.on b { font-size: 20px; }
+  .cell b { font-size: 13px; }
+  .cell.on b { font-size: 16px; font-stretch: 78%; }
+  .swap { grid-template-columns: 50px minmax(0, 1fr) 40px; }
+  .swaps.flat .swap { grid-template-columns: 50px minmax(0, 1fr); }
+  .sw-who { padding: 4px 6px; }
+  .sw-who .in { font-size: 16px; font-stretch: 78%; }
   .l3 { flex-wrap: wrap; left: 0; right: 0; }
   .l3-text { flex: 1 0 100%; padding: 5px 8px 6px; }
   .l3-text b { font-size: 15px; }
@@ -825,7 +831,7 @@ summary { min-height: 44px; display: flex; align-items: center; font-size: 15px;
   .l3 .cap, .l3 .quiet { flex: 1; min-height: 44px; font-size: 15px; padding: 0 6px; }
   .util button { font-size: 13px; padding: 0 6px 0 10px; white-space: nowrap; }
   .util button svg, .util [data-k=theme] { display: none; } /* the same two switches are at the end of the page */
-  .wall, .wall.low { --pt: 300px; --pb: 170px; min-height: 680px; }
+  .wall, .wall.low, .wall.high { --pt: 300px; --pb: 170px; min-height: 680px; }
   .wall.off { --pt: 320px; }
   .wall .under span, .wall .over span, .wall .reach { display: none; }
   .wall .under b { font-size: 22px; }
@@ -989,7 +995,6 @@ const POS_PLURAL = { QB: 'Quarterbacks', RB: 'Running backs', WR: 'Receivers', T
 const SLOT = { QB: 'QB', RB: 'RB', WR: 'WR', TE: 'TE', FLEX: 'Flex', SUPER_FLEX: 'Superflex', K: 'K', DEF: 'DEF' };
 const num = (v) => typeof v === 'number' && Number.isFinite(v);
 const sum = (a, f = (x) => x) => a.reduce((s, x) => s + f(x), 0);
-const pct = (x) => (x < 1 ? 'under 1%' : x > 99 ? 'over 99%' : `about ${Math.round(x)}%`);
 const signed = (x, d = 1) => (x > 0 ? '+' : x < 0 ? '\u2212' : '') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const plus = (x) => signed(Math.round(x), 0);
 const nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
@@ -1305,15 +1310,16 @@ function homeGameday() {
   const ids = RUN.gameday, st = ids.map((id) => lineupState(LG[id])), up = st.filter((w) => win5(w.win) >= 60).length, down = st.filter((w) => win5(w.win) <= 40).length, even = ids.filter((id, i) => win5(st[i].win) > 40 && win5(st[i].win) < 60).map((id) => shortName(LG[id])), open = st.filter((w) => w.open).length;
   const hole = holes(), hurt = ids.filter((id, i) => st[i].hole), left = toSet(), n = ids.length, who = hurt.length && st[ids.indexOf(hurt[0])].w.hole[0];
   const title = who ? `${said(who)} is out` : up === n ? `Ahead in all ${words[n]}` : down === n ? `Behind in all ${words[n]}` : even.length === n ? `All ${words[n]} are close` : Cap([up && `ahead in ${words[up]}`, down && `chasing ${words[down]}`, even.length && `${words[even.length]} even`].filter(Boolean).slice(0, 2).join(', '));
-  const target = (id, i) => (hole.includes(id) ? st[i].w.only.win : st[i].to), evenAt = ids.map((id, i) => [Math.min(...[st[i].win, target(id, i)].map((v) => Math.abs(v - 58))), i]).sort((a, b) => b[0] - a[0])[0][1];
-  const lanes = ids.map((id, i) => {
+  const target = (id, i) => (hole.includes(id) ? st[i].w.only.win : st[i].to);
+  // The 50-yard mark stands in the lane where it touches no words; if there is none, the bright line has to do.
+  const ppp = (vh() - DESK - (short() ? 300 : 370)) / 75, crowd = ids.map((id, i) => [st[i].win > 49 && st[i].win - 104 / ppp < 53 ? 3 : st[i].win <= 53 && target(id, i) >= 50 ? 1 : 0, i]).sort((a, b) => a[0] - b[0])[0], evenAt = crowd[0] < 3 ? crowd[1] : -1;  const lanes = ids.map((id, i) => {
     const l = LG[id], w = st[i], m = l.matchup, y = w.win, z = target(id, i), more = w.open || w.left > 0, was = w.hole ? chanceOf(l, w.w.base, { out: outOf(l).filter((x) => !OUT.has(x)) }).win : 0, k = w.w.legal.length, r = near(y) ? [y - GIVE, y + GIVE] : y > 90 ? [90, 100] : [0, 10];
     const job = w.left ? `${w.left} to set` : hole.includes(id) ? 'Replace him' : w.open ? plural(k, 'swap') : S.did[id] || S.set[id] ? 'Set' : 'No change';
     return `<li data-l="${col(id)}"><button class="lane ${hurt.length && !w.hole ? 'calm' : ''}" data-act="open" data-id="${id}" aria-label="${h(l.name)} against ${h(m.opponent)}. ${w.hole ? `${h(full(w.w.hole[0]))} is out. ` : ''}${Cap(odds(y))} to win${roughly(y)}. ${w.left ? `${w.left} to set in Sleeper.` : w.open ? `${Math.round(z - y)} more with ${hole.includes(id) ? 'a replacement' : plural(k, 'swap')}.` : 'Nothing to change.'} Open lineup.">
       <span class="plot">
         ${i === evenAt ? '<span class="even">50</span>' : ''}
         ${w.hole ? `<i class="ln was" style="bottom:${yp(was).toFixed(1)}%"></i>` : ''}
-        ${more ? `<i class="gz" style="bottom:${yp(y).toFixed(1)}%;height:${Math.max(0, yp(z) - yp(y)).toFixed(1)}%"></i><i class="ln top" style="bottom:${yp(z).toFixed(1)}%"></i><b class="topn" style="bottom:${yp(z).toFixed(1)}%">${plus(z - y)}</b>` : ''}
+        ${more ? `<i class="gz" style="bottom:${yp(y).toFixed(1)}%;height:${Math.max(0, yp(z) - yp(y)).toFixed(1)}%"></i><i class="ln top" style="bottom:${yp(z).toFixed(1)}%"></i>${Math.round(z - y) ? `<b class="topn" style="bottom:${yp(z).toFixed(1)}%">${plus(z - y)}</b>` : ''}` : ''}
         <i class="reach" style="bottom:${yp(r[0]).toFixed(1)}%;height:${(yp(r[1]) - yp(r[0])).toFixed(1)}%"></i><i class="ln now" style="bottom:${yp(y).toFixed(1)}%"></i>
         <span class="under patch" style="top:${(100 - yp(y)).toFixed(1)}%">${levelHtml(y)}<span>v ${h(m.manager)}</span>${wide() ? `<span class="more">${h(m.opponent)}, ${m.record}</span>` : ''}<span class="todo">${job}</span></span>
       </span></button></li>`;
@@ -1326,7 +1332,7 @@ function homeGameday() {
   const time = `<b>${span(minsToLock())}</b>`, lead = hole.length ? `He starts for you in ${listOf(hole.map((id) => shortName(LG[id])))} and will score zero. ${time} to replace him.`
     : hurt.length ? `He still starts in ${listOf(hurt.map((id) => shortName(LG[id])))} until Sleeper has your moves. ${time} left.`
     : `${time} until the first lineups lock. ${left ? `${Cap(plural(left, 'move'))} still to make in Sleeper.` : `${up && down && even.length ? `${listOf(even)} ${even.length > 1 ? 'are' : 'is'} even. ` : ''}${open === 0 ? 'Nothing left to change.' : open === n ? `All ${words[n]} can be better.` : `${Cap(words[open])} can still be better.`}`}`;
-  return { l3: strap, html: `<section class="wall ${st.some((w) => win5(w.win) < 35) ? 'low' : ''}" style="--n:${n}"><header class="cold"><h1 aria-label="${title}">${fitBlock(title, homeW(), { sizes: wide() ? [112, 104, 96, 88, 80, 72] : land() ? [42, 38, 34] : short() ? [52, 48, 44] : [66, 62, 58, 54, 50, 46], lines: wide() ? 1 : land() ? 3 : 2, min: 66 })}</h1><p>${lead}</p></header>${util()}
+  return { l3: strap, html: `<section class="wall ${st.some((w) => win5(w.win) < 35) ? 'low' : ''} ${ids.some((id, i) => target(id, i) > 82) ? 'high' : ''}" style="--n:${n}"><header class="cold"><h1 aria-label="${title}">${fitBlock(title, homeW(), { sizes: wide() ? [112, 104, 96, 88, 80, 72] : land() ? [42, 38, 34] : short() ? [52, 48, 44] : [66, 62, 58, 54, 50, 46], lines: wide() ? 1 : land() ? 3 : 2, min: 66 })}</h1><p>${lead}</p></header>${util()}
     <ol class="lanes">${lanes}</ol><div class="grid" aria-hidden="true">${yardLines([20, ...TENS.slice(2)].map(yp), yp(50))}</div><div class="turf"></div></section>${watchHtml('gameday')}${closing()}` };
 }
 const rankY = (r, n) => 100 * (n - r) / (n - 1);
@@ -1791,7 +1797,7 @@ const openStories = () => stories(S.moment).filter((s) => !isDone(s));
 function story() { const q = stories(S.moment); return q.find((s) => s.id === S.story) || openStories()[0] || q[q.length - 1]; }
 function dock(s) {
   const st = lineupState(LG[s.league]), y = yp(st.win), z = yp(st.to), up = st.open || st.left > 0;
-  return `<div class="dock" aria-hidden="true"><div class="grid">${yardLines([20, ...TENS.slice(2)].map(yp), yp(50))}</div>${up ? `<i class="gz" style="bottom:${y.toFixed(1)}%;height:${(z - y).toFixed(1)}%"></i><i class="ln top" style="bottom:${z.toFixed(1)}%"></i><b class="topn" style="bottom:${z.toFixed(1)}%">${plus(st.gain)}</b>` : ''}<i class="ln now" data-rise="line" style="bottom:${y.toFixed(1)}%"></i><span class="under patch" data-rise="num" style="top:${(100 - y).toFixed(1)}%">${levelHtml(st.win)}</span></div>`;
+  return `<div class="dock" aria-hidden="true"><div class="grid">${yardLines([20, ...TENS.slice(2)].map(yp), yp(50))}</div>${up ? `<i class="gz" style="bottom:${y.toFixed(1)}%;height:${(z - y).toFixed(1)}%"></i><i class="ln top" style="bottom:${z.toFixed(1)}%"></i>${st.gain ? `<b class="topn" style="bottom:${z.toFixed(1)}%">${plus(st.gain)}</b>` : ''}` : ''}<i class="ln now" data-rise="line" style="bottom:${y.toFixed(1)}%"></i><span class="under patch" data-rise="num" style="top:${(100 - y).toFixed(1)}%">${levelHtml(st.win)}</span></div>`;
 }
 /** Reasons stay behind "Tell me more" when the picture already says it, unless a tall phone would be left half empty. */
 const later = (s) => ['scratch', 'check'].includes(s.kind) || (s.kind === 'lineup' && (s.minutes > 1 || vh() <= 780)) || (s.kind === 'trade' && vh() <= 780);
@@ -1814,7 +1820,7 @@ function nextStrap(s) {
 }
 function viewNext(strapOnly) {
   const s = story(), q = stories(S.moment); if (strapOnly) return { l3: nextStrap(s) };
-  const lane = s.kind === 'lineup' && vw() > 279, done = isDone(s), W = stageW() - (lane ? (wide() ? 150 : 96) : 0), all = [s.league, ...(s.also || [])], time = s.due === 600 ? `${span(minsToLock())} left` : s.dueText || '';
+  const lane = s.kind === 'lineup' && vw() > 279, done = isDone(s), W = stageW() - (lane ? (wide() ? 150 : 96) : 0), all = [s.league, ...(s.also || [])], time = s.due === 600 ? `${span(minsToLock())} left` : s.kind === 'check' ? '' : s.dueText || '';
   const sub = done && ['lineup', 'scratch'].includes(s.kind) ? 'You ticked it off. Sleeper has it.' : s.left ? 'Make each move in Sleeper, then tick it.' : lane ? `${span(minsToLock())} left. This takes ${plural(s.minutes, 'move')}.` : h(s.sit);
   const stage = `<section class="stage story ${lane ? 'has-dock' : ''}" data-l="${col(s.league)}"><div class="turf"></div>
     <ol class="segs" aria-label="Job ${q.indexOf(s) + 1} of ${q.length}">${q.map((x) => `<li data-l="${col(x.league)}" class="${x.id === s.id ? 'cur' : ''} ${isDone(x) ? 'done' : ''}" style="flex-grow:${x.minutes + 1.5}"></li>`).join('')}</ol>

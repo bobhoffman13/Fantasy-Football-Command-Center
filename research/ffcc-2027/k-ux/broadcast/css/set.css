@@ -1,4 +1,5 @@
 /* ---------- The Sleeper list: yellow is what to do, white is what Sleeper has ---------- */
+[data-view=set] { background: var(--desk-bg); }
 .stage.setv { background: var(--desk-bg); color: var(--desk-text); padding: calc(14px + var(--safe-t)) var(--pad) 18px; }
 .setv h1 { margin-top: 12px; }
 .set-say { font-size: 16px; font-weight: 550; line-height: 1.34; margin-top: 10px; max-width: 46ch; }

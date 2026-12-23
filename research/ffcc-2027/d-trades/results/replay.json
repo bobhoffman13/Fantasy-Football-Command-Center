@@ -1,0 +1,359 @@
+{
+ "_meta": {"label":"REAL players, points and prices; SYNTHETIC rosters","script":"review/2/arrived.mjs, review/2/replay_table.mjs","what":"best three proposals per team and goal, every team of every league once the owner, everybody accepts","points":"a week to week 15","nextYear":"price scale of the desk, a year later; not known yet for 2026","interval":"95%, t interval over seasons"},
+ "august": {
+  "leagues": 36,
+  "seasons": [2021,2022,2023,2024,2025,2026],
+  "now": {
+   "all": {
+    "proposals": 1140,
+    "points": {
+     "promised": 4.9,
+     "arrived": {"mean":4.9,"interval":[4.4,5.4],"bySeason":{"2021":4.9,"2022":5.3,"2023":4.5,"2024":4.2,"2025":5.2,"2026":5.4}},
+     "worseOff": 0.19
+    },
+    "nextYear": {
+     "promised": -463,
+     "arrived": {"mean":-488,"interval":[-706,-269],"bySeason":{"2021":-632,"2022":-293,"2023":-700,"2024":-463,"2025":-350}},
+     "belowZero": 0.67
+    }
+   },
+   "contender": {
+    "proposals": 300,
+    "points": {
+     "promised": 6.4,
+     "arrived": {"mean":7.1,"interval":[4.8,9.3],"bySeason":{"2021":5.3,"2022":8.9,"2023":6.9,"2024":5.5,"2025":5.4,"2026":10.4}},
+     "worseOff": 0.11
+    },
+    "nextYear": {
+     "promised": -943,
+     "arrived": {"mean":-765,"interval":[-1267,-264],"bySeason":{"2021":-1008,"2022":-725,"2023":-1269,"2024":-204,"2025":-621}},
+     "belowZero": 0.73
+    }
+   },
+   "middle": {
+    "proposals": 639,
+    "points": {
+     "promised": 4.5,
+     "arrived": {"mean":4.2,"interval":[3.5,4.9],"bySeason":{"2021":5.1,"2022":4.1,"2023":4.1,"2024":3.6,"2025":5,"2026":3.4}},
+     "worseOff": 0.21
+    },
+    "nextYear": {
+     "promised": -411,
+     "arrived": {"mean":-488,"interval":[-780,-196],"bySeason":{"2021":-689,"2022":-98,"2023":-614,"2024":-590,"2025":-447}},
+     "belowZero": 0.7
+    }
+   },
+   "rebuilder": {
+    "proposals": 201,
+    "points": {
+     "promised": 3.8,
+     "arrived": {"mean":4,"interval":[2.8,5.2],"bySeason":{"2021":3.5,"2022":3.3,"2023":2.4,"2024":4.4,"2025":5.7,"2026":4.8}},
+     "worseOff": 0.27
+    },
+    "nextYear": {
+     "promised": 108,
+     "arrived": {"mean":43,"interval":[-560,646],"bySeason":{"2021":105,"2022":-243,"2023":-67,"2024":-417,"2025":838}},
+     "belowZero": 0.47
+    }
+   },
+   "seasons 2021 and 2022 only": {
+    "proposals": 369,
+    "points": {
+     "promised": 4.8,
+     "arrived": {"mean":5.1,"interval":[2.4,7.7],"bySeason":{"2021":4.9,"2022":5.3}},
+     "worseOff": 0.15
+    },
+    "nextYear": {
+     "promised": -460,
+     "arrived": {"mean":-463,"interval":[-2617,1691],"bySeason":{"2021":-632,"2022":-293}},
+     "belowZero": 0.67
+    }
+   },
+   "promised 2 to 4": {
+    "proposals": 389,
+    "points": {
+     "promised": 3.2,
+     "arrived": {"mean":3.2,"interval":[2.5,3.8],"bySeason":{"2021":2.9,"2022":3.8,"2023":3.2,"2024":3,"2025":4,"2026":2.2}},
+     "worseOff": 0.26
+    },
+    "nextYear": {
+     "promised": -245,
+     "arrived": {"mean":-456,"interval":[-773,-139],"bySeason":{"2021":-418,"2022":-127,"2023":-824,"2024":-544,"2025":-369}},
+     "belowZero": 0.66
+    }
+   },
+   "promised 4 or more": {
+    "proposals": 751,
+    "points": {
+     "promised": 5.8,
+     "arrived": {"mean":5.8,"interval":[5.1,6.5],"bySeason":{"2021":5.6,"2022":6.2,"2023":5.1,"2024":5.1,"2025":5.9,"2026":6.8}},
+     "worseOff": 0.16
+    },
+    "nextYear": {
+     "promised": -580,
+     "arrived": {"mean":-499,"interval":[-710,-288],"bySeason":{"2021":-715,"2022":-389,"2023":-646,"2024":-405,"2025":-338}},
+     "belowZero": 0.67
+    }
+   }
+  },
+  "later": {
+   "all": {
+    "proposals": 1203,
+    "points": {
+     "promised": -1.5,
+     "arrived": {"mean":-1,"interval":[-2.1,0.1],"bySeason":{"2021":-1.2,"2022":-1.6,"2023":0.1,"2024":0.3,"2025":-1.4,"2026":-2.3}},
+     "worseOff": 0.54
+    },
+    "nextYear": {
+     "promised": 732,
+     "arrived": {"mean":663,"interval":[332,995],"bySeason":{"2021":597,"2022":677,"2023":608,"2024":1086,"2025":349}},
+     "belowZero": 0.27
+    }
+   },
+   "contender": {
+    "proposals": 241,
+    "points": {
+     "promised": 0.5,
+     "arrived": {"mean":0.6,"interval":[-1.1,2.2],"bySeason":{"2021":1.2,"2022":0.4,"2023":-0.2,"2024":3.4,"2025":-1,"2026":-0.4}},
+     "worseOff": 0.41
+    },
+    "nextYear": {
+     "promised": 489,
+     "arrived": {"mean":548,"interval":[249,846],"bySeason":{"2021":533,"2022":707,"2023":402,"2024":851,"2025":245}},
+     "belowZero": 0.32
+    }
+   },
+   "middle": {
+    "proposals": 605,
+    "points": {
+     "promised": 0,
+     "arrived": {"mean":0.2,"interval":[-0.2,0.7],"bySeason":{"2021":0,"2022":-0.2,"2023":0.9,"2024":0.1,"2025":0.7,"2026":-0.1}},
+     "worseOff": 0.48
+    },
+    "nextYear": {
+     "promised": 546,
+     "arrived": {"mean":480,"interval":[152,807],"bySeason":{"2021":227,"2022":603,"2023":370,"2024":880,"2025":319}},
+     "belowZero": 0.28
+    }
+   },
+   "rebuilder": {
+    "proposals": 357,
+    "points": {
+     "promised": -5.3,
+     "arrived": {"mean":-4.2,"interval":[-6.8,-1.7],"bySeason":{"2021":-4.1,"2022":-5.4,"2023":-0.9,"2024":-1.8,"2025":-6.4,"2026":-6.8}},
+     "worseOff": 0.74
+    },
+    "nextYear": {
+     "promised": 1229,
+     "arrived": {"mean":1048,"interval":[487,1609],"bySeason":{"2021":1083,"2022":779,"2023":1216,"2024":1677,"2025":486}},
+     "belowZero": 0.2
+    }
+   },
+   "seasons 2021 and 2022 only": {
+    "proposals": 393,
+    "points": {
+     "promised": -1.4,
+     "arrived": {"mean":-1.4,"interval":[-4.5,1.7],"bySeason":{"2021":-1.2,"2022":-1.6}},
+     "worseOff": 0.56
+    },
+    "nextYear": {
+     "promised": 746,
+     "arrived": {"mean":637,"interval":[126,1148],"bySeason":{"2021":597,"2022":677}},
+     "belowZero": 0.26
+    }
+   },
+   "brings a third or fourth": {
+    "proposals": 42,
+    "points": {
+     "promised": -1.5,
+     "arrived": {"mean":-1.5,"interval":[-4.8,1.8],"bySeason":{"2021":1.3,"2022":-6.1,"2023":-0.5,"2024":-4.4,"2025":-0.8,"2026":1.6}},
+     "worseOff": 0.45
+    },
+    "nextYear": {
+     "promised": 670,
+     "arrived": {"mean":74,"interval":[-452,599],"bySeason":{"2021":307,"2022":210,"2023":-102,"2024":520,"2025":-568}},
+     "belowZero": 0.36
+    }
+   }
+  },
+  "fewerThanTwoQuarterbacks": "0 of 1822"
+ },
+ "week9": {
+  "leagues": 36,
+  "seasons": [2021,2022,2023,2024,2025,2026],
+  "now": {
+   "all": {
+    "proposals": 1077,
+    "points": {
+     "promised": 6,
+     "arrived": {"mean":5.9,"interval":[5.2,6.7],"bySeason":{"2021":4.7,"2022":5.9,"2023":6.6,"2024":6.4,"2025":5.7,"2026":6.3}},
+     "worseOff": 0.19
+    },
+    "nextYear": {
+     "promised": -355,
+     "arrived": {"mean":-226,"interval":[-515,62],"bySeason":{"2021":-53,"2022":-336,"2023":-506,"2024":72,"2025":-308}},
+     "belowZero": 0.55
+    }
+   },
+   "contender": {
+    "proposals": 354,
+    "points": {
+     "promised": 8.7,
+     "arrived": {"mean":8.4,"interval":[6.4,10.3],"bySeason":{"2021":6.3,"2022":7.7,"2023":7.8,"2024":8.4,"2025":8.1,"2026":11.9}},
+     "worseOff": 0.13
+    },
+    "nextYear": {
+     "promised": -1042,
+     "arrived": {"mean":-959,"interval":[-1475,-443],"bySeason":{"2021":-1067,"2022":-998,"2023":-1437,"2024":-291,"2025":-1000}},
+     "belowZero": 0.75
+    }
+   },
+   "middle": {
+    "proposals": 355,
+    "points": {
+     "promised": 4.9,
+     "arrived": {"mean":4.8,"interval":[3.4,6.3],"bySeason":{"2021":4.9,"2022":4.7,"2023":5.6,"2024":7,"2025":3.2,"2026":3.7}},
+     "worseOff": 0.19
+    },
+    "nextYear": {
+     "promised": -147,
+     "arrived": {"mean":-97,"interval":[-460,266],"bySeason":{"2021":161,"2022":-179,"2023":-547,"2024":158,"2025":-78}},
+     "belowZero": 0.56
+    }
+   },
+   "rebuilder": {
+    "proposals": 368,
+    "points": {
+     "promised": 4.4,
+     "arrived": {"mean":4.7,"interval":[3.5,5.9],"bySeason":{"2021":3.7,"2022":5.2,"2023":6.4,"2024":3.7,"2025":5.5,"2026":3.7}},
+     "worseOff": 0.25
+    },
+    "nextYear": {
+     "promised": 109,
+     "arrived": {"mean":385,"interval":[138,632],"bySeason":{"2021":451,"2022":290,"2023":680,"2024":355,"2025":148}},
+     "belowZero": 0.35
+    }
+   },
+   "seasons 2021 and 2022 only": {
+    "proposals": 380,
+    "points": {
+     "promised": 6.2,
+     "arrived": {"mean":5.3,"interval":[-2,12.6],"bySeason":{"2021":4.7,"2022":5.9}},
+     "worseOff": 0.23
+    },
+    "nextYear": {
+     "promised": -283,
+     "arrived": {"mean":-195,"interval":[-1990,1600],"bySeason":{"2021":-53,"2022":-336}},
+     "belowZero": 0.53
+    }
+   },
+   "promised 2 to 4": {
+    "proposals": 322,
+    "points": {
+     "promised": 3.1,
+     "arrived": {"mean":3.7,"interval":[2.1,5.3],"bySeason":{"2021":1.6,"2022":4.1,"2023":6.2,"2024":3.9,"2025":3.2,"2026":3.1}},
+     "worseOff": 0.27
+    },
+    "nextYear": {
+     "promised": -1,
+     "arrived": {"mean":138,"interval":[-48,324],"bySeason":{"2021":379,"2022":-9,"2023":110,"2024":46,"2025":162}},
+     "belowZero": 0.47
+    }
+   },
+   "promised 4 or more": {
+    "proposals": 755,
+    "points": {
+     "promised": 7.3,
+     "arrived": {"mean":6.9,"interval":[6,7.8],"bySeason":{"2021":5.4,"2022":6.7,"2023":6.9,"2024":7.6,"2025":6.6,"2026":7.9}},
+     "worseOff": 0.16
+    },
+    "nextYear": {
+     "promised": -499,
+     "arrived": {"mean":-385,"interval":[-845,74],"bySeason":{"2021":-151,"2022":-481,"2023":-886,"2024":83,"2025":-491}},
+     "belowZero": 0.59
+    }
+   }
+  },
+  "later": {
+   "all": {
+    "proposals": 1223,
+    "points": {
+     "promised": -2.8,
+     "arrived": {"mean":-2.8,"interval":[-4.5,-1.1],"bySeason":{"2021":-3.2,"2022":-0.8,"2023":-0.8,"2024":-3.6,"2025":-3.9,"2026":-4.7}},
+     "worseOff": 0.64
+    },
+    "nextYear": {
+     "promised": 951,
+     "arrived": {"mean":1011,"interval":[761,1262],"bySeason":{"2021":1266,"2022":1108,"2023":1064,"2024":766,"2025":853}},
+     "belowZero": 0.22
+    }
+   },
+   "contender": {
+    "proposals": 306,
+    "points": {
+     "promised": 0.6,
+     "arrived": {"mean":0.7,"interval":[-0.2,1.6],"bySeason":{"2021":0.1,"2022":1.3,"2023":2.1,"2024":0.3,"2025":-0.4,"2026":0.7}},
+     "worseOff": 0.46
+    },
+    "nextYear": {
+     "promised": 559,
+     "arrived": {"mean":637,"interval":[398,875],"bySeason":{"2021":753,"2022":765,"2023":764,"2024":577,"2025":325}},
+     "belowZero": 0.27
+    }
+   },
+   "middle": {
+    "proposals": 332,
+    "points": {
+     "promised": 0.3,
+     "arrived": {"mean":0.3,"interval":[-1.7,2.3],"bySeason":{"2021":-0.8,"2022":2,"2023":2.3,"2024":1.7,"2025":-1.6,"2026":-1.8}},
+     "worseOff": 0.5
+    },
+    "nextYear": {
+     "promised": 683,
+     "arrived": {"mean":955,"interval":[595,1314],"bySeason":{"2021":1231,"2022":1200,"2023":875,"2024":950,"2025":516}},
+     "belowZero": 0.21
+    }
+   },
+   "rebuilder": {
+    "proposals": 585,
+    "points": {
+     "promised": -6.3,
+     "arrived": {"mean":-6.5,"interval":[-9,-4],"bySeason":{"2021":-5.7,"2022":-4.2,"2023":-3.9,"2024":-8.7,"2025":-6.5,"2026":-9.9}},
+     "worseOff": 0.81
+    },
+    "nextYear": {
+     "promised": 1297,
+     "arrived": {"mean":1217,"interval":[860,1574],"bySeason":{"2021":1515,"2022":1259,"2023":1325,"2024":741,"2025":1246}},
+     "belowZero": 0.19
+    }
+   },
+   "seasons 2021 and 2022 only": {
+    "proposals": 411,
+    "points": {
+     "promised": -2.2,
+     "arrived": {"mean":-2,"interval":[-16.8,12.8],"bySeason":{"2021":-3.2,"2022":-0.8}},
+     "worseOff": 0.6
+    },
+    "nextYear": {
+     "promised": 981,
+     "arrived": {"mean":1187,"interval":[181,2192],"bySeason":{"2021":1266,"2022":1108}},
+     "belowZero": 0.18
+    }
+   },
+   "brings a third or fourth": {
+    "proposals": 46,
+    "points": {
+     "promised": -1.9,
+     "arrived": {"mean":-2.3,"interval":[-3.8,-0.8],"bySeason":{"2021":0.1,"2022":-1.6,"2023":-3.7,"2024":-3.2,"2025":-2.2,"2026":-3.3}},
+     "worseOff": 0.59
+    },
+    "nextYear": {
+     "promised": 743,
+     "arrived": {"mean":692,"interval":[382,1002],"bySeason":{"2021":895,"2022":535,"2023":341,"2024":766,"2025":924}},
+     "belowZero": 0.16
+    }
+   }
+  },
+  "fewerThanTwoQuarterbacks": "18 of 1692"
+ }
+}

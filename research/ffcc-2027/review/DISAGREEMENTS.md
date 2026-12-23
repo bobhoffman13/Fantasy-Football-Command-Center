@@ -9,7 +9,7 @@ Seven fresh reviewers who wrote none of the work. Their reports stay as they wer
 | Seven headline results are real; about 950 searches make about 48 chance winners | Count and rule stand at the top of the ledger. Four results withdrawn: shrinking rookie edge in Superflex, NFL draft position against rookie rank, momentum, the summer price of picks | Reviewer's own code |
 | "REAL" was used for descriptions and for tests | Every row now says *tested* or *described* | Ledger |
 | Own opinions: 24% only for a whole position, 15% inside a position | Two weights in the trade desk. Promised 7.8 and arrived 7.1, before 8.0 and 7.0 | `d-trades/results/curse_real_points.json` |
-| Half of a paper gain is gone after a year; the rule "0.5 everywhere" is too simple | Gap times 0.47, plus 65% of ageing, plus 50% of the pick edge: 98% [79, 114] of the promise arrives | 15,698 real trades |
+| Half of a paper gain is gone after a year; the rule "0.5 everywhere" is too simple | Gap times 0.47, plus ageing, plus half of the pick edge. Ageing counted 65% at first; two seasons nobody had looked at showed that this was too little, now it counts in full: 107 [89, 124] of 100 promised points arrive | 15,698 real trades, 72 replayed leagues |
 | 0.78 for two players against a star belongs to one price scale (0.94 on the other) | The scale is named wherever the number stands; the desk uses the real-price curve | `a6_market` |
 | The owner's own rankings were never tested, and no forecast was written down in advance | **Open.** Five dated forecasts are step 2 of the roadmap | - |
 

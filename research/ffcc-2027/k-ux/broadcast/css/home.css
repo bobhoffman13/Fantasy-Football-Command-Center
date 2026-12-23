@@ -33,6 +33,7 @@
 .even { position: absolute; z-index: 4; left: 6px; bottom: calc(46.67% + 3px); font-size: 13px; font-weight: 650; font-stretch: 86%; line-height: 1.1; }
 /* A line far down needs room for its number above the lower third. */
 .wall.low { --pb: 152px; }
+.wall.high { --pt: calc(264px + var(--safe-t)); }
 .wall.off { --pt: calc(292px + var(--safe-t)); --pb: 130px; }
 .grid.ranks i { background: rgb(255 255 255 / .28); }
 .ln.val { height: 0; border-top: 4px dashed #fff; margin-bottom: -2px; }
@@ -70,12 +71,13 @@
 @media (max-width: 380px), (max-height: 720px) {
   .wall { --pt: calc(196px + var(--safe-t)); --pb: 112px; }
   .wall.low { --pb: 142px; }
+  .wall.high { --pt: calc(222px + var(--safe-t)); }
   .wall.off { --pt: calc(230px + var(--safe-t)); --pb: 116px; }
   .cold h1 { margin-bottom: 9px; }
   .cold p { font-size: 15px; }
 }
 @media (min-width: 1000px) {
-  .wall { --pt: 215px; --pb: 170px; }
+  .wall, .wall.low, .wall.high { --pt: 215px; --pb: 170px; }
   .wall.off { --pt: 225px; --pb: 170px; }
   .cold { top: 26px; right: auto; }
   .cold p { font-size: 20px; max-width: 80ch; }

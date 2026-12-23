@@ -1,4 +1,4 @@
-// What the shared checker does not look at.  node k-ux/war-room/stress.mjs [taps] [sizes] [states] [sleeper] [cpu]      without a word: all five
+// What the shared checker does not look at.  node k-ux/war-room/stress.mjs [taps] [sizes] [states] [sleeper] [cpu]      without a word: all five. On a busy machine one width at a time: taps 390
 // taps: every scene and every main action, script errors. sizes: phone on its side, small phone in light, text at twice the size, with the shared checker's own measurements.
 // states: samples the page was not drawn for. sleeper: the list after "Take all", a reload, and every address. cpu: time of each screen change on the page's own thread at 4x throttling.
 import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs'; import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -12,7 +12,7 @@ async function page(size, { init, insets } = {}) {
   if (insets) await (await c.newCDPSession(p)).send('Emulation.setSafeAreaInsetsOverride', { insets }); await p.goto(url); await p.waitForFunction('typeof window.__go === "function"'); await p.waitForTimeout(400);
   return { c, p, go: async (v, ms = 200) => { await p.evaluate((n) => window.__go(n), v); await p.waitForTimeout(ms); } };
 }
-if (want('taps')) for (const size of [phone, flat, desk]) {
+if (want('taps')) for (const size of [phone, flat, desk].filter((s) => !asked.some(Number) || asked.includes(String(s.viewport.width)))) {
   let taps = 0; const { c, p, go } = await page(size), name = size.viewport.width;
   const visit = async (v) => { at = `${name} ${v}`; await go(v); }, tap = async (s, must = true) => { at += ` > ${s}`; const e = p.locator(s).first(); if (!(await e.count()) || !(await e.isVisible())) { if (must) bad('nothing to tap'); return; } taps++; await e.click({ timeout: 4000 }).catch(bad); await p.waitForTimeout(130); };
   for (const scene of ['scratch', 'draftnight', 'sunday']) { await visit('home'); await tap(`[data-act=scene][data-id=${scene}]`); for (const v of V) await visit(v); }
@@ -21,11 +21,13 @@ if (want('taps')) for (const size of [phone, flat, desk]) {
   for (const id of ['open', 'stop', 'simple', 'target']) await tap(`#steps [data-id=${id}]`); await p.locator('#limit').fill('30'); await p.locator('#limit').fill('40'); await tap('summary'); await tap('[data-act=copy]');
   await visit('lineup'); await tap('[data-act=spot]'); await tap('[data-act=put]'); await tap('#toast button'); await tap('[data-act=takeline]');
   await visit('draft'); await tap('.pro >> nth=2'); await tap('.pro'); await tap('[data-act=copypick]'); await tap('[data-act=landed]'); await tap('[data-act=play]'); await tap('[data-act=skip]'); await tap('[data-act=copypick]'); await tap('[data-act=landed]'); await tap('[data-act=skip]', false); await tap('[data-act=again]');
-  await visit('next'); for (let k = 0; k < 7; k++) await tap('.dock .btn', false); await visit('team'); await tap('.strip[data-act=player]'); await tap('[data-act=back]'); await tap('.lamp:visible'); console.log(`taps at ${name}: ${taps}`); await c.close();
+  await visit('next'); for (let k = 0; k < 7; k++) { await tap('[data-act=call]', false); if (await p.evaluate(() => document.querySelector('#board').dataset.view) !== 'next') await visit('next'); await tap('.dock .btn', false); } await visit('team'); await tap('.strip[data-act=player]'); await tap('[data-act=back]'); await tap('.lamp:visible'); console.log(`taps at ${name}: ${taps}`); await c.close();
 }
 if (want('sizes')) for (const [say, width, height, theme, insets] of [['on its side', 844, 390, 'dark', [0, 47, 21, 47]], ['on its side', 844, 390, 'light', [0, 47, 21, 47]], ['small phone', 375, 667, 'light', [0, 0, 0, 0]], ['installed', 390, 844, 'light', [47, 0, 34, 0]], ['text twice the size', 195, 422, 'dark', [0, 0, 0, 0]]]) {
   const { c, p, go } = await page({ ...phone, viewport: { width, height }, colorScheme: theme }, { insets: Object.fromEntries(['top', 'right', 'bottom', 'left'].map((k, i) => [k, insets[i]])) }), seen = [];
-  for (const v of V) { at = `${say} ${theme} ${v}`; await go(v, 600); const r = await p.evaluate(AUDIT); for (const k of ['small', 'tap', 'lowContrast']) if (r[k].length) bad(`${k} ${JSON.stringify(r[k]).slice(0, 150)}`); if (r.overflow > 0) bad(`${r.overflow} px too wide`);
+  for (const v of V) { at = `${say} ${theme} ${v}`; await go(v, 600); const r = await p.evaluate(AUDIT); for (const k of ['small', 'tap', 'lowContrast']) if (r[k].length) bad(`${k} ${JSON.stringify(r[k]).slice(0, 150)}`); 
+    // A phone widens its page to fit what sticks out, so innerWidth says nothing here: measure against the real width.
+    const out = await p.evaluate((w) => { const kept = (e) => { for (let n = e.parentElement; n && n.id !== 'board'; n = n.parentElement) if (/auto|scroll|hidden/.test(getComputedStyle(n).overflowX)) return true; return false; }; return [...(document.documentElement.scrollWidth > w ? [`page ${document.documentElement.scrollWidth}`] : []), ...[...document.querySelectorAll('#board *')].filter((e) => !e.closest('svg') && e.getBoundingClientRect().right > w + 1 && !kept(e)).map((e) => `${e.className || e.tagName} ${Math.round(e.getBoundingClientRect().right)}`)].slice(0, 4); }, width); if (out.length) bad(`too wide: ${out.join(', ')}`);
     const [free, cut] = await p.evaluate(() => { const d = document.querySelector('.dock'), t = document.querySelector('#bars').getBoundingClientRect(), side = t.left <= 0 && t.right < innerWidth; return [Math.round((d ? d.getBoundingClientRect().top : side ? innerHeight : t.top)), [...document.querySelectorAll('#board .strip .n, #board h1, #board .btn, #board .job span, #board .job b')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent.trim().slice(0, 30))]; }); if (cut.length) bad(`cut: ${[...new Set(cut)].slice(0, 5).join(', ')}`); seen.push(`${v} ${Math.round((100 * (free - insets[0])) / height)}%`); }
   console.log(`${say}, ${width}x${height}, ${theme}: room above the buttons ${seen.join(', ')}`); await c.close();
 }

@@ -93,7 +93,7 @@ b, strong { font-weight: 750; }
 .mk-l { width: 26px; height: 26px; }
 .r-name { display: grid; min-width: 0; line-height: 1.2; }
 .r-name b { font-size: 17px; font-weight: 750; font-stretch: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.r-name span { font-size: 14px; color: var(--soft); font-stretch: 88%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-name span { font-size: 14px; color: var(--soft); font-stretch: 88%; }
 .r-name em { font-style: normal; font-weight: 750; color: var(--text); }
 
 /* ---------- The lower third: every screen's decision sits here, right above the thumb ---------- */
@@ -156,7 +156,7 @@ b, strong { font-weight: 750; }
   .split { display: grid; grid-template-columns: var(--split) minmax(0, 1fr); align-items: start; }
   .split > .stage { position: sticky; top: 0; height: calc(100dvh - var(--desk-h)); min-height: 0; overflow: hidden auto; scrollbar-width: none; }
   .split > .detail { min-height: calc(100dvh - var(--desk-h)); background: var(--deep); }
-  .l3 { left: var(--pad); right: auto; width: calc(var(--split) - 2 * var(--pad)); bottom: calc(var(--desk-h) + 20px); min-height: 68px; }
+  .l3 { left: var(--pad); right: auto; width: calc(var(--split) - 2 * var(--pad)); min-height: 68px; }
   .band { padding-block: 28px 30px; }
 }
 

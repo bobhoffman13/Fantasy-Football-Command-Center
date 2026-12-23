@@ -20,7 +20,6 @@ const POS_PLURAL = { QB: 'Quarterbacks', RB: 'Running backs', WR: 'Receivers', T
 const SLOT = { QB: 'QB', RB: 'RB', WR: 'WR', TE: 'TE', FLEX: 'Flex', SUPER_FLEX: 'Superflex', K: 'K', DEF: 'DEF' };
 const num = (v) => typeof v === 'number' && Number.isFinite(v);
 const sum = (a, f = (x) => x) => a.reduce((s, x) => s + f(x), 0);
-const pct = (x) => (x < 1 ? 'under 1%' : x > 99 ? 'over 99%' : `about ${Math.round(x)}%`);
 const signed = (x, d = 1) => (x > 0 ? '+' : x < 0 ? '\u2212' : '') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const plus = (x) => signed(Math.round(x), 0);
 const nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');

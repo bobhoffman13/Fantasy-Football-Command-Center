@@ -415,9 +415,9 @@ input[type='range']::-moz-range-thumb { width: 34px; height: 38px; border: 0; bo
 @media (max-width: 340px) { .gauge-head .ways span { visibility: hidden; } .gauge-head .ways b { white-space: nowrap; } }
 /* ---------- text at twice the size on a phone: the wall becomes a list ---------- */
 @media (max-width: 300px) {
-  .plot { height: auto; } .lines, .feet, .aim .rise { display: none; } .plot .five { position: static; display: grid; grid-template-columns: 1fr; gap: 6px; }
+  #board { overflow-x: clip; } .top { flex-wrap: wrap; } .seg, .seg.wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; } .plot { height: auto; } .lines, .feet, .aim .rise { display: none; } .plot .five { position: static; display: grid; grid-template-columns: 1fr; gap: 6px; }
   .tag { position: static; margin: 0; width: 100%; flex-direction: row; justify-content: space-between; align-items: center; padding: 0 10px; } .aim { inset: 14px 60px auto auto; width: 30px; }
-  .five.over { display: none; } .five.roles, .men .five { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dock .row { flex-wrap: wrap; } .tail { display: block; }
+  .five.over { display: none; } .five.roles, .men .five { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dock .row { flex-wrap: wrap; } .dock .row .btn { min-width: 0; padding-inline: 10px; } .dock .row .btn:not(.quiet) { flex: 1 1 80px; } .tail { display: block; }
   .four, .drawer .four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px var(--gap); --w: calc((var(--col) - var(--gap)) / 2); } .drawer .four { --w: calc((var(--col) - 26px) / 2); }
   .stack:empty { display: none; } .stack::before { content: attr(data-pos); font: 400 16px/1 'Strip', sans-serif; color: var(--ink-2); } .draft > .heads { position: static; }
   .job { grid-template-columns: minmax(0, 1fr) auto; } .job b { grid-column: 1 / -1; } .strip .n { --fs: 16px; }

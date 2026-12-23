@@ -56,10 +56,14 @@ export function build(W, { seed = 1, stage = 'august', me = 1, distort = null, c
   const posNow = posRank({ QB: list.QB, RB: list.RB, WR: list.WR, TE: list.TE }), value = (k) => { const m = at(k); return (i) => 10000 * (((m.get(i) ?? 400) + 12) / 13) ** -1.333; };
   return { W, app, P, slots, scored, posNow, posRank: posNow, dyn, value, line, me, stage, week: week || 1, age: (i) => age(P[i], W.dates[today]), rows, rec, ppg, taste };
 }
+const keyOfPick = (a) => `${a.season}.${a.round}.${a.origRosterId}`;
 export function desk(B, { me = B.me, sims = 300, ...over } = {}) {
   B.app.myRoster = B.app.rosters.find((x) => x.roster_id === me); const lab = toLab(B.app, params), gate = check(lab), board = createPicks({ params: picks, ...lab.board }), rank = (v) => Math.max(1, Math.min(400, Math.log(10376 / v) / 0.02343)), curve = (v) => (rank(v) + 12) ** -1.333;
-  // FIX=2: the smallest correction of fault 1. The growth of a pick is measured on the same rank curve as its price, not on the consensus scale.
-  const pickValue = process.env.FIX === '2' ? (a) => { const v = board.pickValue(a); return v?.price > 0 && v.price12 > 0 ? { ...v, price12: v.price * curve(v.price12) / curve(v.price) } : v; } : board.pickValue;
+  // FIX=2 (the growth of a pick measured on the rank curve) is part of the engine since December 23. FIX=3: whose pick is it? The desk halves everything the board says about a pick,
+  // also the difference between the first of a weak and of a strong team. Here only the average growth of a round stays halved; the difference between its owners counts in full. No new number.
+  let pickValue = board.pickValue; if (process.env.FIX === '3') { const D0 = deskFor(lab, { ...lab.desk, sims: 20, pickValue, ...over }), on = (v) => curve(rank(v)), groups = new Map(), fixed = new Map(); for (const t of D0.L.teams) for (const a of t.picks) { const k = `${a.season}.${a.round}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(a); }
+    for (const l of groups.values()) { const rows = l.map((a) => { const v = board.pickValue(a), w = D0.worth(a), r = on(v.price12) / on(v.price); return { a, v, r, price: w.price, later: w.later, keep: (2 * w.later) / w.price - r }; }), mean = (f) => rows.reduce((s, q) => s + f(q), 0) / rows.length, L = mean((q) => q.later), X = mean((q) => on(q.v.price12)); for (const q of rows) { const want = (L * on(q.v.price12)) / X, x = Math.max(1e-9, ((2 * want) / q.price - q.keep) * on(q.v.price)), k = Math.max(1, Math.min(400, x ** (-1 / 1.333) - 12)); fixed.set(keyOfPick(q.a), { ...q.v, price12: 10376 * Math.exp(-0.02343 * k) }); } }
+    pickValue = (a) => fixed.get(keyOfPick(a)) ?? board.pickValue(a); }
   return { lab, gate, board, D: deskFor(lab, { ...lab.desk, sims, pickValue, ...over }) };
 }
 // What really happened (REAL points): every week the line-up with the best season rank among those who played; mean points a week from week a to b.

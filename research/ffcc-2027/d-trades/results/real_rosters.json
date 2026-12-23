@@ -1,0 +1,64 @@
+{
+ "_meta": {"label":"REAL","script":"d-trades/real-rosters.mjs","what":"dynasty leagues of 2020 as they stood before their first accepted trade of weeks 2 to 9; points a week until week 16; next-year value on the price curve of the desk, Superflex leagues only","interval":"95%, leagues resampled; it is one NFL season","failed":0},
+ "teams": {
+  "all": {"n":9,"with a proposal for now":[0.89,0.67,1],"with a proposal for later":[1,1,1]},
+  "traded that day": {"n":6,"with a proposal for now":[1,1,1],"with a proposal for later":[1,1,1]},
+  "others": {"n":3,"with a proposal for now":[0.67,0,1],"with a proposal for later":[1,1,1]},
+  "contender": {"n":1,"with a proposal for now":[1,1,null],"with a proposal for later":[1,null,1]},
+  "middle": {"n":2,"with a proposal for now":[1,1,1],"with a proposal for later":[1,1,1]},
+  "rebuilder": {"n":6,"with a proposal for now":[0.83,0.5,1],"with a proposal for later":[1,1,1]}
+ },
+ "goal now": {
+  "all": {"n":19},
+  "best proposal of each team": {"n":8},
+  "contender": {"n":3},
+  "middle": {"n":6},
+  "rebuilder": {"n":10},
+  "weeks 2 to 4": {"n":6},
+  "weeks 5 to 9": {"n":13},
+  "Superflex": {"n":19},
+  "1QB": {"n":0},
+  "the partner": {"n":19},
+  "promised 2 to 4": {"n":10},
+  "promised 4 or more": {"n":9}
+ },
+ "goal later": {
+  "all": {
+   "n": 27,
+   "leagues": 3,
+   "points": {"promised":[-3.2,-3.9,-2.3],"arrived":[-0.5,-1.3,0.4],"worseOff":[0.63,0.44,0.78]},
+   "nextYear": {"promised":[1172,566,1809],"arrived":[1100,-22,1849],"belowZero":[0.3,0.11,0.44]}
+  },
+  "best proposal of each team": {"n":9},
+  "contender": {"n":3},
+  "middle": {"n":6},
+  "rebuilder": {"n":18},
+  "weeks 2 to 4": {"n":9},
+  "weeks 5 to 9": {"n":18},
+  "Superflex": {
+   "n": 27,
+   "leagues": 3,
+   "points": {"promised":[-3.2,-3.9,-2.3],"arrived":[-0.5,-1,0.4],"worseOff":[0.63,0.44,0.78]},
+   "nextYear": {"promised":[1172,566,1809],"arrived":[1100,-22,1849],"belowZero":[0.3,0.11,0.44]}
+  },
+  "1QB": {"n":0},
+  "the partner": {
+   "n": 27,
+   "leagues": 3,
+   "points": {"promised":[3.4,2.7,4.2],"arrived":[3.2,0.6,6.1],"worseOff":[0.26,0.11,0.44]},
+   "nextYear": {"promised":[-722,-927,-391],"arrived":[-1109,-1864,11],"belowZero":[0.7,0.56,0.89]}
+  }
+ },
+ "trades the managers made": {
+  "side that was promised 2 points or more": {"n":1},
+  "side that was promised 0.5 to 2 points": {"n":1},
+  "side that was promised more next-year value (100 or more)": {"n":2}
+ },
+ "same team, same day": {
+  "n": 1,
+  "their own trade": {"n":1},
+  "best proposal of the desk": {"n":1},
+  "desk minus own, points a week": [5.4,5.4,5.4],
+  "desk minus own, next-year value": [118,null,118]
+ }
+}

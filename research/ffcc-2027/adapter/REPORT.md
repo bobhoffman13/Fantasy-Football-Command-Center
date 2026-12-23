@@ -5,7 +5,7 @@ The app now has a tested way into every engine. Ranks are enough for most answer
 REAL = measured on real data. SYNTHETIC = invented leagues. ASSUMED = my guess.
 
 ## What it does, and how to call it
-`toLab()` takes the app's objects as they are and returns the input of all engines. `check()` says which of eight questions may be answered, and why not. Nine invented leagues in Sleeper's shape run through everything (SYNTHETIC): Superflex with tight-end premium, 1QB, redraft, median games, 8 to 14 teams, preseason to week 9, empty slots, injured reserve, taxi. 60 tests pass, also with the file readers of the repaired app.
+`toLab()` takes the app's objects as they are and returns the input of all engines. `check()` says which of eight questions may be answered, and why not. Nine invented leagues in Sleeper's shape run through everything (SYNTHETIC): Superflex with tight-end premium, 1QB, redraft, median games, 8 to 14 teams, preseason to week 9, empty slots, injured reserve, taxi. 72 tests pass, also with the file readers of the repaired app.
 
 ```js
 const ctx = await loadLeagueContext(id), own = getProfiles().find((p) => p.type === 'redraft'); // a list for THIS season
@@ -21,10 +21,23 @@ if (gate.answers.trades.ok) desk = createTradeDesk(lab, { ...lab.desk, aging, pi
 else say(gate.answers.trades.why); // run.mjs shows the other engines; howSure(gain) says how often such a gain was real
 ```
 
+**After the season** a dynasty league is not finished but on its way into the next one. `comingSeason(app)` returns it as it goes there: a year later, before its rookie draft, no games, no injuries. During the season, for
+redraft and for a league that is already renewed it returns nothing, so call `toLab(comingSeason(app) ?? app, ...)`. A renewed league gets its draft order from last season's results: `app.lastSeason = results(oldRosters)`.
+Without any list for the coming season the market's dynasty order gives everybody's points, corrected for age, and your own dynasty list counts as an opinion.
+
 **Your own list is an opinion, not the truth.** With `crowd` (FantasyCalc's order for this season) everybody's points come from the market, and your season list goes to the trade desk as `views.points`. There it counts 15% inside a position and
 24% for a whole position, the shares opinions have earned (REAL). The football review found that this was not connected: a receiver 45th for the market and 5th for the owner was believed at 14.8 points, also when judging the partner.
 Now it is 8.6 for the partner and a little more for the owner. `ownListIs: 'truth'` gives your list its full weight back; how much it counts is your decision. Without `crowd` there is no market to compare with and the list is used as it is.
 Checked on REAL players of 2026 (rosters SYNTHETIC): eight noisy own lists now promise 3.7 points in their trades and the market's list sees 3.6 in the same trades; before 4.1 against 2.9 (`CROWD=1`, `review/2/own_list_and_drops.mjs`).
+
+## Try it before you build it: `try.mjs`
+```bash
+node research/ffcc-2027/adapter/try.mjs <Sleeper name> --list my-dynasty.csv              # every dynasty league
+node research/ffcc-2027/adapter/try.mjs <Sleeper name> --offer "Jon Doe + 2028 1st for Max Roe"
+```
+It reads Sleeper and FantasyCalc (no key, nothing is sent but the name) and writes one text file per league into `ffcc-try` in the home folder: up to ten proposals in two lines each with "Would you send it? yes / no", and
+below them what must be compared with Sleeper first: slots, scoring, own picks, points of the twelve dearest players, every team. It refuses a folder inside a git repository, because the files name rivals.
+**If fewer than five of ten get a yes, do not build the page.** Tried against an invented Sleeper only (`try.test.mjs`), because this lab may not reach the real one. It is also the shortest complete example of how the engines are called.
 
 ## What it derives, and how good that is
 REAL, preseason ranks of 2021 to 2026, curves from earlier seasons only, points a game, 95% intervals over six seasons:
@@ -80,7 +93,8 @@ Points 1 to 8 are corrected in the engines, each with a test (`b-valuation/engin
 
 | Capability | Class |
 |---|---|
-| Adapter and gate; ranks to points; prices through ranks | Ready for production integration review |
+| Adapter and gate; ranks to points; prices through ranks; a finished league seen as next season | Ready for production integration review |
+| Try-out script `try.mjs` | Ready for production integration review |
 | Trades from 2 points up in mid-season; FantasyCalc's season order and pick rows | Promising but requires further validation |
 | Plan for a late scratch, bye weeks, keeper leagues | Blocked by data availability |
 | A season list next to the dynasty list; how much it counts (`ownListIs`); the limit of 2 points | Requires an owner decision |

@@ -29,7 +29,7 @@ R1, R2, E1 and H are other reports of this lab: `r-real-leagues/markets`, `r-rea
 Five leagues: three superflex dynasty, two 1QB redraft. **The minutes are ASSUMED**, with an app that already lists what to do. Rows overlap, do not add them.
 A line per league: dynasty / redraft. Source: `results/jobs.json`.
 
-| Job | Dynasty, wins | Redraft, wins | All five leagues | Minutes a season | Wins per hour |
+| Job | Dynasty, wins | Redraft, wins | All five leagues, against teams nobody touches | Minutes a season | Wins per hour |
 |---|---|---|---|---|---|
 | Fill holes: a free player when a slot would stay empty | +0.01 [0.00, 0.02] | +0.22 [0.14, 0.30] | +0.46 [0.26, 0.66] | 14 | 2.0 |
 | Set every line-up from Sunday morning's expert list instead of leaving Thursday's (E1) | +0.38 [0.29, 0.47] | +0.24 [0.14, 0.33] | +1.62 [1.17, 2.06] | 70 | 1.4 |
@@ -49,6 +49,7 @@ A line per league: dynasty / redraft. Source: `results/jobs.json`.
 Dynasty numbers for claims and pickups come from REAL rosters, those for inactives and line-ups from REAL players on dealt rosters. R2 measured the inactives on REAL
 line-ups: +0.10 wins [0.08, 0.12] for never starting anybody who sits, 0.06 of it already known on Sunday morning. Real managers already mend most of Thursday's line-up, so for them
 Sunday ranks and inactives together are worth 0.22 wins, not more. Holes and Sunday pickups are measured against a redraft roster that is never touched.
+**If you already read Sunday's list, make a claim every week and start nobody who is out, the third column shrinks:** the line-up rows together to +0.13 and the pickup to +0.42 over all five leagues (review 7, own code).
 
 **So a good week looks like this:** in midweek one claim with two backups per league; on Sunday morning, about an hour before the first games, one list for all
 five leagues: who is out, which slot is empty, who is free and would start. Everything else can be left to the app or left out.

@@ -11,9 +11,9 @@ Seven fresh reviewers who wrote none of the work. Their reports stay as they wer
 | Own opinions: 24% only for a whole position, 15% inside a position | Two weights in the trade desk. Promised 7.8 and arrived 7.1, before 8.0 and 7.0 | `d-trades/results/curse_real_points.json` |
 | Half of a paper gain is gone after a year; the rule "0.5 everywhere" is too simple | Gap times 0.47, plus ageing, plus half of the pick edge. Ageing counted 65% at first; two seasons nobody had looked at showed that this was too little, now it counts in full: 107 [89, 124] of 100 promised points arrive | 15,698 real trades, 72 replayed leagues |
 | 0.78 for two players against a star belongs to one price scale (0.94 on the other) | The scale is named wherever the number stands; the desk uses the real-price curve | `a6_market` |
-| The owner's own rankings were never tested, and no forecast was written down in advance | **Open.** Five dated forecasts are step 2 of the roadmap | - |
+| The owner's own rankings were never tested, and no forecast was written down in advance | **Open, and out of the plan.** An answer would take more than four seasons (reviews 6 and N). Until then the list counts as an opinion | - |
 
-## 2. Football (`2-football.md`, two looks)
+## 2. Football (`2-football.md`, three looks)
 | Finding | What happened | Checked by |
 |---|---|---|
 | The growth of a pick was measured on one price scale, its price on another. "More value for next year" gave good players away for thirds and fourths | Both on the scale of the price. Late picks come in in 62 of 1,580 such proposals, before in 80% | Second look: the promise arrived in each of five seasons |
@@ -25,8 +25,12 @@ Seven fresh reviewers who wrote none of the work. Their reports stay as they wer
 | "Send the offer on the Monday after a rival lost his starter" (the reviewer's idea) | Tested on 17,784 lost starters, not built. The reviewer found a hole in the lab's test: against the weeks before, such teams trade 1.1 percentage points more often [0.5, 1.8], not 0.2. They still pay no more, and 91% buy nobody | Second look, own code |
 | "A point should cost less late in the season" (the reviewer's idea) | Built, found wrong by the reviewer, taken out | Middle teams get 1.0 points a week more without it [0.1, 2.0] |
 | "Watch the bye weeks" (the reviewer's idea) | Not built, 0.03 wins a season | Second look |
+| Third look, answers to offers: "take it" said nothing about the price; 69% of such answers for now gave at least 15% more than they got | New answer below 0.87: "worth it, but not yet", with a better version to ask for. If they refuse, the offer still stands | 211 such offers: the better question brings +0.5 points [0.1, 1.0] and +752 value [540, 983] more, if they agree |
+| 123 of 564 counters offered something dearer than the rival had asked for | A counter keeps the piece they asked for and adds nothing dearer | None in 468 counters |
+| A rebuilding team refused three useful pieces because of points it does not need | From 1.1 times the price on, this season's points do not count for a rebuilder | Before, 50 such refusals gave away 468 of value each [269, 679]; now 11, worth about nothing (66 [-400, 457]) |
+| "Take it for later" kept 63 of 100 promised points of value: the sender knows what suits them | The promise of an offer that comes in counts 60% | +535 [395, 652] arrived of what was promised as +555 |
 
-**What the PI got wrong.** The first test on real rosters counted stars who were missing in the source as free agents. That gave single trades up to 8,500 in value. Thrown away, corrected, run again; the headline moved by a tenth of a point.
+**What the PI got wrong.** The first test on real rosters counted stars who were missing in the source as free agents. That gave single trades up to 8,500 in value. Thrown away, corrected, run again; the headline moved by a tenth of a point. While repairing the answers to offers a new test found a wrong sign in the quick price estimate (the premium for a star). It never touched a result on real data, where that premium is zero; it would have on a price list without ranks.
 **Where opinions still differ.** The PI raised the weight of ageing from 65% to 100% after a look at the replays. The reviewer calls it sound because it takes the age table at its word, but notes that the table, the PI's test and the reviewer's test share the same seasons. Only the summer of 2027 can settle it.
 
 ## 3. Software (`3-software.md`)
@@ -38,10 +42,10 @@ Seven fresh reviewers who wrote none of the work. Their reports stay as they wer
 | Two pick engines, a used pick worth 3,234 in one and 0 in the other | One rule. Both engines agree within 5%, a used pick is worth nothing | New test |
 | Players with two positions: 0.6 seconds became 15.3 | Cause removed, not only the order sorted. Six such players: 103 seconds, now 1.4 | `engines-check.mjs`, still exact in 250 rosters |
 | In week 17 six teams "can still win" | The simulation refuses to run after the first play-off week | New test |
-| Missing fields change answers without a word | `adapter/check()` names what is missing and refuses, question by question | 60 tests |
+| Missing fields change answers without a word | `adapter/check()` names what is missing and refuses, question by question | 72 tests |
 | Yearly refresh: commands spread over three reports | One page and one command that works on a copy (`shared/params/`) | Run once completely |
 | Dense code, 109 characters a line | **Not changed.** It gets formatted once, when a file is copied into the app | - |
-| 77 hours to build everything in, against "6.5 hours a year" in the architecture report | Both stand, they are different things: building once, and care each year. The first 26 hours are useful alone. The estimate can be off by half | - |
+| 77 hours to build everything in, against "6.5 hours a year" in the architecture report | Overtaken by reviews 6 and 7: 8 hours that are certain, 22 more only after a trade was accepted; care 12.5 hours a year with the PC | Roadmap |
 
 **Where the PI disagreed with a reviewer.** The reviewer wanted the season simulator thrown away. It is not for the app, that is agreed; its results answer the owner's question about three, five or eight seasons, so the research stays.
 
@@ -61,14 +65,41 @@ Seven fresh reviewers who wrote none of the work. Their reports stay as they wer
 | FantasyCalc turned upside down is believed | Prices that contradict the last good order are refused; the answer is kept for six hours, as their terms ask | same |
 | "Clear" and "checked" could appear without a real check | Every own starter must be in the answer, and the clock must agree with the server | `j-data`, `l-architecture`, 86 tests |
 | nflverse is not credited | "Sources and licences" in the README and in the handoff | - |
-| A second repository for notes with a key that may write is too much | **Accepted against the architect.** Start with the backup button and a reminder once a month; the repository waits until there are notes worth it | Roadmap |
+| A second repository for notes with a key that may write is too much | **Accepted against the architect.** The backup button is enough for now, once in August. The monthly reminder we had promised here is gone: the cost reviewer found it in no plan, and nobody would follow it | Roadmap |
 | Everybody can read how this tool values a trade | **Owner decision.** The repository is public | - |
 
-## 6. Cost and complexity
-To be added.
+## 6. Cost and complexity (`6-cost.md`)
+| Finding | What happened | Checked by |
+|---|---|---|
+| The summary said 77 hours, the roadmap added up to 92. Five parts with about 30 hours carry every win the lab measured | New roadmap: these five parts first. Everything else is a wish and says so | The reviewer's table of hours and wins |
+| A trade page for 22 hours before anybody has seen whether its proposals are any good | A script writes ten proposals per league as text. No page unless the owner would send five of them | `adapter/try.mjs`, 5 tests, one run against an invented Sleeper |
+| The free player who would start: planned as a new page in September | A line on Home in January, one player a week, from one point on | `review/6/home-pickup.mjs`: the best one named in 100% instead of 1% of the weeks |
+| One proposal has 148 words, one team's list takes 11 minutes to read | Two lines, 46 words; the rest behind a tap; three proposals, not ten | 206 proposals counted |
+| The history job drops every league that is not renewed on the first day, and nobody would notice | Repaired, and one sentence for Home when it stops | 14 tests |
+| "6.5 hours of care a year" is the version without the PC | 6.5 without it, 12.5 with it as today, about 20 with everything in the old roadmap | - |
+| The handoff forgot files that the engines need | New table, made with the reviewer's script | `review/6/weigh.mjs`: nothing missing |
+| `refresh.sh` with one part put the other parts' old files back without a word | The option is gone. Renewing the files is no step any more: a forgotten year costs 0.15 points in a projection | `review/6/forgotten.sh` |
+| "In a year you would know" whether your own forecasts are good | Wrong, it takes more than four seasons. The five dated forecasts are out of the plan | Section N of the ledger |
+| Opening the app without a connection saves about a second as long as the leagues still need one | Moved behind everything else | - |
 
-## 7. Does it win?
-To be added.
+**Where the PI disagreed with this reviewer.** The reviewer deletes the new look, the draft help and the offline start. They stay on the list as wishes without a measured win, because the owner asked for a design worth looking at. The history job stays an open question
+for the same reason in reverse: it wins nothing, but it is the only thing that waiting makes impossible. All hours are estimates, the reviewer's and ours.
+
+## 7. Does it win? (`7-does-it-win.md`)
+The reviewer replayed 936 team seasons with and without the product, with own code. The coordinator ran the totals again and got the same numbers.
+| Finding | What happened | Checked by |
+|---|---|---|
+| Only accepted trades (dynasty) and the free player on Sunday (redraft) move wins. Without an accepted trade the whole product brings 0.6 wins a year over five leagues | The summary now begins with this table. "Trades, picks and one honest list on Sunday carry nearly all of the value" is gone | `review/7/sum.mjs` |
+| One more accepted trade: +0.65 wins [0.45, 0.85]. If it replaces a trade of the owner: +0.1 [-0.2, 0.4] | Said wherever the trade engine is praised. The roadmap builds the page only after the first yes | same |
+| "Managers who bought points on the same day got 3.9 from their own trades" stood beside 4.7 from other teams | Now the comparison on the same teams: +1.2 [0.1, 2.1], and their partner had said yes | `d-trades/results/real_rosters.json` |
+| A Sunday page for five leagues brings 0.01 to 0.04 wins a league to a careful manager | Not built. Home has a card per league | Roadmap |
+| "In deep dynasty leagues the leftovers are worth nothing" rests on one season; six invented ones say +0.08 [0.06, 0.11] | "Worth little" | - |
+| +1.62 and +1.30 wins for the weekly jobs are measured against teams nobody touches | Said in the column title, with the numbers for a careful manager | `i-weekly/REPORT.md` |
+| "The first ten hours are the most valuable" cannot be shown in wins | "They stop wrong advice and show whether the trade ideas are any good" | - |
+| No time is saved | Said in the summary | ASSUMED, nobody has timed it |
+
+**Where reviewers 6 and 7 differ.** Reviewer 6 stops the trade page if the owner would not send five of ten proposals. Reviewer 7 shows that sending is not enough: only a yes counts. The roadmap uses both gates, one after the other.
+**A useful surprise.** A trade to win now did not cost wins in the year after (+0.5 [0.3, 0.7]), although its market value falls by about 470. What is lost is the price, not the player's points, at least for a year.
 
 ## Results of the lab that contradict each other
 | Two results | What we do |

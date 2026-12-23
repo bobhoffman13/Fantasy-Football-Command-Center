@@ -445,18 +445,31 @@ function ageOf(p, season) {
   return season - y - (m > 9 || (m === 9 && d > 1) ? 1 : 0);
 }
 
+// A league can shrink its taxi squad or injured reserve between two seasons. Whoever does not fit any more stands on the active roster:
+// the cheapest ones, as their manager would decide. Without this every trade of such a team counts as illegal.
+function spots(ids, limit, app) {
+  const l = people(ids),
+    price = (id) => app.consensus?.get?.(id)?.value ?? 0;
+  return l.length <= limit ? l : [...l].sort((a, b) => price(b) - price(a)).slice(0, limit);
+}
+
 function teamsOf({ app }) {
+  const set = app.league?.settings || {};
   return app.rosters.map((r) => {
     const s = r.settings || {},
       user = app.usersById?.[r.owner_id],
-      half = number(s.ties) / 2;
+      half = number(s.ties) / 2,
+      taxi = spots(r.taxi, number(set.taxi_slots), app),
+      reserve = spots(r.reserve, number(set.reserve_slots), app),
+      moved = people(r.taxi).length + people(r.reserve).length - taxi.length - reserve.length;
     return {
       rosterId: r.roster_id,
       name: user?.metadata?.team_name || user?.display_name || `Team ${r.roster_id}`,
       players: people([...(r.players || []), ...(r.reserve || []), ...(r.taxi || [])]),
-      taxi: people(r.taxi),
-      reserve: people(r.reserve),
-      picks: [], // Sleeper sends null for an empty list
+      taxi, // Sleeper sends null for an empty list
+      reserve,
+      ...(moved ? { moved } : {}),
+      picks: [],
       starters: (r.starters || []).map((id) => (id && id !== '0' ? String(id) : null)), // "0" is an empty slot
       record: { wins: number(s.wins) + half, losses: number(s.losses) + half, ties: 0 }, // the engines count wins only
       pointsFor: number(s.fpts) + number(s.fpts_decimal) / 100,
@@ -746,6 +759,7 @@ function factsOf({
     draft: { next: draft.next, running: draft.running, used: draft.used },
     schedule: { missing: plan.missing, drawn: plan.drawn },
     startable,
+    moved: teams.filter((t) => t.moved).map((t) => `${t.name} (${t.moved})`),
     scored: scored.size > 0,
     kickoffs: !!app.kickoffs,
     byes: !!app.byes,

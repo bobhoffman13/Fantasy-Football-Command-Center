@@ -621,6 +621,25 @@ test('refuses only what is touched, and says so', () => {
   );
 });
 
+test('a smaller taxi squad or no injured reserve: the cheapest move to the active roster, and the note says whose', () => {
+  const tidy = lab(week9());
+  assert.ok(tidy.teams.every((t) => !('moved' in t)));
+  assert.ok(!check(tidy).careful.some((x) => /spots for/.test(x)));
+  const app = week9((a) => {
+      a.league.settings.taxi_slots = 1;
+    }),
+    l = lab(app),
+    price = (id) => app.consensus.get(id)?.value ?? 0;
+  for (const [i, t] of l.teams.entries()) {
+    const was = tidy.teams[i];
+    assert.equal(t.taxi.length, Math.min(1, was.taxi.length));
+    assert.equal(t.moved ?? 0, Math.max(0, was.taxi.length - 1));
+    assert.deepEqual([...t.players].sort(), [...was.players].sort(), 'nobody is lost');
+    if (t.moved) assert.ok(was.taxi.every((id) => price(id) <= price(t.taxi[0])), 'the best one keeps his spot');
+  }
+  assert.ok(check(l).careful.some((x) => /More players on taxi or injured reserve than this league has spots for, the rest counts as active: .*\(\d\)/.test(x)));
+});
+
 test('nothing crashes on what may be missing', () => {
   const empty = {
     league: { league_id: '1', name: 'X', season: '2027', settings: {}, roster_positions: null },

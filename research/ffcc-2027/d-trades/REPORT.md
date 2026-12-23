@@ -7,7 +7,7 @@ Last version, December 23, after the statistics review and two looks of the foot
 
 ## 1. The short version
 
-1. **The promises now hold in real football.** (REAL players, points and prices; invented rosters; six seasons, 72 leagues) To win now: 4.9 points a week promised in August and 4.9 [4.4, 5.3] arrived; before week 9 6.3 and 6.0 [5.3, 6.7]. For later: +728 next-year value promised in August and +823 [490, 1,156] arrived; before week 9 +937 and +1,172 [935, 1,410]. (On that scale the 24th player of the list is worth about 2,600, the 60th about 1,000.)
+1. **The promises now hold in real football.** (REAL players, points and prices; invented rosters; six seasons, 72 leagues) To win now: 4.9 points a week promised in August and 4.9 [4.4, 5.3] arrived; before week 9 6.3 and 6.0 [5.3, 6.7]. For later: +732 next-year value promised in August and +825 [493, 1,157] arrived; before week 9 +938 and +1,172 [935, 1,410]. (On that scale the 24th player of the list is worth about 2,600, the 60th about 1,000.)
 2. **On real rosters too.** (REAL, 520 dynasty leagues of 2020) To win now 5.8 promised and 4.7 [4.5, 5.0] arrived, so about 81% of it; for later +902 and +1,062 [982, 1,150]. Managers who bought points that same day got 3.9 [3.2, 4.6] from their own trade, and the engine's best idea for the same team would have brought 5.1 [4.3, 5.8]. The difference, +1.2 [0.1, 2.1], is just outside chance, for the third version of the engine that was tried on these leagues. Nobody was asked whether they would have said yes.
 3. **One in five still goes wrong.** Injuries and surprises stay. Under two points a week a proposal is a coin flip, so none is shown.
 4. **Own opinions make a trade finder look much better than it is.** (REAL points, invented leagues) Let it choose the best of 10,000 possible trades with own projections at full weight, and it promises 11.9 points a week. 6.5 arrive.
@@ -34,10 +34,11 @@ a walk-away point; never invent a probability of acceptance. Then try to break i
   Which goals make sense depends on the title chance: contender, middle, rebuilder. In redraft leagues only "win now" exists.
 - **Quarterbacks.** In Superflex no proposal leaves you or a partner with fewer than two of the 26 best quarterbacks. One that leaves you fewer than three says what the third is worth: about 2 points a week on real players, most of it not in the numbers.
 - **What the numbers leave out stands under the proposal, in one sentence each:** you give clearly more than you get ("open at the full price"); a player counts as out until the end (four in ten such players came back); a team without a chance pays with its own first.
-- **A shorter version of every deal** (`simpler`): the fewest pieces that keep both main players and three quarters of the gain. REAL points: 19% of the proposals have one, with 4.9 pieces cut to 3.6. Followed instead of the long version it brought -0.36 points a week [-0.65, -0.07] in a trade to win now, and -245 [-328, -161] next-year value in a trade for later (72 league dates)
+- **A shorter version of every deal** (`simpler`): the fewest pieces that keep both main players and three quarters of the gain. REAL points: 19% of the proposals have one, with 4.9 pieces cut to 3.6. Followed instead of the long version it brought -0.36 points a week [-0.65, -0.07] in a trade to win now, and -230 [-321, -139] next-year value in a trade for later (72 league dates)
 - **Untouchable players and picks** can be named, yours and theirs (`untouchable`).
 - **Finding.** For each rival the 11 most useful pieces of both teams are combined up to 3 for 2. A fast line-up check (exact when everybody always plays) removes most of them.
   Then the engine of B checks the best ones exactly, and the best version of each target is improved piece by piece over both full rosters.
+- **Only additional cuts count.** After a rookie draft a roster may stand above the limit until the cuts of August. Those cuts come with or without a trade, so they are not charged to it, and a player the trade saves counts for it, on both sides. (Before the repair five players too many left three proposals or none of ten, `review/DISAGREEMENTS.md`, section 8.)
 - **Rules are assertions.** One owner per player and pick, roster size with cuts, injured reserve and taxi, picks already traded away, a legal line-up for both teams, trade deadline. A trade that breaks one is not shown.
 - **Reasons in words** for both sides, a level (they should refuse, long shot, could go either way, good reason) and the direction: how often accepted trades look like this one.
 
@@ -94,14 +95,14 @@ With `list` they add up too, and the window is 1.13 to 1.32 times: the closest q
 
 | | Before the football review | After it | **Now** |
 |---|---|---|---|
-| Seasons, leagues, proposals | 4, 12, 835 for now | 6, 36, 2,224 for now | 6, 36, 2,227 for now |
+| Seasons, leagues, proposals | 4, 12, 835 for now | 6, 36, 2,224 for now | 6, 36, 2,229 for now |
 | August, win now: points promised, arrived | 4.6, 4.4 | 4.9, 4.9 | **4.9, 4.9 [4.4, 5.3]** |
-| ... line-up worse | 28% | 19% | **19%** |
-| ... next-year value promised, arrived | -545, -514 | -448, -670 | **-462, -472 [-648, -296]** |
+| ... line-up worse | 28% | 19% | **20%** |
+| ... next-year value promised, arrived | -545, -514 | -448, -670 | **-459, -482 [-678, -286]** |
 | Week 9, win now: points promised, arrived | 5.6, 5.2 | 5.9, 5.6 | **6.3, 6.0 [5.3, 6.7]** |
 | ... line-up worse | 24% | 21% | **20%** |
-| August, later: next-year value promised, arrived | +900, **-34** | +685, +754 | **+728, +823 [490, 1,156]** |
-| Week 9, later: next-year value promised, arrived | +1,032, +448 | +838, +1,154 | **+937, +1,172 [935, 1,410]** |
+| August, later: next-year value promised, arrived | +900, **-34** | +685, +754 | **+732, +825 [493, 1,157]** |
+| Week 9, later: next-year value promised, arrived | +1,032, +448 | +838, +1,154 | **+938, +1,172 [935, 1,410]** |
 
 The first column is the reviewer's sample (2023 to 2026), the others have six seasons and other leagues, so compare promise with result, not column with column.
 On 15,698 accepted trades 90 [76, 107] of 100 promised points of next-year value arrived with the old pick growth, 117 [98, 133] after the pick correction and 107 [89, 124] now (REAL, `results/lasting_check_curve.json`).
@@ -204,31 +205,31 @@ Every team is once the owner; its best three proposals per goal are followed to 
 
 | | Proposals | Points a week promised | Arrived | Line-up worse | Next-year value promised | Arrived |
 |---|---|---|---|---|---|---|
-| **August, win now** | 1,140 | 4.9 | 4.9 [4.4, 5.3] | 19% | -462 | -472 [-648, -296] |
-| ... contender | 300 | 6.3 | 7.2 [4.8, 9.5] | 9% | -940 | -731 [-1,168, -294] |
-| ... middle | 639 | 4.5 | 4.1 [3.3, 4.8] | 21% | -410 | -472 [-751, -192] |
-| ... rebuilder | 201 | 3.8 | 4.0 [2.7, 5.4] | 28% | +108 | +24 [-592, 641] |
-| ... promised 2 to 4 | 400 | 3.2 | 3.2 [2.5, 3.9] | 26% | -248 | -372 [-602, -141] |
-| ... promised 4 or more | 740 | 5.7 | 5.7 [5.1, 6.3] | 16% | -582 | -521 [-730, -312] |
-| **Before week 9, win now** | 1,087 | 6.3 | 6.0 [5.3, 6.7] | 20% | -418 | -276 [-629, 77] |
-| ... contender | 354 | 8.6 | 8.2 [6.1, 10.4] | 13% | -1,028 | -955 [-1,483, -427] |
+| **August, win now** | 1,142 | 4.9 | 4.9 [4.4, 5.3] | 20% | -459 | -482 [-678, -286] |
+| ... contender | 300 | 6.4 | 7.2 [4.9, 9.5] | 9% | -935 | -729 [-1,164, -294] |
+| ... middle | 639 | 4.5 | 4.1 [3.3, 4.9] | 21% | -409 | -477 [-759, -194] |
+| ... rebuilder | 203 | 3.8 | 3.9 [2.5, 5.3] | 29% | +109 | -23 [-642, 596] |
+| ... promised 2 to 4 | 395 | 3.2 | 3.2 [2.5, 3.9] | 26% | -246 | -360 [-606, -114] |
+| ... promised 4 or more | 747 | 5.7 | 5.7 [5.1, 6.3] | 16% | -576 | -538 [-778, -297] |
+| **Before week 9, win now** | 1,087 | 6.3 | 6.0 [5.3, 6.7] | 20% | -418 | -276 [-629, 76] |
+| ... contender | 354 | 8.6 | 8.2 [6.1, 10.4] | 13% | -1,027 | -956 [-1,485, -428] |
 | ... middle | 357 | 5.9 | 5.5 [5.1, 5.9] | 21% | -389 | -275 [-739, 190] |
 | ... rebuilder | 376 | 4.4 | 4.5 [3.2, 5.8] | 26% | +127 | +386 [194, 578] |
 | ... promised 2 to 4 | 258 | 3.1 | 3.3 [1.9, 4.7] | 29% | +0 | +132 [21, 243] |
-| ... promised 4 or more | 829 | 7.3 | 6.8 [5.9, 7.7] | 17% | -546 | -411 [-901, 79] |
-| **August, later** | 1,203 | -1.4 | -1.1 [-2.1, 0.0] | 55% | +728 | +823 [490, 1,156] |
-| ... contender | 240 | 0.5 | 0.6 [-1.0, 2.1] | 41% | +489 | +557 [326, 788] |
-| ... middle | 606 | 0.0 | 0.2 [-0.3, 0.6] | 49% | +543 | +636 [267, 1,004] |
-| ... rebuilder | 357 | -5.3 | -4.3 [-6.7, -1.9] | 74% | +1,217 | +1,316 [707, 1,925] |
-| **Before week 9, later** | 1,260 | -2.6 | -2.6 [-4.3, -0.9] | 62% | +937 | +1,172 [935, 1,410] |
-| ... contender | 327 | 0.7 | 0.7 [-0.4, 1.7] | 46% | +575 | +766 [573, 959] |
+| ... promised 4 or more | 829 | 7.3 | 6.8 [5.9, 7.7] | 17% | -545 | -412 [-901, 78] |
+| **August, later** | 1,216 | -1.4 | -1.0 [-2.1, 0.0] | 55% | +732 | +825 [493, 1,157] |
+| ... contender | 248 | 0.5 | 0.6 [-1.0, 2.1] | 42% | +496 | +546 [313, 779] |
+| ... middle | 611 | 0.0 | 0.2 [-0.3, 0.6] | 49% | +549 | +652 [314, 990] |
+| ... rebuilder | 357 | -5.3 | -4.2 [-6.7, -1.8] | 74% | +1,227 | +1,317 [708, 1,926] |
+| **Before week 9, later** | 1,260 | -2.6 | -2.6 [-4.3, -0.9] | 62% | +938 | +1,172 [935, 1,410] |
+| ... contender | 327 | 0.7 | 0.7 [-0.4, 1.7] | 46% | +576 | +766 [573, 960] |
 | ... middle | 348 | 0.4 | 0.5 [-1.4, 2.4] | 47% | +676 | +1,037 [602, 1,472] |
-| ... rebuilder | 585 | -6.2 | -6.4 [-9.0, -3.7] | 80% | +1,287 | +1,455 [1,133, 1,777] |
+| ... rebuilder | 585 | -6.2 | -6.3 [-9.0, -3.7] | 80% | +1,287 | +1,455 [1,133, 1,778] |
 
 - **Points: what is promised arrives, on average.** Single trades miss widely: about one in five leaves you with a worse line-up, one in four when only 2 to 4 points were promised.
-- **Next-year value: right on average since the last correction.** About four of five proposals "for later" are really worth more a year later (76% in August, 82% before week 9).
+- **Next-year value: right on average since the last correction.** About four of five proposals "for later" are really worth more a year later (77% in August, 82% before week 9).
 - **A rebuilder pays for the future with 4 to 7 points a week.** That is a lost season. It is only worth it if five seasons count for you (`f-seasons/REPORT.md`).
-- Trades that bring in a third or fourth-round pick were rare (42 in August) and brought less than they promised (+654 promised and +252 [-448, 953] arrived). Take such picks as a bonus, not as payment.
+- Trades that bring in a third or fourth-round pick were rare (40 in August) and brought less than they promised (+650 promised and +238 [-457, 933] arrived). Take such picks as a bonus, not as payment.
 
 ### 8.2 Real rosters, one season
 REAL: 520 dynasty leagues of 2020 (421 Superflex) as they stood before their first accepted trade of weeks 2 to 9: real rosters, records, expert lists of that day, points to week 16, prices a year later. For four teams per league, the two that traded that day and two others.
@@ -368,8 +369,8 @@ The remedy is not a cleverer score. Do not send redraft proposals without your o
 | Capability | Class | Why |
 |---|---|---|
 | Legal two-team proposals with cuts, reasons for both sides and rule checks (dynasty) | Ready for production integration review | REAL players, 36 leagues at two dates, six seasons: 4.9 promised and 4.9 arrived in August, 6.3 and 6.0 before week 9. REAL rosters, 520 leagues of one season: 5.8 and 4.7. No proposal broke a rule. Never run on your leagues; whether people accept is unknown |
-| The same deal with fewer pieces | Ready for production integration review | REAL points: 19% of the proposals have one, with 4.9 pieces cut to 3.6. Followed instead of the long version it brought -0.36 points a week [-0.65, -0.07] in a trade to win now, and -245 [-328, -161] next-year value in a trade for later (72 league dates) |
-| Next-year value that counts only what lasts | Ready for production integration review | REAL: 107 [89, 124] of 100 promised points arrived in 15,698 accepted trades; +728 promised and +823 [490, 1,156] arrived in August, +937 promised and +1,172 [935, 1,410] arrived before week 9 in 36 replayed leagues |
+| The same deal with fewer pieces | Ready for production integration review | REAL points: 19% of the proposals have one, with 4.9 pieces cut to 3.6. Followed instead of the long version it brought -0.36 points a week [-0.65, -0.07] in a trade to win now, and -230 [-321, -139] next-year value in a trade for later (72 league dates) |
+| Next-year value that counts only what lasts | Ready for production integration review | REAL: 107 [89, 124] of 100 promised points arrived in 15,698 accepted trades; +732 promised and +825 [493, 1,157] arrived in August, +938 promised and +1,172 [935, 1,410] arrived before week 9 in 36 replayed leagues |
 | Any price list by rank (`list`), for the app's own values | Promising but requires further validation | Same proposals on every scale (tested); the price per rank is REAL but measured with expert ranks, dynasty only |
 | Pulling own opinions toward the consensus by a measured share, smaller inside a position | Ready for production integration review | REAL points, invented leagues: 7 seasons, promise and result agree (7.8 and 7.1); measured on workstream E's model, so measure it for your ranking |
 | Same finder in redraft leagues | Promising but requires further validation | SYNTHETIC, 40 fresh leagues: +3.4 promised, +2.6 [1.7, 3.5] arrived, 29% of the deals bad for you, the partner loses in 31%. Needs redraft prices and your own reason |

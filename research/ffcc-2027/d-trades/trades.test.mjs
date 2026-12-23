@@ -175,6 +175,15 @@ test('Superflex: no proposal leaves you or a partner with fewer than two startin
       if (+id !== t.rosterId) continue; const w = p.warnings.filter((x) => x.code === 'quarterbacks'); assert.equal(w.length, now < 3 && now < was ? 1 : 0); if (w.length) assert.match(T.describe(d, p).join(' '), /starting quarterbacks? left/); } } }
   assert.ok(shown >= 10 && sent >= 3, `${shown} shown, ${sent} sides with fewer quarterbacks`);
 });
+test('rosters above the limit (after the rookie draft) still get proposals, and only additional cuts count', () => {
+  const full = league('dynastySfTep', 4), act = (t) => t.players.filter((id) => !t.taxi.includes(id) && !t.reserve.includes(id)), limit = full.league.roster_positions.length;
+  for (const t of full.teams.slice(0, 4)) while (act(t).length < limit + 4) t.players.push(full.freeAgents.pop()); // four teams have not cut yet
+  const d = deskFor(full, { me: 1, sims: 60 }), l = T.findTrades(d, { show: 5 }); assert.ok(l.filter((p) => p.goal === 'now').length >= 3 && l.filter((p) => p.goal === 'later').length >= 3, `${l.length} proposals`);
+  const price = (x) => d.worth(x).price, tot = (x) => x.reduce((a, b) => a + price(b), 0); let saves = 0;
+  for (const p of l) { assert.equal(d.problems(p.trade).length, 0); for (const e of Object.values(p.sides)) { const u = e.utility, due = d.engine.due(e.rosterId); assert.equal(due.length, e.rosterId <= 4 ? 4 : 0); assert.ok(!u.cuts.some((c) => due.includes(c)), 'a cut that is due anyway is not charged'); saves += u.saved.length;
+    assert.ok(Math.abs(e.market.net - (tot(e.gets) - tot(e.gives.filter((x) => !u.spare.includes(keyOf(x)))) - tot(u.cuts) + tot(u.saved) + tot(u.pickups))) < 1e-6); } }
+  assert.ok(saves > 0, 'some deals save a player'); const p = T.refine(d, l).find((x) => x.sides[1].utility.saved.length); if (p) { assert.match(T.describe(d, p).join(' '), /whom you would have to cut otherwise/); assert.match(T.describeShort(d, p).join(' '), /Saves you/); }
+});
 test('must: every proposal contains the wanted player, or the one to sell, also after the improvement', () => {
   const d = deskFor(L, { me: 1, sims: 50 }), of = (p, id) => new Set(p.trade.legs.find((l) => l.from === id)?.assets.map(keyOf)), all = T.findTrades(d, { show: 30 });
   const his = all[0].head, partner = all[0].partner, mine = all[0].mine;

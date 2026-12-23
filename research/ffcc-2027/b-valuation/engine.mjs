@@ -204,7 +204,6 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
     m /= learning; return { gain: m - full.mean, sdSeason: Math.sqrt(rest / learning + Math.max(0, m2 / learning - m * m)) };
   }
   const playable = (t) => t.players.filter((id) => !t.taxi?.includes(id) && !t.reserve?.includes(id));
-  const base = teams.map((t) => weekly(playable(t))); let odds0 = null; const titles0 = new Float32Array(sims * teams.length), baseline = () => (odds0 ??= sim.run(base, titles0));
   const avgLineup = (s) => sum(s.mean.slice(0, Math.max(1, sim.reg))) / Math.max(1, sim.reg);
 
   // Title odds per extra lineup point, one number per team: makes "linear" evaluations almost free.
@@ -229,6 +228,10 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
     }
     return { ids, cuts, pickups };
   }
+  // Before the cuts of August a roster may stand above the limit (Sleeper lets you draft and trade there). Those players are lost with or without a trade, so
+  // every move is compared with the roster AFTER the cuts that are due anyway: only additional cuts count against a trade, and a player it saves counts for it.
+  const due = new Map(teams.map((t) => [t.rosterId, playable(t).length > limit ? rosterAfter(t.rosterId, {}).cuts : []]));
+  const base = teams.map((t) => weekly(playable(t).filter((id) => !due.get(t.rosterId).includes(id)))); let odds0 = null; const titles0 = new Float32Array(sims * teams.length), baseline = () => (odds0 ??= sim.run(base, titles0));
 
   // Quantity 3. moves: { rosterId: { add, drop } }. Returns one result per team involved. titleNoise = one standard error of the title change.
   function utility(moves, { method = 'season' } = {}) {
@@ -238,7 +241,8 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
     return Object.fromEntries(ids.map((id) => {
       const { i, cuts, pickups } = info[id], lineup = avgLineup(stats[i]) - avgLineup(base[i]), g = season ? null : leverage(i), d = (k) => (now ? now[i][k] - baseline()[i][k] : g[k] * lineup); let noise = null;
       if (season) { let q = 0; const m = d('title'); for (let s = i; s < titles.length; s += teams.length) q += (titles[s] - titles0[s] - m) ** 2; noise = Math.sqrt(q) / sims; }
-      return [id, { lineupPerWeek: lineup, wins: d('wins'), playoffs: d('playoffs'), title: d('title'), titleNoise: noise, titleNow: baseline()[i].title, cuts, pickups }];
+      const out = new Set(moves[id].drop), must = due.get(id); // saved: stays only because of this move; spare: given away, but would have been cut anyway
+      return [id, { lineupPerWeek: lineup, wins: d('wins'), playoffs: d('playoffs'), title: d('title'), titleNoise: noise, titleNow: baseline()[i].title, cuts: cuts.filter((c) => !must.includes(c)), pickups, saved: must.filter((c) => !cuts.includes(c) && !out.has(c)), spare: must.filter((c) => out.has(c)) }];
     }));
   }
 
@@ -280,19 +284,20 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
     const u = utility({ [rosterId]: { add, drop: own } }, opts)[rosterId], sign = own.length ? -1 : 1;
     return { ...total(list), utility: { ...u, lineupPerWeek: sign * u.lineupPerWeek, wins: sign * u.wins, playoffs: sign * u.playoffs, title: sign * u.title, owned: own.length > 0 } };
   }
-  // Both sides of a trade, same shape as evaluate(). Every net is received - given - forced cuts + free-agent pickups.
+  // Both sides of a trade, same shape as evaluate(). Every net is received - given - forced cuts + free-agent pickups and saved players. A given player who had to be cut anyway costs nothing.
   // The market part also says how the sides compare under the package rule and how many accepted real trades were at least this lopsided.
   const owns = (id, l) => { const t = teams[index.get(id)]; if (!t) throw new Error(`unknown roster ${id}`); if (new Set(playersOf(l)).size < playersOf(l).length) throw new Error('the same player twice'); for (const x of l) if (isPick(x) ? (x.ownerRosterId ?? id) !== id : !t.players.includes(typeof x === 'object' ? x.id : x)) throw new Error(`roster ${id} does not own ${isPick(x) ? 'this pick' : typeof x === 'object' ? x.id : x}`); };
   function trade({ a, b, aGives = [], bGives = [] }, opts) {
     owns(a, aGives); owns(b, bGives);
     const u = utility({ [a]: { add: playersOf(bGives), drop: playersOf(aGives) }, [b]: { add: playersOf(aGives), drop: playersOf(bGives) } }, opts), side = (id, get, give) => {
-      const [g, l, c, f] = [get, give, u[id].cuts, u[id].pickups].map(total), net = (q) => Object.fromEntries(['value', 'points', 'aboveReplacement', 'price12', 'price24', 'futureAboveReplacement'].filter((k) => k in g[q]).map((k) => [k, g[q][k] - l[q][k] - c[q][k] + f[q][k]]));
+      const lost = give.filter((x) => isPick(x) || !u[id].spare.includes(typeof x === 'object' ? x.id : x)), more = [...u[id].pickups, ...u[id].saved];
+      const [g, l, c, f] = [get, lost, u[id].cuts, more].map(total), net = (q) => Object.fromEntries(['value', 'points', 'aboveReplacement', 'price12', 'price24', 'futureAboveReplacement'].filter((k) => k in g[q]).map((k) => [k, g[q][k] - l[q][k] - c[q][k] + f[q][k]]));
       const m = [get, give].map((q) => q.map((x) => parts(x).market)), R = sideValue(m[0], m[1], market.rule), G = sideValue(m[1], m[0], market.rule), ratio = G > 0 && R > 0 ? R / G : null;
       const long = net('longTerm'), at = (list, h, gap) => sum(list.map((x) => nextYear(parts(x), h, gap))); // paper gains fade
-      YEARS.forEach((k, h) => { long[k] = at(get, h, true) - at(give, h, true) - at(u[id].cuts, h, false) + at(u[id].pickups, h, false); });
+      YEARS.forEach((k, h) => { long[k] = at(get, h, true) - at(lost, h, true) - at(u[id].cuts, h, false) + at(more, h, false); });
       return { market: { value: net('market').value, received: R, given: G, ratio, asLopsided: ratio && market.medianGap > 1 ? 2 * (1 - cdf(Math.abs(Math.log(ratio)) * 0.6745 / Math.log(market.medianGap))) : null, source: market.label }, production: net('production'), longTerm: long, utility: u[id] };
     };
     return { [a]: side(a, bGives, aGives), [b]: side(b, aGives, bGives) };
   }
-  return { evaluate, trade, utility, rosterAfter, replacement, baseline: () => Object.fromEntries(baseline().map((o, i) => [teams[i].rosterId, { ...o, lineup: avgLineup(base[i]) }])), leverage: (id) => leverage(index.get(id)), weekly, model, sim };
+  return { evaluate, trade, utility, rosterAfter, due: (id) => due.get(id), replacement, baseline: () => Object.fromEntries(baseline().map((o, i) => [teams[i].rosterId, { ...o, lineup: avgLineup(base[i]) }])), leverage: (id) => leverage(index.get(id)), weekly, model, sim };
 }

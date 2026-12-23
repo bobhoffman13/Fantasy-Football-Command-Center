@@ -212,7 +212,7 @@ function derived(f) {
 function careful(f, answers, w) {
   return [
     (answers.points.ok || answers.trades.ok) &&
-      `Say "better" or "worse" only from ${CLEAR} points a game up. Below, the sign was right in 53 to 57 of 100 trades.`,
+      `A gain below ${CLEAR} points a game is close to a coin toss: the sign was right in 53 to 57 of 100 trades.`,
     f.list.source === 'dynasty' &&
       !f.scored &&
       'You have no list for this season. A dynasty list was right a little less often, even corrected for age.',
@@ -236,6 +236,7 @@ function careful(f, answers, w) {
       `Expensive but not on your ranking: ${names(f.list.lost, 8)}. They count as bench players.`,
     f.list.mine.length > 0 && `Your own players without a rank count as bench players: ${names(f.list.mine, 6)}.`,
     f.rules.odd.length && f.rules.spread < BIG_RULE && `Small scoring differences are ignored: ${names(f.rules.odd)}.`,
+    f.moved.length > 0 && `More players on taxi or injured reserve than this league has spots for, the rest counts as active: ${names(f.moved, 12)}.`,
     f.noAge && `Without an age, counted as 26: ${count(f.noAge, 'player')}.`,
     f.draft.used && `Already used and left out: ${count(f.draft.used, 'traded pick')}.`,
     answers.lineup.ok &&

@@ -5,7 +5,7 @@ The app now has a tested way into every engine. Ranks are enough for most answer
 REAL = measured on real data. SYNTHETIC = invented leagues. ASSUMED = my guess.
 
 ## What it does, and how to call it
-`toLab()` takes the app's objects as they are and returns the input of all engines. `check()` says which of eight questions may be answered, and why not. Nine invented leagues in Sleeper's shape run through everything (SYNTHETIC): Superflex with tight-end premium, 1QB, redraft, median games, 8 to 14 teams, preseason to week 9, empty slots, injured reserve, taxi. 73 tests pass, also with the file readers of the repaired app.
+`toLab()` takes the app's objects as they are and returns the input of all engines. `check()` says which of eight questions may be answered, and why not. Nine invented leagues in Sleeper's shape run through everything (SYNTHETIC): Superflex with tight-end premium, 1QB, redraft, median games, 8 to 14 teams, preseason to week 9, empty slots, injured reserve, taxi. 89 tests pass, also with the file readers of the repaired app.
 
 ```js
 const ctx = await loadLeagueContext(id), own = getProfiles().find((p) => p.type === 'redraft'); // a list for THIS season
@@ -39,7 +39,8 @@ node research/ffcc-2027/adapter/try.mjs <Sleeper name> --want "Max Roe"         
 Also `--sell "Jon Doe"` (who pays for him?), `--with "part of a team name"` (only this partner), `--keep "Jon Doe, 2028 1st"` (never offered). A question that fits only one of the leagues is answered there.
 It reads Sleeper and FantasyCalc (no key, nothing is sent but the name) and writes one text file per league into `ffcc-try` in the home folder: up to ten proposals in two lines each with "Would you send it? yes / no", and
 below them what must be compared with Sleeper first: slots, scoring, own picks, points of the twelve dearest players, every team. It refuses a folder inside a git repository, because the files name rivals.
-**If fewer than five of ten get a yes, do not build the page.** Tried against an invented Sleeper only (`try.test.mjs`), because this lab may not reach the real one. It is also the shortest complete example of how the engines are called.
+**If fewer than five of ten get a yes, do not build the page.** Tried against an invented Sleeper only (`try.test.mjs`), because this lab may not reach the real one. The test includes a rehearsal with untidy leagues: no owner, no draft order, a smaller taxi squad, two new teams, odd names, a passed deadline.
+When rosters stand above the limit after the rookie draft, it says who has to cut how many. Two of theirs for one of yours saves them a player then. It is also the shortest complete example of how the engines are called.
 
 ## What it derives, and how good that is
 REAL, preseason ranks of 2021 to 2026, curves from earlier seasons only, points a game, 95% intervals over six seasons:
@@ -76,7 +77,7 @@ REAL, right in % at a predicted gap of under 1 / 1 to 2 / 2 to 4 / over 4 points
 Unknown league type, keeper and best-ball leagues, slots or scoring rules without numbers, rules worth 0.5 points a game between positions (six points per passing touchdown: 3.6 for a quarterback, REAL), a finished regular season, a week without schedule, unknown players, a player on two rosters, a list with too few players at a position, a weekly file for another week, trades after the deadline. Used picks are left out. It refuses only the questions that are touched.
 
 ## For the engines: found here, corrected since
-Points 1 to 8 are corrected in the engines, each with a test (`b-valuation/engine.test.mjs`, `c-picks/picks.test.mjs`, `d-trades/trades.test.mjs`); only 9 is open, because it is a change of the app.
+Points 1 to 9 are corrected in the engines or here, each with a test (`b-valuation/engine.test.mjs`, `c-picks/picks.test.mjs`, `d-trades/trades.test.mjs`); only 10 is open, because it is a change of the app.
 1. A dynasty league known only by `settings.type: 2` silently ran as redraft. The engines now read Sleeper's own number and refuse a league whose kind nobody states (`leagueKind`).
 2. A season written as text let a used pick through. Seasons are compared as numbers.
 3. The desk ignored the real schedule. It is passed on.
@@ -85,7 +86,8 @@ Points 1 to 8 are corrected in the engines, each with a test (`b-valuation/engin
 6. `taxi: null` or `reserve: null` crashed the desk. Both count as empty.
 7. RB/WR and WR/RB were two kinds of player. Kinds are sorted and hold only positions the league starts. Eight such players now cost 1.3 seconds a search; six cost 103 before.
 8. In the play-off weeks beaten teams played again. The season simulation refuses to run after the first play-off week; ties count half a win.
-9. **Open.** App, `js/api/fantasycalc.js:71`: `if (!sid) continue;` drops the pick rows. Collect `{ name: entry.player.name, value: entry.value }` and return them as `map.picks`. Until then picks cost what they did in real trades.
+9. Rosters above the limit, as after a rookie draft: cuts that are due anyway were charged to every trade, so the search found three proposals or none. Only additional cuts count now. Players who no longer fit on taxi or injured reserve count as active.
+10. **Open.** App, `js/api/fantasycalc.js:71`: `if (!sid) continue;` drops the pick rows. Collect `{ name: entry.player.name, value: entry.value }` and return them as `map.picks`. Until then picks cost what they did in real trades.
 
 ## Limits
 - No archive of projections exists. The forecast is a stand-in and contains the ranks, so it agrees too easily. One without ranks disagrees on 41 / 31 / 18 / 4% of trades, but is right less often (49 / 54 / 64 / 85).

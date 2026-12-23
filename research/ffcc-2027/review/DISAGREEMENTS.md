@@ -42,7 +42,7 @@ Seven fresh reviewers who wrote none of the work. Their reports stay as they wer
 | Two pick engines, a used pick worth 3,234 in one and 0 in the other | One rule. Both engines agree within 5%, a used pick is worth nothing | New test |
 | Players with two positions: 0.6 seconds became 15.3 | Cause removed, not only the order sorted. Six such players: 103 seconds, now 1.4 | `engines-check.mjs`, still exact in 250 rosters |
 | In week 17 six teams "can still win" | The simulation refuses to run after the first play-off week | New test |
-| Missing fields change answers without a word | `adapter/check()` names what is missing and refuses, question by question | 73 tests |
+| Missing fields change answers without a word | `adapter/check()` names what is missing and refuses, question by question | 89 tests |
 | Yearly refresh: commands spread over three reports | One page and one command that works on a copy (`shared/params/`) | Run once completely |
 | Dense code, 109 characters a line | **Not changed.** It gets formatted once, when a file is copied into the app | - |
 | 77 hours to build everything in, against "6.5 hours a year" in the architecture report | Overtaken by reviews 6 and 7: 8 hours that are certain, 22 more only after a trade was accepted; care 12.5 hours a year with the PC | Roadmap |
@@ -72,12 +72,12 @@ Seven fresh reviewers who wrote none of the work. Their reports stay as they wer
 | Finding | What happened | Checked by |
 |---|---|---|
 | The summary said 77 hours, the roadmap added up to 92. Five parts with about 30 hours carry every win the lab measured | New roadmap: these five parts first. Everything else is a wish and says so | The reviewer's table of hours and wins |
-| A trade page for 22 hours before anybody has seen whether its proposals are any good | A script writes ten proposals per league as text. No page unless the owner would send five of them | `adapter/try.mjs`, 6 tests, runs against an invented Sleeper |
+| A trade page for 22 hours before anybody has seen whether its proposals are any good | A script writes ten proposals per league as text. No page unless the owner would send five of them | `adapter/try.mjs`, 21 tests, runs against an invented Sleeper |
 | The free player who would start: planned as a new page in September | A line on Home in January, one player a week, from one point on | `review/6/home-pickup.mjs`: the best one named in 100% instead of 1% of the weeks |
 | One proposal has 148 words, one team's list takes 11 minutes to read | Two lines, 46 words; the rest behind a tap; three proposals, not ten | 206 proposals counted |
 | The history job drops every league that is not renewed on the first day, and nobody would notice | Repaired, and one sentence for Home when it stops | 14 tests |
 | "6.5 hours of care a year" is the version without the PC | 6.5 without it, 12.5 with it as today, about 20 with everything in the old roadmap | - |
-| The handoff forgot files that the engines need | New table, made with the reviewer's script | `review/6/weigh.mjs`: nothing missing |
+| The handoff forgot files that the engines need | New table, and a check that reads it: only the 37 named files in an empty folder | `review/handoff_files.mjs`: all their tests pass there; part of `verify.sh` |
 | `refresh.sh` with one part put the other parts' old files back without a word | The option is gone. Renewing the files is no step any more: a forgotten year costs 0.15 points in a projection | `review/6/forgotten.sh` |
 | "In a year you would know" whether your own forecasts are good | Wrong, it takes more than four seasons. The five dated forecasts are out of the plan | Section N of the ledger |
 | Opening the app without a connection saves about a second as long as the leagues still need one | Moved behind everything else | - |
@@ -100,6 +100,23 @@ The reviewer replayed 936 team seasons with and without the product, with own co
 
 **Where reviewers 6 and 7 differ.** Reviewer 6 stops the trade page if the owner would not send five of ten proposals. Reviewer 7 shows that sending is not enough: only a yes counts. The roadmap uses both gates, one after the other.
 **A useful surprise.** A trade to win now did not cost wins in the year after (+0.5 [0.3, 0.7]), although its market value falls by about 470. What is lost is the price, not the player's points, at least for a year.
+
+## 8. A fault that no reviewer found
+**Rosters above the limit.** After a rookie draft most dynasty teams hold more players than the league allows, until the cuts of August. Sleeper lets them draft and trade in that state.
+The engines charged every trade with the cuts a team has to make anyway. With five players too many one league got three proposals instead of ten, the other none, and nothing said why: in the weeks in which the plan wants to use the script.
+All test leagues had legal rosters, so seven reviewers and all tests missed it. It came out when the coordinator sent odd rosters through the finished script.
+Now every move is compared with the roster after the cuts that are due. Only additional cuts count against a trade; a player it saves counts for it, on both sides. Eight to ten proposals in all twelve cases tried, and the script names who has too many players.
+| Check | Result |
+|---|---|
+| 12 invented leagues within the limit, old and new engine | The same to the last digit, texts included |
+| The replay with real players: 13 of 864 teams had been above the limit, 11 of them in August 2021 | Repeated. For later +732 promised, +825 [493, 1,157] arrived (before: +728, +823); to win now unchanged at 4.9 and 4.9, 20% instead of 19% bad |
+| The win review: 2021 and one league of 2022 repeated, 72 team seasons | The totals stay: one more trade in each dynasty league +2.50 wins a year [1.91, 3.08], +0.21 titles [0.13, 0.30] |
+| The 520 real leagues of 2020 | Not touched: their size was set to the largest roster |
+
+**A rehearsal of the first real run found three more.** Eighteen untidy states that happen in real life went through the finished script. When a league shrinks its taxi squad or switches off injured reserve, it said "0 proposals" without a reason;
+now the surplus players stand on the active roster, with a note. Two leagues with the same name overwrote each other's file. With nothing to propose, the text still asked for ten marks. The rehearsal is now a test (`adapter/try.test.mjs`).
+
+**What follows.** Tests with tidy leagues are not enough. The first run against the real Sleeper will find more of this kind, which is why it comes before any page.
 
 ## Results of the lab that contradict each other
 | Two results | What we do |

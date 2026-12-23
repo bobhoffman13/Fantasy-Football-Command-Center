@@ -201,17 +201,18 @@ export function createTradeDesk(L, opts = {}) {
 
   // ---- full evaluation from every participant's side
   // Next-year value: a gap between the sides counts as far as it lasts; whom you cut is gone completely, whom you pick up is there completely.
+  // A team above the roster limit has to cut with or without the trade: x.cuts are only the additional ones, x.saved stay because of the trade, x.spare are given but were lost anyway.
   const NET = { price: (w) => w.price };
   function evaluate(trade, { method = 'season' } = {}) {
     const sides = sidesOf(trade), moves = Object.fromEntries([...sides].map(([id, s]) => [id, { add: onlyPlayers(s.gets), drop: onlyPlayers(s.gives) }])), u = mine.utility(moves, { method }), uc = changed ? engine.utility(moves, { method }) : u, out = {};
     for (const [id, s] of sides) {
-      const x = id === me ? u[id] : uc[id], c = x.cuts.map(worth), f = x.pickups.map(worth), g = s.gets.map(worth), l = s.gives.map(worth), net = (h) => sum(g, h) - sum(l, h) - sum(c, h) + sum(f, h), get = sum(g, NET.price) || 1e-9, give = sum(l, NET.price) || 1e-9, best = [...g, ...l].reduce((p, q) => (q.price > p.price ? q : p));
+      const x = id === me ? u[id] : uc[id], c = x.cuts.map(worth), f = [...x.pickups, ...x.saved].map(worth), g = s.gets.map(worth), l = s.gives.map(worth), lost = l.filter((w) => !x.spare.includes(w.key)), net = (h) => sum(g, h) - sum(lost, h) - sum(c, h) + sum(f, h), get = sum(g, NET.price) || 1e-9, give = sum(l, NET.price) || 1e-9, best = [...g, ...l].reduce((p, q) => (q.price > p.price ? q : p));
       out[id] = {
         rosterId: id, name: team.get(id).name, gives: s.gives, gets: s.gets, mode: profile(id).mode,
         market: { net: net(NET.price), get, give, ratio: get / give, spread: Math.sqrt(sum([...g, ...l], (w) => w.spread ** 2)) },
         production: { points: net((w) => w.engine.production.points), aboveReplacement: net((w) => w.engine.production.aboveReplacement) },
-        utility: { lineupPerWeek: x.lineupPerWeek, wins: x.wins, playoffs: x.playoffs, title: x.title, titleBefore: x.titleNow, cuts: x.cuts, pickups: x.pickups },
-        longTerm: { price12: sum(g, (w) => (id === me ? w.gapMine : w.gap)) - sum(l, (w) => (id === me ? w.gapMine : w.gap)) - sum(c, (w) => (id === me ? w.laterMine : w.later)) + sum(f, (w) => (id === me ? w.laterMine : w.later)), engine12: net((w) => w.engine.longTerm.price12), futureAboveReplacement: net((w) => w.engine.longTerm.futureAboveReplacement ?? 0) },
+        utility: { lineupPerWeek: x.lineupPerWeek, wins: x.wins, playoffs: x.playoffs, title: x.title, titleBefore: x.titleNow, cuts: x.cuts, pickups: x.pickups, saved: x.saved, spare: x.spare },
+        longTerm: { price12: sum(g, (w) => (id === me ? w.gapMine : w.gap)) - sum(lost, (w) => (id === me ? w.gapMine : w.gap)) - sum(c, (w) => (id === me ? w.laterMine : w.later)) + sum(f, (w) => (id === me ? w.laterMine : w.later)), engine12: net((w) => w.engine.longTerm.price12), futureAboveReplacement: net((w) => w.engine.longTerm.futureAboveReplacement ?? 0) },
         opinion: changed && id === me ? x.lineupPerWeek - uc[id].lineupPerWeek : 0, // part of the weekly gain that rests on the owner's own (already shrunk) projections
         givesBest: l.includes(best), getsBest: g.includes(best), pieces: { gives: l.length, gets: g.length },
       };

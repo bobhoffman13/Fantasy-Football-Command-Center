@@ -18,14 +18,14 @@
   -0.07
  ],
  "nextYear": [
-  108,
-  23,
-  193
+  118,
+  36,
+  201
  ],
  "now": {
-  "of": 2227,
-  "shorter": 349,
-  "piecesBefore": 4.87,
+  "of": 2229,
+  "shorter": 348,
+  "piecesBefore": 4.86,
   "piecesAfter": 3.44,
   "pointsPromised": -0.58,
   "points": [
@@ -33,29 +33,29 @@
    -0.65,
    -0.07
   ],
-  "nextYearPromised": 105,
+  "nextYearPromised": 108,
   "nextYear": [
-   108,
-   23,
-   193
+   118,
+   36,
+   201
   ]
  },
  "later": {
-  "of": 2463,
-  "shorter": 524,
-  "piecesBefore": 4.94,
+  "of": 2476,
+  "shorter": 530,
+  "piecesBefore": 4.93,
   "piecesAfter": 3.65,
   "pointsPromised": 0.07,
   "points": [
-   -0.09,
-   -0.43,
-   0.26
+   -0.06,
+   -0.34,
+   0.23
   ],
-  "nextYearPromised": -139,
+  "nextYearPromised": -140,
   "nextYear": [
-   -245,
-   -328,
-   -161
+   -230,
+   -321,
+   -139
   ]
  }
 }

@@ -105,7 +105,9 @@ test('an offer in words gets an answer', async () => {
     star = (r) => r.players.filter((id) => app.consensus.has(id)).sort((a, b) => app.consensus.get(b).value - app.consensus.get(a).value);
   const [his, mine] = [star(app.rosters[1])[1], star(app.rosters[0])[2]],
     ask = (offer) => quiet(['me', '--league', 'old oaks', '--offer', offer]);
-  const [f] = await ask(`${name(his).toUpperCase()} + 2029 2nd for ${name(mine)}`);
+  const [f] = await ask(`${name(his).toUpperCase()} + 2029 2nd for ${name(mine)}`),
+    [turned] = await ask(`${name(his)} + 2nd 2029 for ${name(mine)}`);
+  assert.equal(turned.text, f.text, '"2nd 2029" is the same pick');
   assert.ok(['take', 'ask', 'change', 'no'].includes(f.answer), f.answer);
   assert.match(f.text, /They send .* for .*\./);
   assert.match(f.text, /^(Take it|Worth it, but not yet|Not like this|Say no)/m);
@@ -145,6 +147,25 @@ test('one player wanted, one for sale, one partner, one never offered', async ()
   await assert.rejects(ask('--with', 'no such team'), /No team is called/);
 });
 
+test('rosters above the limit after the rookie draft: says who has to cut, and still finds proposals', async () => {
+  const { rosters, consensus } = world.app,
+    taken = new Set(rosters.flatMap((r) => r.players)),
+    free = [...consensus.keys()].filter((id) => !taken.has(id)),
+    was = rosters.map((r) => r.players);
+  const [none] = await quiet(['me', '--league', 'old oaks']);
+  assert.doesNotMatch(none.text, /Cuts are due/);
+  rosters[0].players = [...was[0], ...free.slice(-4)];
+  rosters[4].players = [...was[4], ...free.slice(-8, -4)];
+  try {
+    const [f] = await quiet(['me', '--league', 'old oaks']);
+    assert.match(f.text, /Cuts are due\.\*\* The limit is \d+ active players\. You hold \d too many; on value you would drop .*\. Too many hold .* \(\d\):/);
+    assert.ok(f.proposals >= 8, `${f.proposals} proposals`);
+    assert.match(f.text, /Saves (you|them)/);
+  } finally {
+    rosters.forEach((r, i) => (r.players = was[i]));
+  }
+});
+
 test('nothing is written into a git repository, and mistakes are named', async () => {
   const here = new URL('.', import.meta.url).pathname,
     before_ = readdirSync(here).length;
@@ -155,4 +176,82 @@ test('nothing is written into a git repository, and mistakes are named', async (
   await assert.rejects(quiet(['me', '--leage', 'x']), /I do not know "--leage"/);
   await assert.rejects(quiet(['me', '--league', 'xyz']), /No league fits. You have: .*Old Oaks/);
   await assert.rejects(quiet(['me'], { env: { SLEEPER_BASE: 'http://127.0.0.1:9' } }), /Sleeper did not answer/);
+});
+
+// The first real run will meet leagues that are less tidy than invented ones. Every state here happens in real life.
+const JANUARY = { season: '2027', league_season: '2027', league_create_season: '2028', season_type: 'post', week: 18, display_week: 18 },
+  MARCH = { season: '2028', league_season: '2028', league_create_season: '2028', season_type: 'off', week: 0, display_week: 1 },
+  NOVEMBER = { season: '2027', league_season: '2027', season_type: 'regular', week: 9, display_week: 9 },
+  OVER = { status: 'complete', season: '2027' },
+  RENEWED = { status: 'pre_draft', season: '2028' };
+const league = (change = () => {}, { seed = 1, week = 9, id = '951', name = 'Old Oaks', preset = 'dynastySfTep', ...top } = OVER) => {
+  const { app } = sleeperApp(preset, { seed, week: top.season === '2028' ? undefined : week });
+  Object.assign(app.league, { league_id: id, name, ...top });
+  change(app);
+  return app;
+};
+const STATES = {
+  'January, the season is over': [league(), JANUARY],
+  'March, the league has not been renewed yet': [league(), MARCH],
+  'a team without an owner': [
+    league((a) => {
+      a.rosters[5].owner_id = null;
+      a.users = a.users.filter((u) => u.user_id !== 'u6');
+    }),
+    JANUARY,
+  ],
+  'renewed, no draft created yet': [league((a) => (a.drafts = []), RENEWED), MARCH],
+  'renewed, a draft without an order': [league((a) => a.drafts.forEach((d) => Object.assign(d, { season: '2028', status: 'pre_draft', draft_order: null, slot_to_roster_id: null })), RENEWED), MARCH],
+  'the taxi squad shrinks from four spots to two': [league((a) => (a.league.settings.taxi_slots = 2)), JANUARY, /More players on taxi or injured reserve than this league has spots for/],
+  'injured reserve is switched off': [
+    league((a) => {
+      a.league.settings.reserve_slots = 0;
+      a.rosters[0].reserve = [a.rosters[0].players[3]];
+    }),
+    JANUARY,
+    /the rest counts as active: .*\(1\)/,
+  ],
+  'two new teams without players': [
+    league((a) => {
+      a.league.total_rosters = 14;
+      for (const id of [13, 14]) a.rosters.push({ roster_id: id, owner_id: null, players: null, starters: null, reserve: null, taxi: null, settings: {} });
+    }, RENEWED),
+    MARCH,
+  ],
+  'nobody has traded a pick': [league((a) => (a.tradedPicks = [])), JANUARY],
+  'team names with stars, pipes and line breaks': [league((a) => a.users.forEach((u, i) => (u.metadata = { team_name: ['**Win\nNow**', 'A | B', '# 1 _Team_', '`code`'][i % 4] }))), JANUARY],
+  'a kicker and a defence in the line-up': [league((a) => a.league.roster_positions.splice(-2, 2, 'K', 'DEF')), JANUARY],
+};
+test('league states of real life: always proposals, never an odd word', async (t) => {
+  for (const [name, [app, state, says]] of Object.entries(STATES))
+    await t.test(name, async () => {
+      world = { leagues: new Map([[app.league.league_id, app]]), state, app };
+      const [f] = await quiet(['me'], { home: mkdtempSync(join(home, 'state-')) });
+      assert.ok(f.proposals >= 5, `${f.proposals} proposals: ${f.text.slice(0, 300)}`);
+      assert.doesNotMatch(f.text, /undefined|NaN|\[object|null/);
+      if (says) assert.match(f.text, says);
+    });
+});
+
+test('nothing to propose: the text says why and does not ask for ten marks', async () => {
+  const one = async (app, state, ...argv) => {
+    world = { leagues: new Map([[app.league.league_id, app]]), state, app };
+    return (await quiet(['me', ...argv], { home: mkdtempSync(join(home, 'state-')) }))[0].text;
+  };
+  const late = league((a) => (a.league.settings.trade_deadline = 8), { ...OVER, status: 'in_season' }),
+    closed = league((a) => (a.league.settings.disable_trades = 1), { ...OVER, status: 'in_season' }),
+    usual = league(),
+    worst = usual.rosters[0].players.filter((id) => usual.consensus.has(id)).sort((a, b) => usual.consensus.get(a).value - usual.consensus.get(b).value)[0];
+  assert.match(await one(late, NOVEMBER), /The trade deadline was week 8/);
+  assert.match(await one(closed, NOVEMBER), /Trading is switched off in this league/);
+  const sell = await one(usual, JANUARY, '--sell', usual.players[worst].full_name);
+  assert.match(sell, /Who pays for .*\? (No idea\. A proposal has to|\d+ ideas?\.)/);
+  assert.doesNotMatch(sell, /Mark each one/);
+});
+
+test('two leagues with the same name get two files', async () => {
+  const [a, b] = [league(), league(() => {}, { ...OVER, seed: 2, id: '952' })];
+  world = { leagues: new Map([a, b].map((x) => [x.league.league_id, x])), state: JANUARY, app: a };
+  const files = await quiet(['me'], { home: mkdtempSync(join(home, 'state-')) });
+  assert.deepEqual(files.map((f) => f.file.split('/').at(-1)).sort(), ['oldoaks-951.md', 'oldoaks-952.md']);
 });

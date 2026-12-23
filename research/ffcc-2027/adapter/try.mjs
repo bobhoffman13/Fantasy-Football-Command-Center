@@ -5,8 +5,8 @@
 //     --list my-dynasty.csv         your own order; it counts as an opinion (15%), the market's order for the rest
 //     --season-list my-2027.csv     your order for this season, once there is one
 //     --offer "Jon Doe + 2028 1st for Max Roe"   answers an offer: what they send for what they want from you
-//     --want "Max Roe"              what would he cost me? Up to five offers for him
-//     --sell "Jon Doe"              who pays for him? Up to five offers with him
+//     --want "Max Roe"              what would he cost me? Offers for him, the cheapest first
+//     --sell "Jon Doe"              who pays for him? Offers with him
 //     --with "part of a team name"  only ideas with this team
 //     --keep "Jon Doe, 2028 1st"    never offer these
 //     --out folder                  where the files go, otherwise ffcc-try in your home folder
@@ -214,12 +214,16 @@ function report(app, o = {}) {
     const l = chosen.filter((x) => x.goal === goal);
     return [`## ${title}`, '', ...(l.length ? l.flatMap((p, i) => proposalText(D, p, from + i)) : ['Nothing that is worth sending.', ''])];
   };
-  const intro = ask
-    ? [`${ask.title} ${many(chosen.length, 'idea')}.`, 'Every one reaches a goal of yours and gives them a reason. Nobody knows whether they say yes.']
-    : [
-        `${many(chosen.length, 'proposal')}. Mark each one: would you send it? If fewer than five of ten get a yes, do not build the page.`,
-        'Nobody knows whether they say yes. The gain is what the engine expects if they do.',
-      ];
+  const unsure = 'Nobody knows whether they say yes.',
+    intro = !chosen.length
+      ? [`${ask ? `${ask.title} ` : ''}No idea. A proposal has to reach a goal of yours, give them a reason and keep both rosters legal, and nothing does.`]
+      : ask
+        ? [`${ask.title} ${many(chosen.length, 'idea')}.`, `Every one reaches a goal of yours and gives them a reason. ${unsure}`]
+        : [
+            `${many(chosen.length, 'proposal')}. Mark each one: would you send it? If fewer than five of ten get a yes, do not build the page.`,
+            `${unsure} The gain is what the engine expects if they do.`,
+          ];
+  if (!ask) intro.push(...cutsDue(D));
   return {
     proposals: chosen.length,
     text: [
@@ -232,6 +236,18 @@ function report(app, o = {}) {
       ...about,
     ].join('\n'),
   };
+}
+
+/** Between the rookie draft and the season Sleeper lets rosters stand above the limit. Those cuts come anyway: the time for two-for-one. */
+function cutsDue(D) {
+  const over = D.L.teams.map((t) => ({ id: t.rosterId, name: t.name, due: D.engine.due(t.rosterId) })).filter((x) => x.due.length),
+    mine = over.find((x) => x.id === D.me),
+    others = over.filter((x) => x !== mine).sort((a, b) => b.due.length - a.due.length);
+  if (!over.length) return [];
+  const text = [`**Cuts are due.** The limit is ${D.limit} active players.`];
+  if (mine) text.push(`You hold ${mine.due.length} too many; on value you would drop ${mine.due.map((x) => T.label(D, x)).join(', ')}. Two of yours for one better player saves you a cut.`);
+  if (others.length) text.push(`Too many hold ${others.map((x) => `${x.name} (${x.due.length})`).join(', ')}: two of theirs for one of yours saves them a cut.`);
+  return ['', text.join(' ')];
 }
 
 /** "What would he cost me?", "Who pays for him?", "What could I do with them?" */
@@ -291,7 +307,11 @@ const plain = (s) =>
 /** Finds players and picks by the words somebody types. */
 function names(D) {
   const teamOf = new Map(D.L.teams.flatMap((t) => t.players.map((id) => [id, t.rosterId]))),
-    pickIn = (word) => word.match(/(20\d\d)\D+([1-9])(?:st|nd|rd|th)?/i);
+    pickIn = (word) => {
+      const a = word.match(/(20\d\d)\D+([1-9])(?:st|nd|rd|th)?/i), // "2028 1st"
+        b = word.match(/([1-9])(?:st|nd|rd|th)\D+(20\d\d)/i); // "1st 2028"
+      return a ? { season: Number(a[1]), round: Number(a[2]) } : b ? { season: Number(b[2]), round: Number(b[1]) } : null;
+    };
   const player = (word, teams) => {
     const among = [...teamOf].filter(([, team]) => teams.includes(team)).map(([id]) => ({ id, name: D.who(id).name })),
       full = among.filter((x) => plain(x.name) === plain(word)),
@@ -302,8 +322,8 @@ function names(D) {
     return l[0].id;
   };
   const pick = (word, holder) => {
-    const [, season, round] = pickIn(word),
-      l = D.team.get(holder).picks.filter((p) => p.season === Number(season) && p.round === Number(round)),
+    const { season, round } = pickIn(word),
+      l = D.team.get(holder).picks.filter((p) => p.season === season && p.round === round),
       named = l.filter((p) => plain(word).includes(plain(D.team.get(p.origRosterId).name))),
       own = l.filter((p) => p.origRosterId === holder);
     const [hit] = named.length ? named : own.length ? own : l;
@@ -386,7 +406,8 @@ export async function run(argv, { env = process.env, log = console.log, home = h
       not.push(`${league.name}: ${e.message}`); // a question often fits only one of the leagues
       continue;
     }
-    const file = join(out, `${plain(league.name) || league.league_id}${asked ? `-${asked}` : ''}.md`);
+    const twin = wanted.some((l) => l !== league && plain(l.name) === plain(league.name)), // two leagues can have the same name
+      file = join(out, `${plain(league.name) || 'league'}${twin || !plain(league.name) ? `-${league.league_id}` : ''}${asked ? `-${asked}` : ''}.md`);
     writeFileSync(file, r.text);
     files.push({ file, league: league.name, ...r });
     log(`${league.name}: ${o.offer ? 'answered' : many(r.proposals, asked ? 'idea' : 'proposal')}, ${file}`);

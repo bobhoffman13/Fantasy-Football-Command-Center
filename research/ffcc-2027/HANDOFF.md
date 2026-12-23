@@ -96,7 +96,7 @@ and it decides step 3. An extra accepted trade in August is worth +0.65 wins [0.
 | Acceptance | No percentages. Reasons, levels, directions |
 
 ## The files each step needs
-Checked by running the tests in a folder with nothing but these files (2026-12-23).
+Checked by `review/handoff_files.mjs`: it runs these tests in an empty folder with nothing but these files and the app's `js/`.
 | Step | Take | Leave |
 |---|---|---|
 | 1 Releases | `a-audit/core/invented-fixtures.mjs`, `a-audit/combined/*.patch`, `move-tests.mjs` | The three single patches of the audits, they are merged already |

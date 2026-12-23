@@ -17,6 +17,7 @@ export -f part only_research
 { echo "part 'research commits touch only research/' only_research"
   echo "part 'public safety scan' $PY research/ffcc-2027/review/public_safety_scan.py"
   echo "part 'app tests (unchanged app)' node --test 'test/**/*.test.mjs'"
+  echo "part 'handoff names every file it needs' node research/ffcc-2027/review/handoff_files.mjs"
   git ls-files -co --exclude-standard 'research/ffcc-2027/**/*.test.mjs' | xargs -n1 dirname | sort -u | while read -r d; do echo "part 'js  ${d#research/ffcc-2027/}' node --test $d/*.test.mjs"; done
   git ls-files -co --exclude-standard 'research/ffcc-2027/**/test_*.py' | sort | while read -r t; do echo "part 'py  ${t#research/ffcc-2027/}' $PY -W ignore $t"; done
 } | tr '\n' '\0' | xargs -0 -P "${JOBS:-3}" -I{} bash -c '{}'

@@ -144,7 +144,7 @@ treat a package at 80% of the star's price as even, in 1QB one at 85 to 100%. In
 |---|---|---|
 | `market` | consensus price as a range (`low`, `value`, `high`), for trades also the ratio and the estimated share of real accepted trades that were at least as lopsided (bell shape on the log scale ASSUMED) | no |
 | `production` | points and points above replacement for the rest of this season | no |
-| `utility` | change of lineup points, wins, play-off and title odds, forced cuts, pickups, and `titleNoise` (one standard error; ignore changes smaller than twice this) | yes |
+| `utility` | change of lineup points, wins, play-off and title odds, `cuts` the move forces (only those that are not due anyway), pickups, players it `saved` from the cuts, and `titleNoise` (one standard error; ignore changes smaller than twice this) | yes |
 | `longTerm` | expected price in 12 and 24 months, points above replacement in years 2 to 5 | no |
 
 ```js

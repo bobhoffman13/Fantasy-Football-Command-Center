@@ -48,6 +48,21 @@ for (const key of Object.keys(PRESETS)) test(`${key}: legal rosters, no-op trade
   assert.deepEqual(engineFor(L, { sims: 300 }).trade({ a: 1, b: 2, aGives: [top(t1, 0)], bGives: [top(t2, 1)] }), engineFor(L, { sims: 300 }).trade({ a: 1, b: 2, aGives: [top(t1, 0)], bGives: [top(t2, 1)] })); assert.ok(startingSlots(L.league).length > 0);
 });
 
+test('above the roster limit: judged like the same team after the cuts that are due anyway', () => {
+  const L = makeLeague('dynastySfTep', { seed: 4 }), limit = activeRosterLimit(L.league), t1 = L.teams[0], active = (t) => t.players.filter((id) => !t.taxi.includes(id) && !t.reserve.includes(id));
+  while (active(t1).length < limit + 3) t1.players.push(L.freeAgents.pop()); const e = engineFor(L, { sims: 300 }), due = e.due(1); assert.equal(due.length, 3); assert.deepEqual(e.due(2), []);
+  const cut = { ...L, teams: L.teams.map((t) => (t === t1 ? { ...t, players: t.players.filter((id) => !due.includes(id)) } : t)) }, f = engineFor(cut, { sims: 300 }); // the same league, cuts already made
+  assert.deepEqual(e.baseline(), f.baseline(), 'the same title chances before any trade');
+  // receivers only, so that the bench needs the same positions before and after
+  const val = (id) => e.evaluate(id, 3).market.value, wr = (t) => active(t).filter((id) => L.universe.byId.get(id).pos === 'WR' && !due.includes(id)).sort((a, b) => val(b) - val(a)), [A, B, C] = wr(t1), [X, Y, Z] = wr(L.teams[1]);
+  const go = (engine, gives, gets) => engine.trade({ a: 1, b: 2, aGives: gives, bGives: gets })[1], extra = (x) => [x.utility.cuts.length, x.utility.saved.length, x.utility.spare.length, x.utility.pickups.length];
+  const one = go(e, [A], [X]), same = go(f, [A], [X]); assert.deepEqual(extra(one), [0, 0, 0, 0], 'one for one costs no additional player');
+  for (const k of ['lineupPerWeek', 'wins', 'playoffs', 'title']) near(one.utility[k], same.utility[k], 1e-12, k); near(one.market.value, same.market.value, 1e-9); near(one.longTerm.price12, same.longTerm.price12, 0.01 * val(A), 'next year');
+  const spare = go(e, [A, due[0]], [X]); assert.deepEqual(spare.utility.spare, [due[0]]); for (const [x, y] of [[spare.market.value, one.market.value], [spare.longTerm.price12, one.longTerm.price12], [spare.utility.lineupPerWeek, one.utility.lineupPerWeek]]) near(x, y, 1e-9, 'a player who has to go anyway costs nothing');
+  const two = go(e, [B, C], [X]); assert.deepEqual(extra(two), [0, 1, 0, 0]); near(two.market.value, val(X) - val(B) - val(C) + val(two.utility.saved[0]), 1e-9, 'two for one saves a player');
+  const more = go(e, [A], [Y, Z]); assert.deepEqual(extra(more), [1, 0, 0, 0]); near(more.market.value, val(Y) + val(Z) - val(A) - val(more.utility.cuts[0]), 1e-9, 'one for two costs one more');
+});
+
 test('learning during the season never lowers a lineup and leaves a no-op trade at zero', () => {
   const L = makeLeague('dynastySfTep', { seed: 2 }), a = engineFor(L, { sims: 100 }).baseline(), g = engineFor(L, { sims: 100, learning: 12 }), b = g.baseline(); for (const id of Object.keys(a)) assert.ok(b[id].lineup > a[id].lineup); assert.equal(g.trade({ a: 1, b: 2 })[1].utility.lineupPerWeek, 0);
 });

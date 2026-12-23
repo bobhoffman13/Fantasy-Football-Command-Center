@@ -104,3 +104,16 @@ EXECUTED with the engine as it stood from 15:31 to 16:08 UTC (only row 8 looks a
 Causes, counted in all 3,021 proposals. **A.** A young star leaves far under his price (67 of 1,441 win-now proposals under 87%): right as the last step of a negotiation, wrong as the first offer. One sentence is enough: "Open at the full price." **B.** From week 9 on injured reserve counts as out for the year. REAL: 42% of 83 such players in the top 200 played again in weeks 14 to 17 (`2/reserve.mjs`). Say so beside the trade. **C.** The partner keeps one quarterback or none (row 4). **D.** The third quarterback leaves, mostly uncounted (row 10). **E.** A first for crumbs: do not show a gain under 150 (22 proposals). **F.** A team without a chance pays with its own early first (7 proposals). Style: 76% have five pieces, of real trades only 30% have five or more. At most three would cost 1.5 points: show the smallest version that still works beside it.
 
 **Would I follow it now?** JUDGEMENT: yes, both lists. Last time I refused the value list, now its promise arrived in each of five seasons. I would take the top three, strike out by hand what the table above shows, and open at the full price. No single proposal is a sure thing: in week 9 one win-now trade in five left the team worse off. Not checked: whether real managers say yes, FantasyCalc's own order (mine are expert lists), redraft, the screens, any season after these six.
+
+## What was done with it (by the coordinator, after both looks)
+
+| Proposal | Done | Result |
+|---|---|---|
+| Row 5, take out the lower limit late in the season | Yes | Same 24 leagues, before week 9: middle teams +1.0 points a week [0.1, 2.0], next-year value -30 [-119, 104] |
+| Row 4, two quarterbacks for the partner as well | Yes, also in three-team trades, sequences and counter-offers | -0.2 points a week in August [-0.3, -0.1], nothing before week 9. The honest price of a deal the other side can live with |
+| Row 2, say so when the market's list is missing | Yes, in `adapter/gate.mjs` | Test added |
+| Row 10 and causes A, B, E, F: sentences | Yes: third quarterback, "open at the full price" under 87%, out until the end, paying with the own early first. Gains for later under 150 are not shown | Tests added |
+| Style: a shorter version beside the long one | Yes, `simpler` in `d-trades/trades.mjs` | See section 3 of the trade report |
+| Notes per manager | Not here. A small task on the roadmap | |
+
+All tests of the trade engine were run again on this version (`d-trades/REPORT.md`, sections 4a and 8).

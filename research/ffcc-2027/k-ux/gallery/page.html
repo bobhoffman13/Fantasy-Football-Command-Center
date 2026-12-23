@@ -63,7 +63,7 @@
   <section><h2>Watch them move</h2><div class="films"></div></section>
   <section><h2>How they differ</h2><div class="three"></div></section>
   <!--REVIEW-->
-  <section><h2>What is real here</h2><p class="fine">Players, teams, managers and results are invented. Buttons change only the sample. The designs were tested in an emulated iPhone, not yet on a real one.</p></section>
+  <section><h2>What is real here</h2><p class="fine">Players, teams, managers and results are invented. Buttons change only the sample, and "Open Sleeper" opens nothing here. The designs were tested in an emulated iPhone, not yet on a real one.</p></section>
 </main>
 <div class="bar"><a class="btn" data-open>Try it</a><button class="btn main" type="button" data-pick></button></div>
 <script type="application/json" id="data">/*DATA*/</script>
@@ -72,7 +72,7 @@ const D = JSON.parse(document.getElementById('data').textContent), $ = (q, r = d
 const KEEP = 'ffcc-gallery', read = () => { try { return JSON.parse(localStorage.getItem(KEEP)) || {}; } catch { return {}; } }, S = { q: 0, i: 0, picks: {}, ...read() };
 const save = () => { try { localStorage.setItem(KEEP, JSON.stringify(S)); } catch { /* private window */ } };
 const night = matchMedia('(prefers-color-scheme: dark)'), dark = () => (S.theme || (night.matches ? 'dark' : 'light')) === 'dark', wide = matchMedia('(min-width: 1000px)');
-const M = D.moments, C = D.designs, track = $('.track'), pic = (c, m) => `gallery/img/${c.id}-${m.id}-${dark() ? 'dark' : 'light'}.webp`, href = (c, m) => (c.link || `${c.id}/index.html`) + (c.link ? '' : `#${m.id === 'hurt' ? 'home' : m.id}`);
+const M = D.moments, C = D.designs, track = $('.track'), pic = (c, m) => `gallery/img/${c.id}-${m.id}-${dark() ? 'dark' : 'light'}.webp`, href = (c, m) => `${c.link || `${c.id}/index.html`}#${m.id === 'hurt' ? 'home' : m.id}`;
 
 $('.moments').innerHTML = M.map((m, k) => `<button type="button" data-q="${k}">${m.name}</button>`).join('');
 $('.names').innerHTML = C.map((c, k) => `<button type="button" data-i="${k}">${c.name}</button>`).join('');

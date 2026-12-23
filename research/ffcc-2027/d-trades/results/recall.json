@@ -7,17 +7,17 @@
  "overall": {
   "shortlist 7": {
    "bestGainShare": [
-    0.896,
-    0.828,
-    0.951
+    0.897,
+    0.829,
+    0.952
    ],
    "top10TargetsFound": [
-    0.57,
-    0.487,
-    0.661
+    0.569,
+    0.486,
+    0.659
    ],
    "gainShareOfTop10": [
-    0.498,
+    0.499,
     0.424,
     0.583
    ],
@@ -26,18 +26,18 @@
   "shortlist 11": {
    "bestGainShare": [
     0.977,
-    0.96,
-    0.989
+    0.961,
+    0.99
    ],
    "top10TargetsFound": [
-    0.8,
-    0.729,
-    0.862
+    0.804,
+    0.732,
+    0.866
    ],
    "gainShareOfTop10": [
-    0.749,
-    0.681,
-    0.813
+    0.752,
+    0.685,
+    0.817
    ],
    "worstBestGainShare": 0.854
   },
@@ -53,9 +53,9 @@
     0.96
    ],
    "gainShareOfTop10": [
-    0.858,
-    0.796,
-    0.916
+    0.859,
+    0.797,
+    0.918
    ],
    "worstBestGainShare": 0.813
   }
@@ -66,9 +66,9 @@
    "withoutAnyTrade": 0,
    "shortlist 7": {
     "bestGainShare": [
-     0.883,
+     0.885,
      0.818,
-     0.939
+     0.943
     ],
     "top10TargetsFound": [
      0.527,
@@ -80,15 +80,15 @@
      0.31,
      0.528
     ],
-    "cpuMs": 123,
-    "quickCandidates": 1764,
-    "exact": 118
+    "cpuMs": 137,
+    "quickCandidates": 1527,
+    "exact": 113
    },
    "shortlist 11": {
     "bestGainShare": [
      0.977,
-     0.952,
-     0.997
+     0.953,
+     0.999
     ],
     "top10TargetsFound": [
      0.857,
@@ -96,19 +96,19 @@
      0.935
     ],
     "gainShareOfTop10": [
-     0.789,
-     0.705,
-     0.873
+     0.786,
+     0.703,
+     0.868
     ],
-    "cpuMs": 209,
-    "quickCandidates": 9544,
-    "exact": 196
+    "cpuMs": 239,
+    "quickCandidates": 8403,
+    "exact": 193
    },
    "shortlist 18": {
     "bestGainShare": [
-     0.989,
+     0.99,
      0.978,
-     0.999
+     1
     ],
     "top10TargetsFound": [
      0.978,
@@ -120,11 +120,11 @@
      0.865,
      0.963
     ],
-    "cpuMs": 507,
-    "quickCandidates": 52073,
-    "exact": 510
+    "cpuMs": 615,
+    "quickCandidates": 47891,
+    "exact": 509
    },
-   "exhaustiveQuickCandidates": 580535
+   "exhaustiveQuickCandidates": 553243
   },
   "full league, up to 2 for 2 | dynastySfTep | later": {
    "leagues": 3,
@@ -136,18 +136,18 @@
      0.994
     ],
     "top10TargetsFound": [
-     0.767,
-     0.667,
-     0.833
+     0.758,
+     0.6,
+     0.875
     ],
     "gainShareOfTop10": [
-     0.656,
-     0.551,
-     0.754
+     0.658,
+     0.495,
+     0.774
     ],
-    "cpuMs": 134,
-    "quickCandidates": 950,
-    "exact": 111
+    "cpuMs": 140,
+    "quickCandidates": 780,
+    "exact": 98
    },
    "shortlist 11": {
     "bestGainShare": [
@@ -156,18 +156,18 @@
      1
     ],
     "top10TargetsFound": [
-     0.822,
+     0.858,
      0.8,
-     0.833
+     0.9
     ],
     "gainShareOfTop10": [
-     0.785,
-     0.768,
-     0.797
+     0.827,
+     0.777,
+     0.861
     ],
-    "cpuMs": 223,
-    "quickCandidates": 4768,
-    "exact": 200
+    "cpuMs": 279,
+    "quickCandidates": 4116,
+    "exact": 191
    },
    "shortlist 18": {
     "bestGainShare": [
@@ -181,15 +181,15 @@
      1
     ],
     "gainShareOfTop10": [
-     0.946,
-     0.91,
+     0.953,
+     0.928,
      0.969
     ],
-    "cpuMs": 577,
-    "quickCandidates": 28222,
-    "exact": 498
+    "cpuMs": 769,
+    "quickCandidates": 25293,
+    "exact": 481
    },
-   "exhaustiveQuickCandidates": 468738
+   "exhaustiveQuickCandidates": 323086
   },
   "full league, up to 2 for 2 | dynasty1QbTep | now": {
    "leagues": 13,
@@ -210,7 +210,7 @@
      0.391,
      0.641
     ],
-    "cpuMs": 26,
+    "cpuMs": 27,
     "quickCandidates": 1804,
     "exact": 50
    },
@@ -230,7 +230,7 @@
      0.642,
      0.835
     ],
-    "cpuMs": 46,
+    "cpuMs": 52,
     "quickCandidates": 8284,
     "exact": 101
    },
@@ -250,7 +250,7 @@
      0.636,
      0.87
     ],
-    "cpuMs": 97,
+    "cpuMs": 123,
     "quickCandidates": 31620,
     "exact": 199
    },
@@ -275,7 +275,7 @@
      0.143,
      0.98
     ],
-    "cpuMs": 30,
+    "cpuMs": 39,
     "quickCandidates": 521,
     "exact": 37
    },
@@ -295,8 +295,8 @@
      0.24,
      0.987
     ],
-    "cpuMs": 66,
-    "quickCandidates": 3175,
+    "cpuMs": 89,
+    "quickCandidates": 3174,
     "exact": 139
    },
    "shortlist 18": {
@@ -315,18 +315,18 @@
      0.534,
      1
     ],
-    "cpuMs": 209,
-    "quickCandidates": 19331,
-    "exact": 478
+    "cpuMs": 269,
+    "quickCandidates": 19251,
+    "exact": 480
    },
-   "exhaustiveQuickCandidates": 213679
+   "exhaustiveQuickCandidates": 181424
   }
  },
  "quickAgainstEngine": {
   "now": {
    "n": 5550,
-   "correlation": 0.876,
-   "meanAbsoluteDifference": 0.611
+   "correlation": 0.872,
+   "meanAbsoluteDifference": 0.616
   }
  }
 }

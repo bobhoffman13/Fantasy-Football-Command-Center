@@ -13,8 +13,21 @@ Seven fresh reviewers who wrote none of the work. Their reports stay as they wer
 | 0.78 for two players against a star belongs to one price scale (0.94 on the other) | The scale is named wherever the number stands; the desk uses the real-price curve | `a6_market` |
 | The owner's own rankings were never tested, and no forecast was written down in advance | **Open.** Five dated forecasts are step 2 of the roadmap | - |
 
-## 2. Football
-To be added.
+## 2. Football (`2-football.md`, two looks)
+| Finding | What happened | Checked by |
+|---|---|---|
+| The growth of a pick was measured on one price scale, its price on another. "More value for next year" gave good players away for thirds and fourths | Both on the scale of the price. Late picks come in in 62 of 1,580 such proposals, before in 80% | Second look: the promise arrived in each of five seasons |
+| The owner's own list was believed completely, although the summary said it was not | The market's order makes the prices, the owner's list is an opinion and counts 15%. If the market's list is missing, the page says so. **Owner decision:** let it count fully (`ownListIs`) | Eight noisy lists: 3.7 points promised, the market's list sees 3.6; before 4.1 and 2.9 |
+| "Sell firsts in January" | Withdrawn. Sell when the pick is on the clock | Known slots cost 1.20 times as much after the NFL Draft |
+| The report said 6% of the trades go wrong; with real players one in four did | Every text now says one in five, and one in four for small promises | 72 replayed leagues, 520 real ones |
+| Under two points a week a proposal is a coin flip | The limit is two points | Under 2 points 30 to 36% went wrong, from 4 points on 12 to 20% |
+| Superflex teams were left with too few quarterbacks | Never fewer than two, for the owner and, since the second look, for the partner | None in 3,021 proposals for the owner |
+| "Send the offer on the Monday after a rival lost his starter" (the reviewer's idea) | Tested on 17,784 lost starters, not built. The reviewer found a hole in the lab's test: against the weeks before, such teams trade 1.1 percentage points more often [0.5, 1.8], not 0.2. They still pay no more, and 91% buy nobody | Second look, own code |
+| "A point should cost less late in the season" (the reviewer's idea) | Built, found wrong by the reviewer, taken out | Middle teams get 1.0 points a week more without it [0.1, 2.0] |
+| "Watch the bye weeks" (the reviewer's idea) | Not built, 0.03 wins a season | Second look |
+
+**What the PI got wrong.** The first test on real rosters counted stars who were missing in the source as free agents. That gave single trades up to 8,500 in value. Thrown away, corrected, run again; the headline moved by a tenth of a point.
+**Where opinions still differ.** The PI raised the weight of ageing from 65% to 100% after a look at the replays. The reviewer calls it sound because it takes the age table at its word, but notes that the table, the PI's test and the reviewer's test share the same seasons. Only the summer of 2027 can settle it.
 
 ## 3. Software (`3-software.md`)
 | Finding | What happened | Checked by |
@@ -35,9 +48,9 @@ To be added.
 ## 4. Mobile design (`4-mobile-design.md`)
 | Finding | What happened | Checked by |
 |---|---|---|
-| None of the three ends with right line-ups in Sleeper after a starter is ruled out | Revision pass by the three authors (`k-ux/REVISION.md`): the Sleeper list stays until ticked, moves slot by slot | see the reports of the three designs |
+| None of the three ends with right line-ups in Sleeper after a starter is ruled out | Revision pass by the three authors (`k-ux/REVISION.md`): the Sleeper list stays until ticked, moves slot by slot | 37 tests of the three designs, six screen sizes without an error |
 | Three designs, three verdicts on the same trade | One shared verdict from one rule, with the limit at which it would flip | `k-ux/shared/demo.test.mjs` |
-| The sample league contradicted itself (needs, trade partner, "is set" while a swap waits) | Built again from one world; ten tests keep it consistent | same |
+| The sample league contradicted itself (needs, trade partner, "is set" while a swap waits) | Built again from one world; ten tests keep it consistent. During the revision two authors found one more: a line-up was "set" although a safer man sat on the bench. Repaired in the shared arithmetic, not in the pages | same |
 | Ranking: Desk as the base, Broadcast's type and draft screen, War Room's Sleeper list | **Open on purpose.** The authors do not judge their own work and nobody asked the owner. Eight moments, five seconds each, on the owner's phone decide | - |
 
 ## 5. Data and privacy (`5-data-privacy.md`)

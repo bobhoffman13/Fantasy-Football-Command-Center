@@ -204,6 +204,10 @@ The budget is not recorded. In 73% of league years the biggest spender used 95 t
 - 1QB in 2021: 50 package trades are too few to confirm anything.
 - Buying injured players: 533 trades, interval from -0.41 to +0.35. Unknown.
 - Picks two or three years ahead: those leagues could not trade them. No evidence at all.
+- **An injury does not open a trade window.** (REAL, 2019 and 2020, `windows.py`; the question came from the football review, the test was fixed before the first look.) A team that has just lost a good starter trades as often in the next 14 days as the
+  other teams of its league: 15.8% against 16.0%, difference -0.2 [-1.3, 0.9]. It gets a player of that position in 7.0% against 6.8% of cases, +0.2 [-0.5, 1.0]. And it pays no more for him than other buyers: +1% [-4, 8], 805 deals.
+  Only teams in the top half whose starter goes on the reserve list move a little: 8.8% against 6.4%, +2.4 [0.5, 4.3], and they do not pay more either (+1% [-10, 13]). That is one group of ten and 18 injured players, so a hint.
+  Before the injury the same teams traded slightly less than others (-1.1), so a small push cannot be ruled out. It does not carry a feature.
 - I could not find the operator's written trade rules on the web.
 
 ## 9. Traps in the data, and one error in earlier work
@@ -241,6 +245,7 @@ The budget is not recorded. In 73% of league years the biggest spender used 95 t
 | Prices of picks two or three years ahead; buying injured players | No such trades, or too few | Blocked by data availability |
 | Points now or value later, per team | The trades show the exchange rate, not your goal | Requires an owner decision |
 | Buying fallers and selling risers by eight-week moves | No edge at any horizon | Not recommended |
+| A weekly line about rivals who have just lost a starter | They trade no more often (-0.2 points [-1.3, 0.9]) and pay no more (+1% [-4, 8]) | Not recommended |
 
 ## 12. Files for other workstreams, and how to reproduce
 - `results/market_params.json`: price curve, label factors, package ratios, accepted inequality, shrinkage, value later, who wins, base rates, bids. `results/pick_prices.json`: every slot, next year's rounds by period, original owner, checks.
@@ -254,4 +259,4 @@ From the repository root, about 20 minutes, one process at a time. Working files
 export OMP_NUM_THREADS=1; cd research/ffcc-2027/r-real-leagues/markets
 for s in build curve premium balance direct outcomes winners robust rates today bids export charts test_markets; do /home/user/ffcc-venv/bin/python -W ignore $s.py; done
 ```
-Which script writes what: `build` cleaning, `curve` price_curve, `premium` premium, `balance` balance and the pick table, `direct` direct, `outcomes` resolve, `winners` shrinkage and who_wins, `robust` robustness, `rates` base_rates, `today` clock_check, `bids` bids, `export` the two shared files.
+Which script writes what: `build` cleaning, `curve` price_curve, `premium` premium, `balance` balance and the pick table, `direct` direct, `outcomes` resolve, `winners` shrinkage and who_wins, `robust` robustness, `rates` base_rates, `today` clock_check, `bids` bids, `export` the two shared files. Added later, each run alone: `late_firsts`, `liquidity`, `windows` (3 minutes, needs `behaviour/build.py`).

@@ -48,7 +48,7 @@ function drawPen(root, animate) {
 
 /* ---------- Charts. One axis each, few marks, direct labels ---------- */
 /** One starter's week on a shared 0 to 35 point scale: the bar runs floor to ceiling, the notch is the projection. */
-const rangeBar = (s, max = 35) => (s.proj ? `<span class="rb" aria-hidden="true"><i style="left:${(100 * s.floor / max).toFixed(1)}%;width:${(100 * (Math.min(max, s.ceil) - s.floor) / max).toFixed(1)}%"></i><em style="left:${(100 * s.proj / max).toFixed(1)}%"></em></span>` : '<span class="rb" aria-hidden="true"></span>');
+const rangeBar = (s, max = 35) => (s.proj > 0 && num(s.floor) && num(s.ceil) ? `<span class="rb" aria-hidden="true"><i style="left:${(100 * s.floor / max).toFixed(1)}%;width:${(100 * (Math.min(max, s.ceil) - s.floor) / max).toFixed(1)}%"></i><em style="left:${(100 * s.proj / max).toFixed(1)}%"></em></span>` : '<span class="rb" aria-hidden="true"></span>');
 
 const xy = (v) => v.toFixed(1);
 /** Points against what the usage was worth, week by week. Column = expected from usage, dot = scored. */
@@ -70,16 +70,4 @@ function valueChart(i, W = 340, H = 150) {
     <circle class="end" cx="${xy(x(n))}" cy="${xy(y(v[n]))}" r="5"/><text class="lb big" x="${xy(x(n) + 9)}" y="${xy(y(v[n]) + 5)}">${v[n].toLocaleString('en-US')}</text>
     <text class="ax" x="0" y="${H - 5}">24 months ago</text><text class="ax" x="${xy(x(12))}" y="${H - 5}" text-anchor="middle">12 months</text><text class="ax" x="${xy(x(n))}" y="${H - 5}" text-anchor="middle">Now</text>
     <g class="cross"><line y1="${t - 8}" y2="${H - b}"/><circle r="5"/></g></svg><p class="tip" id="tip-v" role="status">Slide along the line to read a month.</p>`;
-}
-/** Three plans over three years. The chosen plan is solid; the others stay as thin ranges so the overlap is visible. */
-function outlookChart(o, chosen, W = 340, H = 210) {
-  const max = 12, l = 30, b = 24, t = 10, ih = H - t - b, iw = W - l, y = (v) => t + ih * (1 - v / max), gw = iw / o.years.length;
-  return `<svg class="chart outlook" viewBox="0 0 ${W} ${H}" role="img" aria-label="Title chance by year. ${o.plans.map((p) => `${p.name}: ${o.years.map((yr, k) => `${yr} ${p.low[k]} to ${p.high[k]} percent`).join(', ')}`).join('. ')}.">
-    ${[0, 4, 8, 12].map((v) => `<line class="gr" x1="${l}" x2="${W}" y1="${xy(y(v))}" y2="${xy(y(v))}"/><text class="ax" x="${l - 6}" y="${xy(y(v) + 4.5)}" text-anchor="end">${v}%</text>`).join('')}
-    ${o.years.map((yr, k) => { const cx = l + gw * k + gw / 2; const rest = o.plans.map((p, j) => [p, j]).filter(([, j]) => j !== chosen);
-      const c = o.plans[chosen];
-      return `${rest.map(([p], q) => { const x = cx + (q ? 30 : -30); return `<rect class="oth" x="${xy(x - 2)}" y="${xy(y(p.high[k]))}" width="4" height="${xy(y(p.low[k]) - y(p.high[k]))}"/><rect class="othm" x="${xy(x - 6)}" y="${xy(y(p.title[k]) - 1.5)}" width="12" height="3"/>`; }).join('')}
-        <rect class="sel" x="${xy(cx - 11)}" y="${xy(y(c.high[k]))}" width="22" height="${xy(Math.max(3, y(c.low[k]) - y(c.high[k])))}"/><rect class="selm" x="${xy(cx - 11)}" y="${xy(y(c.title[k]) - 1.5)}" width="22" height="3"/>
-        <text class="ax" x="${xy(cx)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; }).join('')}
-  </svg>`;
 }

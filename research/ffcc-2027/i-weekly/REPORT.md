@@ -11,10 +11,11 @@ R1, R2, E1 and H are other reports of this lab: `r-real-leagues/markets`, `r-rea
 1. **Redraft leagues: one job beats all others. On Sunday morning pick up a free player who would start for you this week.** Against a roster that is never
    touched it adds +0.64 wins [0.40, 0.88] (six seasons, SYNTHETIC leagues), and still +0.32 [0.14, 0.50] in a league where nobody good is ever left over.
    On top of one good claim every week it adds +0.20 [0.15, 0.26], in the hardest league +0.13 [-0.01, 0.28].
+   **If you already make a claim every week, +0.20 is your number.** +0.64 is only for leagues you leave alone.
 2. **Deep dynasty leagues: what is left over is worth nothing.** (REAL, 2020, 912 teams in 76 leagues) One pickup a week among players on none of the twelve rosters: -0.01 wins [-0.08, 0.06];
    on top of what the managers really did: +0.01 [-0.03, 0.04]. Only players that others also want have value. Winning every claim instead of none would
    add +0.25 [0.06, 0.49]. That is the most that all bidding skill can bring.
-3. **Bids: no clever plan beat one line.** Every week bid a third of what you have left on the best player, less on two backups. An exact plan by dynamic
+3. **Bids: no clever plan beat one line.** In a week in which a free player would start for you, bid a third of what you have left on the best one, less on two backups. Without such a player bid nothing: after four such bids a fifth of the money is left. An exact plan by dynamic
    programming did no better. The expensive mistakes are saving the money, bidding 1%, naming no backup and giving the backup the higher bid.
 4. **Defence: take the one whose opponent is expected to score least (betting line).** +1.3 points a week [0.6, 2.1] over keeping a top-three defence, better in
    15 of 17 seasons (REAL), about 0.24 wins. It is gone if two others in your league do it faster. Picking a week ahead keeps +1.0 [0.2, 1.8].

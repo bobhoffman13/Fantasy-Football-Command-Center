@@ -49,8 +49,10 @@ node ../ffcc-lab/research/ffcc-2027/a-audit/combined/move-tests.mjs .     # agai
 | Trap | What to do |
 |---|---|
 | Prices | The lab measured on DynastyProcess values. The app shows FantasyCalc values. `adapter/` converts them through ranks. Factors such as 0.78 for two-for-one trades belong to the first scale only |
-| Own opinions | Never use a projection at full weight in a search. 24% for a position as a whole, 15% inside a position, until the owner's ranking has a record |
-| Future value | About half of a paper gain is gone after a year. The desk already takes it off; do not take it off twice |
+| Own opinions | Never use a projection at full weight in a search. 24% for a position as a whole, 15% inside a position, until the owner's ranking has a record. `toLab()` does it if it gets `crowd`, FantasyCalc's order for this season (`getConsensusValues` with `isDynasty: false`). Without `crowd` the owner's list is taken as the truth, for the partner too. `ownListIs: 'truth'` switches it on purpose |
+| Untouchable players | The search cannot know them. Pass their keys as `untouchable`: they are never offered and never asked for. The app needs one switch per player, and two lines of notes per rival |
+| Quarterbacks in Superflex | The desk never leaves the owner with fewer than two of the 26 starting quarterbacks and adds a sentence to `warnings` below three. Show it |
+| Future value | About half of a paper gain is gone after a year. The desk already takes it off; do not take it off twice. The price of a pick and its growth must come from the same scale, or late picks look like gold (that was a fault, found by the football review) |
 | A rival offers a first | Such picks land about one slot later than the record of their owner says (REAL). Take a tenth off; the engine does not do it yet |
 | Small trades | Under two points a week a trade is a coin flip. The finder leaves them out; elsewhere say "about the same" |
 | Redraft | The trade engine is not convincing there. Dynasty first |

@@ -10,7 +10,7 @@ One line per lever. A season has about 14 games. Rows overlap; do not add them.
 |---|---|---|---|
 | Roster strength | Five points a week more are about +0.7 wins and +16 points of play-off chance | SYNTHETIC | Trades, picks and drafts first |
 | Who is on the roster on day one and what they turn into | 42% of the difference in wins between teams in 2020; line-up choices 5%; luck about half | REAL, described | Same |
-| Redraft: on Sunday pick up a free player who would start | +0.64 wins [0.40, 0.88] against a roster nobody touches; +0.20 on top of one good claim a week. Deep dynasty: nothing | REAL points, SYNTHETIC rosters | The best weekly job |
+| Redraft: on Sunday pick up a free player who would start | +0.20 wins [0.15, 0.26] if you already make a claim every week; +0.64 [0.40, 0.88] against a roster nobody touches. Deep dynasty: nothing | REAL points, SYNTHETIC rosters | The best weekly job |
 | Line-ups from Sunday's list instead of Thursday's | +0.38 (Superflex), +0.24 (1QB) if today nobody touches them; real managers gain 0.22 at most | REAL, tested | One list on Sunday morning |
 | Starters who cannot play | +0.10 wins [0.08, 0.12] | REAL, described | Small, cheap, first |
 | Draft: the app's assistant against "best player on the list" | +2.0 points of win rate [0.8, 3.2], about 0.3 wins | REAL seasons, simulated rooms | Keep it, repair around it |
@@ -31,7 +31,7 @@ Hours are an estimate of the software reviewer for a supervised session; they ca
 | **7. June** | Home, line-ups and team pages in the chosen design. Parameters renewed (`shared/params/README.md`) | 15 | - | Each page passes the checks of the prototype, then replaces the old one |
 | **8. August** | **Redraft drafts.** The assistant as it is, plus an honest "will he last" | 10 | Its numbers beside the advice: yes or no | A mock draft, connection cut off on purpose |
 | **9. September** | **The Sunday list.** One page for five leagues: who is out, which slot is empty, which free player would start, what to type into Sleeper. It says "not checked" when it does not know | 6 | - | Four to eight Sundays measured with `j-data/sunday_check.mjs` |
-| **From week 1** | Bids: a third of what is left on the best player, two cheaper backups, and early in the season | - | - | - |
+| **From week 1** | Bids: only when a free player would start for you. Then a third of what is left on the best one, two cheaper backups, and early in the season | - | - | - |
 
 **If there is only time for ten hours:** steps 0, 1 and 2. They repair the wrong advice and start the record nobody can make up later.
 
@@ -52,3 +52,4 @@ Hours are an estimate of the software reviewer for a supervised session; they ca
 | Alerts from GitHub | 0 of 361 runs worked, and repaired they would still come too late on every second Sunday (A, L) |
 | Trade grades before twelve months, win-loss record of followed advice | Noise (N) |
 | Paid data | Nothing found that improves a decision that matters (J, M) |
+| A weekly line about rivals who have just lost a starter | They trade no more often and pay no more (R, 17,784 cases) |

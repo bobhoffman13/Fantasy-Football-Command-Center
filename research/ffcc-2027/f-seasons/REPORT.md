@@ -266,6 +266,10 @@ Each assumption at the low and the high end of its range, 60 leagues each. Shown
 | Most that perfect knowledge could add when choosing between the two best plans | +0.9 | +2.3 |
 
 > **The rule.** If the next three seasons count: turn depth into elites or go for it, from any position. If five seasons count: top four in line-up strength go on; everybody else may sell for one or two years, but must then buy. (Tested with two years.)
+> **One condition, from the football review.** A weak team goes for it only if two of its three deals are done before week 3. Otherwise it is neither strong nor rebuilding.
+
+The review tried to break the first half of the rule with real players: 36 weak teams of 2023 to 2026 took their three best win-now deals in August. By REAL points they climbed from place 7.9 to 3.0 and were first in 15 cases instead of 3,
+for 14% of the team's value a year later (rosters SYNTHETIC, `review/2/go_for_it.mjs`). Every partner said yes in that test. Real ones will not, and nobody can check that in advance. Hence the condition; it is JUDGEMENT, not a measurement.
 
 A perfect simulation would add 1 to 2 title points over three to five years, and it would have to be right about things nobody knows. The rule is enough.
 

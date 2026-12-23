@@ -21,6 +21,11 @@ if (gate.answers.trades.ok) desk = createTradeDesk(lab, { ...lab.desk, aging, pi
 else say(gate.answers.trades.why); // run.mjs shows the other engines; howSure(gain) says how often such a gain was real
 ```
 
+**Your own list is an opinion, not the truth.** With `crowd` (FantasyCalc's order for this season) everybody's points come from the market, and your season list goes to the trade desk as `views.points`. There it counts 15% inside a position and
+24% for a whole position, the shares opinions have earned (REAL). The football review found that this was not connected: a receiver 45th for the market and 5th for the owner was believed at 14.8 points, also when judging the partner.
+Now it is 8.6 for the partner and a little more for the owner. `ownListIs: 'truth'` gives your list its full weight back; how much it counts is your decision. Without `crowd` there is no market to compare with and the list is used as it is.
+Checked on REAL players of 2026 (rosters SYNTHETIC): eight noisy own lists now promise 3.7 points in their trades and the market's list sees 3.6 in the same trades; before 4.1 against 2.9 (`CROWD=1`, `review/2/own_list_and_drops.mjs`).
+
 ## What it derives, and how good that is
 REAL, preseason ranks of 2021 to 2026, curves from earlier seasons only, points a game, 95% intervals over six seasons:
 
@@ -78,7 +83,7 @@ Points 1 to 8 are corrected in the engines, each with a test (`b-valuation/engin
 | Adapter and gate; ranks to points; prices through ranks | Ready for production integration review |
 | Trades from 2 points up in mid-season; FantasyCalc's season order and pick rows | Promising but requires further validation |
 | Plan for a late scratch, bye weeks, keeper leagues | Blocked by data availability |
-| A season list next to the dynasty list; the limit of 2 points | Requires an owner decision |
+| A season list next to the dynasty list; how much it counts (`ownListIs`); the limit of 2 points | Requires an owner decision |
 | Smaller trade gains as better or worse; this week's FLEX from ranks | Not recommended |
 
 Run again: `node --test "adapter/*.test.mjs"`, `node adapter/run.mjs`, `python -I adapter/ranks_real.py points pairs trades weekly rules` (first `e-models/season/s5_preseason.py`).

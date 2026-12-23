@@ -11,6 +11,9 @@ def snap(kind, page, date, back=45):
     d = e[(e.ecr_type == kind) & (e.page_type == page) & (e.scrape_date <= date) & (e.scrape_date > pd.Timestamp(date) - pd.Timedelta(days=back))]
     return d[d.scrape_date == d.scrape_date.max()].sort_values('ecr') if len(d) else d
 dates = {'startup': f'{Y-2}-08-31', 'rookies1': f'{Y-1}-05-20', 'summer1': f'{Y-1}-08-31', 'rookies2': f'{Y}-05-20', 'august': f'{Y}-08-31', 'week9': f'{Y}-11-02', 'spring': f'{Y}-04-12', 'later': f'{Y+1}-08-31', 'december': f'{Y}-12-20'}
+# Added by the PI for a replication on seasons the review had not looked at. The Superflex consensus is usable from spring 2021, so these leagues are younger: 2022 starts in August 2021, 2021 in April 2021.
+if Y == 2022: dates.update(startup='2021-08-31')
+if Y == 2021: dates.update(startup='2021-04-20', rookies1='2021-04-20', summer1='2021-04-20')
 ids = pd.read_csv(f'{D}/dp/db_playerids.csv', low_memory=False); ids = ids[ids.fantasypros_id.notna()].copy()
 ids['fp'] = num(ids.fantasypros_id).astype('Int64').astype(str); ids = ids.drop_duplicates('fp').set_index('fp')
 dyn, sea, names, spread = {}, {}, {}, {}

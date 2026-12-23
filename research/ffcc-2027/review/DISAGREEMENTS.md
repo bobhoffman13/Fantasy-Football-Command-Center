@@ -123,6 +123,7 @@ None of the replays behind the headline numbers had a kicker slot or house rules
 **The same rehearsal for the repaired app** (`a-audit/combined/states.sh`): twenty league states, all 15 screens, in a real browser. My first run reported nothing wrong and was worthless: the app waits for a tap on "Switch to 2027", so ten states had never reached the screens.
 With the tap there was still no crash. Reading the advice found three false sentences on Home between two seasons and one repair that was only half done: "0-0, 1st of 12, In playoff spot" before any game, "your lineup is optimal" for an empty roster, "no results yet" next to a full record,
 and a co-owner who read "No team found" above their own plan. All four are in `repairs.patch` now, with tests (A2-57 to A2-59). **A check that finds nothing must first show that it can find something.**
+Then 105 real leagues went through the same screens: no crash, and record and rank on Home right in all 96 with games. Two last reviewers, for the script's answers on real leagues and for every number in the owner's documents, were cut off by the weekly limit. Their work is not done; see RESUME.md.
 
 **What follows.** Tests with tidy leagues are not enough. The first run against the real Sleeper will find more of this kind, which is why it comes before any page.
 

@@ -58,7 +58,7 @@ reads the experts' list on Sunday, makes a claim every week, starts nobody who i
 | Trade finder, targets, "sell high" | Gains about nothing: -0.1 points a week [-0.5, 0.3] in invented leagues. Does not know picks, and 81% of real dynasty trades contain some |
 | Alerts from GitHub | 0 of 361 runs worked. Even repaired they would come too late on every second Sunday |
 
-The full list has 111 verified defects. 86 are repaired by one patch, two more by another. Each has a test. Twenty league states of real life, from an empty roster to a league without its owner, opened all 15 screens without a crash.
+The full list has 111 verified defects. 86 are repaired by one patch, two more by another. Each has a test. In the repaired app twenty untidy league states and 105 real leagues from public files opened all 15 screens without a crash; record and rank on Home were right in all 96 with games.
 
 ## What could really give you an edge
 1. **More accepted trades.** The script gives you ideas in two lines each, says what a player would cost you and who would pay for one of yours, and answers offers that others send you: take it, ask for more first,
@@ -70,7 +70,7 @@ The full list has 111 verified defects. 86 are repaired by one patch, two more b
 ## How sure is this?
 Seven independent reviewers checked the work, several with their own code. All seven headline results of the statistics review held, some became smaller. About 1,100 things were tried, so about 55 would look like discoveries by luck alone; four results were withdrawn for that reason.
 The trade engine was wrong six times on the way: it bought worthless late picks, it believed your list completely, it made veterans too cheap, it said "take it" to offers without telling you that you overpay, between the rookie draft and the August cuts it found hardly any trade, and it cut your only kicker to make room and then called the deal impossible.
-Reviewers, our own replays and rehearsals found these. The last rehearsal used 41 real dynasty leagues from public files. The first try refused 38 of them, most because of ordinary house rules such as minus 2 for an interception. Now 29 get proposals; the rest have defensive players, a passed deadline or rules nobody measured.
+Reviewers, our own replays and rehearsals found these. The last rehearsal used 41 real dynasty leagues from public files. The first try refused 38 of them, most because of ordinary house rules such as minus 2 for an interception. Now 29 get proposals; the rest have defensive players, a passed deadline, rules nobody measured or a player too new for our list.
 No reviewer saw the last two faults, so expect one or two more in the first real run. The numbers above are those of the corrected engine. No engine has seen your real leagues. Nobody knows how many of its offers a manager would accept. Nothing has run on a real iPhone yet.
 
 ## What failed

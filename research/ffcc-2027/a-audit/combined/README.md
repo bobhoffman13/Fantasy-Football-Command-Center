@@ -19,6 +19,9 @@ today Home lists "Upgrade at QB" first and never names him. With the repairs the
 replaces them. All 15 screens open without an error and without sideways scrolling, before and after. Picture: `results/before-after.jpg`.
 
 **Untidy leagues** (`bash research/ffcc-2027/a-audit/combined/states.sh`, about a minute): twenty states of real life, from a renewed league without a draft to a team without an owner, through all 15 screens, before and after. No crash and no odd word.
+
+**Real leagues** (`real-leagues.mjs`, seven minutes): 105 whole football leagues from other projects' public test files, 6 to 16 teams, dynasty, keeper and redraft, some with defensive players, through all 15 screens of the repaired app. 1,575 visits, no crash, no empty screen.
+Record and rank on Home were the same as in my own calculation in all 96 leagues with games; 62 finished ones say "Season over", 9 without games "No games yet". The one odd word was a team's name. Today's app does not crash on them either, but it tells 41 of the 62 finished leagues and 6 that have not started "In playoff spot". The leagues hold real names and stay outside the repository. Weekly results and drafts were invented.
 What every screen said is written to `/tmp/ffcc-states`; read it, the sentences are the test. That is how A2-57 to A2-59 were found.
 
 ## The three patches, in this order

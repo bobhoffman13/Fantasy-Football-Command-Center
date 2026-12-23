@@ -1,0 +1,8 @@
+{
+  "_meta": {
+    "purpose": "Machine-readable data-source inventory for the FFCC-2027 lab. Work in progress; the prose is in REPORT.md.",
+    "checked_on": "2026-12-22",
+    "status": "draft"
+  },
+  "sources": []
+}

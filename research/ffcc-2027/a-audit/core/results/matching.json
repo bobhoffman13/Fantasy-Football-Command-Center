@@ -1,0 +1,14 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "Dynasty consensus lists dated just after each NFL draft 2021-2026 (DynastyProcess archive) matched by the app's js/lib/match.js against player databases built from nflverse rosters of the current and six previous seasons",
+  "truth": "fantasypros id to gsis id map",
+  "caveat": "nflverse names stand in for Sleeper names. 'Before the class is in the database' is a what-if: when Sleeper adds a class is not known to us.",
+  "seasons": 6
+ },
+ "complete_database_top300": { "rows": 1800, "right_player": 1796, "wrong_player": 0, "unmatched": 4 },
+ "rookie_class_missing_from_database_top300": { "rookies": 337, "unmatched_as_they_should_be": 285, "land_on_another_player": 52, "on_a_fantasy_position_player": 49, "of_those_at_a_different_position": 27, "veterans_whose_rank_improves": 40 },
+ "tier3_first_initial_last_name": { "rows_checked": 3639, "correct_matches_it_adds": 31, "wrong_matches_it_adds_with_a_complete_database": 3, "wrong_matches_it_adds_when_rookies_are_missing": 55,
+  "same_position_required": { "correct_kept": 31, "wrong_left": 24 },
+  "same_position_and_first_name_shares_3_letters_or_is_an_initial": { "correct_kept": 26, "wrong_left": 1 } }
+}

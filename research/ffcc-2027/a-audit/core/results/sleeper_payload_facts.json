@@ -1,0 +1,76 @@
+{
+ "_meta": {
+  "label": "REAL",
+  "source": "Sleeper API payloads that other people saved as test fixtures in public GitHub repositories, read through raw.githubusercontent.com on 2026-12-22; aggregated counts only",
+  "caveat": "A convenience sample, not a random sample of Sleeper leagues. Field names and value shapes are the point, prevalences are indicative."
+ },
+ "players": {
+  "payload_files": 13,
+  "player_objects": 354,
+  "objects_with_bye_week": 0,
+  "keys_containing_bye": [],
+  "injury_status_values": {
+   "None": 274,
+   "Questionable": 29,
+   "Out": 26,
+   "IR": 19,
+   "PUP": 1,
+   "Doubtful": 2,
+   "NA": 1,
+   "Sus": 1,
+   "DNR": 1
+  }
+ },
+ "leagues": {
+  "distinct": 131,
+  "with_IR_or_TAXI_inside_roster_positions": 0,
+  "settings.reserve_slots_present": 131,
+  "settings.taxi_slots_present": 131,
+  "taxi_slots>0": 41,
+  "settings.type": {
+   "2": 54,
+   "1": 20,
+   "0": 56,
+   "9": 1
+  },
+  "FLEX_and_SUPER_FLEX": 44,
+  "SUPER_FLEX_listed_before_FLEX": 0,
+  "FLEX_plus_WRRB_or_REC_FLEX": 9,
+  "narrow_flex_listed_after_FLEX": 9,
+  "median_game": 15,
+  "start_week_not_1": 2,
+  "divisions>=2": 18,
+  "rec": {
+   "0.5": 43,
+   "1.0": 70,
+   "0.0": 18
+  },
+  "bonus_rec_te>0": 14,
+  "pass_td": {
+   "4.0": 101,
+   "6.0": 25,
+   "5.0": 4,
+   "0.0": 1
+  },
+  "position_limit_set": 17
+ },
+ "drafts": {
+  "distinct": 56,
+  "reversal_round_present": 54,
+  "reversal_round_3": 3,
+  "player_type": {
+   "1": 5,
+   "0": 49,
+   "None": 2
+  },
+  "type": {
+   "linear": 20,
+   "snake": 36
+  },
+  "picks": 1180,
+  "picked_by_empty": 196,
+  "roster_id_present": 1180,
+  "picks_with_known_slot_owner": 860,
+  "made_by_a_roster_other_than_the_slot_owner": 74
+ }
+}

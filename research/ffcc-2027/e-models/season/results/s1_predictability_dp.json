@@ -1,0 +1,2208 @@
+{
+ "_meta": {
+  "evidence": "REAL, out of sample, walk forward, embargo = horizon",
+  "series": "dp",
+  "universe": "top 150 by the series at each date",
+  "target": "log(value+100) change; baskets use raw value",
+  "trade cost": "ASSUMED 10% of value per completed trade",
+  "interval": "95%, seasons (league years) and players resampled together, 2000 draws",
+  "caveat": "expert consensus, not trades; 12-month windows of neighbouring years overlap, so true uncertainty is larger"
+ },
+ "h1": {
+  "n_rows": 9150,
+  "n_months": 61,
+  "n_players": 368,
+  "league_years": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "first_test": "2021-09-03",
+  "last_test": "2026-10-30",
+  "models": {
+   "drift": {
+    "r2_vs_no_change": {
+     "est": 0.0232,
+     "ci95": [
+      0.0119,
+      0.0337
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "r2_vs_core": {
+     "est": -0.0069,
+     "ci95": [
+      -0.0165,
+      0.0034
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.0044,
+     "ci95": [
+      -0.0042,
+      0.013
+     ]
+    },
+    "rank_corr": {
+     "est": 0.0856,
+     "ci95": [
+      0.0432,
+      0.1305
+     ]
+    },
+    "top_decile_return": {
+     "est": 0.0104,
+     "ci95": [
+      -0.0048,
+      0.028
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.0356,
+     "ci95": [
+      -0.0569,
+      -0.013
+     ]
+    },
+    "all_return": {
+     "est": -0.0085,
+     "ci95": [
+      -0.0137,
+      -0.0036
+     ]
+    },
+    "spread": {
+     "est": 0.046,
+     "ci95": [
+      0.0152,
+      0.0772
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.0188,
+     "ci95": [
+      0.0047,
+      0.0356
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": -0.0551,
+     "ci95": [
+      -0.0845,
+      -0.0248
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.0455,
+     "ci95": [
+      0.0152,
+      0.0757
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.0221,
+     "ci95": [
+      -0.0062,
+      0.0472
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": -0.0209,
+     "ci95": [
+      -0.0484,
+      0.0048
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.4426,
+     "top_decile_lost_value": 0.5202,
+     "bottom_decile_above_median_player": 0.4492,
+     "bottom_decile_gained_value": 0.3814,
+     "single_swap_ends_worse": 0.4295
+    },
+    "mean_start_value": {
+     "top": 2668.929,
+     "bottom": 2011.4109
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 1.2624,
+     "bottom": 3.4054
+    },
+    "points_above_replacement_per_player": {
+     "top": 3.3693,
+     "bottom": 6.8496
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.66,
+      "TE_young": 0.34
+     },
+     "bottom": {
+      "RB_old": 0.68,
+      "WR_old": 0.31,
+      "RB_prime": 0.0
+     }
+    },
+    "points_per_player": {
+     "top": 27.6284,
+     "bottom": -71.6656
+    },
+    "spread_by_league_year": {
+     "2021": 0.1021,
+     "2022": 0.0715,
+     "2023": 0.034,
+     "2024": 0.0083,
+     "2025": 0.0427,
+     "2026": 0.0086
+    }
+   },
+   "core": {
+    "r2_vs_no_change": {
+     "est": 0.0299,
+     "ci95": [
+      0.0159,
+      0.0438
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.0069,
+     "ci95": [
+      -0.0034,
+      0.0162
+     ]
+    },
+    "r2_vs_core": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.006,
+     "ci95": [
+      -0.005,
+      0.0187
+     ]
+    },
+    "rank_corr": {
+     "est": 0.0957,
+     "ci95": [
+      0.0568,
+      0.135
+     ]
+    },
+    "top_decile_return": {
+     "est": 0.0088,
+     "ci95": [
+      -0.0081,
+      0.0281
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.058,
+     "ci95": [
+      -0.0828,
+      -0.0382
+     ]
+    },
+    "all_return": {
+     "est": -0.0085,
+     "ci95": [
+      -0.0137,
+      -0.0036
+     ]
+    },
+    "spread": {
+     "est": 0.0669,
+     "ci95": [
+      0.0398,
+      0.1009
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.0173,
+     "ci95": [
+      0.0016,
+      0.0357
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": -0.034,
+     "ci95": [
+      -0.0595,
+      -0.0016
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.0663,
+     "ci95": [
+      0.0401,
+      0.0984
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.038,
+     "ci95": [
+      0.011,
+      0.0692
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.4186,
+     "top_decile_lost_value": 0.4984,
+     "bottom_decile_above_median_player": 0.423,
+     "bottom_decile_gained_value": 0.3552,
+     "single_swap_ends_worse": 0.4027
+    },
+    "mean_start_value": {
+     "top": 3290.6197,
+     "bottom": 1275.1738
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 1.0771,
+     "bottom": 4.2064
+    },
+    "points_above_replacement_per_player": {
+     "top": 3.5442,
+     "bottom": 5.3639
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.62,
+      "TE_young": 0.29,
+      "QB_old": 0.02,
+      "TE_old": 0.02,
+      "TE_prime": 0.01
+     },
+     "bottom": {
+      "RB_old": 0.5,
+      "WR_old": 0.29,
+      "RB_prime": 0.09,
+      "QB_old": 0.06,
+      "RB_young": 0.03
+     }
+    },
+    "points_per_player": {
+     "top": 29.0995,
+     "bottom": -74.0109
+    },
+    "spread_by_league_year": {
+     "2021": 0.1407,
+     "2022": 0.0758,
+     "2023": 0.0494,
+     "2024": 0.051,
+     "2025": 0.0582,
+     "2026": 0.0504
+    }
+   },
+   "ridge": {
+    "r2_vs_no_change": {
+     "est": 0.0424,
+     "ci95": [
+      0.0258,
+      0.0594
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.0197,
+     "ci95": [
+      0.0021,
+      0.037
+     ]
+    },
+    "r2_vs_core": {
+     "est": 0.0129,
+     "ci95": [
+      -0.001,
+      0.0274
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.0184,
+     "ci95": [
+      0.0052,
+      0.0338
+     ]
+    },
+    "rank_corr": {
+     "est": 0.1446,
+     "ci95": [
+      0.1051,
+      0.1825
+     ]
+    },
+    "top_decile_return": {
+     "est": 0.0224,
+     "ci95": [
+      0.0046,
+      0.0466
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.057,
+     "ci95": [
+      -0.0809,
+      -0.0345
+     ]
+    },
+    "all_return": {
+     "est": -0.0085,
+     "ci95": [
+      -0.0137,
+      -0.0036
+     ]
+    },
+    "spread": {
+     "est": 0.0794,
+     "ci95": [
+      0.0479,
+      0.1189
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.0309,
+     "ci95": [
+      0.0129,
+      0.0547
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": -0.0228,
+     "ci95": [
+      -0.053,
+      0.0146
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.0777,
+     "ci95": [
+      0.0475,
+      0.114
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.0511,
+     "ci95": [
+      0.0209,
+      0.0871
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": 0.0125,
+     "ci95": [
+      -0.0256,
+      0.052
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.3814,
+     "top_decile_lost_value": 0.4579,
+     "bottom_decile_above_median_player": 0.3967,
+     "bottom_decile_gained_value": 0.3355,
+     "single_swap_ends_worse": 0.3558
+    },
+    "mean_start_value": {
+     "top": 3821.2055,
+     "bottom": 1471.9617
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 1.281,
+     "bottom": 2.9028
+    },
+    "points_above_replacement_per_player": {
+     "top": 4.895,
+     "bottom": 4.2728
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.41,
+      "TE_young": 0.17,
+      "QB_young": 0.1,
+      "QB_prime": 0.09,
+      "RB_young": 0.07
+     },
+     "bottom": {
+      "RB_old": 0.4,
+      "WR_old": 0.23,
+      "WR_prime": 0.07,
+      "RB_prime": 0.07,
+      "QB_old": 0.05
+     }
+    },
+    "points_per_player": {
+     "top": 85.6492,
+     "bottom": -83.9202
+    },
+    "spread_by_league_year": {
+     "2021": 0.1373,
+     "2022": 0.0615,
+     "2023": 0.1297,
+     "2024": 0.0749,
+     "2025": 0.0593,
+     "2026": 0.0417
+    }
+   },
+   "gbm": {
+    "r2_vs_no_change": {
+     "est": 0.0495,
+     "ci95": [
+      0.0308,
+      0.0667
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.027,
+     "ci95": [
+      0.0057,
+      0.0471
+     ]
+    },
+    "r2_vs_core": {
+     "est": 0.0202,
+     "ci95": [
+      0.0029,
+      0.0396
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.0289,
+     "ci95": [
+      0.0121,
+      0.0467
+     ]
+    },
+    "rank_corr": {
+     "est": 0.157,
+     "ci95": [
+      0.1183,
+      0.1953
+     ]
+    },
+    "top_decile_return": {
+     "est": 0.0314,
+     "ci95": [
+      0.0116,
+      0.0532
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.0701,
+     "ci95": [
+      -0.0931,
+      -0.0484
+     ]
+    },
+    "all_return": {
+     "est": -0.0085,
+     "ci95": [
+      -0.0137,
+      -0.0036
+     ]
+    },
+    "spread": {
+     "est": 0.1015,
+     "ci95": [
+      0.0723,
+      0.1329
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.0399,
+     "ci95": [
+      0.0196,
+      0.0616
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": -0.0017,
+     "ci95": [
+      -0.0293,
+      0.0278
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.0984,
+     "ci95": [
+      0.0711,
+      0.1265
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.0733,
+     "ci95": [
+      0.0472,
+      0.1027
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": 0.0346,
+     "ci95": [
+      -0.0077,
+      0.0744
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.4098,
+     "top_decile_lost_value": 0.4732,
+     "bottom_decile_above_median_player": 0.3781,
+     "bottom_decile_gained_value": 0.3366,
+     "single_swap_ends_worse": 0.3609
+    },
+    "mean_start_value": {
+     "top": 2843.8066,
+     "bottom": 1206.4361
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 1.2905,
+     "bottom": 2.2839
+    },
+    "points_above_replacement_per_player": {
+     "top": 3.6698,
+     "bottom": 2.7554
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.44,
+      "QB_young": 0.14,
+      "RB_young": 0.14,
+      "TE_young": 0.1,
+      "WR_prime": 0.06
+     },
+     "bottom": {
+      "RB_old": 0.23,
+      "WR_prime": 0.15,
+      "WR_old": 0.13,
+      "RB_prime": 0.09,
+      "QB_prime": 0.07
+     }
+    },
+    "points_per_player": {
+     "top": 89.2754,
+     "bottom": -84.5519
+    },
+    "spread_by_league_year": {
+     "2021": 0.1074,
+     "2022": 0.0951,
+     "2023": 0.1368,
+     "2024": 0.092,
+     "2025": 0.0724,
+     "2026": 0.1078
+    }
+   }
+  },
+  "ablation_r2_gain_over_core": {
+   "momentum": {
+    "r2_gain": [
+     0.0014,
+     -0.0084,
+     0.0125
+    ],
+    "rank_corr_gain": [
+     0.0166,
+     -0.0162,
+     0.046
+    ]
+   },
+   "gap to production": {
+    "r2_gain": [
+     0.0012,
+     -0.0016,
+     0.0037
+    ],
+    "rank_corr_gain": [
+     0.0013,
+     -0.0134,
+     0.0139
+    ]
+   },
+   "over/under expected points": {
+    "r2_gain": [
+     0.0077,
+     0.0025,
+     0.0128
+    ],
+    "rank_corr_gain": [
+     0.0323,
+     0.0083,
+     0.0588
+    ]
+   },
+   "recent production and usage trend": {
+    "r2_gain": [
+     0.0117,
+     0.0041,
+     0.019
+    ],
+    "rank_corr_gain": [
+     0.0404,
+     0.0162,
+     0.0651
+    ]
+   },
+   "1QB vs 2QB disagreement": {
+    "r2_gain": [
+     -0.0004,
+     -0.002,
+     0.0013
+    ],
+    "rank_corr_gain": [
+     -0.0004,
+     -0.0089,
+     0.0089
+    ]
+   },
+   "draft capital": {
+    "r2_gain": [
+     0.0014,
+     -0.0014,
+     0.0042
+    ],
+    "rank_corr_gain": [
+     0.0045,
+     -0.0081,
+     0.0175
+    ]
+   },
+   "expert disagreement": {
+    "r2_gain": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "rank_corr_gain": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "ridge lam .03": {
+    "r2_gain": [
+     0.002,
+     -0.0169,
+     0.0208
+    ],
+    "rank_corr_gain": [
+     0.0448,
+     0.0115,
+     0.0781
+    ]
+   },
+   "ridge lam 3": {
+    "r2_gain": [
+     0.012,
+     -0.0003,
+     0.0222
+    ],
+    "rank_corr_gain": [
+     0.0583,
+     0.0232,
+     0.0925
+    ]
+   },
+   "gbm bigger": {
+    "r2_gain": [
+     0.0076,
+     -0.0218,
+     0.0384
+    ],
+    "rank_corr_gain": [
+     0.0539,
+     0.0185,
+     0.0895
+    ]
+   },
+   "gbm smaller": {
+    "r2_gain": [
+     0.0142,
+     0.001,
+     0.0273
+    ],
+    "rank_corr_gain": [
+     0.0564,
+     0.0179,
+     0.1
+    ]
+   }
+  }
+ },
+ "h3": {
+  "n_rows": 8100,
+  "n_months": 54,
+  "n_players": 350,
+  "league_years": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "first_test": "2022-02-04",
+  "last_test": "2026-09-04",
+  "models": {
+   "drift": {
+    "r2_vs_no_change": {
+     "est": 0.0616,
+     "ci95": [
+      0.0218,
+      0.0962
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "r2_vs_core": {
+     "est": -0.0177,
+     "ci95": [
+      -0.0319,
+      -0.0024
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.0087,
+     "ci95": [
+      -0.0171,
+      0.0332
+     ]
+    },
+    "rank_corr": {
+     "est": 0.1191,
+     "ci95": [
+      0.037,
+      0.1942
+     ]
+    },
+    "top_decile_return": {
+     "est": 0.0016,
+     "ci95": [
+      -0.0344,
+      0.0429
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.1135,
+     "ci95": [
+      -0.1607,
+      -0.0631
+     ]
+    },
+    "all_return": {
+     "est": -0.0271,
+     "ci95": [
+      -0.0422,
+      -0.0118
+     ]
+    },
+    "spread": {
+     "est": 0.1151,
+     "ci95": [
+      0.0513,
+      0.1845
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.0287,
+     "ci95": [
+      -0.0062,
+      0.0658
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": 0.0149,
+     "ci95": [
+      -0.0473,
+      0.0811
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.1149,
+     "ci95": [
+      0.0518,
+      0.1783
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.1025,
+     "ci95": [
+      0.044,
+      0.1642
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": -0.0547,
+     "ci95": [
+      -0.1202,
+      0.0021
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.479,
+     "top_decile_lost_value": 0.579,
+     "bottom_decile_above_median_player": 0.3753,
+     "bottom_decile_gained_value": 0.2852,
+     "single_swap_ends_worse": 0.4133
+    },
+    "mean_start_value": {
+     "top": 2832.942,
+     "bottom": 1831.2926
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 2.7007,
+     "bottom": 7.5945
+    },
+    "points_above_replacement_per_player": {
+     "top": 7.651,
+     "bottom": 13.9077
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.89,
+      "TE_young": 0.11
+     },
+     "bottom": {
+      "RB_old": 0.52,
+      "WR_old": 0.48
+     }
+    },
+    "points_per_player": {
+     "top": 4.5247,
+     "bottom": -207.8506
+    },
+    "spread_by_league_year": {
+     "2021": 0.1484,
+     "2022": 0.1801,
+     "2023": 0.0713,
+     "2024": 0.1019,
+     "2025": 0.1161,
+     "2026": 0.0521
+    }
+   },
+   "core": {
+    "r2_vs_no_change": {
+     "est": 0.0779,
+     "ci95": [
+      0.0343,
+      0.1137
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.0174,
+     "ci95": [
+      0.0024,
+      0.0309
+     ]
+    },
+    "r2_vs_core": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.0111,
+     "ci95": [
+      -0.021,
+      0.0401
+     ]
+    },
+    "rank_corr": {
+     "est": 0.1524,
+     "ci95": [
+      0.0796,
+      0.2138
+     ]
+    },
+    "top_decile_return": {
+     "est": 0.0199,
+     "ci95": [
+      -0.0132,
+      0.0591
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.1499,
+     "ci95": [
+      -0.2035,
+      -0.0874
+     ]
+    },
+    "all_return": {
+     "est": -0.0271,
+     "ci95": [
+      -0.0422,
+      -0.0118
+     ]
+    },
+    "spread": {
+     "est": 0.1698,
+     "ci95": [
+      0.0949,
+      0.2393
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.0469,
+     "ci95": [
+      0.0142,
+      0.0837
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": 0.0678,
+     "ci95": [
+      -0.0056,
+      0.1343
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.1665,
+     "ci95": [
+      0.0944,
+      0.2297
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.1576,
+     "ci95": [
+      0.0841,
+      0.2236
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.3691,
+     "top_decile_lost_value": 0.5185,
+     "bottom_decile_above_median_player": 0.3531,
+     "bottom_decile_gained_value": 0.279,
+     "single_swap_ends_worse": 0.339
+    },
+    "mean_start_value": {
+     "top": 3694.4728,
+     "bottom": 1236.1284
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 2.1139,
+     "bottom": 9.8088
+    },
+    "points_above_replacement_per_player": {
+     "top": 7.8098,
+     "bottom": 12.125
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.6,
+      "TE_young": 0.2,
+      "RB_young": 0.09,
+      "QB_young": 0.06,
+      "QB_prime": 0.02
+     },
+     "bottom": {
+      "RB_old": 0.44,
+      "WR_old": 0.37,
+      "QB_old": 0.08,
+      "WR_prime": 0.06,
+      "RB_prime": 0.03
+     }
+    },
+    "points_per_player": {
+     "top": 73.3383,
+     "bottom": -185.3062
+    },
+    "spread_by_league_year": {
+     "2021": 0.1768,
+     "2022": 0.2411,
+     "2023": 0.1406,
+     "2024": 0.1338,
+     "2025": 0.1869,
+     "2026": 0.0765
+    }
+   },
+   "ridge": {
+    "r2_vs_no_change": {
+     "est": 0.0898,
+     "ci95": [
+      0.0433,
+      0.1245
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.0301,
+     "ci95": [
+      0.001,
+      0.0541
+     ]
+    },
+    "r2_vs_core": {
+     "est": 0.013,
+     "ci95": [
+      -0.0075,
+      0.0301
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.0249,
+     "ci95": [
+      -0.0076,
+      0.0525
+     ]
+    },
+    "rank_corr": {
+     "est": 0.1967,
+     "ci95": [
+      0.1227,
+      0.2603
+     ]
+    },
+    "top_decile_return": {
+     "est": 0.0411,
+     "ci95": [
+      -0.0002,
+      0.0933
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.1641,
+     "ci95": [
+      -0.219,
+      -0.096
+     ]
+    },
+    "all_return": {
+     "est": -0.0271,
+     "ci95": [
+      -0.0422,
+      -0.0118
+     ]
+    },
+    "spread": {
+     "est": 0.2052,
+     "ci95": [
+      0.1158,
+      0.2915
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.0682,
+     "ci95": [
+      0.0244,
+      0.1248
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": 0.1011,
+     "ci95": [
+      0.0139,
+      0.1825
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.1971,
+     "ci95": [
+      0.114,
+      0.2701
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.1864,
+     "ci95": [
+      0.1064,
+      0.27
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": 0.0355,
+     "ci95": [
+      -0.0481,
+      0.1223
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.3519,
+     "top_decile_lost_value": 0.4877,
+     "bottom_decile_above_median_player": 0.3247,
+     "bottom_decile_gained_value": 0.2642,
+     "single_swap_ends_worse": 0.3133
+    },
+    "mean_start_value": {
+     "top": 3360.9099,
+     "bottom": 1300.8642
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 2.5576,
+     "bottom": 8.5935
+    },
+    "points_above_replacement_per_player": {
+     "top": 8.5959,
+     "bottom": 11.179
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.49,
+      "TE_young": 0.18,
+      "QB_young": 0.11,
+      "RB_young": 0.1,
+      "QB_prime": 0.07
+     },
+     "bottom": {
+      "RB_old": 0.4,
+      "WR_old": 0.31,
+      "QB_old": 0.07,
+      "WR_prime": 0.06,
+      "TE_old": 0.03
+     }
+    },
+    "points_per_player": {
+     "top": 138.1173,
+     "bottom": -213.5148
+    },
+    "spread_by_league_year": {
+     "2021": 0.2064,
+     "2022": 0.2317,
+     "2023": 0.3049,
+     "2024": 0.1895,
+     "2025": 0.1517,
+     "2026": 0.0418
+    }
+   },
+   "gbm": {
+    "r2_vs_no_change": {
+     "est": 0.0914,
+     "ci95": [
+      0.0523,
+      0.1237
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.0318,
+     "ci95": [
+      -0.0022,
+      0.0643
+     ]
+    },
+    "r2_vs_core": {
+     "est": 0.0147,
+     "ci95": [
+      -0.0165,
+      0.0462
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.0318,
+     "ci95": [
+      0.0053,
+      0.0574
+     ]
+    },
+    "rank_corr": {
+     "est": 0.2108,
+     "ci95": [
+      0.1519,
+      0.2642
+     ]
+    },
+    "top_decile_return": {
+     "est": 0.061,
+     "ci95": [
+      0.0112,
+      0.111
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.1293,
+     "ci95": [
+      -0.1898,
+      -0.0634
+     ]
+    },
+    "all_return": {
+     "est": -0.0271,
+     "ci95": [
+      -0.0422,
+      -0.0118
+     ]
+    },
+    "spread": {
+     "est": 0.1902,
+     "ci95": [
+      0.1104,
+      0.2631
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.088,
+     "ci95": [
+      0.0376,
+      0.137
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": 0.0841,
+     "ci95": [
+      0.0069,
+      0.1551
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.1793,
+     "ci95": [
+      0.1063,
+      0.2429
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.1772,
+     "ci95": [
+      0.1066,
+      0.2529
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": 0.0205,
+     "ci95": [
+      -0.0604,
+      0.106
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.3765,
+     "top_decile_lost_value": 0.5025,
+     "bottom_decile_above_median_player": 0.3469,
+     "bottom_decile_gained_value": 0.2778,
+     "single_swap_ends_worse": 0.3273
+    },
+    "mean_start_value": {
+     "top": 2786.7259,
+     "bottom": 1143.3716
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 2.1049,
+     "bottom": 7.5674
+    },
+    "points_above_replacement_per_player": {
+     "top": 5.8659,
+     "bottom": 8.6523
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.48,
+      "RB_young": 0.19,
+      "QB_young": 0.15,
+      "TE_young": 0.11,
+      "RB_prime": 0.03
+     },
+     "bottom": {
+      "RB_old": 0.23,
+      "WR_old": 0.2,
+      "WR_prime": 0.12,
+      "QB_old": 0.1,
+      "QB_prime": 0.1
+     }
+    },
+    "points_per_player": {
+     "top": 169.9235,
+     "bottom": -147.7938
+    },
+    "spread_by_league_year": {
+     "2021": 0.1689,
+     "2022": 0.2089,
+     "2023": 0.163,
+     "2024": 0.2434,
+     "2025": 0.1768,
+     "2026": 0.094
+    }
+   }
+  },
+  "ablation_r2_gain_over_core": {
+   "momentum": {
+    "r2_gain": [
+     0.0048,
+     -0.0069,
+     0.0158
+    ],
+    "rank_corr_gain": [
+     0.0282,
+     -0.0026,
+     0.0588
+    ]
+   },
+   "gap to production": {
+    "r2_gain": [
+     0.0001,
+     -0.0025,
+     0.0024
+    ],
+    "rank_corr_gain": [
+     -0.0021,
+     -0.014,
+     0.0067
+    ]
+   },
+   "over/under expected points": {
+    "r2_gain": [
+     0.0093,
+     -0.0004,
+     0.0185
+    ],
+    "rank_corr_gain": [
+     0.0288,
+     -0.005,
+     0.0624
+    ]
+   },
+   "recent production and usage trend": {
+    "r2_gain": [
+     0.0088,
+     -0.0024,
+     0.0179
+    ],
+    "rank_corr_gain": [
+     0.0299,
+     -0.0025,
+     0.0598
+    ]
+   },
+   "1QB vs 2QB disagreement": {
+    "r2_gain": [
+     -0.001,
+     -0.0041,
+     0.0019
+    ],
+    "rank_corr_gain": [
+     -0.009,
+     -0.0233,
+     0.0059
+    ]
+   },
+   "draft capital": {
+    "r2_gain": [
+     0.0028,
+     -0.0051,
+     0.0096
+    ],
+    "rank_corr_gain": [
+     0.0123,
+     -0.015,
+     0.037
+    ]
+   },
+   "expert disagreement": {
+    "r2_gain": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "rank_corr_gain": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "ridge lam .03": {
+    "r2_gain": [
+     -0.0014,
+     -0.0247,
+     0.0192
+    ],
+    "rank_corr_gain": [
+     0.0356,
+     -0.0094,
+     0.0784
+    ]
+   },
+   "ridge lam 3": {
+    "r2_gain": [
+     0.0142,
+     -0.0055,
+     0.0342
+    ],
+    "rank_corr_gain": [
+     0.0532,
+     0.0069,
+     0.0958
+    ]
+   },
+   "gbm bigger": {
+    "r2_gain": [
+     -0.008,
+     -0.0525,
+     0.0356
+    ],
+    "rank_corr_gain": [
+     0.0425,
+     -0.0065,
+     0.0936
+    ]
+   },
+   "gbm smaller": {
+    "r2_gain": [
+     0.0114,
+     -0.0116,
+     0.0341
+    ],
+    "rank_corr_gain": [
+     0.0483,
+     0.004,
+     0.0959
+    ]
+   }
+  }
+ },
+ "h6": {
+  "n_rows": 7050,
+  "n_months": 47,
+  "n_players": 332,
+  "league_years": [
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "first_test": "2022-06-03",
+  "last_test": "2026-05-29",
+  "models": {
+   "drift": {
+    "r2_vs_no_change": {
+     "est": 0.1262,
+     "ci95": [
+      0.0605,
+      0.1844
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "r2_vs_core": {
+     "est": -0.0225,
+     "ci95": [
+      -0.0529,
+      0.0056
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.0138,
+     "ci95": [
+      -0.04,
+      0.0671
+     ]
+    },
+    "rank_corr": {
+     "est": 0.1453,
+     "ci95": [
+      0.0242,
+      0.2679
+     ]
+    },
+    "top_decile_return": {
+     "est": -0.0063,
+     "ci95": [
+      -0.0964,
+      0.0783
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.1941,
+     "ci95": [
+      -0.2874,
+      -0.0803
+     ]
+    },
+    "all_return": {
+     "est": -0.0619,
+     "ci95": [
+      -0.0944,
+      -0.0315
+     ]
+    },
+    "spread": {
+     "est": 0.1878,
+     "ci95": [
+      0.0443,
+      0.3273
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.0556,
+     "ci95": [
+      -0.0255,
+      0.1349
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": 0.0884,
+     "ci95": [
+      -0.0503,
+      0.2216
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.1889,
+     "ci95": [
+      0.0477,
+      0.308
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.1943,
+     "ci95": [
+      0.0564,
+      0.3134
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": -0.1423,
+     "ci95": [
+      -0.2762,
+      -0.0344
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.461,
+     "top_decile_lost_value": 0.5943,
+     "bottom_decile_above_median_player": 0.3844,
+     "bottom_decile_gained_value": 0.2511,
+     "single_swap_ends_worse": 0.4078
+    },
+    "mean_start_value": {
+     "top": 2867.3702,
+     "bottom": 1912.9589
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 5.6015,
+     "bottom": 16.9874
+    },
+    "points_above_replacement_per_player": {
+     "top": 16.0617,
+     "bottom": 32.4961
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.95,
+      "TE_young": 0.04,
+      "RB_young": 0.01
+     },
+     "bottom": {
+      "RB_old": 0.6,
+      "WR_old": 0.39,
+      "QB_old": 0.01
+     }
+    },
+    "points_per_player": {
+     "top": -18.0667,
+     "bottom": -371.2142
+    },
+    "spread_by_league_year": {
+     "2022": 0.3636,
+     "2023": 0.1375,
+     "2024": 0.1271,
+     "2025": 0.1562,
+     "2026": -0.0671
+    }
+   },
+   "core": {
+    "r2_vs_no_change": {
+     "est": 0.1454,
+     "ci95": [
+      0.0701,
+      0.2149
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.022,
+     "ci95": [
+      -0.0056,
+      0.0503
+     ]
+    },
+    "r2_vs_core": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.0307,
+     "ci95": [
+      -0.0356,
+      0.0984
+     ]
+    },
+    "rank_corr": {
+     "est": 0.2268,
+     "ci95": [
+      0.1358,
+      0.3181
+     ]
+    },
+    "top_decile_return": {
+     "est": 0.0369,
+     "ci95": [
+      -0.0264,
+      0.123
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.2932,
+     "ci95": [
+      -0.4052,
+      -0.1797
+     ]
+    },
+    "all_return": {
+     "est": -0.0619,
+     "ci95": [
+      -0.0944,
+      -0.0315
+     ]
+    },
+    "spread": {
+     "est": 0.3301,
+     "ci95": [
+      0.1858,
+      0.4981
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.0988,
+     "ci95": [
+      0.0368,
+      0.1827
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": 0.2264,
+     "ci95": [
+      0.0846,
+      0.3868
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.3183,
+     "ci95": [
+      0.1832,
+      0.4505
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.3348,
+     "ci95": [
+      0.1852,
+      0.4914
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.3021,
+     "top_decile_lost_value": 0.5234,
+     "bottom_decile_above_median_player": 0.3007,
+     "bottom_decile_gained_value": 0.1986,
+     "single_swap_ends_worse": 0.273
+    },
+    "mean_start_value": {
+     "top": 4196.0326,
+     "bottom": 1182.1262
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 4.1283,
+     "bottom": 18.9165
+    },
+    "points_above_replacement_per_player": {
+     "top": 17.3223,
+     "bottom": 22.3617
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.58,
+      "TE_young": 0.16,
+      "RB_young": 0.15,
+      "QB_young": 0.05,
+      "QB_prime": 0.04
+     },
+     "bottom": {
+      "RB_old": 0.45,
+      "WR_old": 0.4,
+      "QB_old": 0.12,
+      "WR_prime": 0.02,
+      "RB_prime": 0.01
+     }
+    },
+    "points_per_player": {
+     "top": 154.8709,
+     "bottom": -346.5674
+    },
+    "spread_by_league_year": {
+     "2022": 0.5172,
+     "2023": 0.2772,
+     "2024": 0.2071,
+     "2025": 0.3634,
+     "2026": 0.1642
+    }
+   },
+   "ridge": {
+    "r2_vs_no_change": {
+     "est": 0.1594,
+     "ci95": [
+      0.0838,
+      0.231
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.0381,
+     "ci95": [
+      -0.0034,
+      0.0786
+     ]
+    },
+    "r2_vs_core": {
+     "est": 0.0164,
+     "ci95": [
+      -0.0157,
+      0.0449
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.0462,
+     "ci95": [
+      -0.0196,
+      0.1168
+     ]
+    },
+    "rank_corr": {
+     "est": 0.2675,
+     "ci95": [
+      0.1796,
+      0.3585
+     ]
+    },
+    "top_decile_return": {
+     "est": 0.0716,
+     "ci95": [
+      0.0018,
+      0.1573
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.3061,
+     "ci95": [
+      -0.4228,
+      -0.1731
+     ]
+    },
+    "all_return": {
+     "est": -0.0619,
+     "ci95": [
+      -0.0944,
+      -0.0315
+     ]
+    },
+    "spread": {
+     "est": 0.3777,
+     "ci95": [
+      0.2053,
+      0.5486
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.1335,
+     "ci95": [
+      0.0585,
+      0.2201
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": 0.2706,
+     "ci95": [
+      0.103,
+      0.4354
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.3525,
+     "ci95": [
+      0.202,
+      0.4854
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.3745,
+     "ci95": [
+      0.2102,
+      0.5309
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": 0.0476,
+     "ci95": [
+      -0.0793,
+      0.1406
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.3121,
+     "top_decile_lost_value": 0.478,
+     "bottom_decile_above_median_player": 0.2979,
+     "bottom_decile_gained_value": 0.1972,
+     "single_swap_ends_worse": 0.2664
+    },
+    "mean_start_value": {
+     "top": 3513.9021,
+     "bottom": 1139.8468
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 4.2802,
+     "bottom": 18.2524
+    },
+    "points_above_replacement_per_player": {
+     "top": 15.0401,
+     "bottom": 20.805
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.48,
+      "TE_young": 0.15,
+      "RB_young": 0.15,
+      "QB_young": 0.1,
+      "QB_prime": 0.09
+     },
+     "bottom": {
+      "RB_old": 0.41,
+      "WR_old": 0.33,
+      "QB_old": 0.1,
+      "WR_prime": 0.05,
+      "RB_young": 0.03
+     }
+    },
+    "points_per_player": {
+     "top": 251.6638,
+     "bottom": -348.9064
+    },
+    "spread_by_league_year": {
+     "2022": 0.5885,
+     "2023": 0.3832,
+     "2024": 0.3047,
+     "2025": 0.2812,
+     "2026": 0.0506
+    }
+   },
+   "gbm": {
+    "r2_vs_no_change": {
+     "est": 0.1492,
+     "ci95": [
+      0.0772,
+      0.2144
+     ]
+    },
+    "r2_vs_drift": {
+     "est": 0.0264,
+     "ci95": [
+      -0.0175,
+      0.0689
+     ]
+    },
+    "r2_vs_core": {
+     "est": 0.0045,
+     "ci95": [
+      -0.0365,
+      0.04
+     ]
+    },
+    "r2_relative_to_month": {
+     "est": 0.0337,
+     "ci95": [
+      -0.0265,
+      0.0923
+     ]
+    },
+    "rank_corr": {
+     "est": 0.2415,
+     "ci95": [
+      0.1609,
+      0.33
+     ]
+    },
+    "top_decile_return": {
+     "est": 0.0997,
+     "ci95": [
+      0.0127,
+      0.1896
+     ]
+    },
+    "bottom_decile_return": {
+     "est": -0.196,
+     "ci95": [
+      -0.3105,
+      -0.0769
+     ]
+    },
+    "all_return": {
+     "est": -0.0619,
+     "ci95": [
+      -0.0944,
+      -0.0315
+     ]
+    },
+    "spread": {
+     "est": 0.2957,
+     "ci95": [
+      0.1424,
+      0.4529
+     ]
+    },
+    "top_minus_all": {
+     "est": 0.1616,
+     "ci95": [
+      0.0767,
+      0.249
+     ]
+    },
+    "net_swap_gain_after_10pct": {
+     "est": 0.1857,
+     "ci95": [
+      0.0385,
+      0.3351
+     ]
+    },
+    "break_even_cost": {
+     "est": 0.2689,
+     "ci95": [
+      0.1361,
+      0.3902
+     ]
+    },
+    "spread_if_traded_two_weeks_later": {
+     "est": 0.2912,
+     "ci95": [
+      0.1362,
+      0.4374
+     ]
+    },
+    "spread_minus_core_spread": {
+     "est": -0.0344,
+     "ci95": [
+      -0.1905,
+      0.1068
+     ]
+    },
+    "wrong": {
+     "top_decile_below_median_player": 0.3163,
+     "top_decile_lost_value": 0.4667,
+     "bottom_decile_above_median_player": 0.3504,
+     "bottom_decile_gained_value": 0.2582,
+     "single_swap_ends_worse": 0.2985
+    },
+    "mean_start_value": {
+     "top": 3092.5362,
+     "bottom": 947.9277
+    },
+    "points_above_replacement_per_1000_value": {
+     "top": 4.4529,
+     "bottom": 16.7636
+    },
+    "points_above_replacement_per_player": {
+     "top": 13.7707,
+     "bottom": 15.8907
+    },
+    "mix": {
+     "top": {
+      "WR_young": 0.48,
+      "RB_young": 0.19,
+      "QB_young": 0.15,
+      "TE_young": 0.11,
+      "RB_prime": 0.03
+     },
+     "bottom": {
+      "RB_old": 0.24,
+      "WR_old": 0.2,
+      "QB_old": 0.16,
+      "WR_prime": 0.11,
+      "QB_prime": 0.1
+     }
+    },
+    "points_per_player": {
+     "top": 308.2723,
+     "bottom": -185.7787
+    },
+    "spread_by_league_year": {
+     "2022": 0.4723,
+     "2023": 0.2556,
+     "2024": 0.3294,
+     "2025": 0.2165,
+     "2026": -0.0544
+    }
+   }
+  },
+  "ablation_r2_gain_over_core": {
+   "momentum": {
+    "r2_gain": [
+     0.005,
+     -0.0127,
+     0.0209
+    ],
+    "rank_corr_gain": [
+     0.0225,
+     -0.0126,
+     0.0543
+    ]
+   },
+   "gap to production": {
+    "r2_gain": [
+     -0.0004,
+     -0.0035,
+     0.0029
+    ],
+    "rank_corr_gain": [
+     -0.0001,
+     -0.0088,
+     0.0089
+    ]
+   },
+   "over/under expected points": {
+    "r2_gain": [
+     0.0101,
+     -0.0052,
+     0.0239
+    ],
+    "rank_corr_gain": [
+     0.0231,
+     -0.013,
+     0.0573
+    ]
+   },
+   "recent production and usage trend": {
+    "r2_gain": [
+     0.0101,
+     -0.0077,
+     0.0243
+    ],
+    "rank_corr_gain": [
+     0.0288,
+     -0.0134,
+     0.067
+    ]
+   },
+   "1QB vs 2QB disagreement": {
+    "r2_gain": [
+     -0.0019,
+     -0.0078,
+     0.0035
+    ],
+    "rank_corr_gain": [
+     -0.0076,
+     -0.0264,
+     0.01
+    ]
+   },
+   "draft capital": {
+    "r2_gain": [
+     0.0045,
+     -0.0093,
+     0.0173
+    ],
+    "rank_corr_gain": [
+     0.0058,
+     -0.0262,
+     0.0369
+    ]
+   },
+   "expert disagreement": {
+    "r2_gain": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "rank_corr_gain": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "ridge lam .03": {
+    "r2_gain": [
+     -0.0013,
+     -0.0376,
+     0.0326
+    ],
+    "rank_corr_gain": [
+     0.0346,
+     -0.0186,
+     0.0845
+    ]
+   },
+   "ridge lam 3": {
+    "r2_gain": [
+     0.0275,
+     -0.0119,
+     0.0634
+    ],
+    "rank_corr_gain": [
+     0.0421,
+     -0.0151,
+     0.0945
+    ]
+   },
+   "gbm bigger": {
+    "r2_gain": [
+     -0.0476,
+     -0.1062,
+     0.0047
+    ],
+    "rank_corr_gain": [
+     -0.015,
+     -0.0706,
+     0.0469
+    ]
+   },
+   "gbm smaller": {
+    "r2_gain": [
+     0.0152,
+     -0.0239,
+     0.0497
+    ],
+    "rank_corr_gain": [
+     0.0118,
+     -0.0437,
+     0.0647
+    ]
+   }
+  }
+ }
+}

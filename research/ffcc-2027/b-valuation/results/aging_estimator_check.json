@@ -1,0 +1,147 @@
+{
+ "_meta": {
+  "label": "SYNTHETIC",
+  "what": "known ageing curve, 12 simulated worlds of 6000 careers, ages 22-33",
+  "use": "choice of estimator only"
+ },
+ "errors": {
+  "naive_all": {
+   "meanBias": 0.0661,
+   "meanAbsError": 0.0661,
+   "cumulative22to33": 1.357
+  },
+  "naive_relevant": {
+   "meanBias": 0.0371,
+   "meanAbsError": 0.0648,
+   "cumulative22to33": 1.008
+  },
+  "delta_selected_on_t": {
+   "meanBias": -0.1147,
+   "meanAbsError": 0.1147,
+   "cumulative22to33": 0.134
+  },
+  "delta_symmetric": {
+   "meanBias": -0.0282,
+   "meanAbsError": 0.0282,
+   "cumulative22to33": 0.423
+  },
+  "delta_lagged_selection": {
+   "meanBias": -0.057,
+   "meanAbsError": 0.057,
+   "cumulative22to33": 0.291
+  },
+  "truth": {
+   "cumulative22to33": 0.612
+  }
+ },
+ "byAge": {
+  "22": {
+   "truth": 1.1096,
+   "naive_all": 1.145,
+   "naive_relevant": 1.0387,
+   "delta_selected_on_t": 0.9237,
+   "delta_symmetric": 1.0958,
+   "delta_lagged_selection": 1.0444,
+   "n": 598.4167
+  },
+  "23": {
+   "truth": 1.0985,
+   "naive_all": 1.2037,
+   "naive_relevant": 1.0488,
+   "delta_selected_on_t": 0.9369,
+   "delta_symmetric": 1.0726,
+   "delta_lagged_selection": 1.0359,
+   "n": 1080.3333
+  },
+  "24": {
+   "truth": 1.0837,
+   "naive_all": 1.1729,
+   "naive_relevant": 1.0522,
+   "delta_selected_on_t": 0.9544,
+   "delta_symmetric": 1.0614,
+   "delta_lagged_selection": 1.0268,
+   "n": 1130.75
+  },
+  "25": {
+   "truth": 1.0565,
+   "naive_all": 1.1289,
+   "naive_relevant": 1.0425,
+   "delta_selected_on_t": 0.9524,
+   "delta_symmetric": 1.0363,
+   "delta_lagged_selection": 1.0119,
+   "n": 1117.8333
+  },
+  "26": {
+   "truth": 0.9408,
+   "naive_all": 0.99,
+   "naive_relevant": 0.9821,
+   "delta_selected_on_t": 0.8593,
+   "delta_symmetric": 0.9145,
+   "delta_lagged_selection": 0.8995,
+   "n": 1001.6667
+  },
+  "27": {
+   "truth": 0.9296,
+   "naive_all": 0.9803,
+   "naive_relevant": 0.9827,
+   "delta_selected_on_t": 0.8456,
+   "delta_symmetric": 0.9062,
+   "delta_lagged_selection": 0.8879,
+   "n": 798.3333
+  },
+  "28": {
+   "truth": 0.9185,
+   "naive_all": 0.9805,
+   "naive_relevant": 0.9824,
+   "delta_selected_on_t": 0.84,
+   "delta_symmetric": 0.9025,
+   "delta_lagged_selection": 0.8818,
+   "n": 626.1667
+  },
+  "29": {
+   "truth": 0.9076,
+   "naive_all": 0.9598,
+   "naive_relevant": 0.9753,
+   "delta_selected_on_t": 0.8128,
+   "delta_symmetric": 0.8754,
+   "delta_lagged_selection": 0.8553,
+   "n": 462.5833
+  },
+  "30": {
+   "truth": 0.8967,
+   "naive_all": 0.9599,
+   "naive_relevant": 0.9804,
+   "delta_selected_on_t": 0.8023,
+   "delta_symmetric": 0.8697,
+   "delta_lagged_selection": 0.8417,
+   "n": 318.5
+  },
+  "31": {
+   "truth": 0.886,
+   "naive_all": 0.9608,
+   "naive_relevant": 0.982,
+   "delta_selected_on_t": 0.7853,
+   "delta_symmetric": 0.859,
+   "delta_lagged_selection": 0.8241,
+   "n": 208.4167
+  },
+  "32": {
+   "truth": 0.8755,
+   "naive_all": 0.9444,
+   "naive_relevant": 0.9712,
+   "delta_selected_on_t": 0.7535,
+   "delta_symmetric": 0.8277,
+   "delta_lagged_selection": 0.796,
+   "n": 123.3333
+  },
+  "33": {
+   "truth": 0.865,
+   "naive_all": 0.9348,
+   "naive_relevant": 0.9752,
+   "delta_selected_on_t": 0.7251,
+   "delta_symmetric": 0.8087,
+   "delta_lagged_selection": 0.7786,
+   "n": 63.0
+  }
+ }
+}

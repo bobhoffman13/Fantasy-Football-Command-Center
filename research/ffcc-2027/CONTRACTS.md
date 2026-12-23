@@ -27,6 +27,12 @@ Read this before touching anything. It applies to every workstream and every rev
 `ffo/ep_weekly_YYYY.parquet` (expected fantasy points). Coverage: stats 1999 to 2026 week 15; consensus Dec 2019 to
 Dec 18 2026; dated dynasty player and pick values Apr 2020 to Dec 2026. The 2026 season is incomplete.
 
+Data traps found so far:
+- `dp_picks()` is a FORMULA, not a market: each future year is the previous one times 0.8, and exact slots glitch every
+  February. Never use it as evidence of trade prices, discounts or seasonality. Use `shared/params/picks.json`.
+- About 28 players were renamed or changed `fp_id` around their NFL Draft. Join dated consensus by id and name
+  (`c-picks/rookie_window.py link()`), or they look worthless afterwards.
+
 ## Shared JavaScript (plain ES modules, no dependencies, runs in the browser and in Node 22)
 - `shared/js/league.mjs`: `PRESETS` (3 dynasty + 2 redraft, Sleeper-shaped), `startingSlots`, `activeRosterLimit`,
   `leaguePpg(player, league)` (adds PPR difference and TE premium exactly once), `isSuperflex`, `tePremiumOf`.
@@ -45,7 +51,7 @@ Dec 18 2026; dated dynasty player and pick values Apr 2020 to Dec 2026. The 2026
 | `base.json` | PI | ex-ante PPG by preseason positional rank, weekly spread, availability |
 | `aging.json` | B valuation | `pos[POS].production[age]`, `pos[POS].survival[age]`, value-retention curves |
 | `weekly_dist.json` | E models | weekly outcome distribution around a projection, correlations |
-| `picks.json` | C picks | rookie pick value by slot, outcome tiers, discount and uncertainty |
+| `picks.json` | C picks | rookie pick value by slot, outcome tiers, discount and uncertainty (use `consensusAtDraft` for a neutral price, `expectedValue` for the backtested view) |
 
 ## Compute
 Two CPU cores and 7 GB shared by everyone. One heavy process per workstream, single-threaded (`n_jobs=1`,

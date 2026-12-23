@@ -1,0 +1,439 @@
+{
+ "_meta": {
+  "source": "nflverse weekly player stats 1999-2025 (production, survival); DynastyProcess archive of FantasyPros dynasty consensus Apr 2020-Dec 2026 (valueRetention)",
+  "seasons": [
+   1999,
+   2025
+  ],
+  "scoring": "half-PPR, no TE premium, normalised by each season's positional scoring level",
+  "label": "REAL",
+  "age": "completed years on 1 September of the season",
+  "relevant": {
+   "definition": "top N at the position by total points, or by points per game with at least 6 games",
+   "N": {
+    "QB": 32,
+    "RB": 48,
+    "WR": 72,
+    "TE": 24
+   }
+  },
+  "method": {
+   "production": "symmetric delta: pairs of consecutive seasons with 6+ games in both, chosen on the average of the two seasons, ratio of games-weighted sums, Gaussian smoothing over age, player-clustered bootstrap",
+   "survival": "share of relevant players who are relevant again next season (exits and lost seasons count as no)",
+   "valueRetention": "median of value(+12 months)/value over month-start snapshots, players with value >= 300, vanished players = 0"
+  },
+  "howToUse": [
+   "Expected points per game next season, exits counted as zero = ppg x production[a] x plays[a].",
+   "Apply production to a PROJECTION (already regressed), not to last season's raw average: raw averages fall another 4 to 10 percent by regression alone.",
+   "survival[a] is a one-year average over all relevant players. Stars survive longer (survivalTop) and depth players shorter (survivalRest).",
+   "Do not simply compound survival: some players return, so multi-year relevance is higher than the product (multiYearRelevance: observed versus compounded).",
+   "productionIfRelevant is conditional on being relevant in both seasons: pair it with survival. production is conditional on playing 6+ games: pair it with plays."
+  ],
+  "caveats": [
+   "Cells past the last age with 10+ pairs are smoothed extrapolations (see n).",
+   "The estimator is slightly pessimistic (about -0.03 per year in a simulated world) because lucky seasons keep careers alive.",
+   "valueRetention rests on six years of expert rankings, not trades, and those years overlap.",
+   "Averages by age do not see injury history, role or talent."
+  ],
+  "appConstants": {
+   "QB": 34,
+   "RB": 27,
+   "WR": 29,
+   "TE": 30
+  }
+ },
+ "pos": {
+  "QB": {
+   "bandwidth": {
+    "production": 2.0,
+    "survival": 2.5
+   },
+   "cvProduction": {
+    "0.4": 0.9971,
+    "0.7": 0.98037,
+    "1.0": 0.97725,
+    "1.5": 0.97695,
+    "2.0": 0.97658,
+    "3.0": 0.97597,
+    "50.0": 0.98827
+   },
+   "cvSurvival": {
+    "0.4": 0.20598,
+    "0.7": 0.20384,
+    "1.0": 0.20401,
+    "1.5": 0.20396,
+    "2.0": 0.20361,
+    "3.0": 0.20318,
+    "50.0": 0.20387
+   },
+   "baseAge": 27,
+   "cumulativeFromBaseAge": {
+    "naiveCrossSection": {
+     "28": 1.006,
+     "29": 1.01,
+     "30": 1.011,
+     "31": 1.005,
+     "32": 1.018,
+     "33": 1.037,
+     "34": 1.023,
+     "35": 1.009,
+     "36": 1.015,
+     "37": 1.04,
+     "38": 1.07,
+     "39": 1.071,
+     "40": 1.038,
+     "41": 0.998
+    },
+    "deltaSelectedOnSeasonT": {
+     "28": 0.974,
+     "29": 0.943,
+     "30": 0.908,
+     "31": 0.869,
+     "32": 0.829,
+     "33": 0.787,
+     "34": 0.744,
+     "35": 0.7,
+     "36": 0.658,
+     "37": 0.616,
+     "38": 0.575,
+     "39": 0.532,
+     "40": 0.485,
+     "41": 0.439
+    },
+    "symmetricDelta": {
+     "28": 0.997,
+     "29": 0.988,
+     "30": 0.974,
+     "31": 0.953,
+     "32": 0.927,
+     "33": 0.898,
+     "34": 0.866,
+     "35": 0.831,
+     "36": 0.796,
+     "37": 0.76,
+     "38": 0.721,
+     "39": 0.676,
+     "40": 0.627,
+     "41": 0.577
+    },
+    "symmetricDeltaWithExits": {
+     "28": 0.942,
+     "29": 0.883,
+     "30": 0.82,
+     "31": 0.753,
+     "32": 0.684,
+     "33": 0.611,
+     "34": 0.539,
+     "35": 0.467,
+     "36": 0.399,
+     "37": 0.335,
+     "38": 0.274,
+     "39": 0.218,
+     "40": 0.167,
+     "41": 0.124
+    },
+    "relevantProduction": {
+     "28": 0.724,
+     "29": 0.519,
+     "30": 0.369,
+     "31": 0.259,
+     "32": 0.18,
+     "33": 0.124,
+     "34": 0.084,
+     "35": 0.056,
+     "36": 0.036,
+     "37": 0.023,
+     "38": 0.014,
+     "39": 0.008,
+     "40": 0.004,
+     "41": 0.002
+    }
+   },
+   "overallRatio": {
+    "symmetric": 0.996,
+    "selectedOnSeasonT": 0.97
+   },
+   "nPairs": 660,
+   "nPlayers": 140
+  },
+  "RB": {
+   "bandwidth": {
+    "production": 1.0,
+    "survival": 2.0
+   },
+   "cvProduction": {
+    "0.4": 6.23664,
+    "0.7": 6.22255,
+    "1.0": 6.22061,
+    "1.5": 6.22304,
+    "2.0": 6.22909,
+    "3.0": 6.24663,
+    "50.0": 6.31868
+   },
+   "cvSurvival": {
+    "0.4": 0.23095,
+    "0.7": 0.22965,
+    "1.0": 0.22905,
+    "1.5": 0.22851,
+    "2.0": 0.2284,
+    "3.0": 0.22896,
+    "50.0": 0.23287
+   },
+   "baseAge": 24,
+   "cumulativeFromBaseAge": {
+    "naiveCrossSection": {
+     "25": 0.996,
+     "26": 1.002,
+     "27": 1.003,
+     "28": 1.006,
+     "29": 1.017,
+     "30": 1.019,
+     "31": 0.979,
+     "32": 0.901,
+     "33": 0.82
+    },
+    "deltaSelectedOnSeasonT": {
+     "25": 0.91,
+     "26": 0.817,
+     "27": 0.721,
+     "28": 0.619,
+     "29": 0.518,
+     "30": 0.425,
+     "31": 0.342,
+     "32": 0.268,
+     "33": 0.202
+    },
+    "symmetricDelta": {
+     "25": 1.011,
+     "26": 0.997,
+     "27": 0.955,
+     "28": 0.886,
+     "29": 0.801,
+     "30": 0.708,
+     "31": 0.612,
+     "32": 0.517,
+     "33": 0.42
+    },
+    "symmetricDeltaWithExits": {
+     "25": 0.954,
+     "26": 0.884,
+     "27": 0.789,
+     "28": 0.677,
+     "29": 0.559,
+     "30": 0.444,
+     "31": 0.337,
+     "32": 0.242,
+     "33": 0.161
+    },
+    "relevantProduction": {
+     "25": 0.665,
+     "26": 0.428,
+     "27": 0.264,
+     "28": 0.156,
+     "29": 0.087,
+     "30": 0.046,
+     "31": 0.023,
+     "32": 0.011,
+     "33": 0.005
+    }
+   },
+   "overallRatio": {
+    "symmetric": 0.986,
+    "selectedOnSeasonT": 0.891
+   },
+   "nPairs": 1037,
+   "nPlayers": 291
+  },
+  "WR": {
+   "bandwidth": {
+    "production": 1.0,
+    "survival": 1.0
+   },
+   "cvProduction": {
+    "0.4": 6.25143,
+    "0.7": 6.24215,
+    "1.0": 6.24064,
+    "1.5": 6.24301,
+    "2.0": 6.24876,
+    "3.0": 6.26496,
+    "50.0": 6.3512
+   },
+   "cvSurvival": {
+    "0.4": 0.21416,
+    "0.7": 0.21328,
+    "1.0": 0.21317,
+    "1.5": 0.21327,
+    "2.0": 0.21339,
+    "3.0": 0.21385,
+    "50.0": 0.21534
+   },
+   "baseAge": 25,
+   "cumulativeFromBaseAge": {
+    "naiveCrossSection": {
+     "26": 1.053,
+     "27": 1.081,
+     "28": 1.091,
+     "29": 1.107,
+     "30": 1.138,
+     "31": 1.188,
+     "32": 1.227,
+     "33": 1.238,
+     "34": 1.238,
+     "35": 1.206,
+     "36": 1.15
+    },
+    "deltaSelectedOnSeasonT": {
+     "26": 0.923,
+     "27": 0.829,
+     "28": 0.734,
+     "29": 0.648,
+     "30": 0.568,
+     "31": 0.493,
+     "32": 0.423,
+     "33": 0.36,
+     "34": 0.305,
+     "35": 0.253,
+     "36": 0.201
+    },
+    "symmetricDelta": {
+     "26": 1.0,
+     "27": 0.964,
+     "28": 0.911,
+     "29": 0.854,
+     "30": 0.793,
+     "31": 0.722,
+     "32": 0.639,
+     "33": 0.559,
+     "34": 0.488,
+     "35": 0.416,
+     "36": 0.348
+    },
+    "symmetricDeltaWithExits": {
+     "26": 0.96,
+     "27": 0.887,
+     "28": 0.797,
+     "29": 0.708,
+     "30": 0.617,
+     "31": 0.52,
+     "32": 0.417,
+     "33": 0.32,
+     "34": 0.238,
+     "35": 0.17,
+     "36": 0.113
+    },
+    "relevantProduction": {
+     "26": 0.687,
+     "27": 0.452,
+     "28": 0.291,
+     "29": 0.188,
+     "30": 0.121,
+     "31": 0.077,
+     "32": 0.048,
+     "33": 0.029,
+     "34": 0.017,
+     "35": 0.009,
+     "36": 0.004
+    }
+   },
+   "overallRatio": {
+    "symmetric": 0.993,
+    "selectedOnSeasonT": 0.92
+   },
+   "nPairs": 1618,
+   "nPlayers": 411
+  },
+  "TE": {
+   "bandwidth": {
+    "production": 1.0,
+    "survival": 2.0
+   },
+   "cvProduction": {
+    "0.4": 1.9449,
+    "0.7": 1.92473,
+    "1.0": 1.92291,
+    "1.5": 1.92887,
+    "2.0": 1.93831,
+    "3.0": 1.95549,
+    "50.0": 2.01906
+   },
+   "cvSurvival": {
+    "0.4": 0.23129,
+    "0.7": 0.22777,
+    "1.0": 0.22648,
+    "1.5": 0.22565,
+    "2.0": 0.22547,
+    "3.0": 0.22573,
+    "50.0": 0.22834
+   },
+   "baseAge": 26,
+   "cumulativeFromBaseAge": {
+    "naiveCrossSection": {
+     "27": 1.026,
+     "28": 1.044,
+     "29": 1.047,
+     "30": 1.046,
+     "31": 1.054,
+     "32": 1.086,
+     "33": 1.184,
+     "34": 1.331,
+     "35": 1.417,
+     "36": 1.392
+    },
+    "deltaSelectedOnSeasonT": {
+     "27": 0.884,
+     "28": 0.78,
+     "29": 0.679,
+     "30": 0.577,
+     "31": 0.488,
+     "32": 0.418,
+     "33": 0.364,
+     "34": 0.32,
+     "35": 0.283,
+     "36": 0.242
+    },
+    "symmetricDelta": {
+     "27": 0.959,
+     "28": 0.924,
+     "29": 0.884,
+     "30": 0.819,
+     "31": 0.742,
+     "32": 0.666,
+     "33": 0.598,
+     "34": 0.546,
+     "35": 0.5,
+     "36": 0.441
+    },
+    "symmetricDeltaWithExits": {
+     "27": 0.918,
+     "28": 0.84,
+     "29": 0.755,
+     "30": 0.648,
+     "31": 0.534,
+     "32": 0.426,
+     "33": 0.331,
+     "34": 0.254,
+     "35": 0.189,
+     "36": 0.132
+    },
+    "relevantProduction": {
+     "27": 0.653,
+     "28": 0.411,
+     "29": 0.249,
+     "30": 0.145,
+     "31": 0.081,
+     "32": 0.044,
+     "33": 0.024,
+     "34": 0.013,
+     "35": 0.007,
+     "36": 0.004
+    }
+   },
+   "overallRatio": {
+    "symmetric": 0.991,
+    "selectedOnSeasonT": 0.902
+   },
+   "nPairs": 529,
+   "nPlayers": 139
+  }
+ }
+}

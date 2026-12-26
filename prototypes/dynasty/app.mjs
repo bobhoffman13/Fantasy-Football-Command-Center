@@ -1,0 +1,181 @@
+// The page: draws what analysis.mjs computes. No network access except reading this repository's own static files (the engine parameters).
+import { loadParams } from './params.mjs';
+import { openLeague, teamView, targetsView, compareModes, evaluateOffer, rosterRows, picksOf, teamList, typeSignals, LABELS, TEAM_TYPES, modeWords, nameOf, playerName } from './analysis.mjs';
+import { SCENARIOS, runScenario, runInbox } from './scenarios.mjs';
+import { LEAGUE_SPECS, LEAGUE_KEYS, INVENTED } from './leagues.mjs';
+import * as desk from '../trade/d-trades/desk.mjs';
+
+const $ = (s) => document.querySelector(s), main = $('#main'), nav = $('#nav');
+const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const whole = (x) => Math.round(x).toLocaleString('en-US'), signed = (x, d = 1) => `${x >= 0 ? '+' : '-'}${Math.abs(x).toFixed(d)}`, pct = (x) => `${Math.round(100 * x)}%`;
+const money = (x) => `${x >= 0 ? '+' : '-'}${whole(Math.abs(x))}`;
+const tick = () => new Promise((r) => setTimeout(r, 20));
+const ul = (l) => (l.length ? `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+
+const VIEWS = [['teams', '🏈', 'Teams'], ['team', '📋', 'My team'], ['offers', '📨', 'Offers'], ['targets', '🎯', 'Targets'], ['hard', '⚠️', 'Hard cases'], ['about', 'ℹ️', 'About']];
+const S = { league: 'sf-tep', me: 1, view: 'teams', direction: null, scenario: null, offer: null, compare: null, build: { partner: null, give: new Set(), get: new Set() }, buildResult: null, inbox: null, targets: null, hard: {}, params: null };
+const stateKey = () => `${S.league}|${S.me}|${S.direction}|${S.scenario}`;
+let ctxCache = { key: null, ctx: null };
+function ctx() { const k = stateKey(); if (ctxCache.key !== k) ctxCache = { key: k, ctx: openLeague(S.league, { me: S.me, params: S.params, direction: S.direction, scenario: S.scenario }) }; return ctxCache.ctx; }
+
+// ---------------------------------------------------------------- shell
+function drawNav() { nav.innerHTML = VIEWS.map(([id, icon, name]) => `<button data-view="${id}" ${S.view === id ? 'aria-current="page"' : ''}><b aria-hidden="true">${icon}</b>${name}</button>`).join(''); }
+function drawWho() { const c = ctx(); $('#who').textContent = `${LEAGUE_SPECS[S.league].short} · you are ${nameOf(c, S.me)} · ${c.dir.label}${c.scenario ? ` (what-if: ${modeWords(c.scenario)})` : ''}`; }
+async function go(view) { S.view = view; drawNav(); main.innerHTML = '<p class="spin">Working with the engine...</p>'; await tick(); try { await VIEW[view](); } catch (e) { main.innerHTML = `<div class="card"><h2>Something went wrong</h2><p class="warnbox">${esc(e.message)}</p></div>`; console.error(e); } drawWho(); main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+
+// ---------------------------------------------------------------- pieces
+const three = (v) => `<div class="three">
+  <div><b>A. Market price today</b><span>${v ? `${whole(v.market.give)} out / ${whole(v.market.get)} in` : '-'}</span><br><small>what the price list says</small></div>
+  <div><b>B. Expected value in a year</b><span>${v?.nextYear ? money(v.nextYear.net) : '-'}</span><br><small>how much of the gap is left</small></div>
+  <div><b>C. Value for your team</b><span>${v ? `${signed(v.yours.points)} pts/wk` : '-'}</span><br><small>${esc(v?.yours?.mode ?? '')}</small></div></div>`;
+const confTag = (c) => `<span class="tag ${c.level === 'low' ? 'bad' : c.level === 'medium' ? 'warn' : 'good'}">confidence: ${esc(c.level)}</span>`;
+function sixAnswers(a, say) {
+  const sec = (title, body, open = false) => `<details ${open ? 'open' : ''}><summary>${title}</summary>${body}</details>`;
+  return `<div class="say ${esc(say)}">${esc(a.do)}</div>
+  ${sec('Why?', ul(a.why), true)}${sec('Why would the other manager agree?', ul(a.theyAgree))}${sec('What am I giving up?', ul(a.givingUp))}${sec('What could change this?', ul([...a.couldChange, ...(a.flips ?? []).map((f) => f.text)]))}${sec(`How confident should I be? ${confTag(a.confidence)}`, `<p>${esc(a.confidence.text)}</p>${a.confidence.parts.length > 1 ? ul(a.confidence.parts.map((p) => `${p.level}: ${p.text}`)) : ''}`, true)}`;
+}
+function lineupTable(rows) {
+  return `<table><thead><tr><th>Slot</th><th>Before</th><th>After</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.slot.replace('SUPER_FLEX', 'SFLEX'))}</td><td>${esc(r.before.name)} <span class="muted">${r.before.ppg.toFixed(1)}</span></td><td>${r.changed ? '<b>' : ''}${esc(r.after.name)} <span class="muted">${r.after.ppg.toFixed(1)}</span>${r.changed ? '</b>' : ''}</td></tr>`).join('')}</tbody></table>`;
+}
+function handSteps(ev) {
+  const who = esc(ev.partnerName), give = ev.give.map(esc).join(', '), get = ev.get.map(esc).join(', ');
+  const t = { take: `In Sleeper open the offer in your Trades tab and tap Accept. (They would send ${get}; you would send ${give}.)`, ask: `In Sleeper tap Counter on their offer and ask for the better version below. If they refuse, accept the original.`, change: `In Sleeper tap Counter on their offer and send the counteroffer below. Do not tap Accept.`, no: 'In Sleeper decline the offer, or leave it unanswered.', impossible: 'This cannot be sent: Sleeper would refuse it.' }[ev.say];
+  return `<div class="hand"><b>By hand in Sleeper (review only, this page sends nothing):</b><br>${t}<br><span class="muted">Partner: ${who}.</span></div>`;
+}
+function evaluationHtml(ev) {
+  if (ev.say === 'impossible') return `<div class="say impossible">${esc(ev.do)}</div>${ul(ev.lines)}`;
+  const c = ev.columns, cols = [['Hold', c.hold, 'hold'], ['Accept', c.accept, 'accept'], ...(c.counter ? [['Counter', c.counter, 'counter']] : [])];
+  const cell = (col, f) => `<td>${f(col)}</td>`;
+  const table = `<table><thead><tr><th></th>${cols.map((x) => `<th>${x[0]}</th>`).join('')}</tr></thead><tbody>
+    <tr><th>Line-up points a week</th>${cols.map((x) => cell(x[1], (v) => (x[2] === 'hold' ? '0.0' : signed(v.points)))).join('')}</tr>
+    <tr><th>Title chance</th>${cols.map((x) => cell(x[1], (v) => pct(x[2] === 'hold' ? v.title : v.title))).join('')}</tr>
+    <tr><th>Next-year value</th>${cols.map((x) => cell(x[1], (v) => (x[2] === 'hold' ? '0' : money(x[2] === 'accept' ? v.later : v.nextYear)))).join('')}</tr>
+    <tr><th>Price: you send / get</th>${cols.map((x) => cell(x[1], (v) => (x[2] === 'hold' ? '-' : `${whole(v.marketGive)} / ${whole(v.marketGet)}`))).join('')}</tr>
+    <tr><th>Forced cuts</th>${cols.map((x) => cell(x[1], (v) => (x[2] === 'hold' ? 'none' : v.cuts.length ? esc(v.cuts.join(', ')) : 'none'))).join('')}</tr></tbody></table>`;
+  const ch = ev.change, counter = ev.raw.counters?.[0];
+  return `<div class="card"><h3>${esc(ev.partnerName)} offers</h3><p><b>You send:</b> ${ev.give.map(esc).join(', ')}<br><b>You get:</b> ${ev.get.map(esc).join(', ')}</p>
+  ${three(ev.values)}${sixAnswers(ev.answers, ev.say)}</div>
+  <div class="card"><h3>Hold, accept or counter</h3>${table}${c.counter ? `<p class="muted">Counter: send ${c.counter.give.map(esc).join(', ')}; get ${c.counter.get.map(esc).join(', ')}.${c.counter.settle ? ' A last-word version also exists (see the engine text).' : ''}</p>` : '<p class="muted">The engine found no better version one or two pieces away, so there is no counter column.</p>'}</div>
+  <div class="card"><h3>Line-up before and after accepting</h3>${lineupTable(ch.rows)}<p class="muted">Line-up ${ch.legal ? 'stays legal' : '<b>is not legal</b>'}; active players after: ${ch.activeAfter} of ${ch.limit}.</p>
+  ${ch.cuts.length ? `<p><b>Cuts the trade forces:</b> ${ch.cuts.map((x) => `${esc(x.name)} (worth ${whole(x.price)})`).join(', ')}</p>` : '<p>No forced cuts.</p>'}${ch.taxi.length ? `<p>Taxi squad moves instead of cutting: ${ch.taxi.map(esc).join(', ')}</p>` : ''}${ch.reserve.length ? `<p>Injured reserve: ${ch.reserve.map(esc).join(', ')}</p>` : ''}${ch.pickups.length ? `<p>Free spot filled by a pickup: ${ch.pickups.map(esc).join(', ')}</p>` : ''}</div>
+  ${counter && c.counter?.change ? `<div class="card"><h3>Line-up if you send the counter and they accept</h3>${lineupTable(c.counter.change.rows)}</div>` : ''}
+  <div class="card"><h3>The other side</h3>${ul(ev.partnerView.reasons)}</div>
+  <div class="card">${handSteps(ev)}<details><summary>The engine's own words</summary>${ul(ev.lines)}</details></div>`;
+}
+
+// ---------------------------------------------------------------- views
+const VIEW = {
+  async teams() {
+    const c = ctx(), list = teamList(c), picked = $('#leagueSel');
+    main.innerHTML = `<div class="card"><h2>Leagues and teams</h2>
+      <p class="muted">${esc(INVENTED)}</p>
+      <label>League <select id="leagueSel">${LEAGUE_KEYS.map((k) => `<option value="${k}" ${k === S.league ? 'selected' : ''}>${esc(LEAGUE_SPECS[k].name)} (${esc(LEAGUE_SPECS[k].short)})</option>`).join('')}</select></label></div>
+      <div class="card list"><h3>Choose which team is yours</h3>${list.map((t) => { const sig = typeSignals(c, t.id); return `<button class="item" data-me="${t.id}" ${t.id === S.me ? 'aria-current="true"' : ''}><b>${esc(t.name)}</b> <span class="muted">${t.record.wins}-${t.record.losses}</span><br><span class="tag">${esc(TEAM_TYPES[t.type].label)}</span> <span class="tag ${sig.mode === 'contend' ? 'good' : sig.mode === 'build' ? 'warn' : ''}">engine: ${esc(sig.label)}</span><br><span class="muted">${esc(TEAM_TYPES[t.type].intent)}</span></button>`; }).join('')}</div>`;
+    void picked;
+  },
+
+  async team() {
+    const c = ctx(), v = teamView(c), d = v.direction, sig = v.sig;
+    const labelOpts = ['', ...Object.keys(LABELS)].map((k) => `<option value="${esc(k)}" ${(S.direction ?? '') === k ? 'selected' : ''}>${k ? esc(k) : `Engine's reading (${esc(d.auto)})`}</option>`).join('');
+    const cmp = S.compare ? `<table><thead><tr><th></th><th>If you win now</th><th>If you build</th></tr></thead><tbody><tr><th>May cost</th><td>${esc(S.compare.contend.effects[0])}</td><td>${esc(S.compare.build.effects[1])}</td></tr><tr><th>Sell candidates</th><td>${esc(S.compare.contend.sell.map((x) => `${x.name} (${x.pos}, ${x.age ? Math.floor(x.age) : '?'})`).join(', ') || 'none')}</td><td>${esc(S.compare.build.sell.map((x) => `${x.name} (${x.pos}, ${x.age ? Math.floor(x.age) : '?'})`).join(', ') || 'none')}</td></tr><tr><th>Buy candidates</th><td>${esc(S.compare.contend.buy.map((x) => `${x.name} (${x.pos}, ${x.age ? Math.floor(x.age) : '?'})`).join(', ') || 'none')}</td><td>${esc(S.compare.build.buy.map((x) => `${x.name} (${x.pos}, ${x.age ? Math.floor(x.age) : '?'})`).join(', ') || 'none')}</td></tr></tbody></table>` : '';
+    const p = v.picks;
+    main.innerHTML = `<div class="card"><h2>${esc(v.name)}</h2><p class="muted">${v.record.wins}-${v.record.losses} · intended type: ${esc(TEAM_TYPES[v.type].label)} · title chance ${pct(v.lineup.title)} · playoffs ${pct(v.lineup.playoffs)}</p></div>
+    <div class="card"><h3>Strategic direction: <span class="tag ${d.mode === 'contend' ? 'good' : d.mode === 'build' ? 'warn' : ''}">${esc(d.label)}</span></h3>
+      <p>${esc(d.text)}. ${d.overridden ? `<b>You chose this</b> (the engine reads you as "${esc(d.auto)}").` : 'This is the engine\'s own reading.'}</p>${ul(d.why)}
+      <label>Your direction <select id="dirSel">${labelOpts}</select></label>
+      <h3>What if you were...</h3><div class="seg" role="group" aria-label="What-if"><button data-scn="" aria-pressed="${!S.scenario}">As you are</button><button data-scn="contend" aria-pressed="${S.scenario === 'contend'}">Contending</button><button data-scn="build" aria-pressed="${S.scenario === 'build'}">Rebuilding</button></div>
+      <p class="muted">How the direction changes the advice (the engine's own limits for ${esc(modeWords(d.mode))}):</p>${ul(d.effects)}
+      <button class="btn alt" id="cmpBtn">Show what changes between win-now and build</button>${cmp}</div>
+    <div class="card"><h3>Competitive window: <span class="tag">${esc(v.window.state)}</span></h3><p>${esc(v.window.text)}</p><p class="muted">Judgement of this prototype, from the engine's title chance (${sig.titleTimes.toFixed(1)} times an average team), average age ${sig.age?.toFixed(1)} and its rank for next-year value (${sig.laterRank} of ${sig.teams}).</p></div>
+    <div class="card"><h3>Position by position, against the league</h3><table><thead><tr><th>Pos</th><th>Rank</th><th class="n">Pts/wk</th><th>Notes</th></tr></thead><tbody>${v.positions.map((x) => `<tr><td><b>${x.pos}</b></td><td><span class="tag ${x.tag === 'strength' ? 'good' : x.tag === 'weakness' ? 'bad' : ''}">${x.rank} of ${x.of}</span></td><td class="n">${x.points.toFixed(1)}</td><td>${x.notes.length ? esc(x.notes.join('; ')) : x.tag === 'strength' ? 'strong' : 'no problem'}</td></tr>`).join('')}</tbody></table><p class="muted">Starters counted: ${esc(Object.entries(v.positions).map(([, x]) => `${x.pos} ${x.need}`).join(', '))} (flex slots shared out, judgement).</p></div>
+    <div class="card"><h3>Who loses value soon</h3>${v.aging.length ? `<table><thead><tr><th>Player</th><th class="n">Age</th><th class="n">Price now</th><th class="n">In a year</th></tr></thead><tbody>${v.aging.map((a) => `<tr><td>${esc(a.name)} <span class="muted">${a.pos}</span></td><td class="n">${Math.floor(a.age)}</td><td class="n">${whole(a.now)}</td><td class="n">${whole(a.later / v.avgDrift)}</td></tr>`).join('')}</tbody></table><p class="muted">"In a year" is the engine's expected value read against the league's average drift (the same ratio the buy and sell lists use). The market price today is not a promise.</p>` : '<p>Nobody important is expected to lose value faster than the league average.</p>'}</div>
+    <div class="card"><h3>Starting line-up and bench</h3><p>Line-up: <b>${v.lineup.rank}${suffix(v.lineup.rank)} of ${v.lineup.of}</b> (${v.lineup.total.toFixed(1)} points a week). Bench depth: <b>${v.lineup.benchRank}${suffix(v.lineup.benchRank)} of ${v.lineup.of}</b>. Roster: ${v.lineup.active} of ${v.lineup.rosterLimit} active, ${v.lineup.taxi} taxi, ${v.lineup.ir} injured reserve.</p>
+      <table><tbody>${v.lineup.starters.map((s) => `<tr><td>${esc(s.slot.replace('SUPER_FLEX', 'SFLEX'))}</td><td>${esc(s.name)} <span class="muted">${s.pos ?? ''}${s.age ? `, ${Math.floor(s.age)}` : ''}</span></td><td class="n">${s.ppg.toFixed(1)}</td></tr>`).join('')}</tbody></table>
+      <h3>Best of the bench</h3><table><tbody>${v.lineup.bench.map((s) => `<tr><td>${esc(s.name)} <span class="muted">${s.pos}, ${Math.floor(s.age ?? 0)}</span></td><td class="n">${s.ppg.toFixed(1)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="card"><h3>Future draft capital: <span class="tag ${p.state === 'substantial' ? 'good' : p.state === 'lacking' ? 'bad' : ''}">${esc(p.state)}</span></h3>
+      <p>You hold ${p.held} picks (${p.own} of your own), ${ordinal(p.mine.rank)} most valuable of ${p.ranked} teams (league average ${p.average.toFixed(1)} picks). Each pick is shown three ways, never added together: the plain <b>market price</b>, the <b>price for this pick</b> given how well its slot is known, and its <b>expected worth</b> once the draft order is known.</p>
+      <table><thead><tr><th>Pick</th><th class="n">Market</th><th class="n">This pick</th><th class="n">Expected</th><th>Sure</th></tr></thead><tbody>${p.rows.filter((r) => r.status === 'open').map((r) => `<tr><td>${esc(r.label)}</td><td class="n">${whole(r.market ?? r.expected)}</td><td class="n">${whole(r.price ?? r.expected)}</td><td class="n">${whole(r.expected)}</td><td>${esc(r.sure)}</td></tr>`).join('')}</tbody></table>
+      <details><summary>How the pick prices work</summary>${ul(p.notes)}${ul([...new Set(p.rows.flatMap((r) => r.notes ?? []))])}</details></div>`;
+  },
+
+  async offers() {
+    const c = ctx();
+    if (!S.inbox || S.inbox.key !== stateKey()) S.inbox = { key: stateKey(), list: await runInbox(c) };
+    const list = S.inbox.list, sel = S.offer !== null && list[S.offer] ? list[S.offer] : null, B = S.build;
+    const others = c.D.L.teams.filter((t) => t.rosterId !== S.me), partner = B.partner && others.some((t) => t.rosterId === B.partner) ? B.partner : others[0].rosterId;
+    const mine = rosterRows(c, S.me).filter((r) => r.where !== 'taxi' || true), theirs = rosterRows(c, partner);
+    const asset = (r, side) => `<label class="pick"><input type="checkbox" data-side="${side}" value="${r.id}" ${B[side].has(r.id) ? 'checked' : ''}><span>${esc(r.name)} <span class="muted">${r.pos}, ${Math.floor(r.age ?? 0)}${r.where !== 'active' ? `, ${r.where}` : ''} · ${whole(r.price)}</span></span></label>`;
+    const pk = (r, side) => `<label class="pick"><input type="checkbox" data-side="${side}" value="${r.key}" ${B[side].has(r.key) ? 'checked' : ''}><span>${esc(r.label)} <span class="muted">· ${whole(r.price)}</span></span></label>`;
+    main.innerHTML = `<div class="card"><h2>Incoming offers</h2><p class="muted">Examples of what other managers could send you, built by simple rules from your team's situation. The answer to each comes from the engine, never from a script.</p>
+      <div class="list">${list.map((o, i) => `<button class="item" data-offer="${i}" ${S.offer === i ? 'aria-current="true"' : ''}><b>${esc(o.title)}</b><br><span class="muted">${esc(o.text)}</span><br><span class="tag ${o.evaluation.say === 'take' ? 'good' : o.evaluation.say === 'no' || o.evaluation.say === 'impossible' ? 'bad' : 'warn'}">engine: ${esc(o.evaluation.do)}</span></button>`).join('') || '<p>No example offer could be built for this team.</p>'}</div></div>
+      ${sel ? evaluationHtml(sel.evaluation) : ''}
+      <div class="card"><h3>Try your own offer</h3><label>Partner <select id="bPartner">${others.map((t) => `<option value="${t.rosterId}" ${t.rosterId === partner ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
+      <details open><summary>You send (${B.give.size})</summary>${mine.map((r) => asset(r, 'give')).join('')}${picksOf(c, S.me).map((r) => pk(r, 'give')).join('')}</details>
+      <details open><summary>You get (${B.get.size})</summary>${theirs.map((r) => asset(r, 'get')).join('')}${picksOf(c, partner).map((r) => pk(r, 'get')).join('')}</details>
+      <button class="btn" id="bGo">Ask the engine</button></div>
+      ${S.buildResult ? evaluationHtml(S.buildResult) : ''}`;
+    $('#bPartner').dataset.cur = partner; B.partner = partner;
+  },
+
+  async targets() {
+    const c = ctx(); if (!S.targets || S.targets.key !== stateKey()) S.targets = { key: stateKey(), v: targetsView(c, { top: 3 }) };
+    const t = S.targets.v, card = (r, kind) => `<div class="card"><h3>${kind === 'buy' ? 'Buy' : 'Sell'}: ${esc(r.name)} <span class="muted">${r.pos}, ${r.age ? Math.floor(r.age) : '?'} · ${esc(r.team)}</span></h3>
+      <div class="three"><div><b>A. Market price</b><span>${whole(r.A)}</span></div><div><b>B. In a year</b><span>${whole(r.B)}</span></div><div><b>C. Your line-up</b><span>${signed(r.C)}</span></div></div>
+      ${sixAnswers({ ...r.answers, flips: [] }, r.deal ? 'take' : 'no')}
+      <details><summary>Who the other manager is</summary>${ul(r.partner?.reasons ?? [])}</details>${r.deal ? '' : `<p class="warnbox">${esc(r.reason)}</p>`}
+      <div class="hand"><b>By hand in Sleeper (review only):</b> ${r.deal ? `Trades, New trade with ${esc(r.deal.partnerName)}: You send ${r.deal.give.map(esc).join(', ')}; you get ${r.deal.get.map(esc).join(', ')}.` : 'No trade is proposed.'}</div></div>`;
+    main.innerHTML = `<div class="card"><h2>Buy and sell targets</h2><p class="muted">${esc(t.note)}</p>${t.mySurplus.length ? `<p>Your spare depth: ${esc(t.mySurplus.map((s) => `${s.pos} (${s.names.join(', ')})`).join('; '))}</p>` : ''}</div>
+      <h3>Buy</h3>${t.buy.map((r) => card(r, 'buy')).join('') || '<div class="card">No realistic buy target for your direction.</div>'}
+      <h3>Sell</h3>${t.sell.map((r) => card(r, 'sell')).join('') || '<div class="card">Nothing the engine would sell for your direction.</div>'}`;
+  },
+
+  async hard() {
+    const rows = [];
+    for (const sc of SCENARIOS) { if (!S.hard[sc.id]) S.hard[sc.id] = await runScenario(sc.id, S.params); rows.push(S.hard[sc.id]); }
+    main.innerHTML = `<div class="card"><h2>Hard cases</h2><p class="muted">Offers that look best on the price list but are not clearly best for the team that receives them. The offers are built by a rule; the engine writes every answer. Where the engine disagrees with the lesson we expected, it says so below.</p></div>` + rows.map((r) => {
+      const sc = r.scenario; if (!r.built) return `<div class="card"><h3>${esc(sc.title)}</h3><p>No offer could be built in this league.</p></div>`;
+      const ev = r.evaluation;
+      return `<div class="card"><h3>${esc(sc.title)}</h3><p>${esc(sc.setup)}</p><p class="muted">You play: <b>${esc(nameOf(r.ctx, sc.me))}</b>. Offer from ${esc(r.names.partner)}: you send ${r.names.give.map(esc).join(', ')}; you get ${ev.get.map(esc).join(', ')}. ${r.highestMarket ? `On the price list you get ${(r.marketRatio).toFixed(2)} times what you send.` : ''}</p>
+      <p class="${r.agrees ? 'tag good' : 'tag bad'}">${r.agrees ? 'The engine agrees with the lesson' : 'The engine does NOT agree with the lesson we expected'}</p> <p><b>Lesson we expected:</b> ${esc(sc.lesson)}</p>
+      ${ev.say === 'impossible' ? `<div class="say impossible">${esc(ev.do)}</div>${ul(ev.lines)}` : `${three(ev.values)}${sixAnswers(ev.answers, ev.say)}<details><summary>Line-up before and after</summary>${lineupTable(ev.change.rows)}${ev.change.cuts.length ? `<p>Forced cuts: ${ev.change.cuts.map((x) => esc(x.name)).join(', ')}</p>` : ''}</details>`}</div>`;
+    }).join('');
+  },
+
+  async about() {
+    main.innerHTML = `<div class="card"><h2>About this prototype</h2><p>${esc(INVENTED)}</p>
+      <p>It runs the repository's real trade engine in your browser on made-up leagues, so you can judge the whole experience before anything goes into the app. It does not change the app, calls no website and sends nothing anywhere.</p>
+      <h3>Three kinds of value, always kept apart</h3>${ul(['A. Market price today: where the price list puts the player or pick. A low price alone never means a bargain.', 'B. Expected value in a year: what the engine expects to be left of a price gap after a year (about 47% of a gap lasts), with its age and pick view as far as it is trusted.', 'C. Value for your team: weekly line-up points, title chance, forced roster moves.'])}
+      <h3>Labels</h3>${ul(['REAL / MEASURED: measured on real trades or by a seeded experiment (shown in the engine text).', 'MARKET: read off a price list on one date. Here the price list is INVENTED.', 'JUDGEMENT / ASSUMED: a choice, not measured: the team direction cut-offs, the window text, the confidence words, the flex-slot split, the invented prices.'])}
+      <p class="muted">Read the README in this folder for which engine produces which number and the known limits.</p></div>`;
+  },
+};
+const suffix = (k) => (k % 10 === 1 && k % 100 !== 11 ? 'st' : k % 10 === 2 && k % 100 !== 12 ? 'nd' : k % 10 === 3 && k % 100 !== 13 ? 'rd' : 'th');
+const ordinal = (k) => `${k}${suffix(k)}`;
+
+// ---------------------------------------------------------------- events
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.view) return go(b.dataset.view);
+  if (b.dataset.me) { S.me = +b.dataset.me; S.direction = null; S.scenario = null; S.offer = null; S.buildResult = null; S.build = { partner: null, give: new Set(), get: new Set() }; return go('team'); }
+  if (b.dataset.scn !== undefined && b.closest('.seg')) { S.scenario = b.dataset.scn || null; return go('team'); }
+  if (b.id === 'cmpBtn') { b.textContent = 'Working...'; await tick(); S.compare = compareModes(S.league, S.me, S.params, { direction: S.direction }); return go('team'); }
+  if (b.dataset.offer !== undefined) { S.offer = +b.dataset.offer; return go('offers'); }
+  if (b.id === 'bGo') {
+    const B = S.build; if (!B.give.size || !B.get.size) { S.buildResult = null; alert('Choose at least one piece on each side.'); return; }
+    b.textContent = 'Working...'; await tick(); S.buildResult = await evaluateOffer(ctx(), { partner: B.partner, give: [...B.give], get: [...B.get] }); return go('offers');
+  }
+});
+document.addEventListener('change', async (e) => {
+  const t = e.target;
+  if (t.id === 'leagueSel') { S.league = t.value; S.me = 1; S.direction = null; S.scenario = null; S.offer = null; S.buildResult = null; S.compare = null; S.build = { partner: null, give: new Set(), get: new Set() }; return go('teams'); }
+  if (t.id === 'dirSel') { S.direction = t.value || null; S.compare = null; return go('team'); }
+  if (t.id === 'bPartner') { S.build = { partner: +t.value, give: new Set(S.build.give), get: new Set() }; S.buildResult = null; return go('offers'); }
+  if (t.matches('input[data-side]')) { const set = S.build[t.dataset.side]; if (t.checked) set.add(t.value); else set.delete(t.value); }
+});
+
+// ---------------------------------------------------------------- start
+(async () => {
+  try { S.params = await loadParams(); await go('teams'); window.__dynastyReady = true; }
+  catch (e) { main.innerHTML = `<div class="card"><h2>Could not start</h2><p class="warnbox">${esc(e.message)}</p><p>Open this page through a web server from the repository root, for example <code>python3 -m http.server 8080</code>, then <code>/prototypes/dynasty/index.html</code>.</p></div>`; console.error(e); }
+})();
+void desk; void playerName;

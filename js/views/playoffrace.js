@@ -311,6 +311,7 @@ function assumptionsCard({ model, analysis, odds, tiebreaker, divisionMode, notS
       : `Division league: ${DIVISION_MODES[divisionMode].desc.toLowerCase()} (👑 = current leader). Sleeper doesn’t expose this rule, so set it above to match your league. Clinch and elimination calls account for division titles exactly.`);
   }
   if (unsupported) notes.push(`⚠ ${unsupported}`);
+  if (model.missingWeeks?.length) notes.push(`⚠ Week ${model.missingWeeks.join(', ')} did not load, so head-to-head tiebreaks and points history may be wrong. Pull to refresh.`);
   if (model.median) notes.push('League plays a weekly median game: each week counts as two games. In scenarios, “Win”/“Loss” is the head-to-head game and the scenario holds however the median games go. Clinch/elimination calls are conservative here — they can come a week late, never wrong.');
   if (analysis && [...analysis.values()].some((a) => a.approx)) notes.push('Some scenarios were too numerous to check exhaustively; those calls use a conservative bound.');
   if (analysis && [...analysis.values()].some((a) => a.hedged)) notes.push('* = result depends on the tiebreaker going as assumed.');

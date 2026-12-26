@@ -235,12 +235,15 @@ function syncToDataRepo() {
   if (!entries.length) return;
   const prev = readJson(join(DATA_REPO, 'manifest.json'), null);
   const { changed, manifest } = buildManifest(entries, prev, new Date());
-  if (!changed) return;
-  writeFile(join(DATA_REPO, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-  git('add', '-A');
-  git('commit', '-q', '-m', `Rankings ${manifest.updatedAt}`);
+  if (changed) {
+    writeFile(join(DATA_REPO, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+    git('add', '-A');
+    git('commit', '-q', '-m', `Rankings ${manifest.updatedAt}`);
+  }
+  // A commit whose push failed earlier is still only here: send it now, even when nothing changed since (A3-23).
+  if (Number(git('rev-list', '--count', '@{upstream}..HEAD').trim()) === 0) return;
   git('push', '-q');
-  log(`synced to data repo: ${entries.map((e) => e.path).join(', ')}`);
+  log(changed ? `synced to data repo: ${entries.map((e) => e.path).join(', ')}` : 'synced to data repo: sent an earlier change that had not been sent');
 }
 
 main().catch((e) => { log(`FAILED ${e.message}`); process.exitCode = 1; });

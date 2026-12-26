@@ -208,3 +208,33 @@ test('TE premium: uses a receptions column when the file has one', () => {
   assert.equal(te.tePremiumEstimated, false);
   assert.equal(te.rank, 1); // overtakes the WR
 });
+
+test('an old kicker or defense file does not make the whole set old, and its rows are left out', () => {
+  const row = (name, pos, proj) => ({ name, pos, proj });
+  const set = { files: [
+    { id: 'k', label: 'K', week: 15, uploadedAt: 1, rows: [row('Kicker One', 'K', 8)] },
+    { id: 'd', label: 'DST', week: 15, uploadedAt: 2, rows: [{ name: 'Example Defense', pos: 'DEF', team: 'AAA', proj: 7 }] },
+    { id: 'q', label: 'QB', week: 16, uploadedAt: 3, rows: [row('Quarterback One', 'QB', 20)] },
+    { id: 'f', label: 'FLEX', week: 16, uploadedAt: 4, rows: [row('Runner One', 'RB', 15)] },
+  ] };
+  const m = mergeWeeklySet(set);
+  assert.equal(m.week, 16, 'the set keeps the main files’ week');
+  assert.equal(m.mixedWeeks, null);
+  assert.deepEqual(m.stalePositions, { DEF: 15, K: 15 });
+  assert.deepEqual(m.rows.map((r) => r.pos).sort(), ['QB', 'RB'], 'old K and DST rows do not drive advice');
+  // Newer than the main files is not "stale".
+  set.files[0].week = 17; set.files[1].week = 17;
+  const n = mergeWeeklySet(set);
+  assert.equal(n.stalePositions, null);
+  assert.equal(n.rows.length, 4);
+});
+
+test('main files disagreeing: the set counts as the OLDEST week, and says so', () => {
+  const set = { files: [
+    { id: 'q', label: 'QB', week: 15, uploadedAt: 1, rows: [{ name: 'Quarterback One', pos: 'QB', proj: 20 }] },
+    { id: 'f', label: 'FLEX', week: 16, uploadedAt: 2, rows: [{ name: 'Runner One', pos: 'RB', proj: 15 }] },
+  ] };
+  const m = mergeWeeklySet(set);
+  assert.equal(m.week, 15);
+  assert.deepEqual(m.mixedWeeks, [15, 16]);
+});

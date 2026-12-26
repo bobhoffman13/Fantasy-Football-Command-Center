@@ -3,7 +3,7 @@
 Updated 2026-12-26. Newest facts only; history is in git. **The newest status is on branch `lead/sprint2`** (from main).
 
 ## Now
-- Live: `main` = `6ddc55d` (RC1 and RC2, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
+- Live: `main` = `df61b6c` (RC1, RC2 and RC4, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
 - Owner's product decisions (21 points) and the standing authorization of 2026-12-26 are kept PRIVATE in the project's Claude memory
   (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.
 - Released 2026-12-26 (owner's yes, exact commits): RC1 `9777719` (merge of `lead/invented-tests` `2b3e1dc`: invented test fixtures instead of
@@ -18,16 +18,13 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   recovered read; no unit tests for start-up error handling and the 10-minute player-list retry; real PP team abbreviations unverified;
   `loadError` after a Setup connect; Home's new-leagues count after a failed load; `importBackup` toast after a failed write.
 - **Sprint 2 progress (2026-12-26), all on branches, nothing released:**
-  - `lead/kickoff` `00f55f5` (priority 1, RC3 candidate, waiting for the owner's yes): kick-off times from Sleeper's scores list; no swap,
+  - `lead/kickoff` `00f55f5` (priority 1, RC3 candidate; owner's conditional yes 2026-12-26: release after extra checks of the app left open
+    across kick-off, false byes from incomplete lists, locks/tentative/failed/fallback cases; narrow fixes allowed with tests and an independent
+    review; a material redesign goes back to the owner; own rollback point): kick-off times from Sleeper's scores list; no swap,
     pickup, bump or drop involving a player whose game started; Home "Next lock", Lineup "Locked" tags; unknown, stale, wrong-week or provisional
     ("tbc") times give a warning instead of a deadline. Two independent reviews, no blocker left. 498 tests / 472 pass / 0 fail on Node 22 and 24;
     smoke pass. Merges cleanly with `lead/rc-reliability` (combined: 521 / 498 pass / 0 fail).
-  - `lead/rc-reliability` `784c122` (priority 2, release candidate, waiting for the owner's yes): `lead/reliability` `fa5677b` + `lead/sync-retry`.
-    Old K/DST files no longer age the weekly set; automatic-list duplicates merged (the sync's own names or ids only); start-up error, 10-minute
-    retry and team-code tests; connect/backup toasts; downloader resends an unsent commit (A3-23); January week guess (A3-15); Playoff Race names
-    a week that did not load (A3-16). Reviewed, findings fixed. 465 tests / 442 pass / 0 fail on Node 22 and 24; smoke pass; CI green.
-  - `lead/sync-retry` (this branch): A3-23 a downloader commit whose push failed is sent next run; A3-15 calendar week guess in January;
-    A3-16 Playoff Race names a finished week that did not load. 444 / 421 pass / 0 fail / 21 todo. The downloader fix reaches the PC job only after a release.
+  - RC4 released (owner's yes): `df61b6c` = no-ff merge of `lead/rc-reliability` `784c122`, tree equal to it. See Delivered.
   - `lead/history` `5b37bf5` (priority 6): archive design, measured size of a synthetic year (2.4 MB history), recommendation for live activation
     in `docs/HISTORY.md`. Not scheduled; turning it on needs the owner.
   - `lead/trade-proto` `206c1a1` (priority 5, prototype, not for release): lab trade engine copied to `prototypes/trade/` (public-data parameters
@@ -68,7 +65,13 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Next: then one release of `lead/roadmap` to main (needs the owner's yes). Dynasty/rookie-draft part of C waits for the owner's input.
 
 ## Delivered
-- 2026-12-26 PC job (owner's decision A): the job clone `~/.local/share/ffcc-rankings/app` now runs `main` `6ddc55d`; only change from `14422bf`: a DNS check of the same site before signing in, so a run without network waits instead of using up a try. Timer, sign-in, limits unchanged; 10/10 downloader tests pass in the clone. Its `origin` is the local main checkout, whose `main` branch must be fast-forwarded from GitHub first (`git fetch origin main:main`). Rollback: `git -C ~/.local/share/ffcc-rankings/app checkout lead/next`.
+- 2026-12-26 release `df61b6c` (RC4, owner's yes): old K/DST files no longer age the weekly rankings; duplicate automatic lists merged; connect and
+  restore messages fixed; the downloader resends a change whose upload failed; January week guess; Playoff Race names a week that did not load.
+  Verified: candidate CI green, main CI green, Pages built `df61b6c`, all 9 changed app files live equal the repo, smoke test against the LIVE site
+  passed (fresh browser, invented data, every screen at phone size, no console or HTTP errors). Rollback: `git revert -m 1 df61b6c` (keeps RC1/RC2).
+  PC job switched to `df61b6c` (decision A: the only downloader change is the resend); 10/10 downloader tests and the A3-23 test pass in the clone.
+  Rollback of the job: `git -C ~/.local/share/ffcc-rankings/app checkout 6ddc55d`. Owner needed: once.
+- 2026-12-26 PC job (owner's decision A): the job clone `~/.local/share/ffcc-rankings/app` ran `main` `6ddc55d` (now `df61b6c`, above); only change from `14422bf`: a DNS check of the same site before signing in, so a run without network waits instead of using up a try. Timer, sign-in, limits unchanged; 10/10 downloader tests pass in the clone. Its `origin` is the local main checkout, whose `main` branch must be fast-forwarded from GitHub first (`git fetch origin main:main`). Rollback: `git -C ~/.local/share/ffcc-rankings/app checkout lead/next`.
 - 2026-12-26 releases `9777719` (RC1) and `6ddc55d` (RC2): Home names starters who cannot play and suggests the bench swap; renewed leagues keep their settings; stored lists, backups and rankings sync no longer lose or block data; backups leave the Pushover keys out; no paid files in the current tree. Owner needed: once for both (one approval message).
 - 2026-12-20 (PC job only, owner's yes): weekly download on Sundays three times (about 7:15, 8:15, 9:15), other days once; only failed runs count towards the 3-a-day limit. (Switched to `main` on 2026-12-26.) Reason: on 2026-12-20 QB/Flex changed between 7:14 and 8:35.
 - 2026-12-18 release `7356383`: Setup → Automatic rankings; the app picks up the PC's daily PlayerProfiler files. Verified: CI green, Pages built, live files identical to the release, card opens on the live site in a fresh browser without errors. Owner confirmed on 2026-12-18 that the sync works on their phone with the real token (the token expires; GitHub then refuses it and Setup shows the error).

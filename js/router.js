@@ -1,7 +1,7 @@
-// Hash-based router. Routes: #/home, #/leagues/<view>, #/commish/<sub>, #/tools/<sub>, #/setup
+// Hash-based router. Routes: #/home, #/leagues/<view>, #/commish/<sub>, #/tools/<sub>, #/setup, and the hidden #/tradelab
 import { NAV_AREAS } from './data/constants.js';
 
-const AREA_IDS = NAV_AREAS.map((a) => a.id);
+const AREA_IDS = [...NAV_AREAS.map((a) => a.id), 'tradelab']; // 'tradelab' is a hidden route: no tab, reached from the Trades screen
 
 export function parseHash() {
   const raw = (location.hash || '#/home').replace(/^#\/?/, '');

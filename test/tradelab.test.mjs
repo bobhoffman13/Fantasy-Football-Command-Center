@@ -1,0 +1,144 @@
+// The Trade lab adapter and runner on INVENTED leagues (ids 9000000..., invented names): IR, taxi, offseason, picks, 1QB vs Superflex, failure paths.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { buildTradeLab, picksFor, ppgAt } from '../prototypes/trade/adapter.mjs';
+import { runTradeLab, loadLabParams, blockedReason } from '../js/lib/tradelab.js';
+
+const read = (rel) => JSON.parse(readFileSync(new URL(rel, import.meta.url)));
+const curves = read('../prototypes/trade/shared/params/ppg.json');
+const nodeFetch = async (url) => JSON.parse(readFileSync(new URL(url)));
+
+const OWNER = '9000000000000001';
+const BASE_POS = ['QB', 'RB', 'RB', 'WR', 'WR', 'WR', 'TE', 'FLEX'];
+
+// An invented dynasty league in the shape the app holds it: Sleeper rosters, users, players list, FantasyCalc map.
+function invented({ teams = 6, sf = false, bench = 7, taxi = 2, ir = 1, status = 'in_season', settings = {}, season = '2027' } = {}) {
+  const roster_positions = [...BASE_POS, ...(sf ? ['SUPER_FLEX'] : []), ...Array(bench).fill('BN')];
+  const limit = roster_positions.length, per = limit + taxi + ir, counts = { QB: 40, RB: 70, WR: 90, TE: 30 }, players = {}, order = [];
+  let n = 0;
+  for (const [pos, c] of Object.entries(counts)) for (let i = 1; i <= c; i++) {
+    const id = String(9000100 + n++);
+    players[id] = { player_id: id, first_name: `Invented${pos}`, last_name: `Number${i}`, position: pos, fantasy_positions: [pos], team: 'XXX', age: 21 + (i % 12), years_exp: i % 7, injury_status: null, status: 'Active', active: true };
+    order.push({ id, pos, v: Math.round(9800 * Math.exp(-0.045 * (i - 1)) * ({ QB: sf ? 1 : 0.6, RB: 0.95, WR: 1, TE: 0.7 })[pos]) });
+  }
+  players['9009990'] = { player_id: '9009990', first_name: 'Invented', last_name: 'Lineman', position: 'DL', fantasy_positions: ['DL'], team: 'XXX', age: 27, years_exp: 5, status: 'Active', active: true };
+  order.sort((a, b) => b.v - a.v);
+  const rosters = Array.from({ length: teams }, (_, i) => ({ roster_id: i + 1, owner_id: i === 0 ? OWNER : `90000000000001${String(i).padStart(2, '0')}`, players: [], taxi: [], reserve: [], settings: { wins: 5, losses: 3, ties: 0 } }));
+  order.slice(0, teams * per).forEach((p, k) => { const r = Math.floor(k / teams), t = r % 2 ? teams - 1 - (k % teams) : k % teams; rosters[t].players.push(p.id); });
+  for (const r of rosters) { // the last-drafted players go to taxi (rookies) and to injured reserve (marked IR)
+    const tail = [...r.players].reverse();
+    for (const id of tail.slice(0, taxi)) { r.taxi.push(id); players[id].years_exp = 0; }
+    for (const id of tail.slice(taxi, taxi + ir)) { r.reserve.push(id); players[id].injury_status = 'IR'; }
+  }
+  const usersById = Object.fromEntries(rosters.map((r) => [r.owner_id, { user_id: r.owner_id, display_name: `Invented Manager ${r.roster_id}` }]));
+  const consensus = new Map(order.map((p) => [p.id, { value: p.v, overallRank: null, positionRank: null }]));
+  const league = { league_id: '9000000000000900', name: 'Invented Dynasty', season, status, total_rosters: teams, roster_positions,
+    scoring_settings: { rec: 0.5, bonus_rec_te: 0 }, settings: { type: 2, taxi_slots: taxi, taxi_years: 1, reserve_slots: ir + 1, reserve_allow_out: 1, draft_rounds: 3, playoff_week_start: 15, ...settings } };
+  const rankingLookup = new Map(order.slice().reverse().map((p, i) => [p.id, { rank: i + 1 }])); // the owner's order is the opposite of the market's
+  return { league, leagueType: 'dynasty', rosters, usersById, players, consensus, rankingLookup, tradedPicks: [], nflState: { season_type: 'off', week: 0 }, myUserId: OWNER, curves, limit };
+}
+
+test('1QB and Superflex: same people, different format, and each league keeps its own slots', () => {
+  const one = buildTradeLab(invented({ sf: false })), sf = buildTradeLab(invented({ sf: true }));
+  assert.ok(one.ok && sf.ok);
+  assert.equal(one.summary.format, '1QB'); assert.equal(sf.summary.format, 'Superflex');
+  assert.ok(sf.L.league.roster_positions.includes('SUPER_FLEX') && !one.L.league.roster_positions.includes('SUPER_FLEX'));
+  assert.equal(sf.L.league.roster_positions.length, one.L.league.roster_positions.length + 1);
+  for (const b of [one, sf]) for (const p of b.L.universe.players) assert.deepEqual(p.market, { oneQb: p.market.oneQb, superflex: p.market.oneQb }, 'the league format decides which price counts, so both keys carry the one list');
+  const qb = (b) => b.L.universe.players.find((p) => p.id === '9000100');
+  assert.equal(qb(one).pos, 'QB'); assert.ok(qb(one).ppg > 20, 'the best quarterback scores like one');
+  assert.equal(one.me, 1); assert.equal(one.L.teams.length, 6);
+});
+
+test('IR and taxi: lists kept apart, only rostered players, injured-reserve wins over taxi, the DL is left out and said so', () => {
+  const inp = invented({ taxi: 2, ir: 1 }), r0 = inp.rosters[0], ir = r0.reserve[0], taxi = r0.taxi[0];
+  r0.taxi.push(ir, 'not-on-roster'); r0.reserve.push('9999999');
+  inp.rosters[1].players.push('9009990');
+  const b = buildTradeLab(inp), t = b.L.teams[0];
+  assert.deepEqual(t.reserve, [ir]); assert.ok(t.taxi.includes(taxi) && !t.taxi.includes(ir) && !t.taxi.includes('not-on-roster'));
+  assert.ok(t.players.includes(ir) && t.players.includes(taxi), 'taxi and IR players are still on the roster');
+  assert.ok(!b.L.teams[1].players.includes('9009990')); assert.match(b.notes.join(' '), /1 rostered player at positions the lab does not value/);
+  const p = b.L.universe.byId.get(ir); assert.equal(p.injury_status, 'IR'); assert.equal(p.status, undefined, 'the roster status of Sleeper must not look like an injury mark');
+  assert.equal(b.L.universe.byId.get(taxi).exp, 0);
+});
+
+test('offseason flag follows the season state; a missed trade deadline blocks the search', () => {
+  assert.equal(buildTradeLab(invented()).offseason, true); assert.equal(buildTradeLab(invented()).inSeason, false);
+  const live = buildTradeLab({ ...invented({ settings: { trade_deadline: 12 } }), nflState: { season_type: 'regular', week: 14 } });
+  assert.equal(live.offseason, false); assert.equal(live.inSeason, true); assert.equal(live.week, 14);
+  assert.match(blockedReason(live), /deadline of this league was week 12/);
+  assert.equal(blockedReason(buildTradeLab(invented({ settings: { trade_deadline: 12 } }))), null, 'in the offseason the deadline does not apply');
+  assert.match(blockedReason(buildTradeLab(invented({ settings: { disable_trades: 1 } }))), /switched off/);
+  assert.equal(buildTradeLab({ ...invented(), nflState: null }).inSeason, false);
+});
+
+test('picks: the next three drafts, a finished draft left out, traded picks move, bad rows ignored', () => {
+  const ids = [1, 2, 3], l = (status, season = '2027') => ({ season, status, settings: { draft_rounds: 2 } });
+  const open = picksFor({ league: l('pre_draft'), teamIds: ids, tradedPicks: [] }), done = picksFor({ league: l('in_season'), teamIds: ids, tradedPicks: [] });
+  assert.deepEqual([...new Set(open.get(1).map((p) => p.season))], [2027, 2028, 2029]); assert.deepEqual([...new Set(done.get(1).map((p) => p.season))], [2028, 2029, 2030]);
+  assert.equal(open.get(1).length, 6);
+  const moved = picksFor({ league: l('in_season'), teamIds: ids, tradedPicks: [{ season: '2028', round: 1, roster_id: 1, owner_id: 2 }, { season: '2028', round: 9, roster_id: 1, owner_id: 2 }, { season: '2020', round: 1, roster_id: 1, owner_id: 2 }, { season: '2028', round: 1, roster_id: 7, owner_id: 2 }] });
+  assert.equal(moved.get(1).length, 5); assert.ok(moved.get(2).some((p) => p.season === 2028 && p.round === 1 && p.origRosterId === 1 && p.ownerRosterId === 2));
+  assert.equal(new Set([...moved.values()].flat().map((p) => `${p.season}.${p.round}.${p.origRosterId}`)).size, 18, 'every pick has exactly one owner');
+});
+
+test('the adapter says no, with a reason, when the data is not there', () => {
+  const ok = invented();
+  assert.match(buildTradeLab({ ...ok, leagueType: 'redraft' }).reason, /dynasty/);
+  assert.match(buildTradeLab({ ...ok, consensus: null }).reason, /FantasyCalc/); assert.match(buildTradeLab({ ...ok, consensus: new Map() }).reason, /FantasyCalc/);
+  assert.match(buildTradeLab({ ...ok, myUserId: 'someone else' }).reason, /roster of yours/);
+  assert.match(buildTradeLab({ ...ok, rosters: [] }).reason, /rosters/); assert.match(buildTradeLab({ ...ok, league: null }).reason, /league/);
+  const few = buildTradeLab({ ...ok, rankingLookup: new Map([['9000100', { rank: 1 }]]) }); assert.equal(few.views, null); assert.match(few.notes.join(' '), /too few/);
+});
+
+test('the owner\'s order becomes prices on the market scale and leaves the market list alone', () => {
+  const inp = invented(), b = buildTradeLab(inp), v = b.views.value, ids = Object.keys(v);
+  assert.ok(ids.length > 100);
+  // the owner ranks the cheapest players first (the opposite of the market): his number one must carry the top price of the group, his last the lowest
+  const byOwner = [...ids].sort((x, y) => inp.rankingLookup.get(x).rank - inp.rankingLookup.get(y).rank);
+  assert.equal(v[byOwner[0]], Math.max(...Object.values(v))); assert.equal(v[byOwner.at(-1)], Math.min(...Object.values(v)));
+  assert.ok(byOwner.every((id, i) => !i || v[byOwner[i - 1]] >= v[id]), 'his order is kept');
+  assert.equal(new Set(Object.values(v)).size, ids.length, 'the same prices as the market group, handed out in his order');
+  assert.equal(b.list.get('9000100'), inp.consensus.get('9000100').value, 'a quarterback has no TE bump'); assert.equal(b.raw.get('9000100'), inp.consensus.get('9000100').value, 'the market list itself is untouched');
+});
+
+test('TE premium bumps TE prices the way the Trade Finder does; the market line keeps the original number', () => {
+  const inp = invented(); inp.league.scoring_settings.bonus_rec_te = 0.5;
+  const b = buildTradeLab(inp), te = Object.values(inp.players).find((p) => p.position === 'TE').player_id, wr = Object.values(inp.players).find((p) => p.position === 'WR').player_id;
+  assert.ok(Math.abs(b.list.get(te) / b.raw.get(te) - 1.2) < 1e-9); assert.equal(b.list.get(wr), b.raw.get(wr));
+});
+
+test('points per game fall with rank on every position and never leave a floor', () => {
+  for (const pos of ['QB', 'RB', 'WR', 'TE']) { let last = Infinity; for (let r = 1; r <= 200; r += 3) { const x = ppgAt(curves, pos, r); assert.ok(x <= last + 1e-9 && x >= 0.8); last = x; } }
+  assert.equal(ppgAt(curves, 'K', 5), 8);
+});
+
+test('end to end on an invented Superflex league: ideas with both sides, forced moves by name, market line, roster summary', async () => {
+  const inp = invented({ teams: 8, sf: true, taxi: 3, ir: 1 }), b = buildTradeLab(inp), params = await loadLabParams(nodeFetch), steps = [];
+  const out = await runTradeLab(b, { params, sims: 120, onProgress: (s) => steps.push(s) });
+  assert.equal(out.cancelled, false); assert.equal(out.blocked, null);
+  const me = b.L.teams[0]; assert.equal(out.roster.text, `${me.players.length - me.taxi.length - me.reserve.length} active + 3 taxi + 1 IR`);
+  assert.ok(steps.length >= 8 && steps.at(-1).done === steps.at(-1).total, 'progress is reported until the end');
+  assert.ok(out.proposals.length > 0, 'the engine finds something on a plain league');
+  const names = new Set(Object.values(inp.players).map((p) => `${p.first_name} ${p.last_name}`));
+  for (const p of out.proposals) {
+    assert.ok(p.give.length && p.get.length && p.partner);
+    assert.match(p.you, /^You: [+-][\d.]+ points a week, next-year value [+-][\d,]+/); assert.match(p.them, /points a week, next-year value/);
+    assert.match(p.market, /^FantasyCalc values: you send/);
+    for (const t of [...p.give, ...p.get]) assert.ok(t.includes('pick') || [...names].some((n) => t.startsWith(n)), `named: ${t}`);
+    for (const f of p.forced) assert.match(f, /must cut|taxi squad|injured reserve/);
+  }
+  assert.ok(out.ms < 30000);
+});
+
+test('a blocked league returns the reason, a summary and no ideas without searching', async () => {
+  const b = buildTradeLab({ ...invented({ settings: { trade_deadline: 5 } }), nflState: { season_type: 'regular', week: 9 } });
+  const out = await runTradeLab(b, { params: await loadLabParams(nodeFetch), sims: 60 });
+  assert.match(out.blocked, /deadline/); assert.deepEqual(out.proposals, []); assert.equal(out.candidates, 0); assert.match(out.roster.text, /active \+ \d taxi \+ \d IR/);
+});
+
+test('leaving the screen stops the search', async () => {
+  const b = buildTradeLab(invented()), out = await runTradeLab(b, { params: await loadLabParams(nodeFetch), sims: 60, cancelled: () => true });
+  assert.deepEqual(out, { cancelled: true });
+});

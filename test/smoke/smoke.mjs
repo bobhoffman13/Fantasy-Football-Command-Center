@@ -193,6 +193,35 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
       }
       if (SHOTS) await page.screenshot({ path: join(SHOTS, `${screen.replace(/[^\w-]+/g, '_')}.png`), fullPage: true });
     }
+
+    // --- Trade lab (hidden prototype route, reached by a small link on the Trades screen) ---
+    const shot = async (name) => { if (SHOTS) await page.screenshot({ path: join(SHOTS, `${name}.png`), fullPage: true }); };
+    const labDone = () => page.waitForFunction(() => document.querySelector('.tradelab .tl-head') || document.querySelector('.tradelab .empty') || document.querySelector('.tradelab .errbox'), null, { timeout: 60_000 });
+    const lab = async (id, name) => {
+      screen = name;
+      await page.evaluate(async (lid) => { (await import('/js/store.js')).setGlobalLeague(lid); location.hash = '#/home'; }, id);
+      await page.evaluate(() => { location.hash = '#/tradelab'; });
+      await labDone(); await settle(page, name, problems); await shot(name.replace(/[^\w-]+/g, '_'));
+      return page.evaluate(() => document.querySelector('.tradelab')?.innerText || '');
+    };
+    screen = 'tradefinder link';
+    await page.evaluate(async (lid) => { (await import('/js/store.js')).setGlobalLeague(lid); location.hash = '#/leagues/tradefinder'; }, LEAGUE_IDS[0]);
+    await settle(page, screen, problems);
+    await page.locator('a[href="#/tradelab"]', { hasText: 'Trade lab (prototype)' }).waitFor({ timeout: 15_000 });
+    const inSeason = await lab(LEAGUE_IDS[0], 'tradelab (in season, deadline passed)');
+    assert.match(inSeason, /Prototype — check before offering; nothing is sent/);
+    assert.match(inSeason, /trade deadline of this league was week 13/);
+    assert.match(inSeason, /\d+ active \+ \d+ taxi \+ \d+ IR/);
+    // A redraft league is active: the lab offers only the dynasty league and runs on that one.
+    const redraft = await lab(LEAGUE_IDS[1], 'tradelab (redraft league active)');
+    assert.equal(await page.locator('.tradelab select option').count(), 1, 'only dynasty leagues can be picked');
+    assert.match(redraft, /Smoke Dynasty SF/);
+    // The offseason: the deadline no longer applies and the engine has to produce ideas.
+    await page.evaluate(async () => { const s = await import('/js/store.js'); s.setSession({ nflState: { ...s.getState().session.nflState, season_type: 'off', week: 0, display_week: 0 } }); });
+    const off = await lab(LEAGUE_IDS[0], 'tradelab (offseason)');
+    assert.match(off, /Offseason/); assert.match(off, /\n(Give|GIVE)\s*\n/i);
+    assert.ok(await page.locator('.tl-card').count() >= 1, 'at least one trade idea is shown in the offseason');
+    for (const t of await page.locator('.tl-card .tl-proto').allInnerTexts()) assert.match(t, /Prototype — check before offering; nothing is sent/);
   } catch (err) {
     if (SHOTS && page) await page.screenshot({ path: join(SHOTS, 'FAILURE.png'), fullPage: true }).catch(() => {});
     throw new Error(`${err.message}\nproblems so far:\n${problems.join('\n') || '(none)'}`);

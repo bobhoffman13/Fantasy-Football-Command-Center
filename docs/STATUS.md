@@ -3,6 +3,11 @@
 Updated 2026-12-26. Newest facts only; history is in git. **The newest status is on branch `lead/sprint2`** (from main).
 
 ## Now
+- `lead/trade-lab` (local, not for release; a release needs the owner's yes): the trade prototype as a hidden in-app screen `#/tradelab` (link "Trade lab (prototype)" at the bottom of
+  the Trade Finder for dynasty leagues). Runs the prototype desk on data the app already loads (rosters with taxi/IR, league settings, FantasyCalc values, the owner's rankings order,
+  Sleeper traded picks): ideas with give/get, both sides' engine values, forced cuts/taxi/IR by name, the FantasyCalc line, roster summary, "Prototype — check before offering; nothing
+  is sent". Adapter `prototypes/trade/adapter.mjs`, runner `js/lib/tradelab.js`; engine loaded lazily, searched partner by partner with yields. Tests `test/tradelab.test.mjs`, smoke extended.
+  Limits: points per game come from rank through a public curve (no projections); injury length and byes unknown; picks have no FantasyCalc value so the market line says "incomplete" for them.
 - Live: `main` = `6ddc55d` (RC1 and RC2, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
 - Owner's product decisions (21 points) and the standing authorization of 2026-12-26 are kept PRIVATE in the project's Claude memory
   (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.

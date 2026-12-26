@@ -177,6 +177,7 @@ async function load(leagueId) {
     div({ class: 'tf-controls-row' }, posSel, consensus ? buyLowToggle : null),
     resultsHost,
   ));
+  out.appendChild(isDynasty ? div({ class: 'muted small tl-link' }, el('a', { href: '#/tradelab' }, 'Trade lab (prototype)')) : div({}));
 
   function paint() {
     const pkg = myValued.filter((p) => local.selectedIds.includes(p.playerId));

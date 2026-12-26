@@ -15,8 +15,9 @@ import * as leagues from './views/leagues.js';
 import * as commish from './views/commish.js';
 import * as tools from './views/tools.js';
 import * as setup from './views/setup.js';
+import * as tradelab from './views/tradelab.js';
 
-const AREA_VIEWS = { home, leagues, commish, tools, setup };
+const AREA_VIEWS = { home, leagues, commish, tools, setup, tradelab };
 
 let contentEl, navEl, bannerEl, headerStatusEl;
 let currentCleanup = null;

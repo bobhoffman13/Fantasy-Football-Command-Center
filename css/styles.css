@@ -554,3 +554,21 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 /* A phone on its side: keep clear of the notch. */
 body, .app-nav { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Trade lab (prototype), hidden route #/tradelab */
+.tradelab .tl-note { margin-bottom: 10px; }
+.tl-link { text-align: center; margin: 14px 0 6px; }
+.tl-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.tl-roster { font-weight: 600; margin-bottom: 2px; }
+.tl-progress { display: flex; flex-direction: column; gap: 8px; padding: 14px 4px; }
+.tl-progress progress { width: 100%; }
+.tl-card { display: flex; flex-direction: column; gap: 5px; overflow-wrap: anywhere; }
+.tl-line { display: flex; gap: 8px; align-items: baseline; line-height: 1.35; }
+.tl-tag { flex: 0 0 38px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.tl-tag.give { color: var(--bad); }
+.tl-tag.get { color: var(--good); }
+.tl-forced { color: var(--warn); }
+.tl-warn { color: var(--warn); }
+.tl-lopsided { border-color: rgba(255,182,72,.45); }
+.tl-proto { border-top: 1px solid var(--border); padding-top: 5px; margin-top: 2px; }
+.tl-notes summary { cursor: pointer; font-weight: 600; margin-bottom: 4px; }

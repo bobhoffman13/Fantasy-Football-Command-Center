@@ -36,44 +36,45 @@ function dedupeKey(row) {
 // so re-uploading a corrected file replaces its rows rather than duplicating them.
 export function mergeWeeklySet(set) {
   const files = (set?.files || []).slice().sort((a, b) => (a.uploadedAt || 0) - (b.uploadedAt || 0));
+
+  // A set's week is the week its main files (anything with quarterbacks, running backs, receivers or tight ends)
+  // agree on. If they disagree the OLDEST of them is the set's week, so everything that compares weekly.week treats
+  // the set as old (mixedWeeks says which weeks). Kickers and defenses are routinely published separately and
+  // updated late: a K or DST file for an OLDER week must not make the whole set old, and must not drive advice
+  // either: its rows are left out and the position is reported in stalePositions.
+  const isKickerOrDef = (pos) => pos === 'K' || pos === 'DEF';
+  const posOf = (row) => inferDefense({ ...row }).pos;
+  const hasMain = (f) => (f.rows || []).some((r) => !isKickerOrDef(posOf(r)));
+  const weekOf = (list) => [...new Set(list.map((f) => f.week).filter((w) => w != null))].sort((a, b) => a - b);
+  const mainWeeks = weekOf(files.filter(hasMain));
+  const weeks = mainWeeks.length ? mainWeeks : weekOf(files);
+  const week = weeks.length ? weeks[0] : null;
+
+  const stale = new Map(); // K / DEF -> week of the file that holds it, when that is older than the set's week
+  if (mainWeeks.length) {
+    for (const f of files) {
+      if (f.week == null || f.week >= week) continue;
+      for (const row of f.rows || []) if (isKickerOrDef(posOf(row))) stale.set(posOf(row), f.week);
+    }
+  }
+
   const byKey = new Map();
   for (const f of files) {
     for (const row of f.rows || []) {
       // Files stored before defenses were recognized have no position on those rows.
       const r = inferDefense({ ...row });
+      if (isKickerOrDef(r.pos) && f.week != null && f.week < week && mainWeeks.length) continue;
       byKey.set(dedupeKey(r), { ...r, fileId: f.id, fileLabel: f.label });
     }
   }
-
   const { rows, posCounters } = rankByProjection([...byKey.values()]);
-
-  // A set's week is the week its main files (anything with quarterbacks, running backs,
-  // receivers or tight ends) agree on. Kickers and defenses are routinely published
-  // separately and updated late: an old K or DST file must not make the whole set old,
-  // so those positions are judged on their own (stalePositions) and the set keeps the
-  // main files' week. Disagreement among the main files is still reported as mixedWeeks.
-  const isKickerOrDef = (r) => r.pos === 'K' || r.pos === 'DEF';
-  const hasMain = (f) => (f.rows || []).some((r) => !isKickerOrDef(inferDefense({ ...r })));
-  const weekOf = (list) => [...new Set(list.map((f) => f.week).filter((w) => w != null))].sort((a, b) => a - b);
-  const mainWeeks = weekOf(files.filter(hasMain));
-  const allWeeks = weekOf(files);
-  const weeks = mainWeeks.length ? mainWeeks : allWeeks;
-  const week = weeks.length ? weeks[weeks.length - 1] : null;
-
-  // Positions whose only source is a file for a different week than the set's.
-  const posWeek = new Map();
-  for (const f of files) for (const row of f.rows || []) {
-    const pos = inferDefense({ ...row }).pos;
-    if (isKickerOrDef({ pos }) && f.week != null) posWeek.set(pos, f.week);
-  }
-  const stalePositions = week == null || !mainWeeks.length ? [] : [...posWeek].filter(([, w]) => w !== week).map(([p]) => p).sort();
-  if (stalePositions.length) for (const r of rows) if (stalePositions.includes(r.pos)) r.staleWeek = posWeek.get(r.pos);
+  for (const p of [...stale.keys()]) if (posCounters.has(p)) stale.delete(p); // a current file for it exists too
 
   return {
     rows,
     week,
     mixedWeeks: weeks.length > 1 ? weeks : null,
-    stalePositions: stalePositions.length ? Object.fromEntries(stalePositions.map((p) => [p, posWeek.get(p)])) : null,
+    stalePositions: stale.size ? Object.fromEntries([...stale].sort()) : null,
     positions: [...posCounters.keys()].filter(Boolean).sort(),
     countsByPosition: Object.fromEntries(posCounters),
   };

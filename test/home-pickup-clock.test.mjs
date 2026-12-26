@@ -14,14 +14,14 @@ const MINE = { qb1: ['QB', 10, 20], rb1: ['RB', 5, 16], rb2: ['RB', 40, 11], wr1
 const STARTERS = ['qb1', 'rb1', 'rb2', 'wr1', 'wr2', 'wr3'];
 const started = (home, away) => game(home, away, { at: T0 - 3 * HOUR, started: true, live: true, status: 'in_game' });
 
-function plan(free, { teams = {}, scores = week(), now = NOW } = {}) {
-  const all = { ...MINE, ...free };
-  const rows = new Map(Object.entries(all).map(([id, r]) => [id, { proj: r[2], team: teams[id] || 'BUF' }]));
-  const P = (id, [pos, rank]) => ({ playerId: id, name: id, positions: [pos], rank, team: teams[id] || 'BUF', startable: true, questionable: false });
+function plan(free, { teams = {}, scores = week(), now = NOW, mine = MINE, noProj = [], extra = {}, slots = SLOTS, starters = STARTERS } = {}) {
+  const all = { ...mine, ...free };
+  const rows = new Map(Object.entries(all).filter(([id]) => !noProj.includes(id)).map(([id, r]) => [id, { proj: r[2], team: teams[id] || 'BUF' }]));
+  const P = (id, [pos, rank]) => ({ playerId: id, name: id, positions: [pos], rank, team: teams[id] || 'BUF', startable: true, questionable: false, ...(extra[id] || {}) });
   const res = recommendActions({
-    league: { roster_positions: SLOTS, settings: {} }, isDynasty: false,
-    myRoster: { starters: STARTERS },
-    myPlayers: Object.entries(MINE).map(([id, r]) => ({ ...P(id, r), weekly: rows.get(id) })),
+    league: { roster_positions: slots, settings: {} }, isDynasty: false,
+    myRoster: { starters },
+    myPlayers: Object.entries(mine).map(([id, r]) => ({ ...P(id, r), weekly: rows.get(id) })),
     freeAgents: Object.entries(free).map(([id, r]) => P(id, r)),
     nflState: { season_type: 'regular', week: 10, display_week: 10 },
     weekly: { week: 10, byPlayerId: rows },
@@ -75,4 +75,27 @@ test('a team missing from the list is not taken for a bye: it warns', () => {
   const [a] = plan({ fa1: ['RB', 200, 14] }, { teams: { fa1: 'JAX' } }); // JAX has no game in the invented week
   assert.equal(a.must, false);
   assert.match(a.detail, /No game found for fa1 this week \(bye\?\): check Sleeper before changing\./);
+});
+
+// The kicker is the only one who can fill K: whatever his projection, he is in the lineup the pickup is compared with.
+const K = { mine: { ...MINE, k1: ['K', 20, 8] }, slots: [...SLOTS.slice(0, 6), 'K', 'BN', 'BN', 'BN'], starters: [...STARTERS, 'k1'] };
+
+test('a healthy starter without a projection: the gain is unknown, no insisting', () => {
+  const [a] = plan({ k2: ['K', 25, 9] }, { ...K, noProj: ['k1'] });
+  assert.equal(a.title, 'Add k2 (K)');
+  assert.match(a.detail, /instead of k1: k1 has no projection in your file, so the gain is unknown: check him first\./);
+  assert.doesNotMatch(a.detail, /points more/);
+  assert.equal(a.must, false);
+});
+
+test('a starter Sleeper shows on bye scores nothing: the plain claim stands', () => {
+  const [a] = plan({ k2: ['K', 25, 9] }, { ...K, noProj: ['k1'], extra: { k1: { onBye: true, byeWeek: 10 } } });
+  assert.match(a.detail, /instead of k1: about 9 points more/);
+  assert.equal(a.must, true);
+});
+
+test('a full roster without a drop candidate says so', () => {
+  const unranked = Object.fromEntries(Object.entries(MINE).map(([id, [pos, , pts]]) => [id, [pos, null, pts]]));
+  const [a] = plan({ fa1: ['RB', 200, 14] }, { mine: unranked });
+  assert.match(a.detail, /Your roster is full: pick someone to drop\./);
 });

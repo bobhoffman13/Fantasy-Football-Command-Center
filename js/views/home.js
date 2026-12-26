@@ -252,7 +252,7 @@ async function buildPlanInput(league, isDynasty) {
   }
 
   // Free-agent pool, same rule the Free Agents page uses: unrostered and ranked inside
-  // your top FA_RANK_CAP. Without an assigned rankings profile this comes back empty
+  // your top FA_RANK_CAP; in redraft leagues also everyone with a line in this week's file. Without an assigned rankings profile this comes back empty
   // and the plan simply leans on the generators that don't need rankings.
   const rostered = rosteredPlayerIds(ctx.rosters);
   const freeAgents = [];

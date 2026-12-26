@@ -551,6 +551,12 @@ function genWeeklyPickup(ctx) {
   const full = ctx.myPlayers.filter((p) => !parked.has(p.playerId)).length >= slots.length;
   const drop = full ? dropCandidate(lineup, new Set([...parked, ...lockedIds])) : null;
   const points = Math.max(1, Math.round(gain));
+  // A healthy starter without a projection most likely plays (a name the file did not match, a short file): the gain is
+  // unknown, not the free player's whole projection. Only Sleeper's bye week or a full current file proves he scores nothing.
+  const unsure = !!displaced && displaced.startable && displaced.weekly?.proj == null && !byeEvidence(ctx, displaced);
+  const gainText = unsure ? `${displaced.name} has no projection in your file, so the gain is unknown: check him first.`
+    : `about ${points} point${points === 1 ? '' : 's'} more.`;
+  const dropText = drop ? ` Drop: ${drop.name}.` : full ? ' Your roster is full: pick someone to drop.' : ' You have a free spot.';
   const why = ['Free in this league. Sleeper may ask for a waiver claim instead of an instant add.'];
   const rw = realWorldNote(player);
   if (rw) why.push(`${player.name} is ${rw}.`);
@@ -559,9 +565,9 @@ function genWeeklyPickup(ctx) {
     category: 'freeagent',
     horizon: 'now',
     title: `Add ${player.name} (${primaryPos(player)})`,
-    detail: `Would start for you this week${displaced ? ` instead of ${displaced.name}` : ''}: about ${points} point${points === 1 ? '' : 's'} more.${drop ? ` Drop: ${drop.name}.` : full ? '' : ' You have a free spot.'}`,
+    detail: `Would start for you this week${displaced ? ` instead of ${displaced.name}` : ''}: ${gainText}${dropText}`,
     why,
-    must: gain >= 3,
+    must: !unsure && gain >= 3,
     nowImpact: clamp(0.55 + gain / 12),
     futureImpact: 0,
     cta: { label: 'Open lineup', view: 'lineup' },

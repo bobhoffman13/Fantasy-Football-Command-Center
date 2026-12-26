@@ -64,7 +64,11 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   Pick valuation (`lead/pick-value` f8d5085): methods A generic / B projected slot / C blend / D market-consistent, five outputs per pick,
   original-team projection, off-season weeks-played fix, plain-word card in the hidden lab; independently reviewed (circularity, RMSE and
   ceiling/floor findings fixed). Suite 722: 701 pass, 0 fail, 21 todo; smoke 2/2. Open: wiring Sleeper's draft object into the lab for confirmed slots.
-  Designs done: franchise, sunday-night, exchange; running: front-office, playbook. Dynasty prototype (`lead/dynasty-proto`) running.
+  Designs: all 5 built; critiques done for franchise, sunday-night, front-office, exchange (playbook running); revision 1 done for franchise and
+  sunday-night, running for front-office and exchange. Next: playbook revision, comparison of all 8, gallery, ZIP, phone package.
+  Dynasty prototype (`lead/dynasty-proto` d2b9952) reviewed: verdicts are real engine output, but fixtures put rosters over the limit (phantom
+  cuts), hard-case offers ignore the sender, answers partly vacuous, direction thresholds (shared `direction.mjs`) mislabel teams, counters rare,
+  tests lock the defects in. Fix round queued for the engineer (brief in the session scratchpad); not yet shown to the owner.
 - **G. Sprint 3** (owner, 2026-12-26, after the consolidated checkpoint; full conditions in the private memory `ffcc-standing-authorization`).
   Priorities: 1 history archive readiness, then activation of the daily private Sleeper archive (owner's five leagues and their renewals, no
   FantasyCalc prices, runs without the PC, $0) once every listed condition holds, else return the specific decision; 2 dynasty trade intelligence

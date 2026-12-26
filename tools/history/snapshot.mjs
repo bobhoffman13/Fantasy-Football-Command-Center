@@ -1,5 +1,13 @@
-// PROTOTYPE, installed nowhere and run by nothing. One daily copy of what cannot be fetched again later:
-// league rules, rosters (with injured reserve and taxi), traded picks, the injury status of rostered players, and trade prices.
+// Installed nowhere yet (see docs/HISTORY.md, "Activation readiness"). One daily copy of what cannot be fetched again later:
+// league rules, rosters (with injured reserve and taxi), traded picks, the injury status of rostered players, and (only when switched on) trade prices.
+//
+// config (history-config.json in the private repository, no secrets):
+//   { "leagues": ["<Sleeper league id>", ...], "prices": false }
+//   leagues  the only leagues ever saved, plus their renewals (a league of the owner's own list whose previous_league_id is one that is saved).
+//            Missing or empty: nothing is saved at all.
+//   prices   true asks FantasyCalc once per league format. Anything else (missing, false, "yes"): FantasyCalc is never asked and no price file is written.
+// Saved about people: the Sleeper user id of each roster's owner (the id Sleeper itself recommends keeping; it does not change with a username).
+// Never saved: usernames, display names, avatars, team names, co-owners, roster metadata.
 // Matchups, transactions and statistics are left out: Sleeper and others keep them, so they can be rebuilt.
 //
 // It writes plain JSON files. Kept in a git repository, every change is dated, nothing is stored twice,
@@ -37,8 +45,15 @@ function atLeast(x, n, what = 'entries') {
   return x;
 }
 
-export async function snapshot({ get, save, userId, before = [], now = () => new Date() }) {
+export const pricesOn = (config) => config?.prices === true;
+export const configuredLeagues = (config) => [...new Set((Array.isArray(config?.leagues) ? config.leagues : []).map(String).filter(safeId))];
+
+export async function snapshot({ get, save, userId, before = [], tracked: trackedBefore = [], config = {}, now = () => new Date() }) {
   const ok = [], failed = [];
+  const tracked = new Set([...configuredLeagues(config), ...trackedBefore.map(String).filter(safeId)]);
+  if (!configuredLeagues(config).length) {
+    return { ranAt: now().toISOString(), season: null, week: null, saved: 0, failed: ['config: no leagues listed, nothing saved'], leagues: before, tracked: [...tracked] };
+  }
   const step = async (name, f) => { try { await f(); ok.push(name); } catch (e) { failed.push(`${name}: ${e.message}`); } };
 
   let state = null, leagues = null;
@@ -57,7 +72,13 @@ export async function snapshot({ get, save, userId, before = [], now = () => new
       lists.push(x);
     }
     const renewed = new Set(lists[0].flatMap((l) => [l.league_id, l.previous_league_id]));
-    leagues = atLeast([...lists[0], ...lists[1].filter((l) => !renewed.has(l.league_id))], 1);
+    // Only the owner's chosen leagues and their renewals. Older season first, so a renewal found today is followed in the same run.
+    const mine = [];
+    for (const l of [...lists[1], ...lists[0]]) {
+      const id = String(l.league_id), prev = l.previous_league_id == null ? null : String(l.previous_league_id);
+      if (tracked.has(id) || (prev && tracked.has(prev))) { tracked.add(id); mine.push(l); }
+    }
+    leagues = atLeast(mine.filter((l) => !(lists[1].includes(l) && renewed.has(l.league_id))), 1, 'chosen leagues');
   });
 
   // Gone leagues: only judged on a good list. A failed list says nothing about which leagues still exist.
@@ -106,7 +127,7 @@ export async function snapshot({ get, save, userId, before = [], now = () => new
     }));
   });
 
-  for (const q of new Set(kept.map(valueQuery))) await step(`prices ${q}`, async () => {
+  if (pricesOn(config)) for (const q of new Set(kept.map(valueQuery))) await step(`prices ${q}`, async () => {
     const rows = atLeast(atLeast(await get('fantasycalc', `/values/current?${q}`), 100).filter((x) => x.value > 0), 100);
     await save(`history/prices/${q.replace(/[=&]/g, '-')}.json`,
       rows.map((x) => [x.player?.sleeperId ?? x.player?.name, x.value, x.redraftValue ?? null])
@@ -117,6 +138,7 @@ export async function snapshot({ get, save, userId, before = [], now = () => new
     ranAt: now().toISOString(), season: state?.season ?? null, week: state?.display_week ?? state?.week ?? null,
     saved: ok.length, failed,
     leagues: leagues ? [...kept.map((l) => ({ id: l.league_id, season: l.season })), ...carried] : carried,
+    tracked: [...tracked].sort(), prices: pricesOn(config),
   };
 }
 

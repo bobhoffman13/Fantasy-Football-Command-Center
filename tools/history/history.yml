@@ -1,0 +1,43 @@
+# TEMPLATE, installed nowhere. To activate (owner's decision): copy to .github/workflows/history.yml on the PRIVATE repository
+# ffcc-rankings-data, replace TOOLS_SHA with the reviewed commit of the public app repository, and create an orphan branch `history`
+# holding history-config.json ({ "leagues": [...], "prices": false }).
+#
+# Why this shape:
+#  - The archive lives on its own branch `history`. The PC's rankings sync pulls and pushes `main` only (push.default simple), and this job
+#    pushes `history` only, so the two never write the same branch and cannot overwrite each other's files.
+#  - The code comes from the public repository at one fixed commit: what runs is what was reviewed. No secret is used: Sleeper needs none.
+#  - The token can write this one repository's contents and nothing else (repository default is read-only; this job asks for contents: write).
+#  - One run at a time (concurrency); a second run the same day changes nothing but status.json.
+#  - The log prints counts only.
+name: History
+on:
+  schedule:
+    - cron: '41 10 * * *'   # 10:41 UTC daily (early morning in the US), away from the full hour
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: history
+  cancel-in-progress: false
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: history, path: archive, persist-credentials: true }
+      - uses: actions/checkout@v4
+        with: { repository: bobhoffman13/Fantasy-Football-Command-Center, ref: TOOLS_SHA, path: tools, persist-credentials: false, sparse-checkout: tools/history }
+      - name: Copy the day
+        env: { SLEEPER_USER: '${{ vars.SLEEPER_USER_ID }}' }
+        run: node tools/tools/history/job.mjs archive "$SLEEPER_USER"
+      - name: Save
+        if: always()
+        working-directory: archive
+        run: |
+          git config user.name "history job"; git config user.email "history@localhost"
+          git add -A history status.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "History $(date -u +%F)"
+          for i in 1 2 3; do git push -q origin HEAD:history && exit 0; sleep $((i*10)); git pull -q --rebase origin history; done
+          exit 1

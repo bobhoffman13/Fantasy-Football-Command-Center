@@ -1,15 +1,23 @@
-// PROTOTYPE, installed nowhere. The daily history job, meant for a PRIVATE repository (never this public one).
-//   node job.mjs <folder of the private repository> <Sleeper user id>
-// It only reads public answers of Sleeper and FantasyCalc and writes files; committing them is the caller's step.
+// The daily history job, meant for a PRIVATE repository (never this public one).
+//   node job.mjs <folder of the private repository's history branch> <Sleeper user id>
+// Reads <folder>/history-config.json ({ leagues, prices }, see snapshot.mjs). It only reads public answers of Sleeper (and of FantasyCalc
+// when prices are switched on) and writes files under <folder>/history/ plus <folder>/status.json; committing them is the caller's step.
+// It refuses any other path, so it can never touch rankings files, and any other host. It prints counts only, never league content.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { snapshot, fileText } from './snapshot.mjs';
+import { snapshot, fileText, pricesOn } from './snapshot.mjs';
 
 const BASE = { sleeper: 'https://api.sleeper.app/v1', fantasycalc: 'https://api.fantasycalc.com' };
 
-export async function runJob(dir, userId, { fetch: go = globalThis.fetch, pause = 5000, now } = {}) {
+export const HISTORY_PATH = /^history\/[\w.-]+(\/[\w.-]+)*\.json$/;
+export function readConfig(dir) {
+  try { return JSON.parse(readFileSync(join(dir, 'history-config.json'), 'utf8')); } catch { return {}; }
+}
+
+export async function runJob(dir, userId, { fetch: go = globalThis.fetch, pause = 5000, now, config = readConfig(dir) } = {}) {
   let changed = 0;
   const get = async (source, path) => {
+    if (source !== 'sleeper' && !(source === 'fantasycalc' && pricesOn(config))) throw new Error(`${source} is not allowed`);
     for (let i = 1; ; i++) {
       try {
         const r = await go(BASE[source] + path, { signal: AbortSignal.timeout(20000) });
@@ -22,6 +30,7 @@ export async function runJob(dir, userId, { fetch: go = globalThis.fetch, pause 
     }
   };
   const save = (path, value) => {
+    if (!HISTORY_PATH.test(path) || path.includes('..')) throw new Error('not a history file');
     const f = join(dir, path), text = fileText(value);
     if (existsSync(f) && readFileSync(f, 'utf8') === text) return;
     mkdirSync(dirname(f), { recursive: true });
@@ -29,10 +38,11 @@ export async function runJob(dir, userId, { fetch: go = globalThis.fetch, pause 
     renameSync(`${f}.part`, f);
     changed++;
   };
-  let before = [];
-  try { before = JSON.parse(readFileSync(join(dir, 'status.json'), 'utf8')).leagues || []; } catch { /* the first run */ }
-  const r = await snapshot({ get, save, userId, before, ...(now ? { now } : {}) });
-  writeFileSync(join(dir, 'status.json'), JSON.stringify(r, null, 1) + '\n');
+  let before = [], tracked = [];
+  try { const s = JSON.parse(readFileSync(join(dir, 'status.json'), 'utf8')); before = s.leagues || []; tracked = s.tracked || []; } catch { /* the first run */ }
+  const r = await snapshot({ get, save, userId, before, tracked, config, ...(now ? { now } : {}) });
+  writeFileSync(join(dir, 'status.json.part'), JSON.stringify(r, null, 1) + '\n');
+  renameSync(join(dir, 'status.json.part'), join(dir, 'status.json'));
   return { ...r, changed };
 }
 
@@ -40,6 +50,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const [dir, user] = process.argv.slice(2);
   if (!dir || !/^\d+$/.test(user || '')) { console.error('usage: node job.mjs <folder> <numeric Sleeper user id>'); process.exit(2); }
   const r = await runJob(dir, user);
-  console.log(`${r.leagues.length} leagues, ${r.saved} parts saved, ${r.changed} changed. Failed: ${r.failed.join('; ') || 'nothing'}`);
+  // Counts only: the Actions log of a private repository is private, but league ids and content still stay out of it.
+  console.log(`${r.leagues.length} leagues, ${r.saved} parts saved, ${r.changed} files changed, ${r.failed.length} parts failed, prices ${r.prices ? 'on' : 'off'}.`);
   if (r.failed.length) process.exit(1);
 }

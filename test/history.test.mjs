@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { snapshot, historyLine, valueQuery, fileText } from '../tools/history/snapshot.mjs';
@@ -307,4 +307,87 @@ test('history workflow template: least privilege, one run at a time, pinned code
   assert.match(y, /HEAD:history/); assert.doesNotMatch(y, /HEAD:main|push[^\n]*main/);
   assert.match(y, /git add -A history status\.json/);
   assert.doesNotMatch(y, /cat |echo \$|status\.json \|/, 'nothing from the archive is printed');
+});
+
+// ---- Defects found by the synthetic year (test/history-year.test.mjs); each fails without its fix ----------------------------------
+
+test('history: a failed league does not shrink players-status (it is skipped and reported, the good file stays)', async () => {
+  const w = world(), { files, save } = memory();
+  await snapshot({ get: w.get, save, userId: USER, config: CFG });
+  const good = files['history/players-status.json'];
+  assert.deepEqual(JSON.parse(good).map((x) => x[0]), ['p1', 'p2', 'p3', 'p4', 'p5']);
+  w.broken.add('/league/101/rosters');
+  const r = await snapshot({ get: w.get, save, userId: USER, config: CFG });
+  assert.match(r.failed.join('; '), /players: skipped/);
+  assert.equal(files['history/players-status.json'], good, 'the narrower list never replaces the full one');
+});
+
+test('history: a roster answer with the wrong shape is a failure, not a file', async () => {
+  for (const bad of [(r) => [null, ...r.slice(1)], (r) => r.map((x, i) => (i ? x : { ...x, players: 'p1,p2' })), (r) => r.map((x, i) => (i ? x : { ...x, roster_id: 'x' }))]) {
+    const w = world(), { files, save } = memory();
+    w.rosters[101] = bad(w.rosters[101]);
+    const r = await snapshot({ get: w.get, save, userId: USER, config: CFG });
+    assert.match(r.failed.join('; '), /rosters 101: malformed rosters/);
+    assert.equal(files['history/101/rosters.json'], undefined);
+  }
+});
+
+test('history job: a run killed before a rename leaves a *.part file; it is never committed and the next run removes it', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ffcc-history-')), w = world(), run = () => runJob(dir, USER, { fetch: w.fetch, pause: 0, config: CFG });
+  const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@localhost', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@localhost' };
+  const git = (...a) => execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8', env });
+  try {
+    git('init', '-q', '-b', 'history');
+    await run();
+    writeFileSync(join(dir, 'history/101/rosters.json.part'), '[\n{"roster_id":1');
+    writeFileSync(join(dir, 'history/stale.json.part'), '{');
+    git('add', '-A', 'history', 'status.json');                      // what history.yml's Save step does after a killed job
+    assert.doesNotMatch(git('diff', '--cached', '--name-only'), /\.part/, 'a half-written file is never staged');
+    await run();
+    assert.equal(execFileSync('find', [dir, '-name', '*.part'], { encoding: 'utf8' }), '', 'the next run clears them');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('history check: a damaged status.json is reported as damaged, not as "never ran"', async () => {
+  const { check } = await import('../tools/history/check.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'ffcc-check-'));
+  try {
+    writeFileSync(join(dir, 'status.json'), '{"ranAt": "2027-0');
+    const r = check(dir);
+    assert.equal(r.code, 1);
+    assert.match(r.text, /damaged/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+// A tiny archive in git for asOfDay: one run a day on 3 January and 5 January; 4 January missing; 5 January's rosters part failed.
+test('history asOfDay: exact, stale with the reason, gap with its neighbours, none before the first file, corrupt, and never a neighbouring day passed off', async () => {
+  const { asOfDay } = await import('../tools/history/asof.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'ffcc-asofday-'));
+  const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@localhost', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@localhost' };
+  const git = (...a) => execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8', env });
+  const day = (d, status, files) => {
+    mkdirSync(join(dir, 'history/101'), { recursive: true });
+    for (const [f, text] of Object.entries(files)) writeFileSync(join(dir, f), text);
+    writeFileSync(join(dir, 'status.json'), JSON.stringify({ ranAt: `${d}T10:41:00.000Z`, failed: [], leagues: [{ id: '101', season: '2027' }], ...status }));
+    git('add', '-A'); execFileSync('git', ['-C', dir, 'commit', '-q', '-m', d], { env: { ...env, GIT_AUTHOR_DATE: `${d}T10:42:00Z`, GIT_COMMITTER_DATE: `${d}T10:42:00Z` } });
+  };
+  const R = 'history/101/rosters.json';
+  try {
+    git('init', '-q', '-b', 'history');
+    day('2027-01-03', {}, { [R]: fileText([{ roster_id: 1, players: ['p1'] }]) });
+    day('2027-01-05', { failed: ['rosters 101: error 500'] }, {});
+    assert.deepEqual(asOfDay(dir, R, '2027-01-02'), { status: 'gap', day: '2027-01-02', value: null, lastRun: null, nextRun: '2027-01-03' });
+    const a = asOfDay(dir, R, '2027-01-03');
+    assert.equal(a.status, 'exact'); assert.equal(a.value[0].players[0], 'p1');
+    const g = asOfDay(dir, R, '2027-01-04');
+    assert.deepEqual([g.status, g.value, g.lastRun, g.nextRun], ['gap', null, '2027-01-03', '2027-01-05'], 'a missing day is a gap, not the day before');
+    const s = asOfDay(dir, R, '2027-01-05');
+    assert.equal(s.status, 'stale'); assert.match(s.reason, /rosters 101: error 500/); assert.equal(s.value[0].players[0], 'p1');
+    assert.equal(s.savedAt, '2027-01-03T10:42:00Z');
+    assert.equal(asOfDay(dir, 'history/101/traded-picks.json', '2027-01-03').status, 'none');
+    day('2027-01-06', {}, { [R]: '[\n{"roster_id":1,"pla' });
+    assert.equal(asOfDay(dir, R, '2027-01-06').status, 'corrupt');
+    assert.throws(() => asOfDay(dir, R, 'last tuesday'), /not a day/);
+    assert.throws(() => asOfDay(dir, '../x.json', '2027-01-03'), /not a history file/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

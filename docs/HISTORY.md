@@ -33,7 +33,44 @@ Left out because they can be rebuilt: matchups, completed transactions, NFL stat
 - `tools/history/snapshot.mjs`: what to save and the rules above. No network or disk of its own.
 - `tools/history/job.mjs`: runs it with real `fetch` and writes files (writes go through a temporary file and a rename).
 - `tools/history/asof.mjs`: a file as it was at a moment.
-- `test/history.test.mjs`: 7 tests on an invented world.
+- `tools/history/simulate.mjs`: a synthetic year through the real code (see "Synthetic year").
+- `test/history.test.mjs`: 21 tests on an invented world; `test/history-year.test.mjs`: the synthetic year.
+
+## Synthetic year (2026-12-26, no live data, nothing activated)
+`node tools/history/simulate.mjs [folder] [seed]` (about 15 seconds, CPU-light) drives the real job and snapshot code with a seeded fake Sleeper, a fake clock
+and a temporary git repository that commits like `history.yml`'s Save step. Invented leagues, ids and names only. 5 leagues (3 dynasty, 2 redraft; 5 price
+formats), 365 days from 2027-09-01 (crossing both daylight-saving changes and a leap day; commit dates carry US Eastern offsets).
+Injected: 6 outages of 1 to 6 days (21 days), failed league rosters (500, an object instead of a list, a null entry, players as a string, a list one
+short, a cut-off JSON body), failed traded picks, player list down and too small, one price format down, the league list down, an empty state answer,
+single requests that fail once and succeed on retry, 12 duplicate runs on one day (the second after the world moved), one unchanged day, a run clock
+15 minutes ahead just before midnight, 20 minutes behind just after it, 3 hours behind, a league renewed to a new id (dynasty keeps players, redraft
+starts empty), a league deleted, a league never renewed, and two runs killed mid-write (a rosters file cut in half; a `.part` never renamed, status.json
+not written).
+
+Results (seed 20270901, 356 runs, 357 commits):
+| Check | Result |
+|---|---|
+| Restore | `git bundle --all`, wipe, `clone`: every working file byte-identical (sha-256 over 26 files), same head and same tree and date of every commit, `git fsck --strict` clean, and `asOfDay` on the restored copy gives the same answers |
+| `asOfDay` (`tools/history/asof.mjs`) | 8,784 answers (366 days x 24 files) against the generator's ground truth: 5,433 exact, 1,901 stale (with the reason and when the value was saved), 600 gap (value null, last and next run named), 850 none (file not yet existing); 0 wrong, 0 gap answered with a value |
+| `check.mjs <folder> --audit` | 35 findings: 21 failed parts, 9 gaps (6 outages, the 2 killed days, the run labelled into the next day by the clock), 3 clock faults, 2 killed runs; every injected fault found, 0 missed; the deleted league is reported for exactly 3 runs; the duplicate days are noted |
+| Storage | 4.26 MB of git after `gc --aggressive`, 131 KB of current files, 3.9 MB bundle. Larger than the 2.4 MB above because this year has 5 price files of 600 rows changing daily where the earlier one had 2; prices are the bulk, so without prices expect well under 1 MB. Not measured on real data. |
+
+`asOf` (an instant) keeps returning the last commit at or before it; for "what was true on that day" use `asOfDay`, which answers `gap` or `stale` instead of
+quietly using another day. A day is the UTC date of the run's own `ranAt`; a machine clock that is wrong but steady cannot be seen by anything here (a skew
+across midnight shows up as a gap plus a duplicate, and `check --audit` flags the difference between the run's clock and the commit time).
+
+Defects found and fixed, each with a regression test in `test/history.test.mjs`:
+1. A run killed before a rename left `<file>.part`, and the workflow's `git add -A history` committed it (2 in the year). The job now clears them at the start and
+   adds `*.part` to the clone's `.git/info/exclude`, so a later kill cannot be committed either.
+2. When one league's rosters failed, `players-status.json` was rewritten from the other leagues only: the failed league's injury rows vanished from that day's
+   file. It is now skipped and reported (`players: skipped ...`).
+3. A rosters answer of the right length but the wrong shape (a null entry, `players` as a string that was saved as single characters, a text `roster_id`) was
+   saved as if good. It is now a failure.
+4. `check.mjs` called a damaged `status.json` "never ran"; it now says damaged.
+5. `status.json` did not say which price formats a run asked for, so a format no collected league uses any more looked fresh; it now records `priceFiles`.
+
+Not proven: real Sleeper answers and their quirks, real GitHub scheduling and delays, a git clone over the network, a machine clock that is steadily wrong,
+concurrent runs (the workflow's `concurrency` is not exercised), and size on real data. A kill is emulated by the state it leaves behind, not by killing a process.
 
 ## Recommendation for live activation (2026-12-26)
 - **Collect:** the same public, read-only Sleeper answers the app already reads (league list, rules, rosters, traded picks, player status), once a day.

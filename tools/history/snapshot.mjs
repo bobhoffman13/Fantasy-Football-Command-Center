@@ -91,7 +91,7 @@ export async function snapshot({ get, save, userId, before = [], tracked: tracke
     carried = before;
   }
 
-  const kept = [], rostered = new Set();
+  const kept = [], rostered = new Set(), rosteredFrom = new Set();
   for (const l of leagues || []) {
     const id = l.league_id;
     if (!safeId(id)) { failed.push(`league ${String(id).slice(0, 30)}: not a Sleeper league number`); continue; }
@@ -102,7 +102,10 @@ export async function snapshot({ get, save, userId, before = [], tracked: tracke
     }));
     await step(`rosters ${id}`, async () => {
       const rosters = atLeast(await get('sleeper', `/league/${id}/rosters`), l.total_rosters || 1, 'rosters');
+      // Valid-looking but wrong shapes (a null entry, players as a string) would be saved as garbage and replace a good file.
+      if (!rosters.every((r) => r && typeof r === 'object' && Number.isFinite(Number(r.roster_id)) && (r.players == null || Array.isArray(r.players)))) throw new Error('malformed rosters');
       for (const r of rosters) for (const p of r.players || []) rostered.add(p);
+      rosteredFrom.add(id);
       await save(`history/${id}/rosters.json`, rosters
         .map(({ roster_id, owner_id, players, starters, reserve, taxi, settings }) => ({
           roster_id, owner_id, players: [...(players || [])].sort(), starters, reserve: reserve || [], taxi: taxi || [], settings,
@@ -118,7 +121,9 @@ export async function snapshot({ get, save, userId, before = [], tracked: tracke
 
   // Injury status as it was that day, for rostered players only (the full list is about 5 MB and can be fetched again).
   // Sleeper asks for this list at most once a day; the job runs once a day.
-  if (rostered.size) await step('players', async () => {
+  // Only when every collected league's rosters were read: otherwise the file would drop that league's players and replace a good file with a narrower one.
+  if (rostered.size && rosteredFrom.size < kept.length) failed.push('players: skipped, a league\'s rosters could not be read');
+  else if (rostered.size) await step('players', async () => {
     const all = await get('sleeper', '/players/nfl');
     if (!all || typeof all !== 'object' || Object.keys(all).length < 1000) throw new Error('fewer than 1000 players');
     await save('history/players-status.json', [...rostered].sort().map((id) => {
@@ -127,18 +132,19 @@ export async function snapshot({ get, save, userId, before = [], tracked: tracke
     }));
   });
 
-  if (pricesOn(config)) for (const q of new Set(kept.map(valueQuery))) await step(`prices ${q}`, async () => {
+  const priceFiles = [];
+  if (pricesOn(config)) for (const q of new Set(kept.map(valueQuery))) { priceFiles.push(q.replace(/[=&]/g, '-')); await step(`prices ${q}`, async () => {
     const rows = atLeast(atLeast(await get('fantasycalc', `/values/current?${q}`), 100).filter((x) => x.value > 0), 100);
     await save(`history/prices/${q.replace(/[=&]/g, '-')}.json`,
       rows.map((x) => [x.player?.sleeperId ?? x.player?.name, x.value, x.redraftValue ?? null])
         .sort((a, b) => String(a[0]).localeCompare(String(b[0]))));
-  });
+  }); }
 
   return {
     ranAt: now().toISOString(), season: state?.season ?? null, week: state?.display_week ?? state?.week ?? null,
     saved: ok.length, failed,
     leagues: leagues ? [...kept.map((l) => ({ id: l.league_id, season: l.season })), ...carried] : carried,
-    tracked: [...tracked].sort(), prices: pricesOn(config),
+    tracked: [...tracked].sort(), prices: pricesOn(config), priceFiles,
   };
 }
 

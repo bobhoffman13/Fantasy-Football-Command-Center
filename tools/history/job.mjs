@@ -3,7 +3,7 @@
 // Reads <folder>/history-config.json ({ leagues, prices }, see snapshot.mjs). It only reads public answers of Sleeper (and of FantasyCalc
 // when prices are switched on) and writes files under <folder>/history/ plus <folder>/status.json; committing them is the caller's step.
 // It refuses any other path, so it can never touch rankings files, and any other host. It prints counts only, never league content.
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { snapshot, fileText, pricesOn } from './snapshot.mjs';
 
@@ -12,6 +12,29 @@ const BASE = { sleeper: 'https://api.sleeper.app/v1', fantasycalc: 'https://api.
 export const HISTORY_PATH = /^history\/[\w.-]+(\/[\w.-]+)*\.json$/;
 export function readConfig(dir) {
   try { return JSON.parse(readFileSync(join(dir, 'history-config.json'), 'utf8')); } catch { return {}; }
+}
+
+// A run that was killed between writing a temporary file and renaming it leaves `<file>.part` behind, and the workflow's `git add -A history`
+// would commit it. Remove them before anything else. Returns how many were removed.
+export function removeStrayParts(dir) {
+  let n = 0;
+  const walk = (d) => {
+    for (const name of readdirSync(d)) {
+      const f = join(d, name);
+      if (statSync(f).isDirectory()) walk(f);
+      else if (name.endsWith('.part')) { rmSync(f); n++; }
+    }
+  };
+  if (existsSync(join(dir, 'history'))) walk(join(dir, 'history'));
+  rmSync(join(dir, 'status.json.part'), { force: true });
+  // And keep them out of the next commit when a run is killed again: `git add -A history` skips ignored files. .git/info/exclude is local to
+  // this clone, so no file is added to the archive itself.
+  if (existsSync(join(dir, '.git'))) {
+    const f = join(dir, '.git', 'info', 'exclude');
+    let text = ''; try { text = readFileSync(f, 'utf8'); } catch { /* none yet */ }
+    if (!text.split('\n').includes('*.part')) { mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, `${text}${text && !text.endsWith('\n') ? '\n' : ''}*.part\n`); }
+  }
+  return n;
 }
 
 export async function runJob(dir, userId, { fetch: go = globalThis.fetch, pause = 5000, now, config = readConfig(dir) } = {}) {
@@ -38,8 +61,9 @@ export async function runJob(dir, userId, { fetch: go = globalThis.fetch, pause 
     renameSync(`${f}.part`, f);
     changed++;
   };
+  removeStrayParts(dir);
   let before = [], tracked = [];
-  try { const s = JSON.parse(readFileSync(join(dir, 'status.json'), 'utf8')); before = s.leagues || []; tracked = s.tracked || []; } catch { /* the first run */ }
+  try { const s = JSON.parse(readFileSync(join(dir, 'status.json'), 'utf8')); before = s.leagues || []; tracked = s.tracked || []; } catch { /* the first run (or a damaged status.json: the configured leagues and their renewals are found again) */ }
   const r = await snapshot({ get, save, userId, before, tracked, config, ...(now ? { now } : {}) });
   writeFileSync(join(dir, 'status.json.part'), JSON.stringify(r, null, 1) + '\n');
   renameSync(join(dir, 'status.json.part'), join(dir, 'status.json'));

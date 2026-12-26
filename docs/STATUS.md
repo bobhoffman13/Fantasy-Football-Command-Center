@@ -18,16 +18,20 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   recovered read; no unit tests for start-up error handling and the 10-minute player-list retry; real PP team abbreviations unverified;
   `loadError` after a Setup connect; Home's new-leagues count after a failed load; `importBackup` toast after a failed write.
 - **Sprint 2 progress (2026-12-26), all on branches, nothing released:**
-  - `lead/kickoff` `5114c09` (priority 1, RC3 candidate): kick-off times from Sleeper's scores list; no swap or pickup involving a player whose
-    game started; Home "Next lock", Lineup "Locked" tags; unknown or stale times give a warning. 486 tests / 460 pass / 0 fail; smoke pass.
-    Independent review running. Open: the Lineup tab's free-agent card does not check locks.
-  - `lead/reliability` (priority 2): weekly week from the main files, stale K/DST flagged, automatic-profile duplicates merged, start-up error and
-    10-minute retry tests, team-alias test, Setup connect/backup toasts. Review found no blocker; six fixes in progress.
+  - `lead/kickoff` `5114c09` (priority 1, RC3 candidate): kick-off times from Sleeper's scores list; no swap involving a player whose game
+    started; Home "Next lock", Lineup "Locked" tags; unknown or stale times give a warning. Independent review: one blocker (Lineup tab pickup
+    card ignores locks) and should-fixes (calendar-guess week, wrong-week list, provisional week 18 times, slow first paint); being fixed.
+  - `lead/rc-reliability` `784c122` (priority 2, release candidate, waiting for the owner's yes): `lead/reliability` `fa5677b` + `lead/sync-retry`.
+    Old K/DST files no longer age the weekly set; automatic-list duplicates merged (the sync's own names or ids only); start-up error, 10-minute
+    retry and team-code tests; connect/backup toasts; downloader resends an unsent commit (A3-23); January week guess (A3-15); Playoff Race names
+    a week that did not load (A3-16). Reviewed, findings fixed. 465 tests / 442 pass / 0 fail on Node 22 and 24; smoke pass; CI green.
   - `lead/sync-retry` (this branch): A3-23 a downloader commit whose push failed is sent next run; A3-15 calendar week guess in January;
     A3-16 Playoff Race names a finished week that did not load. 444 / 421 pass / 0 fail / 21 todo. The downloader fix reaches the PC job only after a release.
   - `lead/history` `5b37bf5` (priority 6): archive design, measured size of a synthetic year (2.4 MB history), recommendation for live activation
     in `docs/HISTORY.md`. Not scheduled; turning it on needs the owner.
-  - `lead/trade-proto` (priority 5): dynasty trade prototype with the IR and roster-eligibility fixes, in progress.
+  - `lead/trade-proto` `206c1a1` (priority 5, prototype, not for release): lab trade engine copied to `prototypes/trade/` (public-data parameters
+    only), injured reserve fair for both sides, taxi/IR eligibility from league settings, answers name forced cuts, FantasyCalc context. Private check on
+    3 leagues: proposals touching IR players 31 of 47 → 9 of 46. CI green.
   - Private: history-rewrite recommendation (B), alerts replacement recommendation (E), 2027 seasonal roadmap, design-directions page for the iPhone (F).
 - Reviews done (private, `reviews/`): B numbers (most headline claims unsupported or smaller), A trade script (not fit to show yet: injured-reserve
   players count as zero for the giver and healthy for the taker in the offseason view; 19 of 26 proposals involve one), C earlier research branch

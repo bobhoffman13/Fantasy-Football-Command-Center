@@ -1,0 +1,618 @@
+{
+ "source": "FantasyCalc public API, values/current, isDynasty=true (one-off read, no schedule)",
+ "fetchedAt": "2026-12-26T21:49:25Z",
+ "evidence": "MARKET",
+ "note": "Only the PICK rows (name, value, 30-day trend). No players, no league or user data.",
+ "settings": {
+  "superflex-12-ppr1": [
+   {
+    "name": "2027 1st (Early)",
+    "value": 5247,
+    "trend30Day": 211
+   },
+   {
+    "name": "2027 1st (Mid)",
+    "value": 3455,
+    "trend30Day": 139
+   },
+   {
+    "name": "2027 1st",
+    "value": 2911,
+    "trend30Day": 21
+   },
+   {
+    "name": "2027 1st (Late)",
+    "value": 2721,
+    "trend30Day": 147
+   },
+   {
+    "name": "2028 1st",
+    "value": 2390,
+    "trend30Day": 67
+   },
+   {
+    "name": "2027 2nd (Early)",
+    "value": 2236,
+    "trend30Day": 153
+   },
+   {
+    "name": "2029 1st",
+    "value": 2010,
+    "trend30Day": 54
+   },
+   {
+    "name": "2027 2nd (Mid)",
+    "value": 1900,
+    "trend30Day": 158
+   },
+   {
+    "name": "2027 2nd",
+    "value": 1744,
+    "trend30Day": 117
+   },
+   {
+    "name": "2027 2nd (Late)",
+    "value": 1590,
+    "trend30Day": 99
+   },
+   {
+    "name": "2028 2nd",
+    "value": 1535,
+    "trend30Day": 127
+   },
+   {
+    "name": "2029 2nd",
+    "value": 1377,
+    "trend30Day": 89
+   },
+   {
+    "name": "2027 3rd (Early)",
+    "value": 1354,
+    "trend30Day": 54
+   },
+   {
+    "name": "2027 3rd (Mid)",
+    "value": 1169,
+    "trend30Day": 20
+   },
+   {
+    "name": "2027 3rd",
+    "value": 1120,
+    "trend30Day": 8
+   },
+   {
+    "name": "2027 3rd (Late)",
+    "value": 1036,
+    "trend30Day": -6
+   },
+   {
+    "name": "2028 3rd",
+    "value": 1018,
+    "trend30Day": 3
+   },
+   {
+    "name": "2029 3rd",
+    "value": 963,
+    "trend30Day": 10
+   },
+   {
+    "name": "2027 4th (Early)",
+    "value": 927,
+    "trend30Day": -26
+   },
+   {
+    "name": "2027 4th (Mid)",
+    "value": 835,
+    "trend30Day": -44
+   },
+   {
+    "name": "2027 4th",
+    "value": 814,
+    "trend30Day": -48
+   },
+   {
+    "name": "2028 4th",
+    "value": 808,
+    "trend30Day": 22
+   },
+   {
+    "name": "2029 4th",
+    "value": 804,
+    "trend30Day": -2
+   },
+   {
+    "name": "2027 4th (Late)",
+    "value": 772,
+    "trend30Day": -41
+   }
+  ],
+  "oneQb-12-ppr1": [
+   {
+    "name": "2027 1st (Early)",
+    "value": 4958,
+    "trend30Day": 162
+   },
+   {
+    "name": "2027 1st (Mid)",
+    "value": 3265,
+    "trend30Day": 107
+   },
+   {
+    "name": "2027 1st",
+    "value": 2751,
+    "trend30Day": -1
+   },
+   {
+    "name": "2027 1st (Late)",
+    "value": 2572,
+    "trend30Day": 121
+   },
+   {
+    "name": "2028 1st",
+    "value": 2259,
+    "trend30Day": 47
+   },
+   {
+    "name": "2027 2nd (Early)",
+    "value": 2113,
+    "trend30Day": 129
+   },
+   {
+    "name": "2029 1st",
+    "value": 1900,
+    "trend30Day": 37
+   },
+   {
+    "name": "2027 2nd (Mid)",
+    "value": 1795,
+    "trend30Day": 135
+   },
+   {
+    "name": "2027 2nd",
+    "value": 1648,
+    "trend30Day": 98
+   },
+   {
+    "name": "2027 2nd (Late)",
+    "value": 1503,
+    "trend30Day": 83
+   },
+   {
+    "name": "2028 2nd",
+    "value": 1450,
+    "trend30Day": 109
+   },
+   {
+    "name": "2029 2nd",
+    "value": 1302,
+    "trend30Day": 75
+   },
+   {
+    "name": "2027 3rd (Early)",
+    "value": 1279,
+    "trend30Day": 41
+   },
+   {
+    "name": "2027 3rd (Mid)",
+    "value": 1104,
+    "trend30Day": 9
+   },
+   {
+    "name": "2027 3rd",
+    "value": 1058,
+    "trend30Day": -1
+   },
+   {
+    "name": "2027 3rd (Late)",
+    "value": 979,
+    "trend30Day": -13
+   },
+   {
+    "name": "2028 3rd",
+    "value": 962,
+    "trend30Day": -5
+   },
+   {
+    "name": "2029 3rd",
+    "value": 910,
+    "trend30Day": 3
+   },
+   {
+    "name": "2027 4th (Early)",
+    "value": 876,
+    "trend30Day": -32
+   },
+   {
+    "name": "2027 4th (Mid)",
+    "value": 789,
+    "trend30Day": -48
+   },
+   {
+    "name": "2027 4th",
+    "value": 769,
+    "trend30Day": -52
+   },
+   {
+    "name": "2028 4th",
+    "value": 764,
+    "trend30Day": 15
+   },
+   {
+    "name": "2029 4th",
+    "value": 759,
+    "trend30Day": -9
+   },
+   {
+    "name": "2027 4th (Late)",
+    "value": 730,
+    "trend30Day": -44
+   }
+  ],
+  "superflex-10-ppr1": [
+   {
+    "name": "2027 1st (Early)",
+    "value": 5263,
+    "trend30Day": 211
+   },
+   {
+    "name": "2027 1st (Mid)",
+    "value": 3465,
+    "trend30Day": 139
+   },
+   {
+    "name": "2027 1st",
+    "value": 2919,
+    "trend30Day": 21
+   },
+   {
+    "name": "2027 1st (Late)",
+    "value": 2729,
+    "trend30Day": 147
+   },
+   {
+    "name": "2028 1st",
+    "value": 2397,
+    "trend30Day": 67
+   },
+   {
+    "name": "2027 2nd (Early)",
+    "value": 2242,
+    "trend30Day": 153
+   },
+   {
+    "name": "2029 1st",
+    "value": 2016,
+    "trend30Day": 54
+   },
+   {
+    "name": "2027 2nd (Mid)",
+    "value": 1905,
+    "trend30Day": 158
+   },
+   {
+    "name": "2027 2nd",
+    "value": 1749,
+    "trend30Day": 117
+   },
+   {
+    "name": "2027 2nd (Late)",
+    "value": 1594,
+    "trend30Day": 99
+   },
+   {
+    "name": "2028 2nd",
+    "value": 1539,
+    "trend30Day": 127
+   },
+   {
+    "name": "2029 2nd",
+    "value": 1381,
+    "trend30Day": 89
+   },
+   {
+    "name": "2027 3rd (Early)",
+    "value": 1358,
+    "trend30Day": 54
+   },
+   {
+    "name": "2027 3rd (Mid)",
+    "value": 1172,
+    "trend30Day": 20
+   },
+   {
+    "name": "2027 3rd",
+    "value": 1123,
+    "trend30Day": 8
+   },
+   {
+    "name": "2027 3rd (Late)",
+    "value": 1039,
+    "trend30Day": -6
+   },
+   {
+    "name": "2028 3rd",
+    "value": 1021,
+    "trend30Day": 3
+   },
+   {
+    "name": "2029 3rd",
+    "value": 965,
+    "trend30Day": 10
+   },
+   {
+    "name": "2027 4th (Early)",
+    "value": 929,
+    "trend30Day": -26
+   },
+   {
+    "name": "2027 4th (Mid)",
+    "value": 837,
+    "trend30Day": -44
+   },
+   {
+    "name": "2027 4th",
+    "value": 816,
+    "trend30Day": -48
+   },
+   {
+    "name": "2028 4th",
+    "value": 810,
+    "trend30Day": 22
+   },
+   {
+    "name": "2029 4th",
+    "value": 806,
+    "trend30Day": -2
+   },
+   {
+    "name": "2027 4th (Late)",
+    "value": 774,
+    "trend30Day": -41
+   }
+  ],
+  "superflex-14-ppr1": [
+   {
+    "name": "2027 1st (Early)",
+    "value": 5192,
+    "trend30Day": 211
+   },
+   {
+    "name": "2027 1st (Mid)",
+    "value": 3419,
+    "trend30Day": 139
+   },
+   {
+    "name": "2027 1st",
+    "value": 2881,
+    "trend30Day": 21
+   },
+   {
+    "name": "2027 1st (Late)",
+    "value": 2692,
+    "trend30Day": 147
+   },
+   {
+    "name": "2028 1st",
+    "value": 2365,
+    "trend30Day": 67
+   },
+   {
+    "name": "2027 2nd (Early)",
+    "value": 2212,
+    "trend30Day": 153
+   },
+   {
+    "name": "2029 1st",
+    "value": 1989,
+    "trend30Day": 54
+   },
+   {
+    "name": "2027 2nd (Mid)",
+    "value": 1880,
+    "trend30Day": 158
+   },
+   {
+    "name": "2027 2nd",
+    "value": 1726,
+    "trend30Day": 117
+   },
+   {
+    "name": "2027 2nd (Late)",
+    "value": 1573,
+    "trend30Day": 99
+   },
+   {
+    "name": "2028 2nd",
+    "value": 1519,
+    "trend30Day": 127
+   },
+   {
+    "name": "2029 2nd",
+    "value": 1362,
+    "trend30Day": 89
+   },
+   {
+    "name": "2027 3rd (Early)",
+    "value": 1340,
+    "trend30Day": 54
+   },
+   {
+    "name": "2027 3rd (Mid)",
+    "value": 1156,
+    "trend30Day": 20
+   },
+   {
+    "name": "2027 3rd",
+    "value": 1108,
+    "trend30Day": 8
+   },
+   {
+    "name": "2027 3rd (Late)",
+    "value": 1025,
+    "trend30Day": -6
+   },
+   {
+    "name": "2028 3rd",
+    "value": 1007,
+    "trend30Day": 3
+   },
+   {
+    "name": "2029 3rd",
+    "value": 953,
+    "trend30Day": 10
+   },
+   {
+    "name": "2027 4th (Early)",
+    "value": 917,
+    "trend30Day": -26
+   },
+   {
+    "name": "2027 4th (Mid)",
+    "value": 826,
+    "trend30Day": -44
+   },
+   {
+    "name": "2027 4th",
+    "value": 805,
+    "trend30Day": -48
+   },
+   {
+    "name": "2028 4th",
+    "value": 799,
+    "trend30Day": 22
+   },
+   {
+    "name": "2029 4th",
+    "value": 795,
+    "trend30Day": -2
+   },
+   {
+    "name": "2027 4th (Late)",
+    "value": 764,
+    "trend30Day": -41
+   }
+  ],
+  "superflex-12-ppr0.5": [
+   {
+    "name": "2027 1st (Early)",
+    "value": 5347,
+    "trend30Day": 211
+   },
+   {
+    "name": "2027 1st (Mid)",
+    "value": 3520,
+    "trend30Day": 139
+   },
+   {
+    "name": "2027 1st",
+    "value": 2966,
+    "trend30Day": 21
+   },
+   {
+    "name": "2027 1st (Late)",
+    "value": 2772,
+    "trend30Day": 147
+   },
+   {
+    "name": "2028 1st",
+    "value": 2435,
+    "trend30Day": 67
+   },
+   {
+    "name": "2027 2nd (Early)",
+    "value": 2278,
+    "trend30Day": 153
+   },
+   {
+    "name": "2029 1st",
+    "value": 2048,
+    "trend30Day": 54
+   },
+   {
+    "name": "2027 2nd (Mid)",
+    "value": 1936,
+    "trend30Day": 158
+   },
+   {
+    "name": "2027 2nd",
+    "value": 1777,
+    "trend30Day": 117
+   },
+   {
+    "name": "2027 2nd (Late)",
+    "value": 1620,
+    "trend30Day": 99
+   },
+   {
+    "name": "2028 2nd",
+    "value": 1564,
+    "trend30Day": 127
+   },
+   {
+    "name": "2029 2nd",
+    "value": 1403,
+    "trend30Day": 89
+   },
+   {
+    "name": "2027 3rd (Early)",
+    "value": 1379,
+    "trend30Day": 54
+   },
+   {
+    "name": "2027 3rd (Mid)",
+    "value": 1191,
+    "trend30Day": 20
+   },
+   {
+    "name": "2027 3rd",
+    "value": 1141,
+    "trend30Day": 8
+   },
+   {
+    "name": "2027 3rd (Late)",
+    "value": 1055,
+    "trend30Day": -6
+   },
+   {
+    "name": "2028 3rd",
+    "value": 1037,
+    "trend30Day": 3
+   },
+   {
+    "name": "2029 3rd",
+    "value": 981,
+    "trend30Day": 10
+   },
+   {
+    "name": "2027 4th (Early)",
+    "value": 944,
+    "trend30Day": -26
+   },
+   {
+    "name": "2027 4th (Mid)",
+    "value": 850,
+    "trend30Day": -44
+   },
+   {
+    "name": "2027 4th",
+    "value": 829,
+    "trend30Day": -48
+   },
+   {
+    "name": "2028 4th",
+    "value": 823,
+    "trend30Day": 22
+   },
+   {
+    "name": "2029 4th",
+    "value": 819,
+    "trend30Day": -2
+   },
+   {
+    "name": "2027 4th (Late)",
+    "value": 786,
+    "trend30Day": -41
+   }
+  ]
+ }
+}

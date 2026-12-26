@@ -97,7 +97,11 @@ export function pricesFromTrades(m, { now, nflDraft = (y) => new Date(`${y}-04-2
 // ------------------------------------------------------------------ the board
 export function createPicks({ params, league, teams = [], nextDraft, prices = null, discount = params.discount.perYear, orderBy = 'standings', weeksPlayed = 0, correlation = null }) {
   const format = isSuperflex(league) ? 'superflex' : 'oneQb', table = params[format], n = teams.length || teamsIn(league) || 12, last = table.length;
-  const order = [...teams].sort((a, b) => (a.strength ?? 0) - (b.strength ?? 0)).map((t) => t.rosterId), z = Array.from({ length: n }, (_, i) => normalInv((i + 0.5) / n));
+  const sorted = [...teams].sort((a, b) => (a.strength ?? 0) - (b.strength ?? 0)), order = sorted.map((t) => t.rosterId), z = Array.from({ length: n }, (_, i) => normalInv((i + 0.5) / n));
+  for (let i = 0; i < sorted.length;) { // equal strength, equal ranks: a tie is never broken by roster id or by the order of the list
+    let j = i; while (j + 1 < sorted.length && (sorted[j + 1].strength ?? 0) === (sorted[i].strength ?? 0)) j++;
+    const m = sum(z.slice(i, j + 1)) / (j - i + 1); for (let k = i; k <= j; k++) z[k] = m; i = j + 1;
+  }
   const sOf = (o, m) => params.classStrength[format][o <= 3 ? '1-3' : o <= 12 ? '4-12' : '13-24'] * m, edgeSd = Math.log(params.edge.range95[1] / params.edge.range95[0]) / 3.92;
   const assumedOf = (x) => x?.evidence === 'ASSUMED', look = params.slotOutlook, base = correlation ?? look[orderBy];
   if (!base) throw new Error(`Unknown draft order rule: ${orderBy}`);
@@ -188,5 +192,5 @@ export function createPicks({ params, league, teams = [], nextDraft, prices = nu
     const later = (h) => (e.years >= h ? mean((v) => v.consensusAtDraft) * cost(e.years - h) : mean((v) => v[`value${h - e.years}y`] ?? v.expectedValue));
     return { price: e.market ?? e.price, expected: e.worth, sd: e.sd, years: e.years, price12: later(1), price24: later(2) };
   };
-  return { format, teams: n, evaluate, equivalents, stillThere, moveUp, capitalCheck, atSlot, slotsOf, pickValue };
+  return { format, teams: n, evaluate, equivalents, stillThere, moveUp, capitalCheck, atSlot, slotsOf, pickValue, correlationAt };
 }

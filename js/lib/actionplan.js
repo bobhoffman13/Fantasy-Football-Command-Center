@@ -547,13 +547,18 @@ function genWeeklyPickup(ctx) {
   const [best] = findPickupUpgrades(ctx.myPlayers, free, slots, { rankOf, gainOf: (fa, out) => proj(fa) - proj(out), limit: 1, locked });
   if (!best || best.gain < PICKUP_MIN_GAIN) return [];
   const { player, displaced, gain, lineup } = best;
-  // Everybody whose slot the pickup changes (a back pushed into FLEX to make room, too): each locks at his own kick-off.
+  // Everybody else the pickup has to move (a receiver pushed from FLEX to WR to make room): each locks at his own kick-off.
+  // When the add can simply take the slot of the starter who goes out, nobody else needs to move, whatever slots the optimizer
+  // happened to hand out (same starters, same points).
   const slotOf = (lu) => new Map(lu.starters.filter((s) => s.player).map((s) => [s.player.playerId, s.slot]));
   const before = slotOf(optimizeLineup(ctx.myPlayers, slots, { rankOf, locked })), after = slotOf(lineup);
-  const moved = ctx.myPlayers.filter((p) => p !== displaced && before.has(p.playerId) && before.get(p.playerId) !== after.get(p.playerId));
+  const direct = !!displaced && before.has(displaced.playerId) && slotEligible(before.get(displaced.playerId), player.positions);
+  const moved = direct ? [] : ctx.myPlayers.filter((p) => p !== displaced
+    && (before.has(p.playerId) || after.has(p.playerId)) && before.get(p.playerId) !== after.get(p.playerId));
   const parked = new Set([...(ctx.myRoster.taxi || []), ...(ctx.myRoster.reserve || [])]); // they use no bench spot
   const full = ctx.myPlayers.filter((p) => !parked.has(p.playerId)).length >= slots.length;
   const drop = full ? dropCandidate(lineup, new Set([...parked, ...lockedIds])) : null;
+  const droppable = lineup.bench.filter((p) => !parked.has(p.playerId)); // a locked one among them cannot go
   const points = Math.max(1, Math.round(gain));
   // A healthy starter without a projection most likely plays (a name the file did not match, a short file): the gain is
   // unknown, not the free player's whole projection. Only Sleeper's bye week or a full current file proves he scores nothing.
@@ -561,7 +566,7 @@ function genWeeklyPickup(ctx) {
   const gainText = unsure ? `${displaced.name} has no projection in your file, so the gain is unknown: check him first.`
     : `about ${points} point${points === 1 ? '' : 's'} more.`;
   const dropText = drop ? ` Drop: ${drop.name}.`
-    : full && lineup.bench.some((p) => lockedIds.has(p.playerId)) ? ' Your roster is full and nobody on your bench can be dropped before their game: pick someone whose game has not started.'
+    : full && droppable.length && droppable.every((p) => lockedIds.has(p.playerId)) ? ' Your roster is full and nobody on your bench can be dropped before their game: pick someone whose game has not started.'
     : full ? ' Your roster is full: pick someone to drop.' : ' You have a free spot.';
   const why = ['Free in this league. Sleeper may ask for a waiver claim instead of an instant add.'];
   const rw = realWorldNote(player);

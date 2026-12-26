@@ -114,11 +114,20 @@ test('the drop kicks off first: the deadline is his kick-off, not the starter\'s
   assert.equal(a.deadline, at(0));
 });
 
-test('a starter who only changes slot for the pickup counts too', () => {
-  // rb2 moves from RB to FLEX to make room: his kick-off at 10:00 AM is the deadline.
+test('the add can take the slot of the one who goes out: nobody else has to move, so nobody else sets the deadline', () => {
+  // fa1 (RB) can go straight into wr3's FLEX slot; that the optimizer would rather put rb2 there is no move Sleeper needs.
   const scores = times({ DAL: 0, SEA: 205, LV: 440 });
   const [a] = plan({ fa1: ['RB', 200, 14] }, { scores, teams: { rb2: 'DAL', wr3: 'SEA', fa1: 'LV', rb3: 'LV' } });
-  assert.equal(a.deadline, at(0));
+  assert.equal(a.deadline, at(205));
+});
+
+test('full roster: the locked wording only when every droppable bench player is locked', () => {
+  // te1 locked but rb3 unranked and free to go: the reason is the missing rank, not the lock.
+  const scores = times({ DAL: 0, SEA: 205, LV: 440 }).map((g) => g.metadata.home_team === 'DAL'
+    ? { ...g, status: 'in_game', metadata: { ...g.metadata, has_started: true, is_in_progress: true } } : g);
+  const mine = { ...MINE, wr3: ['WR', null, 8], rb3: ['RB', null, 4] };
+  const [a] = plan({ fa1: ['RB', 200, 14] }, { mine, scores, now: at(30), teams: { te1: 'DAL', wr3: 'SEA', fa1: 'LV', rb2: 'LV', rb3: 'LV' } });
+  assert.match(a.detail, /Your roster is full: pick someone to drop\./);
 });
 
 test('after the first drop locks, the next one is named and the deadline moves on', () => {
@@ -154,11 +163,13 @@ test('a drop Sleeper shows on bye has no kick-off: it does not hold the move bac
 });
 
 test('a full roster with every bench player locked: no drop named, and the reason', () => {
+  // fa1 fills the empty QB slot; the whole bench (te1, rb3, wr4) has kicked off.
   const scores = times({ DAL: 0, SEA: 205, LV: 440 }).map((g) => g.metadata.home_team === 'DAL'
     ? { ...g, status: 'in_game', metadata: { ...g.metadata, has_started: true, is_in_progress: true } } : g);
-  // wr3, who goes out, has no season rank: nobody can say he is the one to cut.
-  const mine = { ...MINE, wr3: ['WR', null, 8] };
-  const [a] = plan({ fa1: ['RB', 200, 14] }, { mine, scores, now: at(30), teams: { rb3: 'DAL', te1: 'DAL', wr3: 'SEA', fa1: 'LV', rb2: 'LV' } });
+  const { qb1, ...rest } = MINE; void qb1;
+  const mine = { ...rest, wr4: ['WR', 100, 3] };
+  const [a] = plan({ fa1: ['QB', 200, 15] }, { mine, scores, now: at(30), starters: ['0', 'rb1', 'rb2', 'wr1', 'wr2', 'wr3'],
+    teams: { te1: 'DAL', rb3: 'DAL', wr4: 'DAL', fa1: 'LV', rb1: 'LV', rb2: 'LV', wr1: 'LV', wr2: 'LV', wr3: 'LV' } });
   assert.doesNotMatch(a.detail, /Drop: /);
   assert.match(a.detail, /Your roster is full and nobody on your bench can be dropped before their game: pick someone whose game has not started\./);
 });

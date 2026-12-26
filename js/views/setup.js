@@ -4,7 +4,7 @@ import {
   getState, setSettings, setSession, updateMap, getProfiles, addProfile, updateProfile, deleteProfile,
   clearAllData, exportBackup, importBackup,
   getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, deleteWeeklySet,
-  setWeeklyDefault, WEEKLY_NONE, leagueTypeOf,
+  setWeeklyDefault, WEEKLY_NONE, leagueTypeOf, NOT_SAVED,
 } from '../store.js';
 import { inheritPatch } from '../lib/rollover.js';
 import { getUser, getLeagues, getPlayers } from '../api/sleeper.js';
@@ -466,6 +466,8 @@ function backupSection() {
       try {
         await importBackup(data);
         clearLookupCache();
+        // A reload would show what the disk holds, which is not the backup: say so instead of "restored".
+        if (getState().session.notSaved) { toast(NOT_SAVED, 'error'); return; }
         toast('Backup restored — reloading…', 'success');
         setTimeout(() => location.reload(), 700);
       } catch (e) {

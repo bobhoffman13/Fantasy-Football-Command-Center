@@ -3,7 +3,7 @@
 Updated 2026-12-26. Newest facts only; history is in git. **The newest status is on branch `lead/sprint2`** (from main).
 
 ## Now
-- Live: `main` = `df61b6c` (RC1, RC2 and RC4, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
+- Live: `main` = `ab590c8` (RC1, RC2, RC4 and RC3, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
 - Owner's product decisions (21 points) and the standing authorization of 2026-12-26 are kept PRIVATE in the project's Claude memory
   (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.
 - Released 2026-12-26 (owner's yes, exact commits): RC1 `9777719` (merge of `lead/invented-tests` `2b3e1dc`: invented test fixtures instead of
@@ -18,12 +18,7 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   recovered read; no unit tests for start-up error handling and the 10-minute player-list retry; real PP team abbreviations unverified;
   `loadError` after a Setup connect; Home's new-leagues count after a failed load; `importBackup` toast after a failed write.
 - **Sprint 2 progress (2026-12-26), all on branches, nothing released:**
-  - `lead/kickoff` `00f55f5` (priority 1, RC3 candidate; owner's conditional yes 2026-12-26: release after extra checks of the app left open
-    across kick-off, false byes from incomplete lists, locks/tentative/failed/fallback cases; narrow fixes allowed with tests and an independent
-    review; a material redesign goes back to the owner; own rollback point): kick-off times from Sleeper's scores list; no swap,
-    pickup, bump or drop involving a player whose game started; Home "Next lock", Lineup "Locked" tags; unknown, stale, wrong-week or provisional
-    ("tbc") times give a warning instead of a deadline. Two independent reviews, no blocker left. 498 tests / 472 pass / 0 fail on Node 22 and 24;
-    smoke pass. Merges cleanly with `lead/rc-reliability` (combined: 521 / 498 pass / 0 fail).
+  - RC3 released (owner's conditional yes, conditions met): `ab590c8` = no-ff merge of `lead/kickoff` `4aa9c60`, tree equal to it. See Delivered.
   - RC4 released (owner's yes): `df61b6c` = no-ff merge of `lead/rc-reliability` `784c122`, tree equal to it. See Delivered.
   - `lead/history` `5b37bf5` (priority 6): archive design, measured size of a synthetic year (2.4 MB history), recommendation for live activation
     in `docs/HISTORY.md`. Not scheduled; turning it on needs the owner.
@@ -70,6 +65,15 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Next: then one release of `lead/roadmap` to main (needs the owner's yes). Dynasty/rookie-draft part of C waits for the owner's input.
 
 ## Delivered
+- 2026-12-26 release `ab590c8` (RC3, owner's conditional yes): kick-off awareness. No swap, pickup, bump or drop involves a player whose game
+  started; a move shown before kick-off is withdrawn when the lock passes, also after the app was in the background (one timer to the next boundary
+  plus re-checks on focus/visibility, retry with backoff after a failed fetch, no polling while hidden); a team missing from the scores list is
+  "unknown, check Sleeper", never a bye (byes only from Sleeper or a weekly file covering 26+ teams); fallback week and postponed/canceled games warn.
+  Owner's extra edge cases: A (left open across kick-off) and B (false byes) confirmed and fixed; C fallback-week silence confirmed and fixed,
+  the rest not defects. Three further independent reviews: no blocker. 561 tests / 538 pass / 0 fail on Node 22 and 24; Playwright clock test
+  across kick-off. Verified: candidate CI green on the RC4 baseline, main CI green, Pages built `ab590c8`, all 9 changed app files live equal
+  the repo, both smoke tests (screens, kick-off crossing) passed against the LIVE site. Rollback: `git revert -m 1 ab590c8` (keeps RC1/RC2/RC4).
+  Real iPhone: not tried. Owner needed: once (conditional yes).
 - 2026-12-26 release `df61b6c` (RC4, owner's yes): old K/DST files no longer age the weekly rankings; duplicate automatic lists merged; connect and
   restore messages fixed; the downloader resends a change whose upload failed; January week guess; Playoff Race names a week that did not load.
   Verified: candidate CI green, main CI green, Pages built `df61b6c`, all 9 changed app files live equal the repo, smoke test against the LIVE site

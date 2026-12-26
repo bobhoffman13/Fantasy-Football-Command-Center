@@ -1,5 +1,5 @@
 // Team defenses: ranking files say "Chiefs" (often with no position column); Sleeper
-// stores the defense as id "KC" named "Kansas City Chiefs". Uses the real exported file.
+// stores the defense as id "KC" named "Kansas City Chiefs". Uses an invented file in the same shape.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,7 +21,7 @@ sleeperPlayers['4046'] = { player_id: '4046', full_name: 'Patrick Mahomes', posi
 
 const csv = readFileSync(new URL('./fixtures/dst-week12-half.csv', import.meta.url), 'utf8');
 
-test('the real DST file parses as defenses for week 12', () => {
+test('a DST file parses as defenses for week 12', () => {
   const parsed = parseWeeklyRankingsCsv(csv);
   assert.equal(parsed.error, null);
   assert.equal(parsed.rows.length, 26);
@@ -34,7 +34,7 @@ test('every defense in the file matches its Sleeper team defense', () => {
   const parsed = parseWeeklyRankingsCsv(csv);
   const { byPlayerId, diagnostic } = buildRankingLookup(parsed.rows, sleeperPlayers);
   assert.equal(diagnostic.matched, 26, `unmatched: ${diagnostic.unmatched.join(', ')}`);
-  assert.equal(byPlayerId.get('KC').proj, 9.3);
+  assert.equal(byPlayerId.get('KC').proj, 9);
   assert.equal(byPlayerId.get('SF').name, '49ers');
   assert.ok(!byPlayerId.has('9001'), 'never lands on a human');
 });
@@ -101,7 +101,7 @@ test('defenses match even if the player database lacks or reshapes their entries
   const humansOnly = { '4046': sleeperPlayers['4046'] };
   const a = buildRankingLookup(parsed.rows, humansOnly);
   assert.equal(a.diagnostic.matched, 26);
-  assert.equal(a.byPlayerId.get('KC').proj, 9.3);
+  assert.equal(a.byPlayerId.get('KC').proj, 9);
   // Defense entries with no name fields at all.
   const nameless = { KC: { player_id: 'KC', position: 'DEF', fantasy_positions: ['DEF'], team: 'KC' } };
   assert.equal(buildRankingLookup(parsed.rows, nameless).byPlayerId.get('KC').name, 'Chiefs');

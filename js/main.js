@@ -62,7 +62,8 @@ async function boot() {
   subscribe(['nflState'], paintHeaderStatus);
   subscribe('notSaved', paintBanner);
   // Re-render nav highlight + current view when the league set changes (e.g. connect).
-  subscribe(['leagues'], () => { paintNav(); });
+  // A connect that worked also ends an earlier failed load: the error screen must not outlive it.
+  subscribe(['leagues'], () => { loadError = null; paintNav(); });
   // Changing the global active league re-renders the current route so league pages reload.
   subscribe('globalLeague', renderRoute);
 }
@@ -95,6 +96,7 @@ function loadErrorScreen() {
     div({ class: 'btn-row' }, btn({ class: 'btn btn-primary', onclick: async () => {
       mount(contentEl, loadingScreen());
       try { await loadAccount(); } catch (e) { loadError = e?.message || 'Your leagues could not be loaded.'; }
+      if (!loadError && getState().settings.userId) checkNewSeason();
       renderRoute();
     } }, 'Try again')));
 }
@@ -192,6 +194,7 @@ boot();
 // league ids), Home offers to switch and carry each league's settings across.
 async function checkNewSeason() {
   const { settings, session } = getState();
+  if (loadError) return; // this season's leagues are not known: every renewed league would be counted as a new one
   const season = newerSeason(session.nflState, settings.season);
   if (!season) return;
   try {

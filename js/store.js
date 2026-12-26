@@ -258,6 +258,52 @@ const unsaved = new Set(); // lists that did not reach the disk: one that fits m
 // Lists that could not be READ at start. Writing one would replace what is stored with what this session happens to hold,
 // so first read again; what is stored and not held here is kept (by id). Until a read works, nothing is written.
 const unread = new Set();
+// Rankings sync (js/rankingsync.js) keeps ONE automatic profile and ONE automatic weekly set. If it ran while the stored
+// list could not be read, it made a second one; after the merge there are two. Keep the first (the stored one: it is the one
+// leagues are assigned to), carry the newest data over, and point every setting at the survivor.
+// Only what the sync itself creates (js/rankingsync.js): its exact names, or the ids it remembers. A list the owner made
+// and named "... (automatic)" is theirs and is never merged or removed.
+const AUTO_NAMES = { [PROFILES_IDB_KEY]: 'PlayerProfiler Dynasty (automatic)', [WEEKLY_IDB_KEY]: 'PlayerProfiler (automatic)' };
+const isAutomatic = (x, key) => x?.name === AUTO_NAMES[key]
+  || (x?.id != null && [state.settings.autoRankings?.dynastyProfileId, state.settings.autoRankings?.weeklySetId].includes(x.id));
+
+// Positions a weekly file covers: its rows, or its label ("RB/WR/TE") when the rows say nothing.
+const filePositions = (f) => {
+  const fromRows = new Set((f.rows || []).map((r) => String(r.pos || '').toUpperCase()).filter(Boolean));
+  if (fromRows.size) return fromRows;
+  return new Set(String(f.label || '').toUpperCase().split('/').filter((p) => /^[A-Z]{1,3}$/.test(p)));
+};
+// Newest first: an older file is dropped once newer files cover every position it holds (or carry its label).
+function newestFiles(all) {
+  const kept = [], covered = new Set();
+  for (const f of [...all].sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0))) {
+    const pos = [...filePositions(f)];
+    if (kept.some((k) => k.label === f.label) || (pos.length && pos.every((p) => covered.has(p)))) continue;
+    kept.push(f);
+    pos.forEach((p) => covered.add(p));
+  }
+  return kept;
+}
+function mergeAutomatic(list, key) {
+  const weekly = key === WEEKLY_IDB_KEY;
+  const autos = list.filter((x) => isAutomatic(x, key) && (weekly || x.type === 'dynasty'));
+  if (autos.length < 2) return list;
+  const keep = autos[0], dropped = autos.slice(1);
+  const survivor = weekly
+    ? { ...keep, files: newestFiles(autos.flatMap((x) => x.files || [])).sort((a, b) => (a.uploadedAt || 0) - (b.uploadedAt || 0)) }
+    : autos.reduce((a, b) => ((b.uploadedAt || 0) > (a.uploadedAt || 0) ? { ...keep, rows: b.rows, uploadedAt: b.uploadedAt } : a), keep);
+  const gone = new Set(dropped.map((x) => x.id));
+  const point = (id) => (gone.has(id) ? keep.id : id);
+  const pointAll = (m) => Object.fromEntries(Object.entries(m || {}).map(([k, v]) => [k, point(v)]));
+  const st = state.settings, auto = { ...st.autoRankings };
+  const patch = weekly
+    ? { autoRankings: { ...auto, weeklySetId: point(auto.weeklySetId) }, weeklyDefaultId: point(st.weeklyDefaultId), weeklyAssignments: pointAll(st.weeklyAssignments) }
+    : { autoRankings: { ...auto, dynastyProfileId: point(auto.dynastyProfileId) }, assignments: pointAll(st.assignments) };
+  state.settings = { ...st, ...patch };
+  persistSettings();
+  emit('settings');
+  return list.filter((x) => !gone.has(x.id)).map((x) => (x === keep ? survivor : x));
+}
 async function persist(key, value) {
   if (unread.has(key)) {
     let stored;
@@ -265,7 +311,7 @@ async function persist(key, value) {
     unread.delete(key);
     if (Array.isArray(stored)) {
       const held = new Set(value.map((x) => x?.id));
-      value = [...stored.filter((x) => !held.has(x?.id)), ...value];
+      value = mergeAutomatic([...stored.filter((x) => !held.has(x?.id)), ...value], key);
       if (key === PROFILES_IDB_KEY) { state.profiles = value; emit('profiles'); } else if (key === WEEKLY_IDB_KEY) { state.weeklySets = value; emit('weekly'); }
     }
   }

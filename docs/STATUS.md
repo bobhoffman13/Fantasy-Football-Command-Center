@@ -17,8 +17,20 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   Known low items carried into sprint 2: stale K/DST file ages the whole weekly set; possible duplicate automatic profile when a save races a
   recovered read; no unit tests for start-up error handling and the 10-minute player-list retry; real PP team abbreviations unverified;
   `loadError` after a Setup connect; Home's new-leagues count after a failed load; `importBackup` toast after a failed write.
-- Prototype, not a release candidate: `lead/history` `3ff19e1` (from main): history archive design (`docs/HISTORY.md`), snapshot/job/dated reader in
-  `tools/history`, 7 tests on invented data, 219/219 pass. Not scheduled; turning it on needs the owner.
+- **Sprint 2 progress (2026-12-26), all on branches, nothing released:**
+  - `lead/kickoff` `5114c09` (priority 1, RC3 candidate): kick-off times from Sleeper's scores list; no swap or pickup involving a player whose
+    game started; Home "Next lock", Lineup "Locked" tags; unknown or stale times give a warning. 486 tests / 460 pass / 0 fail; smoke pass.
+    Independent review running. Open: the Lineup tab's free-agent card does not check locks.
+  - `lead/rc-reliability` (priority 2, candidate combining `lead/reliability` `17f8a86` and `lead/sync-retry`): old K/DST files no longer age the
+    weekly set (rows left out and flagged; disagreeing main files count as the oldest week); recovery merges the sync's own automatic lists only
+    (exact names or remembered ids, newest files per position); tests for start-up errors, the 10-minute player-list retry and the 32 team codes;
+    a worked connect clears the load error; no false "new leagues" after a failed load; no "restored" toast after a failed write. Reviewed, findings fixed.
+  - `lead/sync-retry`: A3-23 a downloader commit whose push failed is sent next run; A3-15 calendar week guess in January;
+    A3-16 Playoff Race names a finished week that did not load. 444 / 421 pass / 0 fail / 21 todo. The downloader fix reaches the PC job only after a release.
+  - `lead/history` `5b37bf5` (priority 6): archive design, measured size of a synthetic year (2.4 MB history), recommendation for live activation
+    in `docs/HISTORY.md`. Not scheduled; turning it on needs the owner.
+  - `lead/trade-proto` (priority 5): dynasty trade prototype with the IR and roster-eligibility fixes, in progress.
+  - Private: history-rewrite recommendation (B), alerts replacement recommendation (E), 2027 seasonal roadmap, design-directions page for the iPhone (F).
 - Reviews done (private, `reviews/`): B numbers (most headline claims unsupported or smaller), A trade script (not fit to show yet: injured-reserve
   players count as zero for the giver and healthy for the taker in the offseason view; 19 of 26 proposals involve one), C earlier research branch
   (nothing to merge).

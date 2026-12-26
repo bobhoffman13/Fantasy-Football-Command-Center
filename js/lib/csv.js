@@ -114,6 +114,9 @@ function readTable(text, aliases) {
   return { headers, records, colMap };
 }
 
+// A dash is how a source writes "no team" (a free agent): empty, not a team called "-".
+const teamCell = (v) => { const t = (v || '').toUpperCase().trim(); return /^[-–—]+$/.test(t) ? '' : t; };
+
 // Defense files often have no position column and list teams by nickname ("Chiefs").
 // Tag those rows DEF (and fill the team) so they label, rank and match as defenses.
 export function inferDefense(row) {
@@ -149,7 +152,7 @@ export function parseRankingsCsv(text) {
       rank,
       name,
       pos: colMap.pos != null ? (cells[colMap.pos] || '').toUpperCase().trim() : '',
-      team: colMap.team != null ? (cells[colMap.team] || '').toUpperCase().trim() : '',
+      team: colMap.team != null ? teamCell(cells[colMap.team]) : '',
       score: Number.isFinite(rawScore) ? rawScore : null,
       lifetimeValue: colMap.lifetimeValue != null ? num(cells[colMap.lifetimeValue]) : null,
       lifetimeValueChange: colMap.lifetimeValueChange != null ? num(cells[colMap.lifetimeValueChange]) : null,
@@ -201,7 +204,7 @@ export function parseWeeklyRankingsCsv(text) {
     rows.push({
       name,
       pos: colMap.pos != null ? (cells[colMap.pos] || '').toUpperCase().trim() : '',
-      team: colMap.team != null ? (cells[colMap.team] || '').toUpperCase().trim() : '',
+      team: colMap.team != null ? teamCell(cells[colMap.team]) : '',
       proj,
       rec: colMap.rec != null ? num(cells[colMap.rec]) : null,
       opponent: colMap.opponent != null ? (cells[colMap.opponent] || '').toUpperCase().trim() : '',

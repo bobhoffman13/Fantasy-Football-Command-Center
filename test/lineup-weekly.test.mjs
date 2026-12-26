@@ -51,14 +51,14 @@ function lookup() {
 
 test('projections match onto Sleeper ids, including a suffixed name', () => {
   const by = lookup();
-  assert.equal(by.get('1').proj, 24.8);              // Jahmyr Gibbs
-  assert.equal(by.get('3').proj, 16.6);              // "Kenneth Walker" -> Kenneth Walker III
+  assert.equal(by.get('1').proj, 25.1);              // Jahmyr Gibbs
+  assert.equal(by.get('3').proj, 16.1);              // "Kenneth Walker" -> Kenneth Walker III
   assert.equal(by.get('5').posRank, 1);              // Brock Bowers is the TE1
 });
 
 test('position disambiguates two players sharing a name', () => {
   const by = lookup();
-  assert.equal(by.get('2').proj, 23.2);   // the quarterback gets the projection
+  assert.equal(by.get('2').proj, 23);   // the quarterback gets the projection
   assert.equal(by.get('99'), undefined);  // the offensive lineman gets nothing
 });
 
@@ -77,7 +77,7 @@ function roster(ids) {
 }
 
 test('SUPER_FLEX weighs a quarterback against a running back by projection', () => {
-  // Gibbs 24.8 beats Herbert 23.2, so the RB slot takes Gibbs and SUPER_FLEX takes
+  // Gibbs 25.1 beats Herbert 23, so the RB slot takes Gibbs and SUPER_FLEX takes
   // the quarterback. Under each file's own Rank column both are "1" and this is a
   // coin flip.
   const players = roster(['1', '2', '4']);
@@ -88,7 +88,7 @@ test('SUPER_FLEX weighs a quarterback against a running back by projection', () 
 });
 
 test('FLEX picks the best projection across RB, WR and TE', () => {
-  const players = roster(['3', '4', '5']); // Walker 16.6, Nacua 16.7, Bowers 12.8
+  const players = roster(['3', '4', '5']); // Walker 16.1, Nacua 16.7, Bowers 12.8
   const { starters } = optimizeLineup(players, ['FLEX', 'BN', 'BN'], { rankOf: weeklyRankOf });
   assert.equal(starters[0].player.name, 'Puka Nacua');
 });

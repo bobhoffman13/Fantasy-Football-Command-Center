@@ -1,7 +1,7 @@
 // Weekly rankings: parsing, merging, and the lineup ordering they produce.
 // Run with: node --test test/
 //
-// Fixtures are the real exported files: a flex file (RB/WR/TE) and a quarterback
+// Fixtures are invented files in the shape of a real export: a flex file (RB/WR/TE) and a quarterback
 // file, both for week 1. Each file restarts its own Rank column at 1, which is the
 // central hazard this feature has to handle correctly.
 
@@ -30,12 +30,12 @@ test('parses the flex file: rows, week, positions, projections', () => {
   assert.deepEqual(r.positions, ['RB', 'TE', 'WR']);
 
   const gibbs = r.rows.find((x) => x.name === 'Jahmyr Gibbs');
-  assert.equal(gibbs.proj, 24.8);
+  assert.equal(gibbs.proj, 25.1);
   assert.equal(gibbs.pos, 'RB');
   assert.equal(gibbs.team, 'DET');       // from the "Team Abbrev" header
   assert.equal(gibbs.opponent, 'NO');
-  assert.equal(gibbs.oppRankVsPos, 20);
-  assert.equal(gibbs.impliedTotal, 28.25);
+  assert.equal(gibbs.oppRankVsPos, 11);
+  assert.equal(gibbs.impliedTotal, 27.5);
 });
 
 test('parses the quarterback file', () => {
@@ -44,7 +44,7 @@ test('parses the quarterback file', () => {
   assert.equal(r.rows.length, 32);
   assert.equal(r.week, 1);
   assert.deepEqual(r.positions, ['QB']);
-  assert.equal(r.rows.find((x) => x.name === 'Justin Herbert').proj, 23.2);
+  assert.equal(r.rows.find((x) => x.name === 'Justin Herbert').proj, 23);
 });
 
 test('placeholder dashes become null rather than zero', () => {
@@ -94,14 +94,14 @@ test('merging keeps every player from both files', () => {
 });
 
 test('the two "rank 1" players from different files get distinct overall ranks', () => {
-  // This is the whole point. Gibbs is rank 1 of the flex file at 24.8 projected and
-  // Herbert is rank 1 of the quarterback file at 23.2. Trusting either file's own
+  // This is the whole point. Gibbs is rank 1 of the flex file at 25.1 projected and
+  // Herbert is rank 1 of the quarterback file at 23. Trusting either file's own
   // Rank column would tie them and make every FLEX and SUPER_FLEX pick a coin flip.
   const m = mergeWeeklySet(buildSet());
   const gibbs = m.rows.find((r) => r.name === 'Jahmyr Gibbs');
   const herbert = m.rows.find((r) => r.name === 'Justin Herbert');
   assert.equal(gibbs.rank, 1);
-  assert.equal(herbert.rank, 2);   // 23.2 projected, immediately behind Gibbs at 24.8
+  assert.equal(herbert.rank, 2);   // 23 projected, immediately behind Gibbs at 25.1
   assert.notEqual(gibbs.rank, herbert.rank);
   assert.ok(gibbs.proj > herbert.proj);
 });
@@ -180,22 +180,22 @@ test('TE premium: estimates receptions and raises only TE projections', () => {
   const adj = applyTePremium(m, 0.5);
   const before = m.rows.find((r) => r.name === 'Brock Bowers');
   const after = adj.rows.find((r) => r.name === 'Brock Bowers');
-  assert.equal(after.projBase, 12.8);
-  assert.equal(after.tePremium, Math.round(12.8 * TE_REC_PER_POINT * 0.5 * 10) / 10); // 3.2
-  assert.equal(after.proj, 16.0);
+  assert.equal(after.projBase, 12.4);
+  assert.equal(after.tePremium, Math.round(12.4 * TE_REC_PER_POINT * 0.5 * 10) / 10); // 3.1
+  assert.equal(after.proj, 15.5);
   assert.equal(after.tePremiumEstimated, true);
   assert.ok(after.rank < before.rank, 'boosted TE climbs the overall ranking');
   assert.equal(after.posRank, before.posRank, 'TE order among TEs is unchanged');
 
   const gibbs = adj.rows.find((r) => r.name === 'Jahmyr Gibbs');
-  assert.equal(gibbs.proj, 24.8);
+  assert.equal(gibbs.proj, 25.1);
   assert.equal(gibbs.tePremium, undefined);
 
   // Ranks stay a clean 1..n ordered by projection.
   adj.rows.forEach((r, i) => assert.equal(r.rank, i + 1));
   for (let i = 1; i < adj.rows.length; i++) assert.ok(adj.rows[i - 1].proj >= adj.rows[i].proj);
   // Input set is not mutated.
-  assert.equal(before.proj, 12.8);
+  assert.equal(before.proj, 12.4);
 });
 
 test('TE premium: uses a receptions column when the file has one', () => {

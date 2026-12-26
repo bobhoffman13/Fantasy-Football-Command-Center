@@ -26,7 +26,7 @@ export function evaluateStartability(player, riskMode) {
   return { startable: true, questionable: false, reason: '' };
 }
 
-function slotEligible(slot, positions) {
+export function slotEligible(slot, positions) {
   if (FLEX_SLOTS.has(slot)) {
     const allowed = FLEX_ELIGIBILITY[slot] || [];
     return positions.some((p) => allowed.includes(p));
@@ -71,9 +71,19 @@ export function weeklyOrder(weekly, players, starters) {
 // rosterPositions: array from league (e.g. ["QB","RB","RB","WR","FLEX","K","DEF","BN","BN"])
 // rankOf: sort key, lower is better. Defaults to the season ranking; the Lineup tab
 //   passes weeklyOrder(...) when a weekly set applies to the league.
-export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf } = {}) {
+// locked: { ids: Set of playerIds whose game has started, current: the lineup now set in Sleeper, in slot order }.
+//   A locked starter stays in his slot (startable or not); a locked bench player cannot come in. Sleeper allows nothing else.
+export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf, locked = null } = {}) {
   const startingSlots = (rosterPositions || []).filter((s) => !NON_STARTING_SLOTS.has(s));
-  const pool = players.filter((p) => p.startable).slice();
+  const fixed = new Map(); // slotIndex -> locked player who stays
+  if (locked?.ids?.size) {
+    startingSlots.forEach((slot, i) => {
+      const p = players.find((x) => x.playerId === locked.current?.[i] && locked.ids.has(x.playerId));
+      if (p && !fixed.has(i)) fixed.set(i, p);
+    });
+  }
+  const pinned = new Set([...fixed.values()].map((p) => p.playerId));
+  const pool = players.filter((p) => p.startable && !(locked?.ids?.has(p.playerId))).slice();
   // Best rank first.
   pool.sort((a, b) => rankOf(a) - rankOf(b));
 
@@ -84,9 +94,10 @@ export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf
       .sort((a, b) => FLEX_ELIGIBILITY[a.slot].length - FLEX_ELIGIBILITY[b.slot].length), // narrowest first
   ];
 
-  const assigned = new Map(); // slotIndex -> player
-  const used = new Set();
+  const assigned = new Map(fixed); // slotIndex -> player
+  const used = new Set(pinned);
   for (const { slot, i } of ordered) {
+    if (fixed.has(i)) continue;
     let pick = null;
     for (const p of pool) {
       if (used.has(p.playerId)) continue;
@@ -152,8 +163,9 @@ export function findPickupUpgrades(roster, freeAgents, rosterPositions, {
   rankOf = seasonRankOf,
   gainOf = (fa, out) => (out ? rankOf(out) - rankOf(fa) : Infinity),
   limit = 8,
+  locked = null, // as for optimizeLineup: locked starters stay, locked players neither come in nor get bumped
 } = {}) {
-  const base = optimizeLineup(roster, rosterPositions, { rankOf });
+  const base = optimizeLineup(roster, rosterPositions, { rankOf, locked });
   const baseStarters = base.starters.filter((s) => s.player).map((s) => s.player);
   const results = [];
   for (const fa of freeAgents) {
@@ -162,7 +174,7 @@ export function findPickupUpgrades(roster, freeAgents, rosterPositions, {
     const couldStart = base.starters.some((s) => slotEligible(s.slot, fa.positions)
       && (!s.player || rankOf(fa) < rankOf(s.player)));
     if (!couldStart) continue;
-    const next = optimizeLineup([...roster, fa], rosterPositions, { rankOf });
+    const next = optimizeLineup([...roster, fa], rosterPositions, { rankOf, locked });
     const slotted = next.starters.find((s) => s.player?.playerId === fa.playerId);
     if (!slotted) continue;
     const nextIds = new Set(next.starters.filter((s) => s.player).map((s) => s.player.playerId));

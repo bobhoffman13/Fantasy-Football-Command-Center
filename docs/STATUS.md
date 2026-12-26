@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-26. Newest facts only; history is in git. **The newest status is on branch `lead/sprint2`** (from main).
+Updated 2026-12-26. Newest facts only; history is in git. **The newest status is on branch `lead/sync-retry`** (from main).
 
 ## Now
 - Live: `main` = `daede13` (RC1, RC2, RC4, RC3 and RC5, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
@@ -46,6 +46,15 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
+- **H. Sprint 4** (owner, 2026-12-26; full conditions in the private memory `ffcc-standing-authorization`, "Sixth message").
+  Decisions: archive stays OFF (owner asks Sleeper), no snapshot-on-launch, keep the code; pickups keep production behaviour (neither threshold),
+  keep the study, write a 2027 evaluation method; alerts prototype only, R2D2 event interface study, no cross-project dependency.
+  Build: 1 pick valuation research (generic vs slot vs confidence blend vs better; original-team projection; market / future / personal /
+  buy ceiling / sell floor; time discount by round; experiments, tests, independent review); 2 design round two (>=5 new independent
+  directions, critiques, a revision each, comparison of all 8, gallery, ZIP, phone package, owner chooses); 3 interactive dynasty prototype
+  (nine synthetic team types, every recommendation answers what/why/why they agree/what I give up/what changes it/how sure);
+  4 archive readiness and Actions allowance check (no purchase); 5 accountability (the Week 8 claim); 6 alert architecture.
+  Not included: merges or deploys of new functionality, archive activation, notifications, purchases, new live data collection.
 - **G. Sprint 3** (owner, 2026-12-26, after the consolidated checkpoint; full conditions in the private memory `ffcc-standing-authorization`).
   Priorities: 1 history archive readiness, then activation of the daily private Sleeper archive (owner's five leagues and their renewals, no
   FantasyCalc prices, runs without the PC, $0) once every listed condition holds, else return the specific decision; 2 dynasty trade intelligence

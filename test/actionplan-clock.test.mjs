@@ -257,3 +257,34 @@ test('a chain never moves a locked player: the locked one stays and the move is 
   assert.ok(keys.includes('lineup:wr>rbB'), keys.join());
   assert.equal(keys.some((k) => /rbA/.test(k) && k.startsWith('lineup:')), false);
 });
+
+test('a locked starter is not the incumbent a free-agent add is measured against', () => {
+  const mkRun = (now, scoresAt) => recommendActions({
+    league: league(['QB', 'RB', 'BN']), nflState: REG, scores: week([game('SEA', 'SF', { at: T0 + 20 * HOUR })]), scoresAt, now,
+    myRoster: { starters: ['qb1', 'rb1'] },
+    myPlayers: [P('qb1', 'QB', 10, 'DAL'), P('rb1', 'RB', 300, 'DEN')],
+    freeAgents: [P('rbfa', 'RB', 20, 'SEA')],
+  });
+  assert.ok(mkRun(NOW, NOW).actions.some((a) => a.key === 'fa:rbfa'), 'unlocked starter: the add helps');
+  assert.equal(mkRun(T0 + HOUR, T0).actions.some((a) => a.key === 'fa:rbfa'), false, 'rb1 has locked: nobody can take his place this week');
+});
+
+test('a provisional kick-off gives no firm deadline', () => {
+  const scores = week([game('DAL', 'PHI', { scheduled: 'flex-schedule' })]);
+  const a = swap(run({ scores }));
+  assert.ok(a);
+  assert.equal(a.deadline, undefined);
+  assert.match(a.detail, /not final yet/);
+  assert.doesNotMatch(a.detail, /Make the change before/);
+});
+
+test('"Move X to IR" says so when his game has started', () => {
+  const mk = (now) => recommendActions({
+    league: { roster_positions: ['QB', 'RB', 'BN'], settings: { playoff_teams: 6, reserve_slots: 1 } }, nflState: REG, scores: week(), scoresAt: NOW, now,
+    myRoster: { starters: ['qb1', 'rb1'], reserve: [] },
+    myPlayers: [P('qb1', 'QB', 10, 'DAL'), P('rb1', 'RB', 5, 'DEN'), P('hurt', 'WR', 90, 'DAL', { injuryStatus: 'Out', startable: false })],
+  }).actions.find((x) => x.key === 'ir:hurt');
+  assert.ok(mk(NOW));
+  assert.doesNotMatch(mk(NOW).detail, /refuse/);
+  assert.match(mk(T0 + HOUR).detail, /Sleeper may refuse the move/);
+});

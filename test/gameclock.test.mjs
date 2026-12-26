@@ -135,3 +135,31 @@ test('gamesRequest: only regular and post season weeks have games', () => {
   for (const s of [null, {}, { season_type: 'off', season: '2026', week: 1 }, { season_type: 'pre', season: '2026', week: 1 },
     { season_type: 'regular', season: '26', week: 1 }, { season_type: 'regular', season: '2026', week: 0 }]) assert.equal(gamesRequest(s), null);
 });
+
+test('a provisional time (flex-schedule, created) is tentative and labelled so', () => {
+  for (const sched of ['flex-schedule', 'created']) {
+    const s = gameStatus(week([game('DAL', 'PHI', { scheduled: sched })]), 'DAL', before, before);
+    assert.equal(s.state, 'upcoming');
+    assert.equal(s.tentative, true);
+    assert.match(gameLabel(s), /\(tbc\)$/);
+  }
+  const firm = gameStatus(week(), 'DAL', before, before);
+  assert.equal(firm.tentative, false);
+  assert.doesNotMatch(gameLabel(firm), /tbc/);
+  const lock = nextLock([{ name: 'A', team: 'DAL' }], week([game('DAL', 'PHI', { scheduled: 'flex-schedule' })]), before, before);
+  assert.equal(lock.tentative, true);
+  assert.equal(nextLock([{ name: 'A', team: 'DAL' }], week(), before, before).tentative, false);
+  // a placeholder time that has passed still locks by the clock
+  assert.equal(gameStatus(week([game('DAL', 'PHI', { scheduled: 'flex-schedule' })]), 'DAL', T0 + HOUR, T0).locked, true);
+});
+
+test('a team listed in two games makes the list ambiguous: unknown', () => {
+  const s = gameStatus([...week(), game('DAL', 'NYG')], 'DAL', before, before);
+  assert.equal(s.state, 'unknown');
+  assert.equal(s.locked, null);
+  assert.equal(gameStatus([...week(), game('DAL', 'NYG')], 'PHI', before, before).state, 'upcoming', 'a team listed once is fine');
+});
+
+test('gamesRequest: an estimated week (fallback) is not asked for', () => {
+  assert.equal(gamesRequest({ season_type: 'regular', season: '2026', week: 16, _fallback: true }), null);
+});

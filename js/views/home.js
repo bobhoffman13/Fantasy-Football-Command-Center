@@ -220,6 +220,8 @@ async function openPlan(host, league, { again = false } = {}) {
 
 async function buildPlanInput(league, isDynasty) {
   const id = league.league_id;
+  const req = gamesRequest(getState().session.nflState);
+  const gamesAsked = req ? getWeekGames(req).catch(() => null) : null; // in parallel with everything below
   const ctx = await loadLeagueContext(id);
 
   const params = leagueToConsensusParams(ctx.league, isDynasty);
@@ -265,8 +267,7 @@ async function buildPlanInput(league, isDynasty) {
   freeAgents.sort((a, b) => a.rank - b.rank);
 
   // This week's kick-offs. null when they cannot be had: the plan then says so only where a suggestion depends on it.
-  const req = gamesRequest(ctx.nflState);
-  const games = req ? await getWeekGames(req).catch(() => null) : null;
+  const games = gamesAsked ? await gamesAsked : null;
 
   return {
     league: ctx.league,
@@ -348,7 +349,7 @@ function lockLine(input) {
   const lock = nextLock(input.myPlayers.filter((p) => ids.has(p.playerId)), input.scores, Date.now(), input.scoresAt);
   if (!lock) return null;
   const n = lock.players.length;
-  return div({ class: 'plan-lock muted small' }, `Next lock: ${formatKickoff(lock.at)} (${n === 1 ? lock.players[0] : `${n} starters`}). Change your lineup before then.`);
+  return div({ class: 'plan-lock muted small' }, `Next lock: ${formatKickoff(lock.at)}${lock.tentative ? ' (time not final)' : ''} (${n === 1 ? lock.players[0] : `${n} starters`}). Change your lineup before then.`);
 }
 
 function actionRow(a, leagueId, repaint) {

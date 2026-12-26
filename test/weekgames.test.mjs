@@ -44,3 +44,11 @@ test('cached for two minutes, then asked again; a failed refresh keeps the old a
   assert.equal(n, 2);
   assert.equal(old.fetchedAt, first.fetchedAt, 'the old answer, with its real age, so the clock can judge it');
 });
+
+test('a list for another week, season or season type is no answer', async () => {
+  for (const wrong of [week().map((g) => ({ ...g, week: 15 })), week().map((g) => ({ ...g, season: '2025' })), week().map((g) => ({ ...g, season_type: 'post' })),
+    week().map(({ week: _w, ...g }) => g), [...week(), { ...week()[0], week: 17 }]]) {
+    clearMemCache(); globalThis.fetch = answer(wrong);
+    assert.equal(await getWeekGames(REQ), null);
+  }
+});

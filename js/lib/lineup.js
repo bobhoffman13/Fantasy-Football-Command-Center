@@ -163,8 +163,9 @@ export function findPickupUpgrades(roster, freeAgents, rosterPositions, {
   rankOf = seasonRankOf,
   gainOf = (fa, out) => (out ? rankOf(out) - rankOf(fa) : Infinity),
   limit = 8,
+  locked = null, // as for optimizeLineup: locked starters stay, locked players neither come in nor get bumped
 } = {}) {
-  const base = optimizeLineup(roster, rosterPositions, { rankOf });
+  const base = optimizeLineup(roster, rosterPositions, { rankOf, locked });
   const baseStarters = base.starters.filter((s) => s.player).map((s) => s.player);
   const results = [];
   for (const fa of freeAgents) {
@@ -173,7 +174,7 @@ export function findPickupUpgrades(roster, freeAgents, rosterPositions, {
     const couldStart = base.starters.some((s) => slotEligible(s.slot, fa.positions)
       && (!s.player || rankOf(fa) < rankOf(s.player)));
     if (!couldStart) continue;
-    const next = optimizeLineup([...roster, fa], rosterPositions, { rankOf });
+    const next = optimizeLineup([...roster, fa], rosterPositions, { rankOf, locked });
     const slotted = next.starters.find((s) => s.player?.playerId === fa.playerId);
     if (!slotted) continue;
     const nextIds = new Set(next.starters.filter((s) => s.player).map((s) => s.player.playerId));

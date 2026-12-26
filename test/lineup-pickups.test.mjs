@@ -81,3 +81,15 @@ test('locked players: a locked starter stays in his slot, a locked bench player 
   const injured = [{ ...P('a', 'RB', 10), startable: false }, ...players.slice(1)];
   assert.equal(optimizeLineup(injured, slots, { locked: { ids: new Set(['a']), current: ['a', 'wr'] } }).starters[0].player.playerId, 'a', 'locked in place even if hurt');
 });
+
+test('pickup upgrades with locks: a locked starter is not bumped, and the add fills only what can still change', () => {
+  const P = (id, pos, rank) => ({ playerId: id, name: id, positions: [pos], rank, startable: true });
+  const roster = [P('a', 'RB', 50), P('b', 'RB', 80), P('bn', 'RB', 200)];
+  const fa = [P('fa', 'RB', 1)];
+  const free = findPickupUpgrades(roster, fa, ['RB', 'RB', 'BN']);
+  assert.equal(free[0].displaced.playerId, 'b');
+  const lockedB = findPickupUpgrades(roster, fa, ['RB', 'RB', 'BN'], { locked: { ids: new Set(['b']), current: ['a', 'b'] } });
+  assert.equal(lockedB[0].displaced.playerId, 'a', 'b has played: only a can be bumped');
+  const bothLocked = findPickupUpgrades(roster, fa, ['RB', 'RB', 'BN'], { locked: { ids: new Set(['a', 'b']), current: ['a', 'b'] } });
+  assert.deepEqual(bothLocked, [], 'nobody can be bumped');
+});

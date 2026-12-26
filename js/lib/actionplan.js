@@ -265,12 +265,13 @@ const startingSlotsOf = (ctx) => (ctx.league?.roster_positions || []).filter((s)
 //   unknown: players whose game we cannot place (a warning, never a certainty)
 //   deadline: Date of the first kick-off among the others, or null
 function clockCheck(ctx, players) {
-  const out = { locked: [], unknown: [], postponed: [], deadline: null, kickoffs: new Map() };
+  const out = { locked: [], unknown: [], postponed: [], tentative: [], deadline: null, kickoffs: new Map() };
   if (!clockOn(ctx)) return out;
   for (const p of players) {
     const s = gameStatus(ctx.scores, p.team, ctx.now, ctx.scoresAt);
     if (s.locked === true) out.locked.push(p);
     else if (s.locked === null) { (s.state === 'postponed' ? out.postponed : out.unknown).push(p); }
+    if (s.state === 'upcoming' && s.tentative) out.tentative.push(p);
     if (s.state === 'upcoming') {
       out.kickoffs.set(p.playerId, s.kickoff);
       if (!out.deadline || s.kickoff < out.deadline) out.deadline = s.kickoff;
@@ -296,6 +297,10 @@ function applyClock(action, chk, inP, outP) {
     action.detail = `${action.detail} ${warn}`;
     action.why = [...(action.why || []), warn];
     action.clockUnknown = true;
+    return action;
+  }
+  if (chk.deadline && chk.tentative.length) { // a placeholder time: no firm deadline, only a pointer
+    action.detail = `${action.detail} Kick-off time is not final yet (around ${formatKickoff(chk.deadline)}): check Sleeper for the real time.`;
     return action;
   }
   if (chk.deadline) {
@@ -501,7 +506,9 @@ function genFreeAgents(ctx) {
   if (!ctx.freeAgents.length) return [];
   const starters = new Set(ctx.myRoster?.starters || []);
   const startingPlayers = ctx.myPlayers.filter((p) => starters.has(p.playerId));
-  const pool = startingPlayers.length ? startingPlayers : ctx.myPlayers;
+  // A locked starter cannot be replaced this week: he is no incumbent for an add that is meant to help now.
+  const open = startingPlayers.filter((p) => !clockCheck(ctx, [p]).locked.length);
+  const pool = startingPlayers.length ? open : ctx.myPlayers;
 
   const worstByPos = new Map();
   for (const p of pool) {
@@ -725,7 +732,8 @@ function genRosterHygiene(ctx) {
     category: 'hygiene',
     horizon: 'now',
     title: `Move ${p.name} to IR`,
-    detail: `He's listed ${p.injuryStatus} and you have an open IR slot — parking him frees a bench spot for free.`,
+    detail: `He's listed ${p.injuryStatus} and you have an open IR slot — parking him frees a bench spot for free.${
+      clockCheck(ctx, [p]).locked.length ? ` His game has started, so Sleeper may refuse the move until it is over.` : ''}`,
     why: ['Costs you nothing and buys a roster spot you can use on a waiver add.'],
     nowImpact: 0.62,
     futureImpact: 0.15,

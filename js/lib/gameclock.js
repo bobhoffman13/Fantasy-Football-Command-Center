@@ -36,16 +36,21 @@ const validGame = (g) => !!g && typeof g === 'object' && !!g.metadata && typeof 
 
 // Find the game a team plays in, with how many usable games the list holds.
 function findGame(scores, t) {
-  let valid = 0, found = null;
+  let valid = 0, found = null, twice = false;
   for (const g of scores) {
     if (!validGame(g)) continue;
     valid++;
-    if (team(g.metadata.home_team) === t || team(g.metadata.away_team) === t) found = found || g;
+    if (team(g.metadata.home_team) === t || team(g.metadata.away_team) === t) { twice = twice || !!found; found = found || g; }
   }
-  return { valid, found };
+  return { valid, found, twice };
 }
 
-const mk = (state, kickoff, locked, reason, game = null) => ({ state, kickoff: kickoff ? new Date(kickoff) : null, locked, reason, game });
+// tentative: the time is a placeholder (a flexed or not yet created game), so it may still move.
+const PROVISIONAL = new Set(['flex-schedule', 'created']);
+const mk = (state, kickoff, locked, reason, game = null) => ({
+  state, kickoff: kickoff ? new Date(kickoff) : null, locked, reason, game,
+  tentative: !!game && PROVISIONAL.has(game.metadata?.status),
+});
 
 // gameStatus(scores, team, now, fetchedAt) -> { state, kickoff: Date|null, locked: boolean|null, reason, game }
 //   state: 'upcoming' | 'started' | 'over' | 'bye' | 'postponed' | 'unknown'
@@ -55,7 +60,8 @@ export function gameStatus(scores, teamAbbr, now = Date.now(), fetchedAt = null)
   const t = team(teamAbbr);
   if (!t) return mk('unknown', null, null, 'no team');
   if (!Array.isArray(scores)) return mk('unknown', null, null, 'no game data');
-  const { valid, found } = findGame(scores, t);
+  const { valid, found, twice } = findGame(scores, t);
+  if (twice) return mk('unknown', null, null, 'team listed twice'); // one team plays once a week: the list is wrong
   if (!found) {
     return valid >= MIN_GAMES_FOR_BYE ? mk('bye', null, false, 'not in this week\u2019s games') : mk('unknown', null, null, 'game list incomplete');
   }
@@ -88,7 +94,7 @@ export function formatKickoff(date, locale) {
 export function gameLabel(status) {
   if (!status) return null;
   switch (status.state) {
-    case 'upcoming': return formatKickoff(status.kickoff);
+    case 'upcoming': return status.tentative ? `${formatKickoff(status.kickoff)} (tbc)` : formatKickoff(status.kickoff);
     case 'started': return 'Locked';
     case 'over': return 'Final';
     case 'bye': return 'Bye';
@@ -97,21 +103,22 @@ export function gameLabel(status) {
   }
 }
 
-// Earliest upcoming kick-off among these players, or null: { at: Date, players: [names at that time] }.
+// Earliest upcoming kick-off among these players, or null: { at: Date, players: [names at that time], tentative }.
 export function nextLock(players, scores, now = Date.now(), fetchedAt = null) {
   let best = null;
   for (const p of players || []) {
     const s = gameStatus(scores, p?.team, now, fetchedAt);
     if (s.state !== 'upcoming') continue;
     const at = s.kickoff.getTime();
-    if (!best || at < best.at.getTime()) best = { at: s.kickoff, players: [p.name] };
-    else if (at === best.at.getTime()) best.players.push(p.name);
+    if (!best || at < best.at.getTime()) best = { at: s.kickoff, players: [p.name], tentative: s.tentative };
+    else if (at === best.at.getTime()) { best.players.push(p.name); best.tentative = best.tentative || s.tentative; }
   }
   return best;
 }
 
 // The Sleeper scores URL needs the season type 'regular' or 'post'; any other phase has no games to lock.
 export function gamesRequest(nflState) {
+  if (nflState?._fallback) return null; // an estimated week: asking for its games would invite the wrong week's answer
   const type = nflState?.season_type;
   if (type !== 'regular' && type !== 'post') return null;
   const week = Math.max(Number(nflState?.week) || 0, Number(nflState?.display_week) || 0);

@@ -23,13 +23,17 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   players count as zero for the giver and healthy for the taker in the offseason view; 19 of 26 proposals involve one), C earlier research branch
   (nothing to merge).
 - Candidate, not released: `lead/kickoff` (from main): kick-off awareness and lineup legality. New `js/lib/gameclock.js` (pure: upcoming, started, over,
-  bye, postponed, unknown, plus locked/unlocked/unknown) fed by `getWeekGames` in `js/api/sleeper.js` (`api.sleeper.com/scores/nfl/{type}/{season}/{week}`,
-  2-minute cache, null on any failure). Start/sit advice never offers a move involving a locked player (a locked starter stays, a locked bench player
-  stays out; the best unlocked alternative is offered instead), adds a "before Sun 1:00 PM" deadline, and never suggests adding a free agent whose game
-  has started. Lineup tab: lock/kick-off/Final/Bye tags and a "Suggested starters" list that respects locks. Home: "Next lock" line.
-  **That endpoint is undocumented**: any missing field, wrong shape, failed or old (6 h) fetch is UNKNOWN, never "not started"; the idea then stays
-  with `must: false` and "Kick-off times unavailable: check Sleeper before changing". A game still "pre game" 4 h after kick-off is shown as postponed.
-  Tests: `gameclock`, `actionplan-clock`, `weekgames`, `lineup-pickups` (locks), smoke route with an invented games fixture. Known gaps: no real-phone check.
+  bye, postponed, unknown, plus locked/unlocked/unknown and "tentative" for provisional times) fed by `getWeekGames` in `js/api/sleeper.js`
+  (`api.sleeper.com/scores/nfl/{type}/{season}/{week}`, 2-minute cache, 3-second timeout, asked in parallel with the other loads, null on any failure).
+  Start/sit advice, the Lineup tab's suggested starters and its pickup card never involve a locked player: a locked starter stays in his slot, a
+  locked bench player stays out and cannot be dropped, a free agent whose game has started is not offered (Home or Lineup tab), and the best unlocked
+  alternative is offered instead. Upcoming moves carry a "before Sun 1:00 PM" deadline; a provisional (flex-schedule or created) time gets no firm
+  deadline, only "not final yet". Moving a player to IR whose game has started says Sleeper may refuse. Home: "Next lock" line.
+  **That endpoint is undocumented**: a missing field, wrong shape, a list for another week/season/type, a team listed twice, an estimated week, a failed
+  or old (6 h) fetch is UNKNOWN, never "not started"; the idea then stays with `must: false` and "Kick-off times unavailable: check Sleeper before
+  changing". A game still "pre game" 4 h after kick-off is shown as postponed.
+  Tests: `gameclock`, `actionplan-clock`, `weekgames`, `lineup-pickups` (locks), `lineupview-clock` (real view), smoke route with an invented games
+  fixture. Known gaps: no real-phone check; multi-week IR rules are not modelled.
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope

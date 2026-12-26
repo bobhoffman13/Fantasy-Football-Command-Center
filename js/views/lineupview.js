@@ -34,6 +34,9 @@ export function render(container) {
 }
 
 async function load(leagueId) {
+  // Kick-offs are asked for at the same time as the rest, so a slow answer never holds the page back more than it must.
+  const req = gamesRequest(getState().session.nflState);
+  const gamesAsked = req ? getWeekGames(req).catch(() => null) : null;
   const ctx = await loadLeagueContext(leagueId);
   if (!ctx.myRoster) return emptyBlock('No roster found for your account in this league.');
 
@@ -51,8 +54,7 @@ async function load(leagueId) {
     return p;
   });
   // Kick-offs: who is locked, who can still be moved. Without them the page is as it always was.
-  const req = gamesRequest(ctx.nflState);
-  const games = req ? await getWeekGames(req).catch(() => null) : null;
+  const games = gamesAsked ? await gamesAsked : null;
   const clock = req ? { scores: games?.games ?? null, at: games?.fetchedAt ?? null, now: Date.now() } : null;
   if (clock) for (const p of players) p.game = gameStatus(clock.scores, p.team, clock.now, clock.at);
 
@@ -104,7 +106,7 @@ async function load(leagueId) {
   if (changes) out.appendChild(changes);
 
   if (weekly || ctx.ranking) {
-    out.appendChild(pickupCard(ctx, players, rosterPositions, weekly, new Set([...reserve, ...taxi])));
+    out.appendChild(pickupCard(ctx, players, rosterPositions, weekly, new Set([...reserve, ...taxi]), clock, lockedIds));
   }
 
   out.appendChild(div({ class: 'card' },
@@ -255,7 +257,9 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
     if (locked.length) continue; // cannot happen with locked players held in place; kept as a guard
     const unsure = clock && [inP, outP].some((p) => p && p.game && p.game.locked === null);
     if (unsure) warned = true;
-    const deadline = [inP, outP].map((p) => p?.game?.state === 'upcoming' ? p.game.kickoff : null).filter(Boolean).sort((a, b) => a - b)[0];
+    const upcoming = [inP, outP].filter((p) => p?.game?.state === 'upcoming').sort((a, b) => a.game.kickoff - b.game.kickoff);
+    const deadline = upcoming[0]?.game.kickoff;
+    const tbc = upcoming.some((p) => p.game.tentative);
     rows.push(div({ class: 'swap-row' },
       div({ class: 'swap-in' }, span({ class: 'swap-tag start' }, 'START'), span({ class: 'pr-name' }, inP.name),
         isWeekly ? projBadge(inP.weekly) : rankBadge(inP.rank)),
@@ -265,7 +269,7 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
         : div({ class: 'swap-out muted small' }, 'fills an empty slot'),
       reasonLine(inP, outP, isWeekly),
       unsure ? div({ class: 'diag diag-warn small' }, '⚠ Kick-off times unavailable: check Sleeper before changing.') : null,
-      deadline && !unsure ? div({ class: 'muted small swap-why' }, `Make this change before ${formatKickoff(deadline)}.`) : null,
+      deadline && !unsure ? div({ class: 'muted small swap-why' }, tbc ? `Kick-off time is not final yet (around ${formatKickoff(deadline)}): check Sleeper for the real time.` : `Make this change before ${formatKickoff(deadline)}.`) : null,
     ));
   }
 
@@ -279,7 +283,7 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
 
 const PICKUP_LIMIT = 8;
 
-function pickupCard(ctx, roster, rosterPositions, weekly, keepIds) {
+function pickupCard(ctx, roster, rosterPositions, weekly, keepIds, clock = null, lockedIds = new Set()) {
   const isWeekly = !!weekly;
   // Candidates: anyone unrostered that the active rankings know about.
   const rostered = rosteredPlayerIds(ctx.rosters);
@@ -289,7 +293,9 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds) {
     if (rostered.has(id)) continue;
     const raw = ctx.players[id];
     if (raw && raw.active === false) continue;
-    freeAgents.push(enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode, weekly?.byPlayerId || null));
+    const fa = enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode, weekly?.byPlayerId || null);
+    if (clock && gameStatus(clock.scores, fa.team, clock.now, clock.at).locked === true) continue; // his game has started: he cannot be started
+    freeAgents.push(fa);
   }
 
   const proj = (p) => p?.weekly?.proj ?? null;
@@ -302,7 +308,8 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds) {
       }
     : undefined;
   const upgrades = findPickupUpgrades(roster, freeAgents, rosterPositions,
-    { ...(isWeekly ? { rankOf: weeklyOrder(weekly, [...roster, ...freeAgents], ctx.myRoster.starters), gainOf } : {}), limit: PICKUP_LIMIT });
+    { ...(isWeekly ? { rankOf: weeklyOrder(weekly, [...roster, ...freeAgents], ctx.myRoster.starters), gainOf } : {}), limit: PICKUP_LIMIT,
+      locked: lockedIds.size ? { ids: lockedIds, current: ctx.myRoster.starters || [] } : null });
 
   const activeCount = roster.filter((p) => !keepIds.has(p.playerId)).length;
   const openSpots = Math.max(0, rosterPositions.length - activeCount);
@@ -327,11 +334,14 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds) {
     return card;
   }
 
+  if (clock && !Array.isArray(clock.scores)) {
+    card.appendChild(div({ class: 'diag diag-warn small' }, '⚠ Kick-off times unavailable: check Sleeper before changing.'));
+  }
   card.appendChild(div({ class: 'list' }, ...upgrades.map(({ player, slot, displaced, gain, lineup }) => {
     const why = !displaced
       ? `Starts at ${slot} — fills an empty slot`
       : `Starts at ${slot}, bumping ${displaced.name} from your lineup${pickupGain(player, displaced, isWeekly)}`;
-    const drop = openSpots > 0 ? null : dropCandidate(lineup, keepIds);
+    const drop = openSpots > 0 ? null : dropCandidate(lineup, new Set([...keepIds, ...lockedIds])); // a locked player cannot be dropped
     return div({ class: 'swap-row pickup-row' },
       div({ class: 'swap-in' },
         span({ class: 'swap-tag add' }, 'ADD'),

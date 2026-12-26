@@ -98,6 +98,11 @@ const SCORES_CACHE_MS = 2 * 60 * 1000;
 const scoresCache = new Map(); // url -> { ts, data }
 const scoresInFlight = new Map();
 
+// The list must say it is for the week we asked about (the live payload carries week, season and season_type on every game).
+export function isThisWeek(list, { type, season, week }) {
+  return list.every((g) => g && typeof g === 'object' && Number(g.week) === Number(week) && String(g.season) === String(season) && g.season_type === type);
+}
+
 export async function getWeekGames({ type, season, week } = {}) {
   if (!type || !season || !week) return null;
   const url = `${SCORES_BASE}/${type}/${season}/${week}`;
@@ -108,10 +113,10 @@ export async function getWeekGames({ type, season, week } = {}) {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return answer(cached);
   const promise = (async () => {
     try {
-      const res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(6000) });
+      const res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(3000) });
       if (!res.ok) return answer(cached);
       const data = await res.json();
-      if (!Array.isArray(data) || !data.length) return answer(cached);
+      if (!Array.isArray(data) || !data.length || !isThisWeek(data, { type, season, week })) return answer(cached);
       scoresCache.set(url, { ts: Date.now(), data });
       return answer(scoresCache.get(url));
     } catch {

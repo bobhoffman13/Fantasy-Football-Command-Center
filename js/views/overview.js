@@ -54,8 +54,16 @@ function activityRow(it, players) {
   const drops = it.drops ? Object.keys(it.drops).map((id) => playerName(players, id)) : [];
   const typeLabel = ({ trade: 'Trade', waiver: 'Waiver', free_agent: 'Free agent' })[it.type] || it.type;
   const parts = [];
-  if (adds.length) parts.push('+ ' + adds.join(', '));
-  if (drops.length) parts.push('− ' + drops.join(', '));
+  if (it.type === 'trade') { // one side at a time, picks included
+    for (const rid of it.rosterIds) {
+      const gets = Object.entries(it.adds || {}).filter(([, to]) => to === rid).map(([id]) => playerName(players, id))
+        .concat((it.picks || []).filter((p) => p.owner_id === rid).map((p) => `${p.season} round ${p.round} pick`));
+      if (gets.length) parts.push(`Team ${rid} gets ${gets.join(', ')}`);
+    }
+  } else {
+    if (adds.length) parts.push('+ ' + adds.join(', '));
+    if (drops.length) parts.push('− ' + drops.join(', '));
+  }
   return div({ class: 'activity-row' },
     div({ class: 'ar-top' },
       span({ class: 'pill pill-sm' }, typeLabel),

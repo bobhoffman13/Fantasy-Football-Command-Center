@@ -1,16 +1,16 @@
 // HOME / Dashboard
 import { div, span, btn, mount, toast } from '../lib/dom.js';
-import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount } from '../store.js';
+import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount, leagueTypeOf } from '../store.js';
 import { navigate } from '../router.js';
 import { seasonTypeLabel, daysSince, relativeTime } from '../lib/format.js';
 import { STALE_DAYS, SNOOZE_LIMIT } from '../data/constants.js';
-import { getRosters, getLeagueUsers } from '../api/sleeper.js';
-import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds } from '../lib/league.js';
+import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, rostersFetchedAt, askSleeperAgain } from '../api/sleeper.js';
+import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer } from '../lib/players.js';
 import { describeWithValue } from '../lib/tradevalue.js';
 import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { recommendActions } from '../lib/actionplan.js';
-import { carryOverSettings } from '../lib/rollover.js';
+import { inheritPatch } from '../lib/rollover.js';
 import { sectionTitle, loadingBlock, emptyBlock, errorBlock } from './components.js';
 
 // Same TE-premium approximation the Trade Finder uses, so both value TEs identically.
@@ -32,7 +32,8 @@ let storeSubscribed = false;
 // risk tolerance (affects which players are startable). Deliberately narrow — it must NOT
 // include 'snoozes' or 'forSale', which fire on every tap inside the plan itself and are
 // already handled by a direct repaint, not a rebuild.
-const INVALIDATING_CHANNELS = ['profiles', 'assignments', 'leagueTypes', 'legacyRankings', 'riskMode'];
+const INVALIDATING_CHANNELS = ['profiles', 'assignments', 'leagueTypes', 'legacyRankings', 'riskMode',
+  'weekly', 'weeklyAssignments', 'weeklyDefaultId'];
 
 function invalidatePlans() {
   planInputs.clear();
@@ -64,7 +65,7 @@ export function render(container) {
     return;
   }
 
-  const dynasty = leagues.filter((l) => settings.leagueTypes[l.league_id] === 'dynasty').length;
+  const dynasty = leagues.filter((l) => leagueTypeOf(l.league_id) === 'dynasty').length;
   const redraft = leagues.length - dynasty;
   const commish = leagues.filter((l) => settings.commishFlags[l.league_id]).length;
 
@@ -145,7 +146,7 @@ export function render(container) {
 
 function leagueCard(league, settings) {
   const id = league.league_id;
-  const isDynasty = settings.leagueTypes[id] === 'dynasty';
+  const isDynasty = leagueTypeOf(id) === 'dynasty';
   const planHost = div({ class: 'lc-plan' });
   const caret = span({ class: 'lc-caret' }, expanded.has(id) ? '▾' : '▸');
   planHosts.set(id, { host: planHost, league });
@@ -191,22 +192,28 @@ function leagueCard(league, settings) {
   return card;
 }
 
-// Open (and if needed, build) the action plan for a league. The assembled inputs are
-// cached per league for the session so collapsing and reopening — or snoozing an
-// action — recomputes the plan locally instead of hitting the network again.
-async function openPlan(host, league) {
-  const id = league.league_id;
-  const isDynasty = getState().settings.leagueTypes[id] === 'dynasty';
-  if (planInputs.has(id)) { paintPlan(host, league); return; }
+// A plan is calculated again when it is older than ten minutes or than the player list (injuries).
+const PLAN_MAX_AGE = 10 * 60 * 1000;
+const isCurrent = (input) => input.builtAt >= playersFetchedAt() && Date.now() - input.builtAt < PLAN_MAX_AGE;
 
-  mount(host, loadingBlock('Building your action plan…'));
+// Open (and if needed, build) the action plan for a league. The assembled inputs are
+// cached per league so collapsing and reopening — or snoozing an action — recomputes the
+// plan locally. An old plan stays on the screen until the new one is there.
+async function openPlan(host, league, { again = false } = {}) {
+  const id = league.league_id;
+  const old = planInputs.get(id);
+  if (old) paintPlan(host, league);
+  if (old && !again && isCurrent(old)) return;
+
+  if (!old) mount(host, loadingBlock('Building your action plan…'));
   try {
-    const input = await buildPlanInput(league, isDynasty);
+    const input = await buildPlanInput(league, leagueTypeOf(id) === 'dynasty');
     planInputs.set(id, input);
     if (!expanded.has(id)) return; // user collapsed it while we were loading
     paintPlan(host, league);
   } catch (e) {
-    mount(host, errorBlock(e?.message || 'Could not build an action plan.', () => openPlan(host, league)));
+    if (old) paintPlan(host, league); // the old plan stays, its button works again
+    else mount(host, errorBlock(e?.message || 'Could not build an action plan.', () => openPlan(host, league)));
   }
 }
 
@@ -221,8 +228,11 @@ async function buildPlanInput(league, isDynasty) {
   const myRosterId = ctx.myRoster?.roster_id ?? null;
   // Weekly projections are overlaid on your own players only, so the action plan's
   // start/sit advice matches what the Lineup tab shows instead of contradicting it.
+  // Sleeper won't start anyone from a taxi or IR slot.
+  const parked = new Set([...(ctx.myRoster?.taxi || []), ...(ctx.myRoster?.reserve || [])]);
   const myPlayers = (ctx.myRoster?.players || [])
-    .map((pid) => describeWithValue(pid, ctx, consensus, teFactor, ctx.weekly?.byPlayerId || null));
+    .map((pid) => describeWithValue(pid, ctx, consensus, teFactor, ctx.weekly?.byPlayerId || null))
+    .map((p) => (parked.has(p.playerId) ? { ...p, startable: false } : p));
 
   const opponentPlayers = [];
   for (const r of ctx.rosters) {
@@ -241,10 +251,12 @@ async function buildPlanInput(league, isDynasty) {
   // and the plan simply leans on the generators that don't need rankings.
   const rostered = rosteredPlayerIds(ctx.rosters);
   const freeAgents = [];
+  const noRookies = rookiesLocked(ctx.league, isDynasty);
   for (const pid of Object.keys(ctx.players)) {
     if (rostered.has(pid)) continue;
     const raw = ctx.players[pid];
     if (!raw || raw.active === false) continue;
+    if (noRookies && raw.years_exp === 0) continue;
     const row = ctx.rankingLookup.get(pid);
     if (!row || row.rank == null || row.rank > FA_RANK_CAP) continue;
     freeAgents.push(enrichPlayer(pid, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
@@ -255,7 +267,7 @@ async function buildPlanInput(league, isDynasty) {
     league: ctx.league,
     isDynasty,
     standings: computeStandings(ctx.rosters, ctx.usersById),
-    myOwnerId: getState().settings.userId,
+    myOwnerId: ctx.myRoster?.owner_id ?? getState().settings.userId,
     myRoster: ctx.myRoster,
     rosters: ctx.rosters,
     usersById: ctx.usersById,
@@ -269,14 +281,19 @@ async function buildPlanInput(league, isDynasty) {
     weekly: ctx.weekly || null,
     diagnostic: ctx.diagnostic,
     builtAt: Date.now(),
+    rostersAt: rostersFetchedAt(id) || Date.now(), // without a connection: older than builtAt
   };
 }
 
 // Force a rebuild of one league's plan, bypassing the cache — powers the manual
 // Refresh control (live scores/injuries/rosters otherwise only update on reload).
-function forceRefresh(host, league) {
-  planInputs.delete(league.league_id);
-  openPlan(host, league);
+// Rosters every time; the player list (5 MB, injuries) when it is older than 10 minutes.
+async function forceRefresh(host, league) {
+  const asked = Date.now();
+  askSleeperAgain();
+  if (asked - playersFetchedAt() > 10 * 60 * 1000) await getPlayers({ force: true }).catch(() => {});
+  await openPlan(host, league, { again: true });
+  if ((planInputs.get(league.league_id)?.rostersAt || 0) < asked) toast('Sleeper cannot be reached. This is still the old plan.', 'error');
 }
 
 function paintPlan(host, league) {
@@ -300,6 +317,8 @@ function paintPlan(host, league) {
 
   if (!input.myRoster) {
     nodes.push(emptyBlock('No team found here for your account.'));
+  } else if (!input.myPlayers.length) {
+    nodes.push(emptyBlock('Your roster is still empty. Advice starts after the draft.'));
   } else if (!actions.length) {
     nodes.push(emptyBlock(snoozedCount(id)
       ? 'Nothing left to suggest — everything current is snoozed.'
@@ -363,14 +382,18 @@ function planFooter(input, league, host, repaint) {
   const sources = [
     input.hasRankings ? `your “${input.rankingName}” rankings` : null,
     input.consensus ? 'public market values (FantasyCalc)' : null,
-    'live NFL data (injuries, depth chart, age, byes)',
+    `NFL data loaded ${relativeTime(playersFetchedAt())} (injuries, depth chart, age, byes)`,
   ].filter(Boolean);
 
   const hidden = snoozedCount(leagueId);
   return div({ class: 'plan-footer' },
     div({ class: 'plan-freshness muted small' },
-      span({}, `Updated ${relativeTime(input.builtAt)}. Rebuilds automatically when your rankings change.`),
-      btn({ class: 'btn btn-sm plan-refresh', onclick: () => forceRefresh(host, league) }, '↻ Refresh'),
+      span({}, `Rosters from ${relativeTime(input.rostersAt)}. Rebuilds automatically when your rankings change.`),
+      btn({ class: 'btn btn-sm plan-refresh', onclick: (e) => {
+        e.target.disabled = true;
+        e.target.textContent = 'Asking Sleeper…';
+        forceRefresh(host, league);
+      } }, '↻ Refresh'),
     ),
     div({ class: 'muted small' }, `Based on ${sources.join(', ')}.`),
     !input.hasRankings
@@ -396,17 +419,28 @@ async function loadCard(body, league, userId) {
     const usersById = {};
     for (const u of users) usersById[u.user_id] = u;
     const standings = computeStandings(rosters, usersById);
-    const myIdx = standings.findIndex((s) => s.ownerId === userId);
+    const mine = rosters.find((r) => r.owner_id === userId || (r.co_owners || []).includes(userId)); // a co-owner too, as in lib/league.js
+    const myIdx = mine ? standings.findIndex((s) => s.rosterId === mine.roster_id) : -1;
+    const begun = standings.some((s) => s.wins + s.losses + s.ties > 0); // before the first game everybody would be "1st" or "12th" by accident
     const me = myIdx >= 0 ? standings[myIdx] : null;
     const playoffSpots = league.settings?.playoff_teams || 6;
-    const inPlayoffs = myIdx >= 0 && myIdx < playoffSpots;
+    // Division winners are seeded first (unless switched off for this league), so rank alone does not decide this.
+    const divisionOf = (s) => rosters.find((r) => r.roster_id === s.rosterId)?.settings?.division;
+    const useDivisions = league.settings?.divisions >= 2 && getState().settings.divisionModes?.[league.league_id] !== 'none';
+    const winners = new Set(useDivisions ? standings.filter((s, i) => standings.findIndex((o) => divisionOf(o) === divisionOf(s)) === i) : []);
+    const seeds = [...standings.filter((s) => winners.has(s)), ...standings.filter((s) => !winners.has(s))];
+    const inPlayoffs = !!me && seeds.indexOf(me) < playoffSpots;
 
     mount(body,
       me
         ? div({ class: 'lc-stats' },
-            span({}, `${me.wins}-${me.losses}${me.ties ? '-' + me.ties : ''}`),
-            span({ class: 'muted' }, `${ordinalRank(myIdx + 1)} of ${standings.length}`),
-            span({ class: inPlayoffs ? 'pill pill-good' : 'pill pill-bad' }, inPlayoffs ? 'In playoff spot' : 'Outside'),
+            ...(!begun ? [span({ class: 'muted' }, 'No games yet')] : [
+              span({}, `${me.wins}-${me.losses}${me.ties ? '-' + me.ties : ''}`),
+              span({ class: 'muted' }, `${ordinalRank(myIdx + 1)} of ${standings.length}`),
+              league.status === 'complete'
+                ? span({ class: 'muted' }, 'Season over')
+                : span({ class: inPlayoffs ? 'pill pill-good' : 'pill pill-bad' }, inPlayoffs ? 'In playoff spot' : 'Outside'),
+            ]),
           )
         : emptyBlock('No team found here for your account.'),
     );
@@ -434,6 +468,12 @@ function rolloverCard(ro, currentCount) {
   const fresh = ro.leagues.length - carried;
   const detail = [
     carried ? `${carried} of your ${currentCount} leagues renewed — their settings (dynasty/redraft, rankings, alerts, playoff options) come along.` : null,
+    carried && carried < currentCount
+      ? currentCount - carried === 1
+        ? 'The other one stays under the old season until it is renewed, and then gets its settings too.'
+        : `The other ${currentCount - carried} stay under the old season until they are renewed, and then get theirs too.`
+      : null,
+    Object.keys(getState().settings.thresholds || {}).length ? 'Push alerts: export the alert file again after the switch.' : null,
     fresh > 0 ? `${fresh} new league${fresh === 1 ? '' : 's'} to set up.` : null,
   ].filter(Boolean).join(' ');
   return div({ class: 'card cta rollover-card' },
@@ -443,7 +483,7 @@ function rolloverCard(ro, currentCount) {
       const { settings } = getState();
       planInputs.clear();
       expanded.clear();
-      setSettings(carryOverSettings(settings, ro.idMap, ro.season));
+      setSettings({ ...inheritPatch(settings, ro.leagues), season: ro.season });
       setSession({ leagues: ro.leagues, rollover: null });
       toast(`Switched to ${ro.season}. You can go back under Setup → Season.`);
       navigate('home');

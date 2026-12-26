@@ -15,8 +15,16 @@ export function changedFiles(manifest, applied = {}) {
   const files = manifest?.files || {};
   return Object.entries(files)
     .filter(([path, f]) => f && f.sha256 && applied[path] !== f.sha256 && /^(weekly|dynasty)\/[\w.-]+\.csv$/.test(path))
-    .map(([path, f]) => ({ path, kind: f.kind || path.split('/')[0], sha256: f.sha256, savedAt: f.savedAt || null }))
+    .map(([path, f]) => ({ path, kind: f.kind || path.split('/')[0], sha256: f.sha256, savedAt: f.savedAt || null, rows: f.rows ?? null }))
     .sort((a, b) => a.path.localeCompare(b.path));
+}
+
+// A file that arrived cut off, or is much shorter than the one it would replace, is not used. rows = rows read, promised =
+// rows the PC counted, before = rows of the list it would replace (0 = none).
+export function rowsProblem(rows, promised, before = 0) {
+  if (Number.isInteger(promised) && rows < promised) return `arrived incomplete (${rows} of ${promised} rows). Next try at the next check`;
+  if (before && rows < before / 2) return `has only ${rows} rows, the last one had ${before}. Not used; load it by hand in Setup if it is right`;
+  return null;
 }
 
 export function syncDue(lastCheck, now, force = false) {

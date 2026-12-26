@@ -4,10 +4,11 @@
 // dynasty league), with the top free agents alongside so the cut list writes itself:
 // who's on the bubble, and which available players outrank the people you'd drop.
 import { div, span, el, btn, mount } from '../lib/dom.js';
-import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
+import { optimizeLineup, weeklyOrder } from '../lib/lineup.js';
+import { loadLeagueContext, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer, enrichRoster } from '../lib/players.js';
 import { buildCutBoard, sideBySide, primaryPos, rankKey } from '../lib/rosterrank.js';
-import { getState, getActiveLeagueId } from '../store.js';
+import { getState, getActiveLeagueId, leagueTypeOf } from '../store.js';
 import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, emptyBlock, sectionTitle } from './components.js';
 
 const local = { mode: 'roster', pos: 'ALL' };
@@ -41,14 +42,24 @@ async function load(leagueId) {
   // Free agents = anyone your rankings know about who isn't on a roster in this league.
   const rostered = rosteredPlayerIds(ctx.rosters);
   const freeAgents = [];
+  const noRookies = rookiesLocked(ctx.league, leagueTypeOf(leagueId) === 'dynasty');
   for (const id of ctx.rankingLookup.keys()) {
     if (rostered.has(id)) continue;
     const raw = ctx.players[id];
     if (!raw || raw.active === false) continue;
+    if (noRookies && raw.years_exp === 0) continue;
     freeAgents.push(enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
   }
 
-  const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds });
+  // Nobody who starts for you this week is a cut.
+  const startIds = new Set();
+  if (ctx.weekly && ctx.nflState?.season_type === 'regular') {
+    const week = enrichRoster(ctx.myRoster.players, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode, ctx.weekly.byPlayerId)
+      .map((p) => (keepIds.has(p.playerId) ? { ...p, startable: false } : p));
+    for (const s of optimizeLineup(week, ctx.league?.roster_positions || [], { rankOf: weeklyOrder(ctx.weekly, week, ctx.myRoster.starters) }).starters) if (s.player) startIds.add(s.player.playerId);
+  }
+
+  const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds, startIds });
 
   out.appendChild(sideBySideCard(board));
   out.appendChild(movesCard(board));
@@ -62,7 +73,7 @@ async function load(leagueId) {
 
 function sourceNote(ctx, leagueId) {
   const r = ctx.ranking;
-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
+  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
   const mismatch = isDynasty && r.type && r.type !== 'dynasty';
   return div({ class: mismatch ? 'diag diag-warn' : 'note muted small' },
     `Ranked by ${r.name}${r.type && !r.name.toLowerCase().includes(r.type) ? ` (${r.type})` : ''}.`,

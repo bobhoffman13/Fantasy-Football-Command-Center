@@ -15,7 +15,7 @@
 //
 // Pure + deterministic so it can be unit-tested. home.js gathers the live inputs.
 
-import { optimizeLineup, weeklyRankOf, pairLineupChanges } from './lineup.js';
+import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, pairLineupChanges } from './lineup.js';
 import { starterTargets } from './draftstrategy.js';
 import { computeArbitrage } from './tradevalue.js';
 
@@ -33,7 +33,7 @@ export const PLAN_SIZE = 5;
 // --- posture -----------------------------------------------------------------
 
 // Decide how much this league's advice should weight now vs later.
-export function leaguePosture({ isDynasty, standings = [], myOwnerId, playoffSpots = 6, week = null, inSeason = false }) {
+export function leaguePosture({ isDynasty, standings = [], myOwnerId, playoffSpots = 6, week = null, inSeason = false, playoffWeekStart = 15, gamesPerWeek = 1 }) {
   if (!isDynasty) {
     return { key: 'redraft', label: 'Win now', detail: 'Redraft league — every move is judged on this season only.', wNow: 1, wFuture: 0 };
   }
@@ -41,20 +41,23 @@ export function leaguePosture({ isDynasty, standings = [], myOwnerId, playoffSpo
   const me = idx >= 0 ? standings[idx] : null;
   const seed = idx >= 0 ? idx + 1 : null;
 
-  // Before the season starts nobody has a record to judge, so sit on the fence.
-  if (!inSeason || !me || (me.wins + me.losses + me.ties) === 0) {
-    return { key: 'bubble', label: 'Balanced', detail: 'Dynasty — no results yet, so this weighs winning now and building for later about evenly.', wNow: 0.55, wFuture: 0.45 };
+  // Before the season starts nobody has a record to judge, and after it the record is history, so sit on the fence.
+  const played = me ? me.wins + me.losses + me.ties : 0;
+  if (!inSeason || !played) {
+    return { key: 'bubble', label: 'Balanced', detail: `Dynasty — ${played ? 'between two seasons' : 'no results yet'}, so this weighs winning now and building for later about evenly.`, wNow: 0.55, wFuture: 0.45 };
   }
 
-  const leader = standings[0];
-  const gamesBack = leader ? (leader.wins - me.wins) : 0;
-  const lateSeason = week != null && week >= 8;
+  // Distance to the LAST playoff spot, judged against the games that are left.
+  const cut = standings[Math.min(playoffSpots, standings.length) - 1];
+  const gamesBack = cut ? (cut.wins - me.wins) : 0;
+  const gamesLeft = Math.max(1, playoffWeekStart - (week ?? 1)) * gamesPerWeek; // two a week in a median league
+  const lateSeason = week != null && week >= 8 && gamesBack >= Math.ceil(gamesLeft / 2);
 
   if (seed <= Math.max(3, Math.ceil(playoffSpots / 2))) {
     return { key: 'contending', label: 'Contending', detail: `Dynasty — you're the ${ordinal(seed)} seed. Push for it, but don't mortgage the future.`, wNow: 0.7, wFuture: 0.3 };
   }
   if (lateSeason && (seed > playoffSpots) && gamesBack >= 2) {
-    return { key: 'rebuilding', label: 'Rebuilding', detail: `Dynasty — ${ordinal(seed)} of ${standings.length} and ${gamesBack} games back this late. This year is gone; play for next year.`, wNow: 0.2, wFuture: 0.8 };
+    return { key: 'rebuilding', label: 'Rebuilding', detail: `Dynasty — ${ordinal(seed)} of ${standings.length} and ${gamesBack} games behind the last playoff spot this late. This year is gone; play for next year.`, wNow: 0.2, wFuture: 0.8 };
   }
   return { key: 'bubble', label: 'On the bubble', detail: `Dynasty — ${ordinal(seed)} of ${standings.length}. Still alive, so keep both eyes open.`, wNow: 0.55, wFuture: 0.45 };
 }
@@ -83,11 +86,13 @@ export function recommendActions(input) {
   } = input || {};
 
   const seasonType = nflState?.season_type || '';
-  const inSeason = seasonType === 'regular' || seasonType === 'post';
+  const inSeason = seasonType === 'regular'; // 'post' is the NFL's playoffs: fantasy seasons are over
   const week = nflState?.display_week != null ? Number(nflState.display_week) : null;
   const playoffSpots = Number(league?.settings?.playoff_teams) || 6;
 
-  const posture = leaguePosture({ isDynasty, standings, myOwnerId, playoffSpots, week, inSeason });
+  const posture = leaguePosture({ isDynasty, standings, myOwnerId, playoffSpots, week, inSeason,
+    playoffWeekStart: Number(league?.settings?.playoff_week_start) || 15,
+    gamesPerWeek: Number(league?.settings?.league_average_match) === 1 ? 2 : 1 });
 
   if (!myRoster || !myPlayers.length) return { posture, actions: [], candidates: 0 };
 
@@ -98,21 +103,28 @@ export function recommendActions(input) {
   const ctx = {
     league, isDynasty, posture, myRoster, myPlayers, opponentPlayers, freeAgents,
     standings, myOwnerId, consensus, arbThreshold, inSeason, week, nflState, weekly,
+    lineupWeek: lineupWeek(nflState), // a day ahead of `week` on Tuesdays
   };
 
+  // Sleeper sends 99 (or 0) when a league has no trade deadline.
+  const deadline = Number(league?.settings?.trade_deadline) || 0;
+  const tradesOpen = !inSeason || !(deadline > 0 && deadline < 99 && week != null && week > deadline);
+  const needs = tradesOpen ? genPositionalWeakness(ctx) : [];
+  const weak = new Set(needs.map((c) => c.key));
   const candidates = [
     ...genUnfilledSlots(ctx),
     ...genLineupSwaps(ctx),
     ...genFreeAgents(ctx),
-    ...genPositionalWeakness(ctx),
-    ...genSellHigh(ctx),
-    ...genBuyLow(ctx),
-    ...genAgingAssets(ctx),
+    ...needs,
+    // Never sell at a position the same plan calls too thin.
+    ...(tradesOpen ? [...genSellHigh(ctx), ...genAgingAssets(ctx)].filter((c) => !weak.has(`need:${c.pos}`)) : []),
+    ...(tradesOpen ? genBuyLow(ctx) : []),
     ...genRosterHygiene(ctx),
   ].filter(Boolean);
 
   for (const c of candidates) {
-    c.score = posture.wNow * clamp(c.nowImpact ?? 0) + posture.wFuture * clamp(c.futureImpact ?? 0);
+    c.score = posture.wNow * clamp(c.nowImpact ?? 0) + posture.wFuture * clamp(c.futureImpact ?? 0)
+      + (c.must ? 1 : 0); // points for this week come before every idea for later
     c.guardrail = c.guardrail || guardrailFor(c, posture);
   }
 
@@ -122,9 +134,12 @@ export function recommendActions(input) {
   // Cap per category so the plan stays varied.
   const perCategory = new Map();
   const picked = [];
+  const named = new Set(); // one line per player
   for (const c of live) {
+    if (c.playerId && named.has(c.playerId)) continue;
     const n = perCategory.get(c.category) || 0;
-    if (n >= MAX_PER_CATEGORY) continue;
+    if (n >= MAX_PER_CATEGORY && !c.must) continue;
+    if (c.playerId) named.add(c.playerId);
     perCategory.set(c.category, n + 1);
     picked.push(c);
     if (picked.length >= planSize) break;
@@ -153,7 +168,7 @@ function guardrailFor(c, posture) {
   }
   if (c.category === 'buy' || c.category === 'need') {
     return posture.key === 'contending'
-      ? 'Paying a future 1st is defensible here — you’re the one with a real shot.'
+      ? 'Paying up is defensible here — you’re the one with a real shot.'
       : 'Cap the cost: no future 1sts for win-now pieces while you’re not a favorite.';
   }
   return null;
@@ -188,20 +203,33 @@ function lineupOf(ctx) {
   const slots = ctx.league?.roster_positions || [];
   if (!slots.length) return null;
   // Match the Lineup tab: when a weekly set applies, order by this week's projections.
-  return optimizeLineup(ctx.myPlayers, slots, ctx.weekly ? { rankOf: weeklyRankOf } : {});
+  return optimizeLineup(ctx.myPlayers, slots, ctx.weekly ? { rankOf: weeklyOrder(ctx.weekly, ctx.myPlayers, ctx.myRoster?.starters) } : {});
 }
+
+// Is the weekly file for the lineup that is due next?
+const weeklyIsCurrent = (ctx) => ctx.weekly.week == null || ctx.lineupWeek == null || Number(ctx.weekly.week) === ctx.lineupWeek;
+
+// Out, on bye, or without a line in this week's projections although they cover his position: he scores nothing.
+// Sleeper itself does not say who is on bye.
+const cannotScore = (ctx, covered) => (p) => !p.startable
+  || (!!ctx.weekly && p.weekly?.proj == null && covered.has(primaryPos(p)));
 
 // 1. Starting slots that nothing can fill (bye/injury holes) — free points lost.
 function genUnfilledSlots(ctx) {
   if (!ctx.inSeason) return [];
   const opt = lineupOf(ctx);
   if (!opt) return [];
-  return opt.unfilled.slice(0, 2).map((slot) => ({
-    key: `slot:${slot}`,
+  const idle = ctx.weekly && weeklyIsCurrent(ctx) ? cannotScore(ctx, coveredPositions(ctx.weekly, [...ctx.myPlayers, ...ctx.opponentPlayers])) : () => false;
+  const holes = [...opt.unfilled.map((slot) => ({ slot })), ...opt.starters.filter((s) => s.player && idle(s.player)).map((s) => ({ slot: s.slot, name: s.player.name }))];
+  return holes.map(({ slot, name }, i) => ({
+    key: `slot:${slot}${name ? `:${name}` : holes.findIndex((h) => h.slot === slot && !h.name) < i ? `:${i}` : ''}`,
+    must: true,
     category: 'lineup',
     horizon: 'now',
     title: `Fill your empty ${slot} slot`,
-    detail: `Nobody on your roster can start at ${slot} this week — that slot scores zero unless you add someone.`,
+    detail: name
+      ? `${name} has no projection this week (on bye, out or missing from your file) and nobody else on your roster can start at ${slot}.`
+      : `Nobody on your roster can start at ${slot} this week — that slot scores zero unless you add someone.`,
     why: ['An unfilled starting slot is the single most expensive thing on a roster.'],
     nowImpact: 1,
     futureImpact: 0,
@@ -220,34 +248,69 @@ function genLineupSwaps(ctx) {
   const optimalIds = new Set(opt.starters.filter((s) => s.player).map((s) => s.player.playerId));
   const shouldStart = opt.starters.map((s) => s.player).filter((p) => p && !current.has(p.playerId));
   const shouldSit = ctx.myPlayers.filter((p) => current.has(p.playerId) && !optimalIds.has(p.playerId));
-  if (!shouldStart.length || !shouldSit.length) return [];
-
   const isWeekly = !!ctx.weekly;
+  const covered = coveredPositions(ctx.weekly, [...ctx.myPlayers, ...ctx.opponentPlayers]);
+  const gaps = !isWeekly || !weeklyIsCurrent(ctx) || !covered.size ? []
+    : CORE_POSITIONS.filter((pos) => !covered.has(pos) && ctx.myPlayers.some((p) => current.has(p.playerId) && primaryPos(p) === pos));
+  const missingFile = !gaps.length ? [] : [{
+    key: `file:${gaps.join('')}:${ctx.lineupWeek ?? ''}`, category: 'lineup', horizon: 'now', must: true,
+    title: `Your weekly rankings have no ${gaps.join(', ')}`,
+    detail: `A file is missing. Your starters at ${gaps.join(', ')} who can play are left alone until you add it.`,
+    why: ['Without a projection nobody can tell whether a better player sits on your bench.'],
+    nowImpact: 1, futureImpact: 0, cta: { label: 'Open setup', view: 'setup' },
+  }];
+  if (!shouldStart.length) return missingFile;
+
+  if (isWeekly && !weeklyIsCurrent(ctx)) {
+    return [{
+      key: `week:${ctx.lineupWeek}`, category: 'lineup', horizon: 'now', must: true,
+      title: `Load your week ${ctx.lineupWeek} rankings`,
+      detail: `Your weekly rankings are for week ${ctx.weekly.week}. Start and sit advice waits for the new file.`,
+      why: ['Last week’s projections know nothing about this week’s byes, injuries and opponents.'],
+      nowImpact: 1, futureImpact: 0, cta: { label: 'Open setup', view: 'setup' },
+    }];
+  }
   const sortKey = (p) => (isWeekly ? (p.weekly?.rank ?? 99999) : (p.rank ?? 99999));
   shouldStart.sort((a, b) => sortKey(a) - sortKey(b));
   shouldSit.sort((a, b) => sortKey(b) - sortKey(a));
 
-  const out = [];
-  // Pair on position eligibility so a recommendation names the player actually
-  // being replaced, and matches what the Lineup tab shows.
-  for (const { inP, outP } of pairLineupChanges(shouldStart, shouldSit).slice(0, 2)) {
-    if (!outP) continue;
+  const out = missingFile;
+  const idleNow = cannotScore(ctx, covered);
+  // The same pairs as the Lineup tab: whoever really gives up his spot.
+  for (const { inP, outP } of pairLineupChanges(shouldStart, shouldSit, { starters: opt.starters, current: ctx.myRoster.starters }).slice(0, 4)) {
+    if (!outP) {
+      out.push({
+        key: `lineup:empty>${inP.playerId}:${ctx.week ?? ''}`, category: 'lineup', horizon: 'now', must: true,
+        title: `Put ${inP.name} into your empty slot`,
+        detail: `A starting slot is empty in Sleeper and ${inP.name} can fill it.`,
+        why: ['An empty slot scores zero.'],
+        nowImpact: 1, futureImpact: 0, cta: { label: 'Open lineup', view: 'lineup' },
+      });
+      continue;
+    }
+    const idle = idleNow(outP);
+    if (isWeekly && !idle && outP.weekly?.proj == null) continue; // his position is not in the weekly files: no comparison
 
     // Weekly sets are ranked by projected points, so the gap is stated in points —
     // which is what the recommendation actually rests on — rather than rank spots.
     let gap, detail, why;
-    if (isWeekly) {
-      const a = inP.weekly?.proj, b = outP.weekly?.proj;
-      if (a == null || b == null || a <= b) continue;
+    const noFile = isWeekly && idle && inP.weekly?.proj == null && !covered.has(primaryPos(inP)); // only the season ranks can name a replacement
+    if (isWeekly && !noFile) {
+      const a = inP.weekly?.proj, b = idle ? 0 : outP.weekly.proj;
+      if (a == null || a <= b) continue;
       gap = a - b;
       const wk = ctx.weekly.week != null ? `week ${ctx.weekly.week}` : 'this week';
-      detail = `${inP.name} projects ${gap.toFixed(1)} more points in ${wk} and is currently on your bench.`;
-      why = [`Your ${wk} projections have ${inP.name} at ${a.toFixed(1)} and ${outP.name} at ${b.toFixed(1)}.`];
+      detail = idle
+        ? `${outP.name} has no projection for ${wk} (out, on bye or missing from your file). ${inP.name} projects ${a.toFixed(1)} points and is on your bench.`
+        : `${inP.name} projects ${gap.toFixed(1)} more points in ${wk} and is currently on your bench.`;
+      why = idle ? [`If ${outP.name} does not play, his slot scores zero.`]
+        : [`Your ${wk} projections have ${inP.name} at ${a.toFixed(1)} and ${outP.name} at ${b.toFixed(1)}.`];
       if (inP.weekly?.opponent) why.push(`${inP.name} draws ${inP.weekly.opponent}.`);
     } else {
       gap = (outP.rank ?? 300) - (inP.rank ?? 300);
-      if (gap <= 0) continue;
-      detail = `${inP.name} is ${gap} spots higher in the rankings assigned to this league and is currently on your bench.`;
+      if (gap <= 0 && !idle) continue;
+      detail = idle ? `${outP.name} cannot play this week. ${inP.name} can, and is on your bench.`
+        : `${inP.name} is ${gap} spots higher in the rankings assigned to this league and is currently on your bench.`;
       why = [`Your rankings have ${inP.name} at #${inP.rank ?? '—'} and ${outP.name} at #${outP.rank ?? '—'}.`];
     }
     const rw = realWorldNote(outP);
@@ -259,7 +322,8 @@ function genLineupSwaps(ctx) {
       title: `Start ${inP.name} over ${outP.name}`,
       detail,
       why,
-      nowImpact: clamp(isWeekly ? 0.55 + gap / 12 : 0.55 + gap / 120, 0, 1),
+      must: idle || (isWeekly && gap >= 3),
+      nowImpact: idle ? 1 : clamp(isWeekly ? 0.55 + gap / 12 : 0.55 + gap / 120, 0, 1),
       futureImpact: 0,
       cta: { label: 'Open lineup', view: 'lineup' },
     });
@@ -277,7 +341,7 @@ function genFreeAgents(ctx) {
   const worstByPos = new Map();
   for (const p of pool) {
     const pos = primaryPos(p);
-    if (!CORE_POSITIONS.includes(pos)) continue;
+    if (!CORE_POSITIONS.includes(pos) || p.rank == null) continue; // no rank: nothing to compare
     const cur = worstByPos.get(pos);
     if (!cur || (p.rank ?? 99999) > (cur.rank ?? 99999)) worstByPos.set(pos, p);
   }
@@ -288,9 +352,13 @@ function genFreeAgents(ctx) {
     const pos = primaryPos(fa);
     if (!CORE_POSITIONS.includes(pos) || seenPos.has(pos)) continue;
     const incumbent = worstByPos.get(pos);
-    if (!incumbent || fa.rank == null) continue;
+    if (!incumbent || fa.rank == null || !fa.startable) continue;
     const gap = (incumbent.rank ?? 99999) - fa.rank;
     if (gap < 15) continue;
+    // With this week's projections at hand, "win now" means more points this week.
+    const proj = ctx.weekly?.byPlayerId?.get(fa.playerId)?.proj;
+    const soon = !ctx.weekly || (proj != null && proj > (incumbent.weekly?.proj ?? 0));
+    if (!soon && !ctx.isDynasty) continue;
     seenPos.add(pos);
 
     const why = [`Free agent at #${fa.rank} in your rankings vs ${incumbent.name} at #${incumbent.rank ?? '—'}.`];
@@ -303,11 +371,11 @@ function genFreeAgents(ctx) {
     out.push({
       key: `fa:${fa.playerId}`,
       category: 'freeagent',
-      horizon: ctx.isDynasty && young ? 'both' : 'now',
+      horizon: !soon ? 'future' : ctx.isDynasty && young ? 'both' : 'now',
       title: `Add ${fa.name} (${pos})`,
       detail: `Available right now and ${gap} spots better than your weakest starting ${pos}.`,
       why,
-      nowImpact: clamp(0.5 + gap / 150, 0, 1),
+      nowImpact: soon ? clamp(0.5 + gap / 150, 0, 1) : 0,
       futureImpact: ctx.isDynasty && young ? 0.55 : 0.1,
       cta: { label: 'Open free agents', view: 'freeagents' },
     });
@@ -325,6 +393,7 @@ function genPositionalWeakness(ctx) {
     byRosterId.get(p.rosterId).push(p);
   }
   if (!byRosterId.size) return [];
+  if (!ctx.myPlayers.some((p) => p.lifetimeValue != null)) return []; // no values, no verdict
 
   const groupValue = (players, pos, need) => players
     .filter((p) => primaryPos(p) === pos && p.lifetimeValue != null)
@@ -339,7 +408,7 @@ function genPositionalWeakness(ctx) {
     const mine = groupValue(ctx.myPlayers, pos, need);
     const others = [...byRosterId.values()].map((list) => groupValue(list, pos, need));
     if (others.length < 3) continue;
-    const worseThanMe = others.filter((v) => v < mine).length;
+    const worseThanMe = others.filter((v) => v <= mine).length;
     const place = others.length + 1 - worseThanMe; // 1 = best in league
     const total = others.length + 1;
     if (place <= Math.ceil(total * 0.65)) continue; // only flag genuine bottom-third holes
@@ -381,6 +450,8 @@ function genSellHigh(ctx) {
     const rising = (p.consensus?.trend || 0) > 0;
     return {
       key: `sell:${p.playerId}`,
+      playerId: p.playerId,
+      pos: primaryPos(p),
       category: 'sell',
       horizon: ctx.isDynasty ? 'both' : 'now',
       title: `Sell ${p.name} while the market is high`,
@@ -413,6 +484,8 @@ function genBuyLow(ctx) {
     const cooling = (p.consensus?.trend || 0) < 0;
     return {
       key: `buy:${p.playerId}`,
+      playerId: p.playerId,
+      pos: primaryPos(p),
       category: 'buy',
       horizon: ctx.isDynasty && young ? 'future' : 'both',
       title: `Buy low on ${p.name}${p.owner ? ` from ${p.owner}` : ''}`,
@@ -448,6 +521,8 @@ function genAgingAssets(ctx) {
     if (mk) why.push(`Market: ${mk}.`);
     return {
       key: `age:${p.playerId}`,
+      playerId: p.playerId,
+      pos: primaryPos(p),
       category: 'age',
       horizon: 'future',
       title: `Move ${p.name} before the age cliff`,
@@ -462,14 +537,16 @@ function genAgingAssets(ctx) {
 
 // 8. Roster hygiene: a long-term injury eating a bench spot when IR is open.
 function genRosterHygiene(ctx) {
-  const slots = ctx.league?.roster_positions || [];
-  const irSlots = slots.filter((s) => s === 'IR').length;
+  const set = ctx.league?.settings || {};
+  // Sleeper keeps IR slots in the settings, not in roster_positions.
+  const irSlots = Number(set.reserve_slots) || (ctx.league?.roster_positions || []).filter((s) => s === 'IR').length;
+  const allowed = new Set(['IR', 'PUP', ...((set.reserve_allow_out ?? 1) ? ['Out'] : []), ...((set.reserve_allow_na ?? 1) ? ['NA'] : []), ...((set.reserve_allow_sus ?? 1) ? ['Sus'] : [])]);
   if (!irSlots) return [];
   const onIr = new Set(ctx.myRoster?.reserve || []);
   if (onIr.size >= irSlots) return [];
 
   const stashable = ctx.myPlayers
-    .filter((p) => !onIr.has(p.playerId) && p.injuryStatus && ['IR', 'PUP', 'Out', 'NA', 'Sus'].includes(p.injuryStatus))
+    .filter((p) => !onIr.has(p.playerId) && allowed.has(p.injuryStatus))
     .sort((a, b) => (a.rank ?? 99999) - (b.rank ?? 99999))
     .slice(0, 1);
 

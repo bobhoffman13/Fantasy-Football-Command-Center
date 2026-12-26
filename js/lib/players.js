@@ -3,7 +3,7 @@
 import { buildRankingLookup } from './match.js';
 import { evaluateStartability } from './lineup.js';
 import { applyTePremium } from './weekly.js';
-import { resolveRankingForLeague, resolveWeeklyForLeague } from '../store.js';
+import { getState, resolveRankingForLeague, resolveWeeklyForLeague } from '../store.js';
 
 // Memoize ranking lookups so we don't re-run fuzzy matching on every render.
 const lookupCache = new Map(); // key -> { lookup, diagnostic }
@@ -31,7 +31,8 @@ export function getRankingLookup(leagueId, playersMap) {
 export function getWeeklyLookup(leagueId, playersMap, tePremium = 0) {
   const resolved = resolveWeeklyForLeague(leagueId);
   if (!resolved) return null;
-  const weekly = resolved.source === 'default' ? applyTePremium(resolved, tePremium) : resolved;
+  const generic = resolved.source === 'default' || resolved.set.id === getState().settings.weeklyDefaultId; // same file, picked by name
+  const weekly = generic ? applyTePremium(resolved, tePremium) : resolved;
   const key = `${weekly.set.id}:${weekly.uploadedAt}:${weekly.rows.length}:${weekly.tePremium || 0}`;
   let entry = weeklyCache.get(key);
   if (!entry) {

@@ -11,9 +11,17 @@ import { isDefenseRow, teamFromDefenseName, normalizeTeam } from './teams.js';
 const SUFFIXES = new Set(['jr', 'sr', 'ii', 'iii', 'iv', 'v']);
 const FANTASY_POS = new Set(['QB', 'RB', 'WR', 'TE', 'K', 'DEF']);
 
+// "Estimé" and "Estime" are the same player.
+const fold = (name) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+// Gabe and Gabriel, Mike and Michael, D.J. and DeMario: yes. Jeremiyah and Jordan: no.
+const firstName = (name) => fold(name).toLowerCase().replace(/[^a-z\s]/g, '').trim().split(/\s+/)[0] || '';
+const LONG = { mike: 'michael', joe: 'joseph', joey: 'joseph', jake: 'jacob', jim: 'james', jimmy: 'james', tom: 'thomas', tommy: 'thomas', larry: 'lawrence', ted: 'theodore' };
+const alike = (a, b) => a.length <= 2 || b.length <= 2 || (LONG[a] || a).slice(0, 3) === (LONG[b] || b).slice(0, 3);
+
 // Lowercase + strip apostrophes/smart quotes/periods. Tier-1 key.
 function lowerKey(name) {
-  return name
+  return fold(name)
     .toLowerCase()
     .replace(/[’'`.]/g, '')
     .replace(/\s+/g, ' ')
@@ -22,7 +30,7 @@ function lowerKey(name) {
 
 // Full normalization: also drop suffixes and all non-alphanumerics. Tier-2 key.
 function fullKey(name) {
-  const cleaned = name
+  const cleaned = fold(name)
     .toLowerCase()
     .replace(/[’'`]/g, '')
     .replace(/[^a-z0-9\s]/g, ' ')
@@ -34,7 +42,7 @@ function fullKey(name) {
 
 // Last-resort heuristic key: first initial + last token.
 function initialLastKey(name) {
-  const cleaned = name
+  const cleaned = fold(name)
     .toLowerCase()
     .replace(/[’'`.]/g, '')
     .replace(/[^a-z0-9\s]/g, ' ')
@@ -87,7 +95,7 @@ export function buildPlayerIndex(playersMap) {
     if (meta.positions.includes('DEF')) defByTeam.set(normalizeTeam(p.team || id) || id, id);
     const name = p.full_name || [p.first_name, p.last_name].filter(Boolean).join(' ');
     if (!name) continue;
-    const entry = { id, meta };
+    const entry = { id, meta, first: firstName(name) };
     add(byLower, lowerKey(name), entry);
     add(byFull, fullKey(name), entry);
     add(byInitialLast, initialLastKey(name), entry);
@@ -150,7 +158,8 @@ export function matchName(row, index) {
   // Tier 3: first-initial + last-name, restricted to fantasy-relevant players, and only
   // when it resolves unambiguously (don't make a wild guess on a common name).
   const ik = initialLastKey(r.name);
-  const ikCands = ik ? (index.byInitialLast.get(ik) || []).filter((c) => c.meta.fantasy) : [];
+  const ikCands = ik ? (index.byInitialLast.get(ik) || []).filter((c) => c.meta.fantasy
+    && (!rowPos || c.meta.positions.includes(rowPos)) && (alike(firstName(r.name), c.first) || (rowTeam && c.meta.team === rowTeam))) : [];
   if (ikCands.length === 1) return ikCands[0].id;
   if (ikCands.length > 1) {
     const { id, tie } = pickBest(ikCands, rowPos, rowTeam);
@@ -161,8 +170,15 @@ export function matchName(row, index) {
 
 // Match an entire ranking profile against Sleeper players.
 // Returns a Map(player_id -> {rank, name, pos, team, score}) and a diagnostic.
+const indexes = new WeakMap(); // playersMap -> its index: the same players serve every rankings file
+function indexOf(playersMap) {
+  if (!playersMap) return buildPlayerIndex(playersMap);
+  if (!indexes.has(playersMap)) indexes.set(playersMap, buildPlayerIndex(playersMap));
+  return indexes.get(playersMap);
+}
+
 export function buildRankingLookup(rankingRows, playersMap) {
-  const index = buildPlayerIndex(playersMap);
+  const index = indexOf(playersMap);
   const byPlayerId = new Map();
   const unmatched = [];
   for (const row of rankingRows) {

@@ -38,15 +38,15 @@ test('a free agent at the same position can replace your only player there', () 
   assert.equal(swaps[0].drop.playerId, 'te1');
 });
 
-test('taxi / IR players and unranked K/DEF are never cut; unranked others go first', () => {
+test('taxi / IR players and unranked players are never cut', () => {
   const r = [...roster.slice(0, 8), P('taxi1', 'WR', 300), { ...P('k1', 'K', null) }, P('ghost', 'RB', null)];
   const keepIds = new Set(['taxi1']);
   const slots = [...SLOTS.slice(0, -1), 'K']; // 10 active spots, all full
   const { ranked, swaps } = buildCutBoard({ roster: r, freeAgents: [P('fa1', 'WR', 100), P('fa2', 'WR', 110)], rosterPositions: slots, keepIds });
   assert.equal(ranked.find((p) => p.playerId === 'taxi1').protected, 'Not in an active roster spot');
   assert.ok(ranked.find((p) => p.playerId === 'k1').protected);
-  assert.deepEqual(swaps.map((s) => s.drop.playerId), ['ghost', 'rb3']);
-  assert.equal(swaps[0].gain, null, 'no rank gap for an unranked drop');
+  assert.ok(ranked.find((p) => p.playerId === 'ghost').protected);
+  assert.deepEqual(swaps.map((s) => s.drop.playerId), ['rb3', 'wr3']);
 });
 
 test('open roster spots are filled first with no drop', () => {
@@ -61,8 +61,8 @@ test('bubble lists the weakest cuttable players not already on the cut list', ()
   assert.deepEqual([...bubbleIds], ['te1', 'wr3', 'wr4']);
 });
 
-test('requiredByPosition ignores flex and bench slots', () => {
-  assert.deepEqual(requiredByPosition(SLOTS), { QB: 1, RB: 2, WR: 2, TE: 1 });
+test('requiredByPosition counts Superflex as a quarterback and ignores flex and bench slots', () => {
+  assert.deepEqual(requiredByPosition(SLOTS), { QB: 2, RB: 2, WR: 2, TE: 1 });
 });
 
 test('side by side: your weakest cuttable players worst-first vs the best free agents', () => {

@@ -51,6 +51,7 @@ export function buildAlertConfig() {
     season: session.nflState?.season || settings.season,
     pushover: { token: settings.notifCreds.pushoverToken || '', user: settings.notifCreds.pushoverUser || '' },
     interest,
+    playersLoaded: !!players, // without the player database there are no rankings to export
     leagues,
   };
 }

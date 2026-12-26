@@ -33,7 +33,7 @@ function autoFill(body, league) {
   const map = {
     '[LEAGUE NAME]': league?.name || '',
     '[WEEK]': String(session.nflState?.display_week || ''),
-    '[YEAR]': String(session.nflState?.season || settings.season || ''),
+    '[YEAR]': String(league?.season || session.nflState?.season || settings.season || ''),
     '[COMMISH NAME]': settings.username || '',
   };
   let out = body;
@@ -61,7 +61,7 @@ function renderMessages(host) {
 
   const root = div({});
   const sel = leagueSelector('commish', (id) => { msgState.leagueId = id; regenerateBody(); renderMessages(host); }, { filterCommish: true });
-  if (!commishLeagues.some((l) => l.league_id === msgState.leagueId)) { msgState.leagueId = sel.selectedId; }
+  if (msgState.leagueId !== sel.selectedId) { msgState.leagueId = sel.selectedId; msgState.body = ''; }
   if (!msgState.body) regenerateBody();
   root.appendChild(sel.node);
 
@@ -186,6 +186,7 @@ function copyReminder(leagueId, managers) {
   const league = getState().session.leagues.find((l) => l.league_id === leagueId);
   const unpaid = managers.filter((m) => !d.paid?.[m.user_id]).map((m) => m.metadata?.team_name || m.display_name || m.username);
   if (!unpaid.length) { toast('Everyone has paid! 🎉', 'success'); return; }
+  if (!(Number(d.amount) > 0)) { toast('Enter the dues amount first.', 'error'); return; }
   const msg = `${league?.name || 'League'} dues reminder: $${Number(d.amount) || 0} per team is still outstanding for:\n` +
     unpaid.map((n) => `• ${n}`).join('\n') + `\n\nPlease send when you get a chance. Thanks!`;
   copyToClipboard(msg);

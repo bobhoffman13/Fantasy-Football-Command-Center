@@ -2,9 +2,9 @@
 import { div, span, btn, mount, el, toast } from './lib/dom.js';
 import { NAV_AREAS } from './data/constants.js';
 import { parseHash, navigate, onRoute } from './router.js';
-import { loadPersisted, getState, setSession, subscribe } from './store.js';
+import { loadPersisted, getState, setSession, setSettings, subscribe, NOT_SAVED } from './store.js';
 import { getNflState, getLeagues, getPlayers } from './api/sleeper.js';
-import { newerSeason, mapRenewedLeagues } from './lib/rollover.js';
+import { newerSeason, mapRenewedLeagues, inheritPatch } from './lib/rollover.js';
 import { syncRankings, syncConfigured } from './rankingsync.js';
 import { ensureActivityPolling } from './activity.js';
 import { seasonTypeLabel } from './lib/format.js';
@@ -20,9 +20,14 @@ const AREA_VIEWS = { home, leagues, commish, tools, setup };
 
 let contentEl, navEl, bannerEl, headerStatusEl;
 let currentCleanup = null;
+let loadedAt = 0;     // when the week and the leagues were last asked for
+let loadError = null; // why the last try failed
+const RELOAD_AFTER_MS = 10 * 60 * 1000;
+const KEEP_SCROLL = Symbol('keep scroll');
 
 async function boot() {
   buildShell();
+  mount(contentEl, loadingScreen());
   await loadPersisted();
   requestPersistentStorage(); // best-effort: keep storage durable (fire and forget)
 
@@ -31,27 +36,19 @@ async function boot() {
   window.addEventListener('offline', () => { setSession({ online: false }); paintBanner(); });
   paintBanner();
 
-  // NFL state (with calendar fallback inside the API client).
-  try {
-    const nfl = await getNflState();
-    setSession({ nflState: nfl });
-  } catch { /* non-fatal */ }
-
-  // Restore session if previously connected.
-  const { settings } = getState();
-  if (settings.userId) {
-    try {
-      const ls = await getLeagues(settings.userId, settings.season);
-      setSession({ leagues: ls || [] });
-      getPlayers().catch(() => {});
-      ensureActivityPolling();
-    } catch { /* show whatever we can; views handle errors */ }
-    checkNewSeason(); // fire and forget: Home offers the switch when it's ready
-  }
+  await loadAccount();
+  if (getState().settings.userId) checkNewSeason(); // fire and forget: Home offers the switch when it's ready
 
   // Automatic rankings from the owner's private repo: on launch and when returning to the app.
   autoSync();
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') autoSync(); });
+  // iOS keeps the app alive for days: after a while away, ask for the week and the leagues again.
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible') return;
+    autoSync();
+    if (Date.now() - loadedAt < RELOAD_AFTER_MS) return;
+    await loadAccount();
+    if (parseHash().area !== 'setup') renderRoute(KEEP_SCROLL);
+  });
 
   // Routing.
   onRoute(renderRoute);
@@ -62,10 +59,43 @@ async function boot() {
   // Keep activity badge + header live, scoped to their channels only.
   subscribe('activity', paintNav);
   subscribe(['nflState'], paintHeaderStatus);
+  subscribe('notSaved', paintBanner);
   // Re-render nav highlight + current view when the league set changes (e.g. connect).
   subscribe(['leagues'], () => { paintNav(); });
   // Changing the global active league re-renders the current route so league pages reload.
   subscribe('globalLeague', renderRoute);
+}
+
+async function loadAccount() {
+  const { userId, season } = getState().settings;
+  const [nfl, ls] = await Promise.allSettled([getNflState(), userId ? getLeagues(userId, season) : null]);
+  loadedAt = Date.now();
+  if (nfl.status === 'fulfilled') setSession({ nflState: nfl.value });
+  const now = getState().settings;
+  if (!userId || now.userId !== userId || now.season !== season) return; // connected to something else meanwhile: a late answer
+  const none = !ls.value?.length;
+  loadError = ls.status === 'rejected' ? (ls.reason?.message || 'Sleeper did not answer.')
+    : none && now.hadLeagues === season ? 'Sleeper sent an empty list of leagues.' : null; // there were some before: no answer, not "0 leagues"
+  if (loadError) return;
+  if (!none && now.hadLeagues !== season) setSettings({ hadLeagues: season });
+  const carried = inheritPatch(getState().settings, ls.value); // a renewed league takes its settings along
+  if (Object.keys(carried).length) setSettings(carried);
+  setSession({ leagues: ls.value || [] });
+  getPlayers().catch(() => {});
+  ensureActivityPolling();
+}
+
+const loadingScreen = () => div({ class: 'loading' }, div({ class: 'spinner' }), span({}, 'Loading your leagues…'));
+
+function loadErrorScreen() {
+  return div({ class: 'recovery' },
+    div({ class: 'recovery-title' }, '⚠ Your leagues could not be loaded'),
+    div({ class: 'recovery-msg muted' }, loadError),
+    div({ class: 'btn-row' }, btn({ class: 'btn btn-primary', onclick: async () => {
+      mount(contentEl, loadingScreen());
+      await loadAccount();
+      renderRoute();
+    } }, 'Try again')));
 }
 
 function buildShell() {
@@ -86,9 +116,9 @@ function buildShell() {
 }
 
 function paintBanner() {
-  const online = getState().session.online;
-  bannerEl.style.display = online ? 'none' : 'block';
-  if (!online) bannerEl.textContent = '⚠ Offline — showing cached data where available.';
+  const { online, notSaved } = getState().session;
+  bannerEl.style.display = online && !notSaved ? 'none' : 'block';
+  bannerEl.textContent = !online ? '⚠ Offline — showing cached data where available.' : notSaved ? `⚠ ${NOT_SAVED}` : '';
 }
 
 function paintHeaderStatus() {
@@ -115,19 +145,20 @@ function paintNav() {
 }
 
 // Error boundary around each route render.
-function renderRoute() {
+function renderRoute(how) {
   const { area, sub } = parseHash();
   paintNav();
   if (currentCleanup) { try { currentCleanup(); } catch {} currentCleanup = null; }
   const view = AREA_VIEWS[area] || home;
   try {
+    if (loadError && !getState().session.leagues.length && area !== 'setup') { mount(contentEl, loadErrorScreen()); return; }
     const cleanup = view.render(contentEl, sub);
     if (typeof cleanup === 'function') currentCleanup = cleanup;
   } catch (err) {
     console.error('Render error:', err);
     mount(contentEl, recoveryScreen(err));
   }
-  contentEl.scrollTop = 0;
+  if (how !== KEEP_SCROLL) window.scrollTo?.(0, 0);
 }
 
 function recoveryScreen(err) {
@@ -174,5 +205,8 @@ async function checkNewSeason() {
 async function autoSync() {
   if (!syncConfigured()) return;
   const r = await syncRankings();
-  if (r.applied?.length) toast(r.message, 'success');
+  if (r.applied?.length) {
+    toast(r.message, 'success');
+    if (parseHash().area === 'leagues') renderRoute(KEEP_SCROLL); // Home listens for new rankings itself
+  } else if (r.error && !r.repeated) toast(r.message, 'error');
 }

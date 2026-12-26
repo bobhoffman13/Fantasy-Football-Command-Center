@@ -45,6 +45,19 @@ export function mapRenewedLeagues(oldLeagues = [], newLeagues = []) {
   return map;
 }
 
+// Every loaded league takes over, once, what its previous season had and it lacks. Runs at each launch and on connect,
+// so leagues renewed late, a season typed in Setup and a failed request all end up with their settings.
+export function inheritPatch(settings, leagues) {
+  const done = settings.inheritedLeagues || [];
+  const fresh = (leagues || []).filter((l) => l.previous_league_id && !done.includes(l.league_id));
+  if (!fresh.length) return {};
+  // The first time this runs, a league with settings of its own has been set up already: what is missing there was removed on purpose.
+  const own = (id) => !settings.inheritedLeagues && CARRIED_MAPS.some((name) => id in (settings[name] || {}));
+  let next = settings;
+  for (const l of fresh) if (!own(l.league_id)) next = { ...next, ...carryOverSettings(next, { [l.previous_league_id]: l.league_id }) };
+  return { ...next, inheritedLeagues: [...done, ...fresh.map((l) => l.league_id)] };
+}
+
 // Returns a settings PATCH (only the keys that change) that copies each carried map's
 // entry from the old league id to the new one. Never overwrites a value the new league
 // already has, never deletes the old entries (switching back to the old season still works).

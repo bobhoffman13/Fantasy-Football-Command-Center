@@ -67,8 +67,8 @@ test('mid-table is on the bubble', () => {
   assert.deepEqual([p.wNow, p.wFuture], [0.55, 0.45]);
 });
 
-test('rebuilding needs all three: late in the year, outside the playoff seeds, and 2+ games back', () => {
-  const rebuild = (o) => leaguePosture({ isDynasty: true, standings: table(7), myOwnerId: 'me', playoffSpots: 6, inSeason: true, week: 9, ...o });
+test('rebuilding needs all three: late in the year, outside the playoff seeds, and too far behind the last seed for the games left', () => {
+  const rebuild = (o) => leaguePosture({ isDynasty: true, standings: table(7, { myWins: 0 }), myOwnerId: 'me', playoffSpots: 6, inSeason: true, week: 9, ...o });
   const p = rebuild({});
   assert.equal(p.key, 'rebuilding');
   assert.ok(p.wFuture > p.wNow);
@@ -400,7 +400,7 @@ test('redraft scores ignore the future entirely', () => {
 
 test('the same roster scores a sell differently for a contender and a rebuilder', () => {
   const run = (seed) => recommendActions({
-    isDynasty: true, league: league([], 6), standings: table(seed), myOwnerId: 'me', myRoster: { starters: [] }, myPlayers: arbPool(),
+    isDynasty: true, league: league([], 6), standings: table(seed, seed === 7 ? { myWins: 0 } : {}), myOwnerId: 'me', myRoster: { starters: [] }, myPlayers: arbPool(),
     nflState: { season_type: 'regular', display_week: 10 },
   });
   const contender = run(1);
@@ -412,7 +412,7 @@ test('the same roster scores a sell differently for a contender and a rebuilder'
 
 test('guardrails: rebuilding warns on win-now moves, contending warns on selling producers', () => {
   const rebuild = recommendActions({
-    isDynasty: true, league: league(['QB', 'RB', 'K', 'BN']), standings: table(7), myOwnerId: 'me',
+    isDynasty: true, league: league(['QB', 'RB', 'K', 'BN']), standings: table(7, { myWins: 0 }), myOwnerId: 'me',
     myRoster: { starters: ['qb1', 'rb1'] }, myPlayers: [P('qb1', 'QB', 10), P('rb1', 'RB', 5)],
     nflState: { season_type: 'regular', display_week: 10 },
   });

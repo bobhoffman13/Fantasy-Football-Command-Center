@@ -10,6 +10,7 @@ import { GET_CACHE_MS, PLAYERS_CACHE_MS, SEASON_FALLBACK } from '../data/constan
 const BASE = 'https://api.sleeper.app/v1';
 
 const memCache = new Map(); // url -> { ts, data }
+let askAgainAfter = 0; // answers older than this are only a fallback when Sleeper cannot be reached
 const inFlight = new Map(); // url -> Promise
 
 export class ApiError extends Error {
@@ -21,12 +22,13 @@ export class ApiError extends Error {
   }
 }
 
-// Core GET with dedup + short cache. cacheMs=0 disables caching.
-async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {}) {
+// Core GET with dedup + short cache. cacheMs=0 disables caching. usable: an answer of the wrong shape is no answer.
+const isList = (x) => Array.isArray(x);
+async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeoutMs = 10000, usable = () => true } = {}) {
   const url = `${BASE}${path}`;
 
   const cached = memCache.get(url);
-  if (cached && Date.now() - cached.ts < cacheMs) return cached.data;
+  if (cached && cached.ts >= askAgainAfter && Date.now() - cached.ts < cacheMs) return cached.data;
 
   if (inFlight.has(url)) return inFlight.get(url);
 
@@ -38,7 +40,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {}) 
   const promise = (async () => {
     let res;
     try {
-      res = await fetch(url, { headers: { Accept: 'application/json' } });
+      res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(timeoutMs) });
     } catch (err) {
       if (cached) return cached.data;
       throw new ApiError('Network error reaching Sleeper. Check your connection.', { offline: true });
@@ -48,6 +50,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {}) 
       throw new ApiError('Not found.', { status: 404 });
     }
     if (!res.ok) {
+      if (cached && (res.status === 429 || res.status >= 500)) return cached.data;
       throw new ApiError(`Sleeper API error (${res.status}). Try again shortly.`, { status: res.status });
     }
     let data;
@@ -55,6 +58,10 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false } = {}) 
       data = await res.json();
     } catch {
       throw new ApiError('Sleeper returned an unexpected response.');
+    }
+    if (!usable(data)) {
+      if (cached) return cached.data;
+      throw new ApiError('Sleeper sent an empty answer. Try again shortly.');
     }
     if (cacheMs > 0) memCache.set(url, { ts: Date.now(), data });
     return data;
@@ -72,6 +79,16 @@ export function clearMemCache() {
   memCache.clear();
 }
 
+// Refresh: ask Sleeper for everything again, but keep the old answers in case there is no connection.
+export function askSleeperAgain() {
+  askAgainAfter = Date.now();
+}
+
+// When Sleeper last answered for this league's rosters (0 = never).
+export function rostersFetchedAt(leagueId) {
+  return memCache.get(`${BASE}/league/${leagueId}/rosters`)?.ts || 0;
+}
+
 // --- Endpoints ---
 
 export async function getUser(username) {
@@ -83,15 +100,15 @@ export async function getUser(username) {
 }
 
 export function getLeagues(userId, season = SEASON_FALLBACK) {
-  return get(`/user/${userId}/leagues/nfl/${season}`);
+  return get(`/user/${userId}/leagues/nfl/${season}`, { usable: isList });
 }
 
 export function getRosters(leagueId) {
-  return get(`/league/${leagueId}/rosters`);
+  return get(`/league/${leagueId}/rosters`, { usable: (x) => isList(x) && x.length > 0 });
 }
 
 export function getLeagueUsers(leagueId) {
-  return get(`/league/${leagueId}/users`);
+  return get(`/league/${leagueId}/users`, { usable: isList });
 }
 
 export function getMatchups(leagueId, week) {
@@ -164,6 +181,8 @@ function calendarFallbackState() {
 // --- Players (3MB) with aggressive caching ---
 
 let playersMem = null; // { data, fetchedAt }
+const SHRUNK = 0.8, DOUBT_MS = 3 * 24 * 60 * 60 * 1000; // a list this much smaller than the last one is half an answer; after three days of it, it is the truth
+const count = (data) => (data && typeof data === 'object' && !Array.isArray(data) ? Object.keys(data).length : 0);
 
 export async function getPlayers({ force = false, onProgress } = {}) {
   if (!force && playersMem && Date.now() - playersMem.fetchedAt < PLAYERS_CACHE_MS) {
@@ -171,17 +190,29 @@ export async function getPlayers({ force = false, onProgress } = {}) {
   }
   if (!force) {
     const stored = await idbGet('playerCache');
-    if (stored && stored.data && Date.now() - stored.fetchedAt < PLAYERS_CACHE_MS) {
+    if (count(stored?.data) && Date.now() - stored.fetchedAt < PLAYERS_CACHE_MS) {
       playersMem = stored;
       return stored.data;
     }
   }
   if (onProgress) onProgress('Downloading NFL player database (~3MB)…');
   // Bypass the short GET cache; this is large and self-cached.
-  const data = await get('/players/nfl', { cacheMs: 0 });
+  let data;
+  const old = playersMem || await idbGet('playerCache');
+  try {
+    data = await get('/players/nfl', { cacheMs: 0, timeoutMs: 60000, usable: (x) => count(x) > (Date.now() - old?.fetchedAt < DOUBT_MS ? SHRUNK * count(old.data) : 0) });
+  } catch (e) { // an old copy is better than none or half a new one; playersFetchedAt() tells its age
+    if (!count(old?.data)) throw e;
+    playersMem = old;
+    return old.data;
+  }
   playersMem = { data, fetchedAt: Date.now() };
   idbSet('playerCache', playersMem); // fire and forget
   return data;
+}
+
+export function playersFetchedAt() {
+  return playersMem?.fetchedAt || 0;
 }
 
 export function getCachedPlayersSync() {

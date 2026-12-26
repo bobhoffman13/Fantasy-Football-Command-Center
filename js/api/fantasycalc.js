@@ -9,8 +9,10 @@
 // optional: every caller must handle a null result. If the request fails (network,
 // CORS, schema drift), the Trade Finder degrades to your own Lifetime Value only.
 
+import { idbGet, idbSet } from '../lib/idb.js';
+
 const BASE = 'https://api.fantasycalc.com/values/current';
-const CACHE_MS = 6 * 60 * 60 * 1000; // 6h — consensus moves slowly
+const CACHE_MS = 6 * 60 * 60 * 1000; // 6h — consensus moves slowly; their terms ask for at most one request in 3h per setting
 
 const memCache = new Map(); // paramKey -> { ts, map }
 const inFlight = new Map(); // paramKey -> Promise
@@ -43,14 +45,28 @@ export function getTePremium(league) {
   return Number.isFinite(v) && v > 0 ? v : 0;
 }
 
+// Do these numbers look like prices? Most are above zero, and the players ranked first cost more than those ranked last.
+// Catches a renamed field and a turned order. Wrong prices are worse than none: every tag in the Trade Finder rests on them.
+export function pricesLookRight(map) {
+  const all = [...map.values()], priced = all.filter((x) => x.value > 0), ranked = priced.filter((x) => x.overallRank).sort((a, b) => a.overallRank - b.overallRank);
+  if (all.length < 20) return priced.length > 0;
+  const q = Math.floor(ranked.length / 4), mean = (l) => l.reduce((s, x) => s + x.value, 0) / l.length;
+  return priced.length >= all.length / 2 && (q < 1 || mean(ranked.slice(0, q)) > mean(ranked.slice(-q)));
+}
+
 // Returns Map(sleeperId -> { value, overallRank, positionRank, trend }) or null on
 // any failure. Never throws.
 export async function getConsensusValues(params) {
   const key = paramKey(params);
 
+  if (inFlight.has(key)) return inFlight.get(key);
+  if (!memCache.has(key)) { // the last answer stays on the phone, so opening the app again asks nobody
+    const kept = await idbGet(`consensus:${key}`);
+    if (kept?.ts <= Date.now() && kept.entries?.length && !memCache.has(key)) memCache.set(key, { ts: kept.ts, map: new Map(kept.entries) });
+    if (inFlight.has(key)) return inFlight.get(key);
+  }
   const cached = memCache.get(key);
   if (cached && Date.now() - cached.ts < CACHE_MS) return cached.map;
-  if (inFlight.has(key)) return inFlight.get(key);
 
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     return cached ? cached.map : null;
@@ -76,8 +92,9 @@ export async function getConsensusValues(params) {
           trend: Number(entry.trend30Day) || 0,
         });
       }
-      if (!map.size) return cached ? cached.map : null;
+      if (!map.size || !pricesLookRight(map)) return cached ? cached.map : null;
       memCache.set(key, { ts: Date.now(), map });
+      idbSet(`consensus:${key}`, { ts: Date.now(), entries: [...map] }); // fire and forget
       return map;
     } catch {
       // Network error / CORS / bad JSON — consensus is optional, so swallow it.

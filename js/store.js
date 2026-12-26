@@ -189,7 +189,7 @@ function snoozeMapFor(leagueId) {
 export function getSnoozeState(leagueId, key, now = Date.now()) {
   const entry = snoozeMapFor(leagueId)[key];
   if (!entry) return { n: 0, until: 0, dismissed: false, active: false };
-  const dismissed = entry.n >= SNOOZE_LIMIT;
+  const dismissed = entry.n >= SNOOZE_LIMIT && !key.startsWith('slot:'); // an empty starting slot always comes back
   return { n: entry.n, until: entry.until, dismissed, active: dismissed || entry.until > now };
 }
 
@@ -251,8 +251,24 @@ function pruneSnoozes(now = Date.now()) {
 
 // --- profiles (IndexedDB-backed) ---
 
-async function persistProfiles() {
-  await idbSet(PROFILES_IDB_KEY, state.profiles);
+// The app goes on without storage, but it says so (js/main.js shows it on every screen).
+export const NOT_SAVED = 'Not saved: the storage on this device is full or blocked. Your rankings will be gone after a restart.';
+
+const unsaved = new Set(); // lists that did not reach the disk: one that fits must not hide one that does not
+async function persist(key, value) {
+  if (await idbSet(key, value)) unsaved.delete(key); else unsaved.add(key);
+  setSession({ notSaved: unsaved.size > 0 });
+}
+const persistProfiles = () => persist(PROFILES_IDB_KEY, state.profiles);
+
+// Your own choice first, then Sleeper's (0 redraft, 1 keeper, 2 dynasty), then the league's name.
+export function leagueTypeOf(leagueId) {
+  const own = state.settings.leagueTypes[leagueId];
+  if (own) return own;
+  const league = state.session.leagues.find((l) => l.league_id === leagueId);
+  const type = league?.settings?.type;
+  if (type != null) return Number(type) === 0 ? 'redraft' : 'dynasty';
+  return /(dynasty|keeper)/i.test(league?.name || '') ? 'dynasty' : 'redraft';
 }
 
 export function getProfiles() {
@@ -263,8 +279,8 @@ export function getProfileById(id) {
   return state.profiles.find((p) => p.id === id) || null;
 }
 
-export async function addProfile({ name, type, rows }) {
-  const profile = { id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, name, type, rows, uploadedAt: Date.now() };
+export async function addProfile({ name, type, rows, uploadedAt = Date.now() }) {
+  const profile = { id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, name, type, rows, uploadedAt };
   state.profiles = [...state.profiles, profile];
   await persistProfiles();
   emit('profiles');
@@ -307,9 +323,7 @@ export async function deleteProfile(id) {
 // Sentinel assignment meaning "this league ignores weekly rankings entirely".
 export const WEEKLY_NONE = 'none';
 
-async function persistWeeklySets() {
-  await idbSet(WEEKLY_IDB_KEY, state.weeklySets);
-}
+const persistWeeklySets = () => persist(WEEKLY_IDB_KEY, state.weeklySets);
 
 export function getWeeklySets() {
   return state.weeklySets;
@@ -352,8 +366,8 @@ function effectiveLabel(f) {
   return positions.length ? positions.join('/') : f.label;
 }
 
-export async function addWeeklyFile(setId, { label, rows, week }) {
-  const entry = { id: newId('f'), label, week: week ?? null, rows, uploadedAt: Date.now() };
+export async function addWeeklyFile(setId, { label, rows, week, uploadedAt = Date.now() }) {
+  const entry = { id: newId('f'), label, week: week ?? null, rows, uploadedAt };
   state.weeklySets = state.weeklySets.map((s) => {
     if (s.id !== setId) return s;
     const kept = (s.files || []).filter((f) => f.label !== label && effectiveLabel(f) !== label);
@@ -459,10 +473,21 @@ export function markActivitySeen() {
 
 // --- boot / load ---
 
+// Settings of the wrong kind (a damaged backup) would crash Home and Setup at every start.
+function checkedSettings(saved) {
+  const kind = (v) => (Array.isArray(v) ? 'list' : v === null ? 'nothing' : typeof v);
+  const defaults = defaultSettings(), good = { ...saved }, bad = [];
+  for (const [key, value] of Object.entries(defaults)) {
+    if (good[key] == null) delete good[key]; // empty means the default
+    else if (value !== null && kind(good[key]) !== kind(value)) { bad.push(key); delete good[key]; }
+  }
+  return { good, bad };
+}
+
 export async function loadPersisted() {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (raw) state.settings = { ...defaultSettings(), ...JSON.parse(raw) };
+    if (raw) state.settings = { ...defaultSettings(), ...checkedSettings(JSON.parse(raw)).good };
   } catch { /* ignore corrupt settings */ }
   try {
     const profiles = await idbGet(PROFILES_IDB_KEY);
@@ -512,7 +537,13 @@ export async function importBackup(data) {
   if (!data || data.app !== 'ffcc' || !data.settings || typeof data.settings !== 'object') {
     throw new Error('That doesn’t look like an FFCC backup file.');
   }
-  state.settings = { ...defaultSettings(), ...data.settings };
+  if (Number(data.version || 1) > 1) throw new Error('This backup was made by a newer version of the app.');
+  const { good, bad } = checkedSettings(data.settings);
+  const lists = [...(data.profiles || []), ...(data.weeklySets || []).flatMap((s) => s?.files || [null])];
+  if (bad.length || lists.some((l) => !Array.isArray(l?.rows))) throw new Error('This backup file is damaged. Nothing was changed.');
+  state.settings = { ...defaultSettings(), ...good };
+  // What this phone has downloaded is not in the file: ask again.
+  state.settings.autoRankings = { ...state.settings.autoRankings, applied: {}, lastCheck: 0, lastResult: null };
   persistSettings();
   state.profiles = Array.isArray(data.profiles) ? data.profiles : [];
   await persistProfiles();
@@ -542,7 +573,7 @@ export function resolveRankingForLeague(leagueId) {
     const p = getProfileById(profileId);
     if (p) return { source: 'profile', name: p.name, type: p.type, rows: p.rows, uploadedAt: p.uploadedAt };
   }
-  const type = s.leagueTypes[leagueId] || 'redraft';
+  const type = leagueTypeOf(leagueId);
   const legacy = s.legacyRankings[type];
   if (legacy && legacy.rows) {
     return { source: 'legacy', name: `Legacy ${type}`, type, rows: legacy.rows, uploadedAt: legacy.uploadedAt };

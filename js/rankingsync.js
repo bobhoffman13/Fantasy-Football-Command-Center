@@ -5,10 +5,12 @@
 // The token is a fine-grained, read-only token for that one repo. It is stored under its
 // own localStorage key, NOT in settings, so backups and the alert config never contain it.
 
-import { getState, setSettings, getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, getProfiles, addProfile, updateProfile } from './store.js';
+import { getState, NOT_SAVED, setSettings, getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, getProfiles, addProfile, updateProfile } from './store.js';
 import { parseWeeklyRankingsCsv, parseRankingsCsv } from './lib/csv.js';
 import { clearLookupCache } from './lib/players.js';
-import { changedFiles, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied, supersededFiles } from './lib/autosync.js';
+import { changedFiles, rowsProblem, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied, supersededFiles } from './lib/autosync.js';
+
+const SAY_AGAIN_MS = 20 * 60 * 60 * 1000; // an error that stays is shown once a day
 
 const TOKEN_KEY = 'ffcc:rankingsToken';
 let running = null;
@@ -29,7 +31,8 @@ async function fetchRepoFile(repo, path, token) {
   const res = await fetch(`https://api.github.com/repos/${repo.trim()}/contents/${path}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.raw+json' },
     cache: 'no-store',
-  });
+  }).catch(() => { throw new Error('No connection to GitHub. Your rankings stay as they are.'); });
+  if (res.status === 429 || (res.status === 403 && /rate limit/i.test(await res.text()))) throw new Error('GitHub’s hourly limit is reached. Try again later.');
   if (res.status === 401 || res.status === 403) throw new Error('GitHub refused the token (expired, or no read access to the repo).');
   if (res.status === 404) throw new Error(`Not found in ${repo}: ${path} (wrong repo name, or no access).`);
   if (!res.ok) throw new Error(`GitHub error ${res.status}.`);
@@ -51,11 +54,16 @@ export function syncRankings({ force = false } = {}) {
     let result;
     try {
       const manifest = JSON.parse(await fetchRepoFile(cfg.repo, 'manifest.json', token));
-      const todo = changedFiles(manifest, cfg.applied || {});
+      // A file counts as applied only while the list it went into is still on this phone.
+      const set = weeklyTarget(cfg, getWeeklySets(), settings.weeklyDefaultId);
+      const there = { weekly: !!getWeeklySets().find((x) => x.id === set)?.files?.length, dynasty: !!dynastyTarget(cfg, getProfiles()) };
+      const known = Object.fromEntries(Object.entries(cfg.applied || {}).filter(([path]) => there[path.split('/')[0]]));
+      const todo = changedFiles(manifest, known);
       const applied = [];
-      const appliedHashes = { ...(cfg.applied || {}) };
+      const appliedHashes = { ...known };
       for (const f of todo) {
         const text = await fetchRepoFile(cfg.repo, f.path, token);
+        const uploadedAt = Date.parse(f.savedAt) || Date.now(); // the age of the rankings, not of the download
         if (f.kind === 'weekly') {
           const parsed = parseWeeklyRankingsCsv(text);
           if (parsed.error || !parsed.rows.length) throw new Error(`${f.path}: ${parsed.error || 'no rows'}`);
@@ -66,31 +74,43 @@ export function syncRankings({ force = false } = {}) {
             setId = set.id;
             setSettings({ autoRankings: { ...getState().settings.autoRankings, weeklySetId: setId } });
           }
-          const current = getWeeklySets().find((x) => x.id === setId);
-          for (const id of supersededFiles(current?.files, parsed.rows, label)) await removeWeeklyFile(setId, id);
-          await addWeeklyFile(setId, { label, rows: parsed.rows, week: parsed.week ?? null });
+          const current = getWeeklySets().find((x) => x.id === setId), going = supersededFiles(current?.files, parsed.rows, label);
+          const odd = rowsProblem(parsed.rows.length, f.rows, Math.max(0, ...(current?.files || []).filter((x) => x.label === label || going.includes(x.id)).map((x) => x.rows.length)));
+          if (odd) throw new Error(`${f.path} ${odd}.`);
+          for (const id of going) await removeWeeklyFile(setId, id);
+          await addWeeklyFile(setId, { label, rows: parsed.rows, week: parsed.week ?? null, uploadedAt });
           applied.push({ kind: 'weekly', label });
         } else {
           const parsed = parseRankingsCsv(text);
           if (parsed.error || !parsed.rows.length) throw new Error(`${f.path}: ${parsed.error || 'no rows'}`);
           const profileId = dynastyTarget(getState().settings.autoRankings, getProfiles());
+          const odd = rowsProblem(parsed.rows.length, f.rows, getProfiles().find((x) => x.id === profileId)?.rows?.length || 0);
+          if (odd) throw new Error(`${f.path} ${odd}.`);
           if (profileId) {
-            await updateProfile(profileId, { rows: parsed.rows, uploadedAt: Date.now() });
+            await updateProfile(profileId, { rows: parsed.rows, uploadedAt });
           } else {
-            const p = await addProfile({ name: 'PlayerProfiler Dynasty (automatic)', type: 'dynasty', rows: parsed.rows });
+            const p = await addProfile({ name: 'PlayerProfiler Dynasty (automatic)', type: 'dynasty', rows: parsed.rows, uploadedAt });
             setSettings({ autoRankings: { ...getState().settings.autoRankings, dynastyProfileId: p.id } });
           }
           applied.push({ kind: 'dynasty', label: 'dynasty' });
         }
+        if (getState().session.notSaved) throw new Error(NOT_SAVED);
         appliedHashes[f.path] = f.sha256; // per file: a later failure doesn't redo this one
         setSettings({ autoRankings: { ...getState().settings.autoRankings, applied: appliedHashes } });
       }
       if (applied.length) clearLookupCache();
-      result = { applied, message: describeApplied(applied), manifestUpdatedAt: manifest.updatedAt || null };
+      const days = Math.floor((now - Date.parse(manifest.updatedAt)) / 86400000); // NaN without a date
+      const old = days >= 2 ? `. Nothing new from the PC for ${days} days` : '';
+      result = { applied, message: describeApplied(applied) + old, manifestUpdatedAt: manifest.updatedAt || null };
     } catch (e) {
       result = { applied: [], error: true, message: e?.message || 'Rankings sync failed.' };
     }
-    setSettings({ autoRankings: { ...getState().settings.autoRankings, lastCheck: now, lastResult: { at: now, ...result } } });
+    if (result.error) { // said once a day, not at every return to the app
+      const last = cfg.lastResult, said = last?.error && last.message === result.message ? last.saidAt || last.at : 0;
+      if (now - said < SAY_AGAIN_MS) result.repeated = true;
+      result.saidAt = result.repeated ? said : now;
+    }
+    setSettings({ autoRankings: { ...getState().settings.autoRankings, lastCheck: result.error ? cfg.lastCheck || 0 : now, lastResult: { at: now, ...result } } });
     return result;
   })();
   return running.finally(() => { running = null; });

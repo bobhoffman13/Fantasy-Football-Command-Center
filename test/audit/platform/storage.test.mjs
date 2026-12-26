@@ -1,0 +1,175 @@
+// What the phone keeps (js/store.js, js/lib/idb.js): failed writes, damaged data, backup and restore, two windows.
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { defect } from '../defect.mjs';
+import { launch, phone, hangs } from './harness.mjs';
+
+const rows = (...names) => names.map((name, i) => ({ rank: i + 1, name, pos: 'WR', team: 'DET' }));
+async function open() {
+  const app = launch();
+  const store = await app('store.js');
+  await store.loadPersisted();
+  return { app, store };
+}
+// The app survives a start when every screen can ask its basic questions about a league.
+async function survivesRestart() {
+  const { store } = await open();
+  try {
+    const s = store.getState().settings;
+    store.resolveRankingForLeague('L1'); store.resolveWeeklyForLeague('L1'); store.markActivitySeen();
+    [s.leagueTypes, s.commishFlags, s.assignments, s.thresholds, s.snoozes].forEach((m) => m.L1);
+    s.interestPlayers.map(String); s.forSale.map(String);
+    return true;
+  } catch { return false; }
+}
+
+beforeEach(() => phone.wipe());
+
+defect('A3-01', 'a rankings upload that could not be saved looks saved; it is gone after the next start', {
+  run: async () => {
+    const { store } = await open();
+    phone.idb.dropConnections();
+    const answer = await store.addProfile({ name: 'My rankings', type: 'dynasty', rows: rows('A One') }).then(() => 'no error', () => 'error');
+    return { answer, now: store.getProfiles().length, afterRestart: (await open()).store.getProfiles().length };
+  },
+  now: (r) => assert.deepEqual(r, { answer: 'no error', now: 1, afterRestart: 0 }),
+  want: (r) => assert.ok(r.afterRestart === 1 || r.answer === 'error'),
+});
+
+defect('A3-07', 'once iOS has closed the database, nothing is saved until the app is fully restarted', {
+  run: async () => {
+    const { store } = await open();
+    phone.idb.dropConnections();
+    await store.addProfile({ name: 'first', type: 'dynasty', rows: rows('A One') });
+    await store.addProfile({ name: 'second', type: 'dynasty', rows: rows('A One') });
+    return (await open()).store.getProfiles().length;
+  },
+  now: (n) => assert.equal(n, 0),
+  want: (n) => assert.equal(n, 2),
+});
+
+defect('A3-07', 'one failed opening of the database at start also switches saving off for the whole session', {
+  run: async () => {
+    phone.idb.failOpens = 1;
+    const { store } = await open();
+    await store.addProfile({ name: 'first', type: 'dynasty', rows: rows('A One') });
+    return (await open()).store.getProfiles().length;
+  },
+  now: (n) => assert.equal(n, 0),
+  want: (n) => assert.equal(n, 1),
+});
+
+defect('A3-05', 'uploading rankings while storage is full never answers', {
+  run: async () => {
+    const { store } = await open();
+    phone.idb.quota = 20;
+    return hangs(store.addProfile({ name: 'big', type: 'dynasty', rows: rows('A One', 'B Two') }));
+  },
+  now: (h) => assert.equal(h, true),
+  want: (h) => assert.equal(h, false),
+});
+
+defect('A3-08', 'a damaged backup is accepted, and afterwards the app fails on every start', {
+  run: async () => {
+    const { store } = await open();
+    const accepted = await store.importBackup({ app: 'ffcc', settings: { userId: 'u', leagueTypes: null, assignments: null } }).then(() => true, () => false);
+    return { accepted, survives: await survivesRestart() };
+  },
+  now: (r) => assert.deepEqual(r, { accepted: true, survives: false }),
+  want: (r) => assert.equal(r.survives, true),
+});
+
+defect('A3-08', 'a backup from a newer, unknown format is accepted without a word', {
+  run: async () => {
+    const { store } = await open();
+    return store.importBackup({ app: 'ffcc', version: 99, settings: {} }).then(() => 'accepted', () => 'refused');
+  },
+  now: (r) => assert.equal(r, 'accepted'),
+  want: (r) => assert.equal(r, 'refused'),
+});
+
+defect('A3-08', 'restore says it worked although the rankings could not be written', {
+  run: async () => {
+    const { store } = await open();
+    phone.idb.dropConnections();
+    const answer = await store.importBackup({ app: 'ffcc', version: 1, settings: {}, profiles: [{ id: 'p1', name: 'P', type: 'dynasty', rows: rows('A One') }] }).then(() => 'restored', () => 'error');
+    return { answer, afterReload: (await open()).store.getProfiles().length };
+  },
+  now: (r) => assert.deepEqual(r, { answer: 'restored', afterReload: 0 }),
+  want: (r) => assert.ok(r.afterReload === 1 || r.answer === 'error'),
+});
+
+defect('A3-09', 'the backup file contains the Pushover keys in plain text', {
+  run: async () => {
+    const { store } = await open();
+    store.setSettings({ notifCreds: { pushoverToken: 'synthetic-app-key', pushoverUser: 'synthetic-user-key' } });
+    return JSON.stringify(store.exportBackup());
+  },
+  now: (s) => assert.match(s, /synthetic-app-key.*synthetic-user-key/s),
+  want: (s) => assert.doesNotMatch(s, /synthetic-(app|user)-key/),
+});
+
+defect('A3-10', 'two open windows overwrite each other: the last one to save wins and the other change is lost', {
+  run: async () => {
+    const [a, b] = [await open(), await open()];
+    a.store.updateMap('leagueTypes', 'L1', 'dynasty');
+    b.store.updateMap('thresholds', 'L2', 40);
+    return (await open()).store.getState().settings;
+  },
+  now: (s) => { assert.equal(s.leagueTypes.L1, undefined); assert.equal(s.thresholds.L2, 40); },
+  want: (s) => { assert.equal(s.leagueTypes.L1, 'dynasty'); assert.equal(s.thresholds.L2, 40); },
+});
+
+// --- right today: must stay right ---------------------------------------------------------------------
+
+test('[right] backup and restore on another phone brings back everything the owner configured', async () => {
+  const { store } = await open();
+  const p = await store.addProfile({ name: 'Dyn', type: 'dynasty', rows: rows('A One', 'B Two') });
+  const w = await store.addWeeklySet({ name: 'Week', file: { label: 'QB', week: 11, rows: [{ name: 'Q One', pos: 'QB', proj: 20 }] } });
+  store.updateMap('leagueTypes', 'L1', 'dynasty'); store.updateMap('assignments', 'L1', p.id); store.updateMap('thresholds', 'L1', 60);
+  store.updateMap('weeklyAssignments', 'L1', w.id);
+  store.setSettings({ interestPlayers: ['1', '2'], forSale: ['3'], riskMode: 'sit' });
+  const before = store.exportBackup();
+  const file = JSON.stringify(before);
+  phone.wipe();
+  await (await open()).store.importBackup(JSON.parse(file));
+  const after = (await open()).store.exportBackup();
+  for (const k of ['settings', 'profiles', 'weeklySets']) assert.deepEqual(after[k], JSON.parse(file)[k], k);
+});
+
+test('[right] unreadable settings, other people\'s JSON and missing newer keys do not stop the app', async () => {
+  phone.storage.setItem('ffcc:settings', '{broken');
+  assert.equal(await survivesRestart(), true);
+  phone.storage.setItem('ffcc:settings', JSON.stringify({ userId: 'u' })); // written by an old version
+  assert.equal(await survivesRestart(), true);
+  const { store } = await open();
+  for (const bad of [null, [], { settings: {} }, { app: 'ffcc' }, { app: 'ffcc', settings: 'x' }]) await assert.rejects(store.importBackup(bad));
+});
+
+test('[right] changing one league never touches another, and deleting a profile frees only its leagues', async () => {
+  const { store } = await open();
+  const p = await store.addProfile({ name: 'A', type: 'dynasty', rows: rows('A One') });
+  const q = await store.addProfile({ name: 'B', type: 'redraft', rows: rows('A One') });
+  store.updateMap('assignments', 'L1', p.id); store.updateMap('assignments', 'L2', q.id); store.updateMap('assignments', 'L3', p.id);
+  await store.deleteProfile(p.id);
+  assert.deepEqual((await open()).store.getState().settings.assignments, { L2: q.id });
+});
+
+test('[right] with storage completely blocked the app still works for the session', async () => {
+  phone.storage.quota = 0; phone.idb.failOpens = Infinity;
+  const { store } = await open();
+  store.updateMap('leagueTypes', 'L1', 'dynasty');
+  await store.addProfile({ name: 'A', type: 'dynasty', rows: rows('A One') });
+  assert.equal(store.getState().settings.leagueTypes.L1, 'dynasty');
+  assert.equal(store.getProfiles().length, 1);
+});
+
+test('[right] "Clear all data" really removes everything, token included', async () => {
+  const { app, store } = await open();
+  (await app('rankingsync.js')).setToken('synthetic-token');
+  store.setSettings({ userId: 'u' });
+  await store.addProfile({ name: 'A', type: 'dynasty', rows: rows('A One') });
+  await store.clearAllData();
+  assert.equal(phone.storage.map.size, 0);
+  assert.equal(phone.idb.data.size, 0);
+});

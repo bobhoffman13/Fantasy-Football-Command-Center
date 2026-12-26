@@ -22,7 +22,7 @@ export function mulberry32(seed) {
   };
 }
 
-const PRIOR_WEEKS = 3;     // shrink each team's mean toward the league mean (early-season noise)
+const PRIOR_WEEKS = 6;     // shrink each team's mean toward the league mean (early-season noise)
 const DEFAULT_MEAN = 110;
 const DEFAULT_SD = 22;
 const MIN_SD = 10;
@@ -40,13 +40,13 @@ export function buildScoreModel(model) {
     const pts = (model.history[t.rosterId] || []).filter((p) => p > 0);
     const n = pts.length;
     const raw = n ? pts.reduce((s, v) => s + v, 0) / n : leagueMean;
-    params[t.rosterId] = { mean: (raw * n + leagueMean * PRIOR_WEEKS) / (n + PRIOR_WEEKS) };
+    params[t.rosterId] = { mean: (raw * n + leagueMean * PRIOR_WEEKS) / (n + PRIOR_WEEKS), weeks: n };
     for (const p of pts) sq += (p - raw) ** 2;
     dof += Math.max(0, n - 1);
   }
   // A pooled week-to-week SD is far more stable than per-team SDs from ~10 games.
   const sd = dof > 0 ? Math.max(MIN_SD, Math.sqrt(sq / dof)) : DEFAULT_SD;
-  for (const id of Object.keys(params)) params[id].sd = sd;
+  for (const id of Object.keys(params)) { params[id].sd = sd; params[id].se = sd / Math.sqrt(params[id].weeks + PRIOR_WEEKS); }
   return { params, leagueMean, sd };
 }
 
@@ -113,11 +113,13 @@ export function simulatePlayoffs(model, { iterations = 10000, seed = 20261, tieb
     for (let i = 0; i < n; i++) {
       sim[i].wp = teams[i].wp; sim[i].pf = teams[i].pf; sim[i].pa = teams[i].pa; sim[i].i = i;
     }
+    // How good a team really is stays uncertain after a few weeks: draw it anew for every simulated season.
+    const S = P.map((p) => ({ mean: sampleScore({ mean: p.mean, sd: p.se }, rng), sd: p.sd }));
     const h2h = useH2h ? baseH2h.map((row) => row.map((r) => ({ ...r }))) : null;
     firstResult.fill(0);
 
     for (let wi = 0; wi < weeks.length; wi++) {
-      for (let i = 0; i < n; i++) scores[i] = sampleScore(P[i], rng);
+      for (let i = 0; i < n; i++) scores[i] = sampleScore(S[i], rng);
       for (const [a, b] of gamesByWeek[wi]) {
         const sa = scores[a];
         const sb = scores[b];

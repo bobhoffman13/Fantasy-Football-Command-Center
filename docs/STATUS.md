@@ -19,6 +19,11 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   `loadError` after a Setup connect; Home's new-leagues count after a failed load; `importBackup` toast after a failed write.
 - **Sprint 2 progress (2026-12-26), all on branches, nothing released:**
   - RC3 released (owner's conditional yes, conditions met): `ab590c8` = no-ff merge of `lead/kickoff` `4aa9c60`, tree equal to it. See Delivered.
+  - `lead/redraft-pickups` `847cd02` (sprint priority 4, next release candidate, needs the owner's yes): Home in redraft leagues names
+    one free player a week who would start (weekly projections), whom he replaces, points gained and the drop; ported from the research
+    pickups patch and adapted to RC3's kick-off rules (no started free player, locked starters stay, locked bench never dropped, deadline
+    or warning). 574 tests / 553 pass / 0 fail on Node 22 and 24 (13 new, a mutation check without the locks fails 4); smoke pass.
+    Independent review: running.
   - RC4 released (owner's yes): `df61b6c` = no-ff merge of `lead/rc-reliability` `784c122`, tree equal to it. See Delivered.
   - `lead/history` `5b37bf5` (priority 6): archive design, measured size of a synthetic year (2.4 MB history), recommendation for live activation
     in `docs/HISTORY.md`. Not scheduled; turning it on needs the owner.

@@ -54,6 +54,11 @@ export function pricesLookRight(map) {
   return priced.length >= all.length / 2 && (q < 1 || mean(ranked.slice(0, q)) > mean(ranked.slice(-q)));
 }
 
+// Rookie-pick rows of the same answer ("2027 1st (Early)", "2028 2nd"): they carry no Sleeper id. Kept beside the map as map.picks, [{ name, value }],
+// so the players' map and everything that reads it stay as they were; only the Trade lab reads them.
+const isPickRow = (e) => e?.player?.position === 'PICK' && typeof e.player.name === 'string' && Number(e.value) > 0;
+function withPicks(map, picks) { Object.defineProperty(map, 'picks', { value: Array.isArray(picks) ? picks : [], enumerable: false, configurable: true }); return map; }
+
 // Returns Map(sleeperId -> { value, overallRank, positionRank, trend }) or null on
 // any failure. Never throws.
 export async function getConsensusValues(params) {
@@ -62,7 +67,7 @@ export async function getConsensusValues(params) {
   if (inFlight.has(key)) return inFlight.get(key);
   if (!memCache.has(key)) { // the last answer stays on the phone, so opening the app again asks nobody
     const kept = await idbGet(`consensus:${key}`);
-    if (kept?.ts <= Date.now() && kept.entries?.length && !memCache.has(key)) memCache.set(key, { ts: kept.ts, map: new Map(kept.entries) });
+    if (kept?.ts <= Date.now() && kept.entries?.length && !memCache.has(key)) memCache.set(key, { ts: kept.ts, map: withPicks(new Map(kept.entries), kept.picks) });
     if (inFlight.has(key)) return inFlight.get(key);
   }
   const cached = memCache.get(key);
@@ -81,10 +86,10 @@ export async function getConsensusValues(params) {
       if (!res.ok) return cached ? cached.map : null;
       const data = await res.json();
       if (!Array.isArray(data)) return cached ? cached.map : null;
-      const map = new Map();
+      const map = new Map(), picks = [];
       for (const entry of data) {
         const sid = entry?.player?.sleeperId;
-        if (!sid) continue;
+        if (!sid) { if (isPickRow(entry)) picks.push({ name: entry.player.name, value: Number(entry.value) }); continue; }
         map.set(String(sid), {
           value: Number(entry.value) || 0,
           overallRank: Number(entry.overallRank) || null,
@@ -93,8 +98,9 @@ export async function getConsensusValues(params) {
         });
       }
       if (!map.size || !pricesLookRight(map)) return cached ? cached.map : null;
+      withPicks(map, picks);
       memCache.set(key, { ts: Date.now(), map });
-      idbSet(`consensus:${key}`, { ts: Date.now(), entries: [...map] }); // fire and forget
+      idbSet(`consensus:${key}`, { ts: Date.now(), entries: [...map], picks }); // fire and forget
       return map;
     } catch {
       // Network error / CORS / bad JSON — consensus is optional, so swallow it.

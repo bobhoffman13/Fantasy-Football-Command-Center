@@ -36,20 +36,23 @@ async function prepare(leagueId) {
   const built = buildTradeLab({ league: ctx.league, leagueType: leagueTypeOf(leagueId), rosters: ctx.rosters, usersById: ctx.usersById, players: ctx.players, consensus,
     rankingLookup: ctx.rankingLookup, tradedPicks: picks || [], nflState: session.nflState, myUserId: settings.userId, curves: params.ppg });
   if (built.ok && !picks) built.notes.push('Traded picks could not be loaded; every pick is shown with its original team.');
-  return { built, params };
+  const pickRows = consensus?.picks?.length ? consensus.picks : null;
+  if (built.ok) built.notes.push(pickRows ? `Pick prices come from FantasyCalc's own pick values (${pickRows.length} rows), put on the same scale as the players; a round it does not price uses the lab's pick table.`
+    : 'FantasyCalc gave no pick values this time; picks are priced from the lab\'s pick table.');
+  return { built, params, pickRows };
 }
 
 async function start(body, leagueId, alive) {
   const label = span({ class: 'muted small' }, 'Loading your league…');
   mount(body, loadingBlock('Loading your league…'));
   try {
-    const { built, params } = await prepare(leagueId);
+    const { built, params, pickRows } = await prepare(leagueId);
     if (!alive()) return;
     if (!built.ok) { mount(body, emptyBlock(built.reason)); return; }
     const progress = div({ class: 'tl-progress' }, label, el('progress', { max: 1, value: 0 }));
     mount(body, progress);
     const bits = progress.querySelector('progress');
-    const out = await runTradeLab(built, { params, cancelled: () => !alive(), onProgress: ({ done, total, label: t }) => { label.textContent = `${t}…`; bits.max = total || 1; bits.value = done; } });
+    const out = await runTradeLab(built, { params, pickRows, cancelled: () => !alive(), onProgress: ({ done, total, label: t }) => { label.textContent = `${t}…`; bits.max = total || 1; bits.value = done; } });
     if (out.cancelled || !alive()) return;
     mount(body, result(built, out, () => start(body, leagueId, alive)));
   } catch (e) {

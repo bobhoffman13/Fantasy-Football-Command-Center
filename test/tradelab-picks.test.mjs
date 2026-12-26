@@ -1,0 +1,83 @@
+// Pick prices in the Trade lab from FantasyCalc's own pick rows. Invented players, picks and league only.
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { launch, phone, json, settle } from './audit/platform/harness.mjs';
+import { marketPickValue } from '../js/lib/tradelab.js';
+import * as desk from '../prototypes/trade/d-trades/desk.mjs';
+import * as picksMod from '../prototypes/trade/c-picks/picks.mjs';
+import * as leagueMod from '../test/shared/js/league.mjs';
+import { picks as pickParams } from '../prototypes/trade/b-valuation/params.mjs';
+
+const mods = { desk, picksMod, leagueMod };
+const P = { isDynasty: true, numQbs: 2, numTeams: 12, ppr: 0.5 };
+const row = (id, value, extra = {}) => ({ player: { sleeperId: id, name: `Invented ${id}`, position: 'WR', ...extra }, value, overallRank: 1, positionRank: 1 });
+const pickRow = (name, value) => ({ player: { sleeperId: null, name, position: 'PICK' }, value, overallRank: null, positionRank: null });
+
+beforeEach(() => phone.wipe());
+
+test('FantasyCalc pick rows are kept beside the players, not mixed in, and survive a restart without signal', async () => {
+  const players = Array.from({ length: 30 }, (_, i) => row(String(9100 + i), 9000 - i * 250));
+  phone.routes = [[/fantasycalc/, () => json([...players, pickRow('2027 1st (Early)', 5000), pickRow('2028 2nd', 1200), pickRow('not a pick', 900)])]];
+  const map = await (await launch()('api/fantasycalc.js')).getConsensusValues(P);
+  assert.equal(map.size, 30, 'only players are entries of the map');
+  assert.ok([...map.keys()].every((k) => /^91\d\d$/.test(k)));
+  assert.deepEqual(map.picks.map((p) => p.name), ['2027 1st (Early)', '2028 2nd', 'not a pick'], 'every PICK row is kept; the price reader skips names it cannot read');
+  await settle();
+  phone.routes = [[/./, () => { throw new Error('offline'); }]];
+  const again = await (await launch()('api/fantasycalc.js')).getConsensusValues(P);
+  assert.equal(again.size, 30); assert.equal(again.picks.length, 3, 'the phone copy keeps the pick rows');
+});
+
+test('an answer without pick rows gives an empty pick list', async () => {
+  const players = Array.from({ length: 30 }, (_, i) => row(String(9100 + i), 9000 - i * 250));
+  phone.routes = [[/fantasycalc/, () => json(players)]];
+  const map = await (await launch()('api/fantasycalc.js')).getConsensusValues(P);
+  assert.deepEqual(map.picks, []);
+});
+
+// A small invented dynasty league, built straight in the engine's shape.
+function league({ sf = true, teams = 10 } = {}) {
+  const lg = { league_id: '9000', season: '2026', status: 'complete', total_rosters: teams, roster_positions: ['QB', 'RB', 'WR', 'TE', 'FLEX', ...(sf ? ['SUPER_FLEX'] : []), 'BN', 'BN'],
+    scoring_settings: { rec: 0.5 }, settings: { type: 2, draft_rounds: 3 } };
+  const T = Array.from({ length: teams }, (_, i) => ({ rosterId: i + 1, strength: i, players: [], picks: [] }));
+  const list = new Map(Array.from({ length: 200 }, (_, i) => [String(9100 + i), Math.round(9800 * Math.exp(-0.02 * i))]));
+  return { L: { league: lg, teams: T, season: 2026, universe: { players: [] } }, list };
+}
+const ROWS = [['2027 1st (Early)', 5300], ['2027 1st (Mid)', 3500], ['2027 1st (Late)', 2800], ['2027 2nd', 1500], ['2028 1st', 2400], ['2029 1st', 2050]].map(([name, value]) => ({ name, value }));
+
+test('a priced pick costs what a player of the same FantasyCalc value costs in the lab', () => {
+  const b = league(), m = marketPickValue(b, ROWS, pickParams, mods);
+  assert.ok(m, 'rows that can be read give prices'); assert.equal(m.summary.rows, 6);
+  const values = [...b.list.values()].sort((x, y) => y - x);
+  for (const pick of [{ season: 2027, round: 1, origRosterId: 1 }, { season: 2027, round: 1, origRosterId: 10 }, { season: 2027, round: 2, origRosterId: 5 }, { season: 2028, round: 1, origRosterId: 3 }]) {
+    const v = m.pickValue(pick); assert.equal(v.source, 'FantasyCalc'); assert.ok(v.market > 0);
+    const i = values.findIndex((x) => x <= v.market); // the listed player at or just below the pick's FantasyCalc value
+    assert.ok(v.price <= desk.rankToValue(i) + 1e-6 && v.price >= desk.rankToValue(i + 1) - 1e-6, `${pick.season} round ${pick.round}: price between its neighbours`);
+  }
+  const worst = m.pickValue({ season: 2027, round: 1, origRosterId: 1 }), best = m.pickValue({ season: 2027, round: 1, origRosterId: 10 });
+  assert.ok(worst.price > best.price, 'the weakest team\'s first (an early pick) costs more than the strongest team\'s');
+  assert.ok(m.pickValue({ season: 2027, round: 1, origRosterId: 5 }).price > m.pickValue({ season: 2028, round: 1, origRosterId: 5 }).price * 0.9, 'a first a year later is not priced above this year\'s by much');
+});
+
+test('a round FantasyCalc does not price keeps the lab\'s pick table, and growth keeps the table\'s shape', () => {
+  const b = league(), m = marketPickValue(b, ROWS, pickParams, mods);
+  const table = picksMod.createPicks({ params: pickParams, league: b.L.league, teams: b.L.teams, nextDraft: 2027 });
+  const third = { season: 2027, round: 3, origRosterId: 4 };
+  assert.deepEqual(m.pickValue(third), table.pickValue(third), 'no 3rd-round row: the table decides');
+  const first = { season: 2028, round: 1, origRosterId: 4 }, v = m.pickValue(first), t = table.evaluate(first), tv = table.pickValue(first);
+  const k = v.price / t.price; assert.ok(Math.abs(v.price12 - tv.price12 * k) < 1e-6 && Math.abs(v.price24 - tv.price24 * k) < 1e-6);
+  assert.equal(m.summary.priced >= 1 && m.summary.fallback >= 1, true);
+});
+
+test('nothing to use gives null: no rows, unreadable rows, redraft, no listed players', () => {
+  const b = league();
+  assert.equal(marketPickValue(b, null, pickParams, mods), null);
+  assert.equal(marketPickValue(b, [{ name: 'Invented Player', value: 3000 }], pickParams, mods), null);
+  assert.equal(marketPickValue({ ...b, L: { ...b.L, league: { ...b.L.league, settings: { type: 0 } } } }, ROWS, pickParams, mods), null);
+  assert.equal(marketPickValue({ ...b, list: new Map() }, ROWS, pickParams, mods), null);
+});
+
+test('1QB reads the same rows for its own format', () => {
+  const b = league({ sf: false }), m = marketPickValue(b, ROWS, pickParams, mods);
+  assert.equal(m.pickValue({ season: 2027, round: 1, origRosterId: 2 }).source, 'FantasyCalc');
+});

@@ -235,7 +235,8 @@ put('fantasycalc.json', overall.filter((p) => p.position !== 'K' && p.position !
   overallRank: i + 1,
   positionRank: null,
   trend30Day: ((i * 37) % 200) - 100,
-})));
+})).concat([['1st (Early)', 5200], ['1st (Mid)', 3500], ['1st', 3000], ['1st (Late)', 2800], ['2nd', 1700], ['3rd', 1100]].flatMap(([r, v]) => [2027, 2028, 2029] // pick rows: no Sleeper id
+  .map((y, k) => ({ player: { id: 9000 + y * 10 + v % 7, name: `${y} ${r}`, sleeperId: null, position: 'PICK', maybeTeam: null }, value: Math.round(v * 0.85 ** k), overallRank: null, positionRank: null, trend30Day: 0 })))));
 
 // --- rankings CSVs the test uploads like the owner would ---
 const q = (s) => `"${String(s).replace(/"/g, '""')}"`;

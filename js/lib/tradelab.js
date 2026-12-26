@@ -25,11 +25,15 @@ const signed = (x, d = 1) => `${x >= 0 ? '+' : '-'}${Math.abs(x).toFixed(d)}`;
 const whole = (x) => `${x >= 0 ? '+' : '-'}${Math.round(Math.abs(x)).toLocaleString('en-US')}`;
 
 // built: the result of buildTradeLab(). options.params: loadLabParams() result. onProgress({ done, total, label }), cancelled() -> true to stop early.
-export async function runTradeLab(built, { params, onProgress = () => {}, cancelled = () => false, sims = SIMS, show = SHOW } = {}) {
+// pickRows: FantasyCalc's own pick rows ([{ name, value }], getConsensusValues(...).picks). With them every pick costs what that list says, put on the lab's
+// price scale like a player of the same FantasyCalc value; without them (or for a round the list does not price) the lab's pick table decides, as before.
+export async function runTradeLab(built, { params, pickRows = null, onProgress = () => {}, cancelled = () => false, sims = SIMS, show = SHOW } = {}) {
   const t0 = Date.now();
-  const [desk, trades, context] = await Promise.all([import('../../prototypes/trade/d-trades/desk.mjs'), import('../../prototypes/trade/d-trades/trades.mjs'), import('../../prototypes/trade/d-trades/context.mjs')]);
+  const [desk, trades, context, picksMod, leagueMod] = await Promise.all([import('../../prototypes/trade/d-trades/desk.mjs'), import('../../prototypes/trade/d-trades/trades.mjs'), import('../../prototypes/trade/d-trades/context.mjs'),
+    import('../../prototypes/trade/c-picks/picks.mjs'), import('../../test/shared/js/league.mjs')]);
   onProgress({ done: 0, total: 1, label: 'Setting up the league' }); await tick();
-  const D = desk.createTradeDesk(built.L, { me: built.me, week: built.week, inSeason: built.inSeason, aging: params.aging, picks: params.picks, sims, list: built.list, views: built.views });
+  const market = marketPickValue(built, pickRows, params.picks, { desk, picksMod, leagueMod });
+  const D = desk.createTradeDesk(built.L, { me: built.me, week: built.week, inSeason: built.inSeason, aging: params.aging, picks: params.picks, sims, list: built.list, views: built.views, ...(market ? { pickValue: market.pickValue } : {}) });
   const partners = built.L.teams.map((t) => t.rosterId).filter((id) => id !== built.me), found = [];
   let error = null;
   const stop = blockedReason(built), search = stop ? [] : partners;
@@ -45,9 +49,30 @@ export async function runTradeLab(built, { params, onProgress = () => {}, cancel
     if (picked.length >= show) break;
   }
   const withMarket = context.withContext(D, picked, built.raw), mine = context.rosterSummary(D, built.me);
-  return { cancelled: false, ms: Date.now() - t0, blocked: stop,
+  return { cancelled: false, ms: Date.now() - t0, blocked: stop, pickPrices: market ? market.summary : null,
     roster: { ...mine, best: mine.best.map((r) => ({ ...r, name: D.who(r.id)?.name ?? r.id })), notes: describeRosterShort(mine) }, proposals: withMarket.map((p) => present(D, p, trades, context, built)), candidates: found.length, error: error ? String(error.message || error) : null };
 }
+// Pick prices from FantasyCalc's pick rows. FantasyCalc's number is turned into the rank it would have among the league's listed players (between the two
+// players it falls between), and that rank into the lab's price, exactly as a player is priced. Growth over the next two years keeps the shape of the pick table.
+// Returns null when there is nothing to use. mods: the engine modules (desk, picksMod, leagueMod), passed in so this file loads none of them up front.
+export function marketPickValue(built, rows, picksParams, { desk, picksMod, leagueMod }) {
+  const L = built?.L; if (!rows?.length || !picksParams || !L || leagueMod.leagueKind(L.league) !== 'dynasty' || !built.list?.size) return null;
+  const format = leagueMod.isSuperflex(L.league) ? 'superflex' : 'oneQb', prices = picksMod.pricesFromNames(rows, { source: 'FantasyCalc', format, n: L.teams.length });
+  if (!prices.used) return null;
+  const board = picksMod.createPicks({ params: picksParams, league: L.league, teams: L.teams, nextDraft: leagueMod.nextDraftOf(L), prices });
+  const values = [...built.list.values()].filter((v) => v > 0).sort((a, b) => b - a), last = Math.max(values.length, desk.CURVE.unlisted);
+  const rankOf = (x) => { if (x >= values[0]) return 1; for (let i = 0; i + 1 < values.length; i++) if (x >= values[i + 1]) return i + 1 + (values[i] - x) / (values[i] - values[i + 1] || 1); return last; };
+  const seen = new Map(); let priced = 0, fallback = 0;
+  const pickValue = (pick) => {
+    const k = desk.keyOf(pick); if (seen.has(k)) return seen.get(k);
+    const v = board.pickValue(pick), e = board.evaluate(pick); let out = v;
+    if (e.status !== 'used' && e.market > 0 && e.price > 0) { const price = desk.rankToValue(rankOf(e.market)); out = { ...v, price, price12: v.price12 * (price / e.price), price24: v.price24 * (price / e.price), market: e.market, source: 'FantasyCalc' }; priced++; }
+    else if (e.status !== 'used') fallback++;
+    seen.set(k, out); return out;
+  };
+  return { pickValue, summary: { source: 'FantasyCalc', rows: prices.used, get priced() { return priced; }, get fallback() { return fallback; } } };
+}
+
 // Rules of the league that make every proposal impossible today (the engine would reject each one with the same reason).
 export function blockedReason(built) {
   const set = built.L.league.settings || {}, last = Number(set.trade_deadline) || 99;

@@ -223,6 +223,7 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
     const redraft = await lab(LEAGUE_IDS[1], 'tradelab (redraft league active)');
     assert.equal(await page.locator('.tradelab select option').count(), 1, 'only dynasty leagues can be picked');
     assert.match(redraft, /Smoke Dynasty SF/);
+    assert.match(await page.locator('.tradelab .tl-notes').textContent(), /Pick prices come from FantasyCalc's own pick values \(18 rows\)/, 'the pick rows of the FantasyCalc answer reach the lab');
     // The offseason: the deadline no longer applies and the engine has to produce ideas.
     await page.evaluate(async () => { const s = await import('/js/store.js'); s.setSession({ nflState: { ...s.getState().session.nflState, season_type: 'off', week: 0, display_week: 0 } }); });
     const off = await lab(LEAGUE_IDS[0], 'tradelab (offseason)');

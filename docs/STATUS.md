@@ -50,9 +50,11 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   kick-off kept offering expired moves (a return within the 10-minute reload threshold re-rendered nothing). New `js/lib/clockwatch.js`: ONE timer for the
   next boundary (`nextBoundary`: next kick-off, or the list turning 6 h old) plus a check on visibilitychange/focus/pageshow against Date.now() (a timer iOS
   delayed or suspended does not matter); it re-asks the scores list (2-minute cache) and repaints only when the shown text changes, no loading screen, no
-  polling; it removes itself when the screen is left. (B) CONFIRMED and fixed: `MIN_GAMES_FOR_BYE = 8` let 8 or 12 of 16 games, or a window missing, claim
-  byes. A bye now needs a list proven whole: regular season weeks 5-14, every entry valid, real distinct teams, 2/4/6 teams left over (32 - 2 x games);
-  otherwise unknown. Residual: one omitted game in a two-bye week looks the same as that week. (C) CONFIRMED and fixed: an estimated week
+  polling; it removes itself when the screen is left. (B) CONFIRMED and fixed: `MIN_GAMES_FOR_BYE = 8` let 8 or 12 of 16 games, or a window missing, claim byes, and a completeness check cannot be proven from the list
+  (a list cut short looks like a bye week). The scores list now NEVER asserts a bye: a team not in it is unknown ("No game found for X this week (bye?): check
+  Sleeper", locked null, `noGame`). A bye starter that Sleeper's bye week or the user's own weekly file shows (no row for his team) is advised exactly as before the
+  clock (named, must kept, no warning about him); proven by `actionplan-clock` against the no-clock baseline. Retry: a failed first fetch or an old list with games
+  to settle is asked again after 60 s (`nextCheck`), also on return to the app. A started game stays locked even if its metadata says delayed/suspended. (C) CONFIRMED and fixed: an estimated week
   (`_fallback`) in season gave silence; it now shows the unknown warning (`gamesExpected`). Metadata status postponed/suspended/delayed is now treated as
   postponed. Tests: `clockwatch`, `kickoff-open` (render first, advance the clock, fire timer/visibility), `gameclock`, browser `test/smoke/kickoff.mjs`.
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).

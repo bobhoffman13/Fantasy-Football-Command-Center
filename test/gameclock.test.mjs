@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { gameStatus, gameLabel, nextLock, nextBoundary, gamesRequest, gamesExpected, formatKickoff, POSTPONED_AFTER_MS, STALE_AFTER_MS } from '../js/lib/gameclock.js';
+import { gameStatus, gameLabel, nextLock, nextBoundary, nextCheck, RETRY_MS, gamesRequest, gamesExpected, formatKickoff, POSTPONED_AFTER_MS, STALE_AFTER_MS } from '../js/lib/gameclock.js';
 import { game, week, T0, HOUR } from './helpers/games.mjs';
 
 const before = T0 - 2 * HOUR;
@@ -43,10 +43,12 @@ test('over: complete or is_over, locked', () => {
   }
 });
 
-test('bye: team absent from a full list, and can be moved freely', () => {
+test('a team absent from the list is unknown ("no game found"), never a bye and never movable', () => {
   const s = gameStatus(week(), 'CLE', before, before);
-  assert.equal(s.state, 'bye');
-  assert.equal(s.locked, false);
+  assert.equal(s.state, 'unknown');
+  assert.equal(s.locked, null);
+  assert.equal(s.noGame, true);
+  assert.match(s.reason, /No game found for CLE this week \(bye\?\): check Sleeper/);
 });
 
 test('a short or malformed list proves no bye: unknown', () => {
@@ -111,7 +113,7 @@ test('stale data about a game still to come is unknown, a kick-off that has pass
 
 test('labels stay short and unknown stays quiet', () => {
   assert.equal(gameLabel(gameStatus(week(), 'DAL', T0 + 1, T0)), 'Locked');
-  assert.equal(gameLabel(gameStatus(week(), 'CLE', before, before)), 'Bye');
+  assert.equal(gameLabel(gameStatus(week(), 'CLE', before, before)), null, 'no game found stays quiet; the advice carries the warning');
   assert.equal(gameLabel(gameStatus(week([game('DAL', 'PHI', { status: 'complete' })]), 'DAL', T0 + 5 * HOUR, T0)), 'Final');
   assert.equal(gameLabel(gameStatus(null, 'DAL', before)), null);
   assert.match(gameLabel(gameStatus(week(), 'DAL', before, before)), /\d/);
@@ -164,72 +166,51 @@ test('gamesRequest: an estimated week (fallback) is not asked for', () => {
   assert.equal(gamesRequest({ season_type: 'regular', season: '2026', week: 16, _fallback: true }), null);
 });
 
-// --- a bye is claimed only when the list is plausibly the whole week ---------------------------------------------------
+// --- the scores list never claims a bye: a list cut short looks exactly like a bye week ---------------------------------
 
 const ALL_TEAMS = ['ARI', 'ATL', 'BAL', 'BUF', 'CAR', 'CHI', 'CIN', 'CLE', 'DAL', 'DEN', 'DET', 'GB', 'HOU', 'IND', 'JAX', 'KC',
   'LAC', 'LAR', 'LV', 'MIA', 'MIN', 'NE', 'NO', 'NYG', 'NYJ', 'PHI', 'PIT', 'SEA', 'SF', 'TB', 'TEN', 'WAS'];
-// A whole week invented from the 32 teams: `byes` of them do not play. Games are stamped with the given week.
 function fullWeek({ byes = [], wk = 10, type = 'regular' } = {}) {
   const playing = ALL_TEAMS.filter((t) => !byes.includes(t));
   const out = [];
   for (let i = 0; i < playing.length; i += 2) out.push({ ...game(playing[i], playing[i + 1]), week: wk, season_type: type });
   return out;
 }
-const isBye = (scores, t = 'CLE') => gameStatus(scores, t, before, before).state === 'bye';
+// Every team the list does not name, as the clock sees it: none may be "bye", all unknown and not movable.
+const missingStates = (scores) => ALL_TEAMS.filter((t) => !scores.some((g) => g?.metadata && (g.metadata.home_team === t || g.metadata.away_team === t)))
+  .map((t) => gameStatus(scores, t, before, before));
+const neverBye = (scores, why) => {
+  const m = missingStates(scores);
+  assert.ok(m.length > 0, `${why}: some team is missing`);
+  for (const s of m) { assert.equal(s.state, 'unknown', why); assert.equal(s.locked, null, why); assert.notEqual(s.state, 'bye'); }
+};
 
-test('bye: a whole week with 2, 4 or 6 byes proves the bye, and the six-bye maximum is allowed', () => {
-  for (const byes of [['CLE', 'TEN'], ['CLE', 'TEN', 'JAX', 'WAS'], ['CLE', 'TEN', 'JAX', 'WAS', 'NYJ', 'LAC']]) {
-    const w = fullWeek({ byes });
-    assert.equal(isBye(w), true, `${byes.length} byes`);
-    assert.equal(gameStatus(w, 'DAL', before, before).state, 'upcoming', 'a team that plays is not a bye');
+test('no bye from the list: a real bye week, a 14-game week minus one game, a 2-bye week minus one or two games, eight or twelve of sixteen', () => {
+  const four = fullWeek({ byes: ['CLE', 'TEN', 'JAX', 'WAS'] }); // 14 games
+  const two = fullWeek({ byes: ['CLE', 'TEN'] }); // 15 games
+  neverBye(four, 'a real four-bye week');
+  neverBye(four.slice(1), '14 games minus one');
+  neverBye(two, 'a real two-bye week');
+  neverBye(two.slice(1), '2-bye week minus one game');
+  neverBye(two.slice(2), '2-bye week minus two games');
+  neverBye(two.slice(0, 8), 'eight valid games');
+  neverBye(two.slice(0, 12), 'twelve of sixteen');
+  neverBye(two.filter((g, i) => i >= 7), 'a whole kick-off window missing');
+  neverBye(fullWeek({ byes: ['CLE', 'TEN', 'JAX', 'WAS', 'NYJ', 'LAC'] }), 'six byes');
+});
+
+test('no bye from the list in any week or season type, for junk entries, duplicates or unknown teams', () => {
+  const base = fullWeek({ byes: ['CLE', 'TEN'] });
+  for (const wk of [1, 4, 5, 14, 15, 18]) neverBye(fullWeek({ byes: ['CLE', 'TEN'], wk }), `week ${wk}`);
+  neverBye(fullWeek({ byes: ['CLE', 'TEN'], wk: 3, type: 'post' }), 'post-season');
+  neverBye([{ ...game('KC', 'BUF'), week: 1, season_type: 'post' }], 'one play-off game');
+  neverBye([...base, null, 'x', { metadata: { home_team: 'DAL' } }], 'junk entries');
+  neverBye([...base, base[0]], 'a game twice');
+  for (const t of ['FA', 'XYZ', 'TBD']) {
+    const s = gameStatus(base, t, before, before);
+    assert.equal(s.state, 'unknown', t);
+    assert.notEqual(s.noGame, true, `${t} is not an NFL team: not even "no game found"`);
   }
-  for (const wk of [5, 14]) assert.equal(isBye(fullWeek({ byes: ['CLE', 'TEN'], wk })), true, `week ${wk}`);
-});
-
-test('bye: eight valid games of a larger schedule, or twelve of sixteen, prove nothing', () => {
-  const w = fullWeek({ byes: ['CLE', 'TEN', 'JAX', 'WAS'] }); // 14 games
-  assert.equal(isBye(w.slice(0, 8)), false, 'eight games');
-  assert.equal(gameStatus(w.slice(0, 8), 'CLE', before, before).state, 'unknown');
-  assert.equal(isBye(fullWeek({ byes: ['CLE', 'TEN', 'JAX', 'WAS', 'NYJ', 'LAC'] }).slice(0, 12)), false, 'twelve of sixteen');
-  assert.equal(isBye(w.slice(0, 12)), false, 'ten missing teams');
-  assert.equal(isBye(w.slice(0, 11)), false, 'an odd game count leaves no sensible number of byes');
-});
-
-test('bye: a whole kick-off window missing from the list is not a bye week', () => {
-  const w = fullWeek({ byes: ['CLE', 'TEN'] }); // 15 games
-  const noEarlyWindow = w.filter((g, i) => i >= 7); // seven early games gone: 16 missing teams
-  assert.equal(isBye(noEarlyWindow), false);
-  assert.equal(gameStatus(noEarlyWindow, 'ARI', before, before).state, 'unknown', 'ARI played in the missing window')
-  assert.equal(isBye(w.filter((g, i) => i >= 3)), false, 'three games gone: eight missing teams');
-});
-
-test('bye: an odd or oversized number of missing teams, junk entries, duplicates and unknown teams all give unknown', () => {
-  const base = fullWeek({ byes: ['CLE', 'TEN', 'JAX', 'WAS'] });
-  assert.equal(isBye(base), true, 'the control: this list is trusted');
-  assert.equal(isBye(fullWeek({ byes: ['CLE', 'TEN', 'JAX', 'WAS', 'NYJ', 'LAC', 'DEN', 'KC'] })), false, 'eight byes never happen');
-  assert.equal(isBye([...base, null]), false, 'a null entry');
-  assert.equal(isBye([...base, { metadata: { home_team: 'DAL' } }]), false, 'a game with one team');
-  assert.equal(isBye([...base, 'x']), false);
-  assert.equal(isBye([...base, base[0]]), false, 'the same game twice');
-  assert.equal(isBye(base.map((g, i) => (i === 0 ? { ...g, metadata: { ...g.metadata, away_team: base[1].metadata.home_team } } : g))), false, 'a team in two games');
-  assert.equal(isBye(base.map((g, i) => (i === 0 ? { ...g, metadata: { ...g.metadata, away_team: 'ZZZ' } } : g))), false, 'a team nobody knows');
-  assert.equal(isBye(base.map((g, i) => (i === 0 ? { ...g, metadata: { ...g.metadata, away_team: g.metadata.home_team } } : g))), false, 'a team against itself');
-  assert.equal(isBye(base.map((g, i) => (i === 0 ? { ...g, week: 11 } : g))), false, 'games of two different weeks');
-  assert.equal(isBye(base.map(({ week: _w, ...g }) => g)), false, 'no week on the games');
-});
-
-test('bye: only in weeks that can have byes; elsewhere a missing team is unknown, never a bye', () => {
-  const byes = ['CLE', 'TEN'];
-  for (const wk of [1, 2, 3, 4, 15, 16, 17, 18]) assert.equal(isBye(fullWeek({ byes, wk })), false, `week ${wk}`);
-  assert.equal(gameStatus(fullWeek({ byes, wk: 18 }), 'CLE', before, before).state, 'unknown');
-  for (const wk of [1, 2, 3, 4, 10, 18]) assert.equal(isBye(fullWeek({ byes, wk, type: 'post' })), false, `post-season ${wk}`);
-  // the post-season list of one game: the team that is out is not "on bye"
-  assert.equal(isBye([{ ...game('KC', 'BUF'), week: 1, season_type: 'post' }]), false);
-});
-
-test('bye: a team that is not an NFL team (free agent, unknown) is never on bye', () => {
-  const w = fullWeek({ byes: ['CLE', 'TEN'] });
-  for (const t of ['FA', 'XYZ', 'TBD']) assert.equal(gameStatus(w, t, before, before).state, 'unknown', t);
 });
 
 test('team abbreviations: the list and the app may disagree (JAC/JAX, WSH/WAS, LA/LAR) without making a team look missing', () => {
@@ -239,24 +220,26 @@ test('team abbreviations: the list and the app may disagree (JAC/JAX, WSH/WAS, L
     return { ...g, metadata: m };
   });
   for (const t of ['JAX', 'JAC', 'WAS', 'WSH', 'LAR', 'LA']) assert.equal(gameStatus(w, t, before, before).state, 'upcoming', t);
-  assert.equal(isBye(w), true, 'and the list still proves the real bye');
 });
 
-test('bye: a list that shrinks to a real bye is still handled the way real Sleeper lists are shaped (a legitimate week 10 sample)', () => {
-  // Real week-17 shapes have all 16 games; the same shape minus two games, restamped as week 10, is a bye week of four teams.
-  const w = fullWeek({ byes: [] }).slice(2).map((g) => ({ ...g, week: 10 }));
-  assert.equal(w.length, 14);
-  const gone = ALL_TEAMS.filter((t) => !w.some((g) => g.metadata.home_team === t || g.metadata.away_team === t));
-  assert.equal(gone.length, 4);
-  assert.equal(isBye(w, gone[0]), true);
+test('a started game stays locked whatever its metadata status says; a called-off one that has not started is postponed', () => {
+  for (const g of [game('DAL', 'PHI', { status: 'in_game', scheduled: 'delayed' }), game('DAL', 'PHI', { started: true, scheduled: 'suspended' }),
+    game('DAL', 'PHI', { live: true, scheduled: 'delayed' })]) {
+    const s = gameStatus(week([g]), 'DAL', before, before);
+    assert.equal(s.state, 'started'); assert.equal(s.locked, true);
+  }
+  const over = gameStatus(week([game('DAL', 'PHI', { over: true, scheduled: 'suspended' })]), 'DAL', T0 + 5 * HOUR, T0);
+  assert.equal(over.locked, true);
+  assert.equal(gameStatus(week([game('DAL', 'PHI', { status: 'in_game', canceled: true })]), 'DAL', before, before).locked, null, 'canceled still comes first');
 });
 
 test('nextBoundary: the earliest kick-off still ahead, or when the list turns old, never the past', () => {
   const w = week([game('DAL', 'PHI', { at: T0 + 3 * HOUR }), game('SEA', 'SF', { at: T0 + 8 * HOUR })]);
   assert.equal(nextBoundary(w, T0 - HOUR, T0 - HOUR), T0, 'the early games');
   assert.equal(nextBoundary(w, T0 + HOUR, T0 + HOUR), T0 + 3 * HOUR, 'the next one after the early games');
-  assert.equal(nextBoundary(w, T0 + 4 * HOUR, T0 + 4 * HOUR), T0 + 8 * HOUR);
-  assert.equal(nextBoundary(w, T0 + 9 * HOUR, T0 + 9 * HOUR), null, 'everything has kicked off');
+  assert.equal(nextBoundary(w, T0 + 4 * HOUR, T0 + 4 * HOUR), T0 + 4 * HOUR + 1, 'the 4 h mark of the early games, when "started by the clock" turns postponed');
+  assert.equal(nextBoundary(w, T0 + 5 * HOUR, T0 + 5 * HOUR), T0 + 7 * HOUR + 1, 'then the DAL game');
+  assert.equal(nextBoundary(w, T0 + 13 * HOUR, T0 + 13 * HOUR), null, 'everything has kicked off and been judged');
   assert.equal(nextBoundary(w, T0 - HOUR, T0 - 6.5 * HOUR), T0 - HOUR / 2 + 1, 'the list turns old (6 hours) before the kick-off')
   assert.equal(nextBoundary(null, T0), null);
   assert.equal(nextBoundary([], T0), null);
@@ -277,4 +260,13 @@ test('postponed: the feed naming the game as postponed, suspended or delayed in 
     assert.equal(s.state, 'postponed', scheduled);
     assert.equal(s.locked, null);
   }
+});
+
+test('nextCheck: no clock out of season, a retry in a minute for a failed or old list, otherwise the next boundary', () => {
+  assert.equal(nextCheck(undefined, T0), null);
+  assert.equal(nextCheck(null, T0), T0 + RETRY_MS, 'the first fetch failed');
+  assert.equal(nextCheck(week(), T0 - HOUR, T0 - HOUR), T0);
+  const old = T0 - 8 * HOUR;
+  assert.equal(nextCheck(week(), T0 - HOUR, old), T0 - HOUR + RETRY_MS, 'a list older than 6 h with games still to come');
+  assert.equal(nextCheck(week(), T0 + 20 * HOUR, old), null, 'an old list but nothing left to settle: no retry loop');
 });

@@ -243,3 +243,54 @@ test('Lineup with an estimated NFL week warns that kick-offs are unknown', async
   const v = await renderView('lineupview');
   assert.match(pickup(v), /Kick-off times unavailable: check Sleeper before changing/);
 });
+
+// --- review follow-ups ---------------------------------------------------------------------------------------------------
+
+test('Lineup: the first scores fetch failed; a minute later it succeeds and the locks appear without a reload', async () => {
+  const v = await openLineup({ routes: () => null }); // the scores route answers 404 (null is not a list)
+  extraRoutes.length = 0; // every scores request is a 404 now
+  assert.doesNotMatch(slots(v).join(' | '), /Locked/);
+  assert.match(pickup(v), /Kick-off times unavailable/);
+  assert.ok(pending().some((x) => Math.abs(x.ms - 60_250) < 1000), `a retry is armed for a minute (${pending().map((x) => x.ms)})`);
+  extraRoutes.push([/api\.sleeper\.com\/scores\/nfl\/regular\/2027\/10$/, games({ early: ['DEN'], kick: -HOUR, over: {} })]);
+  advance(61_000);
+  await fireTimer();
+  assert.match(slots(v).join(' | '), new RegExp(`${n('rEarly')}.*Locked`), 'the locks appeared without a reload');
+  assert.ok(scoreFetches() >= 2);
+});
+
+test('Lineup: a retry is not a loop: a good list arms the next kick-off, not another minute', async () => {
+  const v = await openLineup({ routes: () => games({ early: ['DEN'] }) });
+  assert.ok(pending().every((x) => Math.abs(x.ms - 60_250) > 1000));
+  assert.ok(v.host);
+});
+
+test('Lineup: an older load that finishes last (league switched while it loaded) neither stops the newer watcher nor mounts old data', async () => {
+  const view = await import('../js/views/lineupview.js');
+  const w = await setWorld({
+    players: P, rankings: rank(['q1', 'rEarly', 'fOpen', 'fEarly', 'rLate', 'w1']),
+    rosters: [{ players: ['q1', 'rEarly', 'rLate', 'w1'], starters: ['q1', 'rEarly', 'rLate'] }, opp], league: { roster_positions: ['QB', 'RB', 'RB', 'BN', 'BN'] },
+  });
+  const second = { ...w.league, league_id: '999000000000000001', name: 'Second league' };
+  w.store.setSession({ leagues: [w.league, second] });
+  w.store.updateMap('assignments', second.league_id, w.store.getProfiles()[0].id);
+  w.store.updateMap('leagueTypes', second.league_id, 'dynasty');
+  let release; const gate = new Promise((r) => { release = r; });
+  extraRoutes.length = 0;
+  extraRoutes.push(
+    [/api\.sleeper\.com\/scores\/nfl\/regular\/2027\/10$/, games({ early: ['DEN', 'LV'], over: { MIA: 9 * HOUR } })],
+    [/\/league\/(\d+)\/rosters$/, async (id) => { if (id === w.leagueId) await gate; return w.rosters; }], // only the first league is slow
+  );
+  const mkHost = () => { document.body.childNodes = []; const h = document.createElement('main'); document.body.appendChild(h); return h; };
+  w.store.setGlobalLeague(w.leagueId);
+  const h1 = mkHost(); view.render(h1);
+  w.store.setGlobalLeague(second.league_id);
+  const h2 = mkHost(); view.render(h2); // the league was switched while the first one is still loading
+  await settle(h2);
+  release(); // the older load finishes now, last
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(docListeners.filter((l) => l.type === 'visibilitychange').length, 1, 'exactly one watcher, the newest');
+  advance(5 * HOUR + MIN);
+  await fireTimer();
+  assert.match(h2.textContent, /Locked/, 'the page on screen is the one being kept up to date');
+});

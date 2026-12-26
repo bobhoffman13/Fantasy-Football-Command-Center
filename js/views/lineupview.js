@@ -12,27 +12,26 @@ import { inferDefense } from '../lib/csv.js';
 import { RISK_MODES } from '../data/constants.js';
 import { daysSince } from '../lib/format.js';
 import { getWeekGames } from '../api/sleeper.js';
-import { gamesRequest, gamesExpected, gameStatus, gameLabel, formatKickoff, nextBoundary } from '../lib/gameclock.js';
+import { gamesRequest, gamesExpected, gameStatus, gameLabel, formatKickoff, nextCheck } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
 import {
   asyncRegion, matchDiagnostic, rankBadge, weeklyBadge, projBadge,
   injuryBadge, byeBadge, emptyBlock, sectionTitle,
 } from './components.js';
 
-const local = { leagueId: null, body: null, stopWatch: null };
+const local = { leagueId: null, body: null, stopWatch: null, loadSeq: 0 };
 
 // Left open across a kick-off, the page must not keep offering a move Sleeper now refuses. One timer for the next boundary plus a
 // check on returning to the foreground (see lib/clockwatch.js); the scores list is asked for again (2 minute cache) and the
 // page is rebuilt in place, without a loading screen, only when the text would change.
-function watchKickoffs(req, first, build) {
+function watchKickoffs(req, first, build, host) {
   local.stopWatch?.();
   local.stopWatch = null;
-  const host = local.body;
   if (!req || !host) return;
   let current = first;
   local.stopWatch = watchClock({
     host,
-    next: () => nextBoundary(current?.games, Date.now(), current?.fetchedAt),
+    next: () => nextCheck(current?.games ?? null, Date.now(), current?.fetchedAt),
     onDue: async () => {
       const g = await getWeekGames(req).catch(() => null);
       if (g && Array.isArray(g.games)) current = g;
@@ -58,6 +57,10 @@ export function render(container) {
 }
 
 async function load(leagueId) {
+  // Only the newest load may watch the clock: an older one that finishes last must not stop the newer watcher or mount old data.
+  const mine = ++local.loadSeq;
+  const host = local.body;
+  local.stopWatch?.(); local.stopWatch = null;
   // Kick-offs are asked for at the same time as the rest, so a slow answer never holds the page back more than it must.
   const req = gamesRequest(getState().session.nflState);
   const gamesAsked = req ? getWeekGames(req).catch(() => null) : null;
@@ -152,7 +155,7 @@ async function load(leagueId) {
   };
 
   const page = build(first);
-  watchKickoffs(req, first, build);
+  if (mine === local.loadSeq && host === local.body && leagueId === local.leagueId) watchKickoffs(req, first, build, host);
   return page;
 }
 

@@ -265,12 +265,16 @@ const startingSlotsOf = (ctx) => (ctx.league?.roster_positions || []).filter((s)
 //   unknown: players whose game we cannot place (a warning, never a certainty)
 //   deadline: Date of the first kick-off among the others, or null
 function clockCheck(ctx, players) {
-  const out = { locked: [], unknown: [], postponed: [], tentative: [], deadline: null, kickoffs: new Map() };
+  const out = { locked: [], unknown: [], noGame: [], postponed: [], tentative: [], deadline: null, kickoffs: new Map() };
   if (!clockOn(ctx)) return out;
   for (const p of players) {
     const s = gameStatus(ctx.scores, p.team, ctx.now, ctx.scoresAt);
     if (s.locked === true) out.locked.push(p);
-    else if (s.locked === null) { (s.state === 'postponed' ? out.postponed : out.unknown).push(p); }
+    else if (s.locked === null) {
+      if (s.state === 'postponed') out.postponed.push(p);
+      else if (s.noGame) { if (!byeEvidence(ctx, p)) out.noGame.push(p); } // the scores list never proves a bye: only the user's own file or Sleeper's bye week does
+      else out.unknown.push(p);
+    }
     if (s.state === 'upcoming' && s.tentative) out.tentative.push(p);
     if (s.state === 'upcoming') {
       out.kickoffs.set(p.playerId, s.kickoff);
@@ -280,10 +284,16 @@ function clockCheck(ctx, players) {
   return out;
 }
 
+// Another source says he is on bye (Sleeper's bye week, or his team has no row in the current weekly file): no game in the list
+// then agrees with it, and the plan treats him as it did before the clock existed.
+const byeEvidence = (ctx, p) => !!p.onBye || (!!ctx.weekly && weeklyIsCurrent(ctx) && !!p.team && !fileTeams(ctx.weekly).has(team(p.team)));
+
 const UNKNOWN_WARNING = 'Kick-off times unavailable: check Sleeper before changing.';
 function clockWarning(chk) {
   if (chk.postponed.length) return `${chk.postponed.map((p) => p.name).join(' and ')}'s game looks postponed or delayed: check Sleeper before changing.`;
-  return chk.unknown.length ? UNKNOWN_WARNING : null;
+  if (chk.unknown.length) return UNKNOWN_WARNING;
+  if (chk.noGame.length) return `No game found for ${chk.noGame.map((p) => p.name).join(' and ')} this week (bye?): check Sleeper before changing.`;
+  return null;
 }
 
 // Fold a clock check into a finished suggestion: a deadline, or a warning that takes the "must" away.

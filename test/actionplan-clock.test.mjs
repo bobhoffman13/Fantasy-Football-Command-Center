@@ -94,10 +94,10 @@ test('unknown kick-offs take away the insisting, not the place in the plan', () 
   assert.equal(a.rankAsMust, false);
 });
 
-test('one player unknown (not in a short list) is enough to warn', () => {
+test('one player with no game in a short list is enough to warn, in words that name him', () => {
   const a = swap(run({ scores: [game('DAL', 'PHI')] , teams: { rb3: 'CLE' } }));
   assert.equal(a.must, false);
-  assert.match(a.detail, /Kick-off times unavailable/);
+  assert.match(a.detail, /No game found for rb3 this week \(bye\?\): check Sleeper/);
 });
 
 test('postponed game: warned, never presented as certain', () => {
@@ -118,11 +118,37 @@ test('no warning noise when nothing is suggested', () => {
   assert.deepEqual(res.actions.filter((a) => a.key.startsWith('lineup:') || a.key.startsWith('locked:')), []);
 });
 
-test('a bench player on bye-adjacent data: bye starter is moved freely', () => {
-  // rb2's team is not in the list (bye), rb3 plays later: both can be moved.
+test('a team missing from the list is never a bye by itself: unknown, warned, not a must', () => {
   const a = swap(run({ scores: week(), teams: { rb2: 'CLE', rb3: 'DAL' } }));
   assert.ok(a);
-  assert.equal(a.deadline, T0, 'only rb3 has a kick-off');
+  assert.equal(a.must, false);
+  assert.match(a.detail, /No game found for rb2 this week \(bye\?\): check Sleeper before changing/);
+});
+
+// A bye the user's own weekly file shows (no row for his team, none for him): the plan names him and insists, exactly as before the clock.
+function byeRun(scores) {
+  const row = (team) => ({ pos: 'RB', proj: 10, team });
+  const W = { week: 5, rows: [row('DAL'), row('DEN')], byPlayerId: new Map([['rb1', { pos: 'RB', proj: 12, team: 'DAL' }], ['rb3', { pos: 'RB', proj: 11, team: 'DEN' }], ['qb1', { pos: 'QB', proj: 20, team: 'DAL' }]]) };
+  return recommendActions({
+    league: league(['QB', 'RB', 'RB', 'BN']), myRoster: { starters: ['qb1', 'rb1', 'rb2'] }, nflState: REG, weekly: W, lineupWeek: 5,
+    myPlayers: [P('qb1', 'QB', 10, 'DAL', { weekly: { pos: 'QB', proj: 20 } }), P('rb1', 'RB', 5, 'DAL', { weekly: { pos: 'RB', proj: 12 } }),
+      P('rb2', 'RB', 20, 'CLE'), P('rb3', 'RB', 25, 'DEN', { weekly: { pos: 'RB', proj: 11 } })],
+    scores, scoresAt: NOW, now: NOW,
+  });
+}
+const byeSwap = (res) => res.actions.find((a) => a.key === 'lineup:rb2>rb3');
+
+test('a starter on bye per the weekly file is still named and insisted on, with or without a scores list (as before the clock)', () => {
+  const base = byeSwap(byeRun(undefined));
+  assert.ok(base, 'the baseline (no clock) names the bye starter');
+  assert.equal(base.must, true);
+  const twoByes = week().filter((g) => !['LV', 'LAC', 'BAL', 'NYG'].includes(g.metadata.home_team)); // some games missing too
+  for (const scores of [week(), week().slice(0, 13), twoByes, [game('DAL', 'PHI'), game('DEN', 'KC')]]) {
+    const a = byeSwap(byeRun(scores));
+    assert.ok(a, 'the bye starter is still replaced');
+    assert.equal(a.must, base.must, `and still a must: ${a.detail}`);
+    assert.doesNotMatch(a.detail, /No game found for rb2|Kick-off times unavailable/, 'without a warning about him');
+  }
 });
 
 test('FLEX takes only an eligible position: a QB cannot go into the FLEX of a flex-only league', () => {

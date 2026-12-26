@@ -5,7 +5,7 @@ import { navigate } from '../router.js';
 import { seasonTypeLabel, daysSince, relativeTime } from '../lib/format.js';
 import { STALE_DAYS, SNOOZE_LIMIT } from '../data/constants.js';
 import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, rostersFetchedAt, askSleeperAgain, getWeekGames } from '../api/sleeper.js';
-import { gamesRequest, gamesExpected, nextLock, nextBoundary, formatKickoff } from '../lib/gameclock.js';
+import { gamesRequest, gamesExpected, nextLock, nextCheck, formatKickoff } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
 import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer } from '../lib/players.js';
@@ -323,7 +323,7 @@ function watchPlan(host, league) {
     host,
     next: () => {
       const input = planInputs.get(id);
-      return expanded.has(id) && input ? nextBoundary(input.scores, Date.now(), input.scoresAt) : null;
+      return expanded.has(id) && input && gamesRequest(getState().session.nflState) ? nextCheck(input.scores, Date.now(), input.scoresAt) : null;
     },
     onDue: () => recheckClock(host, league),
   });

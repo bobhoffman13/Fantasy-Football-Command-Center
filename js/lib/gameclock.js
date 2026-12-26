@@ -13,13 +13,6 @@ const HOUR = 3600 * 1000;
 export const POSTPONED_AFTER_MS = 4 * HOUR;
 // Older than this and the schedule may have moved (a flexed or rescheduled game).
 export const STALE_AFTER_MS = 6 * HOUR;
-// A team missing from the list is on a bye only when the list is plausibly the WHOLE week (see byeProven).
-// Byes happen in regular-season weeks 5 to 14 only, for at most six teams; every other week all 32 teams play (or, in the
-// postseason, a team that is missing is simply not playing): there a missing team is unknown, never a bye.
-export const BYE_WEEKS = [5, 14];
-const MAX_BYE_TEAMS = 6;
-const TEAMS_IN_LEAGUE = 32;
-
 const team = (t) => normalizeTeam(t) || String(t || '').toUpperCase();
 
 // Kick-off as ms since the epoch, or null. metadata.date_time is ISO UTC; start_time is ms (seconds are tolerated).
@@ -38,26 +31,6 @@ function kickoffMs(game) {
 const validGame = (g) => !!g && typeof g === 'object' && !!g.metadata && typeof g.metadata === 'object'
   && !!g.metadata.home_team && !!g.metadata.away_team;
 
-// Is this list the whole week, so that a team missing from it really is on bye? Needs: every entry usable, regular season
-// week 5 to 14 throughout, real distinct NFL teams (no team twice), and an even 2 to 6 teams left over (32 - 2 x games).
-// A list cut short (8 or 12 of 16 games, a whole kick-off window omitted, junk entries) fails at least one of these.
-// What stays undetectable: exactly one game of the week missing from a week that has two byes.
-function byeProven(scores) {
-  const seen = new Set();
-  let wk = null;
-  for (const g of scores) {
-    if (!validGame(g)) return false;
-    const w = Number(g.week);
-    if (g.season_type !== 'regular' || !Number.isInteger(w) || w < BYE_WEEKS[0] || w > BYE_WEEKS[1] || (wk != null && w !== wk)) return false;
-    wk = w;
-    const h = normalizeTeam(g.metadata.home_team), a = normalizeTeam(g.metadata.away_team);
-    if (!h || !a || h === a || seen.has(h) || seen.has(a)) return false;
-    seen.add(h); seen.add(a);
-  }
-  const missing = TEAMS_IN_LEAGUE - seen.size;
-  return missing >= 2 && missing <= MAX_BYE_TEAMS && missing % 2 === 0;
-}
-
 // Find the game a team plays in (and whether the list names it twice).
 function findGame(scores, t) {
   let found = null, twice = false;
@@ -70,7 +43,7 @@ function findGame(scores, t) {
 
 // tentative: the time is a placeholder (a flexed or not yet created game), so it may still move.
 // Words for a game that is not going ahead as scheduled, whatever the other fields say.
-const CALLED_OFF = new Set(['canceled', 'cancelled', 'postponed', 'suspended', 'delayed', 'rescheduled']);
+const CALLED_OFF = new Set(['postponed', 'suspended', 'delayed', 'rescheduled']);
 const PROVISIONAL = new Set(['flex-schedule', 'created']);
 const mk = (state, kickoff, locked, reason, game = null) => ({
   state, kickoff: kickoff ? new Date(kickoff) : null, locked, reason, game,
@@ -78,7 +51,7 @@ const mk = (state, kickoff, locked, reason, game = null) => ({
 });
 
 // gameStatus(scores, team, now, fetchedAt) -> { state, kickoff: Date|null, locked: boolean|null, reason, game }
-//   state: 'upcoming' | 'started' | 'over' | 'bye' | 'postponed' | 'unknown'
+//   state: 'upcoming' | 'started' | 'over' | 'postponed' | 'unknown'
 //   locked: true (cannot be moved), false (can be moved), null (cannot tell: warn, do not assert)
 // now / fetchedAt: ms. fetchedAt may be omitted (then freshness is not judged).
 export function gameStatus(scores, teamAbbr, now = Date.now(), fetchedAt = null) {
@@ -88,15 +61,21 @@ export function gameStatus(scores, teamAbbr, now = Date.now(), fetchedAt = null)
   const { found, twice } = findGame(scores, t);
   if (twice) return mk('unknown', null, null, 'team listed twice'); // one team plays once a week: the list is wrong
   if (!found) {
-    return normalizeTeam(teamAbbr) && byeProven(scores) ? mk('bye', null, false, 'not in this week\u2019s games') : mk('unknown', null, null, 'game list incomplete');
+    // The list never proves a bye: a list cut short looks the same as a bye week. Unknown, with "no game found" so the advice
+    // can say so; a bye the user's own weekly file shows is handled by the action plan from that file, as before the clock.
+    const s = mk('unknown', null, null, `No game found for ${t} this week (bye?): check Sleeper`);
+    s.noGame = !!normalizeTeam(teamAbbr);
+    return s;
   }
 
   const meta = found.metadata;
   const ko = kickoffMs(found);
   const flag = (v) => v === true;
-  if (flag(meta.canceled) || found.status === 'canceled' || CALLED_OFF.has(String(meta.status || '').toLowerCase())) return mk('postponed', ko, null, 'canceled', found);
+  const word = String(meta.status || '').toLowerCase();
+  if (flag(meta.canceled) || found.status === 'canceled' || word === 'canceled' || word === 'cancelled') return mk('postponed', ko, null, 'canceled', found);
   if (found.status === 'complete' || flag(meta.is_over)) return mk('over', ko, true, 'final', found);
   if (found.status === 'in_game' || flag(meta.has_started) || flag(meta.is_in_progress)) return mk('started', ko, true, 'in progress', found);
+  if (CALLED_OFF.has(word)) return mk('postponed', ko, null, word, found); // only a game that has NOT started: a started one is locked whatever else it says
   if (found.status !== 'pre_game' || ko == null) return mk('unknown', ko, null, ko == null ? 'no kick-off time' : 'odd game status', found);
 
   // Marked "pre game": believe it only as far as the clock allows.
@@ -122,7 +101,6 @@ export function gameLabel(status) {
     case 'upcoming': return status.tentative ? `${formatKickoff(status.kickoff)} (tbc)` : formatKickoff(status.kickoff);
     case 'started': return 'Locked';
     case 'over': return 'Final';
-    case 'bye': return 'Bye';
     case 'postponed': return 'Postponed?';
     default: return null;
   }
@@ -164,8 +142,22 @@ export function nextBoundary(scores, now = Date.now(), fetchedAt = null) {
   for (const g of scores) {
     if (!validGame(g) || g.metadata.canceled === true || g.status === 'complete') continue;
     const ko = kickoffMs(g);
-    if (ko != null) consider(ko);
+    if (ko == null) continue;
+    consider(ko);
+    if (g.status === 'pre_game') consider(ko + POSTPONED_AFTER_MS + 1); // the clock-locked game turns "postponed?" after 4 h
   }
   if (best != null && fetchedAt != null) consider(fetchedAt + STALE_AFTER_MS + 1); // only matters while a game is still ahead
   return best;
+}
+
+// A failed or old list is asked for again in a minute (the 2-minute cache inside getWeekGames limits the real requests).
+export const RETRY_MS = 60 * 1000;
+// What the open screen waits for next: undefined scores = no clock this phase; null = the list could not be had (retry);
+// an old list with a game that is not yet settled (retry); otherwise the next boundary.
+export function nextCheck(scores, now = Date.now(), fetchedAt = null) {
+  if (scores === undefined) return null;
+  if (!Array.isArray(scores)) return now + RETRY_MS;
+  const old = fetchedAt != null && now - fetchedAt > STALE_AFTER_MS;
+  if (old && scores.some((g) => validGame(g) && g.status !== 'complete' && g.metadata.canceled !== true && (kickoffMs(g) ?? 0) > now - POSTPONED_AFTER_MS)) return now + RETRY_MS;
+  return nextBoundary(scores, now, fetchedAt);
 }

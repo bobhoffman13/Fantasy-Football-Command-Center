@@ -103,7 +103,17 @@ export function buildSeasonModel({ league, rosters, nameFor, matchupsByWeek = {}
   // Weeks already reflected in the W-L records. Records (not display_week) are the source
   // of truth: mid-week the in-progress week isn't in the record yet, so it's still "remaining".
   const maxGames = teams.reduce((m, t) => Math.max(m, t.wins + t.losses + t.ties), 0);
-  const completedWeeks = clamp(Math.round(maxGames / gamesPerWeek), 0, regEnd);
+  // Count real games to find the last finished week: a late league start or an odd number of teams (someone sits out
+  // every week) shifts the simple formula, which stays as the fallback when a week did not load.
+  const first = Math.max(1, Number(league?.settings?.start_week) || 1);
+  const inRecords = teams.reduce((s, t) => s + t.wins + t.losses + t.ties, 0);
+  let completedWeeks = maxGames ? clamp(first - 1 + Math.round(maxGames / gamesPerWeek), 0, regEnd) : 0;
+  for (let w = first, games = 0; inRecords && w <= regEnd; w++) {
+    const n = pairMatchups(matchupsByWeek[w]).length;
+    if (!n) break;
+    games += 2 * gamesPerWeek * n;
+    if (games === inRecords) { completedWeeks = w; break; }
+  }
   const complete = completedWeeks >= regEnd;
 
   const ids = new Set(teams.map((t) => t.rosterId));

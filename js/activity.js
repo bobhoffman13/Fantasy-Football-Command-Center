@@ -35,7 +35,7 @@ async function pollOnce() {
     leagues.map(async (l) => {
       try {
         const tx = await getTransactions(l.league_id, week);
-        return (tx || []).map((t) => ({
+        return (tx || []).filter((t) => t.status === 'complete').map((t) => ({ // failed claims still list their add
           id: `${l.league_id}_${t.transaction_id || t.created}`,
           type: t.type,
           status: t.status,
@@ -44,6 +44,7 @@ async function pollOnce() {
           created: t.created,
           adds: t.adds || null,
           drops: t.drops || null,
+          picks: t.draft_picks || [],
           rosterIds: t.roster_ids || [],
         }));
       } catch {

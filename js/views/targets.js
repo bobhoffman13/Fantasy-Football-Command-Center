@@ -14,7 +14,7 @@ import { div, span, el, btn, mount } from '../lib/dom.js';
 import { navigate } from '../router.js';
 import { loadLeagueContext, ownerDisplayName, rosteredPlayerIds } from '../lib/league.js';
 import { playerName, playerPositions } from '../lib/players.js';
-import { getState, getActiveLeagueId, getTargets, addTarget, removeTarget, isForSale } from '../store.js';
+import { getState, getActiveLeagueId, getTargets, addTarget, removeTarget, isForSale, leagueTypeOf } from '../store.js';
 import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
 import { asyncRegion, matchDiagnostic, rankBadge, emptyBlock, sectionTitle } from './components.js';
@@ -47,7 +47,7 @@ function fmtVal(v) {
 
 async function load(leagueId) {
   const ctx = await loadLeagueContext(leagueId);
-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
+  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
   const consensus = await getConsensusValues(leagueToConsensusParams(ctx.league, isDynasty));
   const teFactor = 1 + getTePremium(ctx.league) * TE_BUMP_PER_POINT;
 
@@ -62,7 +62,7 @@ async function load(leagueId) {
     const mine = r.roster_id === myRosterId;
     const owner = mine ? 'You' : ownerDisplayName(ctx.usersById, r.owner_id);
     for (const id of r.players || []) {
-      ownerOf.set(id, { owner, mine });
+      ownerOf.set(id, { owner, mine, rosterId: r.roster_id });
       const d = describeWithValue(id, ctx, consensus, teFactor);
       (mine ? myPlayers : oppPlayers).push(d);
     }
@@ -192,7 +192,7 @@ async function load(leagueId) {
       const ref = ownerOf.get(id);
       if (!ref) available.push(d);
       else if (ref.mine) owned.push(d);
-      else { d.owner = ref.owner; tradeFor.push(d); }
+      else { d.owner = ref.owner; d.rosterId = ref.rosterId; tradeFor.push(d); }
     }
     available.sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
     tradeFor.sort((a, b) => (b.lifetimeValue ?? -1) - (a.lifetimeValue ?? -1));
@@ -212,8 +212,8 @@ async function load(leagueId) {
     // several of your targets we can propose a single bundle deal.
     const byOwner = new Map();
     for (const t of tradeFor) {
-      if (!byOwner.has(t.owner)) byOwner.set(t.owner, []);
-      byOwner.get(t.owner).push(t);
+      if (!byOwner.has(t.rosterId)) byOwner.set(t.rosterId, []);
+      byOwner.get(t.rosterId).push(t);
     }
     const ownerBlocks = [...byOwner.entries()]
       .sort((a, b) => (b[1].length - a[1].length) || (sumLV(b[1]) - sumLV(a[1]))); // bundles first
@@ -221,7 +221,7 @@ async function load(leagueId) {
     node.appendChild(div({ class: 'card' },
       sectionTitle('Trade for', tradeFor.length ? `${tradeFor.length}` : null),
       tradeFor.length
-        ? div({}, ...ownerBlocks.map(([owner, ts]) => ownerDealBlock(owner, ts, myValued, arbThreshold)))
+        ? div({}, ...ownerBlocks.map(([, ts]) => ownerDealBlock(ts[0].owner, ts, myValued, arbThreshold)))
         : emptyBlock('None of your targets are on an opponent’s roster here.'),
     ));
 

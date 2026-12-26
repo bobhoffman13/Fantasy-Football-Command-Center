@@ -4,8 +4,9 @@ import {
   getState, setSettings, setSession, updateMap, getProfiles, addProfile, updateProfile, deleteProfile,
   clearAllData, exportBackup, importBackup,
   getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, deleteWeeklySet,
-  setWeeklyDefault, WEEKLY_NONE,
+  setWeeklyDefault, WEEKLY_NONE, leagueTypeOf,
 } from '../store.js';
+import { inheritPatch } from '../lib/rollover.js';
 import { getUser, getLeagues, getPlayers } from '../api/sleeper.js';
 import { parseRankingsCsv, parseWeeklyRankingsCsv } from '../lib/csv.js';
 import { mergeWeeklySet, weeklySetUpdatedAt } from '../lib/weekly.js';
@@ -61,6 +62,7 @@ function connectSection(settings, session, rerender) {
       const user = await getUser(username);
       const leagues = await getLeagues(user.user_id, season);
       setSettings({ username: username.trim(), userId: user.user_id, season });
+      setSettings(inheritPatch(getState().settings, leagues));
       setSession({ leagues: leagues || [] });
       clearLookupCache();
       getPlayers().catch(() => {}); // warm 3MB cache
@@ -93,7 +95,7 @@ function leagueConfigSection(settings, session, rerender) {
 
   for (const l of session.leagues) {
     const lid = l.league_id;
-    const type = settings.leagueTypes[lid] || (/(dynasty|keeper)/i.test(l.name) ? 'dynasty' : 'redraft');
+    const type = leagueTypeOf(lid);
 
     // Type segmented control
     const typeCtl = div({ class: 'segmented' },
@@ -438,7 +440,7 @@ function riskSection(settings, rerender) {
       div({}, div({ class: 'seg-title' }, info.label), div({ class: 'seg-desc muted small' }, info.desc))));
   }
   card.appendChild(seg);
-  card.appendChild(div({ class: 'muted small' }, 'Out / IR / PUP / Doubtful and bye-week players are never started, regardless of this setting.'));
+  card.appendChild(div({ class: 'muted small' }, 'Out / IR / PUP / Doubtful players are never started, regardless of this setting. Sleeper does not say who is on bye: load a weekly file for that.'));
   return card;
 }
 
@@ -449,7 +451,7 @@ function backupSection() {
   card.appendChild(div({ class: 'muted small' },
     'Your data lives only in this browser. Download a backup to move it to another device — '
     + 'or to restore it after clearing data or switching browsers. The file includes your settings, '
-    + 'league config, ranking profiles, dues, targets list, and Pushover credentials, so keep it private.'));
+    + 'league config, ranking profiles, dues and targets list, so keep it private. Pushover keys are not in it.'));
   card.appendChild(div({ class: 'btn-row' },
     btn({ class: 'btn btn-primary', onclick: () => {
       const date = new Date().toISOString().slice(0, 10);

@@ -18,6 +18,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, appendFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { lookup } from 'node:dns/promises';
 import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -63,6 +64,12 @@ function credentials() {
   }
   if (!env.PP_USER || !env.PP_PASS) throw new Error(`PP_USER and PP_PASS must both be set in ${CRED_FILE}`);
   return { user: env.PP_USER, pass: env.PP_PASS };
+}
+
+// Can the site's name be resolved? (No request to the site itself.) Gives up after 10 s.
+async function networkUp() {
+  const timeout = new Promise((resolve) => setTimeout(() => resolve(false), 10000).unref());
+  return Promise.race([lookup(new URL(LOGIN_URL).hostname).then(() => true, () => false), timeout]);
 }
 
 function aiMode() {
@@ -150,6 +157,8 @@ async function main() {
   const tries = triesToday(state, localDate(now));
   if (!DISCOVER && !FORCE && tries >= MAX_TRIES_PER_DAY) return; // failed enough today; tomorrow again
   if (!aiMode()) { log(`deferred (${due.join('+') || 'discover'}): computer not in AI mode`); return; }
+  // Right after the PC starts the network may not be up yet: that is not a failed try (2026-12-25 lost a day to it).
+  if (!(await networkUp())) { log(`deferred (${due.join('+') || 'discover'}): no network yet`); return; }
 
   if (!DISCOVER) { // counted before the sign-in, so a crash counts too
     state.tries = { date: localDate(now), n: tries + 1 };

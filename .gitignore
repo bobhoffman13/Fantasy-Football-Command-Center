@@ -20,4 +20,4 @@ companion/node_modules/
 .claude/settings.local.json
 
 # Dev tooling (Playwright for the smoke test)
-node_modules/
+node_modules

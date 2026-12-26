@@ -20,6 +20,7 @@ export function requiredByPosition(rosterPositions) {
   const req = {};
   for (const slot of rosterPositions || []) {
     if (EXACT_POSITIONS.has(slot)) req[slot] = (req[slot] || 0) + 1;
+    else if (slot === 'SUPER_FLEX') req.QB = (req.QB || 0) + 1; // the second quarterback starts there
   }
   return req;
 }
@@ -27,11 +28,16 @@ export function requiredByPosition(rosterPositions) {
 // Why a player can't be cut for a pickup, or null if he can.
 // keepIds: IR / taxi players — they don't hold an active roster spot, so cutting
 // them doesn't make room for anyone.
-function protectedReason(p, keepIds) {
+function protectedReason(p, keepIds, startIds) {
   if (keepIds.has(p.playerId)) return 'Not in an active roster spot';
   if (p.rank == null && p.positions?.some((pos) => UNRANKED_OK.has(pos))) return 'K/DEF are usually absent from dynasty rankings';
+  if (p.rank == null) return 'Not in your rankings: check his name before you cut him';
+  if (startIds.has(p.playerId)) return 'Starts for you this week';
   return null;
 }
+
+// A smaller difference in rank is noise, not a reason to cut anyone.
+const MIN_GAP = 5;
 
 // roster:       enriched players on your roster (taxi + IR included)
 // freeAgents:   enriched unrostered players (unranked ones are ignored)
@@ -43,10 +49,10 @@ function protectedReason(p, keepIds) {
 //   cutIds:  ids suggested for a drop        bubbleIds: the next few weakest players
 //   openSpots, freeAgents (ranked, best-first, each with wouldBe = roster stack slot)
 // }
-export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = new Set(), bubbleSize = 3, maxSwaps = 10 }) {
+export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = new Set(), startIds = new Set(), bubbleSize = 3, maxSwaps = 10 }) {
   const ranked = [...roster]
     .sort((a, b) => rankKey(a) - rankKey(b) || a.name.localeCompare(b.name))
-    .map((p, i) => ({ ...p, stackRank: i + 1, protected: protectedReason(p, keepIds) }));
+    .map((p, i) => ({ ...p, stackRank: i + 1, protected: protectedReason(p, keepIds, startIds) }));
 
   // Position rank within your own roster ("your WR3").
   const posCount = {};
@@ -87,7 +93,7 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
     const add = fas[faIdx];
     const addPos = primaryPos(add);
     const idx = dropPool.findIndex((d) => {
-      if (rankKey(d) <= add.rank) return false;
+      if (rankKey(d) - add.rank < MIN_GAP) return false;
       const pos = primaryPos(d);
       const after = (depth[pos] || 0) - 1 + (pos === addPos ? 1 : 0);
       return after >= (required[pos] || 0);
@@ -95,7 +101,7 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
     if (idx === -1) {
       // The pool is worst-first, so if nobody is ranked below this free agent,
       // nobody is ranked below any later (worse) one either.
-      if (!dropPool.some((d) => rankKey(d) > add.rank)) break;
+      if (!dropPool.some((d) => rankKey(d) - add.rank >= MIN_GAP)) break;
       continue;
     }
     const [drop] = dropPool.splice(idx, 1);

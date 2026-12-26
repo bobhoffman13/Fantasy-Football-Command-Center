@@ -65,5 +65,5 @@ test('drop candidate is the lowest season-ranked bench player, never IR/taxi', (
   assert.equal(dropCandidate(best.lineup).playerId, 'rb3');
   assert.equal(dropCandidate(best.lineup, new Set(['rb3'])).playerId, 'te1');
   const unranked = { ...best.lineup, bench: [...best.lineup.bench, P('mystery', 'WR', null)] };
-  assert.equal(dropCandidate(unranked).playerId, 'mystery', 'unranked counts as worst');
+  assert.equal(dropCandidate(unranked).playerId, 'rb3', 'no rank means missing from the file, not worst');
 });

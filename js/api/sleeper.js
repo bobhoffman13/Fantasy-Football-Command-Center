@@ -77,6 +77,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeout
 
 export function clearMemCache() {
   memCache.clear();
+  scoresCache.clear();
 }
 
 // Refresh: ask Sleeper for everything again, but keep the old answers in case there is no connection.
@@ -87,6 +88,43 @@ export function askSleeperAgain() {
 // When Sleeper last answered for this league's rosters (0 = never).
 export function rostersFetchedAt(leagueId) {
   return memCache.get(`${BASE}/league/${leagueId}/rosters`)?.ts || 0;
+}
+
+// --- Game schedule (kick-offs, who has started) ---
+// A different host from the rest and an undocumented list: any failure is "no data" (null), never an error into the
+// screen that asked. { games, fetchedAt }: the old answer is kept (with its age) when a refresh fails.
+const SCORES_BASE = 'https://api.sleeper.com/scores/nfl';
+const SCORES_CACHE_MS = 2 * 60 * 1000;
+const scoresCache = new Map(); // url -> { ts, data }
+const scoresInFlight = new Map();
+
+// The list must say it is for the week we asked about (the live payload carries week, season and season_type on every game).
+export function isThisWeek(list, { type, season, week }) {
+  return list.every((g) => g && typeof g === 'object' && Number(g.week) === Number(week) && String(g.season) === String(season) && g.season_type === type);
+}
+
+export async function getWeekGames({ type, season, week } = {}) {
+  if (!type || !season || !week) return null;
+  const url = `${SCORES_BASE}/${type}/${season}/${week}`;
+  const cached = scoresCache.get(url);
+  const answer = (c) => (c ? { games: c.data, fetchedAt: c.ts } : null);
+  if (cached && cached.ts >= askAgainAfter && Date.now() - cached.ts < SCORES_CACHE_MS) return answer(cached);
+  if (scoresInFlight.has(url)) return scoresInFlight.get(url);
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return answer(cached);
+  const promise = (async () => {
+    try {
+      const res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(3000) });
+      if (!res.ok) return answer(cached);
+      const data = await res.json();
+      if (!Array.isArray(data) || !data.length || !isThisWeek(data, { type, season, week })) return answer(cached);
+      scoresCache.set(url, { ts: Date.now(), data });
+      return answer(scoresCache.get(url));
+    } catch {
+      return answer(cached);
+    }
+  })();
+  scoresInFlight.set(url, promise);
+  try { return await promise; } finally { scoresInFlight.delete(url); }
 }
 
 // --- Endpoints ---
@@ -157,25 +195,19 @@ export async function getNflState() {
   return calendarFallbackState();
 }
 
-function calendarFallbackState() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth(); // 0=Jan
-  // Rough NFL calendar: season runs Sep–Jan.
-  let season_type = 'off';
-  if (month === 8) season_type = 'regular';
-  else if (month >= 9 && month <= 11) season_type = 'regular';
-  else if (month === 0) season_type = 'post';
-  else if (month === 7) season_type = 'pre';
-  // Approximate week: NFL Week 1 ~ first Thursday of September.
-  let display_week = 1;
-  if (season_type === 'regular' || season_type === 'post') {
-    const sept1 = new Date(year, 8, 1);
-    const weeks = Math.floor((now - sept1) / (7 * 24 * 60 * 60 * 1000));
-    display_week = Math.min(Math.max(weeks, 1), 18);
-  }
-  const season = month === 0 ? String(year - 1) : String(year);
-  return { season, display_week, season_type, _fallback: true };
+// Rough NFL calendar: week 1 is the week after Labor Day (first Monday of September); a week runs Tuesday to Monday.
+// Weeks 17 and 18 fall in early January, so January belongs to the season that began the September before.
+export function calendarFallbackState(now = new Date()) {
+  const DAY = 24 * 60 * 60 * 1000;
+  const weekOne = (y) => { const d = new Date(y, 8, 1); d.setDate(1 + ((8 - d.getDay()) % 7) + 1); return d; }; // Tuesday after Labor Day
+  let year = now.getFullYear();
+  if (now < weekOne(year)) year -= 1; // before this year's week 1: still last season (January) or its offseason
+  const weeks = Math.floor((now - weekOne(year)) / (7 * DAY)) + 1;
+  let season_type = 'off', display_week = 1;
+  if (weeks <= 18) { season_type = 'regular'; display_week = weeks; }
+  else if (weeks <= 23) { season_type = 'post'; display_week = 18; }
+  else { year = now.getFullYear(); if (now.getMonth() === 7) season_type = 'pre'; } // February on: the coming season (as before); August is its preseason
+  return { season: String(year), display_week, season_type, _fallback: true };
 }
 
 // --- Players (3MB) with aggressive caching ---

@@ -125,7 +125,9 @@ export function buildSeasonModel({ league, rosters, nameFor, matchupsByWeek = {}
     rec[key] += 1;
   };
 
+  const missingWeeks = []; // finished weeks that did not load: their games are missing from head-to-head and points history
   for (let w = 1; w <= completedWeeks; w++) {
+    if (w >= first && !pairMatchups(matchupsByWeek[w]).length) missingWeeks.push(w);
     for (const m of matchupsByWeek[w] || []) {
       if (ids.has(m.roster_id) && Number.isFinite(Number(m.points))) history[m.roster_id].push(Number(m.points));
     }
@@ -152,7 +154,7 @@ export function buildSeasonModel({ league, rosters, nameFor, matchupsByWeek = {}
   return {
     teams, spots, byes: playoffByes(spots), regEnd, completedWeeks, complete,
     remainingWeeks, schedule, scheduleIncomplete, median, gamesPerWeek, divisions, divisionNames,
-    history, h2h,
+    history, h2h, missingWeeks,
   };
 }
 

@@ -98,6 +98,13 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
       problems.push(`unmapped Sleeper call: ${url.pathname}`);
       return route.fulfill({ status: 404, body: '' });
     });
+    // Sleeper's weekly games list (kick-offs): invented games, half finished and half far in the future.
+    await context.route('https://api.sleeper.com/**', async (route) => {
+      const url = new URL(route.request().url());
+      if (url.pathname === '/scores/nfl/regular/2026/15') return fulfillJson(route, await readFile(join(FIX, 'scores-regular-2026-15.json'), 'utf8'));
+      problems.push(`unmapped Sleeper scores call: ${url.pathname}`);
+      return route.fulfill({ status: 404, body: '' });
+    });
     await context.route('https://api.fantasycalc.com/**', async (route) =>
       fulfillJson(route, await readFile(join(FIX, 'fantasycalc.json'), 'utf8')));
     // The owner's private rankings repo (GitHub contents API, raw media type).

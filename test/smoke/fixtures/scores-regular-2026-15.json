@@ -1,0 +1,164 @@
+[
+ {
+  "status": "complete",
+  "start_time": 1797000000000,
+  "game_id": "ATLTB",
+  "metadata": {
+   "home_team": "ATL",
+   "away_team": "TB",
+   "date_time": "2026-12-11T14:40:00+00:00",
+   "has_started": true,
+   "is_in_progress": false,
+   "is_over": true,
+   "canceled": false,
+   "status": "scheduled"
+  },
+  "week": 15,
+  "season": "2026",
+  "season_type": "regular"
+ },
+ {
+  "status": "pre_game",
+  "start_time": 4102444800000,
+  "game_id": "BUFNE",
+  "metadata": {
+   "home_team": "BUF",
+   "away_team": "NE",
+   "date_time": "2100-01-01T00:00:00+00:00",
+   "has_started": false,
+   "is_in_progress": false,
+   "is_over": false,
+   "canceled": false,
+   "status": "scheduled"
+  },
+  "week": 15,
+  "season": "2026",
+  "season_type": "regular"
+ },
+ {
+  "status": "complete",
+  "start_time": 1797000000000,
+  "game_id": "DALPHI",
+  "metadata": {
+   "home_team": "DAL",
+   "away_team": "PHI",
+   "date_time": "2026-12-11T14:40:00+00:00",
+   "has_started": true,
+   "is_in_progress": false,
+   "is_over": true,
+   "canceled": false,
+   "status": "scheduled"
+  },
+  "week": 15,
+  "season": "2026",
+  "season_type": "regular"
+ },
+ {
+  "status": "pre_game",
+  "start_time": 4102444800000,
+  "game_id": "DENKC",
+  "metadata": {
+   "home_team": "DEN",
+   "away_team": "KC",
+   "date_time": "2100-01-01T00:00:00+00:00",
+   "has_started": false,
+   "is_in_progress": false,
+   "is_over": false,
+   "canceled": false,
+   "status": "scheduled"
+  },
+  "week": 15,
+  "season": "2026",
+  "season_type": "regular"
+ },
+ {
+  "status": "complete",
+  "start_time": 1797000000000,
+  "game_id": "GBCHI",
+  "metadata": {
+   "home_team": "GB",
+   "away_team": "CHI",
+   "date_time": "2026-12-11T14:40:00+00:00",
+   "has_started": true,
+   "is_in_progress": false,
+   "is_over": true,
+   "canceled": false,
+   "status": "scheduled"
+  },
+  "week": 15,
+  "season": "2026",
+  "season_type": "regular"
+ },
+ {
+  "status": "pre_game",
+  "start_time": 4102444800000,
+  "game_id": "MIANYJ",
+  "metadata": {
+   "home_team": "MIA",
+   "away_team": "NYJ",
+   "date_time": "2100-01-01T00:00:00+00:00",
+   "has_started": false,
+   "is_in_progress": false,
+   "is_over": false,
+   "canceled": false,
+   "status": "scheduled"
+  },
+  "week": 15,
+  "season": "2026",
+  "season_type": "regular"
+ },
+ {
+  "status": "complete",
+  "start_time": 1797000000000,
+  "game_id": "SEASF",
+  "metadata": {
+   "home_team": "SEA",
+   "away_team": "SF",
+   "date_time": "2026-12-11T14:40:00+00:00",
+   "has_started": true,
+   "is_in_progress": false,
+   "is_over": true,
+   "canceled": false,
+   "status": "scheduled"
+  },
+  "week": 15,
+  "season": "2026",
+  "season_type": "regular"
+ },
+ {
+  "status": "pre_game",
+  "start_time": 4102444800000,
+  "game_id": "LARARI",
+  "metadata": {
+   "home_team": "LAR",
+   "away_team": "ARI",
+   "date_time": "2100-01-01T00:00:00+00:00",
+   "has_started": false,
+   "is_in_progress": false,
+   "is_over": false,
+   "canceled": false,
+   "status": "scheduled"
+  },
+  "week": 15,
+  "season": "2026",
+  "season_type": "regular"
+ },
+ {
+  "status": "complete",
+  "start_time": 1797000000000,
+  "game_id": "NYGWAS",
+  "metadata": {
+   "home_team": "NYG",
+   "away_team": "WAS",
+   "date_time": "2026-12-11T14:40:00+00:00",
+   "has_started": true,
+   "is_in_progress": false,
+   "is_over": true,
+   "canceled": false,
+   "status": "scheduled"
+  },
+  "week": 15,
+  "season": "2026",
+  "season_type": "regular"
+ }
+]

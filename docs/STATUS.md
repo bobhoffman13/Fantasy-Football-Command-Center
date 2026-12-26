@@ -112,6 +112,10 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
+- Consolidated checkpoint 2026-12-26 (private status page sent to the owner). Asked together, most urgent first: (1) history on before the January
+  renewals (where, which leagues, prices or not); (2) design direction F; (3) pickup-rule follow-up (half point in the final week, never drop a
+  likely future starter for under 3 points) as its own candidate; (4) delete the five released lead branches; (5) alerts rebuild in the private
+  data repo (not urgent before March). Next PC download Sunday morning: check `~/rankings/fetch.log`.
 - Research lab roadmap (see below): which parts, if any? Recommended first: the lead reviews the repairs patch against main, so it can ship before the January renewals.
 - Phone, once: set each dynasty league's Ranking profile to "PlayerProfiler Dynasty (automatic)" if it still says "Default (legacy dynasty)" (owner's dynasty rankings were in the legacy slot, 64 days old).
 - Fix the Lineup START/SIT pairing quirk (see Findings)? Offered 2026-12-17.

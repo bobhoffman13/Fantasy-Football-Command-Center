@@ -6,6 +6,7 @@
 // Plain ES module, no dependencies, no file access (pass the JSON parameters in; Node helper: params.mjs).
 import { startingSlots, activeRosterLimit, isSuperflex, leaguePpg, leagueKind, winsOf, kindsOf, nextDraftOf, SLOT_ELIGIBILITY } from '../../../test/shared/js/league.mjs';
 import { rng, hashSeed, normal, shuffle } from '../../../test/shared/js/prng.mjs';
+import { irEligible, taxiEligible, reserveSlots, taxiSlots } from './rules.mjs';
 
 const sum = (a) => a.reduce((x, y) => x + y, 0);
 const ageRange = new WeakMap(), clampAge = (table, age) => { // value at this age, ends held constant
@@ -164,7 +165,7 @@ export function sideValue(prices, others, rule = MARKET.rule) { // prices of one
 // ---------------------------------------------------------------- the engine
 // learning: number of possible player levels averaged over (0 = off, 12 = recommended for a final decision). reality: share of a predicted lineup
 // change that really arrives; on real players 0.71 [0.55, 0.87], with learning 0.80 [0.62, 0.99] (results/engine_real.json). 1 = take projections at face value.
-export function createEngine({ league, universe, teams, freeAgents = [], aging, pickValue = null, week = 1, seed = 1, sims = 1500, discount = 0.85, horizon = 5, schedule = null, useRecords = week > 1, market = MARKET, learning = 0, learnShare = 0.5, reality = 1 }) {
+export function createEngine({ league, universe, teams, freeAgents = [], aging, pickValue = null, week = 1, seed = 1, sims = 1500, discount = 0.85, horizon = 5, schedule = null, useRecords = week > 1, market = MARKET, learning = 0, learnShare = 0.5, reality = 1, offseason = false }) {
   const byId = universe.byId ?? new Map(universe.players.map((p) => [p.id, p])), slots = startingSlots(league), limit = activeRosterLimit(league), dynasty = leagueKind(league) === 'dynasty', fmt = isSuperflex(league) ? 'superflex' : 'oneQb';
   const kindSets = [...new Set(universe.players.map((p) => kindsOf(p, slots).join()))].map((s) => s.split(',')), model = lineupModel(slots, kindSets), index = new Map(teams.map((t, i) => [t.rosterId, i]));
   const sim = seasonSimulator({ league, nTeams: teams.length, week, sims, seed, schedule, records: useRecords ? teams.map(winsOf) : null, scored: useRecords ? teams.map((t) => Number(t.pointsFor ?? 0)) : null });
@@ -203,7 +204,11 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
     for (let i = 0; i < learning; i++) { const q = model.moments(all.map((e) => (e.ssd ? { ...e, v: e.v + shiftOf(e.id)[i] * e.ssd * know, ssd: e.ssd * left } : e)).sort((x, y) => y.v - x.v)); m += q.mean; m2 += q.mean * q.mean; rest += q.sdSeason ** 2; }
     m /= learning; return { gain: m - full.mean, sdSeason: Math.sqrt(rest / learning + Math.max(0, m2 / learning - m * m)) };
   }
-  const playable = (t) => t.players.filter((id) => !t.taxi?.includes(id) && !t.reserve?.includes(id));
+  // Who can play, who counts against the roster limit. taxi: never plays. reserve (injured reserve): IN SEASON he stands outside the limit but still has his chance to come back
+  // (p.pActive), the same for the team that gives him and the team that gets him. In the OFFSEASON nobody is hurt and every reserve player is an ordinary active player again
+  // (Sleeper lets you move them freely): he counts for the limit and the cuts due in August decide, for both sides.
+  const taxiOf = (t) => t.taxi ?? [], reserveOf = (t) => (offseason ? [] : t.reserve ?? []);
+  const playable = (t) => t.players.filter((id) => !taxiOf(t).includes(id)), activeOf = (t) => playable(t).filter((id) => !reserveOf(t).includes(id));
   const avgLineup = (s) => sum(s.mean.slice(0, Math.max(1, sim.reg))) / Math.max(1, sim.reg);
 
   // Title odds per extra lineup point, one number per team: makes "linear" evaluations almost free.
@@ -219,22 +224,26 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
   // Whoever is needed to fill a slot of his own position is never cut. On paper a kicker is free on waivers, but the next one takes this very roster spot.
   const ownSlots = Object.fromEntries(kinds.map((pos) => [pos, slots.filter((s) => s === pos).length]));
   const cuttable = (ids) => { const all = ids.map((id) => byId.get(id)), n = {}; for (const p of all) n[p.pos] = (n[p.pos] ?? 0) + 1; const l = all.filter((p) => n[p.pos] > (ownSlots[p.pos] ?? 0)); return l.length ? l : all; };
+  // Result: ids = everybody who can play (taxi excluded; in season injured reserve included with his chance to be back), active = ids without injured reserve (what counts for the limit),
+  // cuts = who has to go, taxi = who moves to the taxi squad instead of being cut, reserve = received players who go on injured reserve (league rules: irEligible, free slots).
   function rosterAfter(rosterId, { add = [], drop = [] }, taken = new Set()) { // taken: free agents another team picked up in the same move
-    const t = teams[index.get(rosterId)], gone = new Set(drop), before = playable(t).length, cuts = [], pickups = []; let ids = playable(t).filter((id) => !gone.has(id)).concat(add);
-    while (ids.length > limit) { // among the five least valuable players drop the one whose price plus lineup loss is smallest
-      const full = quick(ids), low = cuttable(ids).sort((a, b) => keepScore(a) - keepScore(b)).slice(0, 5).map((p) => { const rest = ids.filter((id) => id !== p.id); return { id: p.id, rest, cost: keepScore(p) + POINT * (full - quick(rest)) }; });
-      const c = low.reduce((x, y) => (y.cost < x.cost ? y : x)); cuts.push(c.id); ids = c.rest;
+    const t = teams[index.get(rosterId)], gone = new Set(drop), before = activeOf(t).length, cuts = [], pickups = [], toTaxi = [], toReserve = []; let ids = playable(t).filter((id) => !gone.has(id)).concat(add);
+    const ir = new Set(reserveOf(t).filter((id) => !gone.has(id))), act = () => ids.filter((id) => !ir.has(id)); let irFree = reserveSlots(league) - ir.size, taxiFree = taxiSlots(league) - taxiOf(t).filter((id) => !gone.has(id)).length;
+    if (!offseason) for (const id of add) if (irFree > 0 && irEligible(byId.get(id), league)) { ir.add(id); toReserve.push(id); irFree--; } // a received player who may stand on injured reserve does, if there is a spot
+    while (act().length > limit) { // among the five least valuable players drop the one whose price plus lineup loss is smallest; an eligible one may go to the taxi squad instead (keeps his price)
+      const full = quick(ids), low = cuttable(act()).sort((a, b) => keepScore(a) - keepScore(b)).slice(0, 5).flatMap((p) => { const rest = ids.filter((id) => id !== p.id), loss = POINT * (full - quick(rest)), o = [{ id: p.id, rest, cost: keepScore(p) + loss, taxi: false }]; if (taxiFree > 0 && taxiEligible(p, league)) o.push({ id: p.id, rest, cost: loss + 1e-6 * keepScore(p), taxi: true }); return o; });
+      const c = low.reduce((x, y) => (y.cost < x.cost ? y : x)); if (c.taxi) { toTaxi.push(c.id); taxiFree--; } else cuts.push(c.id); ids = c.rest;
     }
-    while (ids.length < Math.min(limit, before)) { // the best free agent at each position competes for the open spot
+    while (act().length < Math.min(limit, before)) { // the best free agent at each position competes for the open spot
       const c = kinds.map((pos) => free.filter((p) => p.pos === pos && !ids.includes(p.id) && !taken.has(p.id)).sort((a, b) => points(b) - points(a) || keepScore(b) - keepScore(a))[0]).filter(Boolean).map((p) => ({ id: p.id, gain: quick(ids.concat(p.id)) + 1e-4 * keepScore(p) }));
       if (!c.length) break; const best = c.reduce((x, y) => (y.gain > x.gain ? y : x)); ids = ids.concat(best.id); pickups.push(best.id); taken.add(best.id);
     }
-    return { ids, cuts, pickups };
+    return { ids, active: act(), cuts, pickups, taxi: toTaxi, reserve: toReserve };
   }
   // Before the cuts of August a roster may stand above the limit (Sleeper lets you draft and trade there). Those players are lost with or without a trade, so
   // every move is compared with the roster AFTER the cuts that are due anyway: only additional cuts count against a trade, and a player it saves counts for it.
-  const due = new Map(teams.map((t) => [t.rosterId, playable(t).length > limit ? rosterAfter(t.rosterId, {}).cuts : []]));
-  const base = teams.map((t) => weekly(playable(t).filter((id) => !due.get(t.rosterId).includes(id)))); let odds0 = null; const titles0 = new Float32Array(sims * teams.length), baseline = () => (odds0 ??= sim.run(base, titles0));
+  const due = new Map(teams.map((t) => { const r = activeOf(t).length > limit ? rosterAfter(t.rosterId, {}) : null; return [t.rosterId, { cuts: r?.cuts ?? [], taxi: r?.taxi ?? [] }]; }));
+  const base = teams.map((t) => weekly(playable(t).filter((id) => !due.get(t.rosterId).cuts.includes(id) && !due.get(t.rosterId).taxi.includes(id)))); let odds0 = null; const titles0 = new Float32Array(sims * teams.length), baseline = () => (odds0 ??= sim.run(base, titles0));
 
   // Quantity 3. moves: { rosterId: { add, drop } }. Returns one result per team involved. titleNoise = one standard error of the title change.
   function utility(moves, { method = 'season' } = {}) {
@@ -242,10 +251,10 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
     for (const id of ids) { if (!index.has(id)) throw new Error(`unknown roster ${id}`); const i = index.get(id), a = rosterAfter(id, moves[id], taken), w = weekly(a.ids); stats[i] = reality === 1 ? w : { ...w, mean: w.mean.map((m, k) => base[i].mean[k] + reality * (m - base[i].mean[k])) }; info[id] = { i, ...a }; }
     if (season) baseline(); const titles = season ? new Float32Array(titles0.length) : null, now = season ? sim.run(stats, titles) : null;
     return Object.fromEntries(ids.map((id) => {
-      const { i, cuts, pickups } = info[id], lineup = avgLineup(stats[i]) - avgLineup(base[i]), g = season ? null : leverage(i), d = (k) => (now ? now[i][k] - baseline()[i][k] : g[k] * lineup); let noise = null;
+      const { i, cuts, pickups, taxi, reserve } = info[id], lineup = avgLineup(stats[i]) - avgLineup(base[i]), g = season ? null : leverage(i), d = (k) => (now ? now[i][k] - baseline()[i][k] : g[k] * lineup); let noise = null;
       if (season) { let q = 0; const m = d('title'); for (let s = i; s < titles.length; s += teams.length) q += (titles[s] - titles0[s] - m) ** 2; noise = Math.sqrt(q) / sims; }
-      const out = new Set(moves[id].drop), must = due.get(id); // saved: stays only because of this move; spare: given away, but would have been cut anyway
-      return [id, { lineupPerWeek: lineup, wins: d('wins'), playoffs: d('playoffs'), title: d('title'), titleNoise: noise, titleNow: baseline()[i].title, cuts: cuts.filter((c) => !must.includes(c)), pickups, saved: must.filter((c) => !cuts.includes(c) && !out.has(c)), spare: must.filter((c) => out.has(c)) }];
+      const out = new Set(moves[id].drop), must = due.get(id).cuts; // saved: stays only because of this move; spare: given away, but would have been cut anyway
+      return [id, { lineupPerWeek: lineup, wins: d('wins'), playoffs: d('playoffs'), title: d('title'), titleNoise: noise, titleNow: baseline()[i].title, cuts: cuts.filter((c) => !must.includes(c)), pickups, taxi, reserve, saved: must.filter((c) => !cuts.includes(c) && !out.has(c)), spare: must.filter((c) => out.has(c)) }];
     }));
   }
 
@@ -302,5 +311,5 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
     };
     return { [a]: side(a, bGives, aGives), [b]: side(b, aGives, bGives) };
   }
-  return { evaluate, trade, utility, rosterAfter, due: (id) => due.get(id), replacement, baseline: () => Object.fromEntries(baseline().map((o, i) => [teams[i].rosterId, { ...o, lineup: avgLineup(base[i]) }])), leverage: (id) => leverage(index.get(id)), weekly, model, sim };
+  return { evaluate, trade, utility, rosterAfter, due: (id) => due.get(id).cuts, dueTaxi: (id) => due.get(id).taxi, playable, activeOf, reserveOf, replacement, baseline: () => Object.fromEntries(baseline().map((o, i) => [teams[i].rosterId, { ...o, lineup: avgLineup(base[i]) }])), leverage: (id) => leverage(index.get(id)), weekly, model, sim };
 }

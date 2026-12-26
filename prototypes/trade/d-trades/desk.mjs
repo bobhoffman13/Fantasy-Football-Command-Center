@@ -140,7 +140,7 @@ export function createTradeDesk(L, opts = {}) {
   // opts.pickValue: prices from another source, for example createPicks({ prices: pricesFromTrades(...) }).pickValue of c-picks. A board gives today's price only; what the
   // pick is worth in one and two years then comes from the pick table, or a first would look as if it never grew.
   const table = picks && dynasty ? picksFromParams(picks, { league, teams, season: Number(L.season), nextDraft: Number(L.season) + (draftDone ? 1 : 0) }) : null, pickValue = opts.pickValue && table ? (a) => { const v = opts.pickValue(a); if (!v || v.price12 !== undefined) return v; const t = table(a); return { ...v, price12: t.price12, price24: t.price24 }; } : opts.pickValue ?? table;
-  const extra = opts.market && !opts.realPrice && !LIST ? { market: opts.market } : {}, make = (universe) => createEngine({ league, universe, teams, freeAgents, aging, pickValue, week, sims, seed, schedule: L.schedule ?? null, ...extra });
+  const extra = opts.market && !opts.realPrice && !LIST ? { market: opts.market } : {}, make = (universe) => createEngine({ league, universe, teams, freeAgents, aging, pickValue, week, sims, seed, offseason: !inSeason, schedule: L.schedule ?? null, ...extra });
   const engine = make(base), mine = changed ? make(adapted) : engine; // engine: consensus, how partners see it. mine: with the owner's trusted projections.
   const pointsOf = (id, id2) => leaguePpg((id2 === me ? adapted : base).byId.get(id), league);
 
@@ -184,14 +184,15 @@ export function createTradeDesk(L, opts = {}) {
   function direction(sides) { const d = V('direction'), flow = sum(Object.values(sides), (e) => (pace(e.rosterId) - 0.5) * clamp(e.utility.lineupPerWeek, -5, 5)), i = d.cuts.filter((c) => flow > c).length; return { flow, often: d.often[i], words: ['against the usual direction', 'neutral direction', 'usual direction', 'clearly the usual direction'][i] }; }
 
   // ---- hard constraints
-  const taxi = (t) => t.taxi ?? [], reserve = (t) => t.reserve ?? [], playable = (t) => t.players.filter((id) => !taxi(t).includes(id) && !reserve(t).includes(id)); // Sleeper sends null for an empty list
+  // Sleeper sends null for an empty list. The lists come from the engine so that desk and engine never disagree on who plays and who counts for the limit (see engine.mjs, rosterAfter).
+  const taxi = (t) => t.taxi ?? [], reserve = (t) => t.reserve ?? [], playable = (t) => mine.playable(t), active = (t) => mine.activeOf(t);
   const holes = (ids) => optimalLineup(ids.map(who).filter(Boolean), slots, (p) => leaguePpg(p, league)).unfilled;
   const onlyPlayers = (l) => l.filter((a) => !isPick(a)).map(keyOf);
   function problems(trade) {
     const out = ruleProblems(trade, L, { week, inSeason, draftDone }); if (out.length) return out;
     for (const [id, s] of sidesOf(trade)) {
-      const t = team.get(id), add = onlyPlayers(s.gets), drop = onlyPlayers(s.gives), set = league.settings ?? {}, a = mine.rosterAfter(id, { add, drop }), before = holes(playable(t)), after = holes(a.ids);
-      if (a.ids.length > limit) out.push({ code: 'roster', team: id, text: `${t.name} would be over the limit of ${limit} active players.` });
+      const t = team.get(id), add = onlyPlayers(s.gets), drop = onlyPlayers(s.gives), set = league.settings ?? {}, a = mine.rosterAfter(id, { add, drop }), before = holes(active(t)), after = holes(a.active);
+      if (a.active.length > limit) out.push({ code: 'roster', team: id, text: `${t.name} would be over the limit of ${limit} active players.` });
       if (after.length > before.length) out.push({ code: 'no-lineup', team: id, text: `${t.name} could not fill ${after.join(', ')} after this trade.` });
       if (a.cuts.some((c) => add.includes(c) && worth(c).price > 0)) out.push({ code: 'pointless', team: id, text: `${t.name} would have to cut ${who(a.cuts.find((c) => add.includes(c))).name}, whom they just received.` });
       if (reserve(t).length > (set.reserve_slots ?? 0) || taxi(t).length > (set.taxi_slots ?? 0)) out.push({ code: 'illegal-now', team: id, text: `${t.name} already breaks the injured reserve or taxi limit and must fix that first.` });
@@ -275,7 +276,7 @@ export function createTradeDesk(L, opts = {}) {
 
   // opts.untouchable: players and picks nobody should be asked for or offered, the owner's own and those of partners who never sell.
   const fixed = new Set((opts.untouchable ?? []).map(keyOf)), offerable = (t) => (fixed.size ? assetsOf(t).filter((a) => !fixed.has(keyOf(a))) : assetsOf(t));
-  return { L, me, offerable, passers, passersOf, passersLeft, params: P, engine: mine, consensus: engine, worth, profile, problems, evaluate, rivals, plausibility, warn, priceEdge, starCost: (pieces) => (pieces > 1 ? -Math.log(SP[Math.min(3, pieces)] ?? 1) : 0), starShare: SP, pace, direction, ownerGain, judge, levelOf, pointsOf, WORDS, assetsOf, playable, team, who, owner, slots, limit, dynasty, week, inSeason, draftDone, opts, holes, ranks: LIST, view: (id) => adapted.byId.get(id) }; // view: a player as the owner sees him after shrinking
+  return { L, me, offerable, passers, passersOf, passersLeft, params: P, engine: mine, consensus: engine, worth, profile, problems, evaluate, rivals, plausibility, warn, priceEdge, starCost: (pieces) => (pieces > 1 ? -Math.log(SP[Math.min(3, pieces)] ?? 1) : 0), starShare: SP, pace, direction, ownerGain, judge, levelOf, pointsOf, WORDS, assetsOf, playable, active, team, who, owner, slots, limit, dynasty, week, inSeason, draftDone, opts, holes, ranks: LIST, view: (id) => adapted.byId.get(id) }; // view: a player as the owner sees him after shrinking
 }
 
 // Prices as managers of real dynasty leagues paid them (workstream R1, REAL: m = r-real-leagues/markets/results/market_params.json). On this curve packages add up,

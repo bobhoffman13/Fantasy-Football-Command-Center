@@ -11,7 +11,7 @@
 
 import { div, span, el, btn, mount } from '../lib/dom.js';
 import { loadLeagueContext, ownerDisplayName } from '../lib/league.js';
-import { getState, getActiveLeagueId, isForSale, toggleForSale } from '../store.js';
+import { getState, getActiveLeagueId, isForSale, toggleForSale, leagueTypeOf } from '../store.js';
 import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
 import { asyncRegion, matchDiagnostic, rankBadge, emptyBlock, sectionTitle } from './components.js';
@@ -69,7 +69,7 @@ function sellToggle(p) {
 
 async function load(leagueId) {
   const ctx = await loadLeagueContext(leagueId);
-  const isDynasty = getState().settings.leagueTypes[leagueId] === 'dynasty';
+  const isDynasty = leagueTypeOf(leagueId) === 'dynasty';
   const params = leagueToConsensusParams(ctx.league, isDynasty);
   const consensus = await getConsensusValues(params); // null on failure — optional
   const tePremium = getTePremium(ctx.league);
@@ -193,9 +193,9 @@ function consensusBanner(consensus, params, tePremium, teFactor) {
     const teNote = tePremium > 0
       ? ` TE premium isn't in the public data, so TE values are bumped ~${Math.round((teFactor - 1) * 100)}% (estimate).`
       : '';
-    return div({ class: 'diag diag-ok' }, `Public consensus loaded (FantasyCalc · ${fmt}). Arbitrage tags compare your rank vs the public's.${teNote}`);
+    return div({ class: 'diag diag-ok' }, 'Public consensus loaded (', el('a', { href: 'https://www.fantasycalc.com', target: '_blank', rel: 'noopener' }, 'FantasyCalc'), ` · ${fmt}). Arbitrage tags compare your rank vs the public's.${teNote}`);
   }
-  return div({ class: 'diag diag-warn' }, '⚠ Public consensus unavailable — showing Lifetime Value only. Buy-low / market tags are hidden.');
+  return div({ class: 'diag diag-warn' }, '⚠ Public consensus unavailable, or its prices look wrong — showing Lifetime Value only. Buy-low / market tags are hidden.');
 }
 
 function noValueHelp() {

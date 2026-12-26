@@ -19,35 +19,50 @@ function openDb() {
       const db = req.result;
       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
     };
-    req.onsuccess = () => resolve(req.result);
+    req.onsuccess = () => {
+      const db = req.result;
+      db.onclose = () => { dbPromise = null; };
+      db.onversionchange = () => { db.close(); dbPromise = null; }; // lets another window delete or upgrade it
+      resolve(db);
+    };
     req.onerror = () => reject(req.error);
   });
   return dbPromise;
 }
 
-export async function idbGet(key) {
+// iOS closes the databases of apps in the background: try once more on a new connection.
+async function withDb(work) {
   try {
-    const db = await openDb();
-    return await new Promise((resolve, reject) => {
+    return await work(await openDb());
+  } catch {
+    dbPromise = null;
+    return work(await openDb());
+  }
+}
+
+// { strict: true }: a failed read throws instead of looking like "nothing saved", so a caller can avoid overwriting what it could not read.
+export async function idbGet(key, { strict = false } = {}) {
+  try {
+    return await withDb((db) => new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, 'readonly');
       const req = tx.objectStore(STORE).get(key);
       req.onsuccess = () => resolve(req.result ?? null);
       req.onerror = () => reject(req.error);
-    });
-  } catch {
+    }));
+  } catch (e) {
+    if (strict) throw e instanceof Error ? e : new Error('read failed');
     return null;
   }
 }
 
 export async function idbSet(key, value) {
   try {
-    const db = await openDb();
-    return await new Promise((resolve, reject) => {
+    return await withDb((db) => new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite');
       tx.objectStore(STORE).put(value, key);
       tx.oncomplete = () => resolve(true);
-      tx.onerror = () => reject(tx.error);
-    });
+      tx.onerror = tx.onabort = () => reject(tx.error); // a full disk only aborts
+    }));
   } catch {
     return false;
   }

@@ -1,9 +1,9 @@
 // LEAGUES > Free Agents
 import { div, span, el, btn, mount } from '../lib/dom.js';
 import { navigate } from '../router.js';
-import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
+import { loadLeagueContext, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer } from '../lib/players.js';
-import { getState, getActiveLeagueId } from '../store.js';
+import { getState, getActiveLeagueId, leagueTypeOf } from '../store.js';
 import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, byeBadge, emptyBlock, sectionTitle } from './components.js';
 
 const local = { leagueId: null, pos: 'ALL', q: '', onlyAlerts: false };
@@ -32,19 +32,24 @@ async function load(leagueId) {
   // Anyone ranked below that (or absent from your rankings) probably doesn't belong on
   // your roster, so we leave them off the list.
   const pool = [];
+  const noRookies = rookiesLocked(ctx.league, leagueTypeOf(leagueId) === 'dynasty');
+  const slots = ctx.league?.roster_positions || [];
   for (const id of Object.keys(ctx.players)) {
     if (rostered.has(id)) continue;
     const p = ctx.players[id];
     if (!p || p.active === false) continue;
     const rankRow = ctx.rankingLookup.get(id);
-    if (!rankRow || rankRow.rank == null || rankRow.rank > RANK_CAP) continue;
+    // Kickers and defenses are missing from most lists: show them unranked, at the end.
+    const special = !rankRow && p.team && ['K', 'DEF'].includes(p.position) && slots.includes(p.position);
+    if (!special && (!rankRow || rankRow.rank == null || rankRow.rank > RANK_CAP)) continue;
+    if (noRookies && p.years_exp === 0) continue;
     pool.push(enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
   }
-  pool.sort((a, b) => a.rank - b.rank);
+  pool.sort((a, b) => (a.rank ?? 1e6) - (b.rank ?? 1e6));
 
   // FAAB / waiver indicator.
   const lset = ctx.league?.settings || {};
-  const faabTotal = Number(lset.waiver_budget) || 0;
+  const faabTotal = Number(lset.waiver_type) === 2 ? Number(lset.waiver_budget) || 0 : 0; // Sleeper sends a budget for every league
   const used = Number(ctx.myRoster?.settings?.waiver_budget_used) || 0;
   const faabNode = faabTotal > 0
     ? span({ class: 'pill' }, `FAAB: $${faabTotal - used} of $${faabTotal} left`)

@@ -41,7 +41,7 @@ function defaultSettings() {
     weeklyAssignments: {}, // leagueId -> setId, or WEEKLY_NONE to opt one league out
     tiebreakers: {},      // leagueId -> 'h2h' | 'pa' (absent = points-for default)
     divisionModes: {},    // leagueId -> 'in' | 'none' (absent = division winners take top seeds)
-    autoRankings: { repo: '', applied: {}, weeklySetId: '', dynastyProfileId: '', lastCheck: 0, lastResult: null }, // see js/rankingsync.js (token stored separately)
+    autoRankings: { repo: '', applied: {}, held: {}, weeklySetId: '', dynastyProfileId: '', lastCheck: 0, lastResult: null }, // see js/rankingsync.js (token stored separately)
   };
 }
 
@@ -189,7 +189,7 @@ function snoozeMapFor(leagueId) {
 export function getSnoozeState(leagueId, key, now = Date.now()) {
   const entry = snoozeMapFor(leagueId)[key];
   if (!entry) return { n: 0, until: 0, dismissed: false, active: false };
-  const dismissed = entry.n >= SNOOZE_LIMIT;
+  const dismissed = entry.n >= SNOOZE_LIMIT && !key.startsWith('slot:'); // an empty starting slot always comes back
   return { n: entry.n, until: entry.until, dismissed, active: dismissed || entry.until > now };
 }
 
@@ -251,8 +251,37 @@ function pruneSnoozes(now = Date.now()) {
 
 // --- profiles (IndexedDB-backed) ---
 
-async function persistProfiles() {
-  await idbSet(PROFILES_IDB_KEY, state.profiles);
+// The app goes on without storage, but it says so (js/main.js shows it on every screen).
+export const NOT_SAVED = 'Not saved: the storage on this device is full or blocked. Your rankings will be gone after a restart.';
+
+const unsaved = new Set(); // lists that did not reach the disk: one that fits must not hide one that does not
+// Lists that could not be READ at start. Writing one would replace what is stored with what this session happens to hold,
+// so first read again; what is stored and not held here is kept (by id). Until a read works, nothing is written.
+const unread = new Set();
+async function persist(key, value) {
+  if (unread.has(key)) {
+    let stored;
+    try { stored = await idbGet(key, { strict: true }); } catch { unsaved.add(key); setSession({ notSaved: true }); return; }
+    unread.delete(key);
+    if (Array.isArray(stored)) {
+      const held = new Set(value.map((x) => x?.id));
+      value = [...stored.filter((x) => !held.has(x?.id)), ...value];
+      if (key === PROFILES_IDB_KEY) { state.profiles = value; emit('profiles'); } else if (key === WEEKLY_IDB_KEY) { state.weeklySets = value; emit('weekly'); }
+    }
+  }
+  if (await idbSet(key, value)) unsaved.delete(key); else unsaved.add(key);
+  setSession({ notSaved: unsaved.size > 0 });
+}
+const persistProfiles = () => persist(PROFILES_IDB_KEY, state.profiles);
+
+// Your own choice first, then Sleeper's (0 redraft, 1 keeper, 2 dynasty), then the league's name.
+export function leagueTypeOf(leagueId) {
+  const own = state.settings.leagueTypes[leagueId];
+  if (own) return own;
+  const league = state.session.leagues.find((l) => l.league_id === leagueId);
+  const type = league?.settings?.type;
+  if (type != null) return Number(type) === 0 ? 'redraft' : 'dynasty';
+  return /(dynasty|keeper)/i.test(league?.name || '') ? 'dynasty' : 'redraft';
 }
 
 export function getProfiles() {
@@ -263,8 +292,8 @@ export function getProfileById(id) {
   return state.profiles.find((p) => p.id === id) || null;
 }
 
-export async function addProfile({ name, type, rows }) {
-  const profile = { id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, name, type, rows, uploadedAt: Date.now() };
+export async function addProfile({ name, type, rows, uploadedAt = Date.now() }) {
+  const profile = { id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, name, type, rows, uploadedAt };
   state.profiles = [...state.profiles, profile];
   await persistProfiles();
   emit('profiles');
@@ -307,9 +336,7 @@ export async function deleteProfile(id) {
 // Sentinel assignment meaning "this league ignores weekly rankings entirely".
 export const WEEKLY_NONE = 'none';
 
-async function persistWeeklySets() {
-  await idbSet(WEEKLY_IDB_KEY, state.weeklySets);
-}
+const persistWeeklySets = () => persist(WEEKLY_IDB_KEY, state.weeklySets);
 
 export function getWeeklySets() {
   return state.weeklySets;
@@ -352,8 +379,8 @@ function effectiveLabel(f) {
   return positions.length ? positions.join('/') : f.label;
 }
 
-export async function addWeeklyFile(setId, { label, rows, week }) {
-  const entry = { id: newId('f'), label, week: week ?? null, rows, uploadedAt: Date.now() };
+export async function addWeeklyFile(setId, { label, rows, week, uploadedAt = Date.now() }) {
+  const entry = { id: newId('f'), label, week: week ?? null, rows, uploadedAt };
   state.weeklySets = state.weeklySets.map((s) => {
     if (s.id !== setId) return s;
     const kept = (s.files || []).filter((f) => f.label !== label && effectiveLabel(f) !== label);
@@ -459,19 +486,32 @@ export function markActivitySeen() {
 
 // --- boot / load ---
 
+// Settings of the wrong kind (a damaged backup) would crash Home and Setup at every start.
+function checkedSettings(saved) {
+  const kind = (v) => (Array.isArray(v) ? 'list' : v === null ? 'nothing' : typeof v);
+  const defaults = defaultSettings(), good = { ...saved }, bad = [];
+  for (const [key, value] of Object.entries(defaults)) {
+    if (good[key] == null) delete good[key]; // empty means the default
+    else if (value !== null && kind(good[key]) !== kind(value)) { bad.push(key); delete good[key]; }
+  }
+  // Kept without a default on purpose (rollover.js: "never set" means the first run), so checked here.
+  const id = (v) => typeof v === 'string' || typeof v === 'number';
+  if (good.inheritedLeagues != null && !(Array.isArray(good.inheritedLeagues) && good.inheritedLeagues.every(id))) { bad.push('inheritedLeagues'); delete good.inheritedLeagues; }
+  if (good.hadLeagues != null && !id(good.hadLeagues)) { bad.push('hadLeagues'); delete good.hadLeagues; }
+  return { good, bad };
+}
+
 export async function loadPersisted() {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (raw) state.settings = { ...defaultSettings(), ...JSON.parse(raw) };
+    if (raw) state.settings = { ...defaultSettings(), ...checkedSettings(JSON.parse(raw)).good };
   } catch { /* ignore corrupt settings */ }
-  try {
-    const profiles = await idbGet(PROFILES_IDB_KEY);
-    if (Array.isArray(profiles)) state.profiles = profiles;
-  } catch { /* ignore */ }
-  try {
-    const weekly = await idbGet(WEEKLY_IDB_KEY);
-    if (Array.isArray(weekly)) state.weeklySets = weekly;
-  } catch { /* ignore */ }
+  for (const [key, set] of [[PROFILES_IDB_KEY, (v) => { state.profiles = v; }], [WEEKLY_IDB_KEY, (v) => { state.weeklySets = v; }]]) {
+    try {
+      const v = await idbGet(key, { strict: true });
+      if (Array.isArray(v)) set(v);
+    } catch { unread.add(key); }   // not "nothing saved": see persist()
+  }
   pruneSnoozes();
 }
 
@@ -482,6 +522,7 @@ export async function clearAllData() {
   try { localStorage.removeItem(SETTINGS_KEY); } catch { /* ignore */ }
   try { localStorage.clear(); } catch { /* ignore */ }
   await idbClearAll();
+  unread.clear();                     // a wipe is meant: nothing stored to keep
   state.settings = defaultSettings();
   state.profiles = [];
   state.weeklySets = [];
@@ -500,7 +541,8 @@ export function exportBackup() {
     kind: 'backup',
     version: 1,
     exportedAt: new Date().toISOString(),
-    settings: state.settings,
+    // Keys stay on this phone: a backup file travels (mail, cloud folders), keys must not. Type them again on a new phone.
+    settings: { ...state.settings, notifCreds: { pushoverToken: '', pushoverUser: '' } },
     profiles: state.profiles,
     weeklySets: state.weeklySets,
   };
@@ -512,7 +554,17 @@ export async function importBackup(data) {
   if (!data || data.app !== 'ffcc' || !data.settings || typeof data.settings !== 'object') {
     throw new Error('That doesn’t look like an FFCC backup file.');
   }
-  state.settings = { ...defaultSettings(), ...data.settings };
+  if (Number(data.version || 1) > 1) throw new Error('This backup was made by a newer version of the app.');
+  const { good, bad } = checkedSettings(data.settings);
+  const lists = [...(data.profiles || []), ...(data.weeklySets || []).flatMap((s) => s?.files || [null])];
+  if (bad.length || lists.some((l) => !Array.isArray(l?.rows))) throw new Error('This backup file is damaged. Nothing was changed.');
+  const keys = state.settings?.notifCreds;
+  state.settings = { ...defaultSettings(), ...good };
+  // A backup made before keys were left out may still hold them; a newer one holds none, and must not wipe this phone's.
+  if (!good.notifCreds?.pushoverToken && !good.notifCreds?.pushoverUser && keys) state.settings.notifCreds = keys;
+  unread.clear();                     // a restore replaces the lists on purpose
+  // What this phone has downloaded is not in the file: ask again.
+  state.settings.autoRankings = { ...state.settings.autoRankings, applied: {}, held: {}, lastCheck: 0, lastResult: null };
   persistSettings();
   state.profiles = Array.isArray(data.profiles) ? data.profiles : [];
   await persistProfiles();
@@ -542,7 +594,7 @@ export function resolveRankingForLeague(leagueId) {
     const p = getProfileById(profileId);
     if (p) return { source: 'profile', name: p.name, type: p.type, rows: p.rows, uploadedAt: p.uploadedAt };
   }
-  const type = s.leagueTypes[leagueId] || 'redraft';
+  const type = leagueTypeOf(leagueId);
   const legacy = s.legacyRankings[type];
   if (legacy && legacy.rows) {
     return { source: 'legacy', name: `Legacy ${type}`, type, rows: legacy.rows, uploadedAt: legacy.uploadedAt };

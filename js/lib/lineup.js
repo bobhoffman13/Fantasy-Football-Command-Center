@@ -41,14 +41,36 @@ function seasonRankOf(p) {
 
 // Sort key when a weekly ranking set is driving the lineup.
 export function weeklyRankOf(p) {
+  if (p.weekly?.proj != null) return -p.weekly.proj; // equal projections stay equal: whoever already starts keeps his spot
   if (p.weekly?.rank != null) return p.weekly.rank;
   return UNRANKED_WEEKLY + seasonRankOf(p);
+}
+
+// The week the next lineup is for. Sleeper's `week` moves on Tuesday, `display_week` a day later.
+export const lineupWeek = (nfl) => Math.max(Number(nfl?.week) || 0, Number(nfl?.display_week) || 0) || null;
+
+// Positions this week's files cover at all. At any other position a missing projection says nothing about the player.
+export function coveredPositions(weekly, players = []) {
+  const covered = new Set();
+  for (const row of weekly?.byPlayerId?.values() || []) if (row?.pos) covered.add(row.pos);
+  // A row without a position: the player's first position, not every position he may also play.
+  for (const p of players) if (p.weekly?.proj != null && !p.weekly.pos && p.positions?.length) covered.add(p.positions[0]);
+  return covered;
+}
+
+// Sort key for a weekly lineup. Where the files say nothing about a position, whoever starts there keeps his spot:
+// one missing file must not bench a star for the backup of another position.
+export function weeklyOrder(weekly, players, starters) {
+  const covered = coveredPositions(weekly, players), now = new Set(starters || []);
+  const stays = (p) => now.has(p.playerId) && p.weekly?.proj == null
+    && ['QB', 'RB', 'WR', 'TE'].some((pos) => p.positions?.includes(pos)) && !p.positions.some((pos) => covered.has(pos));
+  return (p) => (stays(p) ? seasonRankOf(p) - UNRANKED_WEEKLY : weeklyRankOf(p));
 }
 
 // players: [{ playerId, name, positions:[], rank, injuryStatus, byeWeek, onBye, startable, questionable }]
 // rosterPositions: array from league (e.g. ["QB","RB","RB","WR","FLEX","K","DEF","BN","BN"])
 // rankOf: sort key, lower is better. Defaults to the season ranking; the Lineup tab
-//   passes weeklyRankOf when a weekly set applies to the league.
+//   passes weeklyOrder(...) when a weekly set applies to the league.
 export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf } = {}) {
   const startingSlots = (rosterPositions || []).filter((s) => !NON_STARTING_SLOTS.has(s));
   const pool = players.filter((p) => p.startable).slice();
@@ -58,7 +80,8 @@ export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf
   // Exact-position slots first, then flex slots.
   const ordered = [
     ...startingSlots.map((slot, i) => ({ slot, i })).filter((s) => !FLEX_SLOTS.has(s.slot)),
-    ...startingSlots.map((slot, i) => ({ slot, i })).filter((s) => FLEX_SLOTS.has(s.slot)),
+    ...startingSlots.map((slot, i) => ({ slot, i })).filter((s) => FLEX_SLOTS.has(s.slot))
+      .sort((a, b) => FLEX_ELIGIBILITY[a.slot].length - FLEX_ELIGIBILITY[b.slot].length), // narrowest first
   ];
 
   const assigned = new Map(); // slotIndex -> player
@@ -94,7 +117,17 @@ export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf
 // player actually being replaced.
 //
 // bringIn / sitDown are already sorted best-first and worst-first respectively.
-export function pairLineupChanges(bringIn, sitDown) {
+// With the slots known, follow them instead: whoever held the new starter's slot either sits or moved to another
+// slot, whose old holder either sits or moved, and so on. In an optimal lineup such a pair never loses points.
+export function pairLineupChanges(bringIn, sitDown, { starters, current } = {}) {
+  if (starters && current) {
+    const slotNow = new Map(starters.flatMap((s, i) => (s.player ? [[s.player.playerId, i]] : [])));
+    return bringIn.map((inP) => {
+      let id = current[slotNow.get(inP.playerId)];
+      while (slotNow.has(id)) id = current[slotNow.get(id)];
+      return { inP, outP: sitDown.find((p) => p.playerId === id) || null };
+    });
+  }
   const remaining = sitDown.slice();
   const pairs = [];
   for (const inP of bringIn) {
@@ -147,5 +180,8 @@ export function findPickupUpgrades(roster, freeAgents, rosterPositions, {
 export function dropCandidate(lineupAfterAdd, keepIds = new Set()) {
   const pool = lineupAfterAdd.bench.filter((p) => !keepIds.has(p.playerId));
   if (!pool.length) return null;
-  return pool.reduce((worst, p) => (seasonRankOf(p) > seasonRankOf(worst) ? p : worst));
+  // A player without a rank is missing from your file, not worthless.
+  const ranked = pool.filter((p) => p.rank != null);
+  if (!ranked.length) return null;
+  return ranked.reduce((worst, p) => (seasonRankOf(p) > seasonRankOf(worst) ? p : worst));
 }

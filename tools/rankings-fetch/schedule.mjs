@@ -9,16 +9,26 @@ export function localDate(now) {
   return `${y}-${m}-${d}`;
 }
 
-// Weekly rankings: every day Wednesday through Sunday (the owner's routine), once a day.
-export const WEEKLY_DAYS = new Set([3, 4, 5, 6, 0]); // Wed Thu Fri Sat Sun (getDay)
+// Weekly rankings, local hours from which a download is due, by getDay(): once a day
+// Wednesday to Saturday; three times on Sunday morning, because the numbers still change
+// shortly before the 10 am (Pacific) kickoffs. The timer fires at about a quarter past.
+export const WEEKLY_HOURS = { 3: [7], 4: [7], 5: [7], 6: [7], 0: [7, 8, 9] };
+
+// Start (ms) of the latest download slot that has begun today, or null.
+function latestSlot(now) {
+  const started = (WEEKLY_HOURS[now.getDay()] || []).filter((h) => h <= now.getHours());
+  if (!started.length) return null;
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.max(...started)).getTime();
+}
 // Dynasty rankings: checked once a week.
 export const DYNASTY_EVERY_MS = 6.5 * 24 * 60 * 60 * 1000;
 
-// state: { weeklyDone: 'YYYY-MM-DD' | null, dynastyCheckedAt: ms | null }
+// state: { weeklyDoneAt: ms | null, dynastyCheckedAt: ms | null }. A missed slot is caught
+// up by the next hourly run; several missed slots need only one download.
 export function dueGroups(now, state = {}, { force = false } = {}) {
   const due = [];
-  const today = localDate(now);
-  if (force || (WEEKLY_DAYS.has(now.getDay()) && state.weeklyDone !== today)) due.push('weekly');
+  const slot = latestSlot(now);
+  if (force || (slot != null && (state.weeklyDoneAt || 0) < slot)) due.push('weekly');
   if (force || !state.dynastyCheckedAt || now.getTime() - state.dynastyCheckedAt >= DYNASTY_EVERY_MS) due.push('dynasty');
   return due;
 }
@@ -82,6 +92,7 @@ export function missingParams(href, expect = {}) {
   return Object.entries(expect).filter(([k, v]) => q.get(k) !== v).map(([k, v]) => `${k}=${v}`);
 }
 
+// Counts failed runs only (a fully successful run resets it).
 // A failing day must not mean a sign-in every hour (that could get the account locked).
 export const MAX_TRIES_PER_DAY = 3;
 export function triesToday(state, today) {

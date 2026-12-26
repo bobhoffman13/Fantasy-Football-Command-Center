@@ -21,7 +21,7 @@ export async function loadLeagueContext(leagueId, { onProgress } = {}) {
   const usersById = {};
   for (const u of users || []) usersById[u.user_id] = u;
 
-  const myRoster = (rosters || []).find((r) => r.owner_id === settings.userId) || null;
+  const myRoster = (rosters || []).find((r) => r.owner_id === settings.userId || (r.co_owners || []).includes(settings.userId)) || null;
   const { ranking, byPlayerId, diagnostic } = getRankingLookup(leagueId, players);
   // Weekly rankings are resolved here but read ONLY by the Lineup tab. Every other
   // view keeps using rankingLookup and is unaffected by a weekly upload.
@@ -72,4 +72,9 @@ export function rosteredPlayerIds(rosters) {
   const set = new Set();
   for (const r of rosters || []) for (const id of r.players || []) set.add(id);
   return set;
+}
+
+// Rookies of a dynasty league belong to its rookie draft until that draft is over.
+export function rookiesLocked(league, isDynasty) {
+  return !!isDynasty && ['pre_draft', 'drafting'].includes(league?.status);
 }

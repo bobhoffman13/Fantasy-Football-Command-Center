@@ -71,8 +71,8 @@ test('buildScoreModel: shrinks to the league mean, pools the SD, ignores non-pos
   const model = { teams: [{ rosterId: 1 }, { rosterId: 2 }, { rosterId: 3 }], history: { 1: [150, 150, 150], 2: [90, 90, 90], 3: [] } };
   const { params, leagueMean, sd } = buildScoreModel(model);
   assert.equal(leagueMean, 120);
-  assert.equal(params[1].mean, 135);
-  assert.equal(params[2].mean, 105);
+  assert.equal(params[1].mean, 130); // 3 weeks of data, 6 weeks of prior
+  assert.equal(params[2].mean, 110);
   assert.equal(params[3].mean, 120, 'no history -> league mean');
   assert.equal(sd, 10, 'identical scores: pooled sd floors at MIN_SD');
 });

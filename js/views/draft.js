@@ -8,6 +8,7 @@
 // Auto-refreshes while a draft is in progress.
 
 import { div, span, el, btn, mount } from '../lib/dom.js';
+import { relativeTime } from '../lib/format.js';
 import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
 import { enrichPlayer, playerPositions } from '../lib/players.js';
 import { getState, getActiveLeagueId } from '../store.js';
@@ -82,8 +83,10 @@ async function load(leagueId, myToken) {
   // Every ranked player, enriched + sorted by your rank. Availability is recomputed each
   // refresh as picks come in.
   const rankedPool = [];
+  const rookiesOnly = Number(draft.settings?.player_type) === 1;
   for (const [id, rankRow] of ctx.rankingLookup.entries()) {
     if (rankRow?.rank == null) continue;
+    if (rookiesOnly && ctx.players[id]?.years_exp !== 0) continue;
     const p = enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode);
     p.pos = primaryPos(p.positions);
     rankedPool.push(p);
@@ -91,24 +94,24 @@ async function load(leagueId, myToken) {
   rankedPool.sort((a, b) => a.rank - b.rank);
 
   const userId = getState().settings.userId;
-  const mySlot = draft.draft_order?.[userId] ?? null;
-
-  // Map draft slot -> roster_id. Prefer Sleeper's slot_to_roster_id; otherwise derive it
-  // from draft_order (user -> slot) + rosters (user -> roster_id).
-  let slotToRoster = draft.slot_to_roster_id || null;
-  if (!slotToRoster && draft.draft_order) {
-    const rosterByOwner = new Map();
-    for (const r of ctx.rosters) if (r.owner_id != null) rosterByOwner.set(r.owner_id, r.roster_id);
-    slotToRoster = {};
-    for (const [uid, slot] of Object.entries(draft.draft_order)) {
-      const rid = rosterByOwner.get(uid);
-      if (rid != null) slotToRoster[slot] = rid;
+  let mySlot = null, slotToRoster = null, myRosterId = null;
+  // Slots and rosters. Read again on every refresh: the order may be set after you open the board.
+  function readDraft() {
+    mySlot = draft.draft_order?.[userId] ?? null;
+    // Prefer Sleeper's slot_to_roster_id; else derive it from draft_order (user -> slot) + rosters.
+    slotToRoster = draft.slot_to_roster_id || null;
+    if (!slotToRoster && draft.draft_order) {
+      slotToRoster = {};
+      for (const [uid, slot] of Object.entries(draft.draft_order)) {
+        const rid = ctx.rosters.find((r) => r.owner_id != null && r.owner_id === uid)?.roster_id;
+        if (rid != null) slotToRoster[slot] = rid;
+      }
     }
+    // Your roster id (used to claim picks by ownership). Fall back to your slot's roster.
+    myRosterId = ctx.myRoster?.roster_id ?? null;
+    if (myRosterId == null && mySlot != null && slotToRoster) myRosterId = slotToRoster[mySlot] ?? null;
   }
-
-  // Your roster id (used to claim picks by ownership). Fall back to your slot's roster.
-  let myRosterId = ctx.myRoster?.roster_id ?? null;
-  if (myRosterId == null && mySlot != null && slotToRoster) myRosterId = slotToRoster[mySlot] ?? null;
+  readDraft();
 
   // Snake/linear pick math, so we can project where your next pick lands.
   const teams = Number(draft.settings?.teams) || 0;
@@ -129,14 +132,19 @@ async function load(leagueId, myToken) {
       }
     }
   };
-  try { ingest(await getDraftTradedPicks(draftId), false); } catch { /* ignore */ }
-  try { ingest(await getLeagueTradedPicks(leagueId), true); } catch { /* ignore */ }
+  async function loadTradedPicks() {
+    try { ingest(await getDraftTradedPicks(draftId), false); } catch { /* ignore */ }
+    try { ingest(await getLeagueTradedPicks(leagueId), true); } catch { /* ignore */ }
+  }
 
   // Which draft slot is on the clock at overall pick P (1-indexed).
   function slotAt(P) {
     const posInRound = ((P - 1) % teams) + 1;
     const round = Math.floor((P - 1) / teams) + 1;
-    return (isSnake && round % 2 === 0) ? (teams - posInRound + 1) : posInRound;
+    let back = isSnake && round % 2 === 0;
+    const turn = Number(draft.settings?.reversal_round) || 0; // third-round reversal
+    if (isSnake && turn > 0 && round >= turn) back = !back;
+    return back ? (teams - posInRound + 1) : posInRound;
   }
   // Does overall pick P belong to you? Resolve the slot -> original roster, then apply any
   // trade that moved that pick to another roster. Falls back to raw slot if we can't map
@@ -197,6 +205,7 @@ async function load(leagueId, myToken) {
   let myRosterPlayers = [];
   let posStats = {}; // pos -> { count, avg }
   let totalPicks = 0;
+  let updatedAt = 0; // when Sleeper last answered
   let myPicks = []; // [{ before, overall, round }] — all your upcoming picks, next first
   let recommendations = []; // top-3 strategy picks
 
@@ -215,7 +224,7 @@ async function load(leagueId, myToken) {
   });
   const posSel = el('select', { class: 'select', onchange: (e) => { local.pos = e.target.value; paintList(); } },
     ...POSITIONS.map((p) => el('option', { value: p, selected: p === local.pos }, p)));
-  const refreshBtn = btn({ class: 'btn btn-sm', onclick: () => refresh().catch(() => {}) }, '↻ Refresh');
+  const refreshBtn = btn({ class: 'btn btn-sm', onclick: () => refresh().catch(noConnection) }, '↻ Refresh');
   const controls = div({ class: 'card fa-controls' },
     div({ class: 'fa-controls-top' }, span({ class: 'muted small' }, 'Available players, ranked by your rankings'), refreshBtn),
     div({ class: 'fa-controls-row' }, search, posSel),
@@ -230,7 +239,9 @@ async function load(leagueId, myToken) {
       if (!pk.player_id) continue;
       const id = String(pk.player_id);
       taken.add(id);
-      const mine = (userId && pk.picked_by === userId) || (mySlot != null && pk.draft_slot === mySlot);
+      // The roster that made the pick owns the player; a draft slot does not (picks are traded).
+      const mine = pk.roster_id != null && myRosterId != null ? Number(pk.roster_id) === Number(myRosterId)
+        : (userId && pk.picked_by === userId) || (mySlot != null && pk.draft_slot === mySlot);
       if (mine) myIds.add(id);
     }
     totalPicks = (picks || []).length;
@@ -291,9 +302,11 @@ async function load(leagueId, myToken) {
     recommendations = recommendDraftPicks({
       available, myCounts, targets, leagueDemand,
       recentPositions: recentPositions.slice(-RUN_WINDOW),
-      picksUntilNext: myPicks[0]?.before ?? null,
+      // On the clock, what matters is the wait until the pick after this one.
+      picksUntilNext: myPicks[0]?.before === 0 ? (myPicks[1] ? myPicks[1].before - 1 : null) : myPicks[0]?.before ?? null,
       teamsCount: teams || ctx.rosters.length,
     });
+    if (draft.status === 'complete') recommendations = [];
   }
 
   function paintAll() {
@@ -350,18 +363,30 @@ async function load(leagueId, myToken) {
   }
 
   async function refresh() {
+    try { draft = (await getDraft(draftId)) || draft; } catch { /* keep what we have */ }
+    readDraft();
+    await loadTradedPicks();
     const picks = await getDraftPicks(draftId);
     if (myToken !== viewToken) return; // navigated away mid-flight
+    updatedAt = Date.now();
     recompute(picks);
     paintAll();
   }
 
+  // The board stays on screen, but it must not call itself live.
+  function noConnection() {
+    if (myToken !== viewToken) return;
+    mount(statusHost, div({ class: 'diag diag-warn' }, `⚠ No connection to Sleeper. This board was last updated ${relativeTime(updatedAt)}.`));
+  }
+
   await refresh();
 
-  if ((draft.status === 'drafting' || draft.status === 'paused') && myToken === viewToken) {
+  if (draft.status !== 'complete' && myToken === viewToken) {
+    let tick = 0;
     pollTimer = setInterval(() => {
-      if (myToken !== viewToken) { stopPolling(); return; }
-      refresh().catch(() => {});
+      if (myToken !== viewToken || draft.status === 'complete') { stopPolling(); return; }
+      if (draft.status === 'pre_draft' && ++tick % 6) return; // waiting for the start: look less often
+      refresh().catch(noConnection);
     }, POLL_MS);
   }
 

@@ -6,8 +6,8 @@
 import { div, span, el, mount, toast } from '../lib/dom.js';
 import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
 import { enrichRoster, enrichPlayer, weeklyRosterCoverage, clearLookupCache } from '../lib/players.js';
-import { optimizeLineup, weeklyRankOf, pairLineupChanges, findPickupUpgrades, dropCandidate } from '../lib/lineup.js';
-import { getState, getActiveLeagueId, getWeeklySets, addWeeklyFile } from '../store.js';
+import { optimizeLineup, weeklyOrder, lineupWeek, pairLineupChanges, findPickupUpgrades, dropCandidate } from '../lib/lineup.js';
+import { getState, getActiveLeagueId, getWeeklySets, addWeeklyFile, leagueTypeOf } from '../store.js';
 import { inferDefense } from '../lib/csv.js';
 import { RISK_MODES } from '../data/constants.js';
 import { daysSince } from '../lib/format.js';
@@ -48,9 +48,11 @@ async function load(leagueId) {
     if (reserve.has(p.playerId)) return { ...p, startable: false, questionable: false, reason: 'IR slot' };
     return p;
   });
+  const starting = new Set(ctx.myRoster.starters || []);
+  players.sort((a, b) => starting.has(b.playerId) - starting.has(a.playerId)); // on a tie the current starter stays
   const rosterPositions = ctx.league?.roster_positions || [];
   const { starters, bench, unfilled } = optimizeLineup(players, rosterPositions,
-    weekly ? { rankOf: weeklyRankOf } : {});
+    weekly ? { rankOf: weeklyOrder(weekly, players, ctx.myRoster.starters) } : {});
   const riskMode = getState().settings.riskMode;
 
   const out = div({});
@@ -65,6 +67,13 @@ async function load(leagueId) {
   } else {
     out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
   }
+  // Starters the rankings say nothing about sort last and would be benched: name them.
+  const blind = players.filter((p) => (weekly || ctx.ranking) && starting.has(p.playerId) && p.startable && (weekly ? !p.weekly : p.rank == null)
+    && p.positions.some((pos) => ['QB', 'RB', 'WR', 'TE'].includes(pos)));
+  if (blind.length) {
+    out.appendChild(div({ class: 'diag diag-warn' }, `⚠ ${weekly ? 'No projection this week' : 'Not in your rankings'}: ${blind.map((p) => p.name).join(', ')}. `
+      + `${weekly ? 'On bye, or missing from your files' : 'Missing, or spelled differently in your file'}: check before you follow the changes below.`));
+  }
 
   out.appendChild(div({ class: 'note muted small' },
     `Risk tolerance: ${RISK_MODES[riskMode].label} — ${RISK_MODES[riskMode].desc}. Change it in Setup.`));
@@ -74,7 +83,7 @@ async function load(leagueId) {
       `⚠ ${unfilled.length} slot(s) could not be filled with a healthy, available player: ${unfilled.join(', ')}.`));
   }
 
-  const changes = lineupChanges(starters, players, ctx.myRoster.starters, !!weekly);
+  const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly) : null;
   if (changes) out.appendChild(changes);
 
   if (weekly || ctx.ranking) {
@@ -119,19 +128,20 @@ function sourceBanner(weekly, ctx) {
   const name = ctx.ranking?.name;
   return div({ class: 'note muted small' },
     name
-      ? `Using season rankings: ${name}. Upload weekly rankings in Setup to order this lineup by weekly projections instead.`
+      ? `Using season rankings: ${name}. Upload weekly rankings in Setup to order this lineup by weekly projections instead. Byes are unknown without them.`
       : 'No rankings loaded for this league. Assign a profile or upload weekly rankings in Setup.');
 }
 
 // Weekly rankings go stale in days, not weeks — warn loudly on a week mismatch.
 function weekStaleness(weekly, nflState) {
-  const current = nflState?.display_week;
+  const current = lineupWeek(nflState);
   if (weekly.mixedWeeks) {
     return div({ class: 'diag diag-warn' },
       `⚠ This set mixes files from weeks ${weekly.mixedWeeks.join(' and ')}. `
       + 'Replace the stale file in Setup so every position is projected for the same week.');
   }
-  if (current == null || weekly.week == null || Number(weekly.week) === Number(current)) return null;
+  if (weekly.week == null) return div({ class: 'diag diag-warn' }, '⚠ This file does not say which week it is for. Check it before trusting these suggestions.');
+  if (current == null || Number(weekly.week) === Number(current)) return null;
   return div({ class: 'diag diag-warn' },
     `⚠ These rankings are for week ${weekly.week}, but it's week ${current}. `
     + 'Upload this week’s files in Setup before trusting these suggestions.');
@@ -214,11 +224,11 @@ function lineupChanges(starters, players, currentStarters, isWeekly) {
   }
 
   const key = (p) => (isWeekly ? (p.weekly?.rank ?? Infinity) : (p.rank ?? Infinity));
-  bringIn.sort((a, b) => key(a) - key(b));
-  sitDown.sort((a, b) => key(b) - key(a));
+  bringIn.sort((a, b) => key(a) - key(b) || 0);
+  sitDown.sort((a, b) => key(b) - key(a) || 0);
 
   const rows = [];
-  for (const { inP, outP } of pairLineupChanges(bringIn, sitDown)) {
+  for (const { inP, outP } of pairLineupChanges(bringIn, sitDown, { starters, current: currentStarters })) {
     rows.push(div({ class: 'swap-row' },
       div({ class: 'swap-in' }, span({ class: 'swap-tag start' }, 'START'), span({ class: 'pr-name' }, inP.name),
         isWeekly ? projBadge(inP.weekly) : rankBadge(inP.rank)),
@@ -262,13 +272,13 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds) {
       }
     : undefined;
   const upgrades = findPickupUpgrades(roster, freeAgents, rosterPositions,
-    { ...(isWeekly ? { rankOf: weeklyRankOf, gainOf } : {}), limit: PICKUP_LIMIT });
+    { ...(isWeekly ? { rankOf: weeklyOrder(weekly, [...roster, ...freeAgents], ctx.myRoster.starters), gainOf } : {}), limit: PICKUP_LIMIT });
 
   const activeCount = roster.filter((p) => !keepIds.has(p.playerId)).length;
   const openSpots = Math.max(0, rosterPositions.length - activeCount);
 
   const lset = ctx.league?.settings || {};
-  const faabTotal = Number(lset.waiver_budget) || 0;
+  const faabTotal = Number(lset.waiver_type) === 2 ? Number(lset.waiver_budget) || 0 : 0;
   const faabLeft = faabTotal - (Number(ctx.myRoster?.settings?.waiver_budget_used) || 0);
   const sub = [
     isWeekly ? 'by this week’s projections' : 'by your season rankings',
@@ -277,7 +287,7 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds) {
   ].filter(Boolean).join(' · ');
 
   const card = div({ class: 'card' }, sectionTitle('Pickup upgrades', sub));
-  const leagueType = getState().settings.leagueTypes?.[ctx.league?.league_id];
+  const leagueType = leagueTypeOf(ctx.league?.league_id);
   if (!isWeekly && leagueType === 'dynasty') {
     card.appendChild(div({ class: 'muted small pickup-note' },
       'Heads up: these use your dynasty rankings (long-term value), not this week’s outlook. Upload weekly rankings in Setup for start/sit-accurate pickups.'));

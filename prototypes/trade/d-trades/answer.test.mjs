@@ -61,5 +61,5 @@ test('redraft: one goal, no word about next year', () => {
   for (const r of l) { assert.ok(['take', 'ask', 'change', 'no'].includes(r.say)); assert.doesNotMatch(describeAnswer(d, r).join(' '), /next.year/); }
 });
 test('words: short, with names, without a chance of a yes; the offer is left alone; same question, same answer', () => {
-  answers.forEach((r, i) => { const w = describeAnswer(D, r), all = w.join(' '); assert.match(w[0], /^(Take it|Worth it, but not yet|Not like this|Say no)/); assert.doesNotMatch(all, /undefined|NaN|\bchance\b|probab|likely/i); assert.ok(w.every((x) => x.length < 300), w.join('\n')); assert.equal(r.offer, offers[i]); assert.deepEqual(describeAnswer(D, answer(D, structuredClone(offers[i]))), w); });
+  answers.forEach((r, i) => { const w = describeAnswer(D, r), all = w.join(' '); assert.match(w[0], /^(Take it|Worth it, but not yet|Not like this|Say no)/); assert.doesNotMatch(all, /undefined|\bNaN\b|\bchance\b|probab|likely/i); assert.ok(w.every((x) => x.length < 300), w.join('\n')); assert.equal(r.offer, offers[i]); assert.deepEqual(describeAnswer(D, answer(D, structuredClone(offers[i]))), w); });
 });

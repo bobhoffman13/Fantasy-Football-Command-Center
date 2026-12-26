@@ -9,6 +9,7 @@
 // There is no chance of a yes anywhere: nobody publishes refused offers.
 import { keyOf, isPick, twoTeam, sidesOf, tradeKey } from './desk.mjs';
 import { internals, label } from './trades.mjs';
+import { rosterNotes, marketContext } from './context.mjs';
 
 // Two things are different from a proposal of your own (football review, review/2-football.md).
 export const OFFER = {
@@ -17,14 +18,14 @@ export const OFFER = {
 };
 const doubt = (x) => (x > 0 ? OFFER.trust.value * x : x), sum = (l, f) => l.reduce((s, x) => s + f(x), 0), men = (l) => l.filter((a) => !isPick(a)), heavy = (D, l) => l.reduce((a, b) => (D.worth(b).price > D.worth(a).price ? b : a));
 
-export function answer(D, offer, { goals = D.dynasty ? ['now', 'later'] : ['now'], size = 8, most = 3, total = 6, tries = 40 } = {}) {
+export function answer(D, offer, { goals = D.dynasty ? ['now', 'later'] : ['now'], size = 8, most = 3, total = 6, tries = 40, raw = null } = {}) {
   const sides = sidesOf(offer), me = D.me, partner = [...sides.keys()].find((id) => id !== me), P = (k) => D.params[k].value;
   if (!sides.has(me) || sides.size !== 2) return { say: 'impossible', problems: [{ code: 'shape', text: 'Only offers between you and one other team can be answered.' }] };
   const problems = D.problems(offer); if (problems.length) return { say: 'impossible', problems, partner };
   const { gives: S0, gets: T0 } = sides.get(me), e = D.evaluate(offer, { method: 'linear' }), edge = D.priceEdge(e[me]), left = passers(D, sides.get(me)), short = left !== null && left < P('quarterbacks').never, dear = edge < -Math.log(P('maxRatio'));
   // The owner's goals. A rebuilding team that is paid well does not count the points of this season. Next year in the offer itself counts less (in counters it arrived in full).
   const gainOf = (x, goal, theirs = false) => D.ownerGain({ ...x, longTerm: { ...x.longTerm, price12: theirs ? doubt(x.longTerm.price12) : x.longTerm.price12 }, utility: { ...x.utility, lineupPerWeek: goal === 'later' && x.mode === 'build' && x.market.get >= OFFER.rebuildPrice.value * x.market.give ? Math.max(0, x.utility.lineupPerWeek) : x.utility.lineupPerWeek } }, goal);
-  const base = { partner, offer, sides: e, edge, now: e[me].utility.lineupPerWeek, later: D.dynasty ? doubt(e[me].longTerm.price12) : 0, left };
+  const base = { partner, offer, sides: e, context: raw ? marketContext(D, offer, raw) : null, raw, edge, now: e[me].utility.lineupPerWeek, later: D.dynasty ? doubt(e[me].longTerm.price12) : 0, left };
   const good = short || dear ? [] : goals.map((goal) => ({ goal, gain: gainOf(e[me], goal, true) })).filter((x) => x.gain !== null), full = edge >= Math.log(P('openAt'));
   const take = () => ({ say: 'take', full, goal: good[0].goal, goals: good.map((x) => x.goal), gain: good[0].gain, warnings: D.warn(offer, good[0].goal, e[me], left), ...base }); if (good.length && full) return take();
 
@@ -64,18 +65,18 @@ const signed = (x, d = 1) => `${x >= 0 ? '+' : '-'}${Math.abs(x).toFixed(d)}`, w
 export function describeAnswer(D, r) {
   if (r.say === 'impossible') return ['This offer cannot be carried out.', ...r.problems.map((p) => p.text)];
   const what = `${signed(r.now)} points a week${D.dynasty ? `, next-year value ${whole(r.later)}` : ''}`, times = Math.exp(Math.abs(r.edge)).toFixed(2), get = sidesOf(r.offer).get(D.me).gets, look = men(get).length ? [`Look at the news about ${names(D, [heavy(D, men(get))])} first. They may know something you do not.`] : [];
-  const notes = (l) => l.filter((w) => w.code !== 'price').map((w) => w.text);
-  if (r.say === 'take') return [`Take it: ${what}.`, ...(r.full ? [] : [`You give ${times} times what you get, and I found no better version. It is worth it only because of ${r.goal === 'now' ? 'the points' : 'next year'}.`]), ...notes(r.warnings), ...look];
+  const notes = (l) => l.filter((w) => w.code !== 'price').map((w) => w.text), forced = (sides) => [...rosterNotes(D, sides[D.me]), ...Object.values(sides).filter((x) => x.rosterId !== D.me).flatMap((x) => rosterNotes(D, x, x.name))], market = r.context ? [r.context.text] : [];
+  if (r.say === 'take') return [`Take it: ${what}.`, ...(r.full ? [] : [`You give ${times} times what you get, and I found no better version. It is worth it only because of ${r.goal === 'now' ? 'the points' : 'next year'}.`]), ...forced(r.sides), ...market, ...notes(r.warnings), ...look];
   // a counter is told as the change, not as the whole deal
   const was = sidesOf(r.offer).get(D.me), minus = (l, m) => l.filter((x) => !m.some((y) => keyOf(y) === keyOf(x))), moves = (x) => {
     const t = sidesOf(x.trade).get(D.me), swap = (out, into, verb, less) => (out.length && into.length ? `${verb} ${names(D, into)} instead of ${names(D, out)}` : into.length ? `${verb} ${names(D, into)} as well` : out.length ? less(names(D, out)) : '');
     return [swap(minus(was.gives, t.gives), minus(t.gives, was.gives), 'send', (n) => `keep ${n}`), swap(minus(was.gets, t.gets), minus(t.gets, was.gets), 'get', (n) => `leave them ${n}`)].filter(Boolean).join(', ');
   }, worth = (x) => { const u = x.sides[D.me]; return `${signed(u.utility.lineupPerWeek)} points a week${D.dynasty ? `, ${whole(u.longTerm.price12)} next year` : ''}`; }, c = r.counters?.[0];
   const question = () => [`Ask to ${moves(c.ask)}: ${worth(c.ask)} for you.`, `Their reason: ${c.ask.others[0].plus.map((p) => p.text).slice(0, 2).join('; ')}.`];
-  if (r.say === 'ask') return [`Worth it, but not yet: you would give ${times} times what you get.`, ...question(), `If they refuse, the offer as it stands still helps you: ${what}.`, ...notes(r.warnings), ...look];
+  if (r.say === 'ask') return [`Worth it, but not yet: you would give ${times} times what you get.`, ...question(), `If they refuse, the offer as it stands still helps you: ${what}.`, ...forced(r.sides), ...market, ...notes(r.warnings), ...look];
   const limit = D.params.perPoint.value[D.profile(D.me).mode], why = r.short ? `You would be left with ${r.left === 1 ? 'one starting quarterback' : 'no starting quarterback'}.` : r.dear ? `You would give ${times} times what you get.` : r.now >= D.params.minPoints.value ? `It brings ${signed(r.now)} points a week, but costs ${Math.round(-r.later).toLocaleString('en-US')} of next-year value. Your limit is ${Math.round(Math.min(limit * r.now, D.params.spend.value[D.profile(D.me).mode] * D.profile(D.me).later)).toLocaleString('en-US')}.` : !D.dynasty ? (r.now > 0 ? `It brings only ${signed(r.now)} points a week.` : `You lose ${(-r.now).toFixed(1)} points a week.`)
     : r.now > 0 && r.later > 0 ? `${signed(r.now)} points a week and ${whole(r.later)} next year: too little of both.` : r.now > 0 ? `It brings only ${signed(r.now)} points a week and costs ${Math.round(-r.later).toLocaleString('en-US')} of next-year value.`
     : r.later > 0 ? `It costs you ${(-r.now).toFixed(1)} points a week and brings ${whole(r.later)} next year. For you that is not worth it.` : `You lose on both counts: ${what}.`;
-  if (r.say === 'no') return [`Say no. ${why}`, 'No version one or two pieces away works for both of you.'];
-  return [`Not like this. ${why}`, ...question(), ...(c.settle.key !== c.ask.key ? [`Your last word: ${moves(c.settle)}: ${worth(c.settle)}.`] : []), ...c.ask.warnings.filter((w) => w.code !== 'price' || c.settle.key === c.ask.key).map((w) => w.text)];
+  if (r.say === 'no') return [`Say no. ${why}`, 'No version one or two pieces away works for both of you.', ...forced(r.sides), ...market];
+  return [`Not like this. ${why}`, ...question(), ...(c.settle.key !== c.ask.key ? [`Your last word: ${moves(c.settle)}: ${worth(c.settle)}.`] : []), ...forced(c.ask.sides), ...(r.raw ? [marketContext(D, c.ask.trade, r.raw)?.text].filter(Boolean) : []), ...c.ask.warnings.filter((w) => w.code !== 'price' || c.settle.key === c.ask.key).map((w) => w.text)];
 }

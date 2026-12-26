@@ -17,7 +17,7 @@ Labels: **REAL** = measured on accepted trades or real leagues; **MARKET** = rea
 - One year of waiting costs a 1st about 18% of its market value, a 2nd about 12%, a 3rd about 9%, a 4th nothing. This is on FantasyCalc's
   scale, which is not linear in what managers actually pay; on the lab's price curve the ratios differ a little.
 - The engine's own measured discount (picks.json `discount.perYear` = 0.8, **REAL**, accepted trades 2019 to 2021, three classes) agrees with
-  the market's 0.82 for a 1st. Two independent sources, one conclusion: about 0.8 per year for a 1st.
+  the market's 0.82 for a 1st. Two independent sources agree on about 0.8 per year for a 1st in mid-winter (see the next point for the draft-time figure, which is lower).
 - Right after the NFL Draft a pick of the next year but one is charged far less (`discount.charged`, **REAL**: 0.56 of a known 1st in Superflex,
   0.71 in 1QB). The market's number above is a mid-winter snapshot; the discount grows when the current class becomes known players.
 
@@ -25,8 +25,12 @@ Labels: **REAL** = measured on accepted trades or real leagues; **MARKET** = rea
 
 2027 1st (Early) 5,347, (Mid) 3,520, (Late) 2,772: their average is 3,880, but the plain "2027 1st" is 2,966, below even the Mid. The market
 prices a pick of unknown slot about 24% under the average of its possible slots. Possible reasons (not tested): FantasyCalc's plain row may
-describe a typical traded pick, which comes more often from a good team; or risk aversion. **Consequence for the lab:** a pick whose slot the lab
-projects (team strength, `slotOutlook`) is priced from the Early / Mid / Late rows as a distribution; a pick with no projection uses the plain row.
+describe a typical traded pick, which comes more often from a good team; or risk aversion. **What the lab does today:** whenever FantasyCalc gives Early, Mid and Late rows
+(2027 only, on this date), the lab prices a pick as a distribution over those three rows, weighted by the projected slot; a pick with no
+projection gets equal weights, i.e. the average of the three. Only when one of the three is missing does it use the plain row. So the lab's 2027
+1sts sit above FantasyCalc's plain number (measured with these rows: worst team 4,639, middle team 3,908, best team 3,204, against FantasyCalc's
+2,966), while 2028 and 2029, which have only plain rows, do not. **Owner decision:** keep pricing 2027 picks from the slot rows (the lab's view:
+a projected slot is real information) or follow FantasyCalc's plain row (the market's discount for an unknown slot).
 Since the fix of 2026-12-26 (f086e85) the projection follows team strength (record after 3 games, else roster value), not roster id.
 
 ## 3. How well today's strength predicts the slot (REAL for one and two drafts ahead, ASSUMED after)
@@ -49,10 +53,10 @@ anyone's 2029 pick: time erases the information about the slot faster than it er
 
 ## 5. What the lab does with this
 
-- With FantasyCalc pick rows (the normal case since `22a0da9`): every pick costs what FantasyCalc says for its year and round, on the lab's
-  price scale; 2028 and 2029 are priced from their own rows, so the market's ~0.82 per year is used directly, not the engine's 0.8.
+- With FantasyCalc pick rows (the normal case since `22a0da9`): 2027 picks are priced from FantasyCalc's Early / Mid / Late rows by projected slot
+  (section 2), 2028 and 2029 from their own plain rows, so the market's ~0.82 per year between 2028 and 2029 is used directly, not the engine's 0.8.
 - Without rows, or for a round FantasyCalc does not price: the pick table and `discount.perYear` 0.8 (REAL) per year, later years ASSUMED.
-- The next-year value (B) of a pick moves with its tilt (`trust.picks`), and a pick's slot projection firms up as weeks are played.
+- The next-year value (B) of a pick moves with its tilt (`trust.picks`), and the slot projection firms up as weeks are played (passed to the pick board since the second review; before that the pre-season 0.44 was used all season).
 
 ## 6. Open questions (proposals, not approved work)
 

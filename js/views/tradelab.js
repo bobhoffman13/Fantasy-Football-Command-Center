@@ -60,7 +60,7 @@ async function start(body, leagueId, alive) {
 }
 
 const DIR_KEY = (id) => `ffcc.tradelab.direction.${id}`;
-function savedDirection(id) { try { const v = localStorage.getItem(DIR_KEY(id)); return v && LABELS[v] ? v : null; } catch { return null; } }
+function savedDirection(id) { try { const v = localStorage.getItem(DIR_KEY(id)); return v && Object.hasOwn(LABELS, v) ? v : null; } catch { return null; } }
 function saveDirection(id, v) { try { if (v) localStorage.setItem(DIR_KEY(id), v); else localStorage.removeItem(DIR_KEY(id)); } catch { /* private mode: the choice lasts this visit */ } }
 
 // Which way the team is going: the lab's reading, the evidence, what it changes, and the owner's own choice.
@@ -113,7 +113,7 @@ function result(built, out, again, leagueId) {
     out.roster.best?.length ? div({ class: 'muted small' }, `Most valuable: ${out.roster.best.slice(0, 5).map((r) => r.name || r.id).join(', ')}`) : null,
     div({ class: 'muted small' }, `${out.proposals.length} idea${out.proposals.length === 1 ? '' : 's'} from ${out.candidates} checked, in ${(out.ms / 1000).toFixed(1)} s.`),
     btn({ class: 'btn btn-sm', onclick: again }, 'Run again'));
-  const nodes = [top, directionCard(out.direction, leagueId, again), targetsCard(out.targets), offerCard(built, out)].filter(Boolean);
+  const nodes = [top, directionCard(out.direction, leagueId, again), out.targetsError ? div({ class: 'tl-warn small' }, `Buy and sell lists could not be made: ${out.targetsError}`) : targetsCard(out.targets), offerCard(built, out)].filter(Boolean);
   if (out.blocked) nodes.push(div({ class: 'diag diag-warn' }, out.blocked));
   else if (!out.proposals.length) nodes.push(emptyBlock(out.error ? `The engine stopped: ${out.error}` : 'No trade idea cleared the engine\'s tests for both sides today.'));
   nodes.push(...out.proposals.map(card));
@@ -128,7 +128,7 @@ function targetsCard(T) {
   if (!T || (!T.sell.length && !T.buy.length)) return null;
   const n = (x) => Math.round(x).toLocaleString('en-US'), row = (r, side) => div({ class: 'tl-target' },
     div({}, el('b', {}, r.name), span({ class: 'muted small' }, ` ${r.pos}${r.age ? `, ${r.age}` : ''}${side === 'buy' ? ` · ${r.team}` : ''}`)),
-    div({ class: 'small' }, `A ${n(r.A)} · B ${n(r.B)} (${Math.round(100 * r.keeps)}% of average) · C ${r.C >= 0 ? '+' : ''}${r.C.toFixed(1)} pts/wk`),
+    div({ class: 'small' }, `A ${n(r.A)} · B ${n(r.B)} (keeps ${Math.round(100 * r.keeps)}% as much as an average player) · C ${r.C >= 0 ? '+' : ''}${r.C.toFixed(1)} pts/wk`),
     ...r.why.map((t) => div({ class: 'muted small' }, t)));
   const list = (title, rows, side) => rows.length ? div({}, div({ class: `tl-tag ${side === 'sell' ? 'give' : 'get'}` }, title), ...rows.map((r) => row(r, side))) : null;
   return el('details', { class: 'card tl-targets' }, el('summary', {}, `Buy and sell (${T.sell.length} to sell, ${T.buy.length} to ask about)`),

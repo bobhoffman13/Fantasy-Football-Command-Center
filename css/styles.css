@@ -582,7 +582,6 @@ body, .app-nav { padding-left: env(safe-area-inset-left, 0px); padding-right: en
 .tl-targets .tl-tag { margin-top: 10px; display: inline-block; }
 .tl-pick { display: flex; gap: 8px; align-items: center; min-height: 44px; }
 .tl-pick input { width: 22px; height: 22px; flex: none; }
-.tl-pick input { width: 20px; height: 20px; flex: 0 0 auto; }
 .tl-answer { display: flex; flex-direction: column; gap: 4px; }
 .tl-say { font-weight: 700; }
 .tl-say-take, .tl-say-ask { color: var(--good); }

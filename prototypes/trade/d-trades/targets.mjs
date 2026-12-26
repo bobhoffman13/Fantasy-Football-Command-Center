@@ -41,8 +41,9 @@ export function buySell(D, { top = 5, cuts = TARGET_CUTS } = {}) {
     if (rise) why.push(`B: expected to keep ${Math.round(100 * r.keeps)}% of what an average player keeps over a year${r.age !== null && r.age <= cuts.young ? ` (age ${r.age})` : ''}.`);
     if (high) why.push(`Your view: your rankings price him ${pct(r.view).slice(1)} above the market (your judgement; rankings were not a measured forecast of price).`);
     if (helps) why.push(`C: he would add ${pts(r.C)} points a week to your line-up.`);
-    const ok = D.dynasty ? (mode === 'contend' ? helps && (rise || high || r.keeps >= cuts.fade) : (rise || high) && (mode === 'build' ? !helps || r.keeps >= 1 : true)) : helps;
-    return ok ? { ...r, why, score: mode === 'contend' ? r.C / Math.max(1, r.A) : (r.keeps - 1) + Math.max(0, r.view) } : null;
+    if (D.dynasty && r.keeps < cuts.fade) why.push(`B against: he is expected to keep only ${Math.round(100 * r.keeps)}% of what an average player keeps over a year.`);
+    const ok = D.dynasty ? (mode === 'contend' ? helps && (rise || high || r.keeps >= cuts.fade) : (rise || high) && (mode === 'build' ? r.keeps >= cuts.fade && (!helps || r.keeps >= 1) : true)) : helps;
+    return ok ? { ...r, why, score: mode === 'contend' ? r.C : (r.keeps - 1) + Math.max(0, r.view) } : null;
   }).filter(Boolean).sort((a, b) => b.score - a.score || a.A - b.A).slice(0, top);
 
   const note = `For a team in ${mode === 'contend' ? 'win-now' : mode === 'build' ? 'build' : 'in-between'} mode. A is the market price today, B the expected value in a year, C weekly line-up points; they are shown side by side, never added. A buy needs B or your own ranking behind it: a low price alone is not a reason. Picks are not in these lists.`;

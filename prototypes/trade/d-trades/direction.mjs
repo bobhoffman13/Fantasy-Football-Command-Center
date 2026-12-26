@@ -34,7 +34,7 @@ export function teamDirection(D, id = D.me, { override = null } = {}) {
   else label = s.pickShare >= C.pickShare || (s.age !== null && s.age <= C.youngAge && top(s.laterRank)) ? 'asset accumulation' : 'rebuilding';
   why.push(`Title chance ${(100 * me.title).toFixed(0)}%, ${s.titleTimes.toFixed(1)} times an average team; playoffs ${(100 * (me.playoffs ?? 0)).toFixed(0)}%.`);
   if (D.dynasty) why.push(`Line-up ${ordinal(s.nowRank)} of ${n}, next-year value ${ordinal(s.laterRank)} of ${n}, average age ${s.age === null ? 'unknown' : s.age.toFixed(1)}, picks ${Math.round(100 * s.pickShare)}% of the team's value.`);
-  const auto = label, chosen = override && LABELS[override] ? override : auto, mode = chosen !== auto ? LABELS[chosen].mode ?? me.mode : me.mode; // only the owner's choice changes the desk; the lab's own label is a reading
+  const auto = label, chosen = override && Object.hasOwn(LABELS, override) ? override : auto, mode = chosen !== auto ? LABELS[chosen].mode ?? me.mode : me.mode; // only the owner's choice changes the desk; the lab's own label is a reading
   return { label: chosen, auto, overridden: chosen !== auto, mode, text: LABELS[chosen].text, signals, why, effects: effectsOf(D, mode) };
 }
 

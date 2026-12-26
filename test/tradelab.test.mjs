@@ -224,6 +224,8 @@ test('buy and sell targets: A, B and C apart, a buy never on price alone, a cont
     const mine = new Set(out.desk.team.get(b.me).players.map(String));
     for (const r of T.sell) { assert.ok(mine.has(r.id)); assert.ok(r.why.length >= 1); assert.ok(r.keeps < T.cuts.fade || r.view <= -T.cuts.view, 'a sell has a reason in B or your view'); }
     for (const r of T.buy) { assert.ok(!mine.has(r.id)); assert.ok(r.why.length >= 1); assert.ok(r.keeps > T.cuts.rise || r.view >= T.cuts.view || (T.mode === 'contend' && r.C >= T.cuts.starter), 'a buy is never on price alone'); }
+    if (T.mode === 'build') for (const r of T.buy) assert.ok(r.keeps >= T.cuts.fade, 'a rebuilding team is not sent after a fading player');
+    for (const r of T.buy) if (r.keeps < T.cuts.fade) assert.ok(r.why.some((w) => /^B against/.test(w)), 'a fading buy says so');
     if (T.mode === 'contend') for (const r of T.sell) assert.ok(r.C < T.cuts.starter || (r.keeps < T.cuts.fade && r.view <= -T.cuts.view), 'a contender keeps its starters');
     assert.match(T.note, /never added/);
   }

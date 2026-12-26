@@ -52,9 +52,9 @@ export async function runTradeLab(built, { params, pickRows = null, direction = 
     const t = `>${p.head}`, m = `<${p.mine}`; if ((seen.get(t) ?? 0) >= 1 || (seen.get(m) ?? 0) >= 2) continue; seen.set(t, 1); seen.set(m, (seen.get(m) ?? 0) + 1); picked.push(p);
     if (picked.length >= show) break;
   }
-  let targets = null; try { targets = D.dynasty ? tg.buySell(D) : null; } catch (e) { error = error ?? e; }
+  let targets = null, targetsError = null; try { targets = D.dynasty ? tg.buySell(D) : null; } catch (e) { targetsError = String(e?.message || e); }
   const withMarket = context.withContext(D, picked, built.raw), mine = context.rosterSummary(D, built.me);
-  return { cancelled: false, ms: Date.now() - t0, blocked: stop, pickPrices: market ? market.summary : null, direction: read, desk: D, targets,
+  return { cancelled: false, ms: Date.now() - t0, blocked: stop, pickPrices: market ? market.summary : null, direction: read, desk: D, targets, targetsError,
     roster: { ...mine, best: mine.best.map((r) => ({ ...r, name: D.who(r.id)?.name ?? r.id })), notes: describeRosterShort(mine) }, proposals: withMarket.map((p) => present(D, p, trades, context, built)), candidates: found.length, error: error ? String(error.message || error) : null };
 }
 // Pick prices from FantasyCalc's pick rows. FantasyCalc's number is turned into the rank it would have among the league's listed players (between the two
@@ -64,7 +64,7 @@ export function marketPickValue(built, rows, picksParams, { desk, picksMod, leag
   const L = built?.L; if (!rows?.length || !picksParams || !L || leagueMod.leagueKind(L.league) !== 'dynasty' || !built.list?.size) return null;
   const format = leagueMod.isSuperflex(L.league) ? 'superflex' : 'oneQb', prices = picksMod.pricesFromNames(rows, { source: 'FantasyCalc', format, n: L.teams.length });
   if (!prices.used) return null;
-  const board = picksMod.createPicks({ params: picksParams, league: L.league, teams: L.teams, nextDraft: leagueMod.nextDraftOf(L), prices });
+  const board = picksMod.createPicks({ params: picksParams, league: L.league, teams: L.teams, nextDraft: leagueMod.nextDraftOf(L), prices, weeksPlayed: built.inSeason ? Math.max(0, built.week - 1) : 0 }); // the record firms up the slot as weeks are played
   const values = [...built.list.values()].filter((v) => v > 0).sort((a, b) => b - a), last = Math.max(values.length, desk.CURVE.unlisted);
   const rankOf = (x) => { if (x >= values[0]) return 1; for (let i = 0; i + 1 < values.length; i++) if (x >= values[i + 1]) return i + 1 + (values[i] - x) / (values[i] - values[i + 1] || 1); return last; };
   const seen = new Map(); let priced = 0, fallback = 0;
@@ -119,7 +119,7 @@ export async function judgeOffer(out, built, { partner, give = [], get = [] }) {
   const e = r.sides[built.me], lasting = D.params.lasting.value;
   const values = {
     market: { give: e.market.give, get: e.market.get, net: e.market.get - e.market.give, text: `A. Market today: you send ${Math.round(e.market.give).toLocaleString('en-US')}, you get ${Math.round(e.market.get).toLocaleString('en-US')} on the lab's price scale (FantasyCalc ranks put on the curve of real trades), so not the same numbers as FantasyCalc's own.` },
-    nextYear: D.dynasty ? { net: r.later, full: e.longTerm.price12, text: `B. Next year: ${whole(r.later)} of value expected to be left, the same figure as above (about ${Math.round(100 * lasting)}% of a price gap lasts a year; the engine's age and pick view and your own rankings are included; a gain counts at only part of its size, a loss in full).` } : null,
+    nextYear: D.dynasty ? { net: r.later, full: e.longTerm.price12, text: `B. Next year: ${whole(r.later)} of value expected to be left, the same figure as above (about ${Math.round(100 * lasting)}% of a price gap lasts a year; the engine's age and pick view are included, your own rankings are not (they did not forecast price); a gain counts at only part of its size, a loss in full).` } : null,
     yours: { points: e.utility.lineupPerWeek, mode: e.mode, text: `C. For your team (${out.direction?.label ?? e.mode}): ${signed(e.utility.lineupPerWeek)} line-up points a week.` },
   };
   const cheapOnly = D.dynasty && values.market.net > 0.05 * Math.max(1, values.market.give) && values.nextYear.net <= 0 ? `You pay less than the market price, but none of that is expected to last a year: the discount itself is no reason to accept${r.say === 'take' ? '; the reason here is the weekly points (C)' : ''}.` : null;

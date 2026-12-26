@@ -1,13 +1,27 @@
 # Status
 
-Updated 2026-12-17. Newest facts only; history is in git.
+Updated 2026-12-26. Newest facts only; history is in git. **The newest status is on branch `lead/repairs`** (built on `lead/next`).
 
 ## Now
-- Imported from GitHub on 2026-12-17; the import commit `a4dcc47` is on origin/main (already published). 95 of 95 tests pass locally (`node --test "test/**/*.test.mjs"`).
-- Published at https://bobhoffman13.github.io/Fantasy-Football-Command-Center/ by GitHub Pages; **every push to main goes live**.
-- Until now worked on in cloud sessions from the phone (claude.ai/code). From here the desktop session is the lead; cloud sessions should no longer change it.
+- Live: `main` = `7356383` (unchanged since 2026-12-18, verified 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
+- Owner's product decisions (21 points) and the standing authorization of 2026-12-26 are kept PRIVATE in the project's Claude memory
+  (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.
+- Release candidates, in order (none approved yet):
+  1. `lead/invented-tests` `2b3e1dc`: three paid PlayerProfiler exports in `test/fixtures` replaced by invented files, plus a guard test. 214/214 pass.
+  2. `lead/repairs` `804346b` (on top of 1): the research lab's repairs.patch with its regression tests and the lead's own renewal tests.
+     432 tests: 404 pass, 0 fail, 2 skipped (they need pickups.patch), 26 todo (known open defects, listed in `test/audit/defect.mjs`).
+     The same audit tests run on the unrepaired app: 128 fail, covering 90 defects. Smoke test (22 screens) passes.
+     Browser before/after (synthetic, a starter ruled out on Sunday): before, Home never names him; after, it is the first line. 15/15 screens, no errors.
+     Independent code review is running. Real iPhone not tried.
+- Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
+- **E. Repair and foundation sprint** (owner, 2026-12-26, standing authorization for reversible work on branches; details in the private memory):
+  reconcile state; ops and privacy review; P0 renewal and inactive-starter repairs; P1 correctness (all 111 research defects reconciled);
+  the two unfinished research reviews (A trade script, B numbers); offseason foundation (history snapshots, dynasty/trade prototypes, synthetic data only,
+  no live collection); comparing the three UI prototypes. Not included without the owner: releases, history rewrite, credentials, spending,
+  new providers or live jobs, schedule or notification changes, creative direction. The research roadmap itself is not approved.
+  Progress 2026-12-26: reconciliation, ops/privacy review, release candidates 1 and 2 (above). Reviews A and B and the code review are running.
 Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **A. Housekeeping:** merge PR #3 (TE premium) to main (a release; approved), delete the five fully merged `claude/` branches. Not included: switching the Waiver Alerts schedule back on (owner has not answered).
 - **B. Safe pushes:** Playwright smoke test of every tab at phone size against recorded API responses; unit tests for `actionplan`, `match`, `tradevalue`, `playoffsim`, `csv`.
@@ -44,6 +58,17 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - The lab's claims: 111 defects, with patches for 88 (league settings lost at renewal; Home hides inactive starters; superflex without a QB file). Its roadmap is about 30 h, starting with three small January releases. Before any of it is adopted, the repairs patch has to be checked against the current main.
 - The lab's step 1a says three old test fixtures in the public repo contain private notes (`test/fixtures/*.csv`, not checked yet).
 - The planning brief for ChatGPT was rewritten on 2026-12-26 and given to the owner as a file; it is not in the repo.
+
+## Operations check 2026-12-26 (read-only)
+- Rankings timer enabled, next 07:14. Last successful download 2026-12-20 08:35 (QB, Flex, dynasty); the private data repo is in sync with it.
+  PC off 12-20 to 12-25. On 12-25 the first three runs after boot failed with `ERR_NAME_NOT_RESOLVED` (network not up yet) and used the day's 3 tries,
+  so no weekly files since 12-20. Defect in D: a network-down failure should not count as a try (fix prepared, not deployed to the PC job).
+- Waiver Alerts workflow: still `disabled_manually`. CI `check` green on lead/next. Rankings files are kept in the private repo; local dated folders only on the PC.
+
+## Privacy finding 2026-12-26
+- `test/fixtures/{qb,flex}-week1-half.csv` and `dst-week12-half.csv` were real PlayerProfiler weekly exports (paid, licensed content: projections, Vegas totals, snap share).
+  Public on `main` since 2026-09-09 / 2026-11-25, still in git history. No credentials, tokens or personal data in them.
+  Remedy prepared: release candidate 1. Removing them from history (rewrite of a public repo) is the owner's decision.
 
 ## Findings (not approved, proposals)
 - Lineup "Changes to make" pairs START/SIT oddly when several slots shift (smoke screenshot: "START Kayshon Boutte (6.6) / SIT Rhamondre Stevenson (19.0), -12.4 points"); the suggested lineup itself is right. `pairLineupChanges` in `js/lib/lineup.js`.

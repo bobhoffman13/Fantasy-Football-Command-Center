@@ -1,37 +1,52 @@
 # Status
 
-Updated 2026-12-26. Newest facts only; history is in git. **The newest status is on branch `lead/repairs`** (built on `lead/next`).
+Updated 2026-12-26. Newest facts only; history is in git. **The newest status is on branch `lead/sprint2`** (from main).
 
 ## Now
-- Live: `main` = `7356383` (unchanged since 2026-12-18, verified 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
+- Live: `main` = `6ddc55d` (RC1 and RC2, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
 - Owner's product decisions (21 points) and the standing authorization of 2026-12-26 are kept PRIVATE in the project's Claude memory
   (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.
-- Release candidates, in order (none approved yet):
-  1. `lead/invented-tests` `2b3e1dc`: three paid PlayerProfiler exports in `test/fixtures` replaced by invented files, plus a guard test. 214/214 pass.
-  2. `lead/repairs` (on top of 1; head named by `git log -1 lead/repairs`): the research lab's repairs.patch with its regression tests, the lead's own
-     renewal tests, the downloader's no-network fix (PC job not updated), and two more repairs: backups leave the Pushover keys out (A3-09), fixtures
-     declared synthetic (A3-24), and `e45a3d0`: the repairs after the independent review (no blocker; 6 findings fixed, each with a test that fails
-     before it: old weekly file hid ruled-out starters; healthy players missing from the file shown as empty slots; Cautious mode said "cannot play";
-     unreadable stored lists could be overwritten; damaged backup could hang the start; one short rankings file stopped the sync for good; player list
-     retried on every screen). Not fixed (low): a stale K/DST file makes the whole weekly set count as old (`mergeWeeklySet` week); `loadError`
-     after a Setup connect; Home's "N new leagues" count after a failed load; `importBackup` toast after a failed write; playoffsim prior weeks 3→6
-     is a modelling choice for the numbers review.
-     `8d641c9`: repairs after the second review (team-name aliases such as JAC/JAX when matching the file; a held rankings file is remembered even
-     when a later file fails; the last-check time moves on when only held files are left; clearer swap title). Each has a test that fails before it.
-     Kept on purpose: a file with no team column keeps the old "cannot score" wording. Not fixed (narrow): a save that races a just-recovered read
-     could add a duplicate automatic profile. Untested by unit tests: the start-up try/catch in `main.js` and the 10-minute player-list retry.
-     441 tests: 415 pass, 0 fail, 2 skipped (they need pickups.patch), 24 todo (known open defects, `test/audit/defect.mjs`).
-     The same audit tests on the unrepaired app: 128 fail, covering 90 defects. Smoke test passes on `8d641c9`.
-     Browser before/after (synthetic, a starter ruled out on Sunday, on `8d641c9`): before, Home never names him; after, it is the first line.
-     Real iPhone not tried.
-- Prototype, not a release candidate: `lead/history` `3ff19e1` (from main): history archive design (`docs/HISTORY.md`), snapshot/job/dated reader in
-  `tools/history`, 7 tests on invented data, 219/219 pass. Not scheduled; turning it on needs the owner.
+- Released 2026-12-26 (owner's yes, exact commits): RC1 `9777719` (merge of `lead/invented-tests` `2b3e1dc`: invented test fixtures instead of
+  paid exports, plus the Sunday download slots, tools only) and RC2 `6ddc55d` (merge of `lead/repairs` `b4ef5a1`: starters who cannot play named
+  on Home, renewals, safer storage and sync, backups without Pushover keys, downloader no-network fix). Both merges' trees equal the approved
+  commits. CI green on both candidates and on main; Pages built `6ddc55d`; every changed app file live equals main; smoke test run against the
+  LIVE site (fresh browser, invented data, every screen at phone size): pass, no console or HTTP errors; service worker serves and caches the
+  new code and the app opens offline. Real iPhone: not tried (owner's checklist).
+  Rollback: RC2 alone `git revert -m 1 6ddc55d` (keeps RC1's invented fixtures). Never revert RC1: it only touches tests, tools and docs,
+  and reverting it would put the paid exports back. Data saved on the phone stays compatible either way.
+  Known low items carried into sprint 2: stale K/DST file ages the whole weekly set; possible duplicate automatic profile when a save races a
+  recovered read; no unit tests for start-up error handling and the 10-minute player-list retry; real PP team abbreviations unverified;
+  `loadError` after a Setup connect; Home's new-leagues count after a failed load; `importBackup` toast after a failed write.
+- **Sprint 2 progress (2026-12-26), all on branches, nothing released:**
+  - `lead/kickoff` `5114c09` (priority 1, RC3 candidate): kick-off times from Sleeper's scores list; no swap or pickup involving a player whose
+    game started; Home "Next lock", Lineup "Locked" tags; unknown or stale times give a warning. 486 tests / 460 pass / 0 fail; smoke pass.
+    Independent review running. Open: the Lineup tab's free-agent card does not check locks.
+  - `lead/rc-reliability` (priority 2, candidate combining `lead/reliability` `17f8a86` and `lead/sync-retry`): old K/DST files no longer age the
+    weekly set (rows left out and flagged; disagreeing main files count as the oldest week); recovery merges the sync's own automatic lists only
+    (exact names or remembered ids, newest files per position); tests for start-up errors, the 10-minute player-list retry and the 32 team codes;
+    a worked connect clears the load error; no false "new leagues" after a failed load; no "restored" toast after a failed write. Reviewed, findings fixed.
+  - `lead/sync-retry`: A3-23 a downloader commit whose push failed is sent next run; A3-15 calendar week guess in January;
+    A3-16 Playoff Race names a finished week that did not load. 444 / 421 pass / 0 fail / 21 todo. The downloader fix reaches the PC job only after a release.
+  - `lead/history` `5b37bf5` (priority 6): archive design, measured size of a synthetic year (2.4 MB history), recommendation for live activation
+    in `docs/HISTORY.md`. Not scheduled; turning it on needs the owner.
+  - `lead/trade-proto` (priority 5): dynasty trade prototype with the IR and roster-eligibility fixes, in progress.
+  - Private: history-rewrite recommendation (B), alerts replacement recommendation (E), 2027 seasonal roadmap, design-directions page for the iPhone (F).
 - Reviews done (private, `reviews/`): B numbers (most headline claims unsupported or smaller), A trade script (not fit to show yet: injured-reserve
   players count as zero for the giver and healthy for the taker in the offseason view; 19 of 26 proposals involve one), C earlier research branch
   (nothing to merge).
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
+- **F. Sprint 2** (owner, 2026-12-26, after the RC1/RC2 release; details and wording in the private memory). Priorities: 1 kick-off awareness and
+  lineup legality (source research, games started, locked slots, deadlines, postponed games, late swaps, FLEX; never recommend an impossible change;
+  warn when unknown) as a release candidate for separate approval; 2 the low reliability items above plus alias checks on sanitized examples;
+  3 reconcile all todo/skipped tests; 4 redraft Home pickups as its own release candidate; 5 dynasty trade intelligence (IR correction, roster
+  eligibility; keep the trade pages; the lab's acceptance thresholds are not gates); 6 history archive (architecture, implementation, private
+  synthetic experiments; recommendation for live activation, no live collection); 7 independent check of the remaining research claims;
+  8 UI concepts comparison made easy to review on the iPhone (no direction chosen); 9 2027 seasonal roadmap.
+  Also: A PC downloader switch to the fixed code allowed after validation if it only fixes reliability (no new access, frequency or permissions);
+  B history-rewrite recommendation only, nothing destructive; E alerts stay off, investigate and recommend; H offline change stays unreleased.
+  Not included: any further production release, destructive operations, spending, new provider access, external notifications, infrastructure commitments.
 - **E. Repair and foundation sprint** (owner, 2026-12-26, standing authorization for reversible work on branches; details in the private memory):
   reconcile state; ops and privacy review; P0 renewal and inactive-starter repairs; P1 correctness (all 111 research defects reconciled);
   the two unfinished research reviews (A trade script, B numbers); offseason foundation (history snapshots, dynasty/trade prototypes, synthetic data only,
@@ -50,7 +65,9 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Next: then one release of `lead/roadmap` to main (needs the owner's yes). Dynasty/rookie-draft part of C waits for the owner's input.
 
 ## Delivered
-- 2026-12-20 (PC job only, owner's yes): weekly download on Sundays three times (about 7:15, 8:15, 9:15), other days once; only failed runs count towards the 3-a-day limit. The job's clone runs branch `lead/next` until the next release to main; then switch it back to `main`. Reason: on 2026-12-20 QB/Flex changed between 7:14 and 8:35.
+- 2026-12-26 PC job (owner's decision A): the job clone `~/.local/share/ffcc-rankings/app` now runs `main` `6ddc55d`; only change from `14422bf`: a DNS check of the same site before signing in, so a run without network waits instead of using up a try. Timer, sign-in, limits unchanged; 10/10 downloader tests pass in the clone. Its `origin` is the local main checkout, whose `main` branch must be fast-forwarded from GitHub first (`git fetch origin main:main`). Rollback: `git -C ~/.local/share/ffcc-rankings/app checkout lead/next`.
+- 2026-12-26 releases `9777719` (RC1) and `6ddc55d` (RC2): Home names starters who cannot play and suggests the bench swap; renewed leagues keep their settings; stored lists, backups and rankings sync no longer lose or block data; backups leave the Pushover keys out; no paid files in the current tree. Owner needed: once for both (one approval message).
+- 2026-12-20 (PC job only, owner's yes): weekly download on Sundays three times (about 7:15, 8:15, 9:15), other days once; only failed runs count towards the 3-a-day limit. (Switched to `main` on 2026-12-26.) Reason: on 2026-12-20 QB/Flex changed between 7:14 and 8:35.
 - 2026-12-18 release `7356383`: Setup → Automatic rankings; the app picks up the PC's daily PlayerProfiler files. Verified: CI green, Pages built, live files identical to the release, card opens on the live site in a fresh browser without errors. Owner confirmed on 2026-12-18 that the sync works on their phone with the real token (the token expires; GitHub then refuses it and Setup shows the error).
 - 2026-12-17 release `8ae1df1`: TE premium on weekly projections in TE-premium leagues; Home plan uses this week's projections; 2027 season switch with settings carried over; 196 tests and a browser check in CI. Owner needed: twice (roadmap yes, release yes).
 - Up to 2026-12-12, before the import: everything listed in `docs/PROJECT.md` under "What it does today".

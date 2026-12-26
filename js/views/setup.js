@@ -4,7 +4,7 @@ import {
   getState, setSettings, setSession, updateMap, getProfiles, addProfile, updateProfile, deleteProfile,
   clearAllData, exportBackup, importBackup,
   getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, deleteWeeklySet,
-  setWeeklyDefault, WEEKLY_NONE, leagueTypeOf,
+  setWeeklyDefault, WEEKLY_NONE, leagueTypeOf, NOT_SAVED,
 } from '../store.js';
 import { inheritPatch } from '../lib/rollover.js';
 import { getUser, getLeagues, getPlayers } from '../api/sleeper.js';
@@ -297,6 +297,7 @@ function weeklySetRow(set, settings, rerender) {
       span({ class: 'profile-name' }, set.name),
       merged.week != null ? span({ class: 'pill' }, `Week ${merged.week}`) : null,
       isDefault ? span({ class: 'badge badge-weekly' }, 'default') : null,
+      merged.stalePositions ? span({ class: 'badge inj-out', title: 'A kicker or defense file is for an older week' }, 'old K/DST') : null,
       merged.mixedWeeks ? span({ class: 'badge inj-out', title: 'Files disagree on the week' }, 'mixed weeks') : null,
     ),
     div({ class: 'muted small' },
@@ -465,6 +466,8 @@ function backupSection() {
       try {
         await importBackup(data);
         clearLookupCache();
+        // A reload would show what the disk holds, which is not the backup: say so instead of "restored".
+        if (getState().session.notSaved) { toast(NOT_SAVED, 'error'); return; }
         toast('Backup restored — reloading…', 'success');
         setTimeout(() => location.reload(), 700);
       } catch (e) {

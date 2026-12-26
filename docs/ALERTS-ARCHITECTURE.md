@@ -31,12 +31,26 @@ was never created (the repository has no Actions secrets). It was then disabled 
 - **Delivery** (`delivery.mjs`): Pushover, off unless switched on; keys only in the request, never logged or returned. A feed file of the last 50
   decisions is written whatever happens: the app shows it, and R2D2 can read the same file later without a new path.
 
+## Event interface for R2D2 (prototype, `prototypes/alerts/events.mjs`, tests `test/alerts-events.test.mjs`)
+A reader such as R2D2 pulls a versioned JSON feed; FFCC never calls it and neither project imports the other.
+- Feed: `{ schema: 'ffcc.events/1', source, generatedAt, validUntil, health, dropped, events[] }`. A reader ignores a feed past `validUntil`.
+- Event: `id` (stable dedupe key: kind, league, subject, episode), `kind`, `urgency`, `createdAt`, `deadline`, `expiresAt`, `title`,
+  `neutral` (lock-screen line: no league, team or player names), `action` (`text`, `byHand: true`, `where`: sleeper or ffcc), `link` (into FFCC), `league` (hint), `stake` (points), `why`.
+- Urgency comes from FFCC's rules (`KINDS` and `decide()`), never from a model: `interrupt` (urgent with a deadline, or the alert system's
+  own health), `today` (held by quiet hours, or due within 24 hours), `digest` (next briefing), `info`. This matches R2D2's own design: rules
+  decide interruptions, deadlines with a consequence within 24 hours may interrupt, neutral lock-screen text by default.
+- Every event expires (at its deadline, else 3 days, digest 7 days), so an old feed cannot cause a late buzz. `validateFeed()` is what a reader runs:
+  schema, stale feed, duplicates, unknown urgency or kind, expired, outliving the deadline, links leaving FFCC, markup, length limits.
+- Limits: the app's router opens an area and view (`#/leagues/lineup`) but not a given league, so `league` travels as a hint; a deep link to
+  one league needs a small app change (not built). Where the feed file lives (private data repo, or served by R2D2's own host) is open; it
+  carries league ids, so never a public place.
+
 ## Where it could run
 | Runner | Works with the PC off | Cost | Open questions |
 |---|---|---|---|
 | The app, on open | n/a (only when used) | $0 | catches nothing while closed; good as the watcher of the others |
 | PC timer (like the rankings download) | no | $0 | silent while the PC is off; covered by the cloud being primary |
-| Private repo Actions | yes | private minutes (free plan about 2,000 a month, at least 1 minute a run) | the account may already be near that limit (docs/HISTORY.md on lead/history); every 30 to 60 minutes in waiver windows, hourly on game days |
+| Private repo Actions | yes | private minutes (free plan about 2,000 a month, at least 1 minute a run) | measured 2026-12-26: the account's private minutes for December are used up (private jobs stop with "spending limit needs to be increased"), so this runner is unreliable at month ends unless other private CI uses less; every 30 to 60 minutes in waiver windows, hourly on game days |
 | R2D2 (later) | depends | $0 | reads the feed; no design change |
 
 **Before any poller is switched on**, the same question as the history archive applies: Sleeper's Terms of Use (22 December 2026) forbid automated

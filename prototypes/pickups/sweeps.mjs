@@ -14,15 +14,15 @@ export const FINAL_CONDITIONS = [
   ['  FAAB $25: cost is 0 (nothing left to spend on)', { week: 17, pAlive17: 1, claim: { kind: 'faab', bid: 25, budget: 100, remaining: 100 } }],
   ['  dynasty: the drop carries 8 keeper points', { week: 17, pAlive17: 1, drop: { mean: 5, keeper: 8 } }],
   ['  dynasty: the drop carries 2 keeper points', { week: 17, pAlive17: 1, drop: { mean: 5, keeper: 2 } }],
-  ['  the player is on waivers (claim helps only from next week)', { week: 17, pAlive17: 1, waiverDelay: true }],
+  ['  the player is on waivers (claim helps only from next week)', { week: 17, pAlive17: 1, waiverDelay: true }], // the gain is exactly 0 here, not a loss
   ['  the claim is won only 50% of the time', { week: 17, pAlive17: 1, winProb: 0.5 }],
   ['Last counted week is week 16 (out if you lose), free agent', { week: 16, pAlive15: 1, pAlive17: 0, wPlayoff: 3 }],
 ];
 export function sweepFinal(over, o = {}) {
   const rules = Object.fromEntries(FINAL_T.map((t) => [`t${t}`, mkRule1(t)]));
-  const r = runScenario({ ...over, id: JSON.stringify(over) }, { trials: o.trials ?? 4000, rules });
-  const best = FINAL_T.reduce((b, t) => (r.rules[`t${t}`].mean > r.rules[`t${b}`].mean ? t : b), FINAL_T[0]);
-  return { values: Object.fromEntries(FINAL_T.map((t) => [t, r.rules[`t${t}`].mean])), best, r };
+  const r = runScenario({ ...over, id: JSON.stringify(over) }, { trials: o.trials ?? 4000, rules, ref: 't1' });
+  // delta = value minus the t = 1 value (today's rule), with its paired standard error
+  return { values: Object.fromEntries(FINAL_T.map((t) => [t, r.rules[`t${t}`].mean])), delta: Object.fromEntries(FINAL_T.map((t) => [t, r.vsRef[`t${t}`]])), r };
 }
 
 // (b) protect a likely future starter unless the gain is at least X (X = 1 means never protect = today's rule).
@@ -43,7 +43,6 @@ export const PROTECT_CONDITIONS = [
 ];
 export function sweepProtect(over, o = {}) {
   const rules = Object.fromEntries(PROTECT_X.map((x) => [`x${x}`, x === 1 ? mkRule1() : mkRule2({ protectBelow: x })]));
-  const r = runScenario({ ...over, id: JSON.stringify(over) }, { trials: o.trials ?? 4000, rules });
-  const best = PROTECT_X.reduce((b, x) => (r.rules[`x${x}`].mean > r.rules[`x${b}`].mean ? x : b), PROTECT_X[0]);
-  return { values: Object.fromEntries(PROTECT_X.map((x) => [x, r.rules[`x${x}`].mean])), best, r };
+  const r = runScenario({ ...over, id: JSON.stringify(over) }, { trials: o.trials ?? 4000, rules, ref: 'x1' });
+  return { values: Object.fromEntries(PROTECT_X.map((x) => [x, r.rules[`x${x}`].mean])), delta: Object.fromEntries(PROTECT_X.map((x) => [x, r.vsRef[`x${x}`]])), r };
 }

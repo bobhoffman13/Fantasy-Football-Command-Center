@@ -45,5 +45,6 @@ export const GRID = [
   S('repl-good', 'replacement quality', 'Rich free pool (everyone +2): drops are easy to replace', { week: 8, faShift: 2 }),
   S('repl-poor', 'replacement quality', 'Barren free pool (everyone -2)', { week: 8, faShift: -2 }),
   S('thin-pool', 'replacement quality', 'Only 2 candidates to choose from', { week: 8, nCand: 2 }),
+  ...[-4, -2, -1, 1, 2].map((d) => S(`gap${d > 0 ? '+' : ''}${d}`, 'free agent vs bench gap', `Free-agent candidates ${Math.abs(d)} ${d < 0 ? 'worse' : 'better'} than baseline (the key assumption)`, { week: 8, candShift: d })),
   S('noisy', 'projection noise', 'Projections twice as noisy (error 3)', { week: 8, projErr: 3 }),
 ];

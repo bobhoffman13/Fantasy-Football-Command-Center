@@ -121,12 +121,14 @@ export function buildWorld(r, c) {
   }
   A.keeper = c.keeperAdd;
   if (c.candBye) A.bye = c.week;
+  let alt = null; // the next-worst bench player as the drop, with the forced drop kept (what a drop rule that skips him would do)
+  if (c.drop && bench.length) { const sp = bench.reduce((b, x) => (x.proj < b.proj ? x : b)); alt = { D: sp, rest: [...W, ...bench.filter((x) => x !== sp), D] }; }
   const common = [...W, ...bench];
   if (c.ir) common.push(mk(r, c, c.ir.mean, 0.01, { forced: c.ir.outUntil, h: 0, mu: c.ir.mean, proj: c.ir.mean, belief: c.ir.mean }));
   for (let k = 0; k < c.slots + 4; k++) common.push({ mu: repl, proj: repl, belief: repl, h: 0, bye: -1, forced: 0, ins: null, keeper: 0 });
   const everyone = [...common, A, D];
   const draw = (rr, ok) => { for (const p of everyone) p[ok] = sampleOut(rr, p.forced, T, c.dur, p.h); };
-  return { T, W, common, A, D, draw, core: (rr) => sampleCore(rr, c, T) };
+  return { T, W, common, A, D, alt, draw, core: (rr) => sampleCore(rr, c, T) };
 }
 
 function gain(c, w, common, A, D, core, sel, score, ok, startI) {
@@ -156,58 +158,86 @@ export function mkRule2(o = {}) {
     return true;
   };
 }
-export const rule3 = (i) => i.net() > 0;
+export const rule3 = (i) => { const a = i.net(), b = i.netAlt(); return Math.max(a, b) > 0 ? (b > a ? 'alt' : true) : false; };
 export const rule3lite = (i) => i.netLite() > 0;
-// rule 4 (extra: the simplest stand-in found for what rule 3 does). Not one of the owner's three comparisons; a candidate.
-//   - never drop a player who is injured but coming back, or who carries keeper/dynasty value (flag from injury status / league type)
-//   - add if this week's gain is >= 1 (today's rule), OR (free claim, a later counted week exists, and the add is projected
-//     rest-of-season at least `margin` above the player dropped): an "upgrade" clause, in place of the two adjustments.
+// rule 4 (extra, a candidate, NOT validated): redraft free-agent claims.
+//   - if the drop is injured and expected back before the last counted week (or carries keeper value), use the next-worst bench player instead
+//   - add if this week's gain is >= 1 (today's rule), OR (free claim, a later counted week exists) the add is projected `margin` above the drop.
+// Rule 'always' adds every time, as a check on how much of rule 4's number is just eager adding.
 export function mkRule4(o = {}) {
   const { margin = 2, t = 1 } = o;
-  return (i) => !i.dFlag && (i.gainNow >= t || (i.freeClaim && i.weeksCounted > 1 && i.aProj - i.dProj >= margin));
+  return (i) => {
+    const x = i.dFlag ? i.alt : i;
+    if (!x) return false;
+    const ok = x.gainNow >= t || (i.freeClaim && i.weeksCounted > 1 && i.aProj - x.dProj >= margin);
+    return ok ? (i.dFlag ? 'alt' : true) : false;
+  };
 }
+export const always = () => true;
+// flagged drop: injured and expected back before the last counted week (index of the week), or carrying keeper value
+export const isFlagged = (outWeeks, keeper, lastCountedIdx) => (outWeeks > 0 && outWeeks < lastCountedIdx) || keeper > 0;
+// rule 1 as production picks the drop: by SEASON rank, so an injured star is not the drop; the next-worst bench player is.
+export const rule1p = (i) => { const x = i.prodAlt && i.alt ? i.alt : i; return x.gainNow >= 1 ? (x === i ? true : 'alt') : false; };
 
 export function runScenario(over, o = {}) {
   const c = { ...BASE, ...over }, trials = o.trials ?? 1200, inner = o.inner ?? 24;
-  const rules = o.rules ?? { rule1: mkRule1(), rule2: mkRule2(), rule3, rule3lite, rule4: mkRule4() };
+  const rules = o.rules ?? { rule1: mkRule1(), rule1p: rule1p, rule2: mkRule2(), always, rule3, rule3lite, rule4: mkRule4() };
   const names = [...Object.keys(rules), 'ceiling'];
   const r = rng(hashSeed(o.seed ?? c.id ?? 'x')), w = weekWeights(c);
   const finalMeaningful = w.filter((x) => x > 0).length === 1 && w[0] > 0;
   const vals = Object.fromEntries(names.map((n) => [n, []])), adds = Object.fromEntries(names.map((n) => [n, 0]));
   const cost = claimCost(c, w);
+  const lastCounted = w.reduce((m, x, i) => (x > 0 ? i : m), -1);
+  const r1 = mkRule1(), r2 = mkRule2();
+  let differs = 0;
   for (let n = 0; n < trials; n++) {
     const world = buildWorld(r, c), { A, D, common } = world;
     world.draw(r, 'out');
     const core = world.core(r), startI = c.waiverDelay ? 1 : 0;
     const real = c.winProb * (gain(c, w, common, A, D, core, 'belief', 'mu', 'out', startI) + A.keeper - D.keeper - cost);
     const gainNow = lineupSum([...common, A], 0, c.week, c.slots, 'proj', 'proj', 'out') - lineupSum([...common, D], 0, c.week, c.slots, 'proj', 'proj', 'out');
+    let real2 = null, altInfo = null;
+    if (world.alt) {
+      const { D: D2, rest } = world.alt;
+      real2 = c.winProb * (gain(c, w, rest, A, D2, core, 'belief', 'mu', 'out', startI) + A.keeper - 0 - cost);
+      altInfo = { gainNow: lineupSum([...rest, A], 0, c.week, c.slots, 'proj', 'proj', 'out') - lineupSum([...rest, D2], 0, c.week, c.slots, 'proj', 'proj', 'out'), dProj: D2.proj };
+    }
     const wMin = Math.min(...world.W.map((p) => p.proj));
-    let netCache = null;
+    let netCache = null, netAltCache = null;
+    const inner_ = () => {
+      let s1 = 0, s2 = 0;
+      for (let k = 0; k < inner; k++) {
+        world.draw(r, 'outB');
+        const cr = world.core(r);
+        s1 += gain(c, w, common, A, D, cr, 'belief', 'belief', 'outB', startI);
+        if (world.alt) s2 += gain(c, w, world.alt.rest, A, world.alt.D, cr, 'belief', 'belief', 'outB', startI);
+      }
+      const kD = D.keeper + (D.keeper ? c.keeperErr * gauss(r) : 0);
+      netCache = s1 / inner + A.keeper - kD - cost;
+      netAltCache = world.alt ? s2 / inner + A.keeper - cost : -Infinity;
+    };
     const info = {
       gainNow, finalMeaningful, wMin, freeClaim: c.claim.kind === 'free', weeksCounted: w.filter((x) => x > 0).length, dRank: D.out[0] ? 0 : D.proj, costNow: cost,
-      aProj: A.proj, dProj: D.proj, dFlag: D.forced > 0 || D.keeper > 0,
+      aProj: A.proj, dProj: D.out[0] ? 0 : D.proj, dFlag: isFlagged(D.forced, D.keeper, lastCounted), alt: altInfo, prodAlt: !!c.drop?.outUntil,
       netLite: () => { // rule 3 without injuries, byes of the core, or shrinkage: only "A vs D over the remaining weeks on projections"
         const nop = (p) => { p.outL = Array.from({ length: world.T }, (_, i) => i < p.forced); };
         for (const p of [...common, A, D]) nop(p);
         const g = gain(c, w, common, A, D, new Array(world.T).fill(0), 'proj', 'proj', 'outL', startI);
         return g + A.keeper - (D.keeper ? D.keeper : 0) - cost;
       },
-      net: () => {
-        if (netCache !== null) return netCache;
-        let s = 0;
-        for (let k = 0; k < inner; k++) { world.draw(r, 'outB'); s += gain(c, w, common, A, D, world.core(r), 'belief', 'belief', 'outB', startI); }
-        const kD = D.keeper + (D.keeper ? c.keeperErr * gauss(r) : 0);
-        return (netCache = s / inner + A.keeper - kD - cost);
-      },
+      net: () => { if (netCache === null) inner_(); return netCache; },
+      netAlt: () => { if (netCache === null) inner_(); return netAltCache; },
     };
+    if (r1(info) !== r2(info)) differs++;
     for (const nm of names) {
-      const add = nm === 'ceiling' ? real > 0 : rules[nm](info);
-      vals[nm].push(add ? real : 0);
+      const add = nm === 'ceiling' ? (Math.max(real, real2 ?? -1e9) > 0 ? (real2 !== null && real2 > real ? 'alt' : true) : false) : rules[nm](info);
+      vals[nm].push(add === 'alt' ? real2 : add ? real : 0);
       if (add) adds[nm]++;
     }
   }
   const stat = (a) => { const m = a.reduce((x, y) => x + y, 0) / a.length; const sd = Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)); return { mean: m, sd, se: sd / Math.sqrt(a.length) }; };
-  const out = { c, trials, rules: {}, diff: {} };
+  const out = { c, trials, rules: {}, diff: {}, vsRef: {}, r2Differs: differs / trials };
+  if (o.ref) for (const nm of names) out.vsRef[nm] = stat(vals[nm].map((x, i) => x - vals[o.ref][i]));
   for (const nm of names) out.rules[nm] = { ...stat(vals[nm]), addRate: adds[nm] / trials };
   const pair = (a, b) => stat(vals[a].map((x, i) => x - vals[b][i]));
   if (names.includes('rule2')) out.diff.r2_r1 = pair('rule2', 'rule1');

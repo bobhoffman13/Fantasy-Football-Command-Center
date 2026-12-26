@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { runScenario, weekWeights, claimCost, BASE, mkRule1, mkRule2, mkRule4, material, rng, hashSeed, ASSUMPTIONS } from '../prototypes/pickups/sim.mjs';
+import { runScenario, weekWeights, claimCost, BASE, mkRule1, mkRule2, mkRule4, rule1p, isFlagged, material, rng, hashSeed, ASSUMPTIONS } from '../prototypes/pickups/sim.mjs';
 import { GRID } from '../prototypes/pickups/scenarios.mjs';
 import { sweepFinal, sweepProtect } from '../prototypes/pickups/sweeps.mjs';
 
@@ -23,7 +23,7 @@ test('same seed, same numbers; a different seed moves them', () => {
 test('the hindsight ceiling is never below any rule, in every scenario kind', () => {
   for (const id of ['base', 'final', 'eliminated-keeper', 'inj-noIR', 'handcuff', 'faab-25', 'contested']) {
     const r = run(id, 250);
-    for (const k of ['rule1', 'rule2', 'rule3', 'rule3lite', 'rule4']) assert.ok(r.rules.ceiling.mean >= r.rules[k].mean - 1e-9, `${id} ${k}`);
+    for (const k of ['rule1', 'rule1p', 'rule2', 'always', 'rule3', 'rule3lite', 'rule4']) assert.ok(r.rules.ceiling.mean >= r.rules[k].mean - 1e-9, `${id} ${k}`);
   }
 });
 
@@ -62,10 +62,13 @@ test('the rules as functions: rule 2 lowers the bar only in the last counted wee
   const likely = { gainNow: 2, finalMeaningful: false, wMin: 9, dRank: 8 };
   assert.equal(mkRule2()(likely), false); // a likely future starter, gain under 3: keep
   assert.equal(mkRule2()({ ...likely, gainNow: 3.5 }), true);
-  const up = { gainNow: 0, freeClaim: true, weeksCounted: 6, aProj: 9, dProj: 5, dFlag: false };
+  const up = { gainNow: 0, freeClaim: true, weeksCounted: 6, aProj: 9, dProj: 5, dFlag: false, alt: { gainNow: 0, dProj: 6 } };
   assert.equal(mkRule4()(up), true);
-  assert.equal(mkRule4()({ ...up, dFlag: true }), false);
+  assert.equal(mkRule4()({ ...up, dFlag: true }), 'alt'); // flagged drop: judged against the next-worst bench player, who is dropped instead
+  assert.equal(mkRule4()({ ...up, dFlag: true, alt: null }), false);
   assert.equal(mkRule4()({ ...up, freeClaim: false }), false);
+  assert.equal(rule1p({ gainNow: 3, prodAlt: true, alt: { gainNow: 0.2 } }), false); // production's drop is by season rank, not the injured star
+  assert.equal(rule1p({ gainNow: 0, prodAlt: true, alt: { gainNow: 2 } }), 'alt');
 });
 
 test('the assumptions table labels every row ASSUMED or JUDGEMENT', () => {
@@ -146,4 +149,55 @@ test('sweep (b): protecting a likely starter helps only when the drop is starter
   assert.ok(likely.values[1] > likely.values[3], 'a likely starter who is still beaten by the add: protecting costs points');
   const keeper = sweepProtect({ week: 8, drop: { mean: 8.5, keeper: 10 } }, { trials: 2000 });
   assert.ok(keeper.values[4] > keeper.values[1], 'with keeper value protecting helps');
+});
+
+test('direction: the injury flag and the keeper flag each matter (rule 4 refuses a flagged drop and uses the next-worst player)', () => {
+  const inj = run('inj-noIR'), kp = run('dyn-stash-25');
+  for (const r of [inj, kp]) {
+    assert.ok(r.rules.rule1.mean < -1);
+    assert.ok(r.rules.rule4.mean > r.rules.rule1.mean + 5);
+    assert.ok(r.rules.rule4.mean > 3, 'it still earns the upgrade, with the spare part dropped');
+    assert.ok(r.rules.always.mean < -10, 'always adding while dropping the flagged player is a disaster');
+    assert.ok(r.rules.rule4.mean > r.rules.always.mean + 15);
+  }
+});
+
+test('direction: a drop rule by season rank (production) does not drop the injured star; it does drop a young stash', () => {
+  const inj = run('inj-noIR'), kp = run('dyn-stash-25');
+  assert.ok(inj.rules.rule1p.mean > 1.5 && inj.rules.rule1.mean < -1);
+  assert.equal(kp.rules.rule1p.mean, kp.rules.rule1.mean);
+});
+
+test('direction: an injured player who cannot come back in time is not flagged (rule 4 earns the upgrade)', () => {
+  const r = run('inj-late');
+  assert.ok(r.rules.rule4.mean >= r.rules.rule1.mean - 0.05);
+  assert.ok(r.rules.rule4.mean > r.rules.rule1.mean + 0.15, 'rule 4 0.9 -> 1.15 vs rule 1 0.83 in the table');
+});
+
+test('direction: rule 4 is not "always add": it holds back where adding is wrong (claim costs, handcuff absent)', () => {
+  const faab = run('faab-low');
+  assert.ok(faab.rules.always.mean < faab.rules.rule3.mean - 0.5);
+  const lowgap = run('gap-4');
+  assert.ok(lowgap.rules.rule3.mean < 0.5, 'if free agents are well below the bench level there is almost nothing to gain');
+  const base = run('base');
+  assert.ok(Math.abs(base.rules.always.mean - base.rules.rule4.mean) < 0.3, 'in the baseline rule 4 IS eager adding: say so');
+  assert.ok(base.rules.always.mean > base.rules.rule1.mean + 1.5);
+});
+
+test('direction: the gain from adding depends on the free-agent vs bench gap (the key assumption)', () => {
+  const g = (id) => run(id, 600).rules.rule3.mean;
+  assert.ok(g('gap-4') < g('gap-2') && g('gap-2') < g('gap-1') && g('gap-1') < g('base') && g('base') < g('gap+1'));
+});
+
+test('rule 2 (b) fires rarely and cannot protect an injured player (he projects 0 this week)', () => {
+  assert.ok(run('base').r2Differs < 0.05);
+  assert.equal(run('inj-noIR').r2Differs, 0);
+});
+
+test('the drop flag: injured and back before the last counted week, or keeper value; not an injury that outlasts the season', () => {
+  assert.equal(isFlagged(3, 0, 9), true);
+  assert.equal(isFlagged(12, 0, 9), false);
+  assert.equal(isFlagged(3, 0, 2), false);
+  assert.equal(isFlagged(0, 0, 9), false);
+  assert.equal(isFlagged(0, 5, 9), true);
 });

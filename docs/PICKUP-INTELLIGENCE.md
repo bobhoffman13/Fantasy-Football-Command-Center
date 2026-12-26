@@ -33,19 +33,25 @@ spot under rolling waivers. A net below the projection noise (about a point) is 
 ## The simulation
 
 One decision, repeated 3000 times per scenario with the same random worlds for every rule: add the best free agent (best projection of 6 candidates)
-and drop the lowest-ranked bench player, or keep. The value of "add" is the weighted lineup points over the remaining weeks (best available players fill the
+and drop a bench player, or keep. The value of "add" is the weighted lineup points over the remaining weeks (best available players fill the
 marginal lineup slots; byes and injuries open slots), plus keeper points, minus the claim cost, times the chance the claim wins. Rules see only
-projections (true mean + error). Four rules, plus a ceiling:
-1. **Rule 1** today's: add if this week's projected gain is at least 1.
+projections (true mean + error). Rules compared:
+1. **Rule 1** today's: add if this week's projected gain is at least 1, dropping the **lowest-projected bench player**. In the scenarios where the drop is forced to be an injured star or a keeper stash, this
+   makes Rule 1 drop a player production would not pick (see Rule 1 prod. drop).
+1b. **Rule 1 (prod. drop)**: the same bar, but the drop is chosen as production's `dropCandidate` does: lowest SEASON rank on the bench, so an injured star with a good season rank is not the drop and the next-worst bench player is.
+    It equals Rule 1 wherever the drop is not an injured star. A young stash with a low season rank *is* still picked by it (production is redraft-only, so keeper stashes do not arise there).
 2. **Rule 2** rule 1 + the two adjustments: (a) bar 0.5 in the last week that still counts; (b) keep a likely future starter (projected within 2 of your worst starter) unless the gain is 3 or more.
-3. **Rule 3** the full model: expected gain over all remaining weeks (shrunk projections, injuries, byes, playoff weights) + keeper points - claim cost > 0. "Rule 3 lite" is the same without injuries, core byes and shrinkage.
-4. **Rule 4** (extra, not asked for; the simplest stand-in found for rule 3): never drop an injured-but-returning or keeper-valued player; otherwise add if the gain is 1 or more, **or** (free claim, a later counted week exists) the add is projected at least 2 above the player dropped.
-5. **Ceiling**: hindsight, adds only when the realised value is positive. Not a rule anyone can follow; it shows what is left on the table.
+3. **Rule 3** the full model: expected gain over all remaining weeks (shrunk projections, injuries, byes, playoff weights) + keeper points - claim cost > 0, also trying the next-worst bench player as the drop. "Rule 3 lite" (not in the table) is the same without injuries, core byes and shrinkage.
+4. **Rule 4** (an extra candidate, **not validated**): if the drop is injured and expected back before the last counted week (or carries keeper value), drop the next-worst bench player instead; add if the gain is 1 or more, **or** (free claim, a later counted week exists) the add is projected at least 2 above the drop.
+5. **Always add**: adds every time, dropping the lowest-projected bench player. A check on how much of Rule 4's and Rule 3's number is simply eager adding.
+6. **Ceiling**: hindsight, adds only when the realised value is positive. Not a rule anyone can follow.
 
-Rule 3's inner model is the same structure as the simulated world, so rule 3 is an upper bound for a real model, not an estimate of one. Double counting is avoided by
+Rule 3's inner model has the same structure as the simulated world, so it is an upper bound for a real model. Double counting is avoided by
 construction: later value is one lineup comparison (add in / drop out, same replacement floor), keeper points and claim cost are each added once, and a re-add is not allowed.
 
 ### Assumptions (every one invented or a judgement)
+**Two assumptions carry most of the headline gain: the free-agent level against the bench level, and the cost of the bench spot (none beyond the player dropped).** See the gap rows below.
+
 | What | Value | Tag |
 |---|---|---|
 | Marginal lineup slots | 3 (superflex 4), plus one more per core starter out or on bye (6 core starters, 4%/week injury, 3 weeks, one bye each) | ASSUMED |
@@ -66,145 +72,145 @@ construction: later value is one lineup comparison (add in / drop out, same repl
 | Points to wins | not modelled; a weighted point is not a win. For scale only: a team score has sd of roughly 25, so one point is about 1.5% of one win probability | ASSUMED |
 
 ## Results (expected weighted points per decision; synthetic)
-"Gain" is the average over all decisions, so a rule that rarely adds scores low. `se` is the standard error of the paired difference rule 3 - rule 1 (3000 shared worlds); weekly point
-noise is left out, so the spread of one real season is larger than any se here. Verdict: the simplest rule whose gap to the best rule is within noise (a gap counts only above 2 se **and** 0.1 points).
+"Gain" is the average over all decisions, so a rule that rarely adds scores low. `se` is the standard error of the paired difference Rule 3 - Rule 1 over 3000 shared worlds; weekly point
+noise is left out, so a real season is noisier than any se here. Verdict: the simplest rule whose gap to the best rule is within noise (a gap counts only above 2 se **and** 0.1 points).
+"R2 differs from R1" is how often the two adjustments change today's decision.
 
-| Scenario | Rule 1 | Rule 2 | Rule 4 | Rule 3 | Ceiling | adds R1 / R3 | R3 - R1 ± se | Verdict |
-|---|---|---|---|---|---|---|---|---|
-| baseline: Mid-season, 12 teams, 6 bench, free agent, redraft | 3.20 | 3.08 | 5.79 | 5.79 | 6.38 | 27% / 99% | 2.59 ± 0.11 | rule 4 enough |
-| league size: 8 teams | 5.86 | 5.07 | 7.82 | 7.82 | 8.86 | 44% / 99% | 1.96 ± 0.12 | rule 4 enough |
-| league size: 10 teams | 4.19 | 3.97 | 6.41 | 6.42 | 7.17 | 34% / 99% | 2.23 ± 0.11 | rule 4 enough |
-| league size: 12 teams | 2.66 | 2.61 | 5.36 | 5.36 | 6.03 | 26% / 99% | 2.70 ± 0.12 | rule 4 enough |
-| league size: 14 teams | 2.15 | 2.13 | 5.36 | 5.37 | 5.99 | 18% / 98% | 3.22 ± 0.12 | rule 4 enough |
-| bench depth: 2 bench spots | 6.58 | 5.96 | 11.24 | 11.50 | 12.17 | 40% / 93% | 4.92 ± 0.16 | full model needed |
-| bench depth: 4 bench spots | 4.28 | 4.08 | 8.15 | 8.19 | 8.77 | 31% / 98% | 3.91 ± 0.13 | rule 4 enough |
-| bench depth: 6 bench spots | 3.10 | 3.00 | 5.70 | 5.71 | 6.32 | 27% / 99% | 2.61 ± 0.11 | rule 4 enough |
-| bench depth: 8 bench spots | 2.03 | 1.98 | 3.88 | 3.88 | 4.54 | 22% / 97% | 1.86 ± 0.10 | rule 4 enough |
-| scoring: Half PPR, the add is a TE | 3.00 | 2.88 | 5.46 | 5.46 | 6.10 | 26% / 99% | 2.46 ± 0.11 | rule 4 enough |
-| scoring: TE premium: the TE add is worth +2.5 a week | 15.96 | 15.60 | 20.02 | 20.03 | 20.48 | 68% / 100% | 4.07 ± 0.18 | rule 4 enough |
-| scoring: Superflex: 4 slots, QB-heavy, noisier projections | 17.23 | 16.50 | 20.94 | 20.94 | 21.63 | 74% / 100% | 3.71 ± 0.18 | rule 4 enough |
-| season timing: Early season (week 3) | 4.68 | 4.50 | 9.01 | 9.03 | 9.89 | 24% / 99% | 4.34 ± 0.16 | rule 4 enough |
-| season timing: Late regular season (week 12) | 1.48 | 1.42 | 2.34 | 2.34 | 2.79 | 26% / 94% | 0.86 ± 0.06 | rule 4 enough |
-| season timing: Week 13, playoffs ahead, 50% to make them | 1.07 | 1.02 | 1.63 | 1.63 | 2.00 | 27% / 90% | 0.56 ± 0.05 | rule 4 enough |
-| season timing: Playoffs, alive (week 15) | 0.63 | 0.61 | 0.81 | 0.80 | 1.12 | 24% / 73% | 0.17 ± 0.03 | rule 4 enough |
-| season timing: Week 16, in the playoffs | 0.36 | 0.35 | 0.42 | 0.41 | 0.56 | 24% / 55% | 0.05 ± 0.01 | rule 1 enough |
-| season timing: Championship week (17), alive | 0.18 | 0.18 | 0.18 | 0.18 | 0.33 | 24% / 10% | -0.00 ± 0.00 | rule 1 enough |
-| eliminated: Eliminated (week 15), redraft | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 24% / 0% | 0.00 ± 0.00 | rule 1 enough |
-| eliminated: Eliminated, drop is a stash with 20 keeper points | -4.76 | -3.43 | 0.00 | 0.00 | 0.00 | 23% / 0% | 4.76 ± 0.16 | rule 4 enough |
-| keeper / dynasty: Dynasty, the drop is an old spare part (0 keeper points) | 2.93 | 2.84 | 5.59 | 5.60 | 6.24 | 26% / 98% | 2.67 ± 0.11 | rule 4 enough |
-| keeper / dynasty: Dynasty, the drop is a young stash worth 10 | 0.44 | 0.67 | 0.00 | 1.06 | 2.35 | 27% / 19% | 0.62 ± 0.09 | full model needed |
-| keeper / dynasty: Dynasty, the drop is a young stash worth 25 | -3.42 | -2.20 | 0.00 | 0.04 | 0.34 | 25% / 1% | 3.46 ± 0.15 | rule 4 enough |
-| keeper / dynasty: Dynasty, championship week, stash worth 25 | -6.20 | -8.09 | 0.00 | 0.00 | 0.00 | 25% / 0% | 6.20 ± 0.20 | rule 4 enough |
-| keeper / dynasty: Dynasty, the add is young and worth 12 himself | 6.33 | 6.03 | 17.27 | 17.60 | 17.65 | 27% / 100% | 11.28 ± 0.17 | full model needed |
-| injured return: Injured star returns in 3 weeks, no IR slot: he is the drop | -3.87 | -3.87 | 0.00 | 0.05 | 0.27 | 27% / 1% | 3.92 ± 0.16 | rule 4 enough |
-| injured return: Same star, but an IR slot is free: the drop is a spare | 1.93 | 1.88 | 3.23 | 3.23 | 3.74 | 26% / 97% | 1.30 ± 0.07 | rule 4 enough |
-| injured return: Injured player cannot return before the season ends (week 15) | 0.83 | 0.83 | 0.00 | 1.15 | 1.43 | 24% / 76% | 0.31 ± 0.04 | full model needed |
-| insurance: Add is the handcuff of your RB (4.5 a week, 13 if he is hurt) | 0.04 | 0.04 | 3.51 | 7.59 | 7.62 | 0% / 100% | 7.55 ± 0.18 | full model needed |
-| insurance: Same, in playoff week 15 | 0.00 | 0.00 | 0.77 | 1.55 | 1.62 | 0% / 96% | 1.55 ± 0.09 | full model needed |
-| FAAB left: $1 bid, full budget | 3.13 | 3.00 | 3.13 | 5.68 | 6.31 | 27% / 97% | 2.55 ± 0.11 | full model needed |
-| FAAB left: $25 bid, full budget (a quarter of it) | 2.09 | 2.05 | 2.09 | 3.12 | 4.32 | 26% / 53% | 1.03 ± 0.09 | full model needed |
-| FAAB left: $12 bid, only $20 left | 1.75 | 1.71 | 1.75 | 2.41 | 3.78 | 25% / 45% | 0.66 ± 0.08 | full model needed |
-| FAAB left: $25 bid in week 16 (playoffs) | 0.16 | 0.15 | 0.16 | 0.20 | 0.45 | 22% / 14% | 0.03 ± 0.01 | rule 1 enough |
-| FAAB left: $25 bid in the championship week (nothing left to spend on) | 0.24 | 0.24 | 0.24 | 0.24 | 0.34 | 23% / 9% | 0.00 ± 0.01 | rule 1 enough |
-| waiver type: Rolling waivers, you hold the top spot | 2.15 | 2.10 | 2.15 | 3.32 | 4.33 | 26% / 64% | 1.17 ± 0.09 | full model needed |
-| waiver type: Rolling waivers, middle of the order | 1.66 | 1.63 | 1.66 | 2.93 | 3.45 | 26% / 83% | 1.27 ± 0.07 | full model needed |
-| waiver type: Rolling waivers, championship week | 0.18 | 0.18 | 0.18 | 0.18 | 0.28 | 24% / 10% | -0.00 ± 0.00 | rule 1 enough |
-| waiver type: Player is on waivers: the claim only helps from next week | 2.22 | 2.17 | 2.22 | 4.14 | 4.73 | 27% / 90% | 1.92 ± 0.09 | full model needed |
-| waiver type: Free agent, instant, no cost (same as baseline) | 3.00 | 2.89 | 5.64 | 5.64 | 6.20 | 26% / 99% | 2.64 ± 0.11 | rule 4 enough |
-| competition: FAAB, 3 other teams want him: you bid $25 and win 50% | 1.05 | 1.05 | 1.05 | 1.54 | 2.11 | 26% / 54% | 0.49 ± 0.04 | full model needed |
-| competition: Same, but you bid $5 and win 15% | 0.41 | 0.40 | 0.41 | 0.72 | 0.84 | 27% / 86% | 0.31 ± 0.02 | full model needed |
-| bye weeks: The add is on his bye this week (rule sees +0 from him now) | 0.00 | 0.00 | 5.69 | 5.70 | 6.30 | 0% / 99% | 5.70 ± 0.17 | rule 4 enough |
-| replacement quality: Rich free pool (everyone +2): drops are easy to replace | 5.72 | 5.02 | 7.79 | 7.80 | 8.76 | 42% / 99% | 2.07 ± 0.11 | rule 4 enough |
-| replacement quality: Barren free pool (everyone -2) | 1.78 | 1.78 | 5.23 | 5.24 | 5.82 | 14% / 99% | 3.46 ± 0.12 | rule 4 enough |
-| replacement quality: Only 2 candidates to choose from | 1.11 | 1.05 | 2.68 | 2.70 | 3.15 | 11% / 91% | 1.59 ± 0.08 | rule 4 enough |
-| projection noise: Projections twice as noisy (error 3) | 2.47 | 2.39 | 3.31 | 3.31 | 4.66 | 44% / 98% | 0.85 ± 0.08 | rule 4 enough |
+| Scenario | Rule 1 | Rule 1 (prod. drop) | Rule 2 | Always add | Rule 4 | Rule 3 | Ceiling | adds R1 / R3 | R2 differs from R1 | R3 - R1 ± se | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline: Mid-season, 12 teams, 6 bench, free agent, redraft |  3.20 |  3.20 |  3.08 |  5.79 |  5.79 |  5.79 |  6.38 | 27% / 99% | 1.3% |  2.59±0.11 | rule 4 enough |
+| league size: 8 teams |  5.86 |  5.86 |  5.07 |  7.82 |  7.82 |  7.82 |  8.86 | 44% / 99% | 8.1% |  1.96±0.12 | rule 4 enough |
+| league size: 10 teams |  4.19 |  4.19 |  3.97 |  6.42 |  6.41 |  6.42 |  7.17 | 34% / 99% | 3.1% |  2.23±0.11 | rule 4 enough |
+| league size: 12 teams |  2.66 |  2.66 |  2.61 |  5.37 |  5.36 |  5.36 |  6.03 | 26% / 99% | 1.0% |  2.70±0.12 | rule 4 enough |
+| league size: 14 teams |  2.15 |  2.15 |  2.13 |  5.37 |  5.36 |  5.37 |  5.99 | 18% / 98% | 0.2% |  3.22±0.12 | rule 4 enough |
+| bench depth: 2 bench spots |  6.58 |  6.58 |  5.96 |  11.30 |  11.24 |  11.50 |  12.17 | 40% / 93% | 7.5% |  4.92±0.16 | full model needed |
+| bench depth: 4 bench spots |  4.28 |  4.28 |  4.08 |  8.20 |  8.15 |  8.19 |  8.77 | 31% / 98% | 2.7% |  3.91±0.13 | rule 4 enough |
+| bench depth: 6 bench spots |  3.10 |  3.10 |  3.00 |  5.71 |  5.70 |  5.71 |  6.32 | 27% / 99% | 1.1% |  2.61±0.11 | rule 4 enough |
+| bench depth: 8 bench spots |  2.03 |  2.03 |  1.98 |  3.88 |  3.88 |  3.88 |  4.54 | 22% / 97% | 0.8% |  1.86±0.10 | rule 4 enough |
+| scoring: Half PPR, the add is a TE |  3.00 |  3.00 |  2.88 |  5.46 |  5.46 |  5.46 |  6.10 | 26% / 99% | 1.6% |  2.46±0.11 | rule 4 enough |
+| scoring: TE premium: the TE add is worth +2.5 a week |  15.96 |  15.96 |  15.60 |  20.03 |  20.02 |  20.03 |  20.48 | 68% / 100% | 2.2% |  4.07±0.18 | rule 4 enough |
+| scoring: Superflex: 4 slots, QB-heavy, noisier projections |  17.23 |  17.23 |  16.50 |  20.94 |  20.94 |  20.94 |  21.63 | 74% / 100% | 4.8% |  3.71±0.18 | rule 4 enough |
+| season timing: Early season (week 3) |  4.68 |  4.68 |  4.50 |  9.03 |  9.01 |  9.03 |  9.89 | 24% / 99% | 1.1% |  4.34±0.16 | rule 4 enough |
+| season timing: Late regular season (week 12) |  1.48 |  1.48 |  1.42 |  2.34 |  2.34 |  2.34 |  2.79 | 26% / 94% | 1.2% |  0.86±0.06 | rule 4 enough |
+| season timing: Week 13, playoffs ahead, 50% to make them |  1.07 |  1.07 |  1.02 |  1.63 |  1.63 |  1.63 |  2.00 | 27% / 90% | 1.3% |  0.56±0.05 | rule 4 enough |
+| season timing: Playoffs, alive (week 15) |  0.63 |  0.63 |  0.61 |  0.81 |  0.81 |  0.80 |  1.12 | 24% / 73% | 0.8% |  0.17±0.03 | rule 4 enough |
+| season timing: Week 16, in the playoffs |  0.36 |  0.36 |  0.35 |  0.42 |  0.42 |  0.41 |  0.56 | 24% / 55% | 1.1% |  0.05±0.01 | rule 1 enough |
+| season timing: Championship week (17), alive |  0.18 |  0.18 |  0.18 |  0.18 |  0.18 |  0.18 |  0.33 | 24% / 10% | 8.1% | -0.00±0.00 | rule 1 enough |
+| eliminated: Eliminated (week 15), redraft |  0.00 |  0.00 |  0.00 |  0.00 |  0.00 |  0.00 |  0.00 | 24% / 0% | 1.6% |  0.00±0.00 | rule 1 enough |
+| eliminated: Eliminated, drop is a stash with 20 keeper points | -4.76 | -4.76 | -3.43 | -20.00 |  0.00 |  0.00 |  0.00 | 23% / 0% | 6.7% |  4.76±0.16 | rule 4 enough |
+| keeper / dynasty: Dynasty, the drop is an old spare part (0 keeper points) |  2.93 |  2.93 |  2.84 |  5.60 |  5.59 |  5.60 |  6.24 | 26% / 98% | 1.4% |  2.67±0.11 | rule 4 enough |
+| keeper / dynasty: Dynasty, the drop is a young stash worth 10 |  0.44 |  0.44 |  0.67 | -4.68 |  6.26 |  6.28 |  7.00 | 27% / 98% | 7.4% |  5.84±0.13 | rule 4 enough |
+| keeper / dynasty: Dynasty, the drop is a young stash worth 25 | -3.42 | -3.42 | -2.20 | -19.68 |  6.15 |  6.16 |  6.83 | 25% / 98% | 6.9% |  9.58±0.21 | rule 4 enough |
+| keeper / dynasty: Dynasty, championship week, stash worth 25 | -6.20 | -6.20 | -8.09 | -24.83 |  0.20 |  0.20 |  0.33 | 25% / 11% | 7.5% |  6.40±0.20 | rule 4 enough |
+| keeper / dynasty: Dynasty, the add is young and worth 12 himself |  6.33 |  6.33 |  6.03 |  17.60 |  17.27 |  17.60 |  17.65 | 27% / 100% | 1.4% |  11.28±0.17 | full model needed |
+| injured return: Injured star returns in 3 weeks, no IR slot: he is the drop | -3.87 |  2.26 | -3.87 | -18.29 |  4.28 |  4.30 |  4.84 | 27% / 97% | 0.0% |  8.17±0.19 | rule 4 enough |
+| injured return: Same star, but an IR slot is free: the drop is a spare |  1.93 |  1.93 |  1.88 |  3.23 |  3.23 |  3.23 |  3.74 | 26% / 97% | 1.3% |  1.30±0.07 | rule 4 enough |
+| injured return: Injured player cannot return before the season ends (week 15) |  0.83 |  0.84 |  0.83 |  1.15 |  1.15 |  1.15 |  1.44 | 24% / 76% | 0.0% |  0.31±0.04 | rule 4 enough |
+| insurance: Add is the handcuff of your RB (4.5 a week, 13 if he is hurt) |  0.04 |  0.04 |  0.04 |  7.59 |  3.51 |  7.59 |  7.62 | 0% / 100% | 0.0% |  7.55±0.18 | full model needed |
+| insurance: Same, in playoff week 15 |  0.00 |  0.00 |  0.00 |  1.62 |  0.77 |  1.55 |  1.62 | 0% / 96% | 0.0% |  1.55±0.09 | full model needed |
+| FAAB left: $1 bid, full budget |  3.13 |  3.13 |  3.00 |  5.69 |  3.13 |  5.68 |  6.31 | 27% / 97% | 1.5% |  2.55±0.11 | full model needed |
+| FAAB left: $25 bid, full budget (a quarter of it) |  2.09 |  2.09 |  2.05 |  2.28 |  2.09 |  3.12 |  4.32 | 26% / 53% | 0.9% |  1.03±0.09 | full model needed |
+| FAAB left: $12 bid, only $20 left |  1.75 |  1.75 |  1.71 |  1.16 |  1.75 |  2.41 |  3.78 | 25% / 45% | 1.2% |  0.66±0.08 | full model needed |
+| FAAB left: $25 bid in week 16 (playoffs) |  0.16 |  0.16 |  0.15 | -0.23 |  0.16 |  0.20 |  0.45 | 22% / 14% | 1.2% |  0.03±0.01 | rule 1 enough |
+| FAAB left: $25 bid in the championship week (nothing left to spend on) |  0.24 |  0.24 |  0.24 |  0.24 |  0.24 |  0.24 |  0.34 | 23% / 9% | 8.5% |  0.00±0.01 | rule 1 enough |
+| waiver type: Rolling waivers, you hold the top spot |  2.15 |  2.15 |  2.10 |  2.89 |  2.15 |  3.32 |  4.33 | 26% / 64% | 1.3% |  1.17±0.09 | full model needed |
+| waiver type: Rolling waivers, middle of the order |  1.66 |  1.66 |  1.63 |  2.90 |  1.66 |  2.93 |  3.45 | 26% / 83% | 0.9% |  1.27±0.07 | full model needed |
+| waiver type: Rolling waivers, championship week |  0.18 |  0.18 |  0.18 |  0.18 |  0.18 |  0.18 |  0.28 | 24% / 10% | 9.6% | -0.00±0.00 | rule 1 enough |
+| waiver type: Player is on waivers: the claim only helps from next week |  2.22 |  2.22 |  2.17 |  4.13 |  2.22 |  4.14 |  4.73 | 27% / 90% | 0.9% |  1.92±0.09 | full model needed |
+| waiver type: Free agent, instant, no cost (same as baseline) |  3.00 |  3.00 |  2.89 |  5.64 |  5.64 |  5.64 |  6.20 | 26% / 99% | 1.3% |  2.64±0.11 | rule 4 enough |
+| competition: FAAB, 3 other teams want him: you bid $25 and win 50% |  1.05 |  1.05 |  1.05 |  1.08 |  1.05 |  1.54 |  2.11 | 26% / 54% | 1.4% |  0.49±0.04 | full model needed |
+| competition: Same, but you bid $5 and win 15% |  0.41 |  0.41 |  0.40 |  0.71 |  0.41 |  0.72 |  0.84 | 27% / 86% | 1.3% |  0.31±0.02 | full model needed |
+| bye weeks: The add is on his bye this week (rule sees +0 from him now) |  0.00 |  0.00 |  0.00 |  5.70 |  5.69 |  5.70 |  6.30 | 0% / 99% | 0.0% |  5.70±0.17 | rule 4 enough |
+| replacement quality: Rich free pool (everyone +2): drops are easy to replace |  5.72 |  5.72 |  5.02 |  7.80 |  7.79 |  7.80 |  8.76 | 42% / 99% | 7.5% |  2.07±0.11 | rule 4 enough |
+| replacement quality: Barren free pool (everyone -2) |  1.78 |  1.78 |  1.78 |  5.25 |  5.23 |  5.24 |  5.82 | 14% / 99% | 0.2% |  3.46±0.12 | rule 4 enough |
+| replacement quality: Only 2 candidates to choose from |  1.11 |  1.11 |  1.05 |  2.70 |  2.68 |  2.70 |  3.15 | 11% / 91% | 0.7% |  1.59±0.08 | rule 4 enough |
+| free agent vs bench gap: Free-agent candidates 4 worse than baseline (the key assumption) |  0.01 |  0.01 |  0.01 |  0.09 |  0.11 |  0.11 |  0.16 | 0% / 22% | 0.1% |  0.10±0.02 | rule 1 enough |
+| free agent vs bench gap: Free-agent candidates 2 worse than baseline (the key assumption) |  0.30 |  0.30 |  0.28 |  1.02 |  1.02 |  1.02 |  1.35 | 5% / 85% | 0.4% |  0.73±0.05 | rule 4 enough |
+| free agent vs bench gap: Free-agent candidates 1 worse than baseline (the key assumption) |  1.26 |  1.26 |  1.22 |  2.88 |  2.88 |  2.88 |  3.36 | 14% / 95% | 1.0% |  1.63±0.09 | rule 4 enough |
+| free agent vs bench gap: Free-agent candidates 1 better than baseline (the key assumption) |  6.58 |  6.58 |  6.39 |  10.57 |  10.57 |  10.57 |  11.18 | 42% / 99% | 1.9% |  3.99±0.15 | rule 4 enough |
+| free agent vs bench gap: Free-agent candidates 2 better than baseline (the key assumption) |  12.64 |  12.64 |  12.37 |  16.54 |  16.54 |  16.54 |  17.09 | 62% / 99% | 1.6% |  3.90±0.16 | rule 4 enough |
+| projection noise: Projections twice as noisy (error 3) |  2.47 |  2.47 |  2.39 |  3.31 |  3.31 |  3.31 |  4.66 | 44% / 98% | 3.0% |  0.85±0.08 | rule 4 enough |
 
 ### What the table says
-- **Free claim, a spare part to drop: today's rule leaves most of the gain.** Rule 1 adds 27% of the time, rule 3 99%, and the extra adds are worth about +2.6 points (mid-season, 12 teams).
-  The cause is not this week's gain: a better free agent than your worst bench player fills slots whenever a starter is hurt or on bye, which adds up over many weeks.
-  This is the biggest single effect, and it depends on one assumption (no cost to the bench spot beyond the player dropped, no better use of it next week).
-- **Rule 2 (the two adjustments) is within noise of rule 1 in the baseline, and worse in rich pools (8 teams: 5.1 vs 5.9).** It does not capture the effect above.
-- **Rule 4 is within 0.3 points of the full model in every free-claim scenario without a handcuff or a keeper add** (all league sizes, bench depths, scoring, early to playoffs, bye, replacement quality, noisier projections).
-- **Where a simple rule fails:** handcuffs (rule 4 3.5 vs rule 3 7.6: needs the starter's injury risk), costed claims (FAAB, rolling waivers: rule 3 adds about +1 point by skipping expensive claims), a young add with keeper value (needs the keeper value), and a keeper stash worth 10 (rule 4 refuses the drop, rule 3 sometimes still takes it).
-- **Injured returners and keepers:** today's rule loses 4 points dropping an injured star with no IR slot and 3.4 to 6.2 dropping a keeper stash; a flag on the drop (injury status, league type) fixes both (rule 4 earns 0 instead of a loss).
-- **The last two weeks barely matter either way:** every rule earns under 0.4 weighted points in weeks 16-17. The decision is a coin toss against the noise; the cost side (FAAB/priority) is zero there, so spend freely.
-- **Eliminated:** all rules earn 0 unless the drop is a keeper, where today's rule loses 4.8: never auto-drop a keeper when the season is over for you.
+- **The big baseline effect is eager adding, not a clever rule.** Always-add scores 5.79 in the baseline, the same as Rule 4 (5.79) and Rule 3 (5.79); today's rule adds in 27% of decisions and scores 3.20, a gap of +2.59 ± 0.11. A better free agent than your worst bench player fills slots whenever a starter is hurt or on bye. Rule 4's "at least 2 above the drop" clause is almost always true in this world (best of 6 candidates against the lowest of 6 bench players), so it adds nothing over always-add here; it is **not** validated as a rule.
+- **The size of that effect rests on the free-agent vs bench gap.** If the free-agent candidates are 4 points worse than baseline, Rule 3 earns 0.11 (always-add 0.09); 2 worse, 1.02; 1 worse, 2.88; baseline 5.79; 1 better, 10.57; 2 better, 16.54. The other key assumption is that the bench spot has no cost beyond the player dropped and no better use next week (no re-add in the sim). Both need real data.
+- **Scale:** +2.6 weighted points per decision is about 0.3 a week over the ~10 remaining counted weeks, and with roughly 1.5% of one win per point (invented, from a team-score sd of about 25) about 0.04 wins per decision. Decisions in different weeks overlap (the same bench spot), so they do not add up.
+- **Rule 2 (the two adjustments) is within noise of Rule 1 in the baseline and worse where it fires often** (8-team league: 5.07 vs 5.86; it differs from Rule 1 in 8% of decisions there, 1.3% in the baseline). It cannot protect an injured player by construction (an injured player projects 0 this week, so he never looks like a likely starter), and with the lowest-projected drop it rarely fires at all (1% in most scenarios).
+- **Where Rule 4 is not within 0.3 of Rule 3:** the handcuff (3.51 vs 7.59; it needs your starter's injury risk), a young add with keeper value (17.27 vs 17.60: it does not know the add's keeper points), and every costed claim (FAAB, rolling, contested: Rule 4 = Rule 1 by design; Rule 3 leads by +0.3 to +1.2, and that lead depends on the invented cost constants 30 and 4 points). In `inj-late` (injured player who cannot return before the season ends) the flag is off and Rule 4 earns 1.15, the same as Rule 3 and 0.3 above Rule 1 (0.83); an earlier version flagged it and earned 0.
+- **Injured returners and keepers, restated:** "dropping an injured star costs 3.9 points" holds only for a drop rule that would pick him. Production's drop is by season rank, so Rule 1 (prod. drop) earns +2.26 there, not -3.87; production also excludes IR, taxi, reserve and locked players. A young keeper stash (low season rank) would be picked by that rule, but production pickups are redraft-only. So the -4 to -6 results are "if a drop rule ever picked such a player", not a measured defect of today's rule.
+- **The last two weeks barely matter:** every rule earns under 0.4 weighted points in weeks 16-17. The FAAB / rolling-priority cost is zero there, so spend freely.
+- **Eliminated:** all rules earn 0 unless the drop is a keeper.
 
 ## The two thresholds you asked about
 
 ### (a) Half a point in the last week that still counts
-The bar was lowered to 0.5 on the idea that nothing later is worth protecting. Weighted points of "add if projected gain >= t" (3000 decisions per cell):
+Weighted points of "add if projected gain >= t", with in brackets the change from t = 1 (today's rule) ± the paired standard error (3000 decisions per cell). Only differences above 2 se are claimed.
 
-| Condition | t=0 | t=0.25 | t=0.5 | t=1 | t=1.5 | t=2 | best t |
-|---|---|---|---|---|---|---|---|
-| Championship week, free agent, normal noise |  0.21 |  0.21 |  0.21 |  0.21 |  0.21 |  0.20 | 0 |
-|   noisier projections (error 3) |  0.01 |  0.01 |  0.01 |  0.01 |  0.01 |  0.01 | 0 |
-|   very noisy (error 5) and 12 candidates |  0.00 |  0.00 |  0.00 |  0.00 |  0.00 |  0.00 | 0 |
-|   precise projections (error 0.5) |  0.61 |  0.60 |  0.60 |  0.49 |  0.36 |  0.25 | 0 |
-|   14-team league (thin pool), noisy (error 3) | -0.00 | -0.00 | -0.00 | -0.00 | -0.00 | -0.00 | 0 |
-|   FAAB $25: cost is 0 (nothing left to spend on) |  0.17 |  0.17 |  0.17 |  0.16 |  0.16 |  0.16 | 0 |
-|   dynasty: the drop carries 8 keeper points | -7.43 | -2.78 | -2.40 | -1.82 | -1.21 | -0.78 | 2 |
-|   dynasty: the drop carries 2 keeper points | -1.74 | -0.59 | -0.51 | -0.33 | -0.17 | -0.08 | 2 |
-|   the player is on waivers (claim helps only from next week) |  0.00 |  0.00 |  0.00 |  0.00 |  0.00 |  0.00 | 0 |
-|   the claim is won only 50% of the time |  0.10 |  0.10 |  0.10 |  0.10 |  0.09 |  0.08 | 0 |
-| Last counted week is week 16 (out if you lose), free agent |  0.14 |  0.14 |  0.14 |  0.14 |  0.14 |  0.14 | 2 |
+| Condition | t=0 | t=0.25 | t=0.5 | t=1 | t=1.5 | t=2 |
+|---|---|---|---|---|---|---|
+| Championship week, free agent, normal noise |  0.21 (+0.01±0.00) |  0.21 (+0.01±0.00) |  0.21 (+0.01±0.00) |  0.21 (+0.00±0.00) |  0.21 (+0.00±0.01) |  0.20 (-0.01±0.01) |
+|   noisier projections (error 3) |  0.01 (+0.00±0.00) |  0.01 (+0.00±0.00) |  0.01 (+0.00±0.00) |  0.01 (+0.00±0.00) |  0.01 (+0.00±0.00) |  0.01 (+0.00±0.00) |
+|   very noisy (error 5) and 12 candidates |  0.00 (+0.00±0.00) |  0.00 (+0.00±0.00) |  0.00 (+0.00±0.00) |  0.00 (+0.00±0.00) |  0.00 (+0.00±0.00) |  0.00 (+0.00±0.00) |
+|   precise projections (error 0.5) |  0.61 (+0.11±0.01) |  0.60 (+0.11±0.01) |  0.60 (+0.10±0.01) |  0.49 (+0.00±0.00) |  0.36 (-0.13±0.01) |  0.25 (-0.24±0.02) |
+|   14-team league (thin pool), noisy (error 3) | -0.00 (+0.00±0.00) | -0.00 (+0.00±0.00) | -0.00 (+0.00±0.00) | -0.00 (+0.00±0.00) | -0.00 (+0.00±0.00) | -0.00 (+0.00±0.00) |
+|   FAAB $25: cost is 0 (nothing left to spend on) |  0.17 (+0.00±0.01) |  0.17 (+0.00±0.01) |  0.17 (+0.00±0.01) |  0.16 (+0.00±0.00) |  0.16 (+0.00±0.01) |  0.16 (+0.00±0.01) |
+|   dynasty: the drop carries 8 keeper points | -7.43 (-5.61±0.07) | -2.78 (-0.96±0.05) | -2.40 (-0.58±0.04) | -1.82 (+0.00±0.00) | -1.21 (+0.61±0.04) | -0.78 (+1.04±0.05) |
+|   dynasty: the drop carries 2 keeper points | -1.74 (-1.41±0.02) | -0.59 (-0.26±0.01) | -0.51 (-0.18±0.01) | -0.33 (+0.00±0.00) | -0.17 (+0.16±0.01) | -0.08 (+0.25±0.01) |
+|   the player is on waivers (claim helps only from next week) |  0.00 (+0.00±0.00) |  0.00 (+0.00±0.00) |  0.00 (+0.00±0.00) |  0.00 (+0.00±0.00) |  0.00 (+0.00±0.00) |  0.00 (+0.00±0.00) |
+|   the claim is won only 50% of the time |  0.10 (+0.01±0.00) |  0.10 (+0.01±0.00) |  0.10 (+0.01±0.00) |  0.10 (+0.00±0.00) |  0.09 (-0.01±0.00) |  0.08 (-0.02±0.01) |
+| Last counted week is week 16 (out if you lose), free agent |  0.14 (-0.00±0.00) |  0.14 (-0.00±0.00) |  0.14 (-0.00±0.00) |  0.14 (+0.00±0.00) |  0.14 (-0.00±0.01) |  0.14 (+0.00±0.01) |
 
-Reading: **the half-point bar is not universal, and it is rarely worth the change.**
-- It holds only when projections are precise (error 0.5: t = 0.5 earns 0.60 against 0.49 at t = 1, a 0.1-point gain). With realistic projection error the whole 0 to 2 range is flat (a projected +0.5 shrinks to about +0 once you count how often the "best free agent" is just a lucky projection).
-- It loses points the moment the drop has any later value that is not "this week": with 2 keeper points on the drop the bar of 0.5 loses 0.5, with 8 it loses 2.4 (best bar tested is still negative: do not drop).
-- On waivers (the claim starts next week) there is no final-week gain at all, so any bar is wrong there; the claim must not be proposed as a this-week gain.
-- Where it is safe (free agent, instant, no keeper value, precise projections) the gain is a tenth of a point. **Not worth a release.**
+- **The half-point bar is not universal, and its gain is tiny.** Only with precise projections (error 0.5) is a lower bar clearly better: +0.10 ± 0.01 weighted points (about 0.002 wins). With realistic or noisy projections every bar from 0 to 2 is within noise of 1.
+- **It loses points when the drop carries keeper value** (0.5 vs 1: -0.58 ± 0.04 with 8 keeper points, -0.18 ± 0.01 with 2); there a higher bar is better, though still negative (do not drop him).
+- **On waivers (the claim helps only from next week) the final-week gain is exactly 0 for every bar**, so no bar matters; the claim must not be sold as a this-week gain.
+- Not worth a release.
 
 ### (b) Protect a likely future starter when the gain is under 3
-Weighted points when the drop's true mean is varied and rule 1 is changed to "keep the drop unless gain >= X" for a likely starter (X = 1 is today's rule):
+Weighted points when the drop's true mean is varied; "keep the likely starter unless gain >= X" (X = 1 is today's rule). Brackets: change from X = 1 ± paired se. The condition fires in about 1% of decisions in the baseline (R2 differs column), 8% in an 8-team league.
 
-| Condition | X=1 | X=2 | X=3 | X=4 | X=5 | X=8 | best X |
-|---|---|---|---|---|---|---|---|
-| Spare part (mean 4), mid-season |  3.18 |  3.01 |  2.78 |  2.58 |  2.50 |  2.43 | 1 |
-| Bench depth player (mean 7), mid-season |  2.03 |  1.84 |  1.60 |  1.32 |  1.18 |  1.07 | 1 |
-| Likely starter (mean 8.5), mid-season |  1.48 |  1.26 |  0.95 |  0.73 |  0.63 |  0.55 | 1 |
-| Starter-level (mean 10), mid-season |  0.15 |  0.35 |  0.28 |  0.25 |  0.22 |  0.20 | 2 |
-| Likely starter (8.5), early season (week 3) |  2.19 |  1.92 |  1.48 |  1.27 |  1.20 |  1.07 | 1 |
-| Likely starter (8.5), week 12 |  0.69 |  0.61 |  0.50 |  0.40 |  0.34 |  0.32 | 1 |
-| Likely starter (8.5), playoffs alive (week 15) |  0.49 |  0.47 |  0.34 |  0.27 |  0.20 |  0.15 | 1 |
-| Likely starter (8.5), 8-team league (rich pool) |  4.54 |  3.95 |  3.01 |  2.16 |  1.75 |  1.45 | 1 |
-| Likely starter (8.5), 14-team league (barren pool) |  0.48 |  0.46 |  0.38 |  0.35 |  0.29 |  0.27 | 1 |
-| Likely starter (8.5), shallow bench (2) |  2.25 |  2.16 |  2.00 |  1.75 |  1.53 |  1.45 | 1 |
-| Likely starter (8.5), dynasty: +10 keeper points | -0.88 | -0.29 |  0.01 |  0.07 |  0.05 |  0.01 | 4 |
-| Likely starter (8.5), FAAB $25 claim |  0.50 |  0.68 |  0.63 |  0.52 |  0.46 |  0.40 | 2 |
+| Condition | X=1 | X=2 | X=3 | X=4 | X=5 | X=8 |
+|---|---|---|---|---|---|---|
+| Spare part (mean 4), mid-season |  3.18 (+0.00±0.00) |  3.01 (-0.17±0.04) |  2.78 (-0.40±0.05) |  2.58 (-0.60±0.07) |  2.50 (-0.67±0.07) |  2.43 (-0.75±0.08) |
+| Bench depth player (mean 7), mid-season |  2.03 (+0.00±0.00) |  1.84 (-0.19±0.05) |  1.60 (-0.43±0.07) |  1.32 (-0.71±0.09) |  1.18 (-0.86±0.10) |  1.07 (-0.96±0.10) |
+| Likely starter (mean 8.5), mid-season |  1.48 (+0.00±0.00) |  1.26 (-0.22±0.06) |  0.95 (-0.53±0.09) |  0.73 (-0.75±0.10) |  0.63 (-0.85±0.10) |  0.55 (-0.93±0.11) |
+| Starter-level (mean 10), mid-season |  0.15 (+0.00±0.00) |  0.35 (+0.20±0.07) |  0.28 (+0.13±0.09) |  0.25 (+0.10±0.10) |  0.22 (+0.07±0.10) |  0.20 (+0.05±0.10) |
+| Likely starter (8.5), early season (week 3) |  2.19 (+0.00±0.00) |  1.92 (-0.27±0.08) |  1.48 (-0.71±0.12) |  1.27 (-0.93±0.14) |  1.20 (-0.99±0.14) |  1.07 (-1.12±0.15) |
+| Likely starter (8.5), week 12 |  0.69 (+0.00±0.00) |  0.61 (-0.08±0.04) |  0.50 (-0.19±0.05) |  0.40 (-0.29±0.05) |  0.34 (-0.35±0.06) |  0.32 (-0.37±0.06) |
+| Likely starter (8.5), playoffs alive (week 15) |  0.49 (+0.00±0.00) |  0.47 (-0.03±0.03) |  0.34 (-0.15±0.04) |  0.27 (-0.23±0.04) |  0.20 (-0.29±0.05) |  0.15 (-0.34±0.05) |
+| Likely starter (8.5), 8-team league (rich pool) |  4.54 (+0.00±0.00) |  3.95 (-0.60±0.09) |  3.01 (-1.53±0.13) |  2.16 (-2.38±0.15) |  1.75 (-2.79±0.17) |  1.45 (-3.10±0.18) |
+| Likely starter (8.5), 14-team league (barren pool) |  0.48 (+0.00±0.00) |  0.46 (-0.02±0.05) |  0.38 (-0.09±0.07) |  0.35 (-0.13±0.07) |  0.29 (-0.19±0.08) |  0.27 (-0.21±0.08) |
+| Likely starter (8.5), shallow bench (2) |  2.25 (+0.00±0.00) |  2.16 (-0.08±0.07) |  2.00 (-0.25±0.10) |  1.75 (-0.49±0.11) |  1.53 (-0.72±0.12) |  1.45 (-0.80±0.13) |
+| Likely starter (8.5), dynasty: +10 keeper points | -0.88 (+0.00±0.00) | -0.29 (+0.59±0.07) |  0.01 (+0.89±0.10) |  0.07 (+0.95±0.11) |  0.05 (+0.93±0.11) |  0.01 (+0.89±0.11) |
+| Likely starter (8.5), FAAB $25 claim |  0.50 (+0.00±0.00) |  0.68 (+0.18±0.06) |  0.63 (+0.14±0.08) |  0.52 (+0.03±0.09) |  0.46 (-0.03±0.09) |  0.40 (-0.09±0.10) |
 
-Reading: **protection by "gain now < 3" is wrong in the simulated world almost everywhere.** A likely future starter is worth keeping only if he is worth *more than the add*, and "gain now" does not say that.
-- Spare part, bench depth, a likely starter (8.5) mid-season, early, week 12, playoffs, rich or barren pools: never protecting (X = 1) is best; X = 3 costs 0.2 to 1.5 points.
-- It helps when the drop is starter-level (true mean 10 = the add's level: best X = 2, +0.2), when the drop carries keeper value (+10 keeper points: best X = 4, +0.9), and slightly when the claim costs a quarter of FAAB (X = 2, +0.2).
-- A better test than "gain < 3" is "add's rest-of-season projection must beat the drop's by 2" (rule 4's upgrade clause), plus the flags.
+- **In 9 of 12 conditions every protection level loses points** (e.g. likely starter mid-season: X = 3 is -0.53 ± 0.09; 8-team league -1.53 ± 0.13), because a likely starter is only worth keeping if he is worth more than the add, which "gain now" does not say.
+- **Where it helps beyond 2 se:** keeper value on the drop (+0.89 ± 0.10 at X = 3, +0.95 ± 0.11 at X = 4) and, a little, at X = 2 for a starter-level drop (+0.20 ± 0.07) and a FAAB-priced claim (+0.18 ± 0.06). At X = 3 the starter-level (+0.13 ± 0.09) and FAAB (+0.14 ± 0.08) gains are noise, so the stated X = 3 is not supported there.
+- "Loses almost everywhere" is true in this world for a drop that is the lowest-projected bench player and a free claim; it is not tested for a drop rule that picks a likely starter often.
 - Not worth a release in the form stated.
 
 ## What the app would need
 | Input | Source | New provider? |
 |---|---|---|
-| The drop is injured but coming back, or carries keeper/dynasty value | Sleeper injury status and roster `status`; league type (`settings.type`, keeper/dynasty) | no |
-| Add and drop rest-of-season projections | season rankings already loaded | no |
+| Rule 4's "projected at least 2 above the drop" | **no unit in the app**: rankings are ranks, not points. It needs a points projection for both players (weekly file projections exist only for the current week) or a rank-gap equivalent calibrated on replayed seasons | open |
+| The drop is injured but coming back (expected week back) | Sleeper injury status; return week is not given, an estimate is needed | partly |
 | Bye weeks and playoff schedule | Sleeper's scores list for the coming weeks, the endpoint RC3 already uses | no (same endpoint, more weeks) |
 | Waiver type, FAAB budget left, claim only effective next week | league settings (`waiver_type`, `waiver_budget`, roster `waiver_budget_used`), `waiver_day_of_week` | no |
-| Your waiver position, its worth | roster `waiver_position`; its worth needs an estimate | no, but unvalidated |
-| Your starter's injury risk (handcuffs) | needs an injury-rate table; not available | yes, or a hard-coded rate |
-| Final week / weeks left, chance still alive | `playoff_week_start`, standings | no |
+| Your waiver position and its worth; FAAB dollar value | roster `waiver_position`; both worths are invented constants here (4 and 30 points) | no, but unvalidated |
+| Your starter's injury risk (handcuffs) | needs an injury-rate table | yes, or a hard-coded rate |
 
-## Recommendation
-1. **Do not ship either adjustment as stated.** (a) is worth a tenth of a point at best and loses points with keeper value or on waivers; (b) loses points in almost every condition tested.
-2. **Simplest rule worth proposing as a release candidate: rule 4**, scoped to free-agent claims in redraft and dynasty leagues:
-   (i) never offer a drop who is injured-but-returning, or on a keeper/dynasty roster with keeper value; (ii) offer the add if this week's gain is at least 1 (as today) **or** he is projected at least 2 above the player dropped with at least one counted week left;
-   (iii) leave FAAB, rolling-waiver and contested claims on today's rule (rule 3's extra +1 there is not yet worth the unvalidated cost estimates).
-   In the simulation this is within 0.3 points of the full model in the free-claim scenarios and about +2.6 over today's rule in the baseline (see assumptions: it is the number most likely to shrink on real data).
-3. The handcuff and costed-claim cases need real data before anything ships.
+## Recommendation (revised after review)
+1. **Do not ship either adjustment as stated**: (a) is worth about 0.1 point at best and loses with keeper value; (b) loses points in most conditions and its X = 3 gains elsewhere are noise.
+2. **The one candidate worth validating is "add the best free agent more eagerly when the claim is free" (redraft, free-agent claims only)**, with a drop that skips injured-and-returning players (production's season-rank drop mostly does already). In the simulation this is worth +2.6 ± 0.1 weighted points per decision, and **always-add scores the same**, so "at least 2 above the drop" is not validated as a rule. Treat the number as a hypothesis: it shrinks to ~0 if free agents are 4 points below baseline.
+3. Leave FAAB, rolling-waiver and contested claims, handcuffs and dynasty/keeper leagues on today's rule (production pickups are redraft-only; extending them is an owner decision).
+4. Validation with real data (below) comes before any release candidate.
 
 ## What real 2027 data would validate
-- **Does the upgrade clause pay?** Log, for each league-week, who the rule would add (rank-based add vs worst bench) and what that add and the drop actually scored in the next 4 and 8 weeks, and how often the slot was filled by them (replay the weekly files plus Sleeper `players/nfl/trending` and matchups). The claim is "the add out-scores the drop by about 1 point per week in expectation across the season", with the claim cost zero.
-- **Does the bench spot have a cost the simulation left out?** Compare "add now" with "wait one week and re-decide" on replayed weeks (the simulation has no re-add).
-- **Projection error and shrinkage:** the error of weekly projections against actual points, by position, to replace the invented 1.5; also whether adds chosen as "best of the pool" regress (winner's curse).
-- **Injury and bye rates, and handcuff value:** replayed seasons give the real rate at which a starter's absence opens a flex slot.
-- **Real FAAB and priority prices:** claims the owner saves (research: blocked without saved claims) price the invented 30 and 4 points.
-- **Keeper value:** only the owner's dynasty leagues; the flag in rule 4 is a stop, not a price.
+- **Does eager adding pay?** For each league-week, log who would be added (best free agent vs worst bench by rank) and what that add and the drop actually scored over the next 4 and 8 weeks, and how often each filled a lineup slot (replay weekly files and Sleeper matchups). The claim is the add out-scores the drop by about a point a week in expectation, with the claim cost zero. This directly measures the free-agent vs bench gap that the table above shows is the key assumption.
+- **The cost of the bench spot:** compare "add now" with "wait one week and re-decide" on replayed weeks (the simulation has no re-add).
+- **Projection error and shrinkage:** weekly projection error against actual points by position (replaces the invented 1.5), and whether "best of the pool" adds regress (winner's curse).
+- **Injury and bye rates, handcuff value:** replayed seasons give the real rate at which a starter's absence opens a flex slot.
+- **Real FAAB and priority prices:** saved claims would price the invented 30 and 4 points (research: blocked without saved claims).
+- **Keeper value** (only if the owner extends pickups to keeper/dynasty leagues): per-league, from the owner.
 
 ## Limits of this experiment
-Synthetic worlds, one decision with no re-add, perfect knowledge of the claim cost by rule 3, no weekly point noise, no correlated injuries, no trades, no opponent behaviour beyond a win chance, no conversion of points to wins, and every number above is invented.
+Synthetic worlds, one decision with no re-add, perfect knowledge of the claim cost by Rule 3, no weekly point noise, no correlated injuries, no trades, no opponent behaviour beyond a win chance, no conversion of points to wins except the rough scale above, and every number is invented. A first review found the study partly a straw man (Rule 1 forced to drop players production would not drop) and Rule 4 indistinguishable from always-add; both are corrected above.

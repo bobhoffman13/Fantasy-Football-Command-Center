@@ -30,6 +30,11 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   - `lead/trade-proto` `206c1a1` (priority 5, prototype, not for release): lab trade engine copied to `prototypes/trade/` (public-data parameters
     only), injured reserve fair for both sides, taxi/IR eligibility from league settings, answers name forced cuts, FantasyCalc context. Private check on
     3 leagues: proposals touching IR players 31 of 47 → 9 of 46. CI green.
+  - `lead/trade-lab` `e737096` (priority 3, prototype, not for release): hidden `#/tradelab` screen (link at the bottom of the dynasty Trade
+    Finder) running the trade prototype on data the app already loads (rosters with taxi/IR, league settings, FantasyCalc, own rankings, traded
+    picks); forced moves by name, market line, roster summary, "nothing is sent". 476 tests / 453 pass / 0 fail on Node 22 and 24; smoke pass.
+    Limits: points per game from FantasyCalc rank, picks have no FantasyCalc value, prototype modules import `test/shared/js` at runtime.
+  - Design (priority 6): private tap-through page with the three directions on the app's own Home/Lineup/Trade screens, same sample content.
   - Private: history-rewrite recommendation (B), alerts replacement recommendation (E), 2027 seasonal roadmap, design-directions page for the iPhone (F).
 - Reviews done (private, `reviews/`): B numbers (most headline claims unsupported or smaller), A trade script (not fit to show yet: injured-reserve
   players count as zero for the giver and healthy for the taker in the offseason view; 19 of 26 proposals involve one), C earlier research branch

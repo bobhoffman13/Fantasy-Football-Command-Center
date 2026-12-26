@@ -19,13 +19,15 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   `loadError` after a Setup connect; Home's new-leagues count after a failed load; `importBackup` toast after a failed write.
 - **Sprint 2 progress (2026-12-26), all on branches, nothing released:**
   - RC3 released (owner's conditional yes, conditions met): `ab590c8` = no-ff merge of `lead/kickoff` `4aa9c60`, tree equal to it. See Delivered.
-  - `lead/redraft-pickups` `12627e8` (sprint priority 4, RELEASE CANDIDATE, waiting for the owner's yes): Home in redraft leagues names
-    one free player a week who would start (weekly projections), whom he replaces, points gained and the drop; ported from the research
-    pickups patch and adapted to RC3's kick-off rules (no started free player, locked starters stay, locked bench never dropped, deadline
-    or warning). Review fix: a starter without a projection gives "gain unknown", no insisting; a full roster without a drop candidate says so.
-    577 tests / 556 pass / 0 fail on Node 22 and 24 (16 new; mutation checks bite); smoke pass; CI check+smoke green; independent review
-    (two rounds): no blocker. Known difference: Home skips K/DEF free players without a projection, Lineup lists them.
-    Rollback after a release: `git revert -m 1 <merge>`.
+  - `lead/redraft-pickups` `c384887` (sprint priority 4; owner's CONDITIONAL yes 2026-12-26 for it or a narrow successor): Home in redraft
+    leagues names one free player a week who would start (weekly projections), whom he replaces, points gained and the drop; RC3 kick-off
+    rules apply. Owner's reviewer question confirmed and fixed in `c384887`: the deadline ignored the drop and starters who only change slot
+    (a 10:00 AM drop showed a 1:25 PM deadline); now every player the move touches counts, unknown/tentative/postponed drops warn, a drop that
+    locks while Home is open is replaced. Sleeper documents that a started starter cannot be dropped except by a waiver claim submitted
+    earlier; bench players after kick-off are undocumented, so the app treats every touched player as locked at his own kick-off.
+    584 tests / 563 pass / 0 fail on Node 22 and 24; smoke pass. Fresh independent review: running.
+  - Logged for later reconciliation (owner 2026-12-26, not blocking): Home skips K/DEF free players without a projection; Lineup lists
+    them by season rank.
   - RC4 released (owner's yes): `df61b6c` = no-ff merge of `lead/rc-reliability` `784c122`, tree equal to it. See Delivered.
   - `lead/history` `5b37bf5` (priority 6): archive design, measured size of a synthetic year (2.4 MB history), recommendation for live activation
     in `docs/HISTORY.md`. Not scheduled; turning it on needs the owner.

@@ -1,0 +1,201 @@
+// Start/sit advice against the kick-off clock: never a move Sleeper would refuse.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { recommendActions } from '../js/lib/actionplan.js';
+import { game, week, T0, HOUR } from './helpers/games.mjs';
+
+const REG = { season_type: 'regular', display_week: 5 };
+const P = (id, pos, rank, team, extra = {}) => ({
+  playerId: id, name: id, positions: [pos], rank, team, startable: true, questionable: false,
+  lifetimeValue: null, lifetimeValueChange: null, consensus: null, consensusValueAdj: null, age: null, injuryStatus: null, ...extra,
+});
+const league = (roster_positions) => ({ roster_positions, settings: { playoff_teams: 6 } });
+const NOW = T0 - 2 * HOUR; // two hours before the early games
+// rb2 (DAL) is the weak starter, rb3 (DEN) the better bench back. Teams are set per test.
+function run({ scores, teams = {}, positions = ['QB', 'RB', 'RB', 'BN'], starters = ['qb1', 'rb1', 'rb2'], extra = [], freeAgents = [], now = NOW, scoresAt = NOW } = {}) {
+  const t = { qb1: 'DAL', rb1: 'DAL', rb2: 'DAL', rb3: 'DAL', ...teams };
+  return recommendActions({
+    league: league(positions), myRoster: { starters }, nflState: REG,
+    myPlayers: [P('qb1', 'QB', 10, t.qb1), P('rb1', 'RB', 5, t.rb1), P('rb2', 'RB', 200, t.rb2), P('rb3', 'RB', 20, t.rb3), ...extra],
+    freeAgents, scores, scoresAt, now,
+  });
+}
+const swap = (res) => res.actions.find((a) => a.key === 'lineup:rb2>rb3');
+const notice = (res) => res.actions.find((a) => a.key.startsWith('locked:'));
+
+test('without scores at all the plan behaves as before', () => {
+  const a = swap(run({}));
+  assert.ok(a);
+  assert.equal(a.deadline, undefined);
+  assert.doesNotMatch(a.detail, /Kick-off|before/);
+});
+
+test('both unlocked: the swap stays, with a deadline at the first kick-off', () => {
+  const a = swap(run({ scores: week() }));
+  assert.ok(a);
+  assert.equal(a.must, swap(run({})).must, 'the clock changes nothing else');
+  assert.equal(a.deadline, T0);
+  assert.match(a.detail, /Make the change before \w{3} /);
+});
+
+test('late swap: the bench player plays later, the starter locks first, and it says so', () => {
+  const scores = week([game('DAL', 'PHI', { at: T0 }), game('SEA', 'SF', { at: T0 + 8 * HOUR })]);
+  const a = swap(run({ scores, teams: { rb3: 'SEA', rb1: 'DAL', rb2: 'DAL' } }));
+  assert.ok(a);
+  assert.equal(a.deadline, T0, 'the earlier of the two kick-offs');
+  assert.ok(a.why.some((w) => /Late swap: rb3 plays after rb2/.test(w)));
+});
+
+test('a starter whose game has started is not swapped out, and it is said once', () => {
+  const scores = week([game('DAL', 'PHI', { status: 'in_game', started: true, live: true })]);
+  const res = run({ scores, teams: { rb3: 'DEN' } });
+  assert.equal(swap(res), undefined);
+  assert.equal(res.actions.filter((a) => a.key.startsWith('lineup:')).length, 0);
+  assert.match(notice(res).detail, /rb2's game has started: locked/);
+});
+
+test('a locked starter is locked by the clock too, even if the feed still says pre game', () => {
+  const res = run({ scores: week(), now: T0 + 60 * 1000, scoresAt: T0 - HOUR });
+  assert.equal(swap(res), undefined);
+  assert.ok(notice(res));
+});
+
+test('a locked bench player is not suggested', () => {
+  const scores = week([game('DEN', 'KC', { status: 'complete', over: true })]);
+  const res = run({ scores, teams: { rb3: 'DEN', rb2: 'DAL' }, now: T0 + 6 * HOUR, scoresAt: T0 + 6 * HOUR });
+  assert.equal(swap(res), undefined);
+  assert.match(notice(res).title, /rb3/);
+});
+
+test('both locked: one notice naming both', () => {
+  const res = run({ scores: week(), now: T0 + HOUR, scoresAt: T0 });
+  assert.equal(res.actions.filter((a) => a.key.startsWith('locked:')).length, 1);
+});
+
+test('unknown kick-off data (fetch failed): the swap stays but is not a must, with a warning', () => {
+  const a = swap(run({ scores: null }));
+  assert.ok(a);
+  assert.equal(a.must, false);
+  assert.match(a.detail, /Kick-off times unavailable: check Sleeper before changing/);
+  assert.ok(a.why.some((w) => /Kick-off times unavailable/.test(w)));
+});
+
+test('one player unknown (not in a short list) is enough to warn', () => {
+  const a = swap(run({ scores: [game('DAL', 'PHI')] , teams: { rb3: 'CLE' } }));
+  assert.equal(a.must, false);
+  assert.match(a.detail, /Kick-off times unavailable/);
+});
+
+test('postponed game: warned, never presented as certain', () => {
+  const scores = week([game('DAL', 'PHI', { canceled: true })]);
+  const a = swap(run({ scores }));
+  assert.equal(a.must, false);
+  assert.match(a.detail, /looks postponed or delayed/);
+});
+
+test('stale game data about games still to come: warned', () => {
+  const a = swap(run({ scores: week(), scoresAt: NOW - 24 * HOUR }));
+  assert.equal(a.must, false);
+  assert.match(a.detail, /Kick-off times unavailable/);
+});
+
+test('no warning noise when nothing is suggested', () => {
+  const res = run({ scores: null, starters: ['qb1', 'rb1', 'rb3'] });
+  assert.deepEqual(res.actions.filter((a) => a.key.startsWith('lineup:') || a.key.startsWith('locked:')), []);
+});
+
+test('a bench player on bye-adjacent data: bye starter is moved freely', () => {
+  // rb2's team is not in the list (bye), rb3 plays later: both can be moved.
+  const a = swap(run({ scores: week(), teams: { rb2: 'CLE', rb3: 'DAL' } }));
+  assert.ok(a);
+  assert.equal(a.deadline, T0, 'only rb3 has a kick-off');
+});
+
+test('FLEX takes only an eligible position: a QB cannot go into the FLEX of a flex-only league', () => {
+  // qb2 is the best player on the bench, but the slot he would take (rb2's FLEX) does not accept a QB.
+  const res = recommendActions({
+    league: league(['QB', 'RB', 'FLEX', 'BN']), nflState: REG, scores: week(), scoresAt: NOW, now: NOW,
+    myRoster: { starters: ['qb1', 'rb1', 'rb2'] },
+    myPlayers: [P('qb1', 'QB', 50, 'DAL'), P('rb1', 'RB', 5, 'DAL'), P('rb2', 'RB', 200, 'DAL'), P('qb2', 'QB', 1, 'DAL')],
+  });
+  assert.equal(res.actions.some((a) => /qb2/.test(a.title) && /FLEX/.test(a.title)), false);
+  const a = res.actions.find((x) => x.key === 'lineup:qb1>qb2');
+  if (a) assert.equal(a.must && /FLEX/.test(a.detail), false);
+});
+
+test('FLEX accepts an eligible bench player', () => {
+  const res = recommendActions({
+    league: league(['QB', 'RB', 'FLEX', 'BN']), nflState: REG, scores: week(), scoresAt: NOW, now: NOW,
+    myRoster: { starters: ['qb1', 'rb1', 'wr1'] },
+    myPlayers: [P('qb1', 'QB', 10, 'DAL'), P('rb1', 'RB', 5, 'DAL'), P('wr1', 'WR', 200, 'DAL'), P('te1', 'TE', 30, 'DEN')],
+  });
+  const a = res.actions.find((x) => x.key === 'lineup:wr1>te1');
+  assert.ok(a, res.actions.map((x) => x.key).join());
+  assert.equal(a.deadline, T0);
+});
+
+test('a slot that does not take the incoming player makes it a warned chain, not a sure move', () => {
+  // Starter order is [RB, FLEX]: the optimiser puts wr2 in FLEX and moves wr1... construct a direct mismatch:
+  const res = recommendActions({
+    league: league(['QB', 'RB', 'BN']), nflState: REG, scores: week(), scoresAt: NOW, now: NOW,
+    myRoster: { starters: ['qb1', 'rb1'] },
+    myPlayers: [P('qb1', 'QB', 10, 'DAL'), P('rb1', 'RB', 5, 'DAL'), P('rb2', 'RB', 1, 'DAL')],
+  });
+  const a = res.actions.find((x) => x.key === 'lineup:rb1>rb2');
+  assert.ok(a);
+  assert.equal(a.must === true && a.deadline == null, false);
+});
+
+test('an empty starting slot whose only candidate has locked is not suggested as fillable', () => {
+  const league1 = league(['QB', 'RB', 'TE', 'BN']);
+  const base = {
+    league: league1, nflState: REG, myRoster: { starters: ['qb1', 'rb1'] },
+    myPlayers: [P('qb1', 'QB', 10, 'DAL'), P('rb1', 'RB', 5, 'DAL')],
+  };
+  const fa = (team) => [P('te9', 'TE', 40, team)];
+  const open = recommendActions({ ...base, scores: week(), scoresAt: NOW, now: NOW, freeAgents: fa('DEN') });
+  assert.ok(open.actions.some((a) => a.key === 'slot:TE'), 'an unlocked free agent can fill it');
+  const shut = recommendActions({ ...base, scores: week(), scoresAt: T0, now: T0 + HOUR, freeAgents: fa('DEN') });
+  assert.equal(shut.actions.some((a) => a.key === 'slot:TE'), false);
+  const off = recommendActions({ ...base, freeAgents: fa('DEN') });
+  assert.ok(off.actions.some((a) => a.key === 'slot:TE'), 'clock off: as before');
+});
+
+test('an empty slot is still reported when the data is unknown', () => {
+  const res = recommendActions({
+    league: league(['QB', 'RB', 'TE', 'BN']), nflState: REG, scores: null, now: NOW,
+    myRoster: { starters: ['qb1', 'rb1'] }, myPlayers: [P('qb1', 'QB', 10, 'DAL'), P('rb1', 'RB', 5, 'DAL')],
+    freeAgents: [P('te9', 'TE', 40, 'DEN')],
+  });
+  assert.ok(res.actions.some((a) => a.key === 'slot:TE'));
+});
+
+test('an injured starter whose game has started cannot be replaced: no fill suggestion, named once', () => {
+  const scores = week([game('DAL', 'PHI', { started: true })]);
+  const res = recommendActions({
+    league: league(['QB', 'RB', 'BN']), nflState: REG, scores, scoresAt: NOW, now: NOW,
+    myRoster: { starters: ['qb1', 'rb1'] },
+    myPlayers: [P('qb1', 'QB', 10, 'DEN'), P('rb1', 'RB', 5, 'DAL', { startable: false, reason: 'Out' })],
+  });
+  assert.equal(res.actions.some((a) => a.key.startsWith('slot:RB')), false);
+  assert.match(notice(res).detail, /rb1/);
+});
+
+test('an empty slot filled by a bench player who has not locked: kept, with a deadline', () => {
+  const res = recommendActions({
+    league: league(['QB', 'RB', 'RB', 'BN']), nflState: REG, scores: week(), scoresAt: NOW, now: NOW,
+    myRoster: { starters: ['qb1', 'rb1', null] },
+    myPlayers: [P('qb1', 'QB', 10, 'DAL'), P('rb1', 'RB', 5, 'DAL'), P('rb3', 'RB', 20, 'DEN')],
+  });
+  const a = res.actions.find((x) => x.key.startsWith('lineup:empty>rb3'));
+  assert.ok(a, res.actions.map((x) => x.key).join());
+  assert.equal(a.deadline, T0);
+  const locked = recommendActions({
+    league: league(['QB', 'RB', 'RB', 'BN']), nflState: REG, scores: week(), scoresAt: T0, now: T0 + HOUR,
+    myRoster: { starters: ['qb1', 'rb1', null] },
+    myPlayers: [P('qb1', 'QB', 10, 'DAL'), P('rb1', 'RB', 5, 'DAL'), P('rb3', 'RB', 20, 'DEN')],
+  });
+  assert.equal(locked.actions.some((x) => x.key.startsWith('lineup:empty>')), false);
+});

@@ -26,7 +26,7 @@ export function evaluateStartability(player, riskMode) {
   return { startable: true, questionable: false, reason: '' };
 }
 
-function slotEligible(slot, positions) {
+export function slotEligible(slot, positions) {
   if (FLEX_SLOTS.has(slot)) {
     const allowed = FLEX_ELIGIBILITY[slot] || [];
     return positions.some((p) => allowed.includes(p));

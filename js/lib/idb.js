@@ -40,7 +40,8 @@ async function withDb(work) {
   }
 }
 
-export async function idbGet(key) {
+// { strict: true }: a failed read throws instead of looking like "nothing saved", so a caller can avoid overwriting what it could not read.
+export async function idbGet(key, { strict = false } = {}) {
   try {
     return await withDb((db) => new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, 'readonly');
@@ -48,7 +49,8 @@ export async function idbGet(key) {
       req.onsuccess = () => resolve(req.result ?? null);
       req.onerror = () => reject(req.error);
     }));
-  } catch {
+  } catch (e) {
+    if (strict) throw e instanceof Error ? e : new Error('read failed');
     return null;
   }
 }

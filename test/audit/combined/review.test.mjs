@@ -123,6 +123,27 @@ test('a rankings file that arrives cut off, or is much shorter than the last one
   file = list(60); promised = 60; hash = 'b'; assert.match((await R.syncRankings({ force: true })).message, /has only 60 rows, the last one had 230/); assert.equal(rows(), 230);
   file = list(200); promised = 200; hash = 'c'; assert.equal((await R.syncRankings({ force: true })).applied.length, 1); assert.equal(rows(), 200);
 });
+// Lead's addition after the code review of 2026-12-26: one held file never stops the sync for good, nor the files after it.
+test('a much shorter rankings file is held once, the other files still arrive, and the same file at a later check is used', { skip }, async () => {
+  const S = await app('store.js'), R = await app('rankingsync.js'), real = Date.now;
+  const list = (n, pos = 'WR') => ['Player,Pos,Team,Projected Points', ...Array.from({ length: n }, (_, i) => `Syn ${pos}${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + Math.floor(i / 26))},${pos},DET,${(30 - i / 10).toFixed(1)}`)].join('\n');
+  const files = { 'weekly/flex.csv': [list(230), 230, 'f1'], 'weekly/qb.csv': [list(40, 'QB'), 40, 'q1'] };
+  answers((u) => (u.includes('manifest.json')
+    ? { version: 1, updatedAt: '2026-12-20T15:10:00Z', files: Object.fromEntries(Object.entries(files).map(([path, [, rows, sha]]) => [path, { kind: 'weekly', sha256: sha, rows, savedAt: '2026-12-20T15:10:00Z' }])) }
+    : files[Object.keys(files).find((k) => u.includes(k))][0]));
+  S.setSettings({ autoRankings: { ...S.getState().settings.autoRankings, repo: 'someone/data', lastCheck: 0, lastResult: null, applied: {}, held: {}, weeklySetId: null } }); R.setToken('t');
+  const count = (pos) => S.getWeeklySets().flatMap((x) => x.files).filter((f) => f.rows.some((r) => r.pos === pos)).reduce((a, f) => Math.max(a, f.rows.length), 0);
+  assert.equal((await R.syncRankings({ force: true })).applied.length, 2);
+  files['weekly/flex.csv'] = [list(90), 90, 'f2']; files['weekly/qb.csv'] = [list(38, 'QB'), 38, 'q2'];
+  try {
+    let r = await R.syncRankings({ force: true });
+    assert.match(r.message, /flex\.csv has only 90 rows, the last one had 230/); assert.equal(count('WR'), 230, 'held');
+    assert.equal(count('QB'), 38, 'the file after it still arrived');
+    r = await R.syncRankings({ force: true }); assert.equal(count('WR'), 230, 'a minute later: still held');
+    Date.now = () => real() + 31 * 60 * 1000;
+    r = await R.syncRankings({ force: true }); assert.equal(count('WR'), 90, 'same file half an hour later: used'); assert.ok(!r.error, r.message);
+  } finally { Date.now = real; }
+});
 test('FantasyCalc with a renamed field or a turned order gives no tags; a good answer is kept for the next start', { skip }, async () => {
   const load = (n) => import(`${pathToFileURL(join(root, 'api/fantasycalc.js')).href}?start=${n}`), good = Array.from({ length: 80 }, (_, i) => ({ player: { sleeperId: String(i + 1) }, value: 10000 - 100 * i, overallRank: i + 1 })), ask = { isDynasty: true, numQbs: 2, numTeams: 12, ppr: 0.5 };
   let n = 0; const from = (x) => answers(() => { n++; return x; }), one = await load(1);

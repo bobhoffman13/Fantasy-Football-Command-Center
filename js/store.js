@@ -41,7 +41,7 @@ function defaultSettings() {
     weeklyAssignments: {}, // leagueId -> setId, or WEEKLY_NONE to opt one league out
     tiebreakers: {},      // leagueId -> 'h2h' | 'pa' (absent = points-for default)
     divisionModes: {},    // leagueId -> 'in' | 'none' (absent = division winners take top seeds)
-    autoRankings: { repo: '', applied: {}, weeklySetId: '', dynastyProfileId: '', lastCheck: 0, lastResult: null }, // see js/rankingsync.js (token stored separately)
+    autoRankings: { repo: '', applied: {}, held: {}, weeklySetId: '', dynastyProfileId: '', lastCheck: 0, lastResult: null }, // see js/rankingsync.js (token stored separately)
   };
 }
 
@@ -255,7 +255,20 @@ function pruneSnoozes(now = Date.now()) {
 export const NOT_SAVED = 'Not saved: the storage on this device is full or blocked. Your rankings will be gone after a restart.';
 
 const unsaved = new Set(); // lists that did not reach the disk: one that fits must not hide one that does not
+// Lists that could not be READ at start. Writing one would replace what is stored with what this session happens to hold,
+// so first read again; what is stored and not held here is kept (by id). Until a read works, nothing is written.
+const unread = new Set();
 async function persist(key, value) {
+  if (unread.has(key)) {
+    let stored;
+    try { stored = await idbGet(key, { strict: true }); } catch { unsaved.add(key); setSession({ notSaved: true }); return; }
+    unread.delete(key);
+    if (Array.isArray(stored)) {
+      const held = new Set(value.map((x) => x?.id));
+      value = [...stored.filter((x) => !held.has(x?.id)), ...value];
+      if (key === PROFILES_IDB_KEY) { state.profiles = value; emit('profiles'); } else if (key === WEEKLY_IDB_KEY) { state.weeklySets = value; emit('weekly'); }
+    }
+  }
   if (await idbSet(key, value)) unsaved.delete(key); else unsaved.add(key);
   setSession({ notSaved: unsaved.size > 0 });
 }
@@ -481,6 +494,10 @@ function checkedSettings(saved) {
     if (good[key] == null) delete good[key]; // empty means the default
     else if (value !== null && kind(good[key]) !== kind(value)) { bad.push(key); delete good[key]; }
   }
+  // Kept without a default on purpose (rollover.js: "never set" means the first run), so checked here.
+  const id = (v) => typeof v === 'string' || typeof v === 'number';
+  if (good.inheritedLeagues != null && !(Array.isArray(good.inheritedLeagues) && good.inheritedLeagues.every(id))) { bad.push('inheritedLeagues'); delete good.inheritedLeagues; }
+  if (good.hadLeagues != null && !id(good.hadLeagues)) { bad.push('hadLeagues'); delete good.hadLeagues; }
   return { good, bad };
 }
 
@@ -489,14 +506,12 @@ export async function loadPersisted() {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (raw) state.settings = { ...defaultSettings(), ...checkedSettings(JSON.parse(raw)).good };
   } catch { /* ignore corrupt settings */ }
-  try {
-    const profiles = await idbGet(PROFILES_IDB_KEY);
-    if (Array.isArray(profiles)) state.profiles = profiles;
-  } catch { /* ignore */ }
-  try {
-    const weekly = await idbGet(WEEKLY_IDB_KEY);
-    if (Array.isArray(weekly)) state.weeklySets = weekly;
-  } catch { /* ignore */ }
+  for (const [key, set] of [[PROFILES_IDB_KEY, (v) => { state.profiles = v; }], [WEEKLY_IDB_KEY, (v) => { state.weeklySets = v; }]]) {
+    try {
+      const v = await idbGet(key, { strict: true });
+      if (Array.isArray(v)) set(v);
+    } catch { unread.add(key); }   // not "nothing saved": see persist()
+  }
   pruneSnoozes();
 }
 
@@ -507,6 +522,7 @@ export async function clearAllData() {
   try { localStorage.removeItem(SETTINGS_KEY); } catch { /* ignore */ }
   try { localStorage.clear(); } catch { /* ignore */ }
   await idbClearAll();
+  unread.clear();                     // a wipe is meant: nothing stored to keep
   state.settings = defaultSettings();
   state.profiles = [];
   state.weeklySets = [];
@@ -546,8 +562,9 @@ export async function importBackup(data) {
   state.settings = { ...defaultSettings(), ...good };
   // A backup made before keys were left out may still hold them; a newer one holds none, and must not wipe this phone's.
   if (!good.notifCreds?.pushoverToken && !good.notifCreds?.pushoverUser && keys) state.settings.notifCreds = keys;
+  unread.clear();                     // a restore replaces the lists on purpose
   // What this phone has downloaded is not in the file: ask again.
-  state.settings.autoRankings = { ...state.settings.autoRankings, applied: {}, lastCheck: 0, lastResult: null };
+  state.settings.autoRankings = { ...state.settings.autoRankings, applied: {}, held: {}, lastCheck: 0, lastResult: null };
   persistSettings();
   state.profiles = Array.isArray(data.profiles) ? data.profiles : [];
   await persistProfiles();

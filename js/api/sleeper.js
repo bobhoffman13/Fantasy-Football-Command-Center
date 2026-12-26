@@ -184,8 +184,11 @@ let playersMem = null; // { data, fetchedAt }
 const SHRUNK = 0.8, DOUBT_MS = 3 * 24 * 60 * 60 * 1000; // a list this much smaller than the last one is half an answer; after three days of it, it is the truth
 const count = (data) => (data && typeof data === 'object' && !Array.isArray(data) ? Object.keys(data).length : 0);
 
+// After a failed download the old copy is used, and the next try waits: every screen asks, and each try can take a minute.
+const PLAYERS_RETRY_MS = 10 * 60 * 1000;
+let playersTriedAt = 0;
 export async function getPlayers({ force = false, onProgress } = {}) {
-  if (!force && playersMem && Date.now() - playersMem.fetchedAt < PLAYERS_CACHE_MS) {
+  if (!force && playersMem && (Date.now() - playersMem.fetchedAt < PLAYERS_CACHE_MS || Date.now() - playersTriedAt < PLAYERS_RETRY_MS)) {
     return playersMem.data;
   }
   if (!force) {
@@ -204,6 +207,7 @@ export async function getPlayers({ force = false, onProgress } = {}) {
   } catch (e) { // an old copy is better than none or half a new one; playersFetchedAt() tells its age
     if (!count(old?.data)) throw e;
     playersMem = old;
+    playersTriedAt = Date.now();
     return old.data;
   }
   playersMem = { data, fetchedAt: Date.now() };

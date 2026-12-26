@@ -186,3 +186,31 @@ test('[A3-09 restore] a new backup keeps this phone\'s Pushover keys; an old bac
   await store.importBackup(old);
   assert.equal(store.getState().settings.notifCreds.pushoverUser, 'older-user-key', 'an old backup still restores its keys');
 });
+
+// Lead's addition after the code review of 2026-12-26: two settings without a default are checked too.
+test('[review] a backup with a damaged inheritedLeagues or hadLeagues is refused with "damaged"; a good one restores', async () => {
+  const { store } = await open();
+  const file = JSON.parse(JSON.stringify(store.exportBackup()));
+  for (const bad of [{ inheritedLeagues: {} }, { inheritedLeagues: 5 }, { inheritedLeagues: [{}] }, { hadLeagues: {} }]) {
+    await assert.rejects(store.importBackup({ ...file, settings: { ...file.settings, ...bad } }), /damaged/, JSON.stringify(bad));
+  }
+  await store.importBackup({ ...file, settings: { ...file.settings, inheritedLeagues: ['1', '2'], hadLeagues: '2026' } });
+  assert.deepEqual(store.getState().settings.inheritedLeagues, ['1', '2']);
+});
+
+// Lead's addition after the code review of 2026-12-26: a list that could not be read at start is never overwritten.
+test('[review] rankings that could not be read at start are not replaced by a new upload; once a read works they are kept', async () => {
+  const first = await open();
+  await first.store.addProfile({ name: 'Mine', type: 'dynasty', rows: rows('A', 'B') });
+  phone.idb.failOpens = 1000;                                   // the next start cannot read the database
+  const { store } = await open();
+  assert.deepEqual(store.getProfiles(), []);
+  await store.addProfile({ name: 'New', type: 'dynasty', rows: rows('C') });
+  assert.equal(store.getState().session.notSaved, true, 'says it did not save');
+  phone.idb.failOpens = 0;                                      // the database answers again
+  await store.addProfile({ name: 'Newer', type: 'dynasty', rows: rows('D') });
+  assert.deepEqual(store.getProfiles().map((p) => p.name), ['Mine', 'New', 'Newer']);
+  const later = await open();
+  assert.deepEqual(later.store.getProfiles().map((p) => p.name), ['Mine', 'New', 'Newer'], 'all three on disk');
+  assert.equal(store.getState().session.notSaved, false);
+});

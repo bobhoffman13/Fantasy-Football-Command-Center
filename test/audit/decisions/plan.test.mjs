@@ -1,5 +1,6 @@
 // Home action plan: situations in which the plan is silent, wrong, illegal or out of date.
 // Runs the app's real Home view on synthetic Sleeper-shaped worlds.
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { defect } from '../defect.mjs';
 import { app, setWorld, homeCard, closeHome, table, starts, withLv, person, advance, settle } from './world.mjs';
@@ -228,10 +229,23 @@ defect('A2-03', 'for a team "on the bubble" every buy-low idea is listed above e
 
 defect('A2-56', 'Home does not report a slot whose only players are on bye: no tight end has a projection, nobody else can play there, and the plan says nothing', {
   run: async () => {
-    const t = table(), me = t.squads[0]; // both of my tight ends are missing from this week's file; everybody else's are in it
-    const weekly = t.rows.filter((r) => !(me.includes(r.id) && r.pos === 'TE')).map((r) => ({ name: r.name, pos: r.pos, team: 'KC', proj: Math.round((15 - r.rank * 0.08) * 10) / 10, rec: 3, opponent: 'BUF' }));
+    // Both of my tight ends are on bye: their NFL team (every player of table() is on KC) has no row in this week's file.
+    // The file's rows are therefore listed under another team; names still match.
+    const t = table(), me = t.squads[0];
+    const weekly = t.rows.filter((r) => !(me.includes(r.id) && r.pos === 'TE')).map((r) => ({ name: r.name, pos: r.pos, team: 'BUF', proj: Math.round((15 - r.rank * 0.08) * 10) / 10, rec: 3, opponent: 'BUF' }));
     await setWorld(world(t, { weekly })); return plan();
   },
   now: (p) => assert.ok(!p.titles.some((x) => /TE slot/.test(x)), p.titles.join(' | ')),
   want: (p) => assert.match(p.titles.join(' | '), /empty TE slot/),
+});
+
+// Lead's addition after the code review of 2026-12-26: missing from the file is not the same as on bye.
+test('[review] a healthy starter missing from the file while his team is in it: "check him", never an empty slot and never a must', async () => {
+  const t = table(), me = t.squads[0];
+  const te = t.rows.filter((r) => me.includes(r.id) && r.pos === 'TE');
+  const weekly = t.rows.filter((r) => !te.some((x) => x.id === r.id)).map((r) => ({ name: r.name, pos: r.pos, team: r.team, proj: Math.round((15 - r.rank * 0.08) * 10) / 10, rec: 3, opponent: 'BUF' }));
+  await setWorld(world(t, { weekly }));
+  const p = await plan(), titles = p.titles.join(' | ');
+  assert.doesNotMatch(titles, /empty TE slot/);
+  if (te.every((x) => t.rows.some((r) => r.team === x.team && r.id !== x.id))) assert.match(titles, /Check .*: no projection this week/);
 });

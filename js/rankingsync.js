@@ -8,7 +8,7 @@
 import { getState, NOT_SAVED, setSettings, getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, getProfiles, addProfile, updateProfile } from './store.js';
 import { parseWeeklyRankingsCsv, parseRankingsCsv } from './lib/csv.js';
 import { clearLookupCache } from './lib/players.js';
-import { changedFiles, rowsProblem, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied, supersededFiles } from './lib/autosync.js';
+import { SYNC_EVERY_MS, changedFiles, rowsProblem, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied, supersededFiles } from './lib/autosync.js';
 
 const SAY_AGAIN_MS = 20 * 60 * 60 * 1000; // an error that stays is shown once a day
 
@@ -59,8 +59,17 @@ export function syncRankings({ force = false } = {}) {
       const there = { weekly: !!getWeeklySets().find((x) => x.id === set)?.files?.length, dynasty: !!dynastyTarget(cfg, getProfiles()) };
       const known = Object.fromEntries(Object.entries(cfg.applied || {}).filter(([path]) => there[path.split('/')[0]]));
       const todo = changedFiles(manifest, known);
-      const applied = [];
+      const applied = [], problems = [];
       const appliedHashes = { ...known };
+      // A much shorter file is held back once. The same file at a later check is used: a list can really get shorter,
+      // and one held file must never stop the sync for good. A file that arrived cut off is simply tried again.
+      const held = { ...(cfg.held || {}) };
+      const hold = (f, odd, incomplete) => {
+        if (!incomplete && held[f.path]?.sha === f.sha256 && now - held[f.path].at >= SYNC_EVERY_MS) return false;
+        if (!incomplete && held[f.path]?.sha !== f.sha256) held[f.path] = { sha: f.sha256, at: now };
+        problems.push(`${f.path} ${odd}.`);
+        return true;
+      };
       for (const f of todo) {
         const text = await fetchRepoFile(cfg.repo, f.path, token);
         const uploadedAt = Date.parse(f.savedAt) || Date.now(); // the age of the rankings, not of the download
@@ -76,7 +85,7 @@ export function syncRankings({ force = false } = {}) {
           }
           const current = getWeeklySets().find((x) => x.id === setId), going = supersededFiles(current?.files, parsed.rows, label);
           const odd = rowsProblem(parsed.rows.length, f.rows, Math.max(0, ...(current?.files || []).filter((x) => x.label === label || going.includes(x.id)).map((x) => x.rows.length)));
-          if (odd) throw new Error(`${f.path} ${odd}.`);
+          if (odd && hold(f, odd, Number.isInteger(f.rows) && parsed.rows.length < f.rows)) continue;
           for (const id of going) await removeWeeklyFile(setId, id);
           await addWeeklyFile(setId, { label, rows: parsed.rows, week: parsed.week ?? null, uploadedAt });
           applied.push({ kind: 'weekly', label });
@@ -85,7 +94,7 @@ export function syncRankings({ force = false } = {}) {
           if (parsed.error || !parsed.rows.length) throw new Error(`${f.path}: ${parsed.error || 'no rows'}`);
           const profileId = dynastyTarget(getState().settings.autoRankings, getProfiles());
           const odd = rowsProblem(parsed.rows.length, f.rows, getProfiles().find((x) => x.id === profileId)?.rows?.length || 0);
-          if (odd) throw new Error(`${f.path} ${odd}.`);
+          if (odd && hold(f, odd, Number.isInteger(f.rows) && parsed.rows.length < f.rows)) continue;
           if (profileId) {
             await updateProfile(profileId, { rows: parsed.rows, uploadedAt });
           } else {
@@ -96,12 +105,16 @@ export function syncRankings({ force = false } = {}) {
         }
         if (getState().session.notSaved) throw new Error(NOT_SAVED);
         appliedHashes[f.path] = f.sha256; // per file: a later failure doesn't redo this one
-        setSettings({ autoRankings: { ...getState().settings.autoRankings, applied: appliedHashes } });
+        delete held[f.path];
+        setSettings({ autoRankings: { ...getState().settings.autoRankings, applied: appliedHashes, held } });
       }
+      setSettings({ autoRankings: { ...getState().settings.autoRankings, held } });
       if (applied.length) clearLookupCache();
       const days = Math.floor((now - Date.parse(manifest.updatedAt)) / 86400000); // NaN without a date
       const old = days >= 2 ? `. Nothing new from the PC for ${days} days` : '';
-      result = { applied, message: describeApplied(applied) + old, manifestUpdatedAt: manifest.updatedAt || null };
+      result = problems.length
+        ? { applied, error: true, message: [applied.length ? `${describeApplied(applied)}.` : '', ...problems].filter(Boolean).join(' ') }
+        : { applied, message: describeApplied(applied) + old, manifestUpdatedAt: manifest.updatedAt || null };
     } catch (e) {
       result = { applied: [], error: true, message: e?.message || 'Rankings sync failed.' };
     }

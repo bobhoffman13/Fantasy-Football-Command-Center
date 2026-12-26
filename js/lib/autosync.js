@@ -23,7 +23,7 @@ export function changedFiles(manifest, applied = {}) {
 // rows the PC counted, before = rows of the list it would replace (0 = none).
 export function rowsProblem(rows, promised, before = 0) {
   if (Number.isInteger(promised) && rows < promised) return `arrived incomplete (${rows} of ${promised} rows). Next try at the next check`;
-  if (before && rows < before / 2) return `has only ${rows} rows, the last one had ${before}. Not used; load it by hand in Setup if it is right`;
+  if (before && rows < before / 2) return `has only ${rows} rows, the last one had ${before}. Not used yet: if the PC still has the same file at a check 30 minutes or more from now, it is used`;
   return null;
 }
 

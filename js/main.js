@@ -36,7 +36,8 @@ async function boot() {
   window.addEventListener('offline', () => { setSession({ online: false }); paintBanner(); });
   paintBanner();
 
-  await loadAccount();
+  // Whatever goes wrong while loading, the app must leave the loading screen: the error screen offers Try again.
+  try { await loadAccount(); } catch (e) { loadError = e?.message || 'Your leagues could not be loaded.'; }
   if (getState().settings.userId) checkNewSeason(); // fire and forget: Home offers the switch when it's ready
 
   // Automatic rankings from the owner's private repo: on launch and when returning to the app.
@@ -46,7 +47,7 @@ async function boot() {
     if (document.visibilityState !== 'visible') return;
     autoSync();
     if (Date.now() - loadedAt < RELOAD_AFTER_MS) return;
-    await loadAccount();
+    try { await loadAccount(); } catch (e) { loadError = e?.message || 'Your leagues could not be loaded.'; }
     if (parseHash().area !== 'setup') renderRoute(KEEP_SCROLL);
   });
 
@@ -93,7 +94,7 @@ function loadErrorScreen() {
     div({ class: 'recovery-msg muted' }, loadError),
     div({ class: 'btn-row' }, btn({ class: 'btn btn-primary', onclick: async () => {
       mount(contentEl, loadingScreen());
-      await loadAccount();
+      try { await loadAccount(); } catch (e) { loadError = e?.message || 'Your leagues could not be loaded.'; }
       renderRoute();
     } }, 'Try again')));
 }

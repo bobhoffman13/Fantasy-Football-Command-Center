@@ -450,3 +450,37 @@ test('a dynasty plan that came out all win-now swaps in the best future-facing a
   });
   assert.deepEqual(keys(red), ['slot:K', 'slot:DEF']);
 });
+
+// --- after the code review of 2026-12-26 -------------------------------------------------
+const wk = (proj, rank) => ({ weekly: { proj, rank, pos: 'RB' } });
+const weeklyOf = (week, players) => ({ week, byPlayerId: new Map(players.filter((p) => p.weekly).map((p) => [p.playerId, { ...p.weekly, team: 'KC' }])) });
+
+test('an old weekly file still names a starter who is ruled out, next to "Load your week N rankings"', () => {
+  const rb1 = P('rb1', 'RB', 3, { startable: false, reason: 'Out', ...wk(15, 10) }), rb3 = P('rb3', 'RB', 30, wk(8, 40));
+  const myPlayers = [rb1, rb3];
+  const res = recommendActions({ league: league(['RB', 'BN']), myRoster: { starters: ['rb1'] }, myPlayers,
+    nflState: { season_type: 'regular', display_week: 11, week: 11 }, weekly: weeklyOf(10, myPlayers), standings: table(1), myOwnerId: 'me' });
+  const titles = res.actions.map((a) => a.title);
+  assert.ok(titles.includes('Load your week 11 rankings'), titles.join(' | '));
+  const swap = res.actions.find((a) => a.title === 'Start rb3 over rb1');
+  assert.ok(swap, titles.join(' | '));
+  assert.equal(swap.must, true);
+  assert.match(swap.detail, /rb1 cannot play this week \(Out\)/);
+});
+
+test('an old weekly file asks for no swap of two healthy players', () => {
+  const myPlayers = [P('rb1', 'RB', 30, wk(5, 60)), P('rb3', 'RB', 3, wk(15, 10))];
+  const res = recommendActions({ league: league(['RB', 'BN']), myRoster: { starters: ['rb1'] }, myPlayers,
+    nflState: { season_type: 'regular', display_week: 11, week: 11 }, weekly: weeklyOf(10, myPlayers), standings: table(1), myOwnerId: 'me' });
+  assert.ok(!res.actions.some((a) => a.title.startsWith('Start ')), res.actions.map((a) => a.title).join(' | '));
+});
+
+test('Cautious mode: a Questionable starter "is Questionable, and you set Cautious", not "cannot play", and it is advice, not a must', () => {
+  const myPlayers = [P('rb1', 'RB', 3, { startable: false, questionable: true, reason: 'Questionable (sat)' }), P('rb9', 'RB', 150)];
+  const res = recommendActions({ league: league(['RB', 'BN']), myRoster: { starters: ['rb1'] }, myPlayers, nflState: REG, standings: table(1), myOwnerId: 'me' });
+  const swap = res.actions.find((a) => a.title === 'Start rb9 over rb1');
+  assert.ok(swap, res.actions.map((a) => a.title).join(' | '));
+  assert.match(swap.detail, /rb1 is Questionable, and you set Cautious: Questionable players sit/);
+  assert.doesNotMatch(swap.detail, /cannot play/);
+  assert.equal(swap.must, false);
+});

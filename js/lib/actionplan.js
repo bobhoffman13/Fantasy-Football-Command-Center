@@ -211,30 +211,57 @@ const weeklyIsCurrent = (ctx) => ctx.weekly.week == null || ctx.lineupWeek == nu
 
 // Out, on bye, or without a line in this week's projections although they cover his position: he scores nothing.
 // Sleeper itself does not say who is on bye.
-const cannotScore = (ctx, covered) => (p) => !p.startable
-  || (!!ctx.weekly && p.weekly?.proj == null && covered.has(primaryPos(p)));
+const cannotScore = (ctx, covered) => (p) => !p.startable || missingFromFile(ctx, covered)(p);
+const missingFromFile = (ctx, covered) => (p) => p.startable && !!ctx.weekly && p.weekly?.proj == null && covered.has(primaryPos(p));
+// The NFL teams the weekly file has rows for. A team with no row at all is most likely on bye.
+const teamsSeen = new WeakMap();
+function fileTeams(weekly) {
+  if (!teamsSeen.has(weekly)) {
+    const rows = weekly.rows || [...(weekly.byPlayerId?.values() || [])];
+    teamsSeen.set(weekly, new Set(rows.map((r) => String(r?.team || '').toUpperCase()).filter(Boolean)));
+  }
+  return teamsSeen.get(weekly);
+}
+// Healthy and missing from the file although his team is in it: ranked past the file's end, or the name did not match.
+// He most likely plays. Say so and do not insist. (Missing with his team absent too: on bye, he scores nothing.)
+const noProjection = (ctx, covered) => (p) => missingFromFile(ctx, covered)(p) && !!p.team && fileTeams(ctx.weekly).has(String(p.team).toUpperCase());
+// Sat by the owner's own Cautious setting (Questionable), not ruled out.
+const satByChoice = (p) => !p.startable && !!p.questionable;
+const whyIdle = (p) => (p.startable ? 'has no projection this week (his team is not in your file: probably on bye)'
+  : satByChoice(p) ? 'is Questionable, and you set Cautious: Questionable players sit'
+  : `cannot play this week${p.reason ? ` (${p.reason})` : ''}`);
 
 // 1. Starting slots that nothing can fill (bye/injury holes) — free points lost.
 function genUnfilledSlots(ctx) {
   if (!ctx.inSeason) return [];
   const opt = lineupOf(ctx);
   if (!opt) return [];
-  const idle = ctx.weekly && weeklyIsCurrent(ctx) ? cannotScore(ctx, coveredPositions(ctx.weekly, [...ctx.myPlayers, ...ctx.opponentPlayers])) : () => false;
-  const holes = [...opt.unfilled.map((slot) => ({ slot })), ...opt.starters.filter((s) => s.player && idle(s.player)).map((s) => ({ slot: s.slot, name: s.player.name }))];
-  return holes.map(({ slot, name }, i) => ({
-    key: `slot:${slot}${name ? `:${name}` : holes.findIndex((h) => h.slot === slot && !h.name) < i ? `:${i}` : ''}`,
-    must: true,
-    category: 'lineup',
-    horizon: 'now',
-    title: `Fill your empty ${slot} slot`,
-    detail: name
-      ? `${name} has no projection this week (on bye, out or missing from your file) and nobody else on your roster can start at ${slot}.`
-      : `Nobody on your roster can start at ${slot} this week — that slot scores zero unless you add someone.`,
-    why: ['An unfilled starting slot is the single most expensive thing on a roster.'],
-    nowImpact: 1,
-    futureImpact: 0,
-    cta: { label: 'Find a free agent', view: 'freeagents' },
-  }));
+  const current = ctx.weekly && weeklyIsCurrent(ctx);
+  const covered = current ? coveredPositions(ctx.weekly, [...ctx.myPlayers, ...ctx.opponentPlayers]) : new Set();
+  const unknown = current ? noProjection(ctx, covered) : () => false;
+  const idle = current ? cannotScore(ctx, covered) : (p) => !p.startable;
+  const holes = [...opt.unfilled.map((slot) => ({ slot })), ...opt.starters.filter((s) => s.player && idle(s.player)).map((s) => ({ slot: s.slot, p: s.player }))];
+  return holes.map(({ slot, p }, i) => {
+    const key = `slot:${slot}${p ? `:${p.name}` : holes.findIndex((h) => h.slot === slot && !h.p) < i ? `:${i}` : ''}`;
+    if (p && unknown(p)) {
+      return {
+        key, must: false, category: 'lineup', horizon: 'now',
+        title: `Check ${p.name}: no projection this week`,
+        detail: `${p.name} is not in your weekly file (ranked past its end, or the name did not match), so nobody can compare him. Nobody else on your roster can start at ${slot}.`,
+        why: ['He may well play; the file just does not say how much.'],
+        nowImpact: 0.6, futureImpact: 0, cta: { label: 'Open lineup', view: 'lineup' },
+      };
+    }
+    return {
+      key, must: !p || !satByChoice(p), category: 'lineup', horizon: 'now',
+      title: `Fill your empty ${slot} slot`,
+      detail: p
+        ? `${p.name} ${whyIdle(p)}, and nobody else on your roster can start at ${slot}.`
+        : `Nobody on your roster can start at ${slot} this week — that slot scores zero unless you add someone.`,
+      why: ['An unfilled starting slot is the single most expensive thing on a roster.'],
+      nowImpact: 1, futureImpact: 0, cta: { label: 'Find a free agent', view: 'freeagents' },
+    };
+  });
 }
 
 // 2. Better player sitting on your bench than the one you have starting.
@@ -261,21 +288,23 @@ function genLineupSwaps(ctx) {
   }];
   if (!shouldStart.length) return missingFile;
 
-  if (isWeekly && !weeklyIsCurrent(ctx)) {
-    return [{
-      key: `week:${ctx.lineupWeek}`, category: 'lineup', horizon: 'now', must: true,
-      title: `Load your week ${ctx.lineupWeek} rankings`,
-      detail: `Your weekly rankings are for week ${ctx.weekly.week}. Start and sit advice waits for the new file.`,
-      why: ['Last week’s projections know nothing about this week’s byes, injuries and opponents.'],
-      nowImpact: 1, futureImpact: 0, cta: { label: 'Open setup', view: 'setup' },
-    }];
-  }
+  // An old weekly file: point-based advice waits for the new one, but a starter who cannot play is named anyway.
+  const stale = isWeekly && !weeklyIsCurrent(ctx);
+  const staleNote = !stale ? [] : [{
+    key: `week:${ctx.lineupWeek}`, category: 'lineup', horizon: 'now', must: true,
+    title: `Load your week ${ctx.lineupWeek} rankings`,
+    detail: `Your weekly rankings are for week ${ctx.weekly.week}. Start and sit advice by projected points waits for the new file.`,
+    why: ['Last week’s projections know nothing about this week’s byes, injuries and opponents.'],
+    nowImpact: 1, futureImpact: 0, cta: { label: 'Open setup', view: 'setup' },
+  }];
   const sortKey = (p) => (isWeekly ? (p.weekly?.rank ?? 99999) : (p.rank ?? 99999));
   shouldStart.sort((a, b) => sortKey(a) - sortKey(b));
   shouldSit.sort((a, b) => sortKey(b) - sortKey(a));
 
-  const out = missingFile;
-  const idleNow = cannotScore(ctx, covered);
+  const out = [...staleNote, ...missingFile];
+  const idleNow = stale ? (p) => !p.startable : cannotScore(ctx, covered);
+  const unknown = stale ? () => false : noProjection(ctx, covered);
+  const byPoints = isWeekly && !stale;
   // The same pairs as the Lineup tab: whoever really gives up his spot.
   for (const { inP, outP } of pairLineupChanges(shouldStart, shouldSit, { starters: opt.starters, current: ctx.myRoster.starters }).slice(0, 4)) {
     if (!outP) {
@@ -289,27 +318,29 @@ function genLineupSwaps(ctx) {
       continue;
     }
     const idle = idleNow(outP);
-    if (isWeekly && !idle && outP.weekly?.proj == null) continue; // his position is not in the weekly files: no comparison
+    if (stale && !idle) continue;                                  // only who cannot play, until the new file is there
+    if (byPoints && !idle && outP.weekly?.proj == null) continue; // his position is not in the weekly files: no comparison
 
     // Weekly sets are ranked by projected points, so the gap is stated in points —
     // which is what the recommendation actually rests on — rather than rank spots.
     let gap, detail, why;
-    const noFile = isWeekly && idle && inP.weekly?.proj == null && !covered.has(primaryPos(inP)); // only the season ranks can name a replacement
-    if (isWeekly && !noFile) {
+    const noFile = byPoints && idle && inP.weekly?.proj == null && !covered.has(primaryPos(inP)); // only the season ranks can name a replacement
+    if (byPoints && !noFile) {
       const a = inP.weekly?.proj, b = idle ? 0 : outP.weekly.proj;
       if (a == null || a <= b) continue;
       gap = a - b;
       const wk = ctx.weekly.week != null ? `week ${ctx.weekly.week}` : 'this week';
-      detail = idle
-        ? `${outP.name} has no projection for ${wk} (out, on bye or missing from your file). ${inP.name} projects ${a.toFixed(1)} points and is on your bench.`
-        : `${inP.name} projects ${gap.toFixed(1)} more points in ${wk} and is currently on your bench.`;
-      why = idle ? [`If ${outP.name} does not play, his slot scores zero.`]
+      detail = !idle ? `${inP.name} projects ${gap.toFixed(1)} more points in ${wk} and is currently on your bench.`
+        : unknown(outP) ? `${outP.name} is not in your ${wk} file (ranked past its end, or the name did not match). ${inP.name} projects ${a.toFixed(1)} points and is on your bench.`
+        : `${outP.name} ${whyIdle(outP)}. ${inP.name} projects ${a.toFixed(1)} points and is on your bench.`;
+      why = unknown(outP) ? [`Without a projection for ${outP.name} nobody can compare the two: check him before kick-off.`]
+        : idle ? [`If ${outP.name} does not play, his slot scores zero.`]
         : [`Your ${wk} projections have ${inP.name} at ${a.toFixed(1)} and ${outP.name} at ${b.toFixed(1)}.`];
       if (inP.weekly?.opponent) why.push(`${inP.name} draws ${inP.weekly.opponent}.`);
     } else {
       gap = (outP.rank ?? 300) - (inP.rank ?? 300);
       if (gap <= 0 && !idle) continue;
-      detail = idle ? `${outP.name} cannot play this week. ${inP.name} can, and is on your bench.`
+      detail = idle ? `${outP.name} ${whyIdle(outP)}. ${inP.name} can play, and is on your bench.`
         : `${inP.name} is ${gap} spots higher in the rankings assigned to this league and is currently on your bench.`;
       why = [`Your rankings have ${inP.name} at #${inP.rank ?? '—'} and ${outP.name} at #${outP.rank ?? '—'}.`];
     }
@@ -322,8 +353,9 @@ function genLineupSwaps(ctx) {
       title: `Start ${inP.name} over ${outP.name}`,
       detail,
       why,
-      must: idle || (isWeekly && gap >= 3),
-      nowImpact: idle ? 1 : clamp(isWeekly ? 0.55 + gap / 12 : 0.55 + gap / 120, 0, 1),
+      // Insist only when he is ruled out; sat by the Cautious setting or missing from the file is advice, not a must.
+      must: (idle && !satByChoice(outP) && !unknown(outP)) || (byPoints && !idle && gap >= 3),
+      nowImpact: idle ? (unknown(outP) ? 0.7 : 1) : clamp(byPoints ? 0.55 + gap / 12 : 0.55 + gap / 120, 0, 1),
       futureImpact: 0,
       cta: { label: 'Open lineup', view: 'lineup' },
     });

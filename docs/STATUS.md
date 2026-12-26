@@ -58,7 +58,20 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   repairs b4ef5a1; each verified 0 ahead of origin/main, no open PR or schedule using it; deleted remote and local, still reachable from main).
   History archive ready but NOT activated (`lead/history` 0a6608b, 16/16 history tests, full suite 0 fail): prices off by default, chosen leagues
   and renewals only, history-only writes, workflow template, staleness check, restore tested; two blockers returned to the owner (below).
-  Trade lab pick prices from FantasyCalc (`lead/trade-lab` 22a0da9, CI green); consumer-safety tests and independent review still to do.
+  Trade lab (`lead/trade-lab` f086e85, not released): FantasyCalc pick prices; answer an offer (take / ask more / counter / no) with A market,
+  B next year and C your team kept apart; team direction with the seven proposed labels and owner override (only the owner's choice changes the
+  desk); pick-row consumer safety tested (missing, malformed, duplicate, unsupported rows, conflicting ownership, actual vs projected slot).
+  Independent code review of cc07001 found 8 issues; all fixed in f086e85 (unknown picks were ordered by roster id, now by team strength;
+  the lab's own label silently changed the desk; two different next-year figures; false package-discount text; pick note not from what was used;
+  stale cached copy; offer-card accessibility). Full suite 614 / 593 pass / 0 fail / 21 todo; smoke 2/2 (AI mode), offer card screenshot checked.
+  Still to do: buy/sell targets, counteroffer display beyond describeAnswer, time value of picks with labelled assumptions.
+  Alerts prototype (`lead/alerts-proto` 216444d): decision core (priority, quiet hours, daily caps, repeats, missed-run check), dry-run-only
+  delivery, PC/cloud takeover; 9 tests; `docs/ALERTS-ARCHITECTURE.md`. Nothing sends, no schedule.
+  Research accountability table (private, `~/.local/share/ffcc-private/reviews/F-research-accountability.md`): every claim in the owner's categories.
+  Design package (private): ZIP `~/.local/share/ffcc-private/design-package.zip` (28.8 MB: 3 prototypes, 60 phone screenshots dark/light,
+  recordings, review); private view artifact NssS1F3JtszHGUNrpvYRMV (screens, comparison, review; prototypes in tap-through 3vJDbZuJemKLaiUjHwaa5P).
+  All 60 screenshots checked as invented data. The ZIP could not be sent to the phone from this session (no project thread).
+  Pickup intelligence experiments: engineer agent on `lead/pickup-intel`, running.
 - **F. Sprint 2** (owner, 2026-12-26, after the RC1/RC2 release; details and wording in the private memory). Priorities: 1 kick-off awareness and
   lineup legality (source research, games started, locked slots, deadlines, postponed games, late swaps, FLEX; never recommend an impossible change;
   warn when unknown) as a release candidate for separate approval; 2 the low reliability items above plus alias checks on sanitized examples;

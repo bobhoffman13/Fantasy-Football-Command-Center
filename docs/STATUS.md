@@ -46,6 +46,15 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
+- **G. Sprint 3** (owner, 2026-12-26, after the consolidated checkpoint; full conditions in the private memory `ffcc-standing-authorization`).
+  Priorities: 1 history archive readiness, then activation of the daily private Sleeper archive (owner's five leagues and their renewals, no
+  FantasyCalc prices, runs without the PC, $0) once every listed condition holds, else return the specific decision; 2 dynasty trade intelligence
+  (incoming trades, counteroffers, buy/sell, team direction with override, market vs future vs personal value, pick intelligence, consumer
+  safety of the pick rows); 3 portable design review package (ZIP + private view, synthetic, no direction chosen); 4 pick valuation validation;
+  5 pickup intelligence as a separate candidate (wider experiments, production unchanged until review + owner yes); 6 research accountability
+  table; 7 alert architecture prototype (no notifications, no schedules); cleanup of the five released lead branches after verification.
+  Not included: production releases, paid services, real notifications, history rewrite, automatic transactions.
+  Progress: approval recorded 2026-12-26.
 - **F. Sprint 2** (owner, 2026-12-26, after the RC1/RC2 release; details and wording in the private memory). Priorities: 1 kick-off awareness and
   lineup legality (source research, games started, locked slots, deadlines, postponed games, late swaps, FLEX; never recommend an impossible change;
   warn when unknown) as a release candidate for separate approval; 2 the low reliability items above plus alias checks on sanitized examples;

@@ -126,9 +126,10 @@ test('a team missing from the list is never a bye by itself: unknown, warned, no
 });
 
 // A bye the user's own weekly file shows (no row for his team, none for him): the plan names him and insists, exactly as before the clock.
-function byeRun(scores) {
+const TEAMS28 = ['ARI', 'ATL', 'BAL', 'BUF', 'CAR', 'CHI', 'CIN', 'DAL', 'DEN', 'DET', 'GB', 'HOU', 'IND', 'KC', 'LAC', 'LAR', 'LV', 'MIA', 'MIN', 'NE', 'NO', 'NYG', 'NYJ', 'PHI', 'PIT', 'SEA', 'SF', 'TB']; // every team but CLE, JAX, TEN, WAS
+function byeRun(scores, { teams = TEAMS28 } = {}) {
   const row = (team) => ({ pos: 'RB', proj: 10, team });
-  const W = { week: 5, rows: [row('DAL'), row('DEN')], byPlayerId: new Map([['rb1', { pos: 'RB', proj: 12, team: 'DAL' }], ['rb3', { pos: 'RB', proj: 11, team: 'DEN' }], ['qb1', { pos: 'QB', proj: 20, team: 'DAL' }]]) };
+  const W = { week: 5, rows: teams.map(row), byPlayerId: new Map([['rb1', { pos: 'RB', proj: 12, team: 'DAL' }], ['rb3', { pos: 'RB', proj: 11, team: 'DEN' }], ['qb1', { pos: 'QB', proj: 20, team: 'DAL' }]]) };
   return recommendActions({
     league: league(['QB', 'RB', 'RB', 'BN']), myRoster: { starters: ['qb1', 'rb1', 'rb2'] }, nflState: REG, weekly: W, lineupWeek: 5,
     myPlayers: [P('qb1', 'QB', 10, 'DAL', { weekly: { pos: 'QB', proj: 20 } }), P('rb1', 'RB', 5, 'DAL', { weekly: { pos: 'RB', proj: 12 } }),
@@ -137,6 +138,15 @@ function byeRun(scores) {
   });
 }
 const byeSwap = (res) => res.actions.find((a) => a.key === 'lineup:rb2>rb3');
+
+test('a small top-N weekly file proves no bye: the missing team is unknown, warned, and not a must', () => {
+  const a = byeSwap(byeRun(week(), { teams: ['DAL', 'DEN', 'KC', 'BUF', 'SEA'] }));
+  assert.ok(a);
+  assert.equal(a.must, false);
+  assert.match(a.detail, /No game found for rb2 this week \(bye\?\)/);
+  const started = byeSwap(byeRun([game('DAL', 'PHI', { started: true }), game('DEN', 'KC')], { teams: ['DAL', 'DEN'] }));
+  assert.equal(started?.must ?? false, false, 'a game missing from the list while others started: never insisted on');
+});
 
 test('a starter on bye per the weekly file is still named and insisted on, with or without a scores list (as before the clock)', () => {
   const base = byeSwap(byeRun(undefined));

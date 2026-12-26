@@ -284,9 +284,27 @@ function clockCheck(ctx, players) {
   return out;
 }
 
-// Another source says he is on bye (Sleeper's bye week, or his team has no row in the current weekly file): no game in the list
-// then agrees with it, and the plan treats him as it did before the clock existed.
-const byeEvidence = (ctx, p) => !!p.onBye || (!!ctx.weekly && weeklyIsCurrent(ctx) && !!p.team && !fileTeams(ctx.weekly).has(team(p.team)));
+// Another source says he is on bye: Sleeper's bye week, or his team has no row in a current weekly file that covers the league
+// (a small top-N file leaves most teams out, so it proves nothing). No game in the scores list agrees with it then, and the
+// plan treats him as it did before the clock existed. Shared with the Lineup tab so both screens say the same.
+export const MIN_FILE_TEAMS = 26;
+const coverageCache = new WeakMap();
+function currentFileTeams(weekly) {
+  if (!coverageCache.has(weekly)) {
+    const rows = weekly.rows || [...(weekly.byPlayerId?.values() || [])];
+    const stale = weekly.stalePositions || {};
+    coverageCache.set(weekly, new Set(rows.filter((r) => !(r?.pos in stale)).map((r) => team(r?.team)).filter(Boolean)));
+  }
+  return coverageCache.get(weekly);
+}
+export function hasByeEvidence({ weekly = null, lineupWeek: lw = null } = {}, p) {
+  if (p?.onBye) return true;
+  if (!weekly || !p?.team) return false;
+  if (!(weekly.week == null || lw == null || Number(weekly.week) === lw)) return false;
+  const teams = currentFileTeams(weekly);
+  return teams.size >= MIN_FILE_TEAMS && !teams.has(team(p.team));
+}
+const byeEvidence = (ctx, p) => hasByeEvidence({ weekly: ctx.weekly, lineupWeek: ctx.lineupWeek }, p);
 
 const UNKNOWN_WARNING = 'Kick-off times unavailable: check Sleeper before changing.';
 function clockWarning(chk) {

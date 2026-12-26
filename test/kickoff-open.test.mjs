@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { setWorld, renderView, settle, person, personName, extraRoutes, calls, advance } from './audit/core/harness.mjs';
 import { game } from './helpers/games.mjs';
 import { clearMemCache } from '../js/api/sleeper.js';
+import { resetRetries } from '../js/lib/gameclock.js';
 
 const P = {}; const mk = (id, i, pos, team) => { P[id] = person(id, personName(i), pos, { team }); };
 mk('q1', 1, 'QB', 'BUF'); mk('rEarly', 21, 'RB', 'DEN'); mk('rLate', 22, 'RB', 'MIA'); mk('rBench', 23, 'RB', 'SEA'); mk('w1', 41, 'WR', 'DAL');
@@ -31,7 +32,7 @@ function games({ early = [], kick = 5 * HOUR, late = 29 * HOUR, over = {} } = {}
 // Timers and listeners the app registers, so the test can be the clock: nothing waits in real time.
 let timers, docListeners, restore;
 beforeEach(() => {
-  mark = calls.length; timers = []; docListeners = [];
+  resetRetries(); mark = calls.length; timers = []; docListeners = [];
   const st = globalThis.setTimeout, ct = globalThis.clearTimeout, ael = document.addEventListener, rel = document.removeEventListener;
   globalThis.setTimeout = (fn, ms, ...a) => { if (ms > 50) { const tm = { fn, ms, at: Date.now() }; timers.push(tm); return tm; } return st(fn, ms, ...a); };
   globalThis.clearTimeout = (id) => { if (id && typeof id === 'object' && 'fn' in id) id.cleared = true; else ct(id); };
@@ -293,4 +294,49 @@ test('Lineup: an older load that finishes last (league switched while it loaded)
   advance(5 * HOUR + MIN);
   await fireTimer();
   assert.match(h2.textContent, /Locked/, 'the page on screen is the one being kept up to date');
+});
+
+// --- bye evidence on the Lineup tab, and leaving the screen ------------------------------------------------------------------
+
+const ALL = ['ARI', 'ATL', 'BAL', 'BUF', 'CAR', 'CHI', 'CIN', 'CLE', 'DAL', 'DEN', 'DET', 'GB', 'HOU', 'IND', 'JAX', 'KC', 'LAC', 'LAR', 'LV', 'MIA', 'MIN', 'NE', 'NO', 'NYG', 'NYJ', 'PHI', 'PIT', 'SEA', 'SF', 'TB', 'TEN', 'WAS'];
+async function byeLineup(fileTeams) {
+  const proj = { q1: 20, rEarly: 12, fEarly: 15, w1: 8 }; // rLate (MIA) has no projection: his team has no game and no row
+  const weekly = [...Object.entries(proj).map(([id, p]) => ({ name: n(id), pos: P[id].position, team: P[id].team, proj: p, opponent: 'CHI' })),
+    ...fileTeams.map((t, i) => ({ name: `Filler ${i}`, pos: 'RB', team: t, proj: 1, opponent: 'CHI' }))];
+  await setWorld({
+    players: P, rankings: rank(['q1', 'rEarly', 'fEarly', 'rLate', 'w1']), weekly,
+    rosters: [{ players: ['q1', 'rEarly', 'rLate', 'w1'], starters: ['q1', 'rEarly', 'rLate'] }, opp], league: { roster_positions: ['QB', 'RB', 'RB', 'BN', 'BN'] },
+  });
+  extraRoutes.length = 0;
+  extraRoutes.push([/api\.sleeper\.com\/scores\/nfl\/regular\/2027\/10$/, games({ early: [], over: {} }).filter((g) => g.metadata.home_team !== 'MIA')]); // no MIA-NYJ game
+  clearMemCache(); // plans Home had open in earlier tests are rebuilt while the world is set up
+  return renderView('lineupview');
+}
+
+test('Lineup: a player on bye per a file covering the league has no game and no warning; a small file proves nothing and warns', async () => {
+  const wide = await byeLineup(ALL.filter((t) => !['MIA', 'CLE', 'JAX', 'WAS'].includes(t))); // 28 teams in the file
+  assert.match(pickup(wide), new RegExp(`${n('fEarly')}`), 'the pickup is offered');
+  assert.doesNotMatch(pickup(wide), /Kick-off times unavailable/, 'his bye is known from the file, as on Home');
+  const small = await byeLineup(['DEN', 'BUF', 'LV']);
+  assert.match(pickup(small), /Kick-off times unavailable/, 'a small file cannot say who is on bye');
+});
+
+test('Lineup: leaving the screen while a load is still running installs no watcher afterwards', async () => {
+  const view = await import('../js/views/lineupview.js');
+  const w = await setWorld({
+    players: P, rankings: rank(['q1', 'rEarly', 'rLate']),
+    rosters: [{ players: ['q1', 'rEarly', 'rLate'], starters: ['q1', 'rEarly', 'rLate'] }, opp], league: { roster_positions: ['QB', 'RB', 'RB', 'BN'] },
+  });
+  let release; const gate = new Promise((r) => { release = r; });
+  extraRoutes.length = 0;
+  extraRoutes.push([/api\.sleeper\.com\/scores\/nfl\/regular\/2027\/10$/, async () => { await gate; return games({ early: ['DEN'] }); }]);
+  document.body.childNodes = [];
+  const h = document.createElement('main'); document.body.appendChild(h);
+  const cleanup = view.render(h);
+  cleanup(); // the user left before the scores arrived
+  release();
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(docListeners.filter((l) => l.type === 'visibilitychange').length, 0);
+  assert.equal(pending().length, 0, 'and no timer');
+  assert.ok(w.leagueId);
 });

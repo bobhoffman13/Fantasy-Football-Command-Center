@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { gameStatus, gameLabel, nextLock, nextBoundary, nextCheck, RETRY_MS, gamesRequest, gamesExpected, formatKickoff, POSTPONED_AFTER_MS, STALE_AFTER_MS } from '../js/lib/gameclock.js';
+import { gameStatus, gameLabel, nextLock, nextBoundary, nextCheck, noteFetch, resetRetries, requestKey, RETRY_MS, RETRY_MAX_MS, gamesRequest, gamesExpected, formatKickoff, POSTPONED_AFTER_MS, STALE_AFTER_MS } from '../js/lib/gameclock.js';
 import { game, week, T0, HOUR } from './helpers/games.mjs';
 
 const before = T0 - 2 * HOUR;
@@ -264,9 +264,63 @@ test('postponed: the feed naming the game as postponed, suspended or delayed in 
 
 test('nextCheck: no clock out of season, a retry in a minute for a failed or old list, otherwise the next boundary', () => {
   assert.equal(nextCheck(undefined, T0), null);
+  resetRetries();
   assert.equal(nextCheck(null, T0), T0 + RETRY_MS, 'the first fetch failed');
   assert.equal(nextCheck(week(), T0 - HOUR, T0 - HOUR), T0);
   const old = T0 - 8 * HOUR;
+  resetRetries();
   assert.equal(nextCheck(week(), T0 - HOUR, old), T0 - HOUR + RETRY_MS, 'a list older than 6 h with games still to come');
   assert.equal(nextCheck(week(), T0 + 20 * HOUR, old), null, 'an old list but nothing left to settle: no retry loop');
+});
+
+// What the screens do on a persistent failure: wait for the due time, ask, note the failure. Count the asks in 30 simulated minutes.
+function asks(minutes, { key = 'regular/2026/16', good = () => false, step = () => {} } = {}) {
+  resetRetries();
+  let now = T0, n = 0;
+  const end = T0 + minutes * 60 * 1000;
+  for (let guard = 0; guard < 500; guard++) {
+    const due = nextCheck(null, now, null, key);
+    if (due == null || due > end) break;
+    now = Math.max(now, due); n++; step(now);
+    noteFetch(key, good(now) ? { games: [1], fetchedAt: now } : null, now);
+    if (good(now)) break;
+  }
+  return { n, now };
+}
+
+test('retry backs off: 1, 2, 4, 8, then 15 minutes at most, so a persistent failure asks only a handful of times in half an hour', () => {
+  const r = asks(30);
+  assert.ok(r.n >= 4 && r.n <= 6, `asks in 30 minutes: ${r.n}`);
+  resetRetries();
+  const gaps = []; let now = T0, last = T0;
+  for (let i = 0; i < 8; i++) { const due = nextCheck(null, now, null, 'k'); now = due; gaps.push((due - last) / RETRY_MS); last = due; noteFetch('k', null, now); }
+  assert.deepEqual(gaps, [1, 2, 4, 8, 15, 15, 15, 15]);
+  assert.equal(RETRY_MAX_MS, 15 * RETRY_MS);
+});
+
+test('a good list resets the backoff, and an empty or old answer counts as a failure', () => {
+  resetRetries();
+  let now = T0;
+  for (let i = 0; i < 3; i++) { now = nextCheck(null, now, null, 'k'); noteFetch('k', null, now); }
+  assert.equal(nextCheck(null, now, null, 'k') - now, 8 * RETRY_MS);
+  noteFetch('k', { games: week(), fetchedAt: now }, now);
+  assert.equal(nextCheck(null, now, null, 'k') - now, RETRY_MS, 'back to a minute');
+  for (const bad of [{ games: [], fetchedAt: now }, { games: week(), fetchedAt: now - 10 * 60 * 1000 }, { games: 'x', fetchedAt: now }]) {
+    resetRetries(); noteFetch('k', bad, now);
+    assert.equal(nextCheck(null, now, null, 'k') - now, 2 * RETRY_MS, 'one failure noted: the next gap is doubled');
+  }
+});
+
+test('the backoff is shared per request, and nothing is retried while the page is hidden', () => {
+  resetRetries();
+  noteFetch('a', null, T0); noteFetch('a', null, T0);
+  assert.equal(nextCheck(null, T0, null, 'a') - T0, 4 * RETRY_MS);
+  assert.equal(nextCheck(null, T0, null, 'b') - T0, RETRY_MS, 'another week has its own state');
+  assert.equal(requestKey({ type: 'regular', season: '2026', week: 16 }), 'regular/2026/16');
+  const was = globalThis.document;
+  globalThis.document = { hidden: true, visibilityState: 'hidden' };
+  try {
+    assert.equal(nextCheck(null, T0, null, 'a'), null, 'hidden: no retry');
+    assert.equal(nextCheck(week(), T0 - HOUR, T0 - HOUR, 'a'), T0, 'but a kick-off boundary is still waited for');
+  } finally { globalThis.document = was; }
 });

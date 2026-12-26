@@ -5,7 +5,7 @@ import { navigate } from '../router.js';
 import { seasonTypeLabel, daysSince, relativeTime } from '../lib/format.js';
 import { STALE_DAYS, SNOOZE_LIMIT } from '../data/constants.js';
 import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, rostersFetchedAt, askSleeperAgain, getWeekGames } from '../api/sleeper.js';
-import { gamesRequest, gamesExpected, nextLock, nextCheck, formatKickoff } from '../lib/gameclock.js';
+import { gamesRequest, gamesExpected, nextLock, nextCheck, noteFetch, requestKey, formatKickoff } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
 import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer } from '../lib/players.js';
@@ -323,7 +323,7 @@ function watchPlan(host, league) {
     host,
     next: () => {
       const input = planInputs.get(id);
-      return expanded.has(id) && input && gamesRequest(getState().session.nflState) ? nextCheck(input.scores, Date.now(), input.scoresAt) : null;
+      return expanded.has(id) && input && gamesRequest(getState().session.nflState) ? nextCheck(input.scores, Date.now(), input.scoresAt, requestKey(gamesRequest(getState().session.nflState))) : null;
     },
     onDue: () => recheckClock(host, league),
   });
@@ -335,6 +335,7 @@ async function recheckClock(host, league) {
   if (!input || !expanded.has(id)) return;
   const req = gamesRequest(getState().session.nflState);
   const games = req ? await getWeekGames(req).catch(() => null) : null;
+  noteFetch(requestKey(req), games);
   if (games && Array.isArray(games.games)) { input.scores = games.games; input.scoresAt = games.fetchedAt; }
   if (!expanded.has(id) || planInputs.get(id) !== input) return;
   if (planSignature(id, input) !== shownSig.get(id)) paintPlan(host, league);

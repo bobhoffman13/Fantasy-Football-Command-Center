@@ -150,14 +150,37 @@ export function nextBoundary(scores, now = Date.now(), fetchedAt = null) {
   return best;
 }
 
-// A failed or old list is asked for again in a minute (the 2-minute cache inside getWeekGames limits the real requests).
+// A failed or old list is asked for again: after a minute, then twice as long each time up to 15 minutes, and not at all while the
+// page is hidden (coming back to the app checks at once). The state is kept per request (type/season/week), so several watchers on
+// the same week do not each poll. A fresh list resets it. The 2-minute cache inside getWeekGames limits the real requests too.
 export const RETRY_MS = 60 * 1000;
+export const RETRY_MAX_MS = 15 * 60 * 1000;
+export const FRESH_MS = 2 * 60 * 1000 + 5000; // a list fetched within the cache time (and a little more) is a good answer
+const tries = new Map(); // key -> { fails, at }
+export const requestKey = (req) => (req ? `${req.type}/${req.season}/${req.week}` : null);
+export function resetRetries() { tries.clear(); }
+// Say how an attempt went: `answer` is what getWeekGames returned. A null, an old copy (a failed refresh) or a non-list is a failure.
+export function noteFetch(key, answer, now = Date.now()) {
+  if (key == null) return;
+  if (answer && Array.isArray(answer.games) && answer.games.length && now - answer.fetchedAt <= FRESH_MS) { tries.delete(key); return; }
+  const t = tries.get(key) || { fails: 0, at: now };
+  tries.set(key, { fails: t.fails + 1, at: now });
+}
+const hiddenNow = () => typeof document !== 'undefined' && (document.hidden === true || document.visibilityState === 'hidden');
+function retryAt(key, now) {
+  if (hiddenNow()) return null;
+  const t = tries.get(key ?? '') || { fails: 0, at: now };
+  tries.set(key ?? '', t);
+  return t.at + Math.min(RETRY_MAX_MS, RETRY_MS * 2 ** t.fails);
+}
+
 // What the open screen waits for next: undefined scores = no clock this phase; null = the list could not be had (retry);
 // an old list with a game that is not yet settled (retry); otherwise the next boundary.
-export function nextCheck(scores, now = Date.now(), fetchedAt = null) {
+export function nextCheck(scores, now = Date.now(), fetchedAt = null, key = null) {
   if (scores === undefined) return null;
-  if (!Array.isArray(scores)) return now + RETRY_MS;
+  if (!Array.isArray(scores)) return retryAt(key, now);
   const old = fetchedAt != null && now - fetchedAt > STALE_AFTER_MS;
-  if (old && scores.some((g) => validGame(g) && g.status !== 'complete' && g.metadata.canceled !== true && (kickoffMs(g) ?? 0) > now - POSTPONED_AFTER_MS)) return now + RETRY_MS;
+  if (old && scores.some((g) => validGame(g) && g.status !== 'complete' && g.metadata.canceled !== true && (kickoffMs(g) ?? 0) > now - POSTPONED_AFTER_MS)) return retryAt(key, now);
+  tries.delete(key ?? '');
   return nextBoundary(scores, now, fetchedAt);
 }

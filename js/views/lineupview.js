@@ -12,8 +12,9 @@ import { inferDefense } from '../lib/csv.js';
 import { RISK_MODES } from '../data/constants.js';
 import { daysSince } from '../lib/format.js';
 import { getWeekGames } from '../api/sleeper.js';
-import { gamesRequest, gamesExpected, gameStatus, gameLabel, formatKickoff, nextCheck } from '../lib/gameclock.js';
+import { gamesRequest, gamesExpected, gameStatus, gameLabel, formatKickoff, nextCheck, noteFetch, requestKey } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
+import { hasByeEvidence } from '../lib/actionplan.js';
 import {
   asyncRegion, matchDiagnostic, rankBadge, weeklyBadge, projBadge,
   injuryBadge, byeBadge, emptyBlock, sectionTitle,
@@ -31,9 +32,10 @@ function watchKickoffs(req, first, build, host) {
   let current = first;
   local.stopWatch = watchClock({
     host,
-    next: () => nextCheck(current?.games ?? null, Date.now(), current?.fetchedAt),
+    next: () => nextCheck(current?.games ?? null, Date.now(), current?.fetchedAt, requestKey(req)),
     onDue: async () => {
       const g = await getWeekGames(req).catch(() => null);
+      noteFetch(requestKey(req), g);
       if (g && Array.isArray(g.games)) current = g;
       const page = build(current);
       if (page.textContent !== host.textContent) mount(host, page);
@@ -53,7 +55,7 @@ export function render(container) {
   root.append(body);
   mount(container, root);
   local.reload();
-  return () => { local.stopWatch?.(); local.stopWatch = null; };
+  return () => { local.loadSeq++; local.stopWatch?.(); local.stopWatch = null; }; // a load still running must not install a watcher after this
 }
 
 async function load(leagueId) {
@@ -381,7 +383,8 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds, clock = null,
   }
 
   // Warn when the list is missing, or when any player in a shown move has an unknown kick-off (old list, team not listed).
-  const unknown = (p) => p && p.game?.locked == null;
+  // A player the user's own file or Sleeper shows on bye has no game to find: that is not an unknown kick-off.
+  const unknown = (p) => p && p.game?.locked == null && !(p.game?.noGame && hasByeEvidence({ weekly: isWeekly ? weekly : null, lineupWeek: lineupWeek(ctx.nflState) }, p));
   if (clock && (!Array.isArray(clock.scores) || upgrades.some((u) => unknown(u.player) || unknown(u.displaced)))) {
     card.appendChild(div({ class: 'diag diag-warn small' }, '⚠ Kick-off times unavailable: check Sleeper before changing.'));
   }
@@ -481,7 +484,7 @@ function playerLine(p, isWeekly) {
 function gameTag(p) {
   const label = gameLabel(p.game);
   if (!label) return null;
-  return p.game.state === 'bye' && p.onBye ? null : label; // the bye badge already says Bye
+  return label;
 }
 
 // Matchup context straight from the weekly file — turns "start him" into "start him,

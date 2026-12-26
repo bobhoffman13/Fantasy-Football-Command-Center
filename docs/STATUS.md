@@ -54,7 +54,8 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   (a list cut short looks like a bye week). The scores list now NEVER asserts a bye: a team not in it is unknown ("No game found for X this week (bye?): check
   Sleeper", locked null, `noGame`). A bye starter that Sleeper's bye week or the user's own weekly file shows (no row for his team) is advised exactly as before the
   clock (named, must kept, no warning about him); proven by `actionplan-clock` against the no-clock baseline. Retry: a failed first fetch or an old list with games
-  to settle is asked again after 60 s (`nextCheck`), also on return to the app. A started game stays locked even if its metadata says delayed/suspended. (C) CONFIRMED and fixed: an estimated week
+  to settle is asked again after 60 s, doubling to 15 min, shared per week, paused while hidden, reset by a good list (`nextCheck`/`noteFetch`). Bye evidence from a
+  weekly file counts only when the file covers 26+ teams (`hasByeEvidence`, shared by Home and the Lineup tab). A started game stays locked even if its metadata says delayed/suspended. (C) CONFIRMED and fixed: an estimated week
   (`_fallback`) in season gave silence; it now shows the unknown warning (`gamesExpected`). Metadata status postponed/suspended/delayed is now treated as
   postponed. Tests: `clockwatch`, `kickoff-open` (render first, advance the clock, fire timer/visibility), `gameclock`, browser `test/smoke/kickoff.mjs`.
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).

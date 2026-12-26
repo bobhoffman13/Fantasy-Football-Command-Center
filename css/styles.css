@@ -573,3 +573,15 @@ body, .app-nav { padding-left: env(safe-area-inset-left, 0px); padding-right: en
 .tl-lopsided { border-color: rgba(255,182,72,.45); }
 .tl-proto { border-top: 1px solid var(--border); padding-top: 5px; margin-top: 2px; }
 .tl-notes summary { cursor: pointer; font-weight: 600; margin-bottom: 4px; }
+.tl-direction, .tl-offer { display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
+.tl-dir-label { font-weight: 600; }
+.tl-offer summary { cursor: pointer; font-weight: 600; }
+.tl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tl-list { display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow-y: auto; }
+.tl-pick { display: flex; gap: 6px; align-items: center; min-height: 32px; }
+.tl-pick input { width: 20px; height: 20px; flex: 0 0 auto; }
+.tl-answer { display: flex; flex-direction: column; gap: 4px; }
+.tl-say { font-weight: 700; }
+.tl-say-take, .tl-say-ask { color: var(--good); }
+.tl-say-no, .tl-say-impossible { color: var(--bad); }
+.tl-say-change { color: var(--warn); }

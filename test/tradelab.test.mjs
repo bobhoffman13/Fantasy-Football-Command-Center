@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildTradeLab, picksFor, ppgAt } from '../prototypes/trade/adapter.mjs';
-import { runTradeLab, loadLabParams, blockedReason } from '../js/lib/tradelab.js';
+import { runTradeLab, loadLabParams, blockedReason, judgeOffer } from '../js/lib/tradelab.js';
+import { LABELS, teamDirection } from '../prototypes/trade/d-trades/direction.mjs';
 
 const read = (rel) => JSON.parse(readFileSync(new URL(rel, import.meta.url)));
 const curves = read('../prototypes/trade/shared/params/ppg.json');
@@ -141,4 +142,37 @@ test('a blocked league returns the reason, a summary and no ideas without search
 test('leaving the screen stops the search', async () => {
   const b = buildTradeLab(invented()), out = await runTradeLab(b, { params: await loadLabParams(nodeFetch), sims: 60, cancelled: () => true });
   assert.deepEqual(out, { cancelled: true });
+});
+
+// ---- team direction and answering an offer (sprint 3)
+test('team direction: a label for every team, each label maps to a desk mode, the owner can override, and the override changes the desk', async () => {
+  const b = buildTradeLab(invented({ sf: true, teams: 8 })), params = await loadLabParams(nodeFetch);
+  const out = await runTradeLab(b, { params, sims: 60, show: 2 });
+  assert.ok(LABELS[out.direction.label], 'a known label'); assert.equal(out.direction.overridden, false);
+  assert.ok(out.direction.why.length >= 2 && out.direction.effects.length === 2);
+  for (const id of b.L.teams.map((t) => t.rosterId)) { const d = teamDirection(out.desk, id); assert.ok(LABELS[d.label]); assert.ok(['contend', 'middle', 'build'].includes(d.mode)); }
+  for (const [label, { mode }] of Object.entries(LABELS)) if (mode) assert.ok(['contend', 'middle', 'build'].includes(mode), label);
+  const build = await runTradeLab(b, { params, sims: 60, show: 2, direction: 'rebuilding' }), win = await runTradeLab(b, { params, sims: 60, show: 2, direction: 'strong contender' });
+  assert.equal(build.direction.overridden || build.direction.auto === 'rebuilding', true);
+  assert.equal(build.desk.profile(b.me).mode, 'build'); assert.equal(win.desk.profile(b.me).mode, 'contend');
+  assert.notDeepEqual(build.direction.effects, win.direction.effects, 'the words say what changes');
+  const odd = await runTradeLab(b, { params, sims: 60, show: 2, direction: 'not a label' }); assert.equal(odd.direction.label, odd.direction.auto, 'an unknown override is ignored');
+});
+
+test('judging an offer: an answer, the three kinds of value apart, and no answer for impossible input', async () => {
+  const b = buildTradeLab(invented({ sf: true, teams: 8 })), out = await runTradeLab(b, { params: await loadLabParams(nodeFetch), sims: 60, show: 2 });
+  const D = out.desk, mine = D.team.get(b.me).players, partner = b.L.teams.find((t) => t.rosterId !== b.me).rosterId, theirs = D.team.get(partner).players;
+  const byPrice = (l) => [...l].sort((x, y) => D.worth(y).price - D.worth(x).price);
+  const j = await judgeOffer(out, b, { partner, give: [byPrice(mine)[3]], get: [byPrice(theirs)[2]] });
+  assert.ok(['take', 'ask', 'change', 'no', 'impossible'].includes(j.say)); assert.ok(j.lines.length >= 1);
+  if (j.say !== 'impossible') {
+    assert.match(j.values.market.text, /^A\. Market today/); assert.match(j.values.nextYear.text, /^B\. Next year/); assert.match(j.values.yours.text, /^C\. For your team/);
+    assert.ok(Math.abs(j.values.market.net - (j.values.market.get - j.values.market.give)) < 1e-6);
+  }
+  const gift = await judgeOffer(out, b, { partner, give: [byPrice(mine)[8]], get: [byPrice(theirs)[0]] }); // they offer their best for a mid-roster piece of yours
+  assert.ok(["take", "ask"].includes(gift.say), `a clear gift is worth taking (${gift.say}: ${gift.lines.join(" | ")})`);
+  assert.equal((await judgeOffer(out, b, { partner, give: [], get: [theirs[0]] })).say, 'impossible');
+  assert.equal((await judgeOffer(out, b, { partner, give: ['no-such-player'], get: [theirs[0]] })).say, 'impossible');
+  assert.equal((await judgeOffer(out, b, { partner: b.me, give: [mine[0]], get: [mine[1]] })).say, 'impossible');
+  const pick = D.team.get(partner).picks?.[0]; if (pick) { const p = await judgeOffer(out, b, { partner, give: [byPrice(mine)[5]], get: [`${pick.season}.${pick.round}.${pick.origRosterId}`] }); assert.ok(p.lines.length >= 1, 'a pick can be asked for by its key'); }
 });

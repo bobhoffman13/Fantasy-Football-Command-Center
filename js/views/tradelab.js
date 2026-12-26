@@ -1,11 +1,12 @@
 // Hidden route #/tradelab: dynasty trade ideas from the prototype desk (prototypes/trade/), on data the app already loaded. A prototype: nothing is sent,
-// nothing is saved, and the existing trade pages are untouched.
+// nothing is saved except the owner's own direction choice per league (this device only), and the existing trade pages are untouched.
 import { div, span, el, btn, mount } from '../lib/dom.js';
 import { loadLeagueContext } from '../lib/league.js';
 import { getState, getActiveLeagueId, setGlobalLeague, leagueTypeOf } from '../store.js';
 import { getConsensusValues, leagueToConsensusParams } from '../api/fantasycalc.js';
 import { getLeagueTradedPicks } from '../api/sleeper.js';
-import { buildTradeLab, loadLabParams, runTradeLab } from '../lib/tradelab.js';
+import { buildTradeLab, loadLabParams, runTradeLab, judgeOffer } from '../lib/tradelab.js';
+import { LABELS } from '../../prototypes/trade/d-trades/direction.mjs';
 import { sectionTitle, emptyBlock, errorBlock, loadingBlock } from './components.js';
 
 export function render(container) {
@@ -52,15 +53,57 @@ async function start(body, leagueId, alive) {
     const progress = div({ class: 'tl-progress' }, label, el('progress', { max: 1, value: 0 }));
     mount(body, progress);
     const bits = progress.querySelector('progress');
-    const out = await runTradeLab(built, { params, pickRows, cancelled: () => !alive(), onProgress: ({ done, total, label: t }) => { label.textContent = `${t}…`; bits.max = total || 1; bits.value = done; } });
+    const out = await runTradeLab(built, { params, pickRows, direction: savedDirection(leagueId), cancelled: () => !alive(), onProgress: ({ done, total, label: t }) => { label.textContent = `${t}…`; bits.max = total || 1; bits.value = done; } });
     if (out.cancelled || !alive()) return;
-    mount(body, result(built, out, () => start(body, leagueId, alive)));
+    mount(body, result(built, out, () => start(body, leagueId, alive), leagueId));
   } catch (e) {
     if (alive()) mount(body, errorBlock(e?.message || 'The Trade lab could not run.', () => start(body, leagueId, alive)));
   }
 }
 
-function result(built, out, again) {
+const DIR_KEY = (id) => `ffcc.tradelab.direction.${id}`;
+function savedDirection(id) { try { const v = localStorage.getItem(DIR_KEY(id)); return v && LABELS[v] ? v : null; } catch { return null; } }
+function saveDirection(id, v) { try { if (v) localStorage.setItem(DIR_KEY(id), v); else localStorage.removeItem(DIR_KEY(id)); } catch { /* private mode: the choice lasts this visit */ } }
+
+// Which way the team is going: the lab's reading, the evidence, what it changes, and the owner's own choice.
+function directionCard(d, leagueId, again) {
+  if (!d) return null;
+  const pick = el('select', { class: 'select tl-dir-select', 'aria-label': 'Your team direction', onchange: (e) => { saveDirection(leagueId, e.target.value || null); again(); } },
+    el('option', { value: '', selected: !d.overridden }, `Lab's reading: ${d.auto}`), ...Object.keys(LABELS).filter((k) => k !== 'uncertain').map((k) => el('option', { value: k, selected: d.overridden && d.label === k }, k)));
+  return div({ class: 'card tl-direction' },
+    div({ class: 'tl-who small muted' }, 'Your direction'), div({ class: 'tl-dir-label' }, `${d.label}${d.overridden ? ' (your choice)' : ''}: ${d.text}`),
+    ...d.why.map((t) => div({ class: 'muted small' }, t)), ...d.effects.map((t) => div({ class: 'small' }, t)),
+    div({ class: 'league-bar' }, span({ class: 'field-label' }, 'Direction'), pick),
+    div({ class: 'muted small' }, 'The labels and their cut-offs are a proposal, not measured. Changing it re-runs the lab with that direction for your team.'));
+}
+
+// An offer someone sent you, or one you are thinking about: choose the pieces, get take / ask for more / change / no.
+function offerCard(built, out) {
+  const D = out.desk; if (!D) return null;
+  const me = built.me, others = built.L.teams.filter((t) => t.rosterId !== me), name = (a) => D.who?.(a)?.name ?? (typeof a === 'object' ? `${a.season} round ${a.round}${a.origRosterId !== a.ownerRosterId ? ` (${D.team.get(a.origRosterId)?.name ?? 'other team'})` : ''}` : String(a));
+  const key = (a) => (typeof a === 'object' ? `${a.season}.${a.round}.${a.origRosterId}` : String(a)), sorted = (t) => [...D.assetsOf(t)].sort((x, y) => D.worth(y).price - D.worth(x).price);
+  const box = (a, side) => el('label', { class: 'tl-pick small' }, el('input', { type: 'checkbox', value: key(a), 'data-side': side }), ` ${name(a)}`);
+  const giveList = div({ class: 'tl-list' }, ...sorted(D.team.get(me)).map((a) => box(a, 'give'))), getList = div({ class: 'tl-list' }), answer = div({ class: 'tl-answer' });
+  const fill = (id) => { getList.replaceChildren(...sorted(D.team.get(Number(id))).map((a) => box(a, 'get'))); answer.replaceChildren(); };
+  const partner = el('select', { class: 'select', 'aria-label': 'Trade partner', onchange: (e) => fill(e.target.value) }, ...others.map((t) => el('option', { value: t.rosterId }, t.name)));
+  fill(others[0]?.rosterId);
+  const judge = async () => {
+    const chosen = (side, list) => [...list.querySelectorAll(`input[data-side="${side}"]:checked`)].map((x) => x.value);
+    answer.replaceChildren(div({ class: 'muted small' }, 'Checking…'));
+    try {
+      const j = await judgeOffer(out, built, { partner: Number(partner.value), give: chosen('give', giveList), get: chosen('get', getList) });
+      answer.replaceChildren(div({ class: `tl-say tl-say-${j.say}` }, ({ take: 'Take it', ask: 'Ask for more first', change: 'Counter', no: 'Say no', impossible: 'Not possible' })[j.say] ?? j.say),
+        ...j.lines.map((t) => div({ class: 'small' }, t)), ...(j.values ? [j.values.market, j.values.nextYear, j.values.yours].filter(Boolean).map((v) => div({ class: 'small muted' }, v.text)) : []),
+        ...(j.notes ?? []).map((t) => div({ class: 'tl-warn small' }, t)), div({ class: 'tl-proto small muted' }, 'Prototype — nothing is sent.'));
+    } catch (e) { answer.replaceChildren(div({ class: 'tl-warn small' }, e?.message || 'Could not judge this offer.')); }
+  };
+  return el('details', { class: 'card tl-offer' }, el('summary', {}, 'Answer an offer'),
+    div({ class: 'league-bar' }, span({ class: 'field-label' }, 'From'), partner),
+    div({ class: 'tl-cols' }, div({}, div({ class: 'tl-tag give' }, 'You give'), giveList), div({}, div({ class: 'tl-tag get' }, 'You get'), getList)),
+    btn({ class: 'btn btn-sm', onclick: judge }, 'Judge this offer'), answer);
+}
+
+function result(built, out, again, leagueId) {
   const s = built.summary, top = div({ class: 'card tl-head' },
     div({ class: 'tl-chips' },
       span({ class: 'badge' }, built.offseason ? 'Offseason' : built.inSeason ? `Week ${built.week}` : 'Preseason'),
@@ -70,7 +113,7 @@ function result(built, out, again) {
     out.roster.best?.length ? div({ class: 'muted small' }, `Most valuable: ${out.roster.best.slice(0, 5).map((r) => r.name || r.id).join(', ')}`) : null,
     div({ class: 'muted small' }, `${out.proposals.length} idea${out.proposals.length === 1 ? '' : 's'} from ${out.candidates} checked, in ${(out.ms / 1000).toFixed(1)} s.`),
     btn({ class: 'btn btn-sm', onclick: again }, 'Run again'));
-  const nodes = [top];
+  const nodes = [top, directionCard(out.direction, leagueId, again), offerCard(built, out)].filter(Boolean);
   if (out.blocked) nodes.push(div({ class: 'diag diag-warn' }, out.blocked));
   else if (!out.proposals.length) nodes.push(emptyBlock(out.error ? `The engine stopped: ${out.error}` : 'No trade idea cleared the engine\'s tests for both sides today.'));
   nodes.push(...out.proposals.map(card));

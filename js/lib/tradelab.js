@@ -27,13 +27,16 @@ const whole = (x) => `${x >= 0 ? '+' : '-'}${Math.round(Math.abs(x)).toLocaleStr
 // built: the result of buildTradeLab(). options.params: loadLabParams() result. onProgress({ done, total, label }), cancelled() -> true to stop early.
 // pickRows: FantasyCalc's own pick rows ([{ name, value }], getConsensusValues(...).picks). With them every pick costs what that list says, put on the lab's
 // price scale like a player of the same FantasyCalc value; without them (or for a round the list does not price) the lab's pick table decides, as before.
-export async function runTradeLab(built, { params, pickRows = null, onProgress = () => {}, cancelled = () => false, sims = SIMS, show = SHOW } = {}) {
+// direction: a label of prototypes/trade/d-trades/direction.mjs LABELS chosen by the owner, or null for the lab's own reading.
+export async function runTradeLab(built, { params, pickRows = null, direction = null, onProgress = () => {}, cancelled = () => false, sims = SIMS, show = SHOW } = {}) {
   const t0 = Date.now();
-  const [desk, trades, context, picksMod, leagueMod] = await Promise.all([import('../../prototypes/trade/d-trades/desk.mjs'), import('../../prototypes/trade/d-trades/trades.mjs'), import('../../prototypes/trade/d-trades/context.mjs'),
-    import('../../prototypes/trade/c-picks/picks.mjs'), import('../../test/shared/js/league.mjs')]);
+  const [desk, trades, context, picksMod, leagueMod, dir] = await Promise.all([import('../../prototypes/trade/d-trades/desk.mjs'), import('../../prototypes/trade/d-trades/trades.mjs'), import('../../prototypes/trade/d-trades/context.mjs'),
+    import('../../prototypes/trade/c-picks/picks.mjs'), import('../../test/shared/js/league.mjs'), import('../../prototypes/trade/d-trades/direction.mjs')]);
   onProgress({ done: 0, total: 1, label: 'Setting up the league' }); await tick();
   const market = marketPickValue(built, pickRows, params.picks, { desk, picksMod, leagueMod });
-  const D = desk.createTradeDesk(built.L, { me: built.me, week: built.week, inSeason: built.inSeason, aging: params.aging, picks: params.picks, sims, list: built.list, views: built.views, ...(market ? { pickValue: market.pickValue } : {}) });
+  const make = (modes) => desk.createTradeDesk(built.L, { me: built.me, week: built.week, inSeason: built.inSeason, aging: params.aging, picks: params.picks, sims, list: built.list, views: built.views, modes, ...(market ? { pickValue: market.pickValue } : {}) });
+  let D = make({}); const read = dir.teamDirection(D, built.me, { override: direction });
+  if (read.mode !== D.profile(built.me).mode) D = make({ [built.me]: read.mode }); // the owner's label changes the desk's mode for their own team only
   const partners = built.L.teams.map((t) => t.rosterId).filter((id) => id !== built.me), found = [];
   let error = null;
   const stop = blockedReason(built), search = stop ? [] : partners;
@@ -49,7 +52,7 @@ export async function runTradeLab(built, { params, pickRows = null, onProgress =
     if (picked.length >= show) break;
   }
   const withMarket = context.withContext(D, picked, built.raw), mine = context.rosterSummary(D, built.me);
-  return { cancelled: false, ms: Date.now() - t0, blocked: stop, pickPrices: market ? market.summary : null,
+  return { cancelled: false, ms: Date.now() - t0, blocked: stop, pickPrices: market ? market.summary : null, direction: read, desk: D,
     roster: { ...mine, best: mine.best.map((r) => ({ ...r, name: D.who(r.id)?.name ?? r.id })), notes: describeRosterShort(mine) }, proposals: withMarket.map((p) => present(D, p, trades, context, built)), candidates: found.length, error: error ? String(error.message || error) : null };
 }
 // Pick prices from FantasyCalc's pick rows. FantasyCalc's number is turned into the rank it would have among the league's listed players (between the two
@@ -94,4 +97,29 @@ export function present(D, p, trades, context, built) {
     forced, market: p.context?.text ?? '', lopsided: !!p.context?.lopsided, short: trades.describeShort(D, p).slice(1),
     warnings: (p.warnings ?? []).filter((w) => w.code !== 'price').map((w) => w.text),
   };
+}
+
+// ---- an offer someone sent you (or one you are thinking of): take, ask for more, change, or say no (d-trades/answer.mjs), with the three kinds of value apart.
+// out: a runTradeLab() result (its desk). give / get: keys of your assets and of the partner's (player id, or season.round.originalTeam for a pick).
+// A market value: what the consensus list (FantasyCalc) says each side costs today. B next-year value: what is expected to be left of that difference in a year,
+// with the market's own drift (`lasting`, REAL, 15,698 accepted trades) and the engine's age and pick opinion as far as it is trusted. C your position: the weekly line-up
+// change for your team and whether the trade fits your direction. A cheaper price (A) alone is no sign of a good trade: it counts only as far as B keeps it.
+export async function judgeOffer(out, built, { partner, give = [], get = [] }) {
+  const D = out?.desk; if (!D) throw new Error('Run the lab first.');
+  const [desk, ans] = await Promise.all([import('../../prototypes/trade/d-trades/desk.mjs'), import('../../prototypes/trade/d-trades/answer.mjs')]);
+  const pick = (id, keys) => { const t = D.team.get(id), all = t ? D.assetsOf(t) : []; return keys.map((k) => all.find((a) => desk.keyOf(a) === String(k)) ?? null); };
+  const S = pick(built.me, give), T = pick(partner, get);
+  if (!D.team.get(partner) || partner === built.me) return { say: 'impossible', lines: ['Choose another team.'] };
+  if (!S.length || !T.length) return { say: 'impossible', lines: ['Choose at least one piece on each side.'] };
+  if (S.includes(null) || T.includes(null)) return { say: 'impossible', lines: ['A piece is no longer on that roster. Run the lab again.'] };
+  const offer = desk.twoTeam(built.me, partner, S, T), r = ans.answer(D, offer, { raw: built.raw }), lines = ans.describeAnswer(D, r);
+  if (r.say === 'impossible') return { say: r.say, lines };
+  const e = r.sides[built.me], lasting = D.params.lasting.value;
+  const values = {
+    market: { give: e.market.give, get: e.market.get, net: e.market.get - e.market.give, text: `A. Market today: you send ${Math.round(e.market.give).toLocaleString('en-US')}, you get ${Math.round(e.market.get).toLocaleString('en-US')} on the lab's price scale (FantasyCalc ranks put on the curve of real trades, after the package discount), so not the same numbers as FantasyCalc's own.` },
+    nextYear: D.dynasty ? { net: e.longTerm.price12, text: `B. Next year: ${whole(e.longTerm.price12)} of value expected to be left of the difference (about ${Math.round(100 * lasting)}% of a price gap lasts a year; the rest is market noise).` } : null,
+    yours: { points: e.utility.lineupPerWeek, mode: e.mode, text: `C. For your team (${out.direction?.label ?? e.mode}): ${signed(e.utility.lineupPerWeek)} line-up points a week.` },
+  };
+  const cheapOnly = D.dynasty && values.market.net > 0 && values.nextYear.net <= 0 ? 'You pay less than the market price, but almost none of that is expected to last: a market discount alone is not a reason to accept.' : null;
+  return { say: r.say, lines, values, notes: [cheapOnly].filter(Boolean), raw: r };
 }

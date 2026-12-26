@@ -89,7 +89,7 @@ export async function getConsensusValues(params) {
       const map = new Map(), picks = [];
       for (const entry of data) {
         const sid = entry?.player?.sleeperId;
-        if (!sid) { if (isPickRow(entry)) picks.push({ name: entry.player.name, value: Number(entry.value) }); continue; }
+        if (!sid || entry?.player?.position === 'PICK') { if (isPickRow(entry)) picks.push({ name: entry.player.name, value: Number(entry.value) }); continue; } // a pick never becomes a player, even with an id
         map.set(String(sid), {
           value: Number(entry.value) || 0,
           overallRank: Number(entry.overallRank) || null,

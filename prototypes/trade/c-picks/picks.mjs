@@ -60,13 +60,17 @@ export function pricesFromTable(table, { month = null } = {}) {
 }
 export const third = (inRound, n) => (inRound <= n / 3 ? 'early' : inRound <= 2 * n / 3 ? 'mid' : 'late');
 
-/** Reads the pick rows of a live value list such as FantasyCalc's: "2027 1st", "2027 Early 1st", "2027 Pick 1.05", "2028 Mid 2nd". Unknown names are skipped. */
+/** Reads the pick rows of a live value list such as FantasyCalc's: "2027 1st", "2027 Early 1st", "2027 Pick 1.05", "2028 Mid 2nd". Unknown names, values that are not
+ *  positive numbers, slots the league does not have and repeats of a pick already read are skipped; `used` counts the rows that were read. */
 export function pricesFromNames(rows, { source, asOf = null, format, n = 12 }) {
   const bySeason = {}; let used = 0;
   for (const { name, value } of rows) {
-    const m = /^\s*(20\d\d)\s+(?:(?:pick\s+)?(\d)\.(\d\d)|(?:(early|mid|late)\s+)?(\d)(?:st|nd|rd|th)(?:\s*\(?(early|mid|late)\)?)?)\s*$/i.exec(name ?? ''); if (!m || !Number.isFinite(value)) continue;
-    const s = (bySeason[m[1]] ??= { bySlot: {}, byRound: {} }); used++;
-    if (m[2]) s.bySlot[(+m[2] - 1) * n + +m[3]] = value; else (s.byRound[+m[5]] ??= {})[(m[4] ?? m[6] ?? 'any').toLowerCase()] = value;
+    const m = /^\s*(20\d\d)\s+(?:(?:pick\s+)?(\d)\.(\d\d)|(?:(early|mid|late)\s+)?(\d)(?:st|nd|rd|th)(?:\s*\(?(early|mid|late)\)?)?)\s*$/i.exec(typeof name === 'string' ? name : ''); if (!m || !(Number.isFinite(value) && value > 0)) continue;
+    if (m[2] && !(+m[3] >= 1 && +m[3] <= n && +m[2] >= 1)) continue; // a slot this league does not have (1.13 with 12 teams, 1.00)
+    if (!m[2] && !(+m[5] >= 1)) continue;
+    const s = (bySeason[m[1]] ??= { bySlot: {}, byRound: {} }), at = m[2] ? [s.bySlot, (+m[2] - 1) * n + +m[3]] : [(s.byRound[+m[5]] ??= {}), (m[4] ?? m[6] ?? 'any').toLowerCase()];
+    if (at[0][at[1]] !== undefined) continue; // the same pick twice: the first row counts, the rest are not used
+    at[0][at[1]] = value; used++;
   }
   return { ...pricesFromTable({ source, asOf, evidence: 'LIVE', [format]: { bySeason } }), used };
 }

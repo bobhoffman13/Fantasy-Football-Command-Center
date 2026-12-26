@@ -221,7 +221,7 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
     assert.match(inSeason, /\d+ active \+ \d+ taxi \+ \d+ IR/);
     // A redraft league is active: the lab offers only the dynasty league and runs on that one.
     const redraft = await lab(LEAGUE_IDS[1], 'tradelab (redraft league active)');
-    assert.equal(await page.locator('.tradelab select option').count(), 1, 'only dynasty leagues can be picked');
+    assert.equal(await page.locator('.tradelab > .league-bar select option').count(), 1, 'only dynasty leagues can be picked');
     assert.match(redraft, /Smoke Dynasty SF/);
     assert.match(await page.locator('.tradelab .tl-notes').textContent(), /Pick prices come from FantasyCalc's own pick values \(18 rows\)/, 'the pick rows of the FantasyCalc answer reach the lab');
     // The offseason: the deadline no longer applies and the engine has to produce ideas.
@@ -230,6 +230,14 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
     assert.match(off, /Offseason/); assert.match(off, /\n(Give|GIVE)\s*\n/i);
     assert.ok(await page.locator('.tl-card').count() >= 1, 'at least one trade idea is shown in the offseason');
     for (const t of await page.locator('.tl-card .tl-proto').allInnerTexts()) assert.match(t, /Prototype — check before offering; nothing is sent/);
+    // Team direction and answering an offer (sprint 3): the lab's reading is shown, and an offer of two chosen pieces gets an answer on the screen.
+    assert.match(await page.locator('.tl-direction').innerText(), /Your direction[\s\S]*Title chance/);
+    await page.locator('.tl-offer summary').click();
+    await page.locator('.tl-offer input[data-side="give"]').nth(4).check(); await page.locator('.tl-offer input[data-side="get"]').nth(2).check();
+    await page.locator('.tl-offer button', { hasText: 'Judge this offer' }).click();
+    await page.locator('.tl-offer .tl-say').waitFor({ timeout: 30_000 });
+    assert.match(await page.locator('.tl-offer .tl-answer').innerText(), /Prototype — nothing is sent/);
+    if (SHOTS) await page.screenshot({ path: join(SHOTS, 'tradelab-offer.png'), fullPage: true });
   } catch (err) {
     if (SHOTS && page) await page.screenshot({ path: join(SHOTS, 'FAILURE.png'), fullPage: true }).catch(() => {});
     throw new Error(`${err.message}\nproblems so far:\n${problems.join('\n') || '(none)'}`);

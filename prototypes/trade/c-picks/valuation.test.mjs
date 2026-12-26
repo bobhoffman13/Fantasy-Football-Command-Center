@@ -102,14 +102,24 @@ test('tier shape borrowed for a later season keeps that season\'s generic price 
   close(methods(r, { n }).D, 2430);
 });
 
-test('five outputs: market, future, utility, ceiling and floor, with ceiling <= utility <= floor in every mode', () => {
+test('five outputs: market, future, utility, ceiling and floor; ceiling <= floor always, equal only where nothing separates the views', () => {
   const P = projectLeague(teams(), { r: 0.44, n });
   for (const mode of Object.keys(UTILITY.value)) for (const id of [1, 6, 12]) {
     const v = valuePick({ market: M, pick: { season: 2027, round: 1, origRosterId: id }, n, projection: P, mode });
     assert.equal(v.market.generic, 2950); assert.ok(v.market.tier.value > 0 && v.market.tier.chance > 0);
     close(v.future.value, v.methods.B); close(v.utility.value, v.methods.D * UTILITY.value[mode]);
-    assert.ok(v.ceiling.value <= v.utility.value + 1e-9 && v.utility.value <= v.floor.value + 1e-9, `${mode} ${id}`);
-    assert.ok(v.ceiling.value <= Math.max(v.methods.B, v.methods.A) + 1e-9 && v.floor.value >= Math.min(v.methods.A, v.methods.D) - 1e-9);
+    assert.ok(v.ceiling.value <= v.utility.value + 1e-9 && v.ceiling.value <= v.methods.B + 1e-9, `${mode} ${id}: never pay above your value or the expected worth`);
+    assert.ok(v.floor.value >= v.utility.value - 1e-9 && v.floor.value >= v.methods.B - 1e-9, `${mode} ${id}: never sell below your value or the expected worth`);
+    assert.ok(v.floor.value - v.ceiling.value > 50, `${mode} ${id}: a real gap between buying and selling while the slot is uncertain (${v.ceiling.value} / ${v.floor.value})`);
+    assert.ok(v.range.low <= v.methods.A && v.range.low <= v.methods.D && v.range.high >= v.methods.B);
+  }
+  const mid = valuePick({ market: M, pick: { season: 2027, round: 1, origRosterId: 6 }, n, projection: P, mode: 'middle' });
+  assert.ok(mid.ceiling.value < mid.floor.value, 'middle mode no longer collapses to one number');
+  const contender = valuePick({ market: M, pick: { season: 2027, round: 1, origRosterId: 1 }, n, projection: P, mode: 'contend' });
+  assert.ok(contender.floor.value >= contender.methods.B - 1e-9 && contender.floor.value > 1.4 * 2950, 'a contender does not sell the weakest team\'s first near a generic price');
+  for (const [pick, why] of [[{ season: 2027, round: 1, origRosterId: 6, slot: 6 }, 'known slot'], [{ season: 2027, round: 2, origRosterId: 6 }, 'one row for the round'], [{ season: 2027, round: 1 }, 'nothing known']]) {
+    const e = valuePick({ market: M, pick, n, projection: P, mode: 'middle' }); close(e.ceiling.value, e.floor.value); // equal only where nothing separates the views
+    assert.ok(why);
   }
   const build = valuePick({ market: M, pick: { season: 2027, round: 1, origRosterId: 1 }, n, projection: P, mode: 'build' }), win = valuePick({ market: M, pick: { season: 2027, round: 1, origRosterId: 1 }, n, projection: P, mode: 'contend' });
   assert.ok(build.utility.value > win.utility.value);
@@ -130,13 +140,21 @@ test('saved provider rows (2026-12-26): the generic row sits between Late and Mi
   }
 });
 
-test('simulation: fixed seed gives the same result; the projection is unbiased against the slot realised, the generic row is not', () => {
+// IDENTITY CHECK, not evidence: every simulated season fills each slot once and the slot matrix is doubly stochastic, so league-wide B has no bias, A's bias is
+// generic minus the equal mix and the unbiased blend weight is 1, for any r and any draft rule. The evidence is the per-strength and out-of-sample tables (simulate.mjs).
+test('simulation identities: fixed seed gives the same result; league-wide B bias 0, A bias = generic - equal mix, unbiased blend weight 1', () => {
   const a = evaluate({ n: 12, leagues: 150, at: [0, 9] }), b = evaluate({ n: 12, leagues: 150, at: [0, 9] });
   assert.deepEqual(a, b);
   for (const x of a) {
     assert.ok(Math.abs(x.all.B.bias) < 15, 'B averages to the realised slot price within each league');
     assert.ok(x.all.A.bias < -500, 'the generic row is below the average slot price');
-    assert.ok(x.all.B.rmse < x.all.A.rmse && x.all.B.rmse <= x.all.D.rmse, 'B forecasts the realised slot best');
     close(x.cUnbiased, 1, 1e-3);
   }
+});
+
+test('simulation evidence: B is calibrated by strength group under reverse standings and over-confident under a toilet bowl', () => {
+  const [pre] = evaluate({ n: 12, leagues: 600, at: [0] }), [toilet] = evaluate({ n: 12, rule: 'toilet', leagues: 600, at: [9] });
+  for (const g of ['weakest', 'middle', 'strongest']) assert.ok(Math.abs(pre.byStrength[g].B.bias) < 150, `${g}: ${pre.byStrength[g].B.bias}`);
+  assert.ok(pre.byStrength.weakest.A.bias - pre.all.A.bias < -300 && pre.byStrength.strongest.A.bias - pre.all.A.bias > 300, 'the generic row cannot tell weak from strong');
+  assert.ok(toilet.byStrength.weakest.B.bias > 150 && toilet.slopeVonB < 0.9, 'with the standings r a toilet bowl is over-confident');
 });

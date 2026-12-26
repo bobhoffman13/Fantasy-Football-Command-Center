@@ -82,7 +82,10 @@ export function evaluate({ n = 12, rule = 'standings', leagues = 2000, seed = 20
 const GRID = Array.from({ length: 40 }, (_, k) => Math.min(0.99, 0.025 * (k + 1)));
 function summarise(rows, n, w, r) {
   const keys = ['A', 'B', 'C', 'D', 'Dmult'], third = (i) => (i < n / 3 ? 'weakest' : i < 2 * n / 3 ? 'middle' : 'strongest'), out = { w, modelR: r, count: rows.length, meanV: sum(rows.map((x) => x.V)) / rows.length };
-  const stat = (list) => Object.fromEntries(keys.map((k) => { const e = list.map((x) => x.m[k] - x.V); return [k, { bias: sum(e) / e.length, rmse: Math.sqrt(sum(e.map((x) => x * x)) / e.length) }]; }));
+  // shift: each method's league-wide mean error. It is an identity (generic minus equal mix for A, 0 for B), so RMSE is also given with it removed:
+  // what is left is the part of the error that comes from telling weak from strong teams apart
+  const shift = Object.fromEntries(keys.map((k) => [k, sum(rows.map((x) => x.m[k] - x.V)) / rows.length]));
+  const stat = (list) => Object.fromEntries(keys.map((k) => { const e = list.map((x) => x.m[k] - x.V); return [k, { bias: sum(e) / e.length, rmse: Math.sqrt(sum(e.map((x) => x * x)) / e.length), rmseShifted: Math.sqrt(sum(e.map((x) => (x - shift[k]) ** 2)) / e.length), biasShifted: sum(e) / e.length - shift[k] }]; }));
   out.all = stat(rows); out.byStrength = Object.fromEntries(['weakest', 'middle', 'strongest'].map((g) => [g, stat(rows.filter((x) => third(x.i) === g))]));
   out.realisedBy = Object.fromEntries(['weakest', 'middle', 'strongest'].map((g) => { const l = rows.filter((x) => third(x.i) === g); return [g, { V: sum(l.map((x) => x.V)) / l.length, slot: sum(l.map((x) => x.slot)) / l.length, expectedSlot: sum(l.map((x) => x.m.expectedSlot)) / l.length }]; }));
   const G = ROWS.generic, dx = rows.map((x) => x.m.B - G), dy = rows.map((x) => x.V - G);
@@ -117,9 +120,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`\n== ${n} teams, ${rule} ==`);
     console.log('games | model r | fitted r | mean conf | bias A / B / C / D / Dmult | RMSE A / B / C / D / Dmult | slope V on B | c unbiased | c MSE | strongest P(early) model / real | weakest P(early) model / real');
     for (const x of e) console.log([x.w, x.modelR.toFixed(2), x.fittedR.toFixed(2), x.confidence.toFixed(2), ['A', 'B', 'C', 'D', 'Dmult'].map((k) => f(x.all[k].bias)).join(' / '), ['A', 'B', 'C', 'D', 'Dmult'].map((k) => f(x.all[k].rmse)).join(' / '), x.slopeVonB.toFixed(2), x.cUnbiased.toFixed(2), x.cMse.toFixed(2), `${x.strongestEarly.model.toFixed(3)} / ${x.strongestEarly.realised.toFixed(3)}`, `${x.weakestEarly.model.toFixed(3)} / ${x.weakestEarly.realised.toFixed(3)}`].join(' | '));
-    if (n === 12 && rule === 'standings') for (const x of e.filter((y) => [0, 9].includes(y.w))) {
-      console.log(`  by strength after ${x.w} games (bias A / B / C / D):`, Object.entries(x.byStrength).map(([g, s]) => `${g} ${['A', 'B', 'C', 'D'].map((k) => f(s[k].bias)).join(' / ')}`).join('; '));
-      console.log('  realised vs expected slot:', Object.entries(x.realisedBy).map(([g, s]) => `${g} ${s.slot.toFixed(2)} vs ${s.expectedSlot.toFixed(2)}`).join('; '));
-    }
+    console.log('games | RMSE with the league-wide shift removed A / B / C / D | B bias weakest / middle / strongest third | realised minus expected slot weakest / middle / strongest | A bias minus shift weakest / strongest');
+    for (const x of e) console.log([x.w, ['A', 'B', 'C', 'D'].map((k) => f(x.all[k].rmseShifted)).join(' / '), ['weakest', 'middle', 'strongest'].map((g) => f(x.byStrength[g].B.bias)).join(' / '),
+      ['weakest', 'middle', 'strongest'].map((g) => (x.realisedBy[g].slot - x.realisedBy[g].expectedSlot).toFixed(2)).join(' / '), `${f(x.byStrength.weakest.A.biasShifted)} / ${f(x.byStrength.strongest.A.biasShifted)}`].join(' | '));
   }
 }

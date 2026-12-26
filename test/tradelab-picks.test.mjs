@@ -2,7 +2,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { launch, phone, json, settle } from './audit/platform/harness.mjs';
-import { marketPickValue, comparePicks } from '../js/lib/tradelab.js';
+import { marketPickValue, comparePicks, weeksPlayedOf } from '../js/lib/tradelab.js';
 import * as valuation from '../prototypes/trade/c-picks/valuation.mjs';
 import * as desk from '../prototypes/trade/d-trades/desk.mjs';
 import * as picksMod from '../prototypes/trade/c-picks/picks.mjs';
@@ -159,10 +159,61 @@ test('your picks are valued four ways; a pick you hold from another team follows
   assert.equal(mine.key, '2027.1.12'); assert.match(fromWeakest.label, /from Invented|from team 1/);
   assert.ok(fromWeakest.v.methods.B > mine.v.methods.B, 'the weakest team\'s first, held by the strongest team, is projected early');
   const y28 = out.rows.find((r) => r.key === '2028.1.12');
-  assert.equal(y28.v.methods.A, 2400, 'a season with its own row is used as it is'); assert.match(y28.text, /generic .* projected .* blend .* market-consistent .* pay at most .* sell for at least/i);
-  assert.equal(mine.v.methods.A, null, 'these rows have Early / Mid / Late for 2027 but no plain 2027 1st: no generic is invented'); assert.match(mine.text, /no generic row/);
+  assert.equal(y28.v.methods.A, 2400, 'a season with its own row is used as it is'); assert.match(y28.text, /plain market price 2,400; price for this pick .*; expected worth once the draft order is known .*; how sure we are of the slot: \w+/);
+  assert.match(y28.text, /Rough guide, not advice: buying above .* or selling below .* looks poor for you\./);
+  assert.doesNotMatch(out.rows.map((r) => r.text).join(' '), /blend|market-consistent|% known/);
+  assert.equal(mine.v.methods.A, null, 'these rows have Early / Mid / Late for 2027 but no plain 2027 1st: no generic is invented'); assert.match(mine.text, /FantasyCalc lists no plain price/);
   for (const r of out.rows) assert.ok(r.v.ceiling.value <= r.v.utility.value && r.v.utility.value <= r.v.floor.value);
   const swapped = { ...b, L: { ...b.L, teams: [...b.L.teams].reverse() } }, again = comparePicks(swapped, ROWS, pickParams, { picksMod, leagueMod, valuation }, { mode: 'contend' });
   assert.deepEqual(again.rows.map((r) => r.v.methods), out.rows.map((r) => r.v.methods), 'the order of the team list changes nothing');
   assert.equal(comparePicks(b, null, pickParams, { picksMod, leagueMod, valuation }), null);
+});
+
+// ---- the projection's confidence follows the records it projects from, in season and out of it
+const withRecords = (b, games, status = 'in_season') => { b.L.league = { ...b.L.league, status }; b.L.teams.forEach((t, i) => { t.record = { wins: Math.round(games * i / (b.L.teams.length - 1)), losses: games - Math.round(games * i / (b.L.teams.length - 1)), ties: 0 }; t.strength = 10 * t.record.wins / Math.max(1, games) + i / 100; }); return b; };
+const FIRSTS = [{ name: '2027 1st (Early)', value: 5300 }, { name: '2027 1st (Mid)', value: 3500 }, { name: '2027 1st', value: 2950 }, { name: '2027 1st (Late)', value: 2750 }];
+
+test('weeks played come from the records: the off-season keeps the finished season; the league status alone changes nothing', () => {
+  assert.equal(weeksPlayedOf(withRecords(league({ teams: 12 }), 14), leagueMod), 14);
+  assert.equal(weeksPlayedOf(withRecords(league({ teams: 12 }), 6), leagueMod), 6);
+  assert.equal(weeksPlayedOf(league({ teams: 12 }), leagueMod), 0, 'no records: nothing played');
+  assert.equal(weeksPlayedOf(withRecords(league({ teams: 12 }), 14, 'complete'), leagueMod), 14);
+  const two = withRecords(league({ teams: 12 }), 28); two.L.league.settings = { ...two.L.league.settings, league_average_match: 1 };
+  assert.equal(weeksPlayedOf(two, leagueMod), 14, 'a league with a game against the median plays two games a week');
+});
+
+test('off-season before the rookie draft: the finished records settle the projection (was: pre-season confidence)', () => {
+  const b = withRecords(league({ teams: 12 }), 14); b.me = 12; b.inSeason = false; b.offseason = true;
+  b.L.teams[11].picks = [{ season: 2027, round: 1, origRosterId: 1 }, { season: 2027, round: 1, origRosterId: 12 }];
+  const out = comparePicks(b, FIRSTS, pickParams, { picksMod, leagueMod, valuation });
+  const weakest = out.rows.find((r) => r.from === 1).v, strongest = out.rows.find((r) => r.from === 12).v;
+  assert.ok(weakest.methods.B > 5250 && strongest.methods.B < 2800, `settled order: ${weakest.methods.B} / ${strongest.methods.B}`);
+  assert.ok(weakest.confidence > 0.95);
+  const m = marketPickValue(b, FIRSTS, pickParams, mods), early = withRecords(league({ teams: 12 }), 0); early.inSeason = false;
+  const pre = marketPickValue(early, FIRSTS, pickParams, mods);
+  assert.ok(m.pickValue({ season: 2027, round: 1, origRosterId: 1 }).market > pre.pickValue({ season: 2027, round: 1, origRosterId: 1 }).market + 300, 'the lab\'s own pick prices use the same weeks played');
+});
+
+test('a slot confirmed by Sleeper\'s draft order is used as known; a pick of a later draft or a slot the league lacks is not', () => {
+  const b = league({ teams: 12 }); b.me = 12; b.draftSlots = new Map([[12, 2], [5, 40]]);
+  b.L.teams[11].picks = [{ season: 2027, round: 1, origRosterId: 12 }, { season: 2028, round: 1, origRosterId: 12 }];
+  b.L.teams[4].picks = [{ season: 2027, round: 1, origRosterId: 5 }];
+  const out = comparePicks(b, FIRSTS, pickParams, { picksMod, leagueMod, valuation });
+  const now = out.rows.find((r) => r.key === '2027.1.12').v;
+  assert.equal(now.confidence, 1); assert.equal(now.methods.B, 5300); assert.equal(now.methods.D, 5300);
+  assert.ok(out.rows.find((r) => r.key === '2028.1.12').v.confidence < 1, 'the 2028 pick is still projected');
+  const m = marketPickValue(b, FIRSTS, pickParams, mods), board = picksMod.createPicks({ params: pickParams, league: b.L.league, teams: b.L.teams, nextDraft: 2027 });
+  assert.ok(Math.abs(m.pickValue({ season: 2027, round: 1, origRosterId: 12 }).market - 5300) < 1e-6, 'the lab prices it as the confirmed slot');
+  assert.equal(board.slotsOf({ season: 2027, round: 1, origRosterId: 5 }).length, 12);
+  assert.ok(m.pickValue({ season: 2027, round: 1, origRosterId: 5 }).market < 5300, 'slot 40 does not exist with 12 teams: projected as before');
+});
+
+test('the card says why a pick is valued as any team\'s pick, and shows only the plain market price then', () => {
+  const b = league({ teams: 12 }); b.me = 12; b.L.teams[11].picks = [{ season: 2027, round: 1, origRosterId: 77 }];
+  const [row] = comparePicks(b, FIRSTS, pickParams, { picksMod, leagueMod, valuation }).rows;
+  assert.match(row.text, /^2027 round 1 \(from team 77\): plain market price 2,950\. The original team 77 is not in this league, so it is valued as a generic pick\./);
+  assert.doesNotMatch(row.text, /3,850|expected worth/, 'no projected number for a pick nobody can project');
+  b.L.teams[11].picks = [{ season: 2028, round: 1, origRosterId: 1 }];
+  const [later] = comparePicks(b, [...FIRSTS, { name: '2028 1st', value: 2430 }], pickParams, { picksMod, leagueMod, valuation }).rows;
+  assert.match(later.text, /2028 has no Early \/ Mid \/ Late rows: the 2027 shape is used, scaled to the 2028 generic price \(ASSUMPTION/, 'a borrowed tier shape is said on the card');
 });

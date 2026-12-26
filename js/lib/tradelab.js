@@ -65,13 +65,14 @@ export function marketPickValue(built, rows, picksParams, { desk, picksMod, leag
   const L = built?.L; if (!rows?.length || !picksParams || !L || leagueMod.leagueKind(L.league) !== 'dynasty' || !built.list?.size) return null;
   const format = leagueMod.isSuperflex(L.league) ? 'superflex' : 'oneQb', prices = picksMod.pricesFromNames(rows, { source: 'FantasyCalc', format, n: L.teams.length });
   if (!prices.used) return null;
-  const board = picksMod.createPicks({ params: picksParams, league: L.league, teams: L.teams, nextDraft: leagueMod.nextDraftOf(L), prices, weeksPlayed: built.inSeason ? Math.max(0, built.week - 1) : 0 }); // the record firms up the slot as weeks are played
+  const board = picksMod.createPicks({ params: picksParams, league: L.league, teams: L.teams, nextDraft: leagueMod.nextDraftOf(L), prices, weeksPlayed: weeksPlayedOf(built, leagueMod) }); // the record firms up the slot as weeks are played
   const values = [...built.list.values()].filter((v) => v > 0).sort((a, b) => b - a), last = Math.max(values.length, desk.CURVE.unlisted);
   const rankOf = (x) => { if (x >= values[0]) return 1; for (let i = 0; i + 1 < values.length; i++) if (x >= values[i + 1]) return i + 1 + (values[i] - x) / (values[i] - values[i + 1] || 1); return last; };
   const seen = new Map(); let priced = 0, fallback = 0;
+  const nextDraft = leagueMod.nextDraftOf(L);
   const pickValue = (pick) => {
     const k = desk.keyOf(pick); if (seen.has(k)) return seen.get(k);
-    const v = board.pickValue(pick), e = board.evaluate(pick); let out = v;
+    const q = withConfirmedSlot(built, pick, nextDraft), v = board.pickValue(q), e = board.evaluate(q); let out = v;
     if (e.status !== 'used' && e.market > 0 && e.price > 0) { const price = desk.rankToValue(rankOf(e.market)); out = { ...v, price, price12: v.price12 * (price / e.price), price24: v.price24 * (price / e.price), market: e.market, source: 'FantasyCalc' }; priced++; }
     else if (e.status !== 'used') fallback++;
     seen.set(k, out); return out;
@@ -85,18 +86,36 @@ export function marketPickValue(built, rows, picksParams, { desk, picksMod, leag
 export function comparePicks(built, rows, picksParams, { picksMod, leagueMod, valuation }, { mode = 'middle' } = {}) {
   const L = built?.L; if (!rows?.length || !picksParams || !L || leagueMod.leagueKind(L.league) !== 'dynasty') return null;
   const n = L.teams.length, market = valuation.readMarket(rows, { n }); if (!Object.keys(market).length) return null;
-  const nextDraft = leagueMod.nextDraftOf(L), board = picksMod.createPicks({ params: picksParams, league: L.league, teams: L.teams, nextDraft, weeksPlayed: built.inSeason ? Math.max(0, built.week - 1) : 0 });
+  const nextDraft = leagueMod.nextDraftOf(L), board = picksMod.createPicks({ params: picksParams, league: L.league, teams: L.teams, nextDraft, weeksPlayed: weeksPlayedOf(built, leagueMod) });
   const strengths = L.teams.map((t) => ({ rosterId: t.rosterId, strength: t.strength })), byAhead = new Map(), teamIds = L.teams.map((t) => t.rosterId), name = (id) => L.teams.find((t) => t.rosterId === id)?.name ?? `team ${id}`;
   const projection = (ahead) => { if (!byAhead.has(ahead)) byAhead.set(ahead, valuation.projectLeague(strengths, { r: board.correlationAt(ahead), n })); return byAhead.get(ahead); };
   const mine = (L.teams.find((t) => t.rosterId === built.me)?.picks ?? []).filter((p) => !p.used && Number(p.season) >= nextDraft).sort((a, b) => a.season - b.season || a.round - b.round);
   const out = mine.map((p) => {
-    const v = valuation.valuePick({ market, pick: p, n, nextDraft, projection: projection(Math.max(0, p.season - nextDraft)), mode, teamIds }), label = `${p.season} round ${p.round}${p.origRosterId !== built.me ? ` (from ${name(p.origRosterId)})` : ''}`;
+    const v = valuation.valuePick({ market, pick: withConfirmedSlot(built, p, nextDraft), n, nextDraft, projection: projection(Math.max(0, p.season - nextDraft)), mode, teamIds }), label = `${p.season} round ${p.round}${p.origRosterId !== built.me ? ` (from ${name(p.origRosterId)})` : ''}`;
     return { key: `${p.season}.${p.round}.${p.origRosterId}`, label, from: p.origRosterId, v, text: valuation.describe(v, label) };
   });
-  return { rows: out, mode, notes: [
-    'Generic: FantasyCalc\'s plain row, whoever\'s pick it is. Projected: chance of each slot from the original team\'s strength times FantasyCalc\'s Early / Mid / Late rows.',
-    'Blend and market-consistent: between the two, closer to projected the more of the slot is already known. FantasyCalc prices a pick of unknown slot well below the average of its Early, Mid and Late rows; whether that is a real discount or a quirk of its data is not known, so both views are shown.',
-    `Pay at most / sell for at least: your ${mode} reading moves your own value by ${Math.round(100 * (valuation.UTILITY.value[mode] - 1))}% (a judgement, not measured).`] };
+  return { rows: out, mode, weeksPlayed: weeksPlayedOf(built, leagueMod), notes: [
+    'Plain market price: what FantasyCalc lists for a pick of that round and year, whoever\'s pick it is. Expected worth: what the pick should be worth once the draft order is known, from how strong its original team is.',
+    'Price for this pick: in between; the surer we are of the slot, the closer it is to the expected worth. FantasyCalc lists a pick of unknown slot well below the average of its Early, Mid and Late prices. Whether that is a real discount or a quirk of its data is not known, so both are shown.',
+    `The buy and sell figures are a rough guide, not advice. Your direction (${mode}) moves your own value by ${Math.round(100 * (valuation.UTILITY.value[mode] - 1))}%, a judgement, not measured.`] };
+}
+
+// Games played that decide the next draft, from the records themselves (median of wins + losses + ties, per weekly game), so the projection's confidence
+// always matches the strength it projects from (adapter.mjs: the record after 3 games). Out of season Sleeper keeps the finished records, so the order is
+// then as settled as the regular season makes it (14 games: r 0.99). Not the league's status: a complete league without records has no record-based strength.
+// Playoff results are not read: for playoff teams only Sleeper's confirmed draft order (built.draftSlots) settles the slot.
+export function weeksPlayedOf(built, leagueMod) {
+  const L = built?.L; if (!L) return 0;
+  const g = L.teams.map((t) => Number(t.record?.wins ?? 0) + Number(t.record?.losses ?? 0) + Number(t.record?.ties ?? 0)).filter(Number.isFinite).sort((a, b) => a - b);
+  if (!g.length) return 0;
+  const median = (g[(g.length - 1) >> 1] + g[g.length >> 1]) / 2;
+  return Math.max(0, Math.round(median / leagueMod.gamesPerWeek(L.league)));
+}
+// A confirmed slot for a pick of the next draft: built.draftSlots, Map(original roster id -> slot in the round), from Sleeper's draft (slot_to_roster_id)
+// when the caller has it. The lab view does not load it yet, so today every pick is projected.
+export function withConfirmedSlot(built, pick, nextDraft) {
+  const s = built?.draftSlots?.get?.(Number(pick?.origRosterId)), n = built?.L?.teams?.length ?? 0;
+  return !pick?.slot && Number(pick?.season) === Number(nextDraft) && Number.isInteger(s) && s >= 1 && s <= n ? { ...pick, slot: s } : pick;
 }
 
 // Rules of the league that make every proposal impossible today (the engine would reject each one with the same reason).

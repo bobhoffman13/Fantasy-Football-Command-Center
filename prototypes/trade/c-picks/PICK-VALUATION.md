@@ -30,19 +30,18 @@ The half-PPR rows reproduce the numbers above exactly; the other settings differ
 
 | Round (SF 12, half PPR, 2027) | Early | Mid | generic | Late | equal mix | k = generic / mix | generic's place from Late (0) to Mid (1) | weight on Early and on Mid that reproduces generic |
 |---|---|---|---|---|---|---|---|---|
-| 1st | 5,347 | 3,520 | 2,966 | 2,772 | 3,880 | 0.764 | 0.26 | 0.058 each (Late 0.88) |
+| 1st | 5,347 | 3,520 | 2,966 | 2,772 | 3,880 | 0.764 | 0.26 | 0.058 each (Late 0.88; any mix needs Late 74% to 92.5%) |
 | 2nd | 2,278 | 1,936 | 1,777 | 1,620 | 1,945 | 0.914 | 0.50 | 0.161 |
 | 3rd | 1,379 | 1,191 | 1,141 | 1,055 | 1,208 | 0.944 | 0.63 | 0.187 |
 | 4th | 944 | 850 | 829 | 786 | 860 | 0.964 | 0.67 | 0.194 |
 
 - In **every round, every format and every league size** the generic row sits between Late and Mid. It is not between Mid and Early, nor at the equal mix.
 - The ratios are the **same to three decimals** in superflex and 1QB and in 10, 12 and 14 teams (k = 0.764 or 0.765 for a 1st everywhere), and the values change by
-  only about 1% from 10 to 14 teams. The provider's pick rows are one curve times a scale factor per setting; they are not measured separately per league
-  size or format. An "Early 1st" means the same value in a 10-team league (picks 1 to 3) and a 14-team league (1 to 4).
+  only about 1% from 10 to 14 teams. This is consistent with one fixed curve times a scale factor per setting, rather than rows measured separately per league size or format (the provider does not say). An "Early 1st" means the same value in a 10-team league (picks 1 to 3) and a 14-team league (1 to 4).
 - **30-day trend** (the provider's own field): the three tier rows rose 4.1 to 5.7% in 30 days, the generic row 0.7% (+21). If the generic row were the
   same picks as the tier rows in a fixed mix, they would move together. They do not, so the generic and the tier rows behave like separately
   estimated series, at least over time.
-- To reproduce the generic price from the tier rows, a pick of unknown slot would have to be Late 88% of the time. Equivalently: the strongest team's own
+- To reproduce the generic price from the tier rows, a pick of unknown slot would have to be Late at least 74% of the time (74% if all the rest is Mid, 92.5% if all the rest is Early, 88% with equal Early and Mid). Equivalently: the strongest team's own
   projection falls to the generic price only at r = 0.63 (the lab's r after about 3 games); the second strongest at 0.78, the third at 0.89 (MEASURED, `gap.mjs`).
 - The discount (1 - k) shrinks with the round: 24%, 9%, 6%, 4%. It grows with the spread of the tiers (coefficient of variation of the equal mix 0.28, 0.14,
   0.11, 0.075) roughly in proportion (1 - k is 0.84, 0.62, 0.51, 0.49 of it). This fits an uncertainty discount, but also a selection effect that matters most where tiers differ most.
@@ -67,10 +66,14 @@ Conclusion: **the gap cannot be attributed to an uncertainty discount alone.** A
   is worth far more than the Late tail costs. B is the right expectation if the slot chances are right; it is not a price at the expected slot.
 - **Is the strongest team's chance of an Early pick realistic?** At the pre-season r = 0.44 the model gives 9.3% (12 teams); the simulation (section 4)
   realises 8.2%. The engine's correlation was also checked on real leagues before (picks.json `check`: chance of staying in the bottom four, model 0.503,
-  measured 0.503, REAL). After week 3 the model's 2.0% is below the simulation's 3.8% (see 4.3).
+  measured 0.503, REAL). After week 3 the model's 2.0% is below the simulation's 3.8% (see 4.2, point 5).
 - **Today's date.** The headline 4,639 / 3,908 / 3,204 is the pre-season r 0.44. On 2026-12-26 the lab (in-season, week 17) uses r 0.99 and the weakest
-  team's first is priced 5,347, the strongest's 2,772. **Defect found, not fixed:** once Sleeper's season type becomes "off" (after the NFL season, before
-  the rookie draft) `runTradeLab` passes `weeksPlayed: 0`, so the projection falls back to the pre-season 0.44 although the order is settled. Proposed fix for the lead.
+  team's first is priced 5,347, the strongest's 2,772. **Defect found and fixed (review round 1):** once Sleeper's season type became "off" (after the NFL
+  season, before the rookie draft) `runTradeLab` passed `weeksPlayed: 0`, so the projection fell back to the pre-season 0.44 (weakest 4,639 instead of 5,347,
+  strongest 3,204 instead of 2,772) while the strength still came from the full record. Weeks played now come from the records themselves (`weeksPlayedOf`:
+  median of wins + losses + ties per weekly game), so confidence always matches the strength it projects from, in season and out of it. A slot confirmed by
+  Sleeper's draft order is used as known (`withConfirmedSlot`, `built.draftSlots`), but the lab view does not load Sleeper's draft object yet: the app has the
+  calls (draft screen), the lab does not use them. Playoff results are not read either, so after the season r 0.99 still misplaces playoff teams a little (4.2).
 
 ### 2.4 Provider statement (could not be checked)
 
@@ -114,34 +117,50 @@ The two constants were fitted by grid search so that the best-fitting r is 0.44 
 **Target:** the tier price of the slot each pick became, on today's rows: "what it would cost today if its slot were known". So the experiment measures the
 slot question only, not the market's drift toward the draft. 4,000 leagues (12 teams, standings), 2,000 otherwise.
 
-### 4.1 12 teams, reverse standings (playoff teams by playoff result, champion last)
+### 4.1 Headline: calibration by strength group (12 teams, reverse standings, playoff teams by playoff result)
 
-| games | lab r | best-fit r | mean c | bias A / B / C / D | RMSE A / B / C / D | slope realised on B | strongest P(Early) model / realised |
-|---|---|---|---|---|---|---|---|
-| 0 | 0.44 | 0.48 | 0.17 | -914 / 0 / -755 / -755 | 1,416 / 987 / 1,289 / 1,276 | 1.10 | 0.093 / 0.082 |
-| 3 | 0.66 | 0.60 | 0.41 | -914 / 0 / -534 / -536 | 1,416 / 909 / 1,091 / 1,080 | 0.94 | 0.020 / 0.038 |
-| 6 | 0.75 | 0.73 | 0.54 | -914 / 0 / -409 / -411 | 1,416 / 806 / 945 / 935 | 0.99 | 0.005 / 0.007 |
-| 9 | 0.82 | 0.80 | 0.66 | -914 / 0 / -303 / -305 | 1,416 / 700 / 801 / 792 | 1.03 | 0.001 / 0.001 |
-| 12 | 0.92 | 0.88 | 0.84 | -914 / 0 / -132 / -134 | 1,416 / 577 / 600 / 597 | 0.99 | 0 / 0 |
-| 14 | 0.99 | 0.93 | 0.98 | -914 / 0 / -12 / -11 | 1,416 / 441 / 438 / 439 | 0.95 | 0 / 0 |
+**Read this first: what is and is not evidence.** Every simulated season fills each slot exactly once, and the slot chances of `projectLeague` add up to
+one per slot across the league (a doubly stochastic matrix). So **league-wide** B's bias is 0, A's bias is the generic row minus the equal mix (-914), and the
+blend weight that makes C unbiased is 1.00, for any r and any draft rule: these are **arithmetic identities, not findings** (the toilet-bowl world shows the
+same 0). The world's two constants were also fitted so that the lab's r is right at 0 and 9 games. The non-circular evidence is: the bias **within
+strength groups** (below), the out-of-sample weeks 3 and 6, the over-confidence under other draft rules (4.3), and the market observations of section 2.
 
-By strength, pre-season (bias A / B / C / D): weakest third -1,436 / -56 / -1,143 / -1,080; middle -884 / 11 / -784 / -787; strongest -420 / 45 / -337 / -397.
-Realised against expected slot: weakest 4.72 vs 4.89, middle 6.53 vs 6.50, strongest 8.25 vs 8.11. After 9 games the same within 0.25 of a slot.
+| games | lab r | best-fit r | B bias weakest / middle / strongest third | realised minus expected slot, same groups | A bias minus its constant shift, weakest / strongest | strongest team P(Early) model / realised |
+|---|---|---|---|---|---|---|
+| 0 | 0.44 | 0.48 | -56 / 11 / 45 | -0.17 / 0.03 / 0.14 | -523 / +493 | 0.093 / 0.082 |
+| 3 (out of sample) | 0.66 | 0.60 | 25 / 8 / -33 | 0.11 / 0.08 / -0.19 | -717 / +657 | 0.020 / 0.038 |
+| 6 (out of sample) | 0.75 | 0.73 | -9 / 28 / -18 | 0.00 / 0.15 / -0.15 | -883 / +776 | 0.005 / 0.007 |
+| 9 | 0.82 | 0.80 | -62 / 72 / -10 | -0.12 / 0.23 / -0.11 | -1,045 / +862 | 0.001 / 0.001 |
+| 12 | 0.92 | 0.88 | -25 / 95 / -70 | -0.02 / 0.34 / -0.32 | -1,198 / +913 | 0 / 0 |
+| 14 | 0.99 | 0.93 | 49 / 101 / -150 | 0.05 / 0.45 / -0.50 | -1,357 / +932 | 0 / 0 |
 
-**10 and 14 teams** (standings) give the same picture: A biased -803 (10) and -809 (14); B unbiased with the lowest RMSE at every week; slopes 0.95 to 1.09.
+B stays within about 100 of the realised price in every group up to 12 games; after 14 games the strongest third is over-valued by 150 and the middle under-valued
+(playoff results, which the lab does not read, still move them). A cannot tell weak from strong: with its constant shift removed it is still 500 to 1,350 too low
+for the weakest third and too high for the strongest. 10 and 14 teams: B group biases within 60 up to 12 games in both, same pattern.
 
-### 4.2 What this shows
+### 4.2 Accuracy, and what part of it is only the constant shift
 
-1. **B is an unbiased and the most accurate forecast of the slot a pick becomes**, by week, by team strength and by league size, as long as the draft order follows
-   reverse standings. Its slot chances are calibrated (slope near 1; realised slots within about 0.2 of the expected ones).
-2. **A, C and D are biased low by construction** against that target: the generic row (2,966) is 914 below the average slot price. They are not wrong as *prices*
-   (if the market really pays less for an unknown slot), but they are not forecasts of the pick's later value. The experiment cannot tell which reading is true:
-   it has no market in it.
-3. **A blend toward the generic row cannot be calibrated to be unbiased.** The confidence that makes C unbiased is exactly 1.00 in every run (B and the realised
-   price have the same league average, so any weight on G shifts the level down); the least-squares weight is 0.97 to 1.02. So **"confidence-weighted blend" is a
-   price convention, not an accuracy gain**: it should be justified as a market discount (section 2), not by forecasting.
-4. At the end of the regular season the lab's r 0.99 is too confident for playoff teams (best fit 0.93): their order still depends on the playoffs. Small in money
-   (RMSE 441, all methods equal) because playoff teams are all Mid or Late.
+| games | RMSE A / B / C / D | RMSE with each method's league-wide shift removed A / B / C / D |
+|---|---|---|
+| 0 | 1,416 / 987 / 1,289 / 1,276 | 1,082 / 987 / 1,045 / 1,029 |
+| 3 | 1,416 / 909 / 1,091 / 1,080 | 1,082 / 909 / 952 / 938 |
+| 6 | 1,416 / 806 / 945 / 935 | 1,082 / 806 / 852 / 839 |
+| 9 | 1,416 / 700 / 801 / 792 | 1,082 / 700 / 742 / 731 |
+| 12 | 1,416 / 577 / 600 / 597 | 1,082 / 577 / 585 / 582 |
+| 14 | 1,416 / 441 / 438 / 439 | 1,082 / 441 / 438 / 439 |
+
+1. **Most of the gap in RMSE between A, C, D and B is the constant shift** (the identity above), not forecasting skill. With the shift removed B is still best
+   up to 12 games, but by less: against D by about 4% from 0 to 9 games and 1% at 12; against A by 9% at 0 games and 35% at 9.
+2. **B does not have the lowest RMSE at every week.** After 14 games it is narrowly worst: 12 teams 441 against C 438 and D 439; 10 teams 366 against 365; 14 teams
+   398 against 397. Once the regular season is over, a little shrinkage toward the middle helps, because the playoffs still move playoff teams.
+3. **A, C and D are lower than the realised slot price by construction**, because the generic row is. That does not make them wrong as *prices* (the market may
+   really pay less for an unknown slot); it means they are not forecasts of the pick's later value. The experiment has no market in it and cannot tell which reading is true.
+4. **A blend toward the generic row cannot be justified by accuracy.** That the unbiased blend weight is 1.00 is an identity; the least-squares weight is 0.97 to 1.02
+   under reverse standings (0.83 to 0.95 under the other rules, i.e. only where the slot chances themselves are over-confident). So C and D are price conventions,
+   to be justified as a market discount (section 2), not by forecasting.
+5. The slot chances are calibrated in this world (slope of realised on B 0.94 to 1.10; realised slots within 0.25 of the expected up to 9 games). Since the world was
+   fitted to the lab's r at 0 and 9 games, only weeks 3 and 6 are an outside check: there the simulation's best-fit r is 0.60 and 0.73 against the lab's 0.66
+   and 0.75, so the lab's week-3 projection is slightly over-confident in this world (strongest team P(Early) 2.0% against 3.8%).
 
 ### 4.3 Other draft-order rules (12 teams; the lab always assumes standings)
 
@@ -168,9 +187,9 @@ How each factor is handled:
 
 | Factor | Handling |
 |---|---|
-| Exact confirmed draft position | c = 1, the slot or tier price. FantasyCalc gives only Early / Mid / Late for 2027 (and no tiers at all for 2028 and 2029); the module says "the provider prices only broad tiers". The lab does not read Sleeper's draft order yet. |
-| Completed regular season / playoffs | lab r 0.99 after week 14; MEASURED best fit 0.93 because playoff teams' order still moves (4.2 point 4). |
-| Remaining games | the lab's r by weeks played (picks.json afterWeek, REAL); simulation agrees within 0.02 after week 6 and 9, 0.06 below at week 3. |
+| Exact confirmed draft position | c = 1, the slot or tier price, via `built.draftSlots` (Sleeper's slot_to_roster_id; tested). The lab view does not load the draft object yet, so today this path is unused. FantasyCalc gives only Early / Mid / Late for 2027 (and no tiers for 2028 and 2029); the card says "the provider prices only broad tiers". |
+| Completed regular season / playoffs | weeks played from the records (fixed: the off-season no longer falls back to 0), so r 0.99 after 14 games, in and out of season; MEASURED best fit 0.93 because playoff teams' order still moves with playoff results, which the lab does not read (4.1). |
+| Remaining games | the lab's r by weeks played (picks.json afterWeek, REAL), weeks now counted from the records; simulation agrees within 0.02 after week 6 and 9 (9 was fitted), 0.06 below at week 3. |
 | Draft-order rules (standings, max PF / potential points, lottery, toilet bowl, commissioner-set) | MEASURED (4.3): standings calibrated; the others over-confident with the standings r. Commissioner-set: only an exact order helps (c = 1); otherwise unknown, fall back toward generic. |
 | League size | 10 / 12 / 14 measured, same conclusions. Provider rows do not change with size (2.1). |
 | Original team strength / roster depth | the lab's strength (roster value of the 10 best before 3 games, record after). Depth beyond the 10 best: not used (ASSUMPTION). |
@@ -181,7 +200,7 @@ How each factor is handled:
 | Performance uncertainty | inside r. |
 | Market liquidity | no data (the provider's frequency fields are empty for picks): ASSUMPTION, not adjusted. |
 | Class strength | no data: ASSUMPTION that the provider's rows already hold the market's view; the lab adds none. |
-| Missing or conflicting information | unknown, foreign or conflicting original team: c = 0, i.e. the generic row, with the reason stated (tests). Tier rows without a generic row: only B is given, nothing invented. |
+| Missing or conflicting information | unknown, foreign or conflicting original team: c = 0, so the card shows only the plain market price with the reason (tests). Tier rows without a generic row: only B is given. A season without its own tier rows (2028, 2029) gets B from the 2027 tier shape scaled to its own generic row: an ASSUMPTION that can be large (2028 middle team: B 3,204 against the provider's 2,435), printed on the card. |
 
 ## 6. Time discount by round (MARKET OBSERVATION and code check)
 
@@ -216,13 +235,22 @@ C and D move most with the generic row; with no gap D equals B. A 2030 first (no
 2. **Estimated future asset value:** B, the expected price once the slot is known, on today's prices.
 3. **Personal value:** D x 0.85 (contend) / 1.0 (middle) / 1.15 (build). JUDGEMENT: a pick gives no points this season; the sizes are kept small against the market's
    own Early/Late spread (1.9x) so a mode tilts, never outweighs, the slot. The desk's mode (desk.mjs / direction.mjs, the owner's label when set) picks the row.
-4. **Most to pay (acquisition ceiling)** = min(personal value, max(B, A)). JUDGEMENT: never more than it is worth to you, and never more than the most optimistic market
-   reading, because an equal pick can then be bought elsewhere.
-5. **Least to accept (selling floor)** = max(personal value, min(A, D)). JUDGEMENT: never less than it is worth to you, and never less than anyone pays for a pick of unknown slot.
-   Always ceiling <= personal value <= floor, so the same team never buys and sells at one price.
+4 and 5 below are the buy ceiling and sell floor; also given: **market range**, from min(A, D), the lowest reading of today's market, to max(A, B), what the pick is expected to be worth.
+4 and 5. **Rough guide to buying (ceiling) and selling (floor)** (JUDGEMENT, revised after review: the first version collapsed to one number in the middle mode). With H = B (expected worth)
+   when anything is known about the slot, else A (the plain market price):
+   - most to pay = min(personal value, H): never above what the pick is worth to you, nor above what it is expected to be worth;
+   - least to accept = max(personal value, H): never below what it is worth to you, nor below what a buyer who projects the slot as we do should pay.
+   So the ceiling is never above the floor, and they are equal only where nothing separates the views: a known slot, a round priced with one row, or a pick
+   with nothing known about its slot, in the middle mode. Examples (2027 1st, pre-season r, most to pay / least to accept): weakest team's pick 3,048 / 4,639
+   for a contender, 3,585 / 4,639 middle, 4,123 / 4,639 rebuilding; strongest team's 2,516 / 3,204, 2,960 / 3,204, 3,204 / 3,404. Between the two a trade is
+   neither clearly good nor clearly bad for you. The card calls these "a rough guide, not advice".
 
-In the hidden Trade lab: "Your picks, valued four ways" (closed card) lists your own picks with A, B, C, D, the slot share known, the ceiling and the floor, on FantasyCalc's scale.
-Nothing else in the lab or the app changed; the lab's trade search still uses the existing pick prices.
+In the hidden Trade lab: "Your picks, valued four ways" (closed card) lists your own picks in plain words: plain market price (A), price for this pick (D),
+expected worth once the draft order is known (B), how sure we are of the slot (low / medium / fairly high / high), every reason and assumption, and the rough
+buy / sell guide, on FantasyCalc's scale. With nothing known about the slot it shows only the plain market price and why. **Changes outside the card:** the pick
+board (picks.mjs) now gives teams of exactly equal strength equal slot chances, which changes existing pick prices in the lab when strengths tie exactly (before,
+the order of the team list broke the tie); and weeks played now come from the records, which changes the lab's pick prices from the end of the NFL season to the
+rookie draft (section 2.3). The lab's trade search otherwise uses the existing pick prices.
 
 ## 9. Limits
 
@@ -234,12 +262,14 @@ Nothing else in the lab or the app changed; the lab's trade search still uses th
 
 ## 10. Recommendation (not a decision)
 
-1. **Show B (projected) as the estimate of what the pick will be worth**, because it is the only method that is unbiased and most accurate against the realised slot in
-   every simulated case with reverse standings.
+1. **Show B (projected) as the estimate of what the pick will be worth.** Evidence that is not an identity: it stays within about 100 of the realised price in
+   every strength group up to 12 games, its slot chances match the realised slots, and with each method's constant shift removed it still has the lowest error
+   up to 12 games. After the regular season C and D are as good or marginally better (4.2).
+
 2. **Show A (generic) as the price the market charges today**, and the gap between them as "the market's discount for an unknown slot or a quirk of its data: not known which".
 3. **If one negotiating number is wanted, use D (market-consistent)** rather than C: it equals the market at both ends, never prices below the worst reachable slot, and
    discounts once. With the rows as read C and D differ by less than 100; D is the safer rule. Neither is a better forecast than B.
-4. **Fix before relying on any of them:** the off-season r (2.3) and a rule-specific r for leagues that do not use reverse standings (4.3).
+4. **Still to fix:** a rule-specific r for leagues that do not use reverse standings (4.3), and loading Sleeper's confirmed draft order in the lab view. The off-season r is fixed.
 5. **What would change this:** a provider statement that the plain row is a typical traded pick (then A is a selection artefact and B should lead); evidence that managers
    really pay the generic price for weak teams' firsts (then D should lead); real trade data on draft-day prices against earlier generic prices (the history archive, not active).
 

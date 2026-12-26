@@ -123,10 +123,13 @@ export function methods(rows, { p = null, slot = null, n }) {
  *   market    current observable price: generic row, and the tier / slot row when the slot is known (or the most likely tier, for information)
  *   future    estimated future asset value: what the pick is expected to cost once its slot is known (method B), on today's tier prices
  *   utility   personal value: market-consistent value (D) times UTILITY[mode] (JUDGEMENT)
- *   ceiling   recommended most to pay = min(utility, max(B, A)). JUDGEMENT: never more than it is worth to you, and never more than the most
- *             optimistic market reading, because an equal pick can then be bought elsewhere for less.
- *   floor     recommended least to accept = max(utility, min(A, D)). JUDGEMENT: never less than it is worth to you, and never less than what any
- *             manager pays for a pick of unknown slot. ceiling <= utility <= floor, so the same team never buys and sells at one price.
+ *   range     market range: from min(A, D) (the lowest reading of today's market) to max(A, B) (what the pick is expected to be worth)
+ *   ceiling   rough most to pay = min(utility, H); floor: rough least to accept = max(utility, H). H = B (expected worth) when anything is known about
+ *             the slot, else A (the plain market price: with nothing known, the market's price is the only reference). JUDGEMENT:
+ *             - buying: never above what the pick is worth to you, nor above what it is expected to be worth;
+ *             - selling: never below what it is worth to you, nor below what a buyer who projects the slot as we do should pay.
+ *             So ceiling <= floor always. They are equal only where nothing separates the views: utility = H, e.g. a known slot or a round the
+ *             provider prices with one row for a team in the middle mode, or a pick with nothing known about its slot in the middle mode.
  * opts: market (readMarket), pick { season, round, origRosterId, slot?, origins? }, n, nextDraft, projection (projectLeague Map) or p, mode, teamIds.
  */
 export function valuePick({ market, pick, n = 12, nextDraft, projection = null, p = null, mode = 'middle', teamIds = null }) {
@@ -144,22 +147,27 @@ export function valuePick({ market, pick, n = 12, nextDraft, projection = null, 
   if (!M.tiered) reasons.push('The provider prices this round only with a generic row, so whose pick it is changes nothing.');
   if (pick.slot && !(rows.slots[pick.slot] > 0) && M.tiered) reasons.push(`Slot ${pick.round}.${String(pick.slot).padStart(2, '0')} is known, but the provider prices only broad tiers (${third(pick.slot, n)}), not single slots.`);
   const likely = M.tiered && dist ? ['early', 'mid', 'late'].map((t) => [t, sum(dist.filter((_, i) => third(i + 1, n) === t))]).sort((a, b) => b[1] - a[1])[0] : null;
-  const f = UTILITY.value[mode] ?? 1, base = M.D ?? M.B, U = base * f, A = M.A ?? M.B, D = M.D ?? M.B;
+  const f = UTILITY.value[mode] ?? 1, base = M.D ?? M.B, U = base * f, A = M.A ?? M.B, D = M.D ?? M.B, known = M.confidence > 0, H = known ? M.B : A;
   const tierRow = pick.slot && M.tiered ? { tier: third(pick.slot, n), value: rows.tiers[third(pick.slot, n)] } : likely ? { tier: likely[0], chance: likely[1], value: rows.tiers[likely[0]] } : null;
   return {
     status: 'open', methods: { A: M.A, B: M.B, C: M.C, D: M.D }, Dmult: M.Dmult, confidence: M.confidence, k: M.k, q: M.q, expectedSlot: M.expectedSlot, reasons,
     market: { generic: M.A, tier: tierRow, slot: pick.slot && rows.slots[pick.slot] > 0 ? rows.slots[pick.slot] : null, fromRow: rows.years ? rows.from : pick.season },
     future: { value: M.B, rule: 'expected price once the slot is known, on today\'s tier prices (method B)' },
     utility: { value: U, mode, factor: f, rule: `${M.D === null ? 'projected' : 'market-consistent'} value x ${f} for ${mode} (UTILITY, JUDGEMENT)` },
-    ceiling: { value: Math.min(U, Math.max(M.B, A)), rule: 'min(your value, max(projected, generic)) (JUDGEMENT)' },
-    floor: { value: Math.max(U, Math.min(A, D)), rule: 'max(your value, min(generic, market-consistent)) (JUDGEMENT)' },
+    range: { low: known ? Math.min(A, D) : A, high: known ? Math.max(A, M.B) : A, rule: 'from the lowest reading of today\'s market to what the pick is expected to be worth' },
+    ceiling: { value: Math.min(U, H), rule: `min(your value, ${known ? 'expected worth' : 'plain market price'}) (JUDGEMENT)` },
+    floor: { value: Math.max(U, H), rule: `max(your value, ${known ? 'expected worth' : 'plain market price'}) (JUDGEMENT)` },
   };
 }
 
-/** Plain words for the trade lab. */
+const SURE = [[0.9, 'high'], [0.6, 'fairly high'], [0.25, 'medium'], [0, 'low']];
+/** Plain words for the trade lab: the numbers a manager knows, every reason and assumption printed, the buy / sell figures as a rough guide. */
 export function describe(v, label) {
   if (v.status !== 'open') return `${label}: ${v.reasons[0]}`;
-  const r = (x) => Math.round(x).toLocaleString('en-US'), m = v.methods;
-  if (m.A === null) return `${label}: projected ${r(m.B)} (slot ${Math.round(100 * v.confidence)}% known); FantasyCalc has no generic row for it, so no blend. For you: pay at most ${r(v.ceiling.value)}, sell for at least ${r(v.floor.value)}.`;
-  return `${label}: generic ${r(m.A)}, projected ${r(m.B)}, blend ${r(m.C)}, market-consistent ${r(m.D)} (slot ${Math.round(100 * v.confidence)}% known). For you: pay at most ${r(v.ceiling.value)}, sell for at least ${r(v.floor.value)}.`;
+  const r = (x) => Math.round(x).toLocaleString('en-US'), m = v.methods, why = v.reasons.length ? ` ${v.reasons.join(' ')}` : '';
+  const guide = ` Rough guide, not advice: buying above ${r(v.ceiling.value)} or selling below ${r(v.floor.value)} looks poor for you.`;
+  if (m.A === null) return `${label}: expected worth once the draft order is known ${r(m.B)}; FantasyCalc lists no plain price for it.${why}${guide}`;
+  if (!(v.confidence > 0)) return `${label}: plain market price ${r(m.A)}.${why || ' Nothing is known yet about where it will land, so it is valued like any team\'s pick.'}${guide}`;
+  const sure = SURE.find(([c]) => v.confidence >= c)[1];
+  return `${label}: plain market price ${r(m.A)}; price for this pick ${r(m.D)}; expected worth once the draft order is known ${r(m.B)}; how sure we are of the slot: ${sure} (${Math.round(100 * v.confidence)}%).${why}${guide}`;
 }

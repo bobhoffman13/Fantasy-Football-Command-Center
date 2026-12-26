@@ -4,7 +4,8 @@ import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscr
 import { navigate } from '../router.js';
 import { seasonTypeLabel, daysSince, relativeTime } from '../lib/format.js';
 import { STALE_DAYS, SNOOZE_LIMIT } from '../data/constants.js';
-import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, rostersFetchedAt, askSleeperAgain } from '../api/sleeper.js';
+import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, rostersFetchedAt, askSleeperAgain, getWeekGames } from '../api/sleeper.js';
+import { gamesRequest, nextLock, formatKickoff } from '../lib/gameclock.js';
 import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer } from '../lib/players.js';
 import { describeWithValue } from '../lib/tradevalue.js';
@@ -263,9 +264,15 @@ async function buildPlanInput(league, isDynasty) {
   }
   freeAgents.sort((a, b) => a.rank - b.rank);
 
+  // This week's kick-offs. null when they cannot be had: the plan then says so only where a suggestion depends on it.
+  const req = gamesRequest(ctx.nflState);
+  const games = req ? await getWeekGames(req).catch(() => null) : null;
+
   return {
     league: ctx.league,
     isDynasty,
+    scores: req ? (games?.games ?? null) : undefined, // undefined: out of season, no clock
+    scoresAt: games?.fetchedAt ?? null,
     standings: computeStandings(ctx.rosters, ctx.usersById),
     myOwnerId: ctx.myRoster?.owner_id ?? getState().settings.userId,
     myRoster: ctx.myRoster,
@@ -315,6 +322,9 @@ function paintPlan(host, league) {
     span({ class: 'plan-posture-detail muted small' }, posture.detail),
   ));
 
+  const lock = lockLine(input);
+  if (lock) nodes.push(lock);
+
   if (!input.myRoster) {
     nodes.push(emptyBlock('No team found here for your account.'));
   } else if (!input.myPlayers.length) {
@@ -329,6 +339,16 @@ function paintPlan(host, league) {
 
   nodes.push(planFooter(input, league, host, repaint));
   mount(host, ...nodes);
+}
+
+// "Next lock: Sun 1:00 PM (2 starters)": when the first of your starters kicks off, after which he cannot be moved.
+function lockLine(input) {
+  if (!Array.isArray(input.scores) || !input.myRoster) return null;
+  const ids = new Set((input.myRoster.starters || []).filter((x) => x && x !== '0'));
+  const lock = nextLock(input.myPlayers.filter((p) => ids.has(p.playerId)), input.scores, Date.now(), input.scoresAt);
+  if (!lock) return null;
+  const n = lock.players.length;
+  return div({ class: 'plan-lock muted small' }, `Next lock: ${formatKickoff(lock.at)} (${n === 1 ? lock.players[0] : `${n} starters`}). Change your lineup before then.`);
 }
 
 function actionRow(a, leagueId, repaint) {

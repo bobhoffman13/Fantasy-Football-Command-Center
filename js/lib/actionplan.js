@@ -132,7 +132,7 @@ export function recommendActions(input) {
 
   for (const c of candidates) {
     c.score = posture.wNow * clamp(c.nowImpact ?? 0) + posture.wFuture * clamp(c.futureImpact ?? 0)
-      + (c.must ? 1 : 0); // points for this week come before every idea for later
+      + (c.must || c.rankAsMust ? 1 : 0); // points for this week come before every idea for later
     c.guardrail = c.guardrail || guardrailFor(c, posture);
   }
 
@@ -146,7 +146,7 @@ export function recommendActions(input) {
   for (const c of live) {
     if (c.playerId && named.has(c.playerId)) continue;
     const n = perCategory.get(c.category) || 0;
-    if (n >= MAX_PER_CATEGORY && !c.must) continue;
+    if (n >= MAX_PER_CATEGORY && !c.must && !c.rankAsMust) continue;
     if (c.playerId) named.add(c.playerId);
     perCategory.set(c.category, n + 1);
     picked.push(c);
@@ -276,6 +276,9 @@ function clockWarning(chk) {
 function applyClock(action, chk, inP, outP) {
   const warn = clockWarning(chk);
   if (warn) {
+    // No insisting without kick-off times (must: false), but the idea keeps its place in the plan: a failed fetch must not
+    // push a real start/sit below every idea for later.
+    action.rankAsMust = action.must;
     action.must = false;
     action.detail = `${action.detail} ${warn}`;
     action.why = [...(action.why || []), warn];

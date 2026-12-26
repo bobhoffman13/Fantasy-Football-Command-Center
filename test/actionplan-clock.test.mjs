@@ -82,6 +82,18 @@ test('unknown kick-off data (fetch failed): the swap stays but is not a must, wi
   assert.ok(a.why.some((w) => /Kick-off times unavailable/.test(w)));
 });
 
+test('unknown kick-offs take away the insisting, not the place in the plan', () => {
+  const a = swap(run({ scores: null, positions: ['QB', 'RB', 'RB', 'BN'] }));
+  const idle = recommendActions({
+    league: league(['QB', 'RB', 'BN']), nflState: REG, scores: null, now: NOW, myRoster: { starters: ['qb1', 'rb1'] },
+    myPlayers: [P('qb1', 'QB', 10, 'DAL'), P('rb1', 'RB', 5, 'DAL', { startable: false, reason: 'Out' }), P('rb2', 'RB', 40, 'DEN')],
+  }).actions.find((x) => x.key === 'lineup:rb1>rb2');
+  assert.equal(idle.must, false);
+  assert.equal(idle.rankAsMust, true);
+  assert.ok(idle.score >= 1, 'still ranked as a must');
+  assert.equal(a.rankAsMust, false);
+});
+
 test('one player unknown (not in a short list) is enough to warn', () => {
   const a = swap(run({ scores: [game('DAL', 'PHI')] , teams: { rb3: 'CLE' } }));
   assert.equal(a.must, false);

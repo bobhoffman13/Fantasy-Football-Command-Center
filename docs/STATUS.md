@@ -16,10 +16,14 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
      retried on every screen). Not fixed (low): a stale K/DST file makes the whole weekly set count as old (`mergeWeeklySet` week); `loadError`
      after a Setup connect; Home's "N new leagues" count after a failed load; `importBackup` toast after a failed write; playoffsim prior weeks 3→6
      is a modelling choice for the numbers review.
-     440 tests: 414 pass, 0 fail, 2 skipped (they need pickups.patch), 24 todo (known open defects, `test/audit/defect.mjs`).
-     The same audit tests on the unrepaired app: 128 fail, covering 90 defects. Smoke test passes on `e45a3d0`.
-     Browser before/after (synthetic, a starter ruled out on Sunday, on `804346b`): before, Home never names him; after, it is the first line.
-     Second review of `e45a3d0` is running. Real iPhone not tried.
+     `8d641c9`: repairs after the second review (team-name aliases such as JAC/JAX when matching the file; a held rankings file is remembered even
+     when a later file fails; the last-check time moves on when only held files are left; clearer swap title). Each has a test that fails before it.
+     Kept on purpose: a file with no team column keeps the old "cannot score" wording. Not fixed (narrow): a save that races a just-recovered read
+     could add a duplicate automatic profile. Untested by unit tests: the start-up try/catch in `main.js` and the 10-minute player-list retry.
+     441 tests: 415 pass, 0 fail, 2 skipped (they need pickups.patch), 24 todo (known open defects, `test/audit/defect.mjs`).
+     The same audit tests on the unrepaired app: 128 fail, covering 90 defects. Smoke test passes on `8d641c9`.
+     Browser before/after (synthetic, a starter ruled out on Sunday, on `8d641c9`): before, Home never names him; after, it is the first line.
+     Real iPhone not tried.
 - Prototype, not a release candidate: `lead/history` `3ff19e1` (from main): history archive design (`docs/HISTORY.md`), snapshot/job/dated reader in
   `tools/history`, 7 tests on invented data, 219/219 pass. Not scheduled; turning it on needs the owner.
 - Reviews done (private, `reviews/`): B numbers (most headline claims unsupported or smaller), A trade script (not fit to show yet: injured-reserve
@@ -35,7 +39,7 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   new providers or live jobs, schedule or notification changes, creative direction. The research roadmap itself is not approved.
   Progress 2026-12-26: reconciliation, ops/privacy review, release candidates 1 and 2, reviews A, B and C, history prototype (all above).
   Open defects: 24 todo plus A1-18 (kick-off times, needs a data source). Trade engine (7) waits for the trade-pages decision; alerts (5) for the
-  alerts decision; offline.patch (A3-35/36) needs a real iPhone first. First code review done and repaired; second review running.
+  alerts decision; offline.patch (A3-35/36) needs a real iPhone first. Two code reviews done and repaired (`8d641c9`).
 Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **A. Housekeeping:** merge PR #3 (TE premium) to main (a release; approved), delete the five fully merged `claude/` branches. Not included: switching the Waiver Alerts schedule back on (owner has not answered).
 - **B. Safe pushes:** Playwright smoke test of every tab at phone size against recorded API responses; unit tests for `actionplan`, `match`, `tradevalue`, `playoffsim`, `csv`.

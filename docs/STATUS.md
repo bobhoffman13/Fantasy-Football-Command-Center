@@ -64,8 +64,9 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   Pick valuation (`lead/pick-value` f8d5085): methods A generic / B projected slot / C blend / D market-consistent, five outputs per pick,
   original-team projection, off-season weeks-played fix, plain-word card in the hidden lab; independently reviewed (circularity, RMSE and
   ceiling/floor findings fixed). Suite 722: 701 pass, 0 fail, 21 todo; smoke 2/2. Open: wiring Sleeper's draft object into the lab for confirmed slots.
-  Designs: all 5 built, critiqued and revised once; independent comparison of all 8 running (2 reviewers, no choosing). Gallery + ZIPs
-  builder in the private design-round2/tools (full 192 MB, light 6.8 MB for the phone); rebuilt after the comparisons.
+  Designs: all 5 built, critiqued and revised once; all 8 compared by 2 independent reviewers (no choosing). Lead's shortlist (owner
+  chooses): Exchange, Sunday Night, Front Office; alternate Playbook. Private gallery + ZIPs in design-round2 (full 192 MB, light 6.9 MB).
+  Sprint 4 milestone report sent to the owner 2026-12-26.
   Dynasty prototype `lead/dynasty-proto` 3206805 (review fixes: legal fixtures, engine cuts, sender-checked offers, counter search, relative
   direction rules in the shared direction.mjs): suite 757, 736 pass, 0 fail, 21 todo (verified by lead). Private artifact created to try it
   (invented data). Still weak: few plausible offers for strong teams, counters rare.

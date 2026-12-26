@@ -17,6 +17,11 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   Known low items carried into sprint 2: stale K/DST file ages the whole weekly set; possible duplicate automatic profile when a save races a
   recovered read; no unit tests for start-up error handling and the 10-minute player-list retry; real PP team abbreviations unverified;
   `loadError` after a Setup connect; Home's new-leagues count after a failed load; `importBackup` toast after a failed write.
+- `lead/reliability` (local, not released): the known low items are fixed with regression tests. Old K/DST files no longer age the weekly set (their
+  rows are left out and flagged; main files that disagree count as the oldest week); recovery merges the sync's automatic profile/weekly set into one
+  (exact names or remembered ids only, newest files per position); tests for start-up errors, the 10-minute player-list retry and the 32 team codes
+  ("-" is no team); a worked connect clears the load error; no false "new leagues" after a failed load; no "restored" toast after a failed write.
+  Suite: 463 tests, 437 pass, 0 fail, 2 skipped, 24 todo (known, unrepaired audit items).
 - Prototype, not a release candidate: `lead/history` `3ff19e1` (from main): history archive design (`docs/HISTORY.md`), snapshot/job/dated reader in
   `tools/history`, 7 tests on invented data, 219/219 pass. Not scheduled; turning it on needs the owner.
 - Reviews done (private, `reviews/`): B numbers (most headline claims unsupported or smaller), A trade script (not fit to show yet: injured-reserve

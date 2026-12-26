@@ -21,7 +21,7 @@ function ctx() { const k = stateKey(); if (ctxCache.key !== k) ctxCache = { key:
 // ---------------------------------------------------------------- shell
 function drawNav() { nav.innerHTML = VIEWS.map(([id, icon, name]) => `<button data-view="${id}" ${S.view === id ? 'aria-current="page"' : ''}><b aria-hidden="true">${icon}</b>${name}</button>`).join(''); }
 function drawWho() { const c = ctx(); $('#who').textContent = `${LEAGUE_SPECS[S.league].short} · you are ${nameOf(c, S.me)} · ${c.dir.label}${c.scenario ? ` (what-if: ${modeWords(c.scenario)})` : ''}`; }
-async function go(view) { S.view = view; drawNav(); main.innerHTML = '<p class="spin">Working with the engine...</p>'; await tick(); try { await VIEW[view](); } catch (e) { main.innerHTML = `<div class="card"><h2>Something went wrong</h2><p class="warnbox">${esc(e.message)}</p></div>`; console.error(e); } drawWho(); main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+async function go(view, { scroll = null } = {}) { S.view = view; drawNav(); main.innerHTML = '<p class="spin">Working with the engine...</p>'; await tick(); try { await VIEW[view](); } catch (e) { main.innerHTML = `<div class="card"><h2>Something went wrong</h2><p class="warnbox">${esc(e.message)}</p></div>`; console.error(e); } drawWho(); const target = scroll && document.getElementById(scroll); if (target) { target.scrollIntoView({ block: 'start' }); target.focus({ preventScroll: true }); } else { main.focus({ preventScroll: true }); window.scrollTo(0, 0); } }
 
 // ---------------------------------------------------------------- pieces
 const three = (v) => `<div class="three">
@@ -32,7 +32,7 @@ const confTag = (c) => `<span class="tag ${c.level === 'low' ? 'bad' : c.level =
 function sixAnswers(a, say) {
   const sec = (title, body, open = false) => `<details ${open ? 'open' : ''}><summary>${title}</summary>${body}</details>`;
   return `<div class="say ${esc(say)}">${esc(a.do)}</div>
-  ${sec('Why?', ul(a.why), true)}${sec('Why would the other manager agree?', ul(a.theyAgree))}${sec('What am I giving up?', ul(a.givingUp))}${sec('What could change this?', ul([...a.couldChange, ...(a.flips ?? []).map((f) => f.text)]))}${sec(`How confident should I be? ${confTag(a.confidence)}`, `<p>${esc(a.confidence.text)}</p>${a.confidence.parts.length > 1 ? ul(a.confidence.parts.map((p) => `${p.level}: ${p.text}`)) : ''}`, true)}`;
+  ${sec('Why?', ul(a.why), true)}${sec('Why would the other manager agree?', ul(a.theyAgree))}${sec('What am I giving up?', ul(a.givingUp))}${sec('What could change this?', ul(a.couldChange))}${sec(`How confident should I be? ${confTag(a.confidence)}`, `<p>${esc(a.confidence.text)}</p>${a.confidence.parts.length > 1 ? ul(a.confidence.parts.map((p) => `${p.level}: ${p.text}`)) : ''}`, true)}`;
 }
 function lineupTable(rows) {
   return `<table><thead><tr><th>Slot</th><th>Before</th><th>After</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.slot.replace('SUPER_FLEX', 'SFLEX'))}</td><td>${esc(r.before.name)} <span class="muted">${r.before.ppg.toFixed(1)}</span></td><td>${r.changed ? '<b>' : ''}${esc(r.after.name)} <span class="muted">${r.after.ppg.toFixed(1)}</span>${r.changed ? '</b>' : ''}</td></tr>`).join('')}</tbody></table>`;
@@ -42,6 +42,7 @@ function handSteps(ev) {
   const t = { take: `In Sleeper open the offer in your Trades tab and tap Accept. (They would send ${get}; you would send ${give}.)`, ask: `In Sleeper tap Counter on their offer and ask for the better version below. If they refuse, accept the original.`, change: `In Sleeper tap Counter on their offer and send the counteroffer below. Do not tap Accept.`, no: 'In Sleeper decline the offer, or leave it unanswered.', impossible: 'This cannot be sent: Sleeper would refuse it.' }[ev.say];
   return `<div class="hand"><b>By hand in Sleeper (review only, this page sends nothing):</b><br>${t}<br><span class="muted">Partner: ${who}.</span></div>`;
 }
+const partnerCard = (pv) => `<div class="card partner"><h3>${esc(pv.name)} <span class="tag ${pv.mode === 'contend' ? 'good' : pv.mode === 'build' ? 'warn' : ''}">${esc(pv.label)}</span></h3><p class="muted">${esc(modeWords(pv.mode))}: ${esc(pv.text)}</p>${ul(pv.reasons.slice(1))}</div>`;
 function evaluationHtml(ev) {
   if (ev.say === 'impossible') return `<div class="say impossible">${esc(ev.do)}</div>${ul(ev.lines)}`;
   const c = ev.columns, cols = [['Hold', c.hold, 'hold'], ['Accept', c.accept, 'accept'], ...(c.counter ? [['Counter', c.counter, 'counter']] : [])];
@@ -53,13 +54,13 @@ function evaluationHtml(ev) {
     <tr><th>Price: you send / get</th>${cols.map((x) => cell(x[1], (v) => (x[2] === 'hold' ? '-' : `${whole(v.marketGive)} / ${whole(v.marketGet)}`))).join('')}</tr>
     <tr><th>Forced cuts</th>${cols.map((x) => cell(x[1], (v) => (x[2] === 'hold' ? 'none' : v.cuts.length ? esc(v.cuts.join(', ')) : 'none'))).join('')}</tr></tbody></table>`;
   const ch = ev.change, counter = ev.raw.counters?.[0];
-  return `<div class="card"><h3>${esc(ev.partnerName)} offers</h3><p><b>You send:</b> ${ev.give.map(esc).join(', ')}<br><b>You get:</b> ${ev.get.map(esc).join(', ')}</p>
+  return `<div class="card" id="answer" tabindex="-1"><h3>${esc(ev.partnerName)} offers</h3><p><b>You send:</b> ${ev.give.map(esc).join(', ')}<br><b>You get:</b> ${ev.get.map(esc).join(', ')}</p>
   ${three(ev.values)}${sixAnswers(ev.answers, ev.say)}</div>
   <div class="card"><h3>Hold, accept or counter</h3>${table}${c.counter ? `<p class="muted">Counter: send ${c.counter.give.map(esc).join(', ')}; get ${c.counter.get.map(esc).join(', ')}.${c.counter.settle ? ' A last-word version also exists (see the engine text).' : ''}</p>` : '<p class="muted">The engine found no better version one or two pieces away, so there is no counter column.</p>'}</div>
   <div class="card"><h3>Line-up before and after accepting</h3>${lineupTable(ch.rows)}<p class="muted">Line-up ${ch.legal ? 'stays legal' : '<b>is not legal</b>'}; active players after: ${ch.activeAfter} of ${ch.limit}.</p>
   ${ch.cuts.length ? `<p><b>Cuts the trade forces:</b> ${ch.cuts.map((x) => `${esc(x.name)} (worth ${whole(x.price)})`).join(', ')}</p>` : '<p>No forced cuts.</p>'}${ch.taxi.length ? `<p>Taxi squad moves instead of cutting: ${ch.taxi.map(esc).join(', ')}</p>` : ''}${ch.reserve.length ? `<p>Injured reserve: ${ch.reserve.map(esc).join(', ')}</p>` : ''}${ch.pickups.length ? `<p>Free spot filled by a pickup: ${ch.pickups.map(esc).join(', ')}</p>` : ''}</div>
   ${counter && c.counter?.change ? `<div class="card"><h3>Line-up if you send the counter and they accept</h3>${lineupTable(c.counter.change.rows)}</div>` : ''}
-  <div class="card"><h3>The other side</h3>${ul(ev.partnerView.reasons)}</div>
+  ${partnerCard(ev.partnerView)}
   <div class="card">${handSteps(ev)}<details><summary>The engine's own words</summary>${ul(ev.lines)}</details></div>`;
 }
 
@@ -110,15 +111,15 @@ const VIEW = {
       <div class="list">${list.map((o, i) => `<button class="item" data-offer="${i}" ${S.offer === i ? 'aria-current="true"' : ''}><b>${esc(o.title)}</b><br><span class="muted">${esc(o.text)}</span><br><span class="tag ${o.evaluation.say === 'take' ? 'good' : o.evaluation.say === 'no' || o.evaluation.say === 'impossible' ? 'bad' : 'warn'}">engine: ${esc(o.evaluation.do)}</span></button>`).join('') || '<p>No example offer could be built for this team.</p>'}</div></div>
       ${sel ? evaluationHtml(sel.evaluation) : ''}
       <div class="card"><h3>Try your own offer</h3><label>Partner <select id="bPartner">${others.map((t) => `<option value="${t.rosterId}" ${t.rosterId === partner ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
-      <details open><summary>You send (${B.give.size})</summary>${mine.map((r) => asset(r, 'give')).join('')}${picksOf(c, S.me).map((r) => pk(r, 'give')).join('')}</details>
-      <details open><summary>You get (${B.get.size})</summary>${theirs.map((r) => asset(r, 'get')).join('')}${picksOf(c, partner).map((r) => pk(r, 'get')).join('')}</details>
+      <details><summary>You send (${B.give.size})</summary>${mine.map((r) => asset(r, 'give')).join('')}${picksOf(c, S.me).map((r) => pk(r, 'give')).join('')}</details>
+      <details><summary>You get (${B.get.size})</summary>${theirs.map((r) => asset(r, 'get')).join('')}${picksOf(c, partner).map((r) => pk(r, 'get')).join('')}</details>
       <button class="btn" id="bGo">Ask the engine</button></div>
       ${S.buildResult ? evaluationHtml(S.buildResult) : ''}`;
     $('#bPartner').dataset.cur = partner; B.partner = partner;
   },
 
   async targets() {
-    const c = ctx(); if (!S.targets || S.targets.key !== stateKey()) S.targets = { key: stateKey(), v: targetsView(c, { top: 3 }) };
+    const c = ctx(); if (!S.targets || S.targets.key !== stateKey()) S.targets = { key: stateKey(), v: await targetsView(c, { top: 3 }) };
     const t = S.targets.v, card = (r, kind) => `<div class="card"><h3>${kind === 'buy' ? 'Buy' : 'Sell'}: ${esc(r.name)} <span class="muted">${r.pos}, ${r.age ? Math.floor(r.age) : '?'} · ${esc(r.team)}</span></h3>
       <div class="three"><div><b>A. Market price</b><span>${whole(r.A)}</span></div><div><b>B. In a year</b><span>${whole(r.B)}</span></div><div><b>C. Your line-up</b><span>${signed(r.C)}</span></div></div>
       ${sixAnswers({ ...r.answers, flips: [] }, r.deal ? 'take' : 'no')}
@@ -133,11 +134,12 @@ const VIEW = {
     const rows = [];
     for (const sc of SCENARIOS) { if (!S.hard[sc.id]) S.hard[sc.id] = await runScenario(sc.id, S.params); rows.push(S.hard[sc.id]); }
     main.innerHTML = `<div class="card"><h2>Hard cases</h2><p class="muted">Offers that look best on the price list but are not clearly best for the team that receives them. The offers are built by a rule; the engine writes every answer. Where the engine disagrees with the lesson we expected, it says so below.</p></div>` + rows.map((r) => {
-      const sc = r.scenario; if (!r.built) return `<div class="card"><h3>${esc(sc.title)}</h3><p>No offer could be built in this league.</p></div>`;
-      const ev = r.evaluation;
-      return `<div class="card"><h3>${esc(sc.title)}</h3><p>${esc(sc.setup)}</p><p class="muted">You play: <b>${esc(nameOf(r.ctx, sc.me))}</b>. Offer from ${esc(r.names.partner)}: you send ${r.names.give.map(esc).join(', ')}; you get ${ev.get.map(esc).join(', ')}. ${r.highestMarket ? `On the price list you get ${(r.marketRatio).toFixed(2)} times what you send.` : ''}</p>
-      <p class="${r.agrees ? 'tag good' : 'tag bad'}">${r.agrees ? 'The engine agrees with the lesson' : 'The engine does NOT agree with the lesson we expected'}</p> <p><b>Lesson we expected:</b> ${esc(sc.lesson)}</p>
-      ${ev.say === 'impossible' ? `<div class="say impossible">${esc(ev.do)}</div>${ul(ev.lines)}` : `${three(ev.values)}${sixAnswers(ev.answers, ev.say)}<details><summary>Line-up before and after</summary>${lineupTable(ev.change.rows)}${ev.change.cuts.length ? `<p>Forced cuts: ${ev.change.cuts.map((x) => esc(x.name)).join(', ')}</p>` : ''}</details>`}</div>`;
+      const sc = r.scenario; if (!r.built) return `<div class="card"><h3>${esc(sc.title)}</h3><p>No plausible offer of this shape could be built in this league (${r.tried} tried): every one the other team would hardly send was set aside.</p></div>`;
+      const ev = r.evaluation, c = ev.columns?.accept, ratio = c ? c.marketGet / Math.max(1, c.marketGive) : null;
+      return `<div class="card"><h3>${esc(sc.title)}</h3><p>${esc(sc.setup)}</p><p class="muted">You play: <b>${esc(nameOf(r.ctx, sc.me))}</b>. Offer from ${esc(r.names.partner)}: you send ${r.names.give.map(esc).join(', ')}; you get ${ev.get.map(esc).join(', ')}.${ratio ? ` On the engine's price scale you get ${ratio.toFixed(2)} times what you send (${whole(c.marketGet)} for ${whole(c.marketGive)}).` : ''}</p>
+      ${r.precondition ? `<p class="${r.precondition.ok ? 'tag good' : 'tag bad'}">${esc(r.precondition.text)}</p>` : ''}
+      <p class="${r.agrees ? 'tag good' : 'tag bad'}">${r.agrees ? 'The engine agrees with the lesson' : 'The engine does NOT agree with the lesson we expected'}</p> <p class="muted">${r.plausible} offer${r.plausible === 1 ? '' : 's'} of this shape passed the check that the sender would plausibly send it; the engine answered ${r.matching} of them as the lesson says. The one shown is the first that does${r.matching ? '' : ' (none did, so the first plausible one is shown)'}.</p> <p><b>Lesson we expected:</b> ${esc(sc.lesson)}</p>
+      ${ev.say === 'impossible' ? `<div class="say impossible">${esc(ev.do)}</div>${ul(ev.lines)}` : `${three(ev.values)}${sixAnswers(ev.answers, ev.say)}${partnerCard(ev.partnerView)}<details><summary>Line-up before and after</summary>${lineupTable(ev.change.rows)}${ev.change.cuts.length ? `<p>Forced cuts this trade causes: ${ev.change.cuts.map((x) => esc(x.name)).join(', ')}</p>` : '<p>No forced cuts.</p>'}</details>`}</div>`;
     }).join('');
   },
 
@@ -159,10 +161,10 @@ document.addEventListener('click', async (e) => {
   if (b.dataset.me) { S.me = +b.dataset.me; S.direction = null; S.scenario = null; S.offer = null; S.buildResult = null; S.build = { partner: null, give: new Set(), get: new Set() }; return go('team'); }
   if (b.dataset.scn !== undefined && b.closest('.seg')) { S.scenario = b.dataset.scn || null; return go('team'); }
   if (b.id === 'cmpBtn') { b.textContent = 'Working...'; await tick(); S.compare = compareModes(S.league, S.me, S.params, { direction: S.direction }); return go('team'); }
-  if (b.dataset.offer !== undefined) { S.offer = +b.dataset.offer; return go('offers'); }
+  if (b.dataset.offer !== undefined) { S.offer = +b.dataset.offer; return go('offers', { scroll: 'answer' }); }
   if (b.id === 'bGo') {
     const B = S.build; if (!B.give.size || !B.get.size) { S.buildResult = null; alert('Choose at least one piece on each side.'); return; }
-    b.textContent = 'Working...'; await tick(); S.buildResult = await evaluateOffer(ctx(), { partner: B.partner, give: [...B.give], get: [...B.get] }); return go('offers');
+    b.textContent = 'Working...'; await tick(); S.buildResult = await evaluateOffer(ctx(), { partner: B.partner, give: [...B.give], get: [...B.get] }); S.offer = null; return go('offers', { scroll: 'answer' });
   }
 });
 document.addEventListener('change', async (e) => {

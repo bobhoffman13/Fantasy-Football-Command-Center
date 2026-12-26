@@ -41,7 +41,7 @@ export const LEAGUE_SPECS = {
       { type: 'young-ascending', record: [3, 5], core: ['QB3y', 'QB17y', 'RB3y', 'RB9y', 'WR1y', 'WR5y', 'WR9y', 'WR14y', 'TE3y'], fill: 0.45, young: true },
       { type: 'rebuilding', record: [1, 7], core: ['QB22o', 'QB29', 'RB13o', 'RB19o', 'WR15o', 'WR20o', 'TE12o'], fill: 0.7 },
       { type: 'pick-rich', record: [2, 6], core: ['QB18', 'QB22', 'RB16', 'RB21', 'WR14', 'WR19', 'WR22', 'TE10'], fill: 0.5 },
-      { type: 'pick-poor', record: [5, 3], core: ['QB5', 'QB12', 'RB4', 'RB11', 'WR7', 'WR10', 'WR16', 'TE9'], fill: 0.3 },
+      { type: 'pick-poor', record: [5, 3], core: ['QB25', 'QB30', 'RB4', 'RB11', 'WR7', 'WR10', 'WR16', 'TE9'], fill: 0.3 },
       { type: 'weak-qb', record: [4, 4], core: ['QB10', 'RB2', 'RB9', 'RB17', 'WR18', 'WR20', 'WR23', 'TE12'], fill: 0.35, noQb: true },
       { type: 'te-edge', record: [5, 3], core: ['QB6', 'QB16', 'TE1', 'TE2', 'RB8', 'RB15', 'WR21'], fill: 0.35 },
       { type: 'filler', record: [4, 4], core: ['QB1', 'QB8', 'QB19', 'RB14', 'RB22', 'WR24', 'TE8'], fill: 0.35 }, // QB-rich: owns the best passer and two more starters
@@ -50,7 +50,7 @@ export const LEAGUE_SPECS = {
     ],
     // [season, round, original team, holder now]: pick-rich holds a lot, pick-poor has sold its own.
     picks: [
-      [2028, 1, 2, 6], [2029, 1, 2, 6], [2028, 1, 4, 6], [2029, 1, 5, 6], [2028, 2, 3, 6], [2029, 2, 4, 6], [2030, 1, 11, 6], [2028, 1, 12, 6], [2028, 2, 5, 6], [2029, 2, 5, 6],
+      [2028, 1, 2, 6], [2029, 1, 2, 6], [2028, 1, 4, 6], [2029, 1, 5, 6], [2028, 2, 3, 6], [2029, 2, 4, 9], [2030, 1, 11, 6], [2028, 1, 12, 9], [2028, 2, 5, 9], [2029, 2, 5, 9],
       [2028, 1, 7, 1], [2029, 1, 7, 2], [2030, 1, 7, 2], [2028, 2, 7, 5], [2029, 2, 7, 12], [2030, 2, 7, 9], [2028, 3, 7, 10], [2029, 3, 7, 11], [2030, 3, 7, 2], [2028, 4, 7, 12],
       [2029, 4, 7, 6], [2030, 4, 7, 4], [2030, 1, 3, 8], [2029, 2, 8, 5],
     ],
@@ -60,7 +60,7 @@ export const LEAGUE_SPECS = {
     bench: 12, taxi: 3, ir: 2, rounds: 4, pool: { QB: 44, RB: 90, WR: 110, TE: 44 }, want: { QB: 3, RB: 9, WR: 10, TE: 3 }, seed: 20272,
     teams: [
       { type: 'strong-contender', record: [11, 3], core: ['QB1', 'RB2', 'RB4', 'WR1', 'WR4', 'WR6', 'TE2', 'RB9'], fill: 0 },
-      { type: 'aging-contender', record: [10, 4], core: ['QB4o', 'RB1o', 'RB5o', 'WR2o', 'WR5o', 'WR8o', 'TE1o'], fill: 0.15, aging: true },
+      { type: 'aging-contender', record: [10, 4], core: ['QB4o', 'RB1o', 'RB5o', 'WR2o', 'WR5o', 'WR8o', 'TE1o'], fill: 0.4, aging: true },
       { type: 'fringe', record: [7, 7], core: ['QB6', 'RB8', 'RB12', 'WR9', 'WR11', 'WR14', 'TE6'], fill: 0.25 },
       { type: 'young-ascending', record: [6, 8], core: ['QB4y', 'RB3y', 'RB8y', 'WR1y', 'WR4y', 'WR8y', 'WR12y', 'TE3y'], fill: 0.45, young: true },
       { type: 'rebuilding', record: [2, 12], core: ['QB18', 'RB24', 'WR22', 'WR28', 'TE14'], fill: 0.7 },
@@ -103,7 +103,8 @@ const TOKEN = /^(QB|RB|WR|TE)(\d+)([oyp]?)$/;
 // ---- everything one league needs, in the shape the app holds it. { input, spec, teamTypes, notes }. `me`: roster id the owner plays.
 export function buildLeague(key, { me = 1, curves } = {}) {
   const spec = LEAGUE_SPECS[key]; if (!spec) throw new Error(`Unknown league ${key}`);
-  const { players, byPos, order } = makePool(spec), taken = new Set(), rosterOf = spec.teams.map(() => []), limit = (spec.sf ? 10 : 8) + spec.bench, per = limit + spec.taxi + spec.ir;
+  const { players, byPos, order } = makePool(spec), taken = new Set(), rosterOf = spec.teams.map(() => []), limit = (spec.sf ? 10 : 8) + spec.bench, offseason = spec.status === 'complete', irOf = (t) => (offseason ? 0 : Math.min(spec.ir, 1 + (t.irTop ? 1 : 0))), // in the off-season nobody is hurt and the engine counts reserve players as active, so the fixture holds none
+     perOf = (ti) => limit + spec.taxi + irOf(spec.teams[ti]); // legal: active (not taxi, not IR) = limit exactly
   const claim = (ti, pos, from, band) => {
     const e = byPos[pos].find((p) => !taken.has(p.id) && p.rank >= from && (!band || ageBand(pos, p.age) === band));
     if (!e) throw new Error(`League ${key}: nobody left for ${pos}${from}${band}`);
@@ -111,19 +112,27 @@ export function buildLeague(key, { me = 1, curves } = {}) {
   };
   // 1. the core players of each team, in the order the teams are listed (stars first)
   spec.teams.forEach((t, ti) => { for (const tok of t.core) { const m = TOKEN.exec(tok); if (!m) throw new Error(`bad token ${tok}`); claim(ti, m[1], +m[2], m[3] || null); } });
+  const coreIds = new Set(rosterOf.flat());
   // 2. fill to the roster size: round-robin over the leftovers, best first, each team skipping the top `fill` share of them (weaker teams get the worse leftovers)
   const need = spec.teams.map((t, ti) => { const have = {}; for (const id of rosterOf[ti]) have[players[id].position] = (have[players[id].position] ?? 0) + 1; return Object.fromEntries(Object.entries(spec.want).map(([p, w]) => [p, Math.max(0, w - (have[p] ?? 0))])); });
   const left = () => order.filter((e) => !taken.has(e.id)).sort((a, b) => b.value - a.value);
   let guard = 0;
-  while (rosterOf.some((r) => r.length < per) && guard++ < per * 4) {
+  while (rosterOf.some((r, i) => r.length < perOf(i)) && guard++ < 400) {
     for (let ti = 0; ti < spec.teams.length; ti++) {
-      if (rosterOf[ti].length >= per) continue;
+      if (rosterOf[ti].length >= perOf(ti)) continue;
       const l = left(), start = Math.floor(spec.teams[ti].fill * l.length * 0.5);
       const noQb = spec.teams[ti].noQb, haveQb = rosterOf[ti].filter((id) => players[id].position === 'QB').length, okQb = (x) => !noQb || x.pos !== 'QB' || (x.rank >= 40 && haveQb < 2); // a team without quarterback depth holds one scrub at most
       const wantPos = (e) => okQb(e) && need[ti][e.pos] > 0;
       let e = l.slice(start).find(wantPos) ?? l.slice(start).find(okQb) ?? l[l.length - 1];
       taken.add(e.id); rosterOf[ti].push(e.id); if (need[ti][e.pos] > 0) need[ti][e.pos]--;
     }
+  }
+  // 2b. a real league has no good free agents: while the best free player at a position is worth more than the worst fill player on a roster, they swap
+  for (const pos of Object.keys(byPos)) for (let guard2 = 0; guard2 < 200; guard2++) {
+    const free = order.filter((e) => e.pos === pos && !taken.has(e.id)).sort((a, b) => b.value - a.value)[0];
+    const worst = rosterOf.flatMap((r, ti) => r.filter((id) => !coreIds.has(id) && players[id].position === pos).map((id) => ({ ti, id, v: order.find((e) => e.id === id).value }))).sort((a, b) => a.v - b.v)[0];
+    if (!free || !worst || free.value <= worst.v) break;
+    rosterOf[worst.ti][rosterOf[worst.ti].indexOf(worst.id)] = free.id; taken.delete(worst.id); taken.add(free.id);
   }
   // 3. taxi (the three lowest-priced players become rookies on the taxi squad) and injured reserve
   const priceOf = Object.fromEntries(order.map((e) => [e.id, e.value]));
@@ -132,7 +141,7 @@ export function buildLeague(key, { me = 1, curves } = {}) {
     for (const id of bottom) { players[id].age = 21 + (priceOf[id] % 2) * 0.5; players[id].years_exp = 0; }
     const reserve = []; // one injured player from the lower middle of the roster, and for some teams a hurt starter
     if (t.irTop) { const e = rest.find((id) => players[id].position === t.irTop); if (e) reserve.push(e); }
-    for (const id of rest.slice(Math.floor(rest.length * 0.55))) { if (reserve.length >= Math.min(spec.ir, 1 + (t.irTop ? 1 : 0))) break; if (!reserve.includes(id)) reserve.push(id); }
+    for (const id of rest.slice(Math.floor(rest.length * 0.55))) { if (reserve.length >= irOf(t)) break; if (!reserve.includes(id)) reserve.push(id); }
     for (const id of reserve) players[id].injury_status = 'IR';
     return { roster_id: ti + 1, owner_id: `9000000000${String(ti + 1).padStart(6, '0')}`, players: ids, taxi: bottom, reserve, settings: { wins: t.record[0], losses: t.record[1], ties: 0 }, co_owners: [] };
   });

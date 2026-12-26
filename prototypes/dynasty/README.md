@@ -9,7 +9,7 @@ stores nothing, and every transaction is review-only: the page says what to do b
 python3 -m http.server 8080        # from the repository root
 # then open http://localhost:8080/prototypes/dynasty/index.html  (phone width works best)
 ```
-Tests: `node --test --test-timeout=60000 test/dynasty-proto.test.mjs`.
+Tests: `node --test --test-timeout=120000 test/dynasty-proto.test.mjs test/direction-rules.test.mjs`.
 
 ## Views
 - **Teams**: two invented leagues (Superflex TE-premium, 12 teams, week 9; 1QB, 10 teams, off-season). Each team shows its intended type and the engine's own label. Tap one to play as it.
@@ -33,21 +33,33 @@ A, B and C are always shown apart: **A** market price today, **B** expected valu
 | Strengths, ranks, aging table, window, partner needs and surplus, confidence words | `analysis.mjs` of this folder (arrangement of engine numbers; choices marked JUDGEMENT) |
 
 ## Assumption and JUDGEMENT in this prototype
-- **Everything in `leagues.mjs` is invented**: players, teams, records, traded picks and the FantasyCalc-like price table (players and pick rows; 2030 has no pick rows on purpose).
+- **Everything in `leagues.mjs` is invented**: players, teams, records, traded picks and the invented price table (players and pick rows; 2030 has no pick rows on purpose).
 - Engine parameters keep their own labels (REAL / ASSUMED / JUDGEMENT) in `prototypes/trade/d-trades/desk.mjs`.
 - Prototype judgements: the competitive-window text, the strength / weakness thirds, "thin" (backup under 62% of the weakest starter), "old" ages, the flex split between RB and WR, the cut-offs that turn the engine's uncertainty into low / medium / fairly high, the hard-case offer rules, the inbox rules.
-- Confidence uses only engine figures: the promised weekly points (measured wrong-rates by size), the gap between the price difference and the experts' own spread, the pick model's own slot confidence, the quarterback rule. It is never raised to look decisive.
+- Confidence uses only engine figures and only the ones the answer depends on: weekly points (measured wrong-rates by size, which exist for promised gains only, so a loss is described by its size), the gap between the price difference and the experts' own spread, whether the answer survives the measured 29% to 61% of a gap that lasts a year, the pick model's slot confidence (only when the answer could turn on it), the quarterback rule. It is never raised to look decisive.
+
+## Fixtures are legal leagues
+Every roster has exactly its active limit (22 in the Superflex league, 20 in the 1QB league) plus taxi plus the injured reserve players it really holds (none in the off-season league, where the engine counts reserve players as active). A test asserts it, and that no team is due a cut before a trade, so every forced cut the page shows is caused by that trade (the engine's own `utility.cuts`). No good free agents are left on the waiver pool (a swap pass puts the best free player of a position on a roster if he beats the worst filler there).
 
 ## Hard cases and what the engine said (sf-tep league, seed fixed)
-1. Contender offered five firsts for a starting RB (1.26x on the price list): engine **no** (-6.2 points a week, title chance 30% to 21%).
-2. Rebuilder offered an old WR at 55% of his price (1.63x): engine **no** (+7.1 points a week but -1,097 next-year value; the discount itself is no reason).
-3. Superflex team with one startable QB offered two skill players for him (1.17x): engine **no** (would be left without a starting QB).
-4. TE-premium team offered three players for its best TE (1.37x): engine **take** (+5.9 points a week). This does NOT match the lesson we expected (a positional edge); the page says so.
+Each offer is built by a rule and then checked from the SENDER's side: the engine's plausibility for them must be 2 or more ("could go either way") and they must not give away their last starting quarterback. The page says how many offers of that shape passed and how many the engine answered as the lesson says.
+1. Contender (team 1) offered two firsts and a second for a starting WR (1.05 times on the price scale): engine **no** (-4.8 points a week, next-year +810; title chance 30% to 24%). Confidence rests on the points loss alone: fairly high.
+2. Rebuilder (team 5) offered a 30-year-old star for picks (1.08 times; the discount is no reason): engine **no** (+5.9 points a week but -1,008 next-year value). Under "win now" the same offer would be accepted, and the page says so with the break-even numbers. Confidence: next-year value decides it and the answer holds across the measured 29% to 61% that lasts a year: fairly high.
+3. Superflex team (team 8) with one startable QB offered two skill players for him (1.15 times): engine **no** (it would be left without a starting QB). Confidence: medium (quarterback rule).
+4. TE-premium team (team 9, the league's best tight ends) offered a starter for its best TE (1.12 times): engine **no** (+1.0 points a week, -863 next year). After the fixture and sender fixes the engine agrees with the lesson; this is one of the offers of that shape, not all (see the count on the page). Confidence: medium (the gap is not larger than the experts' own disagreement).
+
+## Counteroffers and what could change an answer
+- When the engine finds a counter (about 1 in 100 one-for-one offers), the page shows it as before.
+- For every answer that is not a take the page also searches one change to the offer (add, remove or swap one asset on either side), evaluates each exactly, and shows: what is missing for your rules in the engine's own limits ("+1,008 of next-year value", "+4.6 points a week"), their cheapest single piece that covers it and how the engine reads their side of that, one change that works for both sides if there is one, or the closest change that keeps their side workable.
+- The offer is re-run under the other mode (win now against build for later) and the flipped verdict is stated with the break-even numbers. The 47% lasting line, the pick-order line and the injury line appear only when they bear on that answer.
+
+## Direction changes (shared with the trade lab: `prototypes/trade/d-trades/direction.mjs`)
+Pick capital is read against the league (1.4 times the middle team, or top third and 1.15 times), not an absolute 20% share. "Retooling" needs next-year rank clearly better (by a sixth of the league) than the line-up rank. An old team (average age at least 26.5, so past the old line within two seasons) that is top-third now and clearly weaker next year steps down one label at any title chance. `test/direction-rules.test.mjs` covers it; the trade lab's tests are unchanged and green.
 
 ## Known limits
-- Invented leagues; real leagues need the adapter's data and FantasyCalc values (not wired here).
-- Counteroffers are rare in the engine (only about 1 in 100 one-for-one offers gets one), so most offers answer take or no; the Offers view searches for one example per team when it exists.
-- Team types are intentions; engine labels differ for some (rebuilding and young teams read "asset accumulation", the pick-rich team too). Tests document this.
-- Pick slots come from simulated team strength; no draft order is known. Tight-end and quarterback depth use a simple starter count.
-- Draft capital "substantial / lacking" cut-offs are judgement. Season simulations use 300 runs (the lab uses 1,500), so title chances move a point or two between runs of different settings.
+- Invented leagues, invented prices; real leagues need the adapter's data and real list values (not wired here). The engine's own texts that name the real price list are rewritten to "the invented price list".
+- A pack of several pieces for one star is valued by the engine at a discount, so the ratio on the price scale (shown first) and the engine's own ratio behind the partner's reasons can differ; the page shows both when they do. A sender rarely accepts to give "much more" on the list, so the hard cases are about 1.05 to 1.15 times, not 1.3.
+- Counteroffers are rare in the engine; the Offers view searches for one example per team when it exists. A strong team gets few plausible offers (1 to 5 per team).
+- Team types are intentions; the engine's labels are pinned in the tests (the young and rebuilding teams read "rebuilding" or "asset accumulation").
+- Pick slots come from simulated team strength; no draft order is known. Tight-end and quarterback depth use a simple starter count. Season simulations use 300 runs (the lab uses 1,500).
 - Not final design: layout is for clarity only.

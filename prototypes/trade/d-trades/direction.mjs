@@ -12,28 +12,30 @@ export const LABELS = {
   'asset accumulation': { mode: 'build', text: 'rebuilding, already rich in picks and young players: collect more, hold the rest' },
   uncertain: { mode: null, text: 'the signals disagree; the desk uses its own reading of the title chance' },
 };
-export const CUTS = { label: 'JUDGEMENT', strong: 2, contend: 1.4, vulnerable: 0.8, rebuild: 0.5, oldAge: 27.5, youngAge: 25, pickShare: 0.2, source: 'title chance as a multiple of an average team (1 = 1/teams); value-weighted age; picks as a share of the team\'s value. Not measured: chosen so that the labels split the three desk modes, to be checked against the owner\'s judgement' };
+export const CUTS = { label: 'JUDGEMENT', strong: 2, contend: 1.4, vulnerable: 0.8, rebuild: 0.5, oldAge: 27.5, agingAge: 26.5, youngAge: 25, pickRelative: 1.4, source: 'title chance as a multiple of an average team (1 = 1/teams); value-weighted age; pick capital against the league (1.4 times the median team, or top third and 1.15 times); aging looks two seasons ahead (average age within a year of the old-age line). Not measured: chosen so that the labels split the three desk modes, to be checked against the owner\'s judgement' };
 
 const rankIn = (list, x) => 1 + list.filter((y) => y > x).length;
 
 // D: createTradeDesk(...). Returns { label, mode, auto, signals, why: [text], effects: [text] }.
 export function teamDirection(D, id = D.me, { override = null } = {}) {
   const ids = D.L.teams.map((t) => t.rosterId), n = ids.length, P = ids.map((x) => D.profile(x)), me = D.profile(id), t = D.team.get(id);
-  const picks = (t.picks ?? []).reduce((s, a) => s + D.worth(a).price, 0), signals = {
+  const capital = (x) => (D.team.get(x).picks ?? []).reduce((s, a) => s + D.worth(a).price, 0), caps = ids.map(capital), picks = capital(id), median = [...caps].sort((a, b) => a - b)[Math.floor(n / 2)], signals = {
     titleTimes: me.title * n, playoffs: me.playoffs, nowRank: rankIn(P.map((p) => p.lineup ?? 0), me.lineup ?? 0), laterRank: rankIn(P.map((p) => p.later), me.later),
-    valueRank: rankIn(P.map((p) => p.value), me.value), age: me.age, pickShare: me.value > 0 ? picks / me.value : 0, teams: n, deskMode: me.mode,
+    valueRank: rankIn(P.map((p) => p.value), me.value), age: me.age, pickShare: me.value > 0 ? picks / me.value : 0, pickRank: rankIn(caps, picks), pickRelative: median > 0 ? picks / median : 0, teams: n, deskMode: me.mode,
   };
   const s = signals, C = CUTS, top = (r) => r <= Math.ceil(n / 3), bottom = (r) => r > n - Math.ceil(n / 3), why = [];
+  const margin = Math.ceil(n / 6), rising = s.laterRank + margin <= s.nowRank, falling = s.laterRank >= s.nowRank + margin, pickRich = s.pickRelative >= C.pickRelative || (s.pickRank <= Math.ceil(n / 3) && s.pickRelative >= 1.15); // top third of the league by pick capital, and clearly above the middle team; or far above it
+  const aging = s.age !== null && s.age >= C.agingAge && top(s.nowRank) && (falling || bottom(s.laterRank)); // old, strong now, and next year's value clearly lower: looks two seasons ahead, at any title chance
   let label;
   if (!D.dynasty) label = s.titleTimes >= C.strong ? 'strong contender' : s.titleTimes >= C.contend ? 'contender' : 'competitive but vulnerable';
-  else if (s.titleTimes >= C.contend && s.titleTimes < C.strong && top(s.nowRank) && bottom(s.laterRank) && s.age >= C.oldAge) label = 'competitive but vulnerable';
+  else if (s.titleTimes >= C.contend && aging) label = s.titleTimes >= C.strong ? 'contender' : 'competitive but vulnerable';
   else if (s.titleTimes >= C.strong) label = 'strong contender';
   else if (s.titleTimes >= C.contend) label = 'contender';
-  else if (s.titleTimes >= C.vulnerable) label = top(s.laterRank) ? 'retooling' : bottom(s.nowRank) && bottom(s.laterRank) ? 'uncertain' : 'competitive but vulnerable';
-  else if (s.titleTimes > C.rebuild) label = top(s.laterRank) ? 'retooling' : top(s.nowRank) ? 'uncertain' : 'rebuilding';
-  else label = s.pickShare >= C.pickShare || (s.age !== null && s.age <= C.youngAge && top(s.laterRank)) ? 'asset accumulation' : 'rebuilding';
+  else if (s.titleTimes >= C.vulnerable) label = top(s.laterRank) && rising ? 'retooling' : bottom(s.nowRank) && bottom(s.laterRank) ? 'uncertain' : 'competitive but vulnerable';
+  else if (s.titleTimes > C.rebuild) label = top(s.laterRank) && rising ? 'retooling' : top(s.nowRank) ? 'uncertain' : 'rebuilding';
+  else label = pickRich || (s.age !== null && s.age <= C.youngAge && top(s.laterRank)) ? 'asset accumulation' : 'rebuilding';
   why.push(`Title chance ${(100 * me.title).toFixed(0)}%, ${s.titleTimes.toFixed(1)} times an average team; playoffs ${(100 * (me.playoffs ?? 0)).toFixed(0)}%.`);
-  if (D.dynasty) why.push(`Line-up ${ordinal(s.nowRank)} of ${n}, next-year value ${ordinal(s.laterRank)} of ${n}, average age ${s.age === null ? 'unknown' : s.age.toFixed(1)}, picks ${Math.round(100 * s.pickShare)}% of the team's value.`);
+  if (D.dynasty) why.push(`Line-up ${ordinal(s.nowRank)} of ${n}, next-year value ${ordinal(s.laterRank)} of ${n}, average age ${s.age === null ? 'unknown' : s.age.toFixed(1)}, picks ${Math.round(100 * s.pickShare)}% of the team's value (${ordinal(s.pickRank)} of ${n} for pick capital).`);
   const auto = label, chosen = override && Object.hasOwn(LABELS, override) ? override : auto, mode = chosen !== auto ? LABELS[chosen].mode ?? me.mode : me.mode; // only the owner's choice changes the desk; the lab's own label is a reading
   return { label: chosen, auto, overridden: chosen !== auto, mode, text: LABELS[chosen].text, signals, why, effects: effectsOf(D, mode) };
 }

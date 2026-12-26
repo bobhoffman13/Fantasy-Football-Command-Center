@@ -37,6 +37,7 @@ export async function runTradeLab(built, { params, pickRows = null, direction = 
   const make = (modes) => desk.createTradeDesk(built.L, { me: built.me, week: built.week, inSeason: built.inSeason, aging: params.aging, picks: params.picks, sims, list: built.list, views: built.views, modes, ...(market ? { pickValue: market.pickValue } : {}) });
   let D = make({}); const read = dir.teamDirection(D, built.me, { override: direction });
   if (read.mode !== D.profile(built.me).mode) D = make({ [built.me]: read.mode }); // the owner's label changes the desk's mode for their own team only
+  if (market) for (const t of built.L.teams) for (const p of D.team.get(t.rosterId)?.picks ?? []) D.worth(p); // every pick priced once, so the pick note counts them all
   const partners = built.L.teams.map((t) => t.rosterId).filter((id) => id !== built.me), found = [];
   let error = null;
   const stop = blockedReason(built), search = stop ? [] : partners;
@@ -116,10 +117,17 @@ export async function judgeOffer(out, built, { partner, give = [], get = [] }) {
   if (r.say === 'impossible') return { say: r.say, lines };
   const e = r.sides[built.me], lasting = D.params.lasting.value;
   const values = {
-    market: { give: e.market.give, get: e.market.get, net: e.market.get - e.market.give, text: `A. Market today: you send ${Math.round(e.market.give).toLocaleString('en-US')}, you get ${Math.round(e.market.get).toLocaleString('en-US')} on the lab's price scale (FantasyCalc ranks put on the curve of real trades, after the package discount), so not the same numbers as FantasyCalc's own.` },
-    nextYear: D.dynasty ? { net: e.longTerm.price12, text: `B. Next year: ${whole(e.longTerm.price12)} of value expected to be left of the difference (about ${Math.round(100 * lasting)}% of a price gap lasts a year; the rest is market noise).` } : null,
+    market: { give: e.market.give, get: e.market.get, net: e.market.get - e.market.give, text: `A. Market today: you send ${Math.round(e.market.give).toLocaleString('en-US')}, you get ${Math.round(e.market.get).toLocaleString('en-US')} on the lab's price scale (FantasyCalc ranks put on the curve of real trades), so not the same numbers as FantasyCalc's own.` },
+    nextYear: D.dynasty ? { net: r.later, full: e.longTerm.price12, text: `B. Next year: ${whole(r.later)} of value expected to be left, the same figure as above (about ${Math.round(100 * lasting)}% of a price gap lasts a year; the engine's age and pick view and your own rankings are included; a gain counts at only part of its size, a loss in full).` } : null,
     yours: { points: e.utility.lineupPerWeek, mode: e.mode, text: `C. For your team (${out.direction?.label ?? e.mode}): ${signed(e.utility.lineupPerWeek)} line-up points a week.` },
   };
-  const cheapOnly = D.dynasty && values.market.net > 0 && values.nextYear.net <= 0 ? 'You pay less than the market price, but almost none of that is expected to last: a market discount alone is not a reason to accept.' : null;
+  const cheapOnly = D.dynasty && values.market.net > 0.05 * Math.max(1, values.market.give) && values.nextYear.net <= 0 ? `You pay less than the market price, but none of that is expected to last a year: the discount itself is no reason to accept${r.say === 'take' ? '; the reason here is the weekly points (C)' : ''}.` : null;
   return { say: r.say, lines, values, notes: [cheapOnly].filter(Boolean), raw: r };
+}
+
+// Where the pick prices came from, from what the run actually used (not from whether rows arrived).
+export function pickNote(p) {
+  if (!p) return 'Picks are priced from the lab\'s pick table: FantasyCalc\'s pick values were missing or could not be read this time.';
+  if (!p.priced) return `FantasyCalc gave ${p.rows} readable pick values, but none matched a pick in this league; picks are priced from the lab's pick table.`;
+  return `${p.priced} pick${p.priced === 1 ? ' is' : 's are'} priced from FantasyCalc's own pick values (${p.rows} readable rows), on the same scale as the players${p.fallback ? `; ${p.fallback} that it does not price use the lab's pick table` : ''}.`;
 }

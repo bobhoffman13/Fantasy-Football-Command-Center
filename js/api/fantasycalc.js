@@ -67,7 +67,7 @@ export async function getConsensusValues(params) {
   if (inFlight.has(key)) return inFlight.get(key);
   if (!memCache.has(key)) { // the last answer stays on the phone, so opening the app again asks nobody
     const kept = await idbGet(`consensus:${key}`);
-    if (kept?.ts <= Date.now() && kept.entries?.length && !memCache.has(key)) memCache.set(key, { ts: kept.ts, map: withPicks(new Map(kept.entries), kept.picks) });
+    if (kept?.ts <= Date.now() && kept.entries?.length && !memCache.has(key)) memCache.set(key, { ts: Array.isArray(kept.picks) ? kept.ts : 0, map: withPicks(new Map(kept.entries), kept.picks) }); // a copy saved before pick rows existed is stale
     if (inFlight.has(key)) return inFlight.get(key);
   }
   const cached = memCache.get(key);

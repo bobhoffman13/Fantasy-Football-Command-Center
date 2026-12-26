@@ -108,6 +108,10 @@ export function buildTradeLab(input) {
     };
   });
   for (const t of teams) t.taxi = t.taxi.filter((id) => !t.reserve.includes(id)); // one place per player: injured reserve wins
+  // Strength for the draft order of unknown picks (higher = better team = later pick). After 3 games the record decides, the roster's market value breaks ties;
+  // before that the market value of its 10 best players alone. Without it every pick would be ordered by roster id.
+  const top10 = (t) => t.players.map((id) => list.get(id) ?? 0).sort((a, b) => b - a).slice(0, 10).reduce((s, v) => s + v, 0), most = Math.max(1, ...teams.map(top10));
+  for (const t of teams) { const g = t.record.wins + t.record.losses + t.record.ties, pct = g >= 3 ? (t.record.wins + t.record.ties / 2) / g : 0; t.strength = (g >= 3 ? 10 * pct : 0) + top10(t) / most; }
   const L = { league: leagueIn, universe, teams, freeAgents: free, season: num(league.season) };
 
   // ---- season state

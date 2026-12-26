@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildTradeLab, picksFor, ppgAt } from '../prototypes/trade/adapter.mjs';
-import { runTradeLab, loadLabParams, blockedReason, judgeOffer } from '../js/lib/tradelab.js';
+import { runTradeLab, loadLabParams, blockedReason, judgeOffer, pickNote } from '../js/lib/tradelab.js';
 import { LABELS, teamDirection } from '../prototypes/trade/d-trades/direction.mjs';
 
 const read = (rel) => JSON.parse(readFileSync(new URL(rel, import.meta.url)));
@@ -175,4 +175,42 @@ test('judging an offer: an answer, the three kinds of value apart, and no answer
   assert.equal((await judgeOffer(out, b, { partner, give: ['no-such-player'], get: [theirs[0]] })).say, 'impossible');
   assert.equal((await judgeOffer(out, b, { partner: b.me, give: [mine[0]], get: [mine[1]] })).say, 'impossible');
   const pick = D.team.get(partner).picks?.[0]; if (pick) { const p = await judgeOffer(out, b, { partner, give: [byPrice(mine)[5]], get: [`${pick.season}.${pick.round}.${pick.origRosterId}`] }); assert.ok(p.lines.length >= 1, 'a pick can be asked for by its key'); }
+});
+
+// ---- review fixes (code review of cc07001)
+test('team strength: the record decides after 3 games, the roster value before; unknown picks follow it, not the roster id', async () => {
+  const f = invented({ sf: true, teams: 8 });
+  f.rosters.forEach((r, i) => { r.settings = { wins: i, losses: 10 - i, ties: 0 }; }); // roster 8 has the best record, roster 1 the worst
+  const b = buildTradeLab(f), byId = new Map(b.L.teams.map((t) => [t.rosterId, t]));
+  for (let id = 2; id <= 8; id++) assert.ok(byId.get(id).strength > byId.get(id - 1).strength, `roster ${id} stronger than ${id - 1}`);
+  const out = await runTradeLab(b, { params: await loadLabParams(nodeFetch), sims: 60, show: 1 }), D = out.desk;
+  const first = (id) => D.team.get(id).picks.find((p) => p.round === 1 && p.origRosterId === id && Number(p.season) > Number(b.L.league.season));
+  const worst = first(1), best = first(8);
+  assert.ok(worst && best, 'both first-round picks exist'); assert.ok(D.worth(worst).price > D.worth(best).price, `the worst team's 1st is worth more (${D.worth(worst).price} vs ${D.worth(best).price})`);
+  const g = invented({ sf: true, teams: 8 }); g.rosters.forEach((r) => { r.settings = { wins: 0, losses: 0, ties: 0 }; });
+  const pre = buildTradeLab(g); assert.ok(pre.L.teams.every((t) => t.strength > 0 && t.strength <= 1), 'before 3 games only the roster value counts');
+});
+
+test('the lab\'s own label never changes the desk: without an override every team keeps the desk\'s own mode', async () => {
+  const b = buildTradeLab(invented({ sf: true, teams: 10 })), out = await runTradeLab(b, { params: await loadLabParams(nodeFetch), sims: 60, show: 1 });
+  for (const t of b.L.teams) { const d = teamDirection(out.desk, t.rosterId); assert.equal(d.overridden, false); assert.equal(d.mode, out.desk.profile(t.rosterId).mode, `roster ${t.rosterId}: ${d.auto}`); }
+  const same = teamDirection(out.desk, b.me, { override: out.direction.auto }); assert.equal(same.overridden, false, 'choosing the lab\'s own label is no override');
+});
+
+test('judging an offer: B shows the same next-year figure as the answer lines, and A claims no package discount', async () => {
+  const b = buildTradeLab(invented({ sf: true, teams: 8 })), out = await runTradeLab(b, { params: await loadLabParams(nodeFetch), sims: 60, show: 1 });
+  const D = out.desk, partner = b.L.teams.find((t) => t.rosterId !== b.me).rosterId, byPrice = (l) => [...l].sort((x, y) => D.worth(y).price - D.worth(x).price);
+  const mine = byPrice(D.team.get(b.me).players), theirs = byPrice(D.team.get(partner).players);
+  for (const [g, t] of [[3, 2], [8, 0], [0, 6]]) {
+    const j = await judgeOffer(out, b, { partner, give: [mine[g]], get: [theirs[t]] }); if (j.say === 'impossible') continue;
+    assert.equal(j.values.nextYear.net, j.raw.later, 'B is the discounted figure the lines use');
+    assert.doesNotMatch(j.values.market.text, /package discount/);
+    if (j.notes.length) assert.ok(j.values.market.net > 0.05 * j.values.market.give && j.values.nextYear.net <= 0);
+  }
+});
+
+test('the pick note says what the run used, not whether rows arrived', () => {
+  assert.match(pickNote(null), /pick table/);
+  assert.match(pickNote({ rows: 30, priced: 0, fallback: 12 }), /none matched/);
+  assert.match(pickNote({ rows: 30, priced: 20, fallback: 4 }), /^20 picks are priced from FantasyCalc.*4 that it does not price/);
 });

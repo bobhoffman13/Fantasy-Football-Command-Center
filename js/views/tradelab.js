@@ -5,7 +5,7 @@ import { loadLeagueContext } from '../lib/league.js';
 import { getState, getActiveLeagueId, setGlobalLeague, leagueTypeOf } from '../store.js';
 import { getConsensusValues, leagueToConsensusParams } from '../api/fantasycalc.js';
 import { getLeagueTradedPicks } from '../api/sleeper.js';
-import { buildTradeLab, loadLabParams, runTradeLab, judgeOffer } from '../lib/tradelab.js';
+import { buildTradeLab, loadLabParams, runTradeLab, judgeOffer, pickNote } from '../lib/tradelab.js';
 import { LABELS } from '../../prototypes/trade/d-trades/direction.mjs';
 import { sectionTitle, emptyBlock, errorBlock, loadingBlock } from './components.js';
 
@@ -38,8 +38,6 @@ async function prepare(leagueId) {
     rankingLookup: ctx.rankingLookup, tradedPicks: picks || [], nflState: session.nflState, myUserId: settings.userId, curves: params.ppg });
   if (built.ok && !picks) built.notes.push('Traded picks could not be loaded; every pick is shown with its original team.');
   const pickRows = consensus?.picks?.length ? consensus.picks : null;
-  if (built.ok) built.notes.push(pickRows ? `Pick prices come from FantasyCalc's own pick values (${pickRows.length} rows), put on the same scale as the players; a round it does not price uses the lab's pick table.`
-    : 'FantasyCalc gave no pick values this time; picks are priced from the lab\'s pick table.');
   return { built, params, pickRows };
 }
 
@@ -82,14 +80,16 @@ function offerCard(built, out) {
   const D = out.desk; if (!D) return null;
   const me = built.me, others = built.L.teams.filter((t) => t.rosterId !== me), name = (a) => D.who?.(a)?.name ?? (typeof a === 'object' ? `${a.season} round ${a.round}${a.origRosterId !== a.ownerRosterId ? ` (${D.team.get(a.origRosterId)?.name ?? 'other team'})` : ''}` : String(a));
   const key = (a) => (typeof a === 'object' ? `${a.season}.${a.round}.${a.origRosterId}` : String(a)), sorted = (t) => [...D.assetsOf(t)].sort((x, y) => D.worth(y).price - D.worth(x).price);
-  const box = (a, side) => el('label', { class: 'tl-pick small' }, el('input', { type: 'checkbox', value: key(a), 'data-side': side }), ` ${name(a)}`);
-  const giveList = div({ class: 'tl-list' }, ...sorted(D.team.get(me)).map((a) => box(a, 'give'))), getList = div({ class: 'tl-list' }), answer = div({ class: 'tl-answer' });
+  const box = (a, side) => el('label', { class: 'tl-pick small' }, el('input', { type: 'checkbox', value: key(a), 'data-side': side, onchange: () => answer.replaceChildren() }), ` ${name(a)}`);
+  const answer = div({ class: 'tl-answer', 'aria-live': 'polite' });
+  const giveList = div({ class: 'tl-list' }, ...sorted(D.team.get(me)).map((a) => box(a, 'give'))), getList = div({ class: 'tl-list' });
   const fill = (id) => { getList.replaceChildren(...sorted(D.team.get(Number(id))).map((a) => box(a, 'get'))); answer.replaceChildren(); };
-  const partner = el('select', { class: 'select', 'aria-label': 'Trade partner', onchange: (e) => fill(e.target.value) }, ...others.map((t) => el('option', { value: t.rosterId }, t.name)));
+  const partner = el('select', { class: 'select', id: 'tl-offer-from', 'aria-label': 'Trade partner', onchange: (e) => fill(e.target.value) }, ...others.map((t) => el('option', { value: t.rosterId }, t.name)));
   fill(others[0]?.rosterId);
   const judge = async () => {
     const chosen = (side, list) => [...list.querySelectorAll(`input[data-side="${side}"]:checked`)].map((x) => x.value);
     answer.replaceChildren(div({ class: 'muted small' }, 'Checking…'));
+    await new Promise((r) => setTimeout(r, 30)); // let "Checking…" paint before the search
     try {
       const j = await judgeOffer(out, built, { partner: Number(partner.value), give: chosen('give', giveList), get: chosen('get', getList) });
       answer.replaceChildren(div({ class: `tl-say tl-say-${j.say}` }, ({ take: 'Take it', ask: 'Ask for more first', change: 'Counter', no: 'Say no', impossible: 'Not possible' })[j.say] ?? j.say),
@@ -98,7 +98,7 @@ function offerCard(built, out) {
     } catch (e) { answer.replaceChildren(div({ class: 'tl-warn small' }, e?.message || 'Could not judge this offer.')); }
   };
   return el('details', { class: 'card tl-offer' }, el('summary', {}, 'Answer an offer'),
-    div({ class: 'league-bar' }, span({ class: 'field-label' }, 'From'), partner),
+    div({ class: 'league-bar' }, el('label', { class: 'field-label', for: 'tl-offer-from' }, 'From'), partner),
     div({ class: 'tl-cols' }, div({}, div({ class: 'tl-tag give' }, 'You give'), giveList), div({}, div({ class: 'tl-tag get' }, 'You get'), getList)),
     btn({ class: 'btn btn-sm', onclick: judge }, 'Judge this offer'), answer);
 }
@@ -117,7 +117,7 @@ function result(built, out, again, leagueId) {
   if (out.blocked) nodes.push(div({ class: 'diag diag-warn' }, out.blocked));
   else if (!out.proposals.length) nodes.push(emptyBlock(out.error ? `The engine stopped: ${out.error}` : 'No trade idea cleared the engine\'s tests for both sides today.'));
   nodes.push(...out.proposals.map(card));
-  const assumptions = [...built.notes, built.views ? `Your rankings profile orders ${s.ownRanked} players.` : '', `${s.universe} players valued (${s.freeAgents} free agents as replacement level).`].filter(Boolean);
+  const assumptions = [...built.notes, pickNote(out.pickPrices), built.views ? `Your rankings profile orders ${s.ownRanked} players.` : '', `${s.universe} players valued (${s.freeAgents} free agents as replacement level).`].filter(Boolean);
   nodes.push(el('details', { class: 'card tl-notes' }, el('summary', {}, 'What this assumes'), ...assumptions.map((t) => div({ class: 'muted small' }, t)),
     div({ class: 'muted small' }, 'Points per game come from FantasyCalc\'s rank through a public average curve, not from projections. Injury length and bye weeks are unknown to the lab.')));
   return div({}, ...nodes);

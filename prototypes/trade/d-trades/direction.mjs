@@ -1,7 +1,7 @@
 // Team direction: which way a team is going, in words the owner can check, and what that changes in the trade desk.
 // The desk itself knows three modes (contend, middle, build: desk.mjs, profile). The seven labels are a PROPOSAL (sprint 3): finer words over the same three
 // modes, so a label never invents a fourth rule. Every cut below is JUDGEMENT, not measured; the signals it reads are the engine's own.
-// The owner can override the label; then the desk runs with that label's mode (createTradeDesk opts.modes).
+// The owner can override the label; then the desk runs with that label's mode (createTradeDesk opts.modes). The lab's own label never changes the desk.
 
 export const LABELS = {
   'strong contender': { mode: 'contend', text: 'among the favourites for the title this season' },
@@ -26,7 +26,7 @@ export function teamDirection(D, id = D.me, { override = null } = {}) {
   const s = signals, C = CUTS, top = (r) => r <= Math.ceil(n / 3), bottom = (r) => r > n - Math.ceil(n / 3), why = [];
   let label;
   if (!D.dynasty) label = s.titleTimes >= C.strong ? 'strong contender' : s.titleTimes >= C.contend ? 'contender' : 'competitive but vulnerable';
-  else if (s.titleTimes >= C.contend && top(s.nowRank) && bottom(s.laterRank) && s.age >= C.oldAge) label = 'competitive but vulnerable';
+  else if (s.titleTimes >= C.contend && s.titleTimes < C.strong && top(s.nowRank) && bottom(s.laterRank) && s.age >= C.oldAge) label = 'competitive but vulnerable';
   else if (s.titleTimes >= C.strong) label = 'strong contender';
   else if (s.titleTimes >= C.contend) label = 'contender';
   else if (s.titleTimes >= C.vulnerable) label = top(s.laterRank) ? 'retooling' : bottom(s.nowRank) && bottom(s.laterRank) ? 'uncertain' : 'competitive but vulnerable';
@@ -34,7 +34,7 @@ export function teamDirection(D, id = D.me, { override = null } = {}) {
   else label = s.pickShare >= C.pickShare || (s.age !== null && s.age <= C.youngAge && top(s.laterRank)) ? 'asset accumulation' : 'rebuilding';
   why.push(`Title chance ${(100 * me.title).toFixed(0)}%, ${s.titleTimes.toFixed(1)} times an average team; playoffs ${(100 * (me.playoffs ?? 0)).toFixed(0)}%.`);
   if (D.dynasty) why.push(`Line-up ${ordinal(s.nowRank)} of ${n}, next-year value ${ordinal(s.laterRank)} of ${n}, average age ${s.age === null ? 'unknown' : s.age.toFixed(1)}, picks ${Math.round(100 * s.pickShare)}% of the team's value.`);
-  const auto = label, chosen = override && LABELS[override] ? override : auto, mode = LABELS[chosen].mode ?? me.mode;
+  const auto = label, chosen = override && LABELS[override] ? override : auto, mode = chosen !== auto ? LABELS[chosen].mode ?? me.mode : me.mode; // only the owner's choice changes the desk; the lab's own label is a reading
   return { label: chosen, auto, overridden: chosen !== auto, mode, text: LABELS[chosen].text, signals, why, effects: effectsOf(D, mode) };
 }
 

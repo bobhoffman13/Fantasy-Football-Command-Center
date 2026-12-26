@@ -8,11 +8,17 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.
 - Release candidates, in order (none approved yet):
   1. `lead/invented-tests` `2b3e1dc`: three paid PlayerProfiler exports in `test/fixtures` replaced by invented files, plus a guard test. 214/214 pass.
-  2. `lead/repairs` `804346b` (on top of 1): the research lab's repairs.patch with its regression tests and the lead's own renewal tests.
-     432 tests: 404 pass, 0 fail, 2 skipped (they need pickups.patch), 26 todo (known open defects, listed in `test/audit/defect.mjs`).
-     The same audit tests run on the unrepaired app: 128 fail, covering 90 defects. Smoke test (22 screens) passes.
+  2. `lead/repairs` (on top of 1; head named by `git log -1 lead/repairs`): the research lab's repairs.patch with its regression tests, the lead's own
+     renewal tests, the downloader's no-network fix (PC job not updated), and two more repairs: backups leave the Pushover keys out (A3-09), fixtures
+     declared synthetic (A3-24). 433 tests: 407 pass, 0 fail, 2 skipped (they need pickups.patch), 24 todo (known open defects, `test/audit/defect.mjs`).
+     The same audit tests on the unrepaired app: 128 fail, covering 90 defects. Smoke test (22 screens) passes.
      Browser before/after (synthetic, a starter ruled out on Sunday): before, Home never names him; after, it is the first line. 15/15 screens, no errors.
      Independent code review is running. Real iPhone not tried.
+- Prototype, not a release candidate: `lead/history` `3ff19e1` (from main): history archive design (`docs/HISTORY.md`), snapshot/job/dated reader in
+  `tools/history`, 7 tests on invented data, 219/219 pass. Not scheduled; turning it on needs the owner.
+- Reviews done (private, `reviews/`): B numbers (most headline claims unsupported or smaller), A trade script (not fit to show yet: injured-reserve
+  players count as zero for the giver and healthy for the taker in the offseason view; 19 of 26 proposals involve one), C earlier research branch
+  (nothing to merge).
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
@@ -21,7 +27,9 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   the two unfinished research reviews (A trade script, B numbers); offseason foundation (history snapshots, dynasty/trade prototypes, synthetic data only,
   no live collection); comparing the three UI prototypes. Not included without the owner: releases, history rewrite, credentials, spending,
   new providers or live jobs, schedule or notification changes, creative direction. The research roadmap itself is not approved.
-  Progress 2026-12-26: reconciliation, ops/privacy review, release candidates 1 and 2 (above). Reviews A and B and the code review are running.
+  Progress 2026-12-26: reconciliation, ops/privacy review, release candidates 1 and 2, reviews A, B and C, history prototype (all above).
+  Open defects: 24 todo plus A1-18 (kick-off times, needs a data source). Trade engine (7) waits for the trade-pages decision; alerts (5) for the
+  alerts decision; offline.patch (A3-35/36) needs a real iPhone first. Code review of the repairs is running.
 Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **A. Housekeeping:** merge PR #3 (TE premium) to main (a release; approved), delete the five fully merged `claude/` branches. Not included: switching the Waiver Alerts schedule back on (owner has not answered).
 - **B. Safe pushes:** Playwright smoke test of every tab at phone size against recorded API responses; unit tests for `actionplan`, `match`, `tradevalue`, `playoffsim`, `csv`.

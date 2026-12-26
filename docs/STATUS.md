@@ -18,9 +18,10 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   recovered read; no unit tests for start-up error handling and the 10-minute player-list retry; real PP team abbreviations unverified;
   `loadError` after a Setup connect; Home's new-leagues count after a failed load; `importBackup` toast after a failed write.
 - **Sprint 2 progress (2026-12-26), all on branches, nothing released:**
-  - `lead/kickoff` `5114c09` (priority 1, RC3 candidate): kick-off times from Sleeper's scores list; no swap involving a player whose game
-    started; Home "Next lock", Lineup "Locked" tags; unknown or stale times give a warning. Independent review: one blocker (Lineup tab pickup
-    card ignores locks) and should-fixes (calendar-guess week, wrong-week list, provisional week 18 times, slow first paint); being fixed.
+  - `lead/kickoff` `00f55f5` (priority 1, RC3 candidate, waiting for the owner's yes): kick-off times from Sleeper's scores list; no swap,
+    pickup, bump or drop involving a player whose game started; Home "Next lock", Lineup "Locked" tags; unknown, stale, wrong-week or provisional
+    ("tbc") times give a warning instead of a deadline. Two independent reviews, no blocker left. 498 tests / 472 pass / 0 fail on Node 22 and 24;
+    smoke pass. Merges cleanly with `lead/rc-reliability` (combined: 521 / 498 pass / 0 fail).
   - `lead/rc-reliability` `784c122` (priority 2, release candidate, waiting for the owner's yes): `lead/reliability` `fa5677b` + `lead/sync-retry`.
     Old K/DST files no longer age the weekly set; automatic-list duplicates merged (the sync's own names or ids only); start-up error, 10-minute
     retry and team-code tests; connect/backup toasts; downloader resends an unsent commit (A3-23); January week guess (A3-15); Playoff Race names

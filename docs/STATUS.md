@@ -55,6 +55,12 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   (nine synthetic team types, every recommendation answers what/why/why they agree/what I give up/what changes it/how sure);
   4 archive readiness and Actions allowance check (no purchase); 5 accountability (the Week 8 claim); 6 alert architecture.
   Not included: merges or deploys of new functionality, archive activation, notifications, purchases, new live data collection.
+  Progress 2026-12-26: shared invented world + brief for design round two (private); designers franchise and sunday-night and the pick
+  valuation research (`lead/pick-value`) running. Alerts event feed for a future assistant (`lead/alerts-proto` 32faa14, 14 alert tests pass,
+  nothing sent). Pickup 2027 evaluation method (`lead/pickup-intel` 1f53263, docs only). Week-8 claim evidence written (private review H).
+  Actions allowance MEASURED: the account's private minutes for December are used up (private jobs stop since about 11:00 UTC today with
+  GitHub's spending-limit message; about 2,500 wall-clock minutes this month; details in the private review G). FFCC's own workflows are in
+  the public repo and unaffected. Plan and billed figures still unreadable with the current token.
 - **G. Sprint 3** (owner, 2026-12-26, after the consolidated checkpoint; full conditions in the private memory `ffcc-standing-authorization`).
   Priorities: 1 history archive readiness, then activation of the daily private Sleeper archive (owner's five leagues and their renewals, no
   FantasyCalc prices, runs without the PC, $0) once every listed condition holds, else return the specific decision; 2 dynasty trade intelligence
@@ -154,6 +160,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
+- **History host (sprint 4):** the private-repo job would stop at month ends (minutes used up today). Options: trim other private CI, run in the public repo's free Actions with a one-repo write token (new credential), or the PC timer. Owner checks github.com/settings/billing: plan, minutes used, Actions spending limit $0, reset date.
 - **History activation (sprint 3), two blockers:** (1) Sleeper's Terms of Use (22 Dec 2026, §12) forbid automated access and copying other
   users' information without written consent; the API docs allow non-commercial use. Recommendation: ask Sleeper for written consent; meanwhile
   save a snapshot when the app is opened (no schedule). The same question applies to any alert poller. (2) Actions minutes cannot be verified

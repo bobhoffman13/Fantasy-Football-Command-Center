@@ -4,7 +4,9 @@ import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscr
 import { navigate } from '../router.js';
 import { seasonTypeLabel, daysSince, relativeTime } from '../lib/format.js';
 import { STALE_DAYS, SNOOZE_LIMIT } from '../data/constants.js';
-import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, rostersFetchedAt, askSleeperAgain } from '../api/sleeper.js';
+import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, rostersFetchedAt, askSleeperAgain, getWeekGames } from '../api/sleeper.js';
+import { gamesRequest, gamesExpected, nextLock, nextCheck, noteFetch, requestKey, formatKickoff } from '../lib/gameclock.js';
+import { watchClock } from '../lib/clockwatch.js';
 import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer } from '../lib/players.js';
 import { describeWithValue } from '../lib/tradevalue.js';
@@ -179,6 +181,7 @@ function leagueCard(league, settings) {
     const open = expanded.has(id);
     if (open) {
       expanded.delete(id);
+      stopWatch(id);
       mount(planHost);
     } else {
       expanded.add(id);
@@ -219,6 +222,8 @@ async function openPlan(host, league, { again = false } = {}) {
 
 async function buildPlanInput(league, isDynasty) {
   const id = league.league_id;
+  const req = gamesRequest(getState().session.nflState);
+  const gamesAsked = req ? getWeekGames(req).catch(() => null) : null; // in parallel with everything below
   const ctx = await loadLeagueContext(id);
 
   const params = leagueToConsensusParams(ctx.league, isDynasty);
@@ -263,9 +268,15 @@ async function buildPlanInput(league, isDynasty) {
   }
   freeAgents.sort((a, b) => a.rank - b.rank);
 
+  // This week's kick-offs. null when they cannot be had: the plan then says so only where a suggestion depends on it.
+  const games = gamesAsked ? await gamesAsked : null;
+
   return {
     league: ctx.league,
     isDynasty,
+    // undefined: out of season, no clock. null: games are due but cannot be had (also an estimated week): the plan says so.
+    scores: req ? (games?.games ?? null) : gamesExpected(getState().session.nflState) ? null : undefined,
+    scoresAt: games?.fetchedAt ?? null,
     standings: computeStandings(ctx.rosters, ctx.usersById),
     myOwnerId: ctx.myRoster?.owner_id ?? getState().settings.userId,
     myRoster: ctx.myRoster,
@@ -296,10 +307,50 @@ async function forceRefresh(host, league) {
   if ((planInputs.get(league.league_id)?.rostersAt || 0) < asked) toast('Sleeper cannot be reached. This is still the old plan.', 'error');
 }
 
+// --- the plan across a kick-off ---
+// The plan is worked out when it is painted, so an app left open past a kick-off would keep offering a move that Sleeper now
+// refuses. One timer per open plan waits for the next boundary (a kick-off, or the scores list turning old) and the same check
+// runs when the app returns to the foreground. It asks for the scores list again (cached for 2 minutes inside getWeekGames)
+// and repaints only when what is shown would actually change.
+const watchers = new Map(); // leagueId -> { host, stop }
+const shownSig = new Map(); // leagueId -> signature of what is on screen
+function stopWatch(id) { watchers.get(id)?.stop(); watchers.delete(id); shownSig.delete(id); }
+function watchPlan(host, league) {
+  const id = league.league_id;
+  if (watchers.get(id)?.host === host) return;
+  watchers.get(id)?.stop();
+  const stop = watchClock({
+    host,
+    next: () => {
+      const input = planInputs.get(id);
+      return expanded.has(id) && input && gamesRequest(getState().session.nflState) ? nextCheck(input.scores, Date.now(), input.scoresAt, requestKey(gamesRequest(getState().session.nflState))) : null;
+    },
+    onDue: () => recheckClock(host, league),
+  });
+  watchers.set(id, { host, stop });
+}
+async function recheckClock(host, league) {
+  const id = league.league_id;
+  const input = planInputs.get(id);
+  if (!input || !expanded.has(id)) return;
+  const req = gamesRequest(getState().session.nflState);
+  const games = req ? await getWeekGames(req).catch(() => null) : null;
+  noteFetch(requestKey(req), games);
+  if (games && Array.isArray(games.games)) { input.scores = games.games; input.scoresAt = games.fetchedAt; }
+  if (!expanded.has(id) || planInputs.get(id) !== input) return;
+  if (planSignature(id, input) !== shownSig.get(id)) paintPlan(host, league);
+}
+function planSignature(id, input) {
+  const { posture, actions } = recommendActions({ ...input, isSnoozed: (key) => isActionSnoozed(id, key) });
+  return JSON.stringify([posture.key, actions.map((a) => [a.key, a.title, a.detail, a.must]), lockLine(input)?.textContent || '']);
+}
+
 function paintPlan(host, league) {
   const id = league.league_id;
   const input = planInputs.get(id);
   if (!input) return;
+  shownSig.set(id, planSignature(id, input));
+  watchPlan(host, league);
 
   const { posture, actions } = recommendActions({
     ...input,
@@ -315,6 +366,9 @@ function paintPlan(host, league) {
     span({ class: 'plan-posture-detail muted small' }, posture.detail),
   ));
 
+  const lock = lockLine(input);
+  if (lock) nodes.push(lock);
+
   if (!input.myRoster) {
     nodes.push(emptyBlock('No team found here for your account.'));
   } else if (!input.myPlayers.length) {
@@ -329,6 +383,16 @@ function paintPlan(host, league) {
 
   nodes.push(planFooter(input, league, host, repaint));
   mount(host, ...nodes);
+}
+
+// "Next lock: Sun 1:00 PM (2 starters)": when the first of your starters kicks off, after which he cannot be moved.
+function lockLine(input) {
+  if (!Array.isArray(input.scores) || !input.myRoster) return null;
+  const ids = new Set((input.myRoster.starters || []).filter((x) => x && x !== '0'));
+  const lock = nextLock(input.myPlayers.filter((p) => ids.has(p.playerId)), input.scores, Date.now(), input.scoresAt);
+  if (!lock) return null;
+  const n = lock.players.length;
+  return div({ class: 'plan-lock muted small' }, `Next lock: ${formatKickoff(lock.at)}${lock.tentative ? ' (time not final)' : ''} (${n === 1 ? lock.players[0] : `${n} starters`}). Change your lineup before then.`);
 }
 
 function actionRow(a, leagueId, repaint) {

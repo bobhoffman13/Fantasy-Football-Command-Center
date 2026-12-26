@@ -15,7 +15,9 @@
 //
 // Pure + deterministic so it can be unit-tested. home.js gathers the live inputs.
 
-import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, pairLineupChanges } from './lineup.js';
+import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, pairLineupChanges, slotEligible } from './lineup.js';
+import { gameStatus, formatKickoff } from './gameclock.js';
+import { NON_STARTING_SLOTS } from '../data/constants.js';
 import { starterTargets } from './draftstrategy.js';
 import { computeArbitrage } from './tradevalue.js';
 import { normalizeTeam } from './teams.js';
@@ -77,13 +79,16 @@ function ordinal(n) {
 //   myPlayers,        // enriched + consensus-decorated (describeWithValue) roster
 //   opponentPlayers,  // same, for every other team, each carrying .owner
 //   freeAgents,       // enriched unrostered players worth rostering
-//   nflState, consensus, isSnoozed(key) -> bool
+//   nflState, consensus, isSnoozed(key) -> bool,
+//   scores, scoresAt, now  // this week's games (api.sleeper.com scores list) and when they were fetched. scores: undefined = the
+//                          // kick-off clock is off (old behaviour); null = the fetch failed: every game is unknown.
 // }
 export function recommendActions(input) {
   const {
     league, isDynasty = false, standings = [], myOwnerId = null, myRoster = null,
     myPlayers = [], opponentPlayers = [], freeAgents = [], nflState = null,
     consensus = null, isSnoozed = () => false, planSize = PLAN_SIZE, weekly = null,
+    scores, scoresAt = null, now = Date.now(),
   } = input || {};
 
   const seasonType = nflState?.season_type || '';
@@ -105,6 +110,7 @@ export function recommendActions(input) {
     league, isDynasty, posture, myRoster, myPlayers, opponentPlayers, freeAgents,
     standings, myOwnerId, consensus, arbThreshold, inSeason, week, nflState, weekly,
     lineupWeek: lineupWeek(nflState), // a day ahead of `week` on Tuesdays
+    scores, scoresAt, now, lockedOut: new Map(), // playerId -> name of who is locked and was left out of a suggestion
   };
 
   // Sleeper sends 99 (or 0) when a league has no trade deadline.
@@ -121,11 +127,12 @@ export function recommendActions(input) {
     ...(tradesOpen ? [...genSellHigh(ctx), ...genAgingAssets(ctx)].filter((c) => !weak.has(`need:${c.pos}`)) : []),
     ...(tradesOpen ? genBuyLow(ctx) : []),
     ...genRosterHygiene(ctx),
+    ...genLockNotice(ctx), // after the generators above: they fill ctx.lockedOut
   ].filter(Boolean);
 
   for (const c of candidates) {
     c.score = posture.wNow * clamp(c.nowImpact ?? 0) + posture.wFuture * clamp(c.futureImpact ?? 0)
-      + (c.must ? 1 : 0); // points for this week come before every idea for later
+      + (c.must || c.rankAsMust ? 1 : 0); // points for this week come before every idea for later
     c.guardrail = c.guardrail || guardrailFor(c, posture);
   }
 
@@ -139,7 +146,7 @@ export function recommendActions(input) {
   for (const c of live) {
     if (c.playerId && named.has(c.playerId)) continue;
     const n = perCategory.get(c.category) || 0;
-    if (n >= MAX_PER_CATEGORY && !c.must) continue;
+    if (n >= MAX_PER_CATEGORY && !c.must && !c.rankAsMust) continue;
     if (c.playerId) named.add(c.playerId);
     perCategory.set(c.category, n + 1);
     picked.push(c);
@@ -200,11 +207,24 @@ function realWorldNote(p) {
   return bits.length ? bits.join(', ') : null;
 }
 
-function lineupOf(ctx) {
+// Players whose game has started: Sleeper will not move them in or out of a slot.
+function lockedIdsOf(ctx) {
+  const ids = new Set();
+  if (!clockOn(ctx)) return ids;
+  for (const p of ctx.myPlayers) if (gameStatus(ctx.scores, p.team, ctx.now, ctx.scoresAt).locked === true) ids.add(p.playerId);
+  return ids;
+}
+
+// The best lineup Sleeper still allows: locked starters stay where they are and locked bench players stay out, so a
+// suggestion never needs a locked player to move. { free: true } ignores locks (what we would do on Tuesday).
+function lineupOf(ctx, { free = false } = {}) {
   const slots = ctx.league?.roster_positions || [];
   if (!slots.length) return null;
   // Match the Lineup tab: when a weekly set applies, order by this week's projections.
-  return optimizeLineup(ctx.myPlayers, slots, ctx.weekly ? { rankOf: weeklyOrder(ctx.weekly, ctx.myPlayers, ctx.myRoster?.starters) } : {});
+  const o = ctx.weekly ? { rankOf: weeklyOrder(ctx.weekly, ctx.myPlayers, ctx.myRoster?.starters) } : {};
+  const ids = free ? new Set() : lockedIdsOf(ctx);
+  if (ids.size) o.locked = { ids, current: ctx.myRoster?.starters || [] };
+  return optimizeLineup(ctx.myPlayers, slots, o);
 }
 
 // Is the weekly file for the lineup that is due next?
@@ -234,6 +254,106 @@ const whyIdle = (p) => (p.startable ? 'has no projection this week (his team is 
   : satByChoice(p) ? 'is Questionable, and you set Cautious: Questionable players sit'
   : `cannot play this week${p.reason ? ` (${p.reason})` : ''}`);
 
+// --- kick-off clock ---------------------------------------------------------------------
+// Sleeper locks a player when his own game kicks off: a locked starter cannot be taken out of a slot and a locked
+// bench player cannot be put in. clockOn is false when the caller passed no scores at all (the old behaviour).
+const clockOn = (ctx) => ctx.scores !== undefined;
+const startingSlotsOf = (ctx) => (ctx.league?.roster_positions || []).filter((s) => !NON_STARTING_SLOTS.has(s));
+
+// What the clock says about a move that involves these players.
+//   locked: players whose game has started (the move is impossible)
+//   unknown: players whose game we cannot place (a warning, never a certainty)
+//   deadline: Date of the first kick-off among the others, or null
+function clockCheck(ctx, players) {
+  const out = { locked: [], unknown: [], noGame: [], postponed: [], tentative: [], deadline: null, kickoffs: new Map() };
+  if (!clockOn(ctx)) return out;
+  for (const p of players) {
+    const s = gameStatus(ctx.scores, p.team, ctx.now, ctx.scoresAt);
+    if (s.locked === true) out.locked.push(p);
+    else if (s.locked === null) {
+      if (s.state === 'postponed') out.postponed.push(p);
+      else if (s.noGame) { if (!byeEvidence(ctx, p)) out.noGame.push(p); } // the scores list never proves a bye: only the user's own file or Sleeper's bye week does
+      else out.unknown.push(p);
+    }
+    if (s.state === 'upcoming' && s.tentative) out.tentative.push(p);
+    if (s.state === 'upcoming') {
+      out.kickoffs.set(p.playerId, s.kickoff);
+      if (!out.deadline || s.kickoff < out.deadline) out.deadline = s.kickoff;
+    }
+  }
+  return out;
+}
+
+// Another source says he is on bye: Sleeper's bye week, or his team has no row in a current weekly file that covers the league
+// (a small top-N file leaves most teams out, so it proves nothing). No game in the scores list agrees with it then, and the
+// plan treats him as it did before the clock existed. Shared with the Lineup tab so both screens say the same.
+export const MIN_FILE_TEAMS = 26;
+const coverageCache = new WeakMap();
+function currentFileTeams(weekly) {
+  if (!coverageCache.has(weekly)) {
+    const rows = weekly.rows || [...(weekly.byPlayerId?.values() || [])];
+    const stale = weekly.stalePositions || {};
+    coverageCache.set(weekly, new Set(rows.filter((r) => !(r?.pos in stale)).map((r) => team(r?.team)).filter(Boolean)));
+  }
+  return coverageCache.get(weekly);
+}
+export function hasByeEvidence({ weekly = null, lineupWeek: lw = null } = {}, p) {
+  if (p?.onBye) return true;
+  if (!weekly || !p?.team) return false;
+  if (!(weekly.week == null || lw == null || Number(weekly.week) === lw)) return false;
+  const teams = currentFileTeams(weekly);
+  return teams.size >= MIN_FILE_TEAMS && !teams.has(team(p.team));
+}
+const byeEvidence = (ctx, p) => hasByeEvidence({ weekly: ctx.weekly, lineupWeek: ctx.lineupWeek }, p);
+
+const UNKNOWN_WARNING = 'Kick-off times unavailable: check Sleeper before changing.';
+function clockWarning(chk) {
+  if (chk.postponed.length) return `${chk.postponed.map((p) => p.name).join(' and ')}'s game looks postponed or delayed: check Sleeper before changing.`;
+  if (chk.unknown.length) return UNKNOWN_WARNING;
+  if (chk.noGame.length) return `No game found for ${chk.noGame.map((p) => p.name).join(' and ')} this week (bye?): check Sleeper before changing.`;
+  return null;
+}
+
+// Fold a clock check into a finished suggestion: a deadline, or a warning that takes the "must" away.
+function applyClock(action, chk, inP, outP) {
+  const warn = clockWarning(chk);
+  if (warn) {
+    // No insisting without kick-off times (must: false), but the idea keeps its place in the plan: a failed fetch must not
+    // push a real start/sit below every idea for later.
+    action.rankAsMust = action.must;
+    action.must = false;
+    action.detail = `${action.detail} ${warn}`;
+    action.why = [...(action.why || []), warn];
+    action.clockUnknown = true;
+    return action;
+  }
+  if (chk.deadline && chk.tentative.length) { // a placeholder time: no firm deadline, only a pointer
+    action.detail = `${action.detail} Kick-off time is not final yet (around ${formatKickoff(chk.deadline)}): check Sleeper for the real time.`;
+    return action;
+  }
+  if (chk.deadline) {
+    action.deadline = chk.deadline.getTime();
+    action.detail = `${action.detail} Make the change before ${formatKickoff(chk.deadline)}.`;
+    const kIn = chk.kickoffs.get(inP?.playerId), kOut = chk.kickoffs.get(outP?.playerId);
+    if (kIn && kOut && kIn > kOut) action.why = [...(action.why || []), `Late swap: ${inP.name} plays after ${outP.name}, but ${outP.name} locks first.`];
+  }
+  return action;
+}
+
+// One line, once, about who is locked and therefore left out of the suggestions.
+function genLockNotice(ctx) {
+  if (!ctx.lockedOut?.size) return [];
+  const names = [...ctx.lockedOut.values()];
+  const ids = [...ctx.lockedOut.keys()].sort().join(',');
+  return [{
+    key: `locked:${ctx.lineupWeek ?? ''}:${ids}`, category: 'lineup', horizon: 'now', must: false,
+    title: `Too late to change: ${names.join(', ')}`,
+    detail: `${names.join(' and ')}${names.length > 1 ? "'" : "'s"} game has started: locked in Sleeper, so no move involving ${names.length > 1 ? 'them' : 'him'} can be made this week.`,
+    why: ['A locked player cannot leave a starting slot, and cannot be moved into one.'],
+    nowImpact: 0.3, futureImpact: 0, cta: { label: 'Open lineup', view: 'lineup' },
+  }];
+}
+
 // 1. Starting slots that nothing can fill (bye/injury holes) — free points lost.
 function genUnfilledSlots(ctx) {
   if (!ctx.inSeason) return [];
@@ -243,8 +363,22 @@ function genUnfilledSlots(ctx) {
   const covered = current ? coveredPositions(ctx.weekly, [...ctx.myPlayers, ...ctx.opponentPlayers]) : new Set();
   const unknown = current ? noProjection(ctx, covered) : () => false;
   const idle = current ? cannotScore(ctx, covered) : (p) => !p.startable;
-  const holes = [...opt.unfilled.map((slot) => ({ slot })), ...opt.starters.filter((s) => s.player && idle(s.player)).map((s) => ({ slot: s.slot, p: s.player }))];
-  return holes.map(({ slot, p }, i) => {
+  // `at`: where the slot sits among the starters, to see who holds it in Sleeper right now.
+  const holes = [...opt.starters.flatMap((s, at) => (s.player ? [] : [{ slot: s.slot, at }])), ...opt.starters.filter((s) => s.player && idle(s.player)).map((s) => ({ slot: s.slot, p: s.player }))];
+  return holes.map(({ slot, p, at }, i) => {
+    if (clockOn(ctx)) {
+      if (p) {
+        const chk = clockCheck(ctx, [p]);
+        if (chk.locked.length) { ctx.lockedOut.set(p.playerId, p.name); return null; } // he cannot be taken out of the slot
+      } else {
+        // Whoever holds the slot in Sleeper now (an injured starter, say) cannot be taken out once his game has started.
+        const holder = ctx.myPlayers.find((x) => x.playerId === (ctx.myRoster?.starters || [])[at]);
+        if (holder && clockCheck(ctx, [holder]).locked.length) { ctx.lockedOut.set(holder.playerId, holder.name); return null; }
+        // An empty slot: who could go in? Free agents who can fill it and have not locked.
+        const cands = (ctx.freeAgents || []).filter((fa) => fa.startable && slotEligible(slot, fa.positions || []));
+        if (cands.length && cands.every((fa) => clockCheck(ctx, [fa]).locked.length)) return null;
+      }
+    }
     const key = `slot:${slot}${p ? `:${p.name}` : holes.findIndex((h) => h.slot === slot && !h.p) < i ? `:${i}` : ''}`;
     if (p && unknown(p)) {
       return {
@@ -255,7 +389,7 @@ function genUnfilledSlots(ctx) {
         nowImpact: 0.6, futureImpact: 0, cta: { label: 'Open lineup', view: 'lineup' },
       };
     }
-    return {
+    const fill = {
       key, must: !p || !satByChoice(p), category: 'lineup', horizon: 'now',
       title: `Fill your empty ${slot} slot`,
       detail: p
@@ -264,7 +398,13 @@ function genUnfilledSlots(ctx) {
       why: ['An unfilled starting slot is the single most expensive thing on a roster.'],
       nowImpact: 1, futureImpact: 0, cta: { label: 'Find a free agent', view: 'freeagents' },
     };
-  });
+    if (p && clockOn(ctx) && clockWarning(clockCheck(ctx, [p]))) { // keep the "must": he cannot score either way
+      const chk = clockCheck(ctx, [p]);
+      const warn = clockWarning(chk);
+      return { ...fill, detail: `${fill.detail} ${warn}`, why: [...fill.why, warn], clockUnknown: true };
+    }
+    return fill;
+  }).filter(Boolean);
 }
 
 // 2. Better player sitting on your bench than the one you have starting.
@@ -274,6 +414,17 @@ function genLineupSwaps(ctx) {
   if (!opt) return [];
   const current = new Set(ctx.myRoster?.starters || []);
   if (!current.size) return [];
+
+  if (clockOn(ctx)) { // what locks cost: a locked player the unconstrained lineup would move, named once
+    const locked = lockedIdsOf(ctx);
+    if (locked.size) {
+      const free = lineupOf(ctx, { free: true });
+      const freeIds = new Set(free.starters.filter((x) => x.player).map((x) => x.player.playerId));
+      for (const p of ctx.myPlayers) {
+        if (locked.has(p.playerId) && current.has(p.playerId) !== freeIds.has(p.playerId)) ctx.lockedOut.set(p.playerId, p.name);
+      }
+    }
+  }
 
   const optimalIds = new Set(opt.starters.filter((s) => s.player).map((s) => s.player.playerId));
   const shouldStart = opt.starters.map((s) => s.player).filter((p) => p && !current.has(p.playerId));
@@ -311,13 +462,15 @@ function genLineupSwaps(ctx) {
   // The same pairs as the Lineup tab: whoever really gives up his spot.
   for (const { inP, outP } of pairLineupChanges(shouldStart, shouldSit, { starters: opt.starters, current: ctx.myRoster.starters }).slice(0, 4)) {
     if (!outP) {
-      out.push({
+      const chk = clockCheck(ctx, [inP]);
+      if (chk.locked.length) { ctx.lockedOut.set(inP.playerId, inP.name); continue; }
+      out.push(applyClock({
         key: `lineup:empty>${inP.playerId}:${ctx.week ?? ''}`, category: 'lineup', horizon: 'now', must: true,
         title: `Put ${inP.name} into your empty slot`,
         detail: `A starting slot is empty in Sleeper and ${inP.name} can fill it.`,
         why: ['An empty slot scores zero.'],
         nowImpact: 1, futureImpact: 0, cta: { label: 'Open lineup', view: 'lineup' },
-      });
+      }, chk, inP, null));
       continue;
     }
     const idle = idleNow(outP);
@@ -349,7 +502,12 @@ function genLineupSwaps(ctx) {
     }
     const rw = realWorldNote(outP);
     if (rw) why.push(`${outP.name} is ${rw}.`);
-    out.push({
+    const chk = clockCheck(ctx, [inP, outP]);
+    if (chk.locked.length) { for (const l of chk.locked) ctx.lockedOut.set(l.playerId, l.name); continue; } // impossible: say so once, below
+    // The incoming player takes the outgoing one's slot; if that slot does not take his position this is a chain of moves.
+    const slot = startingSlotsOf(ctx)[(ctx.myRoster?.starters || []).indexOf(outP.playerId)];
+    const fits = !slot || slotEligible(slot, inP.positions || []);
+    out.push(applyClock({
       key: `lineup:${outP.playerId}>${inP.playerId}`,
       category: 'lineup',
       horizon: 'now',
@@ -361,7 +519,12 @@ function genLineupSwaps(ctx) {
       nowImpact: idle ? (unknown(outP) ? 0.7 : 1) : clamp(byPoints ? 0.55 + gap / 12 : 0.55 + gap / 120, 0, 1),
       futureImpact: 0,
       cta: { label: 'Open lineup', view: 'lineup' },
-    });
+    }, chk, inP, outP));
+    if (!fits && clockOn(ctx)) { // only with the clock on: a chain whose slots we cannot see is no sure thing
+      const last = out[out.length - 1];
+      const note = `${outP.name}'s ${slot} slot does not take ${inP.name}: this needs more than one move, so check the slots in Sleeper.`;
+      last.must = false; last.detail = `${last.detail} ${note}`; last.why = [...last.why, note];
+    }
   }
   return out;
 }
@@ -371,7 +534,9 @@ function genFreeAgents(ctx) {
   if (!ctx.freeAgents.length) return [];
   const starters = new Set(ctx.myRoster?.starters || []);
   const startingPlayers = ctx.myPlayers.filter((p) => starters.has(p.playerId));
-  const pool = startingPlayers.length ? startingPlayers : ctx.myPlayers;
+  // A locked starter cannot be replaced this week: he is no incumbent for an add that is meant to help now.
+  const open = startingPlayers.filter((p) => !clockCheck(ctx, [p]).locked.length);
+  const pool = startingPlayers.length ? open : ctx.myPlayers;
 
   const worstByPos = new Map();
   for (const p of pool) {
@@ -388,6 +553,8 @@ function genFreeAgents(ctx) {
     if (!CORE_POSITIONS.includes(pos) || seenPos.has(pos)) continue;
     const incumbent = worstByPos.get(pos);
     if (!incumbent || fa.rank == null || !fa.startable) continue;
+    const chk = clockCheck(ctx, [fa]);
+    if (chk.locked.length) continue; // his game has started: he cannot be started this week, so adding him now helps nothing
     const gap = (incumbent.rank ?? 99999) - fa.rank;
     if (gap < 15) continue;
     // With this week's projections at hand, "win now" means more points this week.
@@ -403,12 +570,15 @@ function genFreeAgents(ctx) {
     if (mk) why.push(`Market: ${mk}.`);
 
     const young = fa.age != null && fa.age <= 25;
+    const warn = clockWarning(chk);
+    if (warn) why.push(warn);
     out.push({
       key: `fa:${fa.playerId}`,
       category: 'freeagent',
       horizon: !soon ? 'future' : ctx.isDynasty && young ? 'both' : 'now',
       title: `Add ${fa.name} (${pos})`,
-      detail: `Available right now and ${gap} spots better than your weakest starting ${pos}.`,
+      detail: `Available right now and ${gap} spots better than your weakest starting ${pos}.${warn ? ` ${warn}` : ''}`,
+      must: false,
       why,
       nowImpact: soon ? clamp(0.5 + gap / 150, 0, 1) : 0,
       futureImpact: ctx.isDynasty && young ? 0.55 : 0.1,
@@ -590,7 +760,8 @@ function genRosterHygiene(ctx) {
     category: 'hygiene',
     horizon: 'now',
     title: `Move ${p.name} to IR`,
-    detail: `He's listed ${p.injuryStatus} and you have an open IR slot — parking him frees a bench spot for free.`,
+    detail: `He's listed ${p.injuryStatus} and you have an open IR slot — parking him frees a bench spot for free.${
+      clockCheck(ctx, [p]).locked.length ? ` His game has started, so Sleeper may refuse the move until it is over.` : ''}`,
     why: ['Costs you nothing and buys a roster spot you can use on a waiver add.'],
     nowImpact: 0.62,
     futureImpact: 0.15,

@@ -34,6 +34,30 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
 - Reviews done (private, `reviews/`): B numbers (most headline claims unsupported or smaller), A trade script (not fit to show yet: injured-reserve
   players count as zero for the giver and healthy for the taker in the offseason view; 19 of 26 proposals involve one), C earlier research branch
   (nothing to merge).
+- Candidate, not released: `lead/kickoff` (from main): kick-off awareness and lineup legality. New `js/lib/gameclock.js` (pure: upcoming, started, over,
+  bye, postponed, unknown, plus locked/unlocked/unknown and "tentative" for provisional times) fed by `getWeekGames` in `js/api/sleeper.js`
+  (`api.sleeper.com/scores/nfl/{type}/{season}/{week}`, 2-minute cache, 3-second timeout, asked in parallel with the other loads, null on any failure).
+  Start/sit advice, the Lineup tab's suggested starters and its pickup card never involve a locked player: a locked starter stays in his slot, a
+  locked bench player stays out and cannot be dropped, a free agent whose game has started is not offered (Home or Lineup tab), and the best unlocked
+  alternative is offered instead. Upcoming moves carry a "before Sun 1:00 PM" deadline; a provisional (flex-schedule or created) time gets no firm
+  deadline, only "not final yet". Moving a player to IR whose game has started says Sleeper may refuse. Home: "Next lock" line.
+  **That endpoint is undocumented**: a missing field, wrong shape, a list for another week/season/type, a team listed twice, an estimated week, a failed
+  or old (6 h) fetch is UNKNOWN, never "not started"; the idea then stays with `must: false` and "Kick-off times unavailable: check Sleeper before
+  changing". A game still "pre game" 4 h after kick-off is shown as postponed.
+  Tests: `gameclock`, `actionplan-clock`, `weekgames`, `lineup-pickups` (locks), `lineupview-clock` (real view), smoke route with an invented games
+  fixture. Known gaps: no real-phone check; multi-week IR rules are not modelled.
+  **Edge-case round (on top of rc-reliability, before RC3):** (A) CONFIRMED and fixed: status was computed at render, so Home/Lineup left open across
+  kick-off kept offering expired moves (a return within the 10-minute reload threshold re-rendered nothing). New `js/lib/clockwatch.js`: ONE timer for the
+  next boundary (`nextBoundary`: next kick-off, or the list turning 6 h old) plus a check on visibilitychange/focus/pageshow against Date.now() (a timer iOS
+  delayed or suspended does not matter); it re-asks the scores list (2-minute cache) and repaints only when the shown text changes, no loading screen, no
+  polling; it removes itself when the screen is left. (B) CONFIRMED and fixed: `MIN_GAMES_FOR_BYE = 8` let 8 or 12 of 16 games, or a window missing, claim byes, and a completeness check cannot be proven from the list
+  (a list cut short looks like a bye week). The scores list now NEVER asserts a bye: a team not in it is unknown ("No game found for X this week (bye?): check
+  Sleeper", locked null, `noGame`). A bye starter that Sleeper's bye week or the user's own weekly file shows (no row for his team) is advised exactly as before the
+  clock (named, must kept, no warning about him); proven by `actionplan-clock` against the no-clock baseline. Retry: a failed first fetch or an old list with games
+  to settle is asked again after 60 s, doubling to 15 min, shared per week, paused while hidden, reset by a good list (`nextCheck`/`noteFetch`). Bye evidence from a
+  weekly file counts only when the file covers 26+ teams (`hasByeEvidence`, shared by Home and the Lineup tab). A started game stays locked even if its metadata says delayed/suspended. (C) CONFIRMED and fixed: an estimated week
+  (`_fallback`) in season gave silence; it now shows the unknown warning (`gamesExpected`). Metadata status postponed/suspended/delayed is now treated as
+  postponed. Tests: `clockwatch`, `kickoff-open` (render first, advance the clock, fire timer/visibility), `gameclock`, browser `test/smoke/kickoff.mjs`.
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope

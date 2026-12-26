@@ -60,3 +60,11 @@ test('without kick-off data the pickup card warns once, and nothing else changes
   assert.match(t.pickup, /Kick-off times unavailable: check Sleeper before changing/);
   assert.match(t.pickup, new RegExp(n('fOpen')));
 });
+
+test('a free agent whose kick-off is unknown (his game is not in the list) is offered with the warning', async () => {
+  const ids = ['q1', 'fOpen', 'rL', 'rX', 'w1'];
+  const scores = games([]).filter((g) => g.metadata.home_team !== 'MIA'); // 7 games: too few to call a missing team a bye
+  const t = await tab({ starters: ['q1', 'rL', 'rX'], players: ['q1', 'rL', 'rX', 'w1'], ids, scores });
+  assert.match(t.pickup, new RegExp(n('fOpen')));
+  assert.match(t.pickup, /Kick-off times unavailable: check Sleeper before changing/);
+});

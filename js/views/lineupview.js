@@ -294,7 +294,8 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds, clock = null,
     const raw = ctx.players[id];
     if (raw && raw.active === false) continue;
     const fa = enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode, weekly?.byPlayerId || null);
-    if (clock && gameStatus(clock.scores, fa.team, clock.now, clock.at).locked === true) continue; // his game has started: he cannot be started
+    if (clock) fa.game = gameStatus(clock.scores, fa.team, clock.now, clock.at);
+    if (fa.game?.locked === true) continue; // his game has started: he cannot be started
     freeAgents.push(fa);
   }
 
@@ -334,7 +335,9 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds, clock = null,
     return card;
   }
 
-  if (clock && !Array.isArray(clock.scores)) {
+  // Warn when the list is missing, or when any player in a shown move has an unknown kick-off (old list, team not listed).
+  const unknown = (p) => p && p.game?.locked == null;
+  if (clock && (!Array.isArray(clock.scores) || upgrades.some((u) => unknown(u.player) || unknown(u.displaced)))) {
     card.appendChild(div({ class: 'diag diag-warn small' }, '⚠ Kick-off times unavailable: check Sleeper before changing.'));
   }
   card.appendChild(div({ class: 'list' }, ...upgrades.map(({ player, slot, displaced, gain, lineup }) => {

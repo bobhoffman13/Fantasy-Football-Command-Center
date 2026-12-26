@@ -98,7 +98,7 @@ test('[reliability] Setup: a restored backup that could not be written is not an
   // The core harness has no database, so the writes fail like a full or blocked disk.
   const toasts = () => document.body.querySelectorAll('.toast').map((t) => t.textContent).join(' | ');
   await input.dispatch('change', { target: Object.assign(input, { files: [{ name: 'b.json', text: async () => JSON.stringify(backup) }] }) });
-  await pause(900);
+  for (let i = 0; i < 20; i++) await pause(40); // short waits: the harness lets timers over 50 ms die with the event loop, and Node 22 then cancels the test
   const said = toasts();
   assert.equal(store.getState().session.notSaved, true, 'the write did fail');
   assert.doesNotMatch(said, /Backup restored/);

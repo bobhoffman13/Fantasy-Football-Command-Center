@@ -69,7 +69,11 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   Dynasty prototype `lead/dynasty-proto` 3206805 (review fixes: legal fixtures, engine cuts, sender-checked offers, counter search, relative
   direction rules in the shared direction.mjs): suite 757, 736 pass, 0 fail, 21 todo (verified by lead). Private artifact created to try it
   (invented data). Still weak: few plausible offers for strong teams, counters rare.
-  Archive: synthetic year-long experiment on `lead/history` running (no live collection).
+  Archive (`lead/history` ed3eef4, pushed, not active): synthetic year, 356 runs with injected faults, fake fetch, no network. Restore
+  byte-identical; asOfDay 8,784 answers, 0 wrong (stale/gap reported honestly; old asOf still borrows a neighbour day); check --audit
+  flagged 35/35 faults; 4.3 MB git per year. Five defects fixed (killed-run .part committed, partial-failure status overwrite, malformed
+  rosters accepted, damaged status read as never-ran, price formats unrecorded). Suite 608: 587 pass, 0 fail, 21 todo (lead verified).
+  Unproven: real Sleeper/GitHub, real process kill, concurrent runs, real-data size.
 - **G. Sprint 3** (owner, 2026-12-26, after the consolidated checkpoint; full conditions in the private memory `ffcc-standing-authorization`).
   Priorities: 1 history archive readiness, then activation of the daily private Sleeper archive (owner's five leagues and their renewals, no
   FantasyCalc prices, runs without the PC, $0) once every listed condition holds, else return the specific decision; 2 dynasty trade intelligence

@@ -54,7 +54,11 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   5 pickup intelligence as a separate candidate (wider experiments, production unchanged until review + owner yes); 6 research accountability
   table; 7 alert architecture prototype (no notifications, no schedules); cleanup of the five released lead branches after verification.
   Not included: production releases, paid services, real notifications, history rewrite, automatic transactions.
-  Progress: approval recorded 2026-12-26.
+  Progress 2026-12-26: branch cleanup done (lead/kickoff 4aa9c60, redraft-pickups 7dcbc73, rc-reliability 784c122, invented-tests 2b3e1dc,
+  repairs b4ef5a1; each verified 0 ahead of origin/main, no open PR or schedule using it; deleted remote and local, still reachable from main).
+  History archive ready but NOT activated (`lead/history` 0a6608b, 16/16 history tests, full suite 0 fail): prices off by default, chosen leagues
+  and renewals only, history-only writes, workflow template, staleness check, restore tested; two blockers returned to the owner (below).
+  Trade lab pick prices from FantasyCalc (`lead/trade-lab` 22a0da9, CI green); consumer-safety tests and independent review still to do.
 - **F. Sprint 2** (owner, 2026-12-26, after the RC1/RC2 release; details and wording in the private memory). Priorities: 1 kick-off awareness and
   lineup legality (source research, games started, locked slots, deadlines, postponed games, late swaps, FLEX; never recommend an impossible change;
   warn when unknown) as a release candidate for separate approval; 2 the low reliability items above plus alias checks on sanitized examples;
@@ -121,6 +125,10 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
+- **History activation (sprint 3), two blockers:** (1) Sleeper's Terms of Use (22 Dec 2026, §12) forbid automated access and copying other
+  users' information without written consent; the API docs allow non-commercial use. Recommendation: ask Sleeper for written consent; meanwhile
+  save a snapshot when the app is opened (no schedule). The same question applies to any alert poller. (2) Actions minutes cannot be verified
+  with the current token; please check github.com/settings/billing (estimate near the 2,000 free minutes). Alternative: the PC timer. Details in docs/HISTORY.md on lead/history.
 - Consolidated checkpoint 2026-12-26 (private status page sent to the owner). Asked together, most urgent first: (1) history on before the January
   renewals (where, which leagues, prices or not); (2) design direction F; (3) pickup-rule follow-up (half point in the final week, never drop a
   likely future starter for under 3 points) as its own candidate; (4) delete the five released lead branches; (5) alerts rebuild in the private

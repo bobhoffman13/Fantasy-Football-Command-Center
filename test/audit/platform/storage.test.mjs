@@ -173,3 +173,16 @@ test('[right] "Clear all data" really removes everything, token included', async
   assert.equal(phone.storage.map.size, 0);
   assert.equal(phone.idb.data.size, 0);
 });
+
+// Lead's addition with the A3-09 repair: restoring must not lose the keys that stay on the phone.
+test('[A3-09 restore] a new backup keeps this phone\'s Pushover keys; an old backup that still holds keys restores them', async () => {
+  const { store } = await open();
+  store.setSettings({ notifCreds: { pushoverToken: 'synthetic-app-key', pushoverUser: 'synthetic-user-key' } });
+  const file = JSON.parse(JSON.stringify(store.exportBackup()));
+  assert.deepEqual(file.settings.notifCreds, { pushoverToken: '', pushoverUser: '' });
+  await store.importBackup(file);
+  assert.equal(store.getState().settings.notifCreds.pushoverToken, 'synthetic-app-key', 'kept on this phone');
+  const old = { ...file, settings: { ...file.settings, notifCreds: { pushoverToken: 'older-app-key', pushoverUser: 'older-user-key' } } };
+  await store.importBackup(old);
+  assert.equal(store.getState().settings.notifCreds.pushoverUser, 'older-user-key', 'an old backup still restores its keys');
+});

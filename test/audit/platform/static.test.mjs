@@ -104,7 +104,9 @@ defect('A3-49', 'the name index of all players is built again for every rankings
 });
 
 defect('A3-24', 'three test files are not marked as invented', {
-  run: () => readdirSync(join(ROOT, 'test/fixtures')).filter((f) => f.endsWith('.csv')).map((f) => read(`test/fixtures/${f}`)).filter((t) => !/synthetic/i.test(t)).map((t) => t.trim().split('\n').length - 1),
+  // The CSVs cannot carry a marker line (the app's reader would take it as data), so each one is declared in test/fixtures/README.md;
+  // test/fixtures-synthetic.test.mjs checks the content itself.
+  run: () => { const notes = read('test/fixtures/README.md'); return readdirSync(join(ROOT, 'test/fixtures')).filter((f) => f.endsWith('.csv')).filter((f) => !new RegExp(`^\\| ${f.replace('.', '\\.')} \\| synthetic`, 'mi').test(notes)).map((f) => read(`test/fixtures/${f}`).trim().split('\n').length - 1); },
   now: (rows) => { assert.equal(rows.length, 3); assert.equal(rows.reduce((a, b) => a + b), 278); },
   want: (rows) => assert.equal(rows.length, 0),
 });

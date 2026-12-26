@@ -525,7 +525,8 @@ export function exportBackup() {
     kind: 'backup',
     version: 1,
     exportedAt: new Date().toISOString(),
-    settings: state.settings,
+    // Keys stay on this phone: a backup file travels (mail, cloud folders), keys must not. Type them again on a new phone.
+    settings: { ...state.settings, notifCreds: { pushoverToken: '', pushoverUser: '' } },
     profiles: state.profiles,
     weeklySets: state.weeklySets,
   };
@@ -541,7 +542,10 @@ export async function importBackup(data) {
   const { good, bad } = checkedSettings(data.settings);
   const lists = [...(data.profiles || []), ...(data.weeklySets || []).flatMap((s) => s?.files || [null])];
   if (bad.length || lists.some((l) => !Array.isArray(l?.rows))) throw new Error('This backup file is damaged. Nothing was changed.');
+  const keys = state.settings?.notifCreds;
   state.settings = { ...defaultSettings(), ...good };
+  // A backup made before keys were left out may still hold them; a newer one holds none, and must not wipe this phone's.
+  if (!good.notifCreds?.pushoverToken && !good.notifCreds?.pushoverUser && keys) state.settings.notifCreds = keys;
   // What this phone has downloaded is not in the file: ask again.
   state.settings.autoRankings = { ...state.settings.autoRankings, applied: {}, lastCheck: 0, lastResult: null };
   persistSettings();

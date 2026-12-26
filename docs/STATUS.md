@@ -67,7 +67,7 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   Buy and sell targets (eeb7fdf): sell on fading next-year value or the owner's lower rating, buy only with next-year value or the owner's
   view behind it (never price alone), contenders keep starters; A/B/C shown apart. Time value of picks (f4c5d17,
   `prototypes/trade/c-picks/TIME-VALUE.md`): the market's one-year discount on a 1st is 0.82, the engine's measured 0.8; an unknown-slot 1st is
-  priced ~24% under the average of its slots. Second independent review of cc07001..f4c5d17 running. Counteroffers: shown through the answer lines.
+  priced ~24% under the average of its slots. Second independent review of cc07001..f4c5d17 done; findings fixed in 19230fc (slot projection uses weeks played, honest B text, no fading buys for rebuilders), one pricing decision returned to the owner. Counteroffers: shown through the answer lines.
   Alerts prototype (`lead/alerts-proto` 216444d): decision core (priority, quiet hours, daily caps, repeats, missed-run check), dry-run-only
   delivery, PC/cloud takeover; 9 tests; `docs/ALERTS-ARCHITECTURE.md`. Nothing sends, no schedule.
   Research accountability table (private, `~/.local/share/ffcc-private/reviews/F-research-accountability.md`): every claim in the owner's categories.
@@ -148,6 +148,9 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
   users' information without written consent; the API docs allow non-commercial use. Recommendation: ask Sleeper for written consent; meanwhile
   save a snapshot when the app is opened (no schedule). The same question applies to any alert poller. (2) Actions minutes cannot be verified
   with the current token; please check github.com/settings/billing (estimate near the 2,000 free minutes). Alternative: the PC timer. Details in docs/HISTORY.md on lead/history.
+- **Trade lab, pick pricing (sprint 3, second review):** 2027 picks are priced from FantasyCalc's Early/Mid/Late rows by projected slot,
+  which puts a middle team's 1st about 32% above FantasyCalc's own plain "2027 1st" row (the market discounts an unknown slot). Keep the
+  slot-based price (recommended while the slot projection is shown to the owner) or follow the plain row? Details: prototypes/trade/c-picks/TIME-VALUE.md.
 - Consolidated checkpoint 2026-12-26 (private status page sent to the owner). Asked together, most urgent first: (1) history on before the January
   renewals (where, which leagues, prices or not); (2) design direction F; (3) pickup-rule follow-up (half point in the final week, never drop a
   likely future starter for under 3 points) as its own candidate; (4) delete the five released lead branches; (5) alerts rebuild in the private

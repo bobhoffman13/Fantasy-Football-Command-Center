@@ -211,3 +211,49 @@ test('an empty slot filled by a bench player who has not locked: kept, with a de
   });
   assert.equal(locked.actions.some((x) => x.key.startsWith('lineup:empty>')), false);
 });
+
+// --- free agents, alternatives, chains ---------------------------------------------------
+
+const faRun = (scores, faTeam, now = NOW, scoresAt = NOW) => recommendActions({
+  league: league(['QB', 'RB', 'BN']), nflState: REG, scores, scoresAt, now,
+  myRoster: { starters: ['qb1', 'rb1'] },
+  myPlayers: [P('qb1', 'QB', 10, 'DAL'), P('rb1', 'RB', 300, 'DAL')],
+  freeAgents: [P('rbfa', 'RB', 20, faTeam)],
+});
+
+test('a free agent whose game has started is not suggested', () => {
+  assert.ok(faRun(week(), 'DEN').actions.some((a) => a.key === 'fa:rbfa'), 'unlocked: suggested');
+  assert.equal(faRun(week(), 'DEN', T0 + HOUR, T0).actions.some((a) => a.key === 'fa:rbfa'), false);
+  assert.ok(faRun(undefined, 'DEN', T0 + HOUR).actions.some((a) => a.key === 'fa:rbfa'), 'clock off: as before');
+});
+
+test('a free agent with unknown kick-off: kept, not a must, with the warning', () => {
+  const a = faRun(null, 'DEN').actions.find((x) => x.key === 'fa:rbfa');
+  assert.ok(a);
+  assert.equal(a.must, false);
+  assert.match(a.detail, /Kick-off times unavailable: check Sleeper before changing/);
+});
+
+test('the best bench player is locked: the best unlocked eligible one is offered instead', () => {
+  // rb3 (best, DEN) has played; rb4 (DEN is over, KC not yet... use SEA) is next best and can still start.
+  const scores = week([game('DEN', 'KC', { status: 'complete', over: true }), game('SEA', 'SF', { at: T0 + 20 * HOUR })]);
+  const res = run({
+    scores, teams: { rb3: 'DEN', rb2: 'DAL' }, now: T0 + 6 * HOUR, scoresAt: T0 + 6 * HOUR,
+    extra: [P('rb4', 'RB', 60, 'SEA')],
+  });
+  assert.equal(swap(res), undefined, 'not the locked one');
+  assert.ok(res.actions.some((a) => a.key === 'lineup:rb2>rb4' || a.key === 'lineup:rb1>rb4'), res.actions.map((a) => a.key).join());
+});
+
+test('a chain never moves a locked player: the locked one stays and the move is a legal single swap', () => {
+  // RB slot holds rbA (locked), FLEX holds wr (not). Bench rbB is best: unconstrained, rbA would slide into FLEX.
+  const scores = week([game('DEN', 'KC', { started: true })]);
+  const res = recommendActions({
+    league: league(['RB', 'FLEX', 'BN']), nflState: REG, scores, scoresAt: NOW, now: NOW,
+    myRoster: { starters: ['rbA', 'wr'] },
+    myPlayers: [P('rbA', 'RB', 10, 'DEN'), P('wr', 'WR', 50, 'DAL'), P('rbB', 'RB', 5, 'SEA'), P('wrC', 'WR', 30, 'SEA')],
+  });
+  const keys = res.actions.map((a) => a.key);
+  assert.ok(keys.includes('lineup:wr>rbB'), keys.join());
+  assert.equal(keys.some((k) => /rbA/.test(k) && k.startsWith('lineup:')), false);
+});

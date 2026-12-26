@@ -22,6 +22,14 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
 - Reviews done (private, `reviews/`): B numbers (most headline claims unsupported or smaller), A trade script (not fit to show yet: injured-reserve
   players count as zero for the giver and healthy for the taker in the offseason view; 19 of 26 proposals involve one), C earlier research branch
   (nothing to merge).
+- Candidate, not released: `lead/kickoff` (from main): kick-off awareness and lineup legality. New `js/lib/gameclock.js` (pure: upcoming, started, over,
+  bye, postponed, unknown, plus locked/unlocked/unknown) fed by `getWeekGames` in `js/api/sleeper.js` (`api.sleeper.com/scores/nfl/{type}/{season}/{week}`,
+  2-minute cache, null on any failure). Start/sit advice never offers a move involving a locked player (a locked starter stays, a locked bench player
+  stays out; the best unlocked alternative is offered instead), adds a "before Sun 1:00 PM" deadline, and never suggests adding a free agent whose game
+  has started. Lineup tab: lock/kick-off/Final/Bye tags and a "Suggested starters" list that respects locks. Home: "Next lock" line.
+  **That endpoint is undocumented**: any missing field, wrong shape, failed or old (6 h) fetch is UNKNOWN, never "not started"; the idea then stays
+  with `must: false` and "Kick-off times unavailable: check Sleeper before changing". A game still "pre game" 4 h after kick-off is shown as postponed.
+  Tests: `gameclock`, `actionplan-clock`, `weekgames`, `lineup-pickups` (locks), smoke route with an invented games fixture. Known gaps: no real-phone check.
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope

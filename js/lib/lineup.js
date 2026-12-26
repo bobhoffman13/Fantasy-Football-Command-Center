@@ -71,9 +71,19 @@ export function weeklyOrder(weekly, players, starters) {
 // rosterPositions: array from league (e.g. ["QB","RB","RB","WR","FLEX","K","DEF","BN","BN"])
 // rankOf: sort key, lower is better. Defaults to the season ranking; the Lineup tab
 //   passes weeklyOrder(...) when a weekly set applies to the league.
-export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf } = {}) {
+// locked: { ids: Set of playerIds whose game has started, current: the lineup now set in Sleeper, in slot order }.
+//   A locked starter stays in his slot (startable or not); a locked bench player cannot come in. Sleeper allows nothing else.
+export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf, locked = null } = {}) {
   const startingSlots = (rosterPositions || []).filter((s) => !NON_STARTING_SLOTS.has(s));
-  const pool = players.filter((p) => p.startable).slice();
+  const fixed = new Map(); // slotIndex -> locked player who stays
+  if (locked?.ids?.size) {
+    startingSlots.forEach((slot, i) => {
+      const p = players.find((x) => x.playerId === locked.current?.[i] && locked.ids.has(x.playerId));
+      if (p && !fixed.has(i)) fixed.set(i, p);
+    });
+  }
+  const pinned = new Set([...fixed.values()].map((p) => p.playerId));
+  const pool = players.filter((p) => p.startable && !(locked?.ids?.has(p.playerId))).slice();
   // Best rank first.
   pool.sort((a, b) => rankOf(a) - rankOf(b));
 
@@ -84,9 +94,10 @@ export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf
       .sort((a, b) => FLEX_ELIGIBILITY[a.slot].length - FLEX_ELIGIBILITY[b.slot].length), // narrowest first
   ];
 
-  const assigned = new Map(); // slotIndex -> player
-  const used = new Set();
+  const assigned = new Map(fixed); // slotIndex -> player
+  const used = new Set(pinned);
   for (const { slot, i } of ordered) {
+    if (fixed.has(i)) continue;
     let pick = null;
     for (const p of pool) {
       if (used.has(p.playerId)) continue;

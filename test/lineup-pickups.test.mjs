@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { findPickupUpgrades, dropCandidate, weeklyRankOf } from '../js/lib/lineup.js';
+import { optimizeLineup, findPickupUpgrades, dropCandidate, weeklyRankOf } from '../js/lib/lineup.js';
 
 const P = (id, pos, rank, extra = {}) => ({
   playerId: id, name: id, positions: [pos], rank, startable: true, questionable: false, ...extra,
@@ -66,4 +66,18 @@ test('drop candidate is the lowest season-ranked bench player, never IR/taxi', (
   assert.equal(dropCandidate(best.lineup, new Set(['rb3'])).playerId, 'te1');
   const unranked = { ...best.lineup, bench: [...best.lineup.bench, P('mystery', 'WR', null)] };
   assert.equal(dropCandidate(unranked).playerId, 'rb3', 'no rank means missing from the file, not worst');
+});
+
+test('locked players: a locked starter stays in his slot, a locked bench player stays out', () => {
+  const P = (id, pos, rank) => ({ playerId: id, name: id, positions: [pos], rank, startable: true });
+  const players = [P('a', 'RB', 10), P('wr', 'WR', 50), P('b', 'RB', 5), P('c', 'WR', 30)];
+  const slots = ['RB', 'FLEX', 'BN'];
+  const free = optimizeLineup(players, slots).starters.map((s) => s.player.playerId);
+  assert.deepEqual(free, ['b', 'a']);
+  const lockedStarter = optimizeLineup(players, slots, { locked: { ids: new Set(['a']), current: ['a', 'wr'] } }).starters.map((s) => s.player.playerId);
+  assert.deepEqual(lockedStarter, ['a', 'b'], 'a stays in the RB slot; b takes the FLEX');
+  const lockedBench = optimizeLineup(players, slots, { locked: { ids: new Set(['b']), current: ['a', 'wr'] } });
+  assert.ok(!lockedBench.starters.some((s) => s.player?.playerId === 'b'));
+  const injured = [{ ...P('a', 'RB', 10), startable: false }, ...players.slice(1)];
+  assert.equal(optimizeLineup(injured, slots, { locked: { ids: new Set(['a']), current: ['a', 'wr'] } }).starters[0].player.playerId, 'a', 'locked in place even if hurt');
 });

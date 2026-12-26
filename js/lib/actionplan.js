@@ -207,11 +207,24 @@ function realWorldNote(p) {
   return bits.length ? bits.join(', ') : null;
 }
 
-function lineupOf(ctx) {
+// Players whose game has started: Sleeper will not move them in or out of a slot.
+function lockedIdsOf(ctx) {
+  const ids = new Set();
+  if (!clockOn(ctx)) return ids;
+  for (const p of ctx.myPlayers) if (gameStatus(ctx.scores, p.team, ctx.now, ctx.scoresAt).locked === true) ids.add(p.playerId);
+  return ids;
+}
+
+// The best lineup Sleeper still allows: locked starters stay where they are and locked bench players stay out, so a
+// suggestion never needs a locked player to move. { free: true } ignores locks (what we would do on Tuesday).
+function lineupOf(ctx, { free = false } = {}) {
   const slots = ctx.league?.roster_positions || [];
   if (!slots.length) return null;
   // Match the Lineup tab: when a weekly set applies, order by this week's projections.
-  return optimizeLineup(ctx.myPlayers, slots, ctx.weekly ? { rankOf: weeklyOrder(ctx.weekly, ctx.myPlayers, ctx.myRoster?.starters) } : {});
+  const o = ctx.weekly ? { rankOf: weeklyOrder(ctx.weekly, ctx.myPlayers, ctx.myRoster?.starters) } : {};
+  const ids = free ? new Set() : lockedIdsOf(ctx);
+  if (ids.size) o.locked = { ids, current: ctx.myRoster?.starters || [] };
+  return optimizeLineup(ctx.myPlayers, slots, o);
 }
 
 // Is the weekly file for the lineup that is due next?
@@ -369,6 +382,17 @@ function genLineupSwaps(ctx) {
   const current = new Set(ctx.myRoster?.starters || []);
   if (!current.size) return [];
 
+  if (clockOn(ctx)) { // what locks cost: a locked player the unconstrained lineup would move, named once
+    const locked = lockedIdsOf(ctx);
+    if (locked.size) {
+      const free = lineupOf(ctx, { free: true });
+      const freeIds = new Set(free.starters.filter((x) => x.player).map((x) => x.player.playerId));
+      for (const p of ctx.myPlayers) {
+        if (locked.has(p.playerId) && current.has(p.playerId) !== freeIds.has(p.playerId)) ctx.lockedOut.set(p.playerId, p.name);
+      }
+    }
+  }
+
   const optimalIds = new Set(opt.starters.filter((s) => s.player).map((s) => s.player.playerId));
   const shouldStart = opt.starters.map((s) => s.player).filter((p) => p && !current.has(p.playerId));
   const shouldSit = ctx.myPlayers.filter((p) => current.has(p.playerId) && !optimalIds.has(p.playerId));
@@ -494,6 +518,8 @@ function genFreeAgents(ctx) {
     if (!CORE_POSITIONS.includes(pos) || seenPos.has(pos)) continue;
     const incumbent = worstByPos.get(pos);
     if (!incumbent || fa.rank == null || !fa.startable) continue;
+    const chk = clockCheck(ctx, [fa]);
+    if (chk.locked.length) continue; // his game has started: he cannot be started this week, so adding him now helps nothing
     const gap = (incumbent.rank ?? 99999) - fa.rank;
     if (gap < 15) continue;
     // With this week's projections at hand, "win now" means more points this week.
@@ -509,12 +535,15 @@ function genFreeAgents(ctx) {
     if (mk) why.push(`Market: ${mk}.`);
 
     const young = fa.age != null && fa.age <= 25;
+    const warn = clockWarning(chk);
+    if (warn) why.push(warn);
     out.push({
       key: `fa:${fa.playerId}`,
       category: 'freeagent',
       horizon: !soon ? 'future' : ctx.isDynasty && young ? 'both' : 'now',
       title: `Add ${fa.name} (${pos})`,
-      detail: `Available right now and ${gap} spots better than your weakest starting ${pos}.`,
+      detail: `Available right now and ${gap} spots better than your weakest starting ${pos}.${warn ? ` ${warn}` : ''}`,
+      must: false,
       why,
       nowImpact: soon ? clamp(0.5 + gap / 150, 0, 1) : 0,
       futureImpact: ctx.isDynasty && young ? 0.55 : 0.1,

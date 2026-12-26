@@ -59,8 +59,17 @@ async function load(leagueId) {
   const starting = new Set(ctx.myRoster.starters || []);
   players.sort((a, b) => starting.has(b.playerId) - starting.has(a.playerId)); // on a tie the current starter stays
   const rosterPositions = ctx.league?.roster_positions || [];
+  const opts = weekly ? { rankOf: weeklyOrder(weekly, players, ctx.myRoster.starters) } : {};
+  // Locked starters stay in their slots and locked bench players stay out: never show a lineup Sleeper would refuse.
+  const lockedIds = new Set(players.filter((p) => p.game?.locked === true).map((p) => p.playerId));
   const { starters, bench, unfilled } = optimizeLineup(players, rosterPositions,
-    weekly ? { rankOf: weeklyOrder(weekly, players, ctx.myRoster.starters) } : {});
+    lockedIds.size ? { ...opts, locked: { ids: lockedIds, current: ctx.myRoster.starters || [] } } : opts);
+  // Who the locks hold back: locked players the unconstrained lineup would have moved.
+  let heldBack = [];
+  if (lockedIds.size) {
+    const freeIds = new Set(optimizeLineup(players, rosterPositions, opts).starters.filter((s) => s.player).map((s) => s.player.playerId));
+    heldBack = players.filter((p) => lockedIds.has(p.playerId) && starting.has(p.playerId) !== freeIds.has(p.playerId)).map((p) => p.name);
+  }
   const riskMode = getState().settings.riskMode;
 
   const out = div({});
@@ -91,7 +100,7 @@ async function load(leagueId) {
       `⚠ ${unfilled.length} slot(s) could not be filled with a healthy, available player: ${unfilled.join(', ')}.`));
   }
 
-  const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly, clock) : null;
+  const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly, clock, heldBack) : null;
   if (changes) out.appendChild(changes);
 
   if (weekly || ctx.ranking) {
@@ -216,7 +225,7 @@ function coverageBlock(weekly, ctx) {
 
 // --- changes versus the lineup currently set in Sleeper ---
 
-function lineupChanges(starters, players, currentStarters, isWeekly, clock = null) {
+function lineupChanges(starters, players, currentStarters, isWeekly, clock = null, heldBack = []) {
   const current = new Set((currentStarters || []).filter((id) => id && id !== '0'));
   if (!current.size) return null;
 
@@ -225,10 +234,13 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
   const bringIn = starters.map((s) => s.player).filter((p) => p && !current.has(p.playerId));
   const sitDown = [...current].filter((id) => !optimalIds.has(id)).map((id) => byId.get(id)).filter(Boolean);
 
+  const lockedNote = heldBack.length
+    ? div({ class: 'diag diag-warn' }, `⚠ Too late to change: ${heldBack.join(', ')} — the game has started and Sleeper has locked ${heldBack.length === 1 ? 'him' : 'them'}.`) : null;
   if (!bringIn.length) {
     return div({ class: 'card' },
       sectionTitle('Changes to make'),
-      div({ class: 'diag diag-ok' }, '✓ Your current lineup already matches these rankings.'));
+      lockedNote,
+      div({ class: 'diag diag-ok' }, heldBack.length ? '✓ Nothing left that can still be changed.' : '✓ Your current lineup already matches these rankings.'));
   }
 
   const key = (p) => (isWeekly ? (p.weekly?.rank ?? Infinity) : (p.rank ?? Infinity));
@@ -236,12 +248,11 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
   sitDown.sort((a, b) => key(b) - key(a) || 0);
 
   const rows = [];
-  const tooLate = [];
   let warned = false;
   for (const { inP, outP } of pairLineupChanges(bringIn, sitDown, { starters, current: currentStarters })) {
     // A started game cannot be undone: never offer a move Sleeper would refuse.
     const locked = [inP, outP].filter((p) => p?.game?.locked === true);
-    if (locked.length) { for (const l of locked) if (!tooLate.includes(l.name)) tooLate.push(l.name); continue; }
+    if (locked.length) continue; // cannot happen with locked players held in place; kept as a guard
     const unsure = clock && [inP, outP].some((p) => p && p.game && p.game.locked === null);
     if (unsure) warned = true;
     const deadline = [inP, outP].map((p) => p?.game?.state === 'upcoming' ? p.game.kickoff : null).filter(Boolean).sort((a, b) => a - b)[0];
@@ -260,7 +271,7 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
 
   return div({ class: 'card' },
     sectionTitle('Changes to make', `${rows.length}`),
-    tooLate.length ? div({ class: 'diag diag-warn' }, `⚠ Too late to change: ${tooLate.join(', ')} — the game has started and Sleeper has locked ${tooLate.length === 1 ? 'him' : 'them'}.`) : null,
+    lockedNote,
     rows.length ? div({ class: 'list' }, ...rows) : emptyBlock('Nothing left that can still be changed.'));
 }
 
@@ -412,7 +423,7 @@ function playerLine(p, isWeekly) {
 function gameTag(p) {
   const label = gameLabel(p.game);
   if (!label) return null;
-  return p.game.state === 'bye' && p.onBye ? null : (p.game.locked ? `🔒 ${label}` : label); // the bye badge already says Bye
+  return p.game.state === 'bye' && p.onBye ? null : label; // the bye badge already says Bye
 }
 
 // Matchup context straight from the weekly file — turns "start him" into "start him,

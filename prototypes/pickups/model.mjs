@@ -13,13 +13,15 @@
 //   playoffWeight  how much a playoff week counts against a regular week (1 = the same). A week in the final is worth more.
 //   claim          { kind: 'free' | 'faab' | 'rolling', bid, budget, priorityPoints }
 //                  priorityPoints: what your waiver spot is expected to win you later, in points (rolling waivers)
+//   weights        optional: per-week weight list (overrides playoffFrom/playoffWeight): 0 for an eliminated team, higher in the final
+//   keeper         optional { add, drop }: multi-year points the players carry past this season (dynasty/keeper)
 //   noise          how uncertain a one-week projection difference is (points); a gain below it is a coin toss
 //
 // Result: { net, parts, verdict } where net = gainNow + addLater - dropLater - claimCost, in points.
 
 export function judgePickup(s) {
   const weeks = s.weeksLeft ?? 0;
-  const w = (i) => (s.playoffFrom != null && i + 1 >= s.playoffFrom ? (s.playoffWeight ?? 1) : 1); // week i counts from next week
+  const w = (i) => s.weights ? (s.weights[i] ?? 0) : (s.playoffFrom != null && i + 1 >= s.playoffFrom ? (s.playoffWeight ?? 1) : 1); // week i counts from next week
   const later = (p, rep) => {
     let sum = 0;
     for (let i = 0; i < weeks; i++) {
@@ -33,10 +35,12 @@ export function judgePickup(s) {
   const c = s.claim || { kind: 'free' };
   const claimCost = c.kind === 'faab' ? (c.budget ? (c.bid / c.budget) * (s.faabPoints ?? 0) : 0)
     : c.kind === 'rolling' ? (c.priorityPoints ?? 0) : 0;
-  const net = s.gainNow + addLater - dropLater - claimCost;
+  // keeper/dynasty: multi-year points the add and the drop carry beyond this season (counted once, here, never in the weekly sums)
+  const keeper = (s.keeper?.add ?? 0) - (s.keeper?.drop ?? 0);
+  const net = s.gainNow + addLater - dropLater - claimCost + keeper;
   const noise = s.noise ?? 1;
   const verdict = net >= noise ? 'add' : net > 0 ? 'close' : 'keep';
-  return { net: round(net), parts: { gainNow: round(s.gainNow), addLater: round(addLater), dropLater: round(dropLater), claimCost: round(claimCost) }, verdict };
+  return { net: round(net), parts: { gainNow: round(s.gainNow), addLater: round(addLater), dropLater: round(dropLater), claimCost: round(claimCost), keeper: round(keeper) }, verdict };
 }
 
 // Today's rule, for comparison: only this week's gain counts.

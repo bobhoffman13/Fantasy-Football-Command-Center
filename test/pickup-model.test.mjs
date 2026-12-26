@@ -24,3 +24,15 @@ test('playoff weeks count more when weighted', () => {
   assert.equal(judgePickup({ ...s, playoffWeight: 1 }).parts.dropLater, 10);
   assert.equal(judgePickup({ ...s, playoffWeight: 2 }).parts.dropLater, 15);
 });
+
+test('explicit week weights replace the playoff rule: an eliminated team (all zero) sees no later value', () => {
+  const s = { gainNow: 0, weeksLeft: 2, drop: { weekly: [10, 10], startShare: [1, 1] }, bench: { weekly: [5, 5] } };
+  assert.equal(judgePickup({ ...s, weights: [0, 0] }).parts.dropLater, 0);
+  assert.equal(judgePickup({ ...s, weights: [1, 3] }).parts.dropLater, 20);
+});
+
+test('keeper value is counted once, in the net', () => {
+  const r = judgePickup({ gainNow: 2, weeksLeft: 0, keeper: { add: 0, drop: 15 } });
+  assert.equal(r.net, -13);
+  assert.equal(r.verdict, 'keep');
+});

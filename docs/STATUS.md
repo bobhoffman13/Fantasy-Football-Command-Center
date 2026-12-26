@@ -74,7 +74,10 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   Design package (private): ZIP `~/.local/share/ffcc-private/design-package.zip` (28.8 MB: 3 prototypes, 60 phone screenshots dark/light,
   recordings, review); private view artifact NssS1F3JtszHGUNrpvYRMV (screens, comparison, review; prototypes in tap-through 3vJDbZuJemKLaiUjHwaa5P).
   All 60 screenshots checked as invented data. The ZIP could not be sent to the phone from this session (no project thread).
-  Pickup intelligence experiments: engineer agent on `lead/pickup-intel`, running.
+  Pickup intelligence (`lead/pickup-intel` 380b09e, production untouched, synthetic only): 46-scenario simulation of four rules plus a
+  hindsight ceiling; threshold sweeps. Agent's result, NOT yet independently reviewed: neither proposed threshold helps as stated (a: at most
+  0.1 point, only with precise projections; b: costs 0.2-1.5 points in most cases); a simple rule (never drop injured-returning or keeper-value
+  players; add on gain >= 1) is close to the full model for free-agent claims. Independent review running.
 - **F. Sprint 2** (owner, 2026-12-26, after the RC1/RC2 release; details and wording in the private memory). Priorities: 1 kick-off awareness and
   lineup legality (source research, games started, locked slots, deadlines, postponed games, late swaps, FLEX; never recommend an impossible change;
   warn when unknown) as a release candidate for separate approval; 2 the low reliability items above plus alias checks on sanitized examples;

@@ -214,3 +214,45 @@ test('[review] rankings that could not be read at start are not replaced by a ne
   assert.deepEqual(later.store.getProfiles().map((p) => p.name), ['Mine', 'New', 'Newer'], 'all three on disk');
   assert.equal(store.getState().session.notSaved, false);
 });
+
+test('[reliability] an automatic profile made while the stored list was unreadable is merged into the stored one, assignments follow', async () => {
+  const first = await open();
+  const mine = await first.store.addProfile({ name: 'PlayerProfiler Dynasty (automatic)', type: 'dynasty', rows: rows('A'), uploadedAt: 1 });
+  await first.store.addProfile({ name: 'Other', type: 'dynasty', rows: rows('Z') });
+  phone.idb.failOpens = 1000;                                   // the next start cannot read the database
+  const { store } = await open();
+  // What rankingsync does when it finds no automatic profile: make one and remember it.
+  const fresh = await store.addProfile({ name: 'PlayerProfiler Dynasty (automatic)', type: 'dynasty', rows: rows('B', 'C'), uploadedAt: 2 });
+  store.setSettings({ autoRankings: { ...store.getState().settings.autoRankings, dynastyProfileId: fresh.id }, assignments: { L1: mine.id, L2: fresh.id } });
+  phone.idb.failOpens = 0;
+  await store.addProfile({ name: 'Later', type: 'dynasty', rows: rows('D') });
+  const autos = store.getProfiles().filter((p) => /automatic/.test(p.name));
+  assert.equal(autos.length, 1, 'one automatic profile');
+  assert.equal(autos[0].id, mine.id);
+  assert.deepEqual(autos[0].rows.map((r) => r.name), ['B', 'C'], 'newest rows win');
+  assert.equal(store.getState().settings.autoRankings.dynastyProfileId, mine.id);
+  assert.deepEqual(store.getState().settings.assignments, { L1: mine.id, L2: mine.id });
+  assert.deepEqual(store.getProfiles().map((p) => p.name).sort(), ['Later', 'Other', 'PlayerProfiler Dynasty (automatic)']);
+  assert.equal((await open()).store.getProfiles().filter((p) => /automatic/.test(p.name)).length, 1, 'and on disk');
+});
+
+test('[reliability] the same for the automatic weekly set: one survives, files kept by label, settings follow', async () => {
+  const first = await open();
+  const mine = await first.store.addWeeklySet({ name: 'PlayerProfiler (automatic)', file: { label: 'K', rows: rows('K1'), week: 15 } });
+  await first.store.addWeeklyFile(mine.id, { label: 'QB', rows: rows('Q1'), week: 15, uploadedAt: 10 });
+  phone.idb.failOpens = 1000;
+  const { store } = await open();
+  const fresh = await store.addWeeklySet({ name: 'PlayerProfiler (automatic)', file: null });
+  await store.addWeeklyFile(fresh.id, { label: 'QB', rows: rows('Q2'), week: 16, uploadedAt: Date.now() });
+  store.setSettings({ autoRankings: { ...store.getState().settings.autoRankings, weeklySetId: fresh.id }, weeklyDefaultId: fresh.id, weeklyAssignments: { L1: fresh.id } });
+  phone.idb.failOpens = 0;
+  await store.addWeeklySet({ name: 'Mine', file: null });
+  const autos = store.getWeeklySets().filter((x) => /automatic/.test(x.name));
+  assert.equal(autos.length, 1);
+  assert.equal(autos[0].id, mine.id);
+  assert.deepEqual(autos[0].files.map((f) => [f.label, f.week]).sort(), [['K', 15], ['QB', 16]]);
+  const s = store.getState().settings;
+  assert.equal(s.autoRankings.weeklySetId, mine.id);
+  assert.equal(s.weeklyDefaultId, mine.id);
+  assert.deepEqual(s.weeklyAssignments, { L1: mine.id });
+});

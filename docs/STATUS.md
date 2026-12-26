@@ -64,7 +64,10 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   Independent code review of cc07001 found 8 issues; all fixed in f086e85 (unknown picks were ordered by roster id, now by team strength;
   the lab's own label silently changed the desk; two different next-year figures; false package-discount text; pick note not from what was used;
   stale cached copy; offer-card accessibility). Full suite 614 / 593 pass / 0 fail / 21 todo; smoke 2/2 (AI mode), offer card screenshot checked.
-  Still to do: buy/sell targets, counteroffer display beyond describeAnswer, time value of picks with labelled assumptions.
+  Buy and sell targets (eeb7fdf): sell on fading next-year value or the owner's lower rating, buy only with next-year value or the owner's
+  view behind it (never price alone), contenders keep starters; A/B/C shown apart. Time value of picks (f4c5d17,
+  `prototypes/trade/c-picks/TIME-VALUE.md`): the market's one-year discount on a 1st is 0.82, the engine's measured 0.8; an unknown-slot 1st is
+  priced ~24% under the average of its slots. Second independent review of cc07001..f4c5d17 running. Counteroffers: shown through the answer lines.
   Alerts prototype (`lead/alerts-proto` 216444d): decision core (priority, quiet hours, daily caps, repeats, missed-run check), dry-run-only
   delivery, PC/cloud takeover; 9 tests; `docs/ALERTS-ARCHITECTURE.md`. Nothing sends, no schedule.
   Research accountability table (private, `~/.local/share/ffcc-private/reviews/F-research-accountability.md`): every claim in the owner's categories.

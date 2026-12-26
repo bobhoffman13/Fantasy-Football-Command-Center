@@ -15,7 +15,7 @@
 //
 // Pure + deterministic so it can be unit-tested. home.js gathers the live inputs.
 
-import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, pairLineupChanges, slotEligible } from './lineup.js';
+import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, pairLineupChanges, slotEligible, findPickupUpgrades, dropCandidate } from './lineup.js';
 import { gameStatus, formatKickoff } from './gameclock.js';
 import { NON_STARTING_SLOTS } from '../data/constants.js';
 import { starterTargets } from './draftstrategy.js';
@@ -529,9 +529,68 @@ function genLineupSwaps(ctx) {
   return out;
 }
 
+// 3a. Redraft, with this week's file: the free player who lifts this week's lineup most. The rule of the
+// Lineup tab, one player a week. In replayed seasons it was the most useful weekly job. Below one point it
+// only costs moves. Kick-offs as on the Lineup tab: a free player whose game started cannot help, locked
+// starters keep their slots, locked bench players stay out, and a locked player is never the one to drop.
+export const PICKUP_MIN_GAIN = 1;
+function genWeeklyPickup(ctx) {
+  const proj = (p) => p?.weekly?.proj ?? 0;
+  const free = ctx.freeAgents
+    .map((p) => ({ ...p, weekly: ctx.weekly.byPlayerId?.get(p.playerId) ?? null }))
+    .filter((p) => proj(p) >= PICKUP_MIN_GAIN && !clockCheck(ctx, [p]).locked.length);
+  const slots = ctx.league?.roster_positions || [];
+  if (!free.length || !slots.length) return [];
+  const lockedIds = lockedIdsOf(ctx);
+  const locked = lockedIds.size ? { ids: lockedIds, current: ctx.myRoster.starters || [] } : null;
+  const rankOf = weeklyOrder(ctx.weekly, [...ctx.myPlayers, ...free], ctx.myRoster.starters);
+  const [best] = findPickupUpgrades(ctx.myPlayers, free, slots, { rankOf, gainOf: (fa, out) => proj(fa) - proj(out), limit: 1, locked });
+  if (!best || best.gain < PICKUP_MIN_GAIN) return [];
+  const { player, displaced, gain, lineup } = best;
+  // Everybody else the pickup has to move (a receiver pushed from FLEX to WR to make room): each locks at his own kick-off.
+  // When the add can simply take the slot of the starter who goes out, nobody else needs to move, whatever slots the optimizer
+  // happened to hand out (same starters, same points).
+  const slotOf = (lu) => new Map(lu.starters.filter((s) => s.player).map((s) => [s.player.playerId, s.slot]));
+  const before = slotOf(optimizeLineup(ctx.myPlayers, slots, { rankOf, locked })), after = slotOf(lineup);
+  const direct = !!displaced && before.has(displaced.playerId) && slotEligible(before.get(displaced.playerId), player.positions);
+  const moved = direct ? [] : ctx.myPlayers.filter((p) => p !== displaced
+    && (before.has(p.playerId) || after.has(p.playerId)) && before.get(p.playerId) !== after.get(p.playerId));
+  const parked = new Set([...(ctx.myRoster.taxi || []), ...(ctx.myRoster.reserve || [])]); // they use no bench spot
+  const full = ctx.myPlayers.filter((p) => !parked.has(p.playerId)).length >= slots.length;
+  const drop = full ? dropCandidate(lineup, new Set([...parked, ...lockedIds])) : null;
+  const droppable = lineup.bench.filter((p) => !parked.has(p.playerId)); // a locked one among them cannot go
+  const points = Math.max(1, Math.round(gain));
+  // A healthy starter without a projection most likely plays (a name the file did not match, a short file): the gain is
+  // unknown, not the free player's whole projection. Only Sleeper's bye week or a full current file proves he scores nothing.
+  const unsure = !!displaced && displaced.startable && displaced.weekly?.proj == null && !byeEvidence(ctx, displaced);
+  const gainText = unsure ? `${displaced.name} has no projection in your file, so the gain is unknown: check him first.`
+    : `about ${points} point${points === 1 ? '' : 's'} more.`;
+  const dropText = drop ? ` Drop: ${drop.name}.`
+    : full && droppable.length && droppable.every((p) => lockedIds.has(p.playerId)) ? ' Your roster is full and nobody on your bench can be dropped before their game: pick someone whose game has not started.'
+    : full ? ' Your roster is full: pick someone to drop.' : ' You have a free spot.';
+  const why = ['Free in this league. Sleeper may ask for a waiver claim instead of an instant add.'];
+  const rw = realWorldNote(player);
+  if (rw) why.push(`${player.name} is ${rw}.`);
+  const action = {
+    key: `fa:${player.playerId}`,
+    category: 'freeagent',
+    horizon: 'now',
+    title: `Add ${player.name} (${primaryPos(player)})`,
+    detail: `Would start for you this week${displaced ? ` instead of ${displaced.name}` : ''}: ${gainText}${dropText}`,
+    why,
+    must: !unsure && gain >= 3,
+    nowImpact: clamp(0.55 + gain / 12),
+    futureImpact: 0,
+    cta: { label: 'Open lineup', view: 'lineup' },
+  };
+  // The deadline is the first kick-off among everybody the transaction touches: Sleeper neither moves nor drops a locked player.
+  return [applyClock(action, clockCheck(ctx, [player, displaced, ...moved, drop].filter(Boolean)), player, displaced)];
+}
+
 // 3. A free agent clearly better than someone you're currently starting.
 function genFreeAgents(ctx) {
   if (!ctx.freeAgents.length) return [];
+  if (ctx.inSeason && !ctx.isDynasty && ctx.weekly && weeklyIsCurrent(ctx)) return genWeeklyPickup(ctx);
   const starters = new Set(ctx.myRoster?.starters || []);
   const startingPlayers = ctx.myPlayers.filter((p) => starters.has(p.playerId));
   // A locked starter cannot be replaced this week: he is no incumbent for an add that is meant to help now.

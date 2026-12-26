@@ -252,21 +252,23 @@ async function buildPlanInput(league, isDynasty) {
   }
 
   // Free-agent pool, same rule the Free Agents page uses: unrostered and ranked inside
-  // your top FA_RANK_CAP. Without an assigned rankings profile this comes back empty
+  // your top FA_RANK_CAP; in redraft leagues also everyone with a line in this week's file. Without an assigned rankings profile this comes back empty
   // and the plan simply leans on the generators that don't need rankings.
   const rostered = rosteredPlayerIds(ctx.rosters);
   const freeAgents = [];
   const noRookies = rookiesLocked(ctx.league, isDynasty);
+  // Redraft: whoever is in this week's file counts too, wherever the season list ranks him.
+  const thisWeek = (pid) => !isDynasty && ctx.weekly?.byPlayerId?.get(pid)?.proj != null;
   for (const pid of Object.keys(ctx.players)) {
     if (rostered.has(pid)) continue;
     const raw = ctx.players[pid];
     if (!raw || raw.active === false) continue;
     if (noRookies && raw.years_exp === 0) continue;
     const row = ctx.rankingLookup.get(pid);
-    if (!row || row.rank == null || row.rank > FA_RANK_CAP) continue;
+    if (!thisWeek(pid) && (!row || row.rank == null || row.rank > FA_RANK_CAP)) continue;
     freeAgents.push(enrichPlayer(pid, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
   }
-  freeAgents.sort((a, b) => a.rank - b.rank);
+  freeAgents.sort((a, b) => (a.rank ?? 1e5) - (b.rank ?? 1e5));
 
   // This week's kick-offs. null when they cannot be had: the plan then says so only where a suggestion depends on it.
   const games = gamesAsked ? await gamesAsked : null;
@@ -284,7 +286,7 @@ async function buildPlanInput(league, isDynasty) {
     usersById: ctx.usersById,
     myPlayers,
     opponentPlayers,
-    freeAgents: freeAgents.slice(0, FA_POOL_MAX),
+    freeAgents: freeAgents.filter((p, i) => i < FA_POOL_MAX || thisWeek(p.playerId)),
     nflState: ctx.nflState,
     consensus,
     hasRankings: !!ctx.ranking,

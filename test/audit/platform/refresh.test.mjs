@@ -186,3 +186,24 @@ test('[right] market values are optional: every kind of failure gives null, neve
     assert.equal(await fc.getConsensusValues(p), null);
   }
 });
+
+test('[reliability] a failed player-list download is not retried on every call for 10 minutes, then it is', async () => {
+  clock();
+  phone.routes = [[/players\/nfl/, () => json({ 1: { full_name: 'A One' } })]];
+  await (await launch()('api/sleeper.js')).getPlayers();
+  await settle();
+  mock.timers.tick(25 * HOUR);                                   // the copy is a day old: a new one is wanted
+  const api = await launch()('api/sleeper.js');                  // a fresh start reads the old copy from disk
+  phone.routes = [[/./, networkError]];
+  phone.calls = [];
+  for (let i = 0; i < 5; i++) assert.equal(Object.keys(await api.getPlayers()).length, 1, 'the old copy is used');
+  assert.equal(phone.count(/players\/nfl/), 1, 'one attempt, not five');
+  mock.timers.tick(9 * MIN);
+  await api.getPlayers();
+  assert.equal(phone.count(/players\/nfl/), 1, 'still within the 10 minutes');
+  mock.timers.tick(2 * MIN);
+  await api.getPlayers();
+  assert.equal(phone.count(/players\/nfl/), 2, 'tries again after 10 minutes');
+  await api.getPlayers();
+  assert.equal(phone.count(/players\/nfl/), 2, 'and then waits again');
+});

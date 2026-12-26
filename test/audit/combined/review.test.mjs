@@ -144,6 +144,24 @@ test('a much shorter rankings file is held once, the other files still arrive, a
     r = await R.syncRankings({ force: true }); assert.equal(count('WR'), 90, 'same file half an hour later: used'); assert.ok(!r.error, r.message);
   } finally { Date.now = real; }
 });
+test('a held file is remembered even when a later file fails in the same run, so it is used half an hour later', { skip }, async () => {
+  const S = await app('store.js'), R = await app('rankingsync.js'), real = Date.now;
+  const list = (n) => ['Player,Pos,Team,Projected Points', ...Array.from({ length: n }, (_, i) => `Syn Held${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + Math.floor(i / 26))},WR,DET,${(30 - i / 10).toFixed(1)}`)].join('\n');
+  let flex = [list(230), 230, 'h1'], broken = false;
+  answers((u) => (u.includes('manifest.json')
+    ? { version: 1, updatedAt: '2026-12-20T15:10:00Z', files: { 'weekly/flex.csv': { kind: 'weekly', sha256: flex[2], rows: flex[1], savedAt: '2026-12-20T15:10:00Z' }, ...(broken ? { 'weekly/zz.csv': { kind: 'weekly', sha256: 'z', rows: 5, savedAt: '2026-12-20T15:10:00Z' } } : {}) } }
+    : u.includes('zz.csv') ? 'not a rankings file' : flex[0]));
+  S.setSettings({ autoRankings: { ...S.getState().settings.autoRankings, repo: 'someone/data', lastCheck: 0, lastResult: null, applied: {}, held: {}, weeklySetId: null } }); R.setToken('t');
+  const wr = () => S.getWeeklySets().flatMap((x) => x.files).filter((f) => f.rows.some((r) => /^Syn Held/.test(r.name))).reduce((a, f) => Math.max(a, f.rows.length), 0);
+  await R.syncRankings({ force: true }); assert.equal(wr(), 230);
+  flex = [list(90), 90, 'h2']; broken = true;
+  try {
+    const r = await R.syncRankings({ force: true }); assert.ok(r.error); assert.equal(wr(), 230);
+    assert.equal(S.getState().settings.autoRankings.held['weekly/flex.csv']?.sha, 'h2', 'remembered although the run failed');
+    Date.now = () => real() + 31 * 60 * 1000;
+    await R.syncRankings({ force: true }); assert.equal(wr(), 90, 'used half an hour later');
+  } finally { Date.now = real; }
+});
 test('FantasyCalc with a renamed field or a turned order gives no tags; a good answer is kept for the next start', { skip }, async () => {
   const load = (n) => import(`${pathToFileURL(join(root, 'api/fantasycalc.js')).href}?start=${n}`), good = Array.from({ length: 80 }, (_, i) => ({ player: { sleeperId: String(i + 1) }, value: 10000 - 100 * i, overallRank: i + 1 })), ask = { isDynasty: true, numQbs: 2, numTeams: 12, ppr: 0.5 };
   let n = 0; const from = (x) => answers(() => { n++; return x; }), one = await load(1);

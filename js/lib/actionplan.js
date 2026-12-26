@@ -18,6 +18,7 @@
 import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, pairLineupChanges } from './lineup.js';
 import { starterTargets } from './draftstrategy.js';
 import { computeArbitrage } from './tradevalue.js';
+import { normalizeTeam } from './teams.js';
 
 const clamp = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
 const CORE_POSITIONS = ['QB', 'RB', 'WR', 'TE'];
@@ -218,13 +219,15 @@ const teamsSeen = new WeakMap();
 function fileTeams(weekly) {
   if (!teamsSeen.has(weekly)) {
     const rows = weekly.rows || [...(weekly.byPlayerId?.values() || [])];
-    teamsSeen.set(weekly, new Set(rows.map((r) => String(r?.team || '').toUpperCase()).filter(Boolean)));
+    teamsSeen.set(weekly, new Set(rows.map((r) => team(r?.team)).filter(Boolean)));
   }
   return teamsSeen.get(weekly);
 }
+const team = (t) => normalizeTeam(t) || String(t || '').toUpperCase(); // JAC = JAX, WSH = WAS, LA = LAR ...
 // Healthy and missing from the file although his team is in it: ranked past the file's end, or the name did not match.
 // He most likely plays. Say so and do not insist. (Missing with his team absent too: on bye, he scores nothing.)
-const noProjection = (ctx, covered) => (p) => missingFromFile(ctx, covered)(p) && !!p.team && fileTeams(ctx.weekly).has(String(p.team).toUpperCase());
+// A file without teams cannot tell a bye apart: then he counts as unable to score, and the text says why (whyIdle).
+const noProjection = (ctx, covered) => (p) => missingFromFile(ctx, covered)(p) && !!p.team && fileTeams(ctx.weekly).has(team(p.team));
 // Sat by the owner's own Cautious setting (Questionable), not ruled out.
 const satByChoice = (p) => !p.startable && !!p.questionable;
 const whyIdle = (p) => (p.startable ? 'has no projection this week (his team is not in your file: probably on bye)'
@@ -350,7 +353,7 @@ function genLineupSwaps(ctx) {
       key: `lineup:${outP.playerId}>${inP.playerId}`,
       category: 'lineup',
       horizon: 'now',
-      title: `Start ${inP.name} over ${outP.name}`,
+      title: unknown(outP) ? `Check ${outP.name}: no projection this week` : `Start ${inP.name} over ${outP.name}`,
       detail,
       why,
       // Insist only when he is ruled out; sat by the Cautious setting or missing from the file is advice, not a must.

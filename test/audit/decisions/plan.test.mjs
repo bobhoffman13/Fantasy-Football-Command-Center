@@ -17,7 +17,8 @@ defect('A2-01', 'Home says the line-up is optimal while a starter is Out or on b
     const out = {};
     { const t = table(), me = t.squads[0]; t.players[me[1]].injury_status = 'Out'; await setWorld(world(t)); out.outSeasonRanks = { p: await plan(), names: [t.nameOf(me[1]), t.nameOf(me[7])] }; }
     { const t = table(), me = t.squads[0]; t.players[me[1]].injury_status = 'Out'; await setWorld(world(t, { weekly: weeklyFor(t, [me[1]]) })); out.outWeeklyFile = { p: await plan(), names: [t.nameOf(me[1]), t.nameOf(me[7])] }; }
-    { const t = table(), me = t.squads[0]; await setWorld(world(t, { weekly: weeklyFor(t, [me[1]]) })); out.byeWeeklyFile = { p: await plan(), names: [t.nameOf(me[1]), t.nameOf(me[7])] }; }
+    // On bye: his NFL team (all of table() is KC) has no row in the file, so the file's rows are listed under another team.
+    { const t = table(), me = t.squads[0]; await setWorld(world(t, { weekly: weeklyFor(t, [me[1]]).map((r) => ({ ...r, team: 'BUF' })) })); out.byeWeeklyFile = { p: await plan(), names: [t.nameOf(me[1]), t.nameOf(me[7])] }; }
     return out;
   },
   now: (r) => { for (const [k, { p }] of Object.entries(r)) { assert.equal(p.rows.length, 0, k); assert.match(p.planText, /That usually means your lineup is optimal/, k); } },
@@ -248,4 +249,19 @@ test('[review] a healthy starter missing from the file while his team is in it: 
   const p = await plan(), titles = p.titles.join(' | ');
   assert.doesNotMatch(titles, /empty TE slot/);
   if (te.every((x) => t.rows.some((r) => r.team === x.team && r.id !== x.id))) assert.match(titles, /Check .*: no projection this week/);
+});
+
+test('[review] team names are compared as the same team: a file with JAC knows a JAX player is not on bye', async () => {
+  const { recommendActions } = await app('lib/actionplan.js');
+  const P = (id, pos, rank, extra = {}) => ({ playerId: id, name: id, positions: [pos], rank, startable: true, questionable: false, team: 'JAX', ...extra });
+  const wr1 = P('wr1', 'WR', 5), wr2 = P('wr2', 'WR', 60, { weekly: { proj: 6, rank: 80, pos: 'WR' } }), other = P('o1', 'WR', 9, { weekly: { proj: 14, rank: 10, pos: 'WR' } });
+  for (const fileTeam of ['JAC', 'JAX']) {
+    const weekly = { week: 5, byPlayerId: new Map([['wr2', { ...wr2.weekly, team: fileTeam }], ['o1', { ...other.weekly, team: fileTeam }]]) };
+    const res = recommendActions({ league: { roster_positions: ['WR', 'BN'], settings: {} }, myRoster: { starters: ['wr1'] }, myPlayers: [wr1, wr2], opponentPlayers: [other],
+      nflState: { season_type: 'regular', display_week: 5, week: 5 }, weekly, standings: [], myOwnerId: 'me' });
+    const item = res.actions.find((a) => /wr1/.test(a.title));
+    assert.ok(item, `${fileTeam}: ${res.actions.map((a) => a.title).join(' | ')}`);
+    assert.equal(item.must, false, fileTeam);
+    assert.match(item.title, /^Check wr1: no projection this week/, fileTeam);
+  }
 });

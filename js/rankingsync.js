@@ -52,6 +52,7 @@ export function syncRankings({ force = false } = {}) {
 
     const token = getToken();
     let result;
+    const held = { ...(cfg.held || {}) }; // kept even when the run fails later (saved at the end)
     try {
       const manifest = JSON.parse(await fetchRepoFile(cfg.repo, 'manifest.json', token));
       // A file counts as applied only while the list it went into is still on this phone.
@@ -63,7 +64,6 @@ export function syncRankings({ force = false } = {}) {
       const appliedHashes = { ...known };
       // A much shorter file is held back once. The same file at a later check is used: a list can really get shorter,
       // and one held file must never stop the sync for good. A file that arrived cut off is simply tried again.
-      const held = { ...(cfg.held || {}) };
       const hold = (f, odd, incomplete) => {
         if (!incomplete && held[f.path]?.sha === f.sha256 && now - held[f.path].at >= SYNC_EVERY_MS) return false;
         if (!incomplete && held[f.path]?.sha !== f.sha256) held[f.path] = { sha: f.sha256, at: now };
@@ -113,7 +113,7 @@ export function syncRankings({ force = false } = {}) {
       const days = Math.floor((now - Date.parse(manifest.updatedAt)) / 86400000); // NaN without a date
       const old = days >= 2 ? `. Nothing new from the PC for ${days} days` : '';
       result = problems.length
-        ? { applied, error: true, message: [applied.length ? `${describeApplied(applied)}.` : '', ...problems].filter(Boolean).join(' ') }
+        ? { applied, error: true, onlyHeld: true, message: [applied.length ? `${describeApplied(applied)}.` : '', ...problems].filter(Boolean).join(' ') }
         : { applied, message: describeApplied(applied) + old, manifestUpdatedAt: manifest.updatedAt || null };
     } catch (e) {
       result = { applied: [], error: true, message: e?.message || 'Rankings sync failed.' };
@@ -123,7 +123,8 @@ export function syncRankings({ force = false } = {}) {
       if (now - said < SAY_AGAIN_MS) result.repeated = true;
       result.saidAt = result.repeated ? said : now;
     }
-    setSettings({ autoRankings: { ...getState().settings.autoRankings, lastCheck: result.error ? cfg.lastCheck || 0 : now, lastResult: { at: now, ...result } } });
+    // Held files are an answer, not a failure of the check: the 30-minute spacing applies.
+    setSettings({ autoRankings: { ...getState().settings.autoRankings, held, lastCheck: result.error && !result.onlyHeld ? cfg.lastCheck || 0 : now, lastResult: { at: now, ...result } } });
     return result;
   })();
   return running.finally(() => { running = null; });

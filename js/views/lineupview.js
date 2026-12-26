@@ -141,10 +141,20 @@ function weekStaleness(weekly, nflState) {
       + 'Replace the stale file in Setup so every position is projected for the same week.');
   }
   if (weekly.week == null) return div({ class: 'diag diag-warn' }, '⚠ This file does not say which week it is for. Check it before trusting these suggestions.');
-  if (current == null || Number(weekly.week) === Number(current)) return null;
+  if (current == null || Number(weekly.week) === Number(current)) return staleFilesNote(weekly);
   return div({ class: 'diag diag-warn' },
     `⚠ These rankings are for week ${weekly.week}, but it's week ${current}. `
     + 'Upload this week’s files in Setup before trusting these suggestions.');
+}
+
+// Only the kicker or defense file is old: the main rankings stay current, just those positions are flagged.
+function staleFilesNote(weekly) {
+  const old = Object.entries(weekly.stalePositions || {});
+  if (!old.length) return null;
+  const names = { K: 'Kicker', DEF: 'Defense' };
+  return div({ class: 'diag diag-warn' },
+    `⚠ ${old.map(([p, w]) => `${names[p] || p} projections are for week ${w}`).join('; ')}, not week ${weekly.week}. `
+    + 'Upload the new file in Setup; your other positions are current.');
 }
 
 // Your defense has no projection: say exactly why, and fix the common case in one tap —

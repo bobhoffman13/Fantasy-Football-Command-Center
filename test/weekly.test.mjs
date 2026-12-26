@@ -208,3 +208,23 @@ test('TE premium: uses a receptions column when the file has one', () => {
   assert.equal(te.tePremiumEstimated, false);
   assert.equal(te.rank, 1); // overtakes the WR
 });
+
+test('an old kicker or defense file does not make the whole set old', () => {
+  const row = (name, pos, proj) => ({ name, pos, proj });
+  const set = { files: [
+    { id: 'k', label: 'K', week: 15, uploadedAt: 1, rows: [row('Kicker One', 'K', 8)] },
+    { id: 'd', label: 'DST', week: 15, uploadedAt: 2, rows: [{ name: 'Example Defense', pos: 'DEF', team: 'AAA', proj: 7 }] },
+    { id: 'q', label: 'QB', week: 16, uploadedAt: 3, rows: [row('Quarterback One', 'QB', 20)] },
+    { id: 'f', label: 'FLEX', week: 16, uploadedAt: 4, rows: [row('Runner One', 'RB', 15)] },
+  ] };
+  const m = mergeWeeklySet(set);
+  assert.equal(m.week, 16, 'the set keeps the main files’ week');
+  assert.equal(m.mixedWeeks, null);
+  assert.deepEqual(m.stalePositions, { DEF: 15, K: 15 });
+  assert.equal(m.rows.find((r) => r.pos === 'K').staleWeek, 15);
+  assert.equal(m.rows.find((r) => r.pos === 'QB').staleWeek, undefined);
+  // Main files disagreeing is still mixed, and the newer week wins.
+  set.files[2].week = 15;
+  assert.deepEqual(mergeWeeklySet(set).mixedWeeks, [15, 16]);
+  assert.equal(mergeWeeklySet(set).week, 16);
+});

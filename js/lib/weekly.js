@@ -47,14 +47,33 @@ export function mergeWeeklySet(set) {
 
   const { rows, posCounters } = rankByProjection([...byKey.values()]);
 
-  // A set's week is whichever week its files agree on; disagreement is reported
-  // so the UI can warn rather than silently mixing two weeks of projections.
-  const weeks = [...new Set(files.map((f) => f.week).filter((w) => w != null))];
+  // A set's week is the week its main files (anything with quarterbacks, running backs,
+  // receivers or tight ends) agree on. Kickers and defenses are routinely published
+  // separately and updated late: an old K or DST file must not make the whole set old,
+  // so those positions are judged on their own (stalePositions) and the set keeps the
+  // main files' week. Disagreement among the main files is still reported as mixedWeeks.
+  const isKickerOrDef = (r) => r.pos === 'K' || r.pos === 'DEF';
+  const hasMain = (f) => (f.rows || []).some((r) => !isKickerOrDef(inferDefense({ ...r })));
+  const weekOf = (list) => [...new Set(list.map((f) => f.week).filter((w) => w != null))].sort((a, b) => a - b);
+  const mainWeeks = weekOf(files.filter(hasMain));
+  const allWeeks = weekOf(files);
+  const weeks = mainWeeks.length ? mainWeeks : allWeeks;
+  const week = weeks.length ? weeks[weeks.length - 1] : null;
+
+  // Positions whose only source is a file for a different week than the set's.
+  const posWeek = new Map();
+  for (const f of files) for (const row of f.rows || []) {
+    const pos = inferDefense({ ...row }).pos;
+    if (isKickerOrDef({ pos }) && f.week != null) posWeek.set(pos, f.week);
+  }
+  const stalePositions = week == null || !mainWeeks.length ? [] : [...posWeek].filter(([, w]) => w !== week).map(([p]) => p).sort();
+  if (stalePositions.length) for (const r of rows) if (stalePositions.includes(r.pos)) r.staleWeek = posWeek.get(r.pos);
 
   return {
     rows,
-    week: weeks.length ? weeks[0] : null,
+    week,
     mixedWeeks: weeks.length > 1 ? weeks : null,
+    stalePositions: stalePositions.length ? Object.fromEntries(stalePositions.map((p) => [p, posWeek.get(p)])) : null,
     positions: [...posCounters.keys()].filter(Boolean).sort(),
     countsByPosition: Object.fromEntries(posCounters),
   };

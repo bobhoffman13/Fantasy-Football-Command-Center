@@ -297,6 +297,7 @@ function weeklySetRow(set, settings, rerender) {
       span({ class: 'profile-name' }, set.name),
       merged.week != null ? span({ class: 'pill' }, `Week ${merged.week}`) : null,
       isDefault ? span({ class: 'badge badge-weekly' }, 'default') : null,
+      merged.stalePositions ? span({ class: 'badge inj-out', title: 'A kicker or defense file is for an older week' }, 'old K/DST') : null,
       merged.mixedWeeks ? span({ class: 'badge inj-out', title: 'Files disagree on the week' }, 'mixed weeks') : null,
     ),
     div({ class: 'muted small' },

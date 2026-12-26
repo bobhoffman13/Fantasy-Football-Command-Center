@@ -5,7 +5,8 @@ import { navigate } from '../router.js';
 import { seasonTypeLabel, daysSince, relativeTime } from '../lib/format.js';
 import { STALE_DAYS, SNOOZE_LIMIT } from '../data/constants.js';
 import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, rostersFetchedAt, askSleeperAgain, getWeekGames } from '../api/sleeper.js';
-import { gamesRequest, nextLock, formatKickoff } from '../lib/gameclock.js';
+import { gamesRequest, gamesExpected, nextLock, nextBoundary, formatKickoff } from '../lib/gameclock.js';
+import { watchClock } from '../lib/clockwatch.js';
 import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer } from '../lib/players.js';
 import { describeWithValue } from '../lib/tradevalue.js';
@@ -180,6 +181,7 @@ function leagueCard(league, settings) {
     const open = expanded.has(id);
     if (open) {
       expanded.delete(id);
+      stopWatch(id);
       mount(planHost);
     } else {
       expanded.add(id);
@@ -272,7 +274,8 @@ async function buildPlanInput(league, isDynasty) {
   return {
     league: ctx.league,
     isDynasty,
-    scores: req ? (games?.games ?? null) : undefined, // undefined: out of season, no clock
+    // undefined: out of season, no clock. null: games are due but cannot be had (also an estimated week): the plan says so.
+    scores: req ? (games?.games ?? null) : gamesExpected(getState().session.nflState) ? null : undefined,
     scoresAt: games?.fetchedAt ?? null,
     standings: computeStandings(ctx.rosters, ctx.usersById),
     myOwnerId: ctx.myRoster?.owner_id ?? getState().settings.userId,
@@ -304,10 +307,49 @@ async function forceRefresh(host, league) {
   if ((planInputs.get(league.league_id)?.rostersAt || 0) < asked) toast('Sleeper cannot be reached. This is still the old plan.', 'error');
 }
 
+// --- the plan across a kick-off ---
+// The plan is worked out when it is painted, so an app left open past a kick-off would keep offering a move that Sleeper now
+// refuses. One timer per open plan waits for the next boundary (a kick-off, or the scores list turning old) and the same check
+// runs when the app returns to the foreground. It asks for the scores list again (cached for 2 minutes inside getWeekGames)
+// and repaints only when what is shown would actually change.
+const watchers = new Map(); // leagueId -> { host, stop }
+const shownSig = new Map(); // leagueId -> signature of what is on screen
+function stopWatch(id) { watchers.get(id)?.stop(); watchers.delete(id); shownSig.delete(id); }
+function watchPlan(host, league) {
+  const id = league.league_id;
+  if (watchers.get(id)?.host === host) return;
+  watchers.get(id)?.stop();
+  const stop = watchClock({
+    host,
+    next: () => {
+      const input = planInputs.get(id);
+      return expanded.has(id) && input ? nextBoundary(input.scores, Date.now(), input.scoresAt) : null;
+    },
+    onDue: () => recheckClock(host, league),
+  });
+  watchers.set(id, { host, stop });
+}
+async function recheckClock(host, league) {
+  const id = league.league_id;
+  const input = planInputs.get(id);
+  if (!input || !expanded.has(id)) return;
+  const req = gamesRequest(getState().session.nflState);
+  const games = req ? await getWeekGames(req).catch(() => null) : null;
+  if (games && Array.isArray(games.games)) { input.scores = games.games; input.scoresAt = games.fetchedAt; }
+  if (!expanded.has(id) || planInputs.get(id) !== input) return;
+  if (planSignature(id, input) !== shownSig.get(id)) paintPlan(host, league);
+}
+function planSignature(id, input) {
+  const { posture, actions } = recommendActions({ ...input, isSnoozed: (key) => isActionSnoozed(id, key) });
+  return JSON.stringify([posture.key, actions.map((a) => [a.key, a.title, a.detail, a.must]), lockLine(input)?.textContent || '']);
+}
+
 function paintPlan(host, league) {
   const id = league.league_id;
   const input = planInputs.get(id);
   if (!input) return;
+  shownSig.set(id, planSignature(id, input));
+  watchPlan(host, league);
 
   const { posture, actions } = recommendActions({
     ...input,

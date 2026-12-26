@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { getWeekGames, clearMemCache } from '../js/api/sleeper.js';
 import { week } from './helpers/games.mjs';
 
-const REQ = { type: 'regular', season: '2026', week: 16 };
+const REQ = { type: 'regular', season: '2026', week: 10 };
 const realFetch = globalThis.fetch;
 const realNow = Date.now;
 test.afterEach(() => { globalThis.fetch = realFetch; Date.now = realNow; clearMemCache(); });
@@ -17,8 +17,8 @@ test('asks api.sleeper.com for the week and returns the games with their age', a
   let url;
   globalThis.fetch = async (u) => { url = String(u); return answer(week())(); };
   const r = await getWeekGames(REQ);
-  assert.equal(url, 'https://api.sleeper.com/scores/nfl/regular/2026/16');
-  assert.equal(r.games.length, 8);
+  assert.equal(url, 'https://api.sleeper.com/scores/nfl/regular/2026/10');
+  assert.equal(r.games.length, 14);
   assert.ok(Math.abs(Date.now() - r.fetchedAt) < 5000);
 });
 

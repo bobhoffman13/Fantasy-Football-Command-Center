@@ -9,12 +9,16 @@ export function game(home, away, { at = T0, status = 'pre_game', canceled = fals
   return { status, start_time: at, game_id: `${home}${away}`, week: wk, season, season_type: type, metadata };
 }
 
-// Eight games so that a team missing from the list really is on bye.
+// A realistic bye-week list: week 10, fourteen games, so CLE, JAX, WAS and TEN are on bye (28 teams play). An override naming
+// JAX and WAS makes it fifteen games with two byes. Every game is stamped week 10, the only kind of week a bye can be proven in.
 export function week(overrides = []) {
   const base = [
     game('ATL', 'TB'), game('BUF', 'NE'), game('DAL', 'PHI'), game('DEN', 'KC'),
     game('GB', 'CHI'), game('MIA', 'NYJ'), game('SEA', 'SF'), game('LAR', 'ARI'),
+    game('CAR', 'NO'), game('CIN', 'PIT'), game('DET', 'MIN'), game('HOU', 'IND'),
+    game('LV', 'LAC'), game('BAL', 'NYG'),
   ];
   const teams = new Set(overrides.flatMap((g) => [g.metadata.home_team, g.metadata.away_team]));
-  return [...base.filter((g) => !teams.has(g.metadata.home_team) && !teams.has(g.metadata.away_team)), ...overrides];
+  return [...base.filter((g) => !teams.has(g.metadata.home_team) && !teams.has(g.metadata.away_team)), ...overrides]
+    .map((g) => ({ ...g, week: 10 }));
 }

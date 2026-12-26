@@ -1,0 +1,245 @@
+// An app left open across kick-off, with the real views and a clock the test moves: render FIRST, then let the kick-off pass
+// and fire the timer or the foreground event. A fresh render after kick-off is covered elsewhere (lineupview-clock.test.mjs).
+// Invented players and games only.
+
+import { test, beforeEach, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { setWorld, renderView, settle, person, personName, extraRoutes, calls, advance } from './audit/core/harness.mjs';
+import { game } from './helpers/games.mjs';
+import { clearMemCache } from '../js/api/sleeper.js';
+
+const P = {}; const mk = (id, i, pos, team) => { P[id] = person(id, personName(i), pos, { team }); };
+mk('q1', 1, 'QB', 'BUF'); mk('rEarly', 21, 'RB', 'DEN'); mk('rLate', 22, 'RB', 'MIA'); mk('rBench', 23, 'RB', 'SEA'); mk('w1', 41, 'WR', 'DAL');
+mk('fOpen', 202, 'RB', 'NYJ'); mk('fEarly', 203, 'RB', 'LV'); mk('qBench', 5, 'QB', 'GB'); mk('qLate', 6, 'QB', 'ATL');
+for (let i = 0; i < 6; i++) mk(`o${i}`, 100 + i, 'WR', 'KC');
+const n = (id) => P[id].full_name;
+const opp = { players: Object.keys(P).filter((k) => k[0] === 'o') };
+const rank = (ids) => ids.map((id, i) => ({ rank: i + 1, name: n(id), pos: P[id].position, team: P[id].team, lifetimeValue: 5000 - 100 * i }));
+const HOUR = 3600e3, MIN = 60e3;
+
+// Fourteen games (4 byes) of the harness week (2027 week 10). `early` teams kick off `kick` from the real clock, all others a day later.
+const PAIRS = [['BUF', 'NE'], ['DEN', 'KC'], ['DAL', 'PHI'], ['SEA', 'SF'], ['LV', 'LAC'], ['MIA', 'NYJ'], ['GB', 'CHI'], ['LAR', 'ARI'],
+  ['ATL', 'TB'], ['CAR', 'NO'], ['CIN', 'PIT'], ['DET', 'MIN'], ['HOU', 'IND'], ['BAL', 'NYG']];
+function games({ early = [], kick = 5 * HOUR, late = 29 * HOUR, over = {} } = {}) {
+  const now = Date.now();
+  return PAIRS.map(([h, a]) => {
+    const at = now + (early.includes(h) ? kick : (over[h] ?? late));
+    return game(h, a, { at, wk: 10, season: '2027' });
+  });
+}
+
+// Timers and listeners the app registers, so the test can be the clock: nothing waits in real time.
+let timers, docListeners, restore;
+beforeEach(() => {
+  mark = calls.length; timers = []; docListeners = [];
+  const st = globalThis.setTimeout, ct = globalThis.clearTimeout, ael = document.addEventListener, rel = document.removeEventListener;
+  globalThis.setTimeout = (fn, ms, ...a) => { if (ms > 50) { const tm = { fn, ms, at: Date.now() }; timers.push(tm); return tm; } return st(fn, ms, ...a); };
+  globalThis.clearTimeout = (id) => { if (id && typeof id === 'object' && 'fn' in id) id.cleared = true; else ct(id); };
+  document.addEventListener = (type, fn) => { docListeners.push({ type, fn }); };
+  document.removeEventListener = (type, fn) => { docListeners = docListeners.filter((l) => !(l.type === type && l.fn === fn)); };
+  restore = () => { globalThis.setTimeout = st; globalThis.clearTimeout = ct; document.addEventListener = ael; document.removeEventListener = rel; document.visibilityState = 'visible'; };
+});
+afterEach(() => restore());
+
+const pending = () => timers.filter((x) => !x.cleared && !x.done);
+let mark = 0;
+const scoreFetches = () => calls.slice(mark).filter((u) => /api\.sleeper\.com\/scores/.test(u)).length;
+async function fireTimer() { const x = pending()[0]; x.done = true; await x.fn(); await settle(document.body, 3); }
+async function foreground() { document.visibilityState = 'visible'; for (const l of docListeners.filter((d) => d.type === 'visibilitychange')) await l.fn(); await settle(document.body, 3); }
+const slots = (v) => v.host.querySelectorAll('.slot-row').map((r) => r.textContent.replace(/\s+/g, ' '));
+const pickup = (v) => (v.host.querySelectorAll('.card').find((c) => /Pickup upgrades/.test(c.textContent))?.textContent || '').replace(/\s+/g, ' ');
+const changes = (v) => (v.host.querySelectorAll('.card').find((c) => /Changes to make/.test(c.textContent))?.textContent || '').replace(/\s+/g, ' ');
+
+// q1 (BUF) and rEarly (DEN) kick off first, rLate (MIA) a day later. The free agent fOpen (NYJ) plays later too; fEarly (LV) early.
+async function openLineup({ early = ['BUF', 'DEN', 'LV'], routes = () => games({ early }), positions = ['QB', 'RB', 'RB', 'BN', 'BN'], starters = ['q1', 'rEarly', 'rLate'], players = ['q1', 'rEarly', 'rLate', 'w1'], ids } = {}) {
+  await setWorld({
+    players: P, rankings: rank(ids || ['q1', 'rEarly', 'fOpen', 'fEarly', 'rLate', 'w1', 'rBench', 'qBench', 'qLate']),
+    rosters: [{ players, starters }, opp], league: { roster_positions: positions },
+  });
+  extraRoutes.length = 0;
+  extraRoutes.push([/api\.sleeper\.com\/scores\/nfl\/regular\/2027\/10$/, routes()]);
+  return renderView('lineupview');
+}
+
+test('Lineup left open: a pickup that bumps a starter is withdrawn when that starter kicks off, with no new render', async () => {
+  const v = await openLineup({ early: ['BUF', 'DEN', 'LV', 'MIA'], routes: () => games({ early: ['DEN', 'LV'], over: { MIA: 9 * HOUR } }) });
+  assert.match(pickup(v), new RegExp(`bumping ${n('rEarly')}|bumping ${n('rLate')}`), 'before kick-off a pickup is offered');
+  assert.equal(pending().length >= 1, true, 'one timer waits for the first kick-off');
+  assert.ok(pending().some((x) => Math.abs(x.ms - (5 * HOUR + 250)) < 5000), `a timer is set to the kick-off, not polling (${pending().map((x) => x.ms)})`);
+  const fetchesBefore = scoreFetches();
+
+  advance(5 * HOUR + MIN); // DEN and LV have kicked off
+  await fireTimer();
+
+  assert.equal(scoreFetches(), fetchesBefore + 1, 'the scores list is asked for once, and only now');
+  assert.doesNotMatch(pickup(v), new RegExp(`bumping ${n('rEarly')}`), 'a locked starter can no longer be bumped');
+  assert.doesNotMatch(pickup(v), new RegExp(n('fEarly')), 'a free agent whose game has started cannot be added');
+  assert.match(slots(v).join(' | '), new RegExp(`${n('rEarly')}.*Locked`), 'and the row says Locked');
+  assert.ok(pending().length >= 1, 'a timer waits for the next boundary');
+});
+
+test('Lineup left open: a recommended bench player becomes locked, and a swap that needs him disappears', async () => {
+  // rBench (SEA) is the better back on the bench; rLate (MIA) the weaker starter. Both still ahead of kick-off at first.
+  const ids = ['q1', 'rBench', 'rEarly', 'rLate', 'w1'];
+  const v = await openLineup({ early: ['SEA'], routes: () => games({ early: ['SEA'], over: { MIA: 9 * HOUR } }), starters: ['q1', 'rEarly', 'rLate'], players: ['q1', 'rEarly', 'rLate', 'rBench', 'w1'], ids, positions: ['QB', 'RB', 'RB', 'BN'] });
+  assert.match(changes(v), new RegExp(`${n('rBench')}`), 'the swap is offered while rBench can still be moved');
+  advance(5 * HOUR + MIN);
+  await fireTimer();
+  assert.doesNotMatch(changes(v), new RegExp(`START.*${n('rBench')}`), 'rBench is locked on the bench: no swap may start him');
+  assert.doesNotMatch(slots(v).join(' | '), new RegExp(`RB.*${n('rBench')}`), 'and the suggested starters do not contain him');
+});
+
+test('Lineup left open and backgrounded: the timer never fired (suspended by iOS) but coming back to the app is enough', async () => {
+  const v = await openLineup({ early: ['BUF', 'DEN', 'LV'], routes: () => games({ early: ['DEN', 'LV'], over: { MIA: 9 * HOUR } }) });
+  const before = pickup(v);
+  document.visibilityState = 'hidden';
+  advance(5 * HOUR + 2 * MIN); // kick-off passed while hidden; nobody ran the timer
+  await foreground();
+  assert.notEqual(pickup(v), before, 'the card was recalculated on return, well inside the 10 minute account reload threshold');
+  assert.match(slots(v).join(' | '), new RegExp(`${n('rEarly')}.*Locked`));
+  assert.doesNotMatch(pickup(v), new RegExp(n('fEarly')));
+});
+
+test('Lineup: returning to the app before any kick-off asks for nothing and leaves the page alone', async () => {
+  const v = await openLineup({ early: ['BUF', 'DEN', 'LV'], routes: () => games({ early: ['DEN', 'LV'], over: { MIA: 9 * HOUR } }) });
+  const textBefore = v.text(), fetches = scoreFetches();
+  const card = v.host.querySelector('.card');
+  advance(10 * MIN);
+  await foreground();
+  assert.equal(scoreFetches(), fetches);
+  assert.equal(v.text(), textBefore);
+  assert.equal(v.host.querySelector('.card'), card, 'the same elements: no disruptive re-render');
+});
+
+test('Lineup: a kick-off moved LATER after the first load is picked up when the old time arrives (no false lock)', async () => {
+  const v = await openLineup({ early: ['BUF', 'DEN', 'LV'], routes: () => games({ early: ['DEN', 'LV'], over: { MIA: 9 * HOUR } }) });
+  // Sleeper moves the DEN game to the evening before the old kick-off arrives.
+  extraRoutes.length = 0;
+  extraRoutes.push([/api\.sleeper\.com\/scores\/nfl\/regular\/2027\/10$/, games({ early: ['BUF', 'LV'], over: { DEN: 12 * HOUR, MIA: 9 * HOUR } })]);
+  advance(5 * HOUR + MIN);
+  await fireTimer();
+  assert.doesNotMatch(slots(v).join(' | '), new RegExp(`${n('rEarly')}.*Locked`), 'the new schedule says he has not kicked off');
+  assert.match(slots(v).join(' | '), new RegExp(`${n('q1')}.*Locked`), 'while the game that did start is locked');
+});
+
+test('Lineup: a failed refresh at kick-off keeps the old list, and the clock still locks the player who kicked off', async () => {
+  const v = await openLineup({ early: ['BUF', 'DEN', 'LV'], routes: () => games({ early: ['DEN', 'LV'], over: { MIA: 9 * HOUR } }) });
+  extraRoutes.length = 0; // every request now answers 404
+  advance(5 * HOUR + MIN);
+  await fireTimer();
+  assert.match(slots(v).join(' | '), new RegExp(`${n('rEarly')}.*Locked`), 'old list, new time: locked');
+});
+
+test('Lineup: the page stops watching when it is left', async () => {
+  const v = await openLineup({ early: ['DEN'], routes: () => games({ early: ['DEN'] }) });
+  assert.equal(typeof v.cleanup, 'function');
+  assert.ok(docListeners.some((l) => l.type === 'visibilitychange'));
+  v.cleanup();
+  assert.equal(pending().length, 0);
+  assert.equal(docListeners.filter((l) => l.type === 'visibilitychange').length, 0);
+});
+
+test('Lineup with SUPER_FLEX: a locked starter in SUPER_FLEX keeps it, and the move for the open slots stays legal', async () => {
+  const ids = ['q1', 'qBench', 'qLate', 'rEarly', 'rLate', 'rBench'];
+  const v = await openLineup({
+    early: ['GB'], routes: () => games({ early: ['GB'], over: { ATL: 9 * HOUR } }), ids,
+    positions: ['QB', 'RB', 'SUPER_FLEX', 'BN', 'BN'], starters: ['q1', 'rLate', 'qBench'], players: ['q1', 'qBench', 'qLate', 'rLate', 'rBench'],
+  });
+  advance(5 * HOUR + MIN);
+  await fireTimer();
+  const rows = slots(v);
+  assert.match(rows[2], new RegExp(`SUPER_FLEX.*${n('qBench')}`), 'the locked quarterback stays in the slot he occupies');
+  assert.match(rows[2], /Locked/);
+  const ok = new Set(['QB', 'RB', 'WR', 'TE']);
+  assert.ok(rows.every((r) => [...ok].some((p) => r.includes(p))), 'every slot holds a legal position');
+});
+
+// --- Home: the action plan left open ---------------------------------------------------------------------------------
+
+async function openHome({ early, over = {}, starters = ['q1', 'rEarly', 'rLate'], players = ['q1', 'rEarly', 'rLate', 'rBench'], nfl = {}, scores } = {}) {
+  await setWorld({
+    players: P, rankings: rank(['q1', 'rBench', 'rEarly', 'rLate', 'w1']), nfl,
+    rosters: [{ players, starters }, opp], league: { roster_positions: ['QB', 'RB', 'RB', 'BN', 'BN'] },
+  });
+  extraRoutes.length = 0;
+  if (scores !== undefined || early) extraRoutes.push([/api\.sleeper\.com\/scores\/nfl\/(regular|post)\/\d+\/\d+$/, scores !== undefined ? scores : games({ early, over })]);
+  clearMemCache(); mark = calls.length; // Home rebuilds plans it had open in earlier tests while the world is set up; start from no scores list
+  const v = await renderView('home');
+  await v.host.querySelector('.lc-toggle').click();
+  await settle(v.host);
+  const plan = () => ({
+    titles: v.host.querySelectorAll('.plan-title').map((x) => x.textContent),
+    text: v.host.querySelectorAll('.plan-action').map((r) => r.textContent.replace(/\s+/g, ' ')).join(' | '),
+    lock: v.host.querySelector('.plan-lock')?.textContent || '',
+  });
+  return { v, plan };
+}
+const swapTitle = (titles) => titles.find((t) => new RegExp(n('rBench')).test(t) && /start|bench|swap|over/i.test(t));
+
+test('Home left open: a start/sit move that needs a starter who then kicks off is replaced by "Too late to change"', async () => {
+  const { v, plan } = await openHome({ early: ['MIA', 'SEA'] });
+  assert.ok(swapTitle(plan().titles), `the move is offered first: ${plan().titles}`);
+  assert.match(plan().text, /Make the change before/);
+  assert.match(plan().lock, /Next lock/);
+  assert.ok(pending().some((x) => Math.abs(x.ms - (5 * HOUR + 250)) < 5000), 'one timer at the kick-off');
+  const fetches = scoreFetches();
+  advance(5 * HOUR + MIN);
+  await fireTimer();
+  assert.equal(scoreFetches(), fetches + 1);
+  assert.equal(swapTitle(plan().titles), undefined, 'the expired move is gone');
+  assert.match(plan().titles.join(' | '), /Too late to change/);
+  assert.doesNotMatch(plan().text, /Make the change before/);
+  assert.ok(v.host.querySelector('.plan-action'), 'the card was updated in place');
+});
+
+test('Home left open: the recommended bench player locks first, and the move that starts him is withdrawn', async () => {
+  const { plan } = await openHome({ early: ['SEA'], over: { MIA: 9 * HOUR } });
+  assert.ok(swapTitle(plan().titles));
+  advance(5 * HOUR + MIN);
+  await fireTimer();
+  assert.equal(swapTitle(plan().titles), undefined);
+  assert.match(plan().text, new RegExp(`Too late to change: ${n('rBench')}`));
+});
+
+test('Home backgrounded across kick-off with the timer suspended: returning to the app is enough', async () => {
+  const { plan } = await openHome({ early: ['MIA', 'SEA'] });
+  assert.ok(swapTitle(plan().titles));
+  document.visibilityState = 'hidden';
+  advance(5 * HOUR + 3 * MIN); // reopened three minutes after kick-off, far inside the ten-minute account reload threshold
+  await foreground();
+  assert.equal(swapTitle(plan().titles), undefined);
+  assert.match(plan().titles.join(' | '), /Too late to change/);
+});
+
+test('Home: nothing changes on screen when a kick-off passes that no shown move depends on', async () => {
+  const { v, plan } = await openHome({ early: [], over: { GB: 5 * HOUR } });
+  const before = plan().text;
+  const row = v.host.querySelector('.plan-action');
+  advance(5 * HOUR + MIN);
+  await fireTimer();
+  assert.equal(v.host.querySelector('.plan-action'), row, 'not repainted');
+  assert.equal(plan().text, before);
+  assert.doesNotMatch(plan().text, /Too late/);
+});
+
+test('an estimated NFL week (calendar fallback) in season shows the unknown-kick-off warning instead of silence', async () => {
+  const { plan } = await openHome({ nfl: { _fallback: true } });
+  assert.ok(swapTitle(plan().titles), 'the advice is still given');
+  assert.match(plan().text, /Kick-off times unavailable: check Sleeper before changing/);
+  assert.equal(scoreFetches(), 0, 'and nothing was asked for with an estimated week');
+});
+
+test('out of season there is no clock and no warning', async () => {
+  const { plan } = await openHome({ nfl: { season_type: 'off' } });
+  assert.doesNotMatch(plan().text, /Kick-off times unavailable/);
+});
+
+test('Lineup with an estimated NFL week warns that kick-offs are unknown', async () => {
+  await setWorld({
+    players: P, rankings: rank(['q1', 'fOpen', 'rEarly', 'rLate', 'w1']), nfl: { _fallback: true },
+    rosters: [{ players: ['q1', 'rEarly', 'rLate', 'w1'], starters: ['q1', 'rEarly', 'rLate'] }, opp], league: { roster_positions: ['QB', 'RB', 'RB', 'BN', 'BN'] },
+  });
+  extraRoutes.length = 0;
+  const v = await renderView('lineupview');
+  assert.match(pickup(v), /Kick-off times unavailable: check Sleeper before changing/);
+});

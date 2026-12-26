@@ -12,13 +12,35 @@ import { inferDefense } from '../lib/csv.js';
 import { RISK_MODES } from '../data/constants.js';
 import { daysSince } from '../lib/format.js';
 import { getWeekGames } from '../api/sleeper.js';
-import { gamesRequest, gameStatus, gameLabel, formatKickoff } from '../lib/gameclock.js';
+import { gamesRequest, gamesExpected, gameStatus, gameLabel, formatKickoff, nextBoundary } from '../lib/gameclock.js';
+import { watchClock } from '../lib/clockwatch.js';
 import {
   asyncRegion, matchDiagnostic, rankBadge, weeklyBadge, projBadge,
   injuryBadge, byeBadge, emptyBlock, sectionTitle,
 } from './components.js';
 
-const local = { leagueId: null };
+const local = { leagueId: null, body: null, stopWatch: null };
+
+// Left open across a kick-off, the page must not keep offering a move Sleeper now refuses. One timer for the next boundary plus a
+// check on returning to the foreground (see lib/clockwatch.js); the scores list is asked for again (2 minute cache) and the
+// page is rebuilt in place, without a loading screen, only when the text would change.
+function watchKickoffs(req, first, build) {
+  local.stopWatch?.();
+  local.stopWatch = null;
+  const host = local.body;
+  if (!req || !host) return;
+  let current = first;
+  local.stopWatch = watchClock({
+    host,
+    next: () => nextBoundary(current?.games, Date.now(), current?.fetchedAt),
+    onDue: async () => {
+      const g = await getWeekGames(req).catch(() => null);
+      if (g && Array.isArray(g.games)) current = g;
+      const page = build(current);
+      if (page.textContent !== host.textContent) mount(host, page);
+    },
+  });
+}
 
 export function render(container) {
   const root = div({ class: 'view' });
@@ -26,11 +48,13 @@ export function render(container) {
   const run = asyncRegion(body);
 
   local.leagueId = getActiveLeagueId();
+  local.body = body;
   local.reload = () => { if (local.leagueId) run(() => load(local.leagueId)); };
 
   root.append(body);
   mount(container, root);
   local.reload();
+  return () => { local.stopWatch?.(); local.stopWatch = null; };
 }
 
 async function load(leagueId) {
@@ -53,75 +77,83 @@ async function load(leagueId) {
     if (reserve.has(p.playerId)) return { ...p, startable: false, questionable: false, reason: 'IR slot' };
     return p;
   });
-  // Kick-offs: who is locked, who can still be moved. Without them the page is as it always was.
-  const games = gamesAsked ? await gamesAsked : null;
-  const clock = req ? { scores: games?.games ?? null, at: games?.fetchedAt ?? null, now: Date.now() } : null;
-  if (clock) for (const p of players) p.game = gameStatus(clock.scores, p.team, clock.now, clock.at);
+  const first = gamesAsked ? await gamesAsked : null;
+  // Everything below depends on the clock, so it is a function: the page is built again (without asking for anything but
+  // the scores list) when a kick-off passes while the page stays open.
+  const build = (games) => {
+    // Kick-offs: who is locked, who can still be moved. Without them the page is as it always was.
+    const clock = req || gamesExpected(getState().session.nflState) ? { scores: games?.games ?? null, at: games?.fetchedAt ?? null, now: Date.now() } : null;
+    if (clock) for (const p of players) p.game = gameStatus(clock.scores, p.team, clock.now, clock.at);
 
-  const starting = new Set(ctx.myRoster.starters || []);
-  players.sort((a, b) => starting.has(b.playerId) - starting.has(a.playerId)); // on a tie the current starter stays
-  const rosterPositions = ctx.league?.roster_positions || [];
-  const opts = weekly ? { rankOf: weeklyOrder(weekly, players, ctx.myRoster.starters) } : {};
-  // Locked starters stay in their slots and locked bench players stay out: never show a lineup Sleeper would refuse.
-  const lockedIds = new Set(players.filter((p) => p.game?.locked === true).map((p) => p.playerId));
-  const { starters, bench, unfilled } = optimizeLineup(players, rosterPositions,
-    lockedIds.size ? { ...opts, locked: { ids: lockedIds, current: ctx.myRoster.starters || [] } } : opts);
-  // Who the locks hold back: locked players the unconstrained lineup would have moved.
-  let heldBack = [];
-  if (lockedIds.size) {
-    const freeIds = new Set(optimizeLineup(players, rosterPositions, opts).starters.filter((s) => s.player).map((s) => s.player.playerId));
-    heldBack = players.filter((p) => lockedIds.has(p.playerId) && starting.has(p.playerId) !== freeIds.has(p.playerId)).map((p) => p.name);
-  }
-  const riskMode = getState().settings.riskMode;
+    const starting = new Set(ctx.myRoster.starters || []);
+    players.sort((a, b) => starting.has(b.playerId) - starting.has(a.playerId)); // on a tie the current starter stays
+    const rosterPositions = ctx.league?.roster_positions || [];
+    const opts = weekly ? { rankOf: weeklyOrder(weekly, players, ctx.myRoster.starters) } : {};
+    // Locked starters stay in their slots and locked bench players stay out: never show a lineup Sleeper would refuse.
+    const lockedIds = new Set(players.filter((p) => p.game?.locked === true).map((p) => p.playerId));
+    const { starters, bench, unfilled } = optimizeLineup(players, rosterPositions,
+      lockedIds.size ? { ...opts, locked: { ids: lockedIds, current: ctx.myRoster.starters || [] } } : opts);
+    // Who the locks hold back: locked players the unconstrained lineup would have moved.
+    let heldBack = [];
+    if (lockedIds.size) {
+      const freeIds = new Set(optimizeLineup(players, rosterPositions, opts).starters.filter((s) => s.player).map((s) => s.player.playerId));
+      heldBack = players.filter((p) => lockedIds.has(p.playerId) && starting.has(p.playerId) !== freeIds.has(p.playerId)).map((p) => p.name);
+    }
+    const riskMode = getState().settings.riskMode;
 
-  const out = div({});
+    const out = div({});
 
-  out.appendChild(sourceBanner(weekly, ctx));
-  if (weekly) {
-    const staleness = weekStaleness(weekly, ctx.nflState);
-    if (staleness) out.appendChild(staleness);
-    out.appendChild(coverageBlock(weekly, ctx));
-    const defHelp = defenseHelp(weekly, players);
-    if (defHelp) out.appendChild(defHelp);
-  } else {
-    out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
-  }
-  // Starters the rankings say nothing about sort last and would be benched: name them.
-  const blind = players.filter((p) => (weekly || ctx.ranking) && starting.has(p.playerId) && p.startable && (weekly ? !p.weekly : p.rank == null)
-    && p.positions.some((pos) => ['QB', 'RB', 'WR', 'TE'].includes(pos)));
-  if (blind.length) {
-    out.appendChild(div({ class: 'diag diag-warn' }, `⚠ ${weekly ? 'No projection this week' : 'Not in your rankings'}: ${blind.map((p) => p.name).join(', ')}. `
-      + `${weekly ? 'On bye, or missing from your files' : 'Missing, or spelled differently in your file'}: check before you follow the changes below.`));
-  }
+    out.appendChild(sourceBanner(weekly, ctx));
+    if (weekly) {
+      const staleness = weekStaleness(weekly, ctx.nflState);
+      if (staleness) out.appendChild(staleness);
+      out.appendChild(coverageBlock(weekly, ctx));
+      const defHelp = defenseHelp(weekly, players);
+      if (defHelp) out.appendChild(defHelp);
+    } else {
+      out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+    }
+    // Starters the rankings say nothing about sort last and would be benched: name them.
+    const blind = players.filter((p) => (weekly || ctx.ranking) && starting.has(p.playerId) && p.startable && (weekly ? !p.weekly : p.rank == null)
+      && p.positions.some((pos) => ['QB', 'RB', 'WR', 'TE'].includes(pos)));
+    if (blind.length) {
+      out.appendChild(div({ class: 'diag diag-warn' }, `⚠ ${weekly ? 'No projection this week' : 'Not in your rankings'}: ${blind.map((p) => p.name).join(', ')}. `
+        + `${weekly ? 'On bye, or missing from your files' : 'Missing, or spelled differently in your file'}: check before you follow the changes below.`));
+    }
 
-  out.appendChild(div({ class: 'note muted small' },
-    `Risk tolerance: ${RISK_MODES[riskMode].label} — ${RISK_MODES[riskMode].desc}. Change it in Setup.`));
+    out.appendChild(div({ class: 'note muted small' },
+      `Risk tolerance: ${RISK_MODES[riskMode].label} — ${RISK_MODES[riskMode].desc}. Change it in Setup.`));
 
-  if (unfilled.length) {
-    out.appendChild(div({ class: 'diag diag-warn' },
-      `⚠ ${unfilled.length} slot(s) could not be filled with a healthy, available player: ${unfilled.join(', ')}.`));
-  }
+    if (unfilled.length) {
+      out.appendChild(div({ class: 'diag diag-warn' },
+        `⚠ ${unfilled.length} slot(s) could not be filled with a healthy, available player: ${unfilled.join(', ')}.`));
+    }
 
-  const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly, clock, heldBack) : null;
-  if (changes) out.appendChild(changes);
+    const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly, clock, heldBack) : null;
+    if (changes) out.appendChild(changes);
 
-  if (weekly || ctx.ranking) {
-    out.appendChild(pickupCard(ctx, players, rosterPositions, weekly, new Set([...reserve, ...taxi]), clock, lockedIds));
-  }
+    if (weekly || ctx.ranking) {
+      out.appendChild(pickupCard(ctx, players, rosterPositions, weekly, new Set([...reserve, ...taxi]), clock, lockedIds));
+    }
 
-  out.appendChild(div({ class: 'card' },
-    sectionTitle('Suggested starters'),
-    div({ class: 'list' }, ...starters.map((s) => slotRow(s, !!weekly))),
-  ));
+    out.appendChild(div({ class: 'card' },
+      sectionTitle('Suggested starters'),
+      div({ class: 'list' }, ...starters.map((s) => slotRow(s, !!weekly))),
+    ));
 
-  out.appendChild(div({ class: 'card' },
-    sectionTitle('Bench', `${bench.length}`),
-    bench.length
-      ? div({ class: 'list' }, ...bench.map((p) => playerLine(p, !!weekly)))
-      : emptyBlock('Bench is empty.'),
-  ));
+    out.appendChild(div({ class: 'card' },
+      sectionTitle('Bench', `${bench.length}`),
+      bench.length
+        ? div({ class: 'list' }, ...bench.map((p) => playerLine(p, !!weekly)))
+        : emptyBlock('Bench is empty.'),
+    ));
 
-  return out;
+    return out;
+  };
+
+  const page = build(first);
+  watchKickoffs(req, first, build);
+  return page;
 }
 
 // --- which rankings are driving this page ---

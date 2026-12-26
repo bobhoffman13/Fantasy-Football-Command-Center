@@ -3,7 +3,7 @@
 Updated 2026-12-26. Newest facts only; history is in git. **The newest status is on branch `lead/sprint2`** (from main).
 
 ## Now
-- Live: `main` = `ab590c8` (RC1, RC2, RC4 and RC3, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
+- Live: `main` = `daede13` (RC1, RC2, RC4, RC3 and RC5, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
 - Owner's product decisions (21 points) and the standing authorization of 2026-12-26 are kept PRIVATE in the project's Claude memory
   (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.
 - Released 2026-12-26 (owner's yes, exact commits): RC1 `9777719` (merge of `lead/invented-tests` `2b3e1dc`: invented test fixtures instead of
@@ -19,13 +19,8 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   `loadError` after a Setup connect; Home's new-leagues count after a failed load; `importBackup` toast after a failed write.
 - **Sprint 2 progress (2026-12-26), all on branches, nothing released:**
   - RC3 released (owner's conditional yes, conditions met): `ab590c8` = no-ff merge of `lead/kickoff` `4aa9c60`, tree equal to it. See Delivered.
-  - `lead/redraft-pickups` `c384887` (sprint priority 4; owner's CONDITIONAL yes 2026-12-26 for it or a narrow successor): Home in redraft
-    leagues names one free player a week who would start (weekly projections), whom he replaces, points gained and the drop; RC3 kick-off
-    rules apply. Owner's reviewer question confirmed and fixed in `c384887`: the deadline ignored the drop and starters who only change slot
-    (a 10:00 AM drop showed a 1:25 PM deadline); now every player the move touches counts, unknown/tentative/postponed drops warn, a drop that
-    locks while Home is open is replaced. Sleeper documents that a started starter cannot be dropped except by a waiver claim submitted
-    earlier; bench players after kick-off are undocumented, so the app treats every touched player as locked at his own kick-off.
-    584 tests / 563 pass / 0 fail on Node 22 and 24; smoke pass. Fresh independent review: running.
+  - RC5 released (owner's conditional yes, conditions met): `daede13` = no-ff merge of `lead/redraft-pickups` `7dcbc73`. See Delivered.
+  - `lead/pickup-intel` `e3ebb0a` (experiment, owner's item 3, not for release): `docs/PICKUP-INTELLIGENCE.md`, model + 8 invented scenarios.
   - Logged for later reconciliation (owner 2026-12-26, not blocking): Home skips K/DEF free players without a projection; Lineup lists
     them by season rank.
   - RC4 released (owner's yes): `df61b6c` = no-ff merge of `lead/rc-reliability` `784c122`, tree equal to it. See Delivered.
@@ -74,6 +69,13 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Next: then one release of `lead/roadmap` to main (needs the owner's yes). Dynasty/rookie-draft part of C waits for the owner's input.
 
 ## Delivered
+- 2026-12-26 release `daede13` (RC5, owner's conditional yes): in redraft leagues Home names the free player who would start for you this
+  week, whom he replaces, about how many points he adds and whom to drop. The deadline is the first kick-off among everybody the move
+  touches (the add, the starter who goes out, the drop); unknown, provisional or postponed kick-offs warn instead; a drop that locks while
+  Home is open is replaced. Owner's reviewer question (the drop's kick-off was not in the deadline) confirmed and fixed with tests that fail
+  on the earlier candidate. 585 tests / 564 pass / 0 fail on Node 22 and 24; two fresh review rounds, no blocker; CI green on the candidate
+  and on main; Pages built `daede13`; both changed app files live equal the repo; both smoke tests passed against the LIVE site at phone
+  size. Rollback: `git revert -m 1 daede13` (keeps RC1-RC4). PC job unaffected (no downloader change). Real iPhone: not tried. Owner needed: twice.
 - 2026-12-26 release `ab590c8` (RC3, owner's conditional yes): kick-off awareness. No swap, pickup, bump or drop involves a player whose game
   started; a move shown before kick-off is withdrawn when the lock passes, also after the app was in the background (one timer to the next boundary
   plus re-checks on focus/visibility, retry with backoff after a failed fetch, no polling while hidden); a team missing from the scores list is

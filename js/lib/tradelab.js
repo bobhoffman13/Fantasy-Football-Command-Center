@@ -30,8 +30,8 @@ const whole = (x) => `${x >= 0 ? '+' : '-'}${Math.round(Math.abs(x)).toLocaleStr
 // direction: a label of prototypes/trade/d-trades/direction.mjs LABELS chosen by the owner, or null for the lab's own reading.
 export async function runTradeLab(built, { params, pickRows = null, direction = null, onProgress = () => {}, cancelled = () => false, sims = SIMS, show = SHOW } = {}) {
   const t0 = Date.now();
-  const [desk, trades, context, picksMod, leagueMod, dir, tg] = await Promise.all([import('../../prototypes/trade/d-trades/desk.mjs'), import('../../prototypes/trade/d-trades/trades.mjs'), import('../../prototypes/trade/d-trades/context.mjs'),
-    import('../../prototypes/trade/c-picks/picks.mjs'), import('../../test/shared/js/league.mjs'), import('../../prototypes/trade/d-trades/direction.mjs'), import('../../prototypes/trade/d-trades/targets.mjs')]);
+  const [desk, trades, context, picksMod, leagueMod, dir, tg, valuation] = await Promise.all([import('../../prototypes/trade/d-trades/desk.mjs'), import('../../prototypes/trade/d-trades/trades.mjs'), import('../../prototypes/trade/d-trades/context.mjs'),
+    import('../../prototypes/trade/c-picks/picks.mjs'), import('../../test/shared/js/league.mjs'), import('../../prototypes/trade/d-trades/direction.mjs'), import('../../prototypes/trade/d-trades/targets.mjs'), import('../../prototypes/trade/c-picks/valuation.mjs')]);
   onProgress({ done: 0, total: 1, label: 'Setting up the league' }); await tick();
   const market = marketPickValue(built, pickRows, params.picks, { desk, picksMod, leagueMod });
   const make = (modes) => desk.createTradeDesk(built.L, { me: built.me, week: built.week, inSeason: built.inSeason, aging: params.aging, picks: params.picks, sims, list: built.list, views: built.views, modes, ...(market ? { pickValue: market.pickValue } : {}) });
@@ -52,9 +52,10 @@ export async function runTradeLab(built, { params, pickRows = null, direction = 
     const t = `>${p.head}`, m = `<${p.mine}`; if ((seen.get(t) ?? 0) >= 1 || (seen.get(m) ?? 0) >= 2) continue; seen.set(t, 1); seen.set(m, (seen.get(m) ?? 0) + 1); picked.push(p);
     if (picked.length >= show) break;
   }
+  let pickValues = null; try { pickValues = comparePicks(built, pickRows, params.picks, { picksMod, leagueMod, valuation }, { mode: D.profile(built.me).mode }); } catch { pickValues = null; } // a side view: never stops the lab
   let targets = null, targetsError = null; try { targets = D.dynasty ? tg.buySell(D) : null; } catch (e) { targetsError = String(e?.message || e); }
   const withMarket = context.withContext(D, picked, built.raw), mine = context.rosterSummary(D, built.me);
-  return { cancelled: false, ms: Date.now() - t0, blocked: stop, pickPrices: market ? market.summary : null, direction: read, desk: D, targets, targetsError,
+  return { cancelled: false, ms: Date.now() - t0, blocked: stop, pickPrices: market ? market.summary : null, pickValues, direction: read, desk: D, targets, targetsError,
     roster: { ...mine, best: mine.best.map((r) => ({ ...r, name: D.who(r.id)?.name ?? r.id })), notes: describeRosterShort(mine) }, proposals: withMarket.map((p) => present(D, p, trades, context, built)), candidates: found.length, error: error ? String(error.message || error) : null };
 }
 // Pick prices from FantasyCalc's pick rows. FantasyCalc's number is turned into the rank it would have among the league's listed players (between the two
@@ -76,6 +77,26 @@ export function marketPickValue(built, rows, picksParams, { desk, picksMod, leag
     seen.set(k, out); return out;
   };
   return { pickValue, summary: { source: 'FantasyCalc', rows: prices.used, get priced() { return priced; }, get fallback() { return fallback; } } };
+}
+
+// Your own picks valued four ways side by side (prototypes/trade/c-picks/valuation.mjs, PICK-VALUATION.md), on FantasyCalc's own scale; nothing chosen for you.
+// Every pick is projected by its ORIGINAL team's strength, with the same correlation the lab's pick board uses. mode: the desk's mode for your team.
+// Returns null without readable pick rows or outside dynasty; else { rows: [{ key, label, from, v, text }], notes }.
+export function comparePicks(built, rows, picksParams, { picksMod, leagueMod, valuation }, { mode = 'middle' } = {}) {
+  const L = built?.L; if (!rows?.length || !picksParams || !L || leagueMod.leagueKind(L.league) !== 'dynasty') return null;
+  const n = L.teams.length, market = valuation.readMarket(rows, { n }); if (!Object.keys(market).length) return null;
+  const nextDraft = leagueMod.nextDraftOf(L), board = picksMod.createPicks({ params: picksParams, league: L.league, teams: L.teams, nextDraft, weeksPlayed: built.inSeason ? Math.max(0, built.week - 1) : 0 });
+  const strengths = L.teams.map((t) => ({ rosterId: t.rosterId, strength: t.strength })), byAhead = new Map(), teamIds = L.teams.map((t) => t.rosterId), name = (id) => L.teams.find((t) => t.rosterId === id)?.name ?? `team ${id}`;
+  const projection = (ahead) => { if (!byAhead.has(ahead)) byAhead.set(ahead, valuation.projectLeague(strengths, { r: board.correlationAt(ahead), n })); return byAhead.get(ahead); };
+  const mine = (L.teams.find((t) => t.rosterId === built.me)?.picks ?? []).filter((p) => !p.used && Number(p.season) >= nextDraft).sort((a, b) => a.season - b.season || a.round - b.round);
+  const out = mine.map((p) => {
+    const v = valuation.valuePick({ market, pick: p, n, nextDraft, projection: projection(Math.max(0, p.season - nextDraft)), mode, teamIds }), label = `${p.season} round ${p.round}${p.origRosterId !== built.me ? ` (from ${name(p.origRosterId)})` : ''}`;
+    return { key: `${p.season}.${p.round}.${p.origRosterId}`, label, from: p.origRosterId, v, text: valuation.describe(v, label) };
+  });
+  return { rows: out, mode, notes: [
+    'Generic: FantasyCalc\'s plain row, whoever\'s pick it is. Projected: chance of each slot from the original team\'s strength times FantasyCalc\'s Early / Mid / Late rows.',
+    'Blend and market-consistent: between the two, closer to projected the more of the slot is already known. FantasyCalc prices a pick of unknown slot well below the average of its Early, Mid and Late rows; whether that is a real discount or a quirk of its data is not known, so both views are shown.',
+    `Pay at most / sell for at least: your ${mode} reading moves your own value by ${Math.round(100 * (valuation.UTILITY.value[mode] - 1))}% (a judgement, not measured).`] };
 }
 
 // Rules of the league that make every proposal impossible today (the engine would reject each one with the same reason).

@@ -113,7 +113,7 @@ function result(built, out, again, leagueId) {
     out.roster.best?.length ? div({ class: 'muted small' }, `Most valuable: ${out.roster.best.slice(0, 5).map((r) => r.name || r.id).join(', ')}`) : null,
     div({ class: 'muted small' }, `${out.proposals.length} idea${out.proposals.length === 1 ? '' : 's'} from ${out.candidates} checked, in ${(out.ms / 1000).toFixed(1)} s.`),
     btn({ class: 'btn btn-sm', onclick: again }, 'Run again'));
-  const nodes = [top, directionCard(out.direction, leagueId, again), out.targetsError ? div({ class: 'tl-warn small' }, `Buy and sell lists could not be made: ${out.targetsError}`) : targetsCard(out.targets), offerCard(built, out)].filter(Boolean);
+  const nodes = [top, directionCard(out.direction, leagueId, again), out.targetsError ? div({ class: 'tl-warn small' }, `Buy and sell lists could not be made: ${out.targetsError}`) : targetsCard(out.targets), offerCard(built, out), pickValuesCard(out.pickValues)].filter(Boolean);
   if (out.blocked) nodes.push(div({ class: 'diag diag-warn' }, out.blocked));
   else if (!out.proposals.length) nodes.push(emptyBlock(out.error ? `The engine stopped: ${out.error}` : 'No trade idea cleared the engine\'s tests for both sides today.'));
   nodes.push(...out.proposals.map(card));
@@ -121,6 +121,14 @@ function result(built, out, again, leagueId) {
   nodes.push(el('details', { class: 'card tl-notes' }, el('summary', {}, 'What this assumes'), ...assumptions.map((t) => div({ class: 'muted small' }, t)),
     div({ class: 'muted small' }, 'Points per game come from FantasyCalc\'s rank through a public average curve, not from projections. Injury length and bye weeks are unknown to the lab.')));
   return div({}, ...nodes);
+}
+
+// Your picks, four values side by side (lib/tradelab.js comparePicks): none of them is chosen for you.
+function pickValuesCard(P) {
+  if (!P?.rows?.length) return null;
+  return el('details', { class: 'card tl-pickvalues' }, el('summary', {}, `Your picks, valued four ways (${P.rows.length})`),
+    ...P.rows.map((r) => div({ class: 'small' }, r.text)), ...P.notes.map((t) => div({ class: 'muted small' }, t)),
+    div({ class: 'tl-proto small muted' }, 'Prototype — FantasyCalc\'s scale, not the lab\'s price scale; nothing is sent.'));
 }
 
 // Buy and sell targets (prototypes/trade/d-trades/targets.mjs): A market, B next year, C line-up points, each shown, never added.

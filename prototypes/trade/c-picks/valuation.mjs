@@ -61,7 +61,9 @@ export function rowsFor(market, season, round) {
   let generic = own?.generic ?? null, years = 0, from = season;
   if (!(generic > 0)) {
     const earlier = Object.keys(market ?? {}).map(Number).filter((s) => s < season && market[s]?.[round]?.generic > 0).sort((a, b) => b - a)[0];
-    if (earlier === undefined) return null;
+    if (earlier === undefined) { // tier rows without any generic row: only the projection can be priced
+      return own && [own.early, own.mid, own.late].every((x) => x > 0) ? { generic: null, tiers: { early: own.early, mid: own.mid, late: own.late }, slots: own.slots ?? {}, borrowed: null, years: 0, from: season, notes: [`${season} round ${round} has Early / Mid / Late rows but no generic row, so only the projected value can be given.`] } : null;
+    }
     const q = roundRatio(market, round); years = season - earlier; from = earlier; generic = market[earlier][round].generic * q.value ** years;
     notes.push(`${season} has no provider row: the ${earlier} row times ${q.value.toFixed(2)} per year (${q.source}).`);
   }
@@ -109,6 +111,7 @@ export function methods(rows, { p = null, slot = null, n }) {
   const G = rows.generic, T = (s) => (rows.slots[s] > 0 ? rows.slots[s] : rows.tiers ? rows.tiers[third(s, n)] : null);
   const dist = slot ? Array.from({ length: n }, (_, i) => (i + 1 === slot ? 1 : 0)) : p ?? new Array(n).fill(1 / n), info = slotInfo(dist);
   if (!rows.tiers && !(slot && rows.slots[slot] > 0)) return { A: G, B: G, C: G, D: G, Dmult: G, k: 1, q: 1, confidence: info.confidence, expectedSlot: info.mean, tiered: false };
+  if (!(G > 0)) { const B = sum(dist.map((x, i) => x * T(i + 1))); return { A: null, B, C: null, D: null, Dmult: null, k: null, q: null, confidence: info.confidence, expectedSlot: info.mean, tiered: true }; }
   const all = Array.from({ length: n }, (_, i) => T(i + 1)), uniform = sum(all) / n, floorAll = Math.min(...all), k = Math.min(1, G / uniform), B = sum(dist.map((x, i) => x * T(i + 1))), c = info.confidence;
   const low = Math.min(...dist.map((x, i) => (x > 1e-9 ? T(i + 1) : Infinity))), q = uniform > floorAll ? clamp((G - floorAll) / (uniform - floorAll), 0, 1) : 1;
   const D = G < floorAll ? G + c * (B - G) : low + (B - low) * (q + (1 - q) * c); // generic below every slot: no floor to keep, fall back to the blend
@@ -141,15 +144,15 @@ export function valuePick({ market, pick, n = 12, nextDraft, projection = null, 
   if (!M.tiered) reasons.push('The provider prices this round only with a generic row, so whose pick it is changes nothing.');
   if (pick.slot && !(rows.slots[pick.slot] > 0) && M.tiered) reasons.push(`Slot ${pick.round}.${String(pick.slot).padStart(2, '0')} is known, but the provider prices only broad tiers (${third(pick.slot, n)}), not single slots.`);
   const likely = M.tiered && dist ? ['early', 'mid', 'late'].map((t) => [t, sum(dist.filter((_, i) => third(i + 1, n) === t))]).sort((a, b) => b[1] - a[1])[0] : null;
-  const f = UTILITY.value[mode] ?? 1, U = M.D * f;
+  const f = UTILITY.value[mode] ?? 1, base = M.D ?? M.B, U = base * f, A = M.A ?? M.B, D = M.D ?? M.B;
   const tierRow = pick.slot && M.tiered ? { tier: third(pick.slot, n), value: rows.tiers[third(pick.slot, n)] } : likely ? { tier: likely[0], chance: likely[1], value: rows.tiers[likely[0]] } : null;
   return {
     status: 'open', methods: { A: M.A, B: M.B, C: M.C, D: M.D }, Dmult: M.Dmult, confidence: M.confidence, k: M.k, q: M.q, expectedSlot: M.expectedSlot, reasons,
     market: { generic: M.A, tier: tierRow, slot: pick.slot && rows.slots[pick.slot] > 0 ? rows.slots[pick.slot] : null, fromRow: rows.years ? rows.from : pick.season },
     future: { value: M.B, rule: 'expected price once the slot is known, on today\'s tier prices (method B)' },
-    utility: { value: U, mode, factor: f, rule: `market-consistent value x ${f} for ${mode} (UTILITY, JUDGEMENT)` },
-    ceiling: { value: Math.min(U, Math.max(M.B, M.A)), rule: 'min(your value, max(projected, generic)) (JUDGEMENT)' },
-    floor: { value: Math.max(U, Math.min(M.A, M.D)), rule: 'max(your value, min(generic, market-consistent)) (JUDGEMENT)' },
+    utility: { value: U, mode, factor: f, rule: `${M.D === null ? 'projected' : 'market-consistent'} value x ${f} for ${mode} (UTILITY, JUDGEMENT)` },
+    ceiling: { value: Math.min(U, Math.max(M.B, A)), rule: 'min(your value, max(projected, generic)) (JUDGEMENT)' },
+    floor: { value: Math.max(U, Math.min(A, D)), rule: 'max(your value, min(generic, market-consistent)) (JUDGEMENT)' },
   };
 }
 
@@ -157,5 +160,6 @@ export function valuePick({ market, pick, n = 12, nextDraft, projection = null, 
 export function describe(v, label) {
   if (v.status !== 'open') return `${label}: ${v.reasons[0]}`;
   const r = (x) => Math.round(x).toLocaleString('en-US'), m = v.methods;
+  if (m.A === null) return `${label}: projected ${r(m.B)} (slot ${Math.round(100 * v.confidence)}% known); FantasyCalc has no generic row for it, so no blend. For you: pay at most ${r(v.ceiling.value)}, sell for at least ${r(v.floor.value)}.`;
   return `${label}: generic ${r(m.A)}, projected ${r(m.B)}, blend ${r(m.C)}, market-consistent ${r(m.D)} (slot ${Math.round(100 * v.confidence)}% known). For you: pay at most ${r(v.ceiling.value)}, sell for at least ${r(v.floor.value)}.`;
 }

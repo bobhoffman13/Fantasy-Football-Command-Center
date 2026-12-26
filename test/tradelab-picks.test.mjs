@@ -2,7 +2,8 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { launch, phone, json, settle } from './audit/platform/harness.mjs';
-import { marketPickValue } from '../js/lib/tradelab.js';
+import { marketPickValue, comparePicks } from '../js/lib/tradelab.js';
+import * as valuation from '../prototypes/trade/c-picks/valuation.mjs';
 import * as desk from '../prototypes/trade/d-trades/desk.mjs';
 import * as picksMod from '../prototypes/trade/c-picks/picks.mjs';
 import * as leagueMod from '../test/shared/js/league.mjs';
@@ -146,4 +147,22 @@ test('conflicting ownership in Sleeper\'s traded picks: every pick is held by ex
   assert.equal(out.get(3).filter((p) => p.season === 2027 && p.round === 1 && p.origRosterId === 1).length, 1, 'the later entry wins');
   assert.equal(out.get(2).some((p) => p.origRosterId === 1 && p.season === 2027 && p.round === 1), false);
   assert.ok(all.every((p) => ids.includes(p.ownerRosterId)), 'no pick goes to a team outside the league');
+});
+
+// ---- sprint 4: the four pick values side by side (valuation.mjs), for your own picks only
+test('your picks are valued four ways; a pick you hold from another team follows that team, not you', () => {
+  const b = league({ teams: 12 }); b.me = 12; b.inSeason = false;
+  b.L.teams[11].picks = [{ season: 2027, round: 1, origRosterId: 12 }, { season: 2027, round: 1, origRosterId: 1 }, { season: 2028, round: 1, origRosterId: 12 }, { season: 2026, round: 1, origRosterId: 12, used: true }];
+  const out = comparePicks(b, ROWS, pickParams, { picksMod, leagueMod, valuation }, { mode: 'contend' });
+  assert.equal(out.rows.length, 3, 'a used pick is not listed');
+  const [mine, fromWeakest] = out.rows.filter((r) => r.key.startsWith('2027.1.'));
+  assert.equal(mine.key, '2027.1.12'); assert.match(fromWeakest.label, /from Invented|from team 1/);
+  assert.ok(fromWeakest.v.methods.B > mine.v.methods.B, 'the weakest team\'s first, held by the strongest team, is projected early');
+  const y28 = out.rows.find((r) => r.key === '2028.1.12');
+  assert.equal(y28.v.methods.A, 2400, 'a season with its own row is used as it is'); assert.match(y28.text, /generic .* projected .* blend .* market-consistent .* pay at most .* sell for at least/i);
+  assert.equal(mine.v.methods.A, null, 'these rows have Early / Mid / Late for 2027 but no plain 2027 1st: no generic is invented'); assert.match(mine.text, /no generic row/);
+  for (const r of out.rows) assert.ok(r.v.ceiling.value <= r.v.utility.value && r.v.utility.value <= r.v.floor.value);
+  const swapped = { ...b, L: { ...b.L, teams: [...b.L.teams].reverse() } }, again = comparePicks(swapped, ROWS, pickParams, { picksMod, leagueMod, valuation }, { mode: 'contend' });
+  assert.deepEqual(again.rows.map((r) => r.v.methods), out.rows.map((r) => r.v.methods), 'the order of the team list changes nothing');
+  assert.equal(comparePicks(b, null, pickParams, { picksMod, leagueMod, valuation }), null);
 });

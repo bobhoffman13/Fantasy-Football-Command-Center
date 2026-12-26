@@ -77,7 +77,9 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   Pickup intelligence (`lead/pickup-intel` 380b09e, production untouched, synthetic only): 46-scenario simulation of four rules plus a
   hindsight ceiling; threshold sweeps. Agent's result, NOT yet independently reviewed: neither proposed threshold helps as stated (a: at most
   0.1 point, only with precise projections; b: costs 0.2-1.5 points in most cases); a simple rule (never drop injured-returning or keeper-value
-  players; add on gain >= 1) is close to the full model for free-agent claims. Independent review running.
+  players; add on gain >= 1) is close to the full model for free-agent claims. Independent review done: threshold verdicts (a) and (b)
+  hold (do not ship as stated); the simple-rule result is really "always add", the injured/keeper losses do not match production's drop rule,
+  flags untested, noise thin. Sent back to the engineer for corrections before it goes to the owner.
 - **F. Sprint 2** (owner, 2026-12-26, after the RC1/RC2 release; details and wording in the private memory). Priorities: 1 kick-off awareness and
   lineup legality (source research, games started, locked slots, deadlines, postponed games, late swaps, FLEX; never recommend an impossible change;
   warn when unknown) as a release candidate for separate approval; 2 the low reliability items above plus alias checks on sanitized examples;

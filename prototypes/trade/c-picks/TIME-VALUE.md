@@ -31,6 +31,7 @@ projection gets equal weights, i.e. the average of the three. Only when one of t
 1sts sit above FantasyCalc's plain number (measured with these rows: worst team 4,639, middle team 3,908, best team 3,204, against FantasyCalc's
 2,966), while 2028 and 2029, which have only plain rows, do not. **Owner decision:** keep pricing 2027 picks from the slot rows (the lab's view:
 a projected slot is real information) or follow FantasyCalc's plain row (the market's discount for an unknown slot).
+Follow-up (sprint 4): PICK-VALUATION.md explains the gap as far as public data allows and compares four methods; both values are kept.
 Since the fix of 2026-12-26 (f086e85) the projection follows team strength (record after 3 games, else roster value), not roster id.
 
 ## 3. How well today's strength predicts the slot (REAL for one and two drafts ahead, ASSUMED after)

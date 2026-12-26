@@ -30,8 +30,8 @@ const whole = (x) => `${x >= 0 ? '+' : '-'}${Math.round(Math.abs(x)).toLocaleStr
 // direction: a label of prototypes/trade/d-trades/direction.mjs LABELS chosen by the owner, or null for the lab's own reading.
 export async function runTradeLab(built, { params, pickRows = null, direction = null, onProgress = () => {}, cancelled = () => false, sims = SIMS, show = SHOW } = {}) {
   const t0 = Date.now();
-  const [desk, trades, context, picksMod, leagueMod, dir] = await Promise.all([import('../../prototypes/trade/d-trades/desk.mjs'), import('../../prototypes/trade/d-trades/trades.mjs'), import('../../prototypes/trade/d-trades/context.mjs'),
-    import('../../prototypes/trade/c-picks/picks.mjs'), import('../../test/shared/js/league.mjs'), import('../../prototypes/trade/d-trades/direction.mjs')]);
+  const [desk, trades, context, picksMod, leagueMod, dir, tg] = await Promise.all([import('../../prototypes/trade/d-trades/desk.mjs'), import('../../prototypes/trade/d-trades/trades.mjs'), import('../../prototypes/trade/d-trades/context.mjs'),
+    import('../../prototypes/trade/c-picks/picks.mjs'), import('../../test/shared/js/league.mjs'), import('../../prototypes/trade/d-trades/direction.mjs'), import('../../prototypes/trade/d-trades/targets.mjs')]);
   onProgress({ done: 0, total: 1, label: 'Setting up the league' }); await tick();
   const market = marketPickValue(built, pickRows, params.picks, { desk, picksMod, leagueMod });
   const make = (modes) => desk.createTradeDesk(built.L, { me: built.me, week: built.week, inSeason: built.inSeason, aging: params.aging, picks: params.picks, sims, list: built.list, views: built.views, modes, ...(market ? { pickValue: market.pickValue } : {}) });
@@ -52,8 +52,9 @@ export async function runTradeLab(built, { params, pickRows = null, direction = 
     const t = `>${p.head}`, m = `<${p.mine}`; if ((seen.get(t) ?? 0) >= 1 || (seen.get(m) ?? 0) >= 2) continue; seen.set(t, 1); seen.set(m, (seen.get(m) ?? 0) + 1); picked.push(p);
     if (picked.length >= show) break;
   }
+  let targets = null; try { targets = D.dynasty ? tg.buySell(D) : null; } catch (e) { error = error ?? e; }
   const withMarket = context.withContext(D, picked, built.raw), mine = context.rosterSummary(D, built.me);
-  return { cancelled: false, ms: Date.now() - t0, blocked: stop, pickPrices: market ? market.summary : null, direction: read, desk: D,
+  return { cancelled: false, ms: Date.now() - t0, blocked: stop, pickPrices: market ? market.summary : null, direction: read, desk: D, targets,
     roster: { ...mine, best: mine.best.map((r) => ({ ...r, name: D.who(r.id)?.name ?? r.id })), notes: describeRosterShort(mine) }, proposals: withMarket.map((p) => present(D, p, trades, context, built)), candidates: found.length, error: error ? String(error.message || error) : null };
 }
 // Pick prices from FantasyCalc's pick rows. FantasyCalc's number is turned into the rank it would have among the league's listed players (between the two

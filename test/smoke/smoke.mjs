@@ -232,6 +232,8 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
     for (const t of await page.locator('.tl-card .tl-proto').allInnerTexts()) assert.match(t, /Prototype — check before offering; nothing is sent/);
     // Team direction and answering an offer (sprint 3): the lab's reading is shown, and an offer of two chosen pieces gets an answer on the screen.
     assert.match(await page.locator('.tl-direction').innerText(), /Your direction[\s\S]*Title chance/);
+    await page.locator('.tl-targets summary').click();
+    assert.match(await page.locator('.tl-targets').innerText(), /A [\d,]+ · B [\d,]+/, 'buy and sell targets show A and B apart');
     await page.locator('.tl-offer summary').click();
     await page.locator('.tl-offer input[data-side="give"]').nth(4).check(); await page.locator('.tl-offer input[data-side="get"]').nth(2).check();
     await page.locator('.tl-offer button', { hasText: 'Judge this offer' }).click();

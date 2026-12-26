@@ -214,3 +214,17 @@ test('the pick note says what the run used, not whether rows arrived', () => {
   assert.match(pickNote({ rows: 30, priced: 0, fallback: 12 }), /none matched/);
   assert.match(pickNote({ rows: 30, priced: 20, fallback: 4 }), /^20 picks are priced from FantasyCalc.*4 that it does not price/);
 });
+
+test('buy and sell targets: A, B and C apart, a buy never on price alone, a contender keeps its starters', async () => {
+  const { buySell } = await import('../prototypes/trade/d-trades/targets.mjs');
+  const b = buildTradeLab(invented({ sf: true, teams: 8 })), params = await loadLabParams(nodeFetch);
+  for (const direction of [null, 'strong contender', 'rebuilding']) {
+    const out = await runTradeLab(b, { params, sims: 60, show: 1, direction }), T = buySell(out.desk);
+    if (process.env.SHOW_TARGETS) console.log(direction, T.mode, JSON.stringify({ sell: T.sell.map((r) => [r.name, Math.round(r.A), r.keeps.toFixed(2), r.view.toFixed(2), r.C.toFixed(1)]), buy: T.buy.map((r) => [r.name, r.team, Math.round(r.A), r.keeps.toFixed(2), r.view.toFixed(2), r.C.toFixed(1)]) }));
+    const mine = new Set(out.desk.team.get(b.me).players.map(String));
+    for (const r of T.sell) { assert.ok(mine.has(r.id)); assert.ok(r.why.length >= 1); assert.ok(r.keeps < T.cuts.fade || r.view <= -T.cuts.view, 'a sell has a reason in B or your view'); }
+    for (const r of T.buy) { assert.ok(!mine.has(r.id)); assert.ok(r.why.length >= 1); assert.ok(r.keeps > T.cuts.rise || r.view >= T.cuts.view || (T.mode === 'contend' && r.C >= T.cuts.starter), 'a buy is never on price alone'); }
+    if (T.mode === 'contend') for (const r of T.sell) assert.ok(r.C < T.cuts.starter || (r.keeps < T.cuts.fade && r.view <= -T.cuts.view), 'a contender keeps its starters');
+    assert.match(T.note, /never added/);
+  }
+});

@@ -113,7 +113,7 @@ function result(built, out, again, leagueId) {
     out.roster.best?.length ? div({ class: 'muted small' }, `Most valuable: ${out.roster.best.slice(0, 5).map((r) => r.name || r.id).join(', ')}`) : null,
     div({ class: 'muted small' }, `${out.proposals.length} idea${out.proposals.length === 1 ? '' : 's'} from ${out.candidates} checked, in ${(out.ms / 1000).toFixed(1)} s.`),
     btn({ class: 'btn btn-sm', onclick: again }, 'Run again'));
-  const nodes = [top, directionCard(out.direction, leagueId, again), offerCard(built, out)].filter(Boolean);
+  const nodes = [top, directionCard(out.direction, leagueId, again), targetsCard(out.targets), offerCard(built, out)].filter(Boolean);
   if (out.blocked) nodes.push(div({ class: 'diag diag-warn' }, out.blocked));
   else if (!out.proposals.length) nodes.push(emptyBlock(out.error ? `The engine stopped: ${out.error}` : 'No trade idea cleared the engine\'s tests for both sides today.'));
   nodes.push(...out.proposals.map(card));
@@ -121,6 +121,19 @@ function result(built, out, again, leagueId) {
   nodes.push(el('details', { class: 'card tl-notes' }, el('summary', {}, 'What this assumes'), ...assumptions.map((t) => div({ class: 'muted small' }, t)),
     div({ class: 'muted small' }, 'Points per game come from FantasyCalc\'s rank through a public average curve, not from projections. Injury length and bye weeks are unknown to the lab.')));
   return div({}, ...nodes);
+}
+
+// Buy and sell targets (prototypes/trade/d-trades/targets.mjs): A market, B next year, C line-up points, each shown, never added.
+function targetsCard(T) {
+  if (!T || (!T.sell.length && !T.buy.length)) return null;
+  const n = (x) => Math.round(x).toLocaleString('en-US'), row = (r, side) => div({ class: 'tl-target' },
+    div({}, el('b', {}, r.name), span({ class: 'muted small' }, ` ${r.pos}${r.age ? `, ${r.age}` : ''}${side === 'buy' ? ` · ${r.team}` : ''}`)),
+    div({ class: 'small' }, `A ${n(r.A)} · B ${n(r.B)} (${Math.round(100 * r.keeps)}% of average) · C ${r.C >= 0 ? '+' : ''}${r.C.toFixed(1)} pts/wk`),
+    ...r.why.map((t) => div({ class: 'muted small' }, t)));
+  const list = (title, rows, side) => rows.length ? div({}, div({ class: `tl-tag ${side === 'sell' ? 'give' : 'get'}` }, title), ...rows.map((r) => row(r, side))) : null;
+  return el('details', { class: 'card tl-targets' }, el('summary', {}, `Buy and sell (${T.sell.length} to sell, ${T.buy.length} to ask about)`),
+    div({ class: 'muted small' }, T.note), list('Think about selling', T.sell, 'sell'), list('Ask about', T.buy, 'buy'),
+    div({ class: 'tl-proto small muted' }, 'Prototype — ideas to look at, not advice to act on; nothing is sent.'));
 }
 
 function card(p) {

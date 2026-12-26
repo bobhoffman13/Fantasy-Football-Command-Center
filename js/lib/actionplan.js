@@ -547,6 +547,10 @@ function genWeeklyPickup(ctx) {
   const [best] = findPickupUpgrades(ctx.myPlayers, free, slots, { rankOf, gainOf: (fa, out) => proj(fa) - proj(out), limit: 1, locked });
   if (!best || best.gain < PICKUP_MIN_GAIN) return [];
   const { player, displaced, gain, lineup } = best;
+  // Everybody whose slot the pickup changes (a back pushed into FLEX to make room, too): each locks at his own kick-off.
+  const slotOf = (lu) => new Map(lu.starters.filter((s) => s.player).map((s) => [s.player.playerId, s.slot]));
+  const before = slotOf(optimizeLineup(ctx.myPlayers, slots, { rankOf, locked })), after = slotOf(lineup);
+  const moved = ctx.myPlayers.filter((p) => p !== displaced && before.has(p.playerId) && before.get(p.playerId) !== after.get(p.playerId));
   const parked = new Set([...(ctx.myRoster.taxi || []), ...(ctx.myRoster.reserve || [])]); // they use no bench spot
   const full = ctx.myPlayers.filter((p) => !parked.has(p.playerId)).length >= slots.length;
   const drop = full ? dropCandidate(lineup, new Set([...parked, ...lockedIds])) : null;
@@ -556,7 +560,9 @@ function genWeeklyPickup(ctx) {
   const unsure = !!displaced && displaced.startable && displaced.weekly?.proj == null && !byeEvidence(ctx, displaced);
   const gainText = unsure ? `${displaced.name} has no projection in your file, so the gain is unknown: check him first.`
     : `about ${points} point${points === 1 ? '' : 's'} more.`;
-  const dropText = drop ? ` Drop: ${drop.name}.` : full ? ' Your roster is full: pick someone to drop.' : ' You have a free spot.';
+  const dropText = drop ? ` Drop: ${drop.name}.`
+    : full && lineup.bench.some((p) => lockedIds.has(p.playerId)) ? ' Your roster is full and nobody on your bench can be dropped before their game: pick someone whose game has not started.'
+    : full ? ' Your roster is full: pick someone to drop.' : ' You have a free spot.';
   const why = ['Free in this league. Sleeper may ask for a waiver claim instead of an instant add.'];
   const rw = realWorldNote(player);
   if (rw) why.push(`${player.name} is ${rw}.`);
@@ -572,7 +578,8 @@ function genWeeklyPickup(ctx) {
     futureImpact: 0,
     cta: { label: 'Open lineup', view: 'lineup' },
   };
-  return [applyClock(action, clockCheck(ctx, [player, displaced].filter(Boolean)), player, displaced)];
+  // The deadline is the first kick-off among everybody the transaction touches: Sleeper neither moves nor drops a locked player.
+  return [applyClock(action, clockCheck(ctx, [player, displaced, ...moved, drop].filter(Boolean)), player, displaced)];
 }
 
 // 3. A free agent clearly better than someone you're currently starting.

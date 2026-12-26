@@ -14,7 +14,7 @@ const MINE = { qb1: ['QB', 10, 20], rb1: ['RB', 5, 16], rb2: ['RB', 40, 11], wr1
 const STARTERS = ['qb1', 'rb1', 'rb2', 'wr1', 'wr2', 'wr3'];
 const started = (home, away) => game(home, away, { at: T0 - 3 * HOUR, started: true, live: true, status: 'in_game' });
 
-function plan(free, { teams = {}, scores = week(), now = NOW, mine = MINE, noProj = [], extra = {}, slots = SLOTS, starters = STARTERS } = {}) {
+function plan(free, { teams = {}, scores = week(), now = NOW, scoresAt = now, mine = MINE, noProj = [], extra = {}, slots = SLOTS, starters = STARTERS } = {}) {
   const all = { ...mine, ...free };
   const rows = new Map(Object.entries(all).filter(([id]) => !noProj.includes(id)).map(([id, r]) => [id, { proj: r[2], team: teams[id] || 'BUF' }]));
   const P = (id, [pos, rank]) => ({ playerId: id, name: id, positions: [pos], rank, team: teams[id] || 'BUF', startable: true, questionable: false, ...(extra[id] || {}) });
@@ -25,7 +25,7 @@ function plan(free, { teams = {}, scores = week(), now = NOW, mine = MINE, noPro
     freeAgents: Object.entries(free).map(([id, r]) => P(id, r)),
     nflState: { season_type: 'regular', week: 10, display_week: 10 },
     weekly: { week: 10, byPlayerId: rows },
-    scores, scoresAt: now, now,
+    scores, scoresAt, now,
   });
   return res.actions.filter((a) => a.category === 'freeagent');
 }
@@ -98,4 +98,67 @@ test('a full roster without a drop candidate says so', () => {
   const unranked = Object.fromEntries(Object.entries(MINE).map(([id, [pos, , pts]]) => [id, [pos, null, pts]]));
   const [a] = plan({ fa1: ['RB', 200, 14] }, { mine: unranked });
   assert.match(a.detail, /Your roster is full: pick someone to drop\./);
+});
+
+// --- the whole transaction: the add, the starter who goes out, everyone who changes slot, and the drop ----------------------
+// Sleeper locks a player at his own kick-off: from then on he can be neither moved nor dropped. So the move is only possible
+// until the earliest kick-off among everybody it touches. Times: T0 is 10:00 AM Pacific.
+const at = (mins) => T0 + mins * 60 * 1000;
+const times = (o) => week(Object.entries(o).map(([team, m]) => game(team, { DAL: 'PHI', SEA: 'SF', LV: 'LAC', DEN: 'KC', GB: 'CHI' }[team], { at: at(m) })));
+
+test('the drop kicks off first: the deadline is his kick-off, not the starter\'s', () => {
+  // fa1 5:20 PM, wr3 (displaced) 1:25 PM, rb3 (drop) 10:00 AM; rb2 moves RB -> FLEX and plays at 5:20 PM too.
+  const scores = times({ DAL: 0, SEA: 205, LV: 440 });
+  const [a] = plan({ fa1: ['RB', 200, 14] }, { scores, teams: { rb3: 'DAL', wr3: 'SEA', fa1: 'LV', rb2: 'LV' } });
+  assert.match(a.detail, /Drop: rb3\./);
+  assert.equal(a.deadline, at(0));
+});
+
+test('a starter who only changes slot for the pickup counts too', () => {
+  // rb2 moves from RB to FLEX to make room: his kick-off at 10:00 AM is the deadline.
+  const scores = times({ DAL: 0, SEA: 205, LV: 440 });
+  const [a] = plan({ fa1: ['RB', 200, 14] }, { scores, teams: { rb2: 'DAL', wr3: 'SEA', fa1: 'LV', rb3: 'LV' } });
+  assert.equal(a.deadline, at(0));
+});
+
+test('after the first drop locks, the next one is named and the deadline moves on', () => {
+  const scores = times({ DAL: 0, SEA: 205, LV: 440 }).map((g) => g.metadata.home_team === 'DAL'
+    ? { ...g, status: 'in_game', metadata: { ...g.metadata, has_started: true, is_in_progress: true } } : g);
+  const [a] = plan({ fa1: ['RB', 200, 14] }, { scores, now: at(30), teams: { rb3: 'DAL', wr3: 'SEA', fa1: 'LV', rb2: 'LV', te1: 'LV' } });
+  assert.match(a.detail, /Drop: te1\./);
+  assert.equal(a.deadline, at(205));
+});
+
+test('a drop whose kick-off is unknown, provisional or postponed: a warning, no firm deadline', () => {
+  const unknown = plan({ fa1: ['RB', 200, 14] }, { teams: { rb3: 'JAX' } })[0]; // JAX has no game in the list
+  assert.match(unknown.detail, /No game found for rb3 this week \(bye\?\)/);
+  assert.equal(unknown.must, false);
+  assert.equal(unknown.deadline, undefined);
+
+  const tbc = week([game('DAL', 'PHI', { at: T0, scheduled: 'flex-schedule' })]);
+  const provisional = plan({ fa1: ['RB', 200, 14] }, { scores: tbc, teams: { rb3: 'DAL' } })[0];
+  assert.match(provisional.detail, /Kick-off time is not final yet/);
+  assert.equal(provisional.deadline, undefined);
+
+  const late = week([game('DAL', 'PHI', { at: NOW - 5 * HOUR })]); // still "pre_game" five hours after its time
+  const postponed = plan({ fa1: ['RB', 200, 14] }, { scores: late, teams: { rb3: 'DAL' } })[0];
+  assert.match(postponed.detail, /rb3's game looks postponed or delayed/);
+  assert.equal(postponed.deadline, undefined);
+});
+
+test('a drop Sleeper shows on bye has no kick-off: it does not hold the move back', () => {
+  const [a] = plan({ fa1: ['RB', 200, 14] }, { teams: { rb3: 'JAX' }, extra: { rb3: { onBye: true, byeWeek: 10 } } });
+  assert.match(a.detail, /Drop: rb3\./);
+  assert.equal(typeof a.deadline, 'number');
+  assert.equal(a.must, true);
+});
+
+test('a full roster with every bench player locked: no drop named, and the reason', () => {
+  const scores = times({ DAL: 0, SEA: 205, LV: 440 }).map((g) => g.metadata.home_team === 'DAL'
+    ? { ...g, status: 'in_game', metadata: { ...g.metadata, has_started: true, is_in_progress: true } } : g);
+  // wr3, who goes out, has no season rank: nobody can say he is the one to cut.
+  const mine = { ...MINE, wr3: ['WR', null, 8] };
+  const [a] = plan({ fa1: ['RB', 200, 14] }, { mine, scores, now: at(30), teams: { rb3: 'DAL', te1: 'DAL', wr3: 'SEA', fa1: 'LV', rb2: 'LV' } });
+  assert.doesNotMatch(a.detail, /Drop: /);
+  assert.match(a.detail, /Your roster is full and nobody on your bench can be dropped before their game: pick someone whose game has not started\./);
 });

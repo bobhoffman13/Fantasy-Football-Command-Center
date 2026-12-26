@@ -340,3 +340,36 @@ test('Lineup: leaving the screen while a load is still running installs no watch
   assert.equal(pending().length, 0, 'and no timer');
   assert.ok(w.leagueId);
 });
+
+// Redraft, with this week's file: the free-player pickup on Home. The drop kicks off first (SEA), the starter who goes out and
+// the free player a day later. Sleeper neither moves nor drops a locked player, so the drop's kick-off is the deadline; once he
+// is locked the next drop is named and the deadline moves on.
+test('Home left open, redraft pickup: the drop kicks off first, so his kick-off is the deadline; after it, another drop', async () => {
+  await setWorld({
+    players: P, isDynasty: false, profileType: 'redraft', rankings: rank(['q1', 'rEarly', 'rLate', 'fOpen', 'rBench']),
+    rosters: [{ players: ['q1', 'rEarly', 'rLate', 'rBench'], starters: ['q1', 'rEarly', 'rLate'] }, opp],
+    league: { roster_positions: ['QB', 'RB', 'RB', 'BN'] },
+    weekly: [['q1', 20], ['rEarly', 15], ['rLate', 8], ['rBench', 4], ['fOpen', 14]]
+      .map(([id, proj]) => ({ name: n(id), pos: P[id].position, team: P[id].team, proj })),
+  });
+  extraRoutes.length = 0;
+  extraRoutes.push([/api\.sleeper\.com\/scores\/nfl\/(regular|post)\/\d+\/\d+$/, games({ early: ['SEA'] })]);
+  clearMemCache(); mark = calls.length;
+  const v = await renderView('home');
+  await v.host.querySelector('.lc-toggle').click();
+  await settle(v.host);
+  const row = () => v.host.querySelectorAll('.plan-action').map((r) => r.textContent.replace(/\s+/g, ' ')).find((t) => t.includes(`Add ${n('fOpen')}`)) || '';
+  const before = row();
+  assert.match(before, new RegExp(`instead of ${n('rLate')}.*Drop: ${n('rBench')}\\.`), before);
+  const deadline = (t) => t.match(/Make the change before ([^.]+)\./)?.[1];
+  const soon = deadline(before);
+  assert.ok(soon, 'a deadline is shown');
+  assert.ok(pending().some((x) => Math.abs(x.ms - (5 * HOUR + 250)) < 5000), 'one timer at the drop\'s kick-off');
+
+  advance(5 * HOUR + MIN);
+  await fireTimer();
+  const after = row();
+  assert.doesNotMatch(after, new RegExp(`Drop: ${n('rBench')}`), 'a locked player is not the drop any more');
+  assert.match(after, new RegExp(`Drop: ${n('rLate')}\\.`), after);
+  assert.ok(deadline(after) && deadline(after) !== soon, `the deadline moved on: ${deadline(after)}`);
+});

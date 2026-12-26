@@ -76,3 +76,11 @@ test('over the limit, an eligible player moves to taxi instead of being cut; an 
   const b = build({ taxi_slots: 0, taxi_allow_vets: 0 }), s = b.E.rosterAfter(1, { add: [b.give] }); assert.deepEqual(s.taxi, []); assert.equal(s.cuts.length, 1, 'no taxi squad: a cut');
   const c = build({ taxi_allow_vets: 0, taxi_years: 1 }).E, vet = c.rosterAfter(1, { add: [] }); assert.deepEqual(vet.cuts, [], 'at the limit nobody has to go');
 });
+test('a move to taxi that is due anyway (roster above the limit before any trade) is not charged to the trade', () => {
+  const L = base(), me = L.teams[0], extra = L.teams[1].players.filter((id) => !L.teams[1].taxi.includes(id))[0], mine = me.players.filter((id) => !me.taxi.includes(id) && !me.reserve.includes(id));
+  const players = L.universe.players.map((p) => (p.id === extra ? { ...p, exp: 0, ppg: 0.5 } : { ...p, exp: p.id === extra ? 0 : 6 })), universe = { ...L.universe, players, byId: new Map(players.map((p) => [p.id, p])) };
+  const teams = L.teams.map((x) => (x === me ? { ...x, players: [...mine, ...x.reserve, extra], taxi: [] } : x.rosterId === 2 ? { ...x, players: x.players.filter((id) => id !== extra), taxi: x.taxi.filter((id) => id !== extra) } : x));
+  const E = engineFor({ ...L, universe, teams, league: { ...L.league, settings: { ...L.league.settings, taxi_slots: 4, taxi_allow_vets: 0, taxi_years: 1 } } }, { sims: 100 });
+  assert.equal(mine.length, activeRosterLimit(L.league)); assert.deepEqual(E.dueTaxi(1), [extra], 'the rookie goes to taxi anyway'); assert.deepEqual(E.due(1), []);
+  const u = lineup(E, 1, { add: [], drop: [mine.at(-1)] }); assert.deepEqual(u.taxi, [], 'not a cost of this trade'); assert.deepEqual(u.cuts, []);
+});

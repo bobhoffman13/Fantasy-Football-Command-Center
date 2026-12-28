@@ -8,7 +8,9 @@ import { FORMULAS } from './formulas.mjs';
 
 export class V { constructor(v, ref) { this.v = v; this.ref = ref; } }
 export const isV = (x) => x instanceof V;
-const getPath = (o, path) => (path === '' ? o : path.split('.').reduce((a, k) => (a == null ? undefined : a[k]), o));
+// path segments are split on '.', except that a generated player id such as L1.086 stays one segment
+const segs = (path) => { const t = path.split('.'), out = []; for (let i = 0; i < t.length; i++) { if (/^L\d$/.test(t[i]) && /^\d{3}$/.test(t[i + 1] ?? '') && (out[out.length - 1] === 'players' || out.length === 0)) { out.push(`${t[i]}.${t[i + 1]}`); i++; } else out.push(t[i]); } return out; };
+const getPath = (o, path) => (path === '' ? o : segs(path).reduce((a, k) => (a == null ? undefined : a[k]), o));
 export const S = (path) => { const v = getPath(SOURCE, path); if (v === undefined) throw new Error(`no source value at ${path}`); return new V(v, `src:${path}`); };
 
 // strips V from an input tree; refs: json pointer inside the input -> reference

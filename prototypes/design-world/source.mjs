@@ -28,7 +28,7 @@ const PRO = Object.keys(proTeams);
 
 // ---- clocks
 export const clocks = {
-  'sunday-urgent': { label: 'Sunday, week 11, 8:12 AM', season: 2026, status: 'in_season', week: 11, gamesPlayed: 10, gamesTotal: 14, firstKickoff: '1:00 PM', lateKickoff: '4:25 PM', night: '8:20 PM', inactivesAt: '11:30 AM', tradeDeadlineWeek: 12 },
+  'sunday-urgent': { label: 'Sunday, week 11, 8:12 AM', season: 2026, status: 'in_season', week: 11, gamesPlayed: 10, gamesTotal: 14, firstKickoff: '1:00 PM', lateKickoff: '4:25 PM', night: '8:20 PM', inactivesAt: '11:30 AM', now: [8, 12], inactives: [11, 30], first: [13, 0], tradeDeadlineWeek: 12 },
   'offseason-quiet': { label: 'Tuesday in January 2027, nothing is playing', season: 2026, status: 'complete', week: 0, gamesPlayed: 14, gamesTotal: 14 },
   'draft-night': { label: 'Rookie draft night, May 2027, live', season: 2027, status: 'pre_draft', week: 0, gamesPlayed: 14, gamesTotal: 14 },
 };
@@ -118,9 +118,9 @@ function buildLeague(spec) {
       rosterOf[ti].push(mint(pos, Math.floor(skip), null));
     });
   }
-  // unrostered free agents: the best leftovers by position (a real league has no good free agents)
+  // unrostered free agents: the WORST players of the pool, by position (replacement level; a real league has no good free agents)
   const freeAgents = [];
-  for (const pos of ['QB', 'RB', 'WR', 'TE']) for (let k = 0; k < spec.faEach; k++) { const e = pool[pos].find((x) => !x.taken); if (!e) break; e.taken = true; const id = idMk(++counter); players[id] = genPlayer(r, id, fmt, pos, e.rank, 'p'); freeAgents.push(id); }
+  for (const pos of ['QB', 'RB', 'WR', 'TE']) for (let k = 0; k < spec.faEach; k++) { const e = [...pool[pos]].reverse().find((x) => !x.taken); if (!e) break; e.taken = true; const id = idMk(++counter); players[id] = genPlayer(r, id, fmt, pos, e.rank, 'p'); freeAgents.push(id); }
   spec.teams.forEach((t, ti) => {
     const pf = (g) => Math.round(g * (88 + 3.2 * t.w[0] / (spec.games[0] / 10) * 1 + 2.6 * r()) + (t.pfAdj ?? 0) * g / spec.games[0]);
     teams.push({ id: ti + 1, name: t.name, owner: t.owner, archetype: t.archetype, w: t.w, pf: [pf(spec.games[0]), pf(spec.games[1])], maxPf: Math.round(pf(spec.games[1]) * (1.1 + 0.05 * r())), roster: rosterOf[ti], me: !!t.me });
@@ -209,7 +209,7 @@ L3.draft.slots = { 'draft-night': { 10: 1, 4: 2, 1: 3, 9: 4, 8: 5, 2: 6, 7: 7, 6
 // L3 final playoff finish is not used: the commissioner sets the order.
 // L1 playoff finish (final): champion last. Used by the reverse-standings rule for the playoff teams.
 L1.playoffFinish = [5, 8, 4, 2, 1, 3]; // team ids of the six playoff teams from the earliest exit to the champion (Copper Kettles)
-L2.playoffFinish = [4, 1, 8, 7, 2, 6]; // champion Candle Works
+L2.playoffFinish = [5, 1, 8, 7, 2, 6]; // champion Candle Works
 
 export const leaguesDynasty = { L1, L2, L3 };
 export { players };
@@ -231,7 +231,7 @@ function standings(names, wins, games, base, step) { return names.map((name, i) 
 const L4names = ["Larry's Leftovers", 'Mud Season', 'Graph Paper Gang', 'Late Night Lions Club', 'Sandbar Saints', 'Kettle Corn Kings', 'Wild Card Wizards', 'Pebble Beach Boys', 'Soup Kitchen', 'Twine & Thread', 'Orchard Row', 'Brass Band'];
 const L5names = ['Fourth Quarter Heroes', 'Cold Open', 'Paper Planes', 'Moss Hill', 'Night Owls FC', 'Rope Swing', 'Gear Heads', 'Sunday Silver', 'Tide Pool', 'Last Place Larry'];
 export const redraft = {
-  L4: { id: 'L4', name: 'Hail Larry', type: 'redraft', format: '1QB, 12 teams, half PPR', color: '#F59E0B', ppr: 0.5, starters: ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'K', 'DEF'], games: [10, 14], playoffTeams: 6, myTeam: 1,
+  L4: { id: 'L4', name: 'Hail Larry', type: 'redraft', format: '1QB, 12 teams, half PPR', n: 12, color: '#F59E0B', ppr: 0.5, starters: ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'K', 'DEF'], games: [10, 14], playoffTeams: 6, myTeam: 1,
     teams: standings(L4names, [7, 8, 6, 6, 5, 5, 5, 5, 4, 4, 3, 2], 10, 108, 3),
     opponent: { team: 5, week: 11 },
     roster: ['L4.003', 'L4.007', 'p7', 'p8', 'p22', 'L4.006', 'L4.001', 'L4.002', 'p23', 'L4.005', 'L4.004', 'L4.008', 'p24', 'p25', 'p26'],
@@ -247,7 +247,7 @@ export const redraft = {
       'L4.007': { name: 'Silas Orme', pos: 'QB', pro: 'IRN', age: 34, value: 800, proj: 13.5, role: 'backup quarterback' },
       'L4.008': { name: 'Perry Voss', pos: 'TE', pro: 'BAY', age: 29, value: 600, proj: 5.4, role: 'backup tight end' },
     } },
-  L5: { id: 'L5', name: 'Garbage Time', type: 'redraft', format: '1QB, 10 teams, full PPR', color: '#EF4444', ppr: 1, starters: ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'K', 'DEF'], games: [10, 14], playoffTeams: 4, myTeam: 1,
+  L5: { id: 'L5', name: 'Garbage Time', type: 'redraft', format: '1QB, 10 teams, full PPR', n: 10, color: '#EF4444', ppr: 1, starters: ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'K', 'DEF'], games: [10, 14], playoffTeams: 4, myTeam: 1,
     teams: standings(L5names, [5, 7, 6, 6, 5, 5, 5, 4, 4, 3], 10, 118, 2.5),
     opponent: { team: 2, week: 11 },
     roster: ['L5.001', 'p8', 'L5.002', 'L5.003', 'p13', 'L5.004', 'L5.005', 'L5.006', 'p23', 'L5.007', 'p24', 'p26'],
@@ -287,6 +287,7 @@ export const draftMade = { 1: 'r2' };
 export const draftOffer = { from: 2, theirSlots: [6], theirPicks: [{ season: 2028, round: 2, orig: 2 }], mySlots: [3] };
 
 // ---- everything above, in one object. world.v2.calcs.json refers to values here by path ("src:players.p1.age").
+export const assumptions = { sims: 2000, seeds: [1, 2, 3, 4, 5], weeklySd: 20, needFactors: { strength: 0.9, average: 1, weakness: 1.15 }, note: 'ASSUMED: redraft weekly scores are normal draws with this spread around the points per game so far; the opponents of the redraft leagues are only known by their average' };
 export const SOURCE = {
-  seed: SEED, proTeams, clocks, players, leagues: { ...leaguesDynasty, ...redraft }, pickRows, pickRowNotes, playOdds, prospects, draftMade, draftOffer,
+  seed: SEED, assumptions, proTeams, clocks, players, leagues: { ...leaguesDynasty, ...redraft }, pickRows, pickRowNotes, playOdds, prospects, draftMade, draftOffer,
 };

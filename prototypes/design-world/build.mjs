@@ -1,0 +1,286 @@
+// Builds world.v2.json, world.v2.calcs.json and CALCS.md from source.mjs and the repository engines. Deterministic: no clock, no randomness beyond the seeds in source.mjs.
+//   node prototypes/design-world/build.mjs
+// Every number and every sentence with a number in the world is either a source value (S) or the result of a calc.
+import { writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { SOURCE, leaguesDynasty } from './source.mjs';
+import { createStore, S, V, finalize } from './calc.mjs';
+import { FORMULAS } from './formulas.mjs';
+
+const here = (f) => new URL(f, import.meta.url);
+const CLOCKS = ['sunday-urgent', 'offseason-quiet'], DYN = ['L1', 'L2', 'L3'], RED = ['L4', 'L5'], ALL = [...DYN, ...RED];
+const L = (k) => SOURCE.leagues[k], meIdx = (k) => L(k).teams.findIndex((t) => t.me || t.id === L(k).myTeam), meId = (k) => (L(k).myTeam ?? L(k).teams[meIdx(k)].id);
+
+export async function buildWorld() {
+  const { calc, calcs } = createStore();
+  const fmt = async (tpl, ...args) => (await calc('text.fmt', { tpl, args })).v;
+  const pl = (id) => ({ id, pos: S(`players.${id}.pos`), pts: S(`players.${id}.proj`) });
+  const ev = (l) => ({ ...l });
+  const worldPlayers = new Set();
+  const use = (ids) => { for (const id of ids) worldPlayers.add(id); return ids; };
+  const A = S('assumptions');
+
+  // ---------------------------------------------------------------- leagues (base facts and standings)
+  const leagues = {}, standing = {};
+  for (const k of ALL) {
+    const lg = L(k), dyn = lg.type === 'dynasty', i0 = (clock) => (clock === 'sunday-urgent' ? 0 : 1), teams = [];
+    for (let j = 0; j < lg.teams.length; j++) {
+      const t = lg.teams[j], base = `leagues.${k}.teams.${j}`;
+      const rec = {};
+      for (const clock of CLOCKS) {
+        if (!dyn && clock !== 'sunday-urgent') continue;
+        const w = dyn ? S(`${base}.w.${i0(clock)}`) : S(`${base}.w`), pf = dyn ? S(`${base}.pf.${i0(clock)}`) : S(`${base}.pf`), played = S(`${dyn ? `leagues.${k}.games.${i0(clock)}` : `leagues.${k}.games.0`}`);
+        rec[clock] = { w, l: (await calc('math.sub', { a: played, b: w })).v, pf };
+      }
+      teams.push({ id: S(`${base}.id`), name: S(`${base}.name`), ...(dyn ? { owner: S(`${base}.owner`), archetype: S(`${base}.archetype`), roster: S(`${base}.roster`), maxPf: S(`${base}.maxPf`) } : {}), me: t.me || t.id === lg.myTeam, record: rec });
+    }
+    for (const clock of CLOCKS) {
+      if (!dyn && clock !== 'sunday-urgent') continue;
+      const rows = lg.teams.map((t, j) => ({ id: S(`leagues.${k}.teams.${j}.id`), w: S(`leagues.${k}.teams.${j}.w${dyn ? `.${i0(clock)}` : ''}`), pf: S(`leagues.${k}.teams.${j}.pf${dyn ? `.${i0(clock)}` : ''}`) }));
+      const r = await calc('standings.rank', { teams: rows }); standing[`${k}|${clock}`] = r;
+      teams.forEach((t) => { t.rank ??= {}; t.rank[clock] = r.at(`rank.${t.id.v}`); });
+    }
+    const head = dyn
+      ? { type: S(`leagues.${k}.type`), format: S(`leagues.${k}.format`), n: S(`leagues.${k}.n`), season: S(`leagues.${k}.season`), starters: S(`leagues.${k}.starters`), bench: S(`leagues.${k}.bench`), games: S(`leagues.${k}.games`), playoffTeams: S(`leagues.${k}.playoffTeams`), scoring: { sf: S(`leagues.${k}.sf`), tep: S(`leagues.${k}.tep`), ppr: S(`leagues.${k}.ppr`) }, draftRule: S(`leagues.${k}.draft.rule`) }
+      : { type: S(`leagues.${k}.type`), format: S(`leagues.${k}.format`), n: S(`leagues.${k}.n`), starters: S(`leagues.${k}.starters`), games: S(`leagues.${k}.games`), playoffTeams: S(`leagues.${k}.playoffTeams`), scoring: { ppr: S(`leagues.${k}.ppr`) }, myTeam: S(`leagues.${k}.myTeam`), roster: S(`leagues.${k}.roster`), setLineup: S(`leagues.${k}.setLineup`), freeAgents: S(`leagues.${k}.freeAgents`), opponent: S(`leagues.${k}.opponent`) };
+    leagues[k] = { id: S(`leagues.${k}.id`), name: S(`leagues.${k}.name`), color: S(`leagues.${k}.color`), ...head, teams };
+    if (dyn) lg.teams.forEach((t) => use(t.roster)); else use(lg.roster);
+    if (!dyn) use(lg.freeAgents);
+  }
+
+  // ---------------------------------------------------------------- the engine's season odds (dynasty: trade engine, five seeds; redraft: sim.season)
+  const odds = {};
+  for (const k of DYN) odds[k] = await calc('eng.odds', { league: k, clock: 'sunday-urgent' });
+  for (const k of RED) {
+    const lg = L(k), rows = lg.teams.map((t, j) => ({ w: S(`leagues.${k}.teams.${j}.w`), pf: S(`leagues.${k}.teams.${j}.pf`) }));
+    odds[k] = await calc('sim.season', { teams: rows, games: S(`leagues.${k}.games.1`), played: S(`leagues.${k}.games.0`), playoffTeams: S(`leagues.${k}.playoffTeams`), me: meIdx(k) < 0 ? 0 : meIdx(k), seeds: S('assumptions.seeds'), sims: A.v.sims === undefined ? 0 : S('assumptions.sims'), sd: S('assumptions.weeklySd') });
+  }
+  const myOdds = (k) => (DYN.includes(k) ? { title: odds[k].at(`${meId(k)}.title`), playoffs: odds[k].at(`${meId(k)}.playoffs`) } : { title: odds[k].at('title'), playoffs: odds[k].at('playoffs') });
+
+  // ---------------------------------------------------------------- assessments (all teams, offseason clock, dynasty leagues)
+  const assess = {};
+  for (const k of DYN) {
+    assess[k] = {};
+    for (const t of L(k).teams) { const a = await calc('eng.assess', { league: k, clock: 'offseason-quiet', team: t.id }); assess[k][t.id] = t.me ? a.v : { label: a.at('label'), mode: a.at('mode'), window: a.at('window'), signals: a.at('signals'), lineup: a.at('lineup'), capital: a.at('capital') }; }
+  }
+  const myAssess = {};
+  for (const k of DYN) myAssess[k] = await calc('eng.assess', { league: k, clock: 'offseason-quiet', team: meId(k) });
+
+  // ---------------------------------------------------------------- 1. cross-league home, both clocks
+  const home = { 'sunday-urgent': [], 'offseason-quiet': [] };
+  for (const k of ALL) {
+    const lg = L(k), dyn = DYN.includes(k), me = meId(k), mi = meIdx(k) < 0 ? 0 : meIdx(k), st = standing[`${k}|sunday-urgent`], base = `leagues.${k}.teams.${mi}`;
+    const rank = st.at(`rank.${me}`), o = myOdds(k);
+    const sentence = await fmt('{0}: {1}-{2}, rank {3} of {4}. Title chance about {5%} (range {6%} to {7%}), playoffs about {8%}.', S(`leagues.${k}.name`), S(`${base}.w${dyn ? '.0' : ''}`), leagues[k].teams[mi].record['sunday-urgent'].l, rank, S(`leagues.${k}.n`), o.title.v && (DYN.includes(k) ? odds[k].at(`${me}.title.p`) : odds[k].at('title.p')), DYN.includes(k) ? odds[k].at(`${me}.title.lo`) : odds[k].at('title.lo'), DYN.includes(k) ? odds[k].at(`${me}.title.hi`) : odds[k].at('title.hi'), DYN.includes(k) ? odds[k].at(`${me}.playoffs.p`) : odds[k].at('playoffs.p'));
+    home['sunday-urgent'].push({ league: k, team: S(`${base}.name`), rank, headline: sentence, title: o.title, playoffs: o.playoffs });
+    if (dyn) {
+      const rk = standing[`${k}|offseason-quiet`].at(`rank.${me}`), a = myAssess[k];
+      home['offseason-quiet'].push({ league: k, team: S(`${base}.name`), rank: rk, direction: a.at('label'), window: a.at('window'), headline: await fmt('{0}: finished {1}-{2}, rank {3} of {4}. The engine reads the team as a {5} (window {6}).', S(`leagues.${k}.name`), S(`${base}.w.1`), leagues[k].teams[mi].record['offseason-quiet'].l, rk, S(`leagues.${k}.n`), a.at('label'), a.at('window')) });
+    } else home['offseason-quiet'].push({ league: k, team: S(`${base}.name`), state: 'between seasons: no final record in this world', headline: 'No final standings are recorded for this redraft league; nothing to decide until next season.' });
+  }
+
+  // ---------------------------------------------------------------- 3. urgent Sunday: lineup decisions, win chance, ordering
+  const sunday = {}, items = [];
+  const minutesTo = async (field) => (await calc('clock.minutes', { nowH: S('clocks.sunday-urgent.now.0'), nowM: S('clocks.sunday-urgent.now.1'), days: 0, h: S(`clocks.sunday-urgent.${field}.0`), m: S(`clocks.sunday-urgent.${field}.1`) })).v;
+  const slotsOf = (k) => S(`leagues.${k}.starters`);
+  const rosterOf = (k) => (DYN.includes(k) ? L(k).teams[meIdx(k)].roster : L(k).roster);
+  const wp = async (muA, muB, sdA, sdB) => calc('win.prob', { muA, muB, sdA, sdB });
+
+  // L1: Rashad Mills (questionable). base = everybody healthy; out = he is ruled out; expected = his points weighted by the chance he plays.
+  {
+    const k = 'L1', slots = slotsOf(k), roster = rosterOf(k), players = roster.map(pl), millsId = 'p7';
+    const healthy = await calc('lineup.best', { slots, players }), out = await calc('lineup.best', { slots, players: roster.map((id) => (id === millsId ? { ...pl(id), pts: 0 } : pl(id))) });
+    const pc = await calc('injury.playChance', { practice: S('players.p7.injury.practice'), table: S('playOdds'), out: false });
+    const loss = await calc('math.sub', { a: healthy.at('total'), b: out.at('total') });
+    const opp = L(k).teams.find((t) => t.name === 'Old Guard'), oppLine = await calc('lineup.best', { slots, players: opp.roster.map(pl) });
+    const sdH = await calc('lineup.sd', { starters: healthy.at('starters') }), sdO = await calc('lineup.sd', { starters: out.at('starters') }), sdOpp = await calc('lineup.sd', { starters: oppLine.at('starters') });
+    const wH = await wp(healthy.at('total'), oppLine.at('total'), sdH.v, sdOpp.v), wO = await wp(out.at('total'), oppLine.at('total'), sdO.v, sdOpp.v);
+    const wExp = await calc('math.mix', { p: pc.v, a: wH.v, b: wO.v }), cf = await calc('confidence.points', { delta: loss.v, sd: sdH.v });
+    const mins = await minutesTo('inactives');
+    items.push({ id: 'L1-mills', minutes: mins, stake: loss.v });
+    sunday.L1 = {
+      player: S('players.p7.name'), status: S('players.p7.injury.status'), practice: S('players.p7.injury.practice'), playChance: pc.v, minutesToDecision: mins, decisionBy: S('players.p7.injury.decisionBy'),
+      lineupIfHealthy: healthy.v, lineupIfOut: out.v, pointsAtStake: loss.v, opponent: { team: S(`leagues.${k}.teams.1.name`), lineup: oppLine.at('total') },
+      winChance: { ifHealthy: wH.v, ifOut: wO.v, expected: wExp.v },
+      answers: {
+        do: await fmt('Leave {0} out of the early lineup decision until the {1} inactives report; if he is ruled out start {2} at RB.', S('players.p7.name'), S('clocks.sunday-urgent.inactivesAt'), S('players.p22.name')),
+        why: [await fmt('He plays about {0%} of the time on his last practice report, so his expected points are {1}.', pc.v, (await calc('math.mul', { a: pc.v, b: S('players.p7.proj') })).v), await fmt('The lineup is worth {0} points with him and {1} without him: {2} at stake.', healthy.at('total'), out.at('total'), loss.v)],
+        theyAgree: 'No other manager is involved: this is a lineup decision, not a trade.',
+        givingUp: await fmt('If he is out and you do nothing, you lose {0} points from the projected total.', loss.v),
+        couldChange: await fmt('A full practice report would lift his chance of playing above {0%}; a downgrade to out moves your win chance to {1%}.', pc.v, wO.v),
+        confidence: { level: cf.at('level'), text: await fmt('The swing of {0} points is {1} standard deviations of one weekly score.', loss.v, cf.at('z')) },
+      },
+    };
+  }
+
+  // L4 and L5: Tobias Wren is out; the set lineup still has him. Best fix, with and without picking up Ivan Reyes (free agent).
+  for (const k of RED) {
+    const slots = slotsOf(k), players = rosterOf(k).map(pl), set = S(`leagues.${k}.setLineup`), fa = pl('p18'), opp = L(k).teams.find((t) => t.id === L(k).opponent.team);
+    const noAdd = await calc('week.lineupChange', { slots, set, players, add: [] }), withAdd = await calc('week.lineupChange', { slots, set, players, add: [fa] });
+    const adds = withAdd.r.delta > noAdd.r.delta;
+    const best = adds ? withAdd : noAdd, sdSet = await calc('lineup.sd', { starters: best.at('setStarters') }), sdBest = await calc('lineup.sd', { starters: best.at('starters') });
+    const oppAvg = await calc('math.ratio', { a: S(`leagues.${k}.teams.${L(k).opponent.team - 1}.pf`), b: S(`leagues.${k}.games.0`) });
+    const wSet = await wp(best.at('setTotal'), oppAvg.v, sdSet.v, S('assumptions.weeklySd')), wBest = await wp(best.at('bestTotal'), oppAvg.v, sdBest.v, S('assumptions.weeklySd'));
+    const cf = await calc('confidence.points', { delta: best.at('delta'), sd: sdBest.v }), mins = await minutesTo('first');
+    items.push({ id: `${k}-wren`, minutes: mins, stake: best.at('delta') });
+    sunday[k] = {
+      player: S('players.p8.name'), status: S('players.p8.injury.status'), minutesToDecision: mins, opponent: { team: S(`leagues.${k}.teams.${L(k).opponent.team - 1}.name`), averagePoints: oppAvg.v },
+      withoutPickup: noAdd.v, withPickup: withAdd.v, pickup: S('players.p18.name'), pickupHelps: { delta: await calc('math.sub', { a: withAdd.at('bestTotal'), b: noAdd.at('bestTotal') }).then((x) => x.v) },
+      winChance: { ifNothing: wSet.v, ifFixed: wBest.v },
+      answers: {
+        do: adds ? await fmt('Add {0} from free agency and start him in place of {1}.', S('players.p18.name'), S('players.p8.name')) : await fmt('Move the best bench player into the lineup in place of {0}; the free agent {1} does not improve it.', S('players.p8.name'), S('players.p18.name')),
+        why: [await fmt('The set lineup scores {0} projected points with {1} at zero; the best legal lineup scores {2}: {3} points more.', best.at('setTotal'), S('players.p8.name'), best.at('bestTotal'), best.at('delta')), await fmt('Win chance moves from {0%} to {1%} against an opponent averaging {2} points.', wSet.v, wBest.v, oppAvg.v)],
+        theyAgree: 'No other manager is involved: this is a lineup decision, not a trade.',
+        givingUp: adds ? 'A roster spot: the pickup needs a drop (the second kicker never starts).' : 'Nothing: the move uses players already on your roster.',
+        couldChange: await fmt('If {0} is also ruled out the same move still applies; the gain depends on projections that move after the {1} reports.', S('players.p18.name'), S('clocks.sunday-urgent.inactivesAt')),
+        confidence: { level: cf.at('level'), text: await fmt('The swing of {0} points is {1} standard deviations of one weekly score.', best.at('delta'), cf.at('z')) },
+      },
+    };
+  }
+
+  // ---------------------------------------------------------------- 6. incoming trades: t1 (decline), t2 (two packages vs hold), t3 (a sale)
+  const trades = {};
+  const offer = (league, partner, give, get, extra = {}) => calc('eng.offer', { league, clock: 'sunday-urgent', partner, give, get, me: meId(league), ...extra });
+  const sum = (o) => ({ say: o.at('say'), market: o.at('values.market'), points: o.at('accept.points'), titleBefore: o.at('accept.titleBefore'), titleAfter: o.at('accept.title'), nextYear: o.at('accept.nextYear'), plausibility: o.at('plausibility.words') });
+  {
+    const t1 = await offer('L1', 2, ['p6'], ['p16', '2028.2.2']);
+    const paper = await calc('math.sub', { a: t1.at('legal.totalAfter'), b: t1.at('legal.totalBefore') });
+    trades.t1 = { league: 'L1', from: S('leagues.L1.teams.1.name'), incoming: true, evaluation: t1.v, paperSwap: { before: t1.at('legal.totalBefore'), after: t1.at('legal.totalAfter'), delta: paper.v, note: 'the sum of this week\'s projections of the best legal lineup before and after; the engine\'s figure above is the expected average over the weeks that remain, which also counts byes and absences' }, answers: t1.at('answers') };
+  }
+  {
+    // two packages for the same 2027 1st; the larger package by gross incoming market price is not the best deal
+    const a = await offer('L2', 2, ['2027.1.2', 'p13'], ['p2', 'p14', '2027.2.2', '2028.2.2']), b = await offer('L2', 2, ['2027.1.2', 'p5'], ['p3']);
+    const grossA = a.at('accept.marketGet'), grossB = b.at('accept.marketGet');
+    const bigger = await calc('math.sub', { a: grossA, b: grossB }), netA = a.at('values.market.net'), netB = b.at('values.market.net');
+    const cf = await calc('confidence.scenario', { market: netB, nextYear: b.at('values.nextYearNet'), points: b.at('accept.points') });
+    trades.t2 = { league: 'L2', from: S('leagues.L2.teams.1.name'), incoming: true, packages: { A: { ...sum(a), grossIncoming: grossA, evaluation: a.v }, B: { ...sum(b), grossIncoming: grossB, evaluation: b.v } }, grossAMinusB: bigger.v, netMarketA: netA, netMarketB: netB, hold: { points: a.at('hold.points'), title: a.at('hold.title') },
+      answers: { do: await fmt('Do not accept Package A (it brings {0,} of market price but costs you {1,} net). Counter toward Package B.', grossA, (await calc('math.mul', { a: netA, b: -1 })).v), why: b.at('answers.why'), theyAgree: b.at('partnerView.reasons'), givingUp: b.at('answers.givingUp'), couldChange: b.at('answers.couldChange'), confidence: { level: cf.at('level'), text: await fmt('{0} of {1} measures (market net, value next year, weekly points) point the same way.', cf.at('agree'), cf.at('of')) } },
+      comparison: await fmt('Package A brings {0,} of market price and Package B {1,}, yet the net market result for you is {2,} for A and {3,} for B; A is {4+} points a week, B is {5+}.', grossA, grossB, netA, netB, a.at('accept.points'), b.at('accept.points')) };
+  }
+  {
+    const t3 = await offer('L3', 3, ['p11'], ['2027.2.3', '2028.2.3']);
+    trades.t3 = { league: 'L3', to: S('leagues.L3.teams.2.name'), incoming: false, evaluation: t3.v, answers: t3.at('answers') };
+  }
+
+  // ---------------------------------------------------------------- 7. counteroffer preparation (t2 package A)
+  const counter = {};
+  {
+    const base = trades.t2, a = await offer('L2', 2, ['2027.1.2', 'p13'], ['p2', 'p14', '2027.2.2', '2028.2.2']);
+    counter.source = 't2.packages.A'; counter.engineSays = a.at('say'); counter.search = a.at('counter'); counter.otherMode = a.at('flip');
+    const b = await offer('L2', 2, ['2027.1.2', 'p5'], ['p3']);
+    counter.proposal = { text: await fmt('Counter toward Package B: you give {0} and {1}, you get {2}.', S('players.p5.name'), 'your 2027 pick from Sun Kings', S('players.p3.name')), evaluation: b.v, theyWouldSend: b.at('sender'), why: b.at('plausibility') };
+    counter.answers = { do: b.at('answers.do'), why: b.at('answers.why'), theyAgree: b.at('sender.why'), givingUp: b.at('answers.givingUp'), couldChange: b.at('answers.couldChange'), confidence: { level: b.at('answers.confidence.level'), text: b.at('answers.confidence.text') } };
+    counter.note = 'The engine finds a one-piece change that fully closes the gap only rarely (see search.works); when it does not, the counter above is a proposal the other manager may refuse, and the sender check says how likely that is.';
+    void base;
+  }
+
+  // ---------------------------------------------------------------- 5. draft capital (original team, status, A/B/C/D, ceiling, floor)
+  const capital = {};
+  for (const [k, clock] of [['L1', 'offseason-quiet'], ['L2', 'offseason-quiet'], ['L3', 'draft-night'], ['L3', 'sunday-urgent']]) {
+    const also = L(k).extraPicks.map((x) => ({ season: x.season, round: x.round, orig: null, holder: x.holder }));
+    const r = await calc('eng.picks', { league: k, clock, me: meId(k), also });
+    (capital[k] ??= {})[clock] = { picks: r.v, valuation: 'B is the projected worth, A the market reference, D supports negotiation; C is experimental. Ceiling is the most to pay, floor the least to accept.' };
+  }
+
+  // ---------------------------------------------------------------- 2. quiet offseason day: what is worth a look
+  const quiet = {};
+  for (const k of DYN) {
+    const t = await calc('eng.targets', { league: k, clock: 'offseason-quiet', me: meId(k), top: 3 }), buy = t.r.buy[0];
+    const conf = buy ? await calc('confidence.gap', { a: t.at('buy.0.A'), b: t.at('buy.0.B') }) : null;
+    quiet[k] = { targets: t.v, ...(buy ? { answers: {
+      do: await fmt('Look into {0} ({1}); do not make an offer before you have seen the other manager\'s price.', t.at('buy.0.name'), t.at('buy.0.pos')),
+      why: [t.at('buy.0.why'), await fmt('Market price {0,}, expected worth in a year {1,}, adds {2} weekly points to your best lineup.', t.at('buy.0.A'), t.at('buy.0.B'), t.at('buy.0.C'))],
+      theyAgree: 'Not known: there is no offer yet, and the engine can judge only a concrete offer. Ask first.',
+      givingUp: await fmt('You would pay up to about {0,} in value (the market price today).', t.at('buy.0.A')),
+      couldChange: 'News about his role or health, or a rise in the price list before you act.',
+      confidence: { level: conf.at('level'), text: await fmt('Market price and projected worth differ by {0%} of the larger.', conf.at('gap')) } } } : {}) };
+  }
+
+  // ---------------------------------------------------------------- 8. player intelligence (Andre Kessler, L3)
+  const intel = {};
+  {
+    const k = 'L3', me = meId(k), p = await calc('eng.player', { league: k, clock: 'offseason-quiet', me, id: 'p9' }), st = await calc('player.stance', { A: p.at('A'), ceiling: p.at('ceiling'), floor: p.at('floor') }), cf = await calc('confidence.gap', { a: p.at('A'), b: p.at('B') });
+    intel.kessler = { name: S('players.p9.name'), pos: S('players.p9.pos'), age: S('players.p9.age'), role: S('players.p9.role'), trend: S('players.p9.trend'), listValue: S('players.p9.value'), market: p.at('A'), futureValue: p.at('B'), valueForYou: p.at('U'), weeklyPointsForYou: p.at('C'), acquisitionCeiling: p.at('ceiling'), sellingFloor: p.at('floor'), stance: st.at('stance'), mode: p.at('mode'),
+      honesty: 'Three separate figures: what the market pays, what he is expected to be worth later, and what he is worth to this team. A market price below the future value is not proof of a bargain.',
+      answers: { do: await fmt('{0}: keep him unless a price above {1,} is offered.', S('players.p9.name'), p.at('floor')), why: [await fmt('Market {0,}, expected worth in a year {1,}, worth to your team {2,}.', p.at('A'), p.at('B'), p.at('U'))], theyAgree: 'Not known: no offer exists. A buyer would need to see the same rising role and trend.', givingUp: await fmt('He adds {0} weekly points to your best lineup today.', p.at('C')), couldChange: 'A change in his share of the carries, an injury, or the price list reversing its four-month climb.', confidence: { level: cf.at('level'), text: await fmt('Market price and projected worth differ by {0%} of the larger.', cf.at('gap')) } } };
+  }
+
+  // ---------------------------------------------------------------- 9. live draft (L3, draft night)
+  const live = {};
+  {
+    const k = 'L3', clock = 'draft-night', as = await calc('eng.assess', { league: k, clock, team: meId(k) }), tags = await calc('tags.fromAssess', { positions: as.at('positions') });
+    const mine = await calc('draft.mySlots', { rows: capital.L3['draft-night'].picks, season: 2027 });
+    const board = await calc('draft.board', { prospects: S('prospects'), made: S('draftMade'), slots: S('leagues.L3.draft.slots.draft-night'), mySlots: mine.v, tags: tags.v, factors: S('assumptions.needFactors') });
+    const td = await calc('eng.tradeDown', { league: k, clock, me: meId(k), giveSlot: S('draftOffer.mySlots.0'), getSlot: S('draftOffer.theirSlots.0'), future: S('draftOffer.theirPicks.0') });
+    const gap = await calc('confidence.gap', { a: td.at('give.B'), b: (await calc('math.mul', { a: 1, b: td.at('slot.B') })).v });
+    live.board = board.v; live.mySlots = mine.v; live.tradeDown = td.v;
+    live.answers = {
+      do: await fmt('At slot {0}, take the best-scoring prospect left; the engine expects the team on the clock to take {1}.', S('draftOffer.mySlots.0'), S(`prospects.${SOURCE.prospects.findIndex((p) => p.id === board.r.expectedClockPick)}.name`)),
+      why: [await fmt('Scores use list value times your positional need; your top choice scores {0} and the next best {1}.', board.at('takeScore'), (await calc('math.sub', { a: board.at('takeScore'), b: board.at('margin') })).v)],
+      theyAgree: 'The team on the clock is assumed to take the best remaining prospect by list value (an assumption, not a measurement).',
+      givingUp: await fmt('Trading down gives up {0,} of projected worth for {1,} plus a future pick worth {2,}: net {3,} on the projected measure.', td.at('give.B'), td.at('slot.B'), td.at('future.B'), td.at('net.B')),
+      couldChange: 'A run on one position, or a trade offer from the team behind you.',
+      confidence: { level: gap.at('level'), text: await fmt('Your pick and the offered pick differ by {0%} in projected worth.', gap.at('gap')) },
+    };
+  }
+
+  // ---------------------------------------------------------------- 10. scenario comparison: win now vs build, L2 Graveyard Crew
+  const scenarios = {};
+  {
+    const plans = {
+      winNow: { name: 'Win now: buy the second quarterback', legs: [{ partner: 2, give: ['2027.1.2', 'p5'], get: ['L2.006'] }] },
+      build: { name: 'Build: sell two starters for picks', legs: [{ partner: 3, give: ['p13', 'p4'], get: ['2027.2.1', '2028.1.3'] }] },
+    };
+    scenarios.league = 'L2'; scenarios.hold = { title: odds.L2.at('1.title.p') };
+    scenarios.plans = {};
+    for (const [key, pl2] of Object.entries(plans)) {
+      const s = await calc('eng.scenario', { league: 'L2', clock: 'sunday-urgent', legs: pl2.legs, me: 1 });
+      if (!s.r.ok) throw new Error(`scenario ${key}: ${s.r.problems.join('; ')}`);
+      const net = await calc('math.sub', { a: s.at('marketGet'), b: s.at('marketGive') }), cf = await calc('confidence.scenario', { market: net.v, nextYear: s.at('nextYear'), points: s.at('points') });
+      scenarios.plans[key] = { name: pl2.name, evaluation: s.v, marketNet: net.v, confidence: cf.v, legs: pl2.legs };
+    }
+    scenarios.note = 'Compared on four measures that are kept apart: title chance now, weekly points, value left after a year, draft capital. No single score is computed on purpose.';
+  }
+
+  // ---------------------------------------------------------------- urgency order (Sunday)
+  const order = await calc('urgency.order', { items });
+
+  const world = {
+    meta: { version: 2, seed: S('seed'), generator: 'prototypes/design-world/build.mjs', clockStates: S('clocks'), assumptions: S('assumptions'), notes: 'Invented data only. See README.md and CALCS.md.' },
+    proTeams: S('proTeams'), playOdds: S('playOdds'), pickRows: { note: S('pickRowNotes') },
+    leagues,
+    players: Object.fromEntries([...worldPlayers, ...SOURCE.prospects.map(() => null).filter(Boolean)].sort().map((id) => [id, S(`players.${id}`)])),
+    prospects: S('prospects'),
+    odds: Object.fromEntries(Object.entries(odds).map(([k, v]) => [k, v.v])),
+    assessments: assess,
+    demos: { home, quietDay: quiet, urgentSunday: { order: order.v, decisions: sunday }, assessments: { clock: 'offseason-quiet', ref: 'assessments' }, draftCapital: capital, incomingTrades: trades, counteroffer: counter, playerIntelligence: intel, liveDraft: live, scenarioComparison: scenarios },
+  };
+  void ev;
+  return { world, calcs };
+}
+
+export async function run() {
+  const { world, calcs } = await buildWorld();
+  const { json, leaves } = finalize(world);
+  const text = `${JSON.stringify(json)}\n`;
+  const calcDoc = `${JSON.stringify({ formulas: Object.fromEntries(Object.entries(FORMULAS).map(([id, f]) => [id, f.words])), calcs, leaves })}\n`;
+  return { text, calcDoc, json, leaves, calcs };
+}
+
+export function calcsMarkdown(calcs) {
+  const out = ['# Calculations of world v2', '', 'Generated by `build.mjs`; do not edit by hand. Every number in `world.v2.json` is a source value or the result of one of these formulas (see `world.v2.calcs.json` for each use: inputs and result).', ''];
+  for (const [id, f] of Object.entries(FORMULAS)) {
+    const used = calcs.filter((c) => c.formula === id), ex = used[0];
+    out.push(`## ${id}`, '', f.words, '', `Used ${used.length} time${used.length === 1 ? '' : 's'}.`, '');
+    if (ex) { const cut = (x) => { const s = JSON.stringify(x); return s.length > 380 ? `${s.slice(0, 380)} ...` : s; }; out.push(`Worked example (${ex.id}): inputs \`${cut(ex.inputs)}\` gives \`${cut(ex.result)}\`.`, ''); }
+  }
+  return `${out.join('\n')}\n`;
+}
+
+if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
+  const t0 = process.hrtime.bigint();
+  const { text, calcDoc, calcs } = await run();
+  writeFileSync(here('./world.v2.json'), text); writeFileSync(here('./world.v2.calcs.json'), calcDoc); writeFileSync(here('./CALCS.md'), calcsMarkdown(calcs));
+  console.log(`world.v2.json ${text.length} bytes, calcs ${calcs.length}, sha256 ${createHash('sha256').update(text).digest('hex')}, ${Number((process.hrtime.bigint() - t0) / 1000000n)} ms`);
+}
+void V; void leaguesDynasty;

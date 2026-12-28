@@ -23,6 +23,7 @@ const def = (id, words, run) => { FORMULAS[id] = { id, words, run }; };
 // ================================================================== arithmetic
 def('math.sub', 'a minus b.', ({ a, b }) => rd(a - b, 4));
 def('math.mix', 'p times a plus (1 - p) times b: an expected value over two outcomes.', ({ p, a, b }) => rd(p * a + (1 - p) * b, 4));
+def('math.mul', 'a times b.', ({ a, b }) => rd(a * b, 4));
 def('math.ratio', 'a divided by b.', ({ a, b }) => rd(a / b, 4));
 
 // ================================================================== standings and draft order
@@ -49,12 +50,13 @@ def('injury.playChance', 'Chance a player plays, read from his LAST practice rep
 def('week.lineupChange', 'Your lineup as set now (a base fact) against the best lineup after a roster move. delta = best total - set total, sums of projections. A player projected at 0 (ruled out) scores 0 in the set lineup.', ({ slots, set, players, add = [] }) => {
   const byId = new Map(players.map((p) => [p.id, p])), setIds = Object.values(set).flat(), now = sum(setIds, (id) => byId.get(id).pts);
   const best = optimalLineup([...players, ...add], slots, (p) => p.pts, { atLeast: 0.01 });
-  return { setTotal: rd(now, 2), bestTotal: rd(best.total, 2), delta: rd(best.total - now, 2), starters: best.starters.map((s) => ({ slot: s.slot, id: s.player ? s.player.id : null, pts: s.player ? s.player.pts : 0, pos: s.player ? s.player.pos : null })), bench: best.bench.map((p) => p.id) };
+  const setStarters = Object.entries(set).flatMap(([slot, ids]) => ids.map((id) => ({ slot, id, pts: byId.get(id).pts, pos: byId.get(id).pos })));
+  return { setStarters, setTotal: rd(now, 2), bestTotal: rd(best.total, 2), delta: rd(best.total - now, 2), starters: best.starters.map((s) => ({ slot: s.slot, id: s.player ? s.player.id : null, pts: s.player ? s.player.pts : 0, pos: s.player ? s.player.pos : null })), bench: best.bench.map((p) => p.id) };
 });
 
 // ================================================================== redraft season simulation (the engine only handles dynasty leagues)
 def('sim.season', 'Plays the rest of a redraft season 2,000 times per seed, five seeds. A team\'s weekly score is a normal draw around its points per game so far (spread 20). Opponents rotate by the circle method. Playoff teams are the top N by wins then points. 4 teams: 1v4, 2v3, final. 6 teams: seeds 1 and 2 have byes; 3v6 and 4v5; then reseeded semifinals and final. Reported for your team: playoff chance and title chance as the mean over the five seeds, with the lowest and highest seed as the range.', ({ teams, games, played, playoffTeams, me, seeds, sims, sd }) => {
-  const n = teams.length, left = games - played;
+  const n = teams.length, left = games - played, avgOf = teams.map((t) => t.pf / played);
   const runSeed = (seed) => {
     const r = rng(seed), g = () => normal(r); let makes = 0, titles = 0;
     for (let s = 0; s < sims; s++) {
@@ -62,11 +64,11 @@ def('sim.season', 'Plays the rest of a redraft season 2,000 times per seed, five
       for (let wk = 0; wk < left; wk++) {
         const rot = teams.map((_, i) => i).slice(1); for (let k = 0; k < wk % (n - 1); k++) rot.unshift(rot.pop());
         const order = [0, ...rot];
-        for (let i = 0; i < n / 2; i++) { const a = order[i], b = order[n - 1 - i], sa = teams[a].avg + sd * g(), sb = teams[b].avg + sd * g(); pts[a] += sa; pts[b] += sb; if (sa > sb) wins[a]++; else wins[b]++; }
+        for (let i = 0; i < n / 2; i++) { const a = order[i], b = order[n - 1 - i], sa = avgOf[a] + sd * g(), sb = avgOf[b] + sd * g(); pts[a] += sa; pts[b] += sb; if (sa > sb) wins[a]++; else wins[b]++; }
       }
       const top = teams.map((_, i) => i).sort((a, b) => wins[b] - wins[a] || pts[b] - pts[a]).slice(0, playoffTeams);
       if (top.includes(me)) makes++;
-      const play = (a, b) => (teams[a].avg + sd * g() > teams[b].avg + sd * g() ? a : b);
+      const play = (a, b) => (avgOf[a] + sd * g() > avgOf[b] + sd * g() ? a : b);
       let champ;
       if (playoffTeams === 4) champ = play(play(top[0], top[3]), play(top[1], top[2]));
       else { const a = play(top[2], top[5]), b = play(top[3], top[4]), rest = [a, b].sort((x, y) => top.indexOf(x) - top.indexOf(y)); champ = play(play(top[0], rest[1]), play(top[1], rest[0])); }
@@ -118,20 +120,22 @@ def('eng.assess', 'The engine\'s reading of one team: direction label and mode (
 // one incoming or proposed offer, as the product would show it
 def('eng.offer', 'An offer evaluated by the trade engine: market price of both sides (A), value left after a year (B), weekly lineup points and title chance for you (C), the legal lineup before and after, forced cuts, how the other manager reads it, the engine\'s answer (accept / ask / counter / no) with six written answers, the same offer under the other mode, and one-piece changes that close the gap. Every number is the engine\'s.', async ({ league, clock, partner, give, get, me = 1 }) => {
   const ctx = withTypes(open({ league, clock, me })), D = ctx.D, ev = await A.evaluateOffer(ctx, { partner, give, get }, { deep: false });
-  const other = ctx.mode === 'contend' ? 'build' : 'contend', ev2 = await A.evaluateOffer(withTypes(open({ league, clock, me, mode: other })), { partner, give, get }, { deep: false });
-  const say = (v) => (v.kind === 'add' ? (v.side === 'theirs' ? `ask for ${assetLabel(D, v.a)} as well` : `add ${assetLabel(D, v.a)} from your side`) : v.kind === 'remove' ? (v.side === 'theirs' ? `leave them ${assetLabel(D, v.out)}` : `keep ${assetLabel(D, v.out)}`) : `ask for ${assetLabel(D, v.a)} instead of ${assetLabel(D, v.out)}`);
-  const ch = (v) => (v ? { text: say(v), points: v.points, later: Math.round(v.later), level: v.level, gap: v.gap?.value ?? 0 } : null);
-  if (ev.say === 'impossible') return strip({ say: 'impossible', legal: { ok: false, lines: ev.lines } });
-  const cs = A.counterSearch(ctx, ev.offer), col = ev.columns, acc = col.accept;
+  const other = ctx.mode === 'contend' ? 'build' : 'contend', teamName = (id) => ctx.built.L.teams.find((t) => t.rosterId === id)?.name ?? `team ${id}`;
+  const ord = { 1: '1st', 2: '2nd', 3: '3rd' }, lab = (k) => (typeof k === 'string' ? (D.who(k)?.name ?? k) : `${k.season} ${ord[k.round]} (${teamName(k.origRosterId)})`);
+  const say = (v) => (v.kind === 'add' ? (v.side === 'theirs' ? `ask for ${lab(v.a)} as well` : `add ${lab(v.a)} from your side`) : v.kind === 'remove' ? (v.side === 'theirs' ? `leave them ${lab(v.out)}` : `keep ${lab(v.out)}`) : `ask for ${lab(v.a)} instead of ${lab(v.out)}`);
+  const ch = (v) => (v ? { text: say(v), points: v.points, later: Math.round(v.later), level: v.level, works: v.works, price: Math.round(v.price) } : null);
+  if (!ev.change || !ev.change.legal) return strip({ say: 'impossible', legal: { ok: false, problems: ev.change?.problems ?? ev.lines } });
+  const ev2 = await A.evaluateOffer(withTypes(open({ league, clock, me, mode: other })), { partner, give, get }, { deep: false });
+  const cs = A.counterSearch(ctx, ev.offer), col = ev.columns, acc = col.accept, nm = (x) => (x ? x.name : null);
   return strip({
-    say: ev.say, partnerName: ev.partnerName, give: ev.give, get: ev.get,
-    hold: { points: 0, title: col.hold.title },
-    accept: { points: acc.points, title: acc.title, titleBefore: acc.titleBefore, wins: acc.wins, nextYear: Math.round(acc.nextYear), marketGive: Math.round(acc.marketGive), marketGet: Math.round(acc.marketGet), cuts: acc.cuts },
-    counterColumn: col.counter ? { give: col.counter.give, get: col.counter.get, points: col.counter.points, title: col.counter.title, nextYear: Math.round(col.counter.nextYear) } : null,
-    legal: { ok: true, change: ev.change.change.map((c) => ({ slot: c.slot, before: c.before?.name ?? null, after: c.after?.name ?? null })), cuts: ev.change.cuts.map((c) => c.name) },
-    values: { market: { give: Math.round(ev.values.market.give), get: Math.round(ev.values.market.get), net: Math.round(ev.values.market.net) }, nextYearNet: Math.round(ev.values.nextYear?.net ?? 0), points: ev.values.yours.points },
-    plausibility: { level: ev.plausibility.level, words: ev.plausibility.words }, sender: { ok: ev.sender.ok, why: ev.sender.why },
-    answers: { do: ev.answers.do, why: ev.answers.why, theyAgree: ev.answers.theyAgree, givingUp: ev.answers.givingUp, couldChange: ev.answers.couldChange, confidence: { level: ev.answers.confidence.level, text: ev.answers.confidence.text } },
+    say: ev.say, partnerName: ev.partnerName, give: ev.give, get: ev.get, mode: ctx.mode,
+    hold: { points: 0, title: col.hold.title, nextYear: Math.round(col.hold.nextYear) },
+    accept: { points: acc.points, title: acc.title, titleBefore: acc.titleBefore, wins: acc.wins, nextYear: Math.round(acc.nextYear), marketGive: Math.round(acc.marketGive), marketGet: Math.round(acc.marketGet), cuts: acc.cuts.length },
+    legal: { ok: true, totalBefore: ev.change.before.total, totalAfter: ev.change.after.total, rows: ev.change.rows.filter((r) => r.changed).map((r) => ({ slot: r.slot, before: nm(r.before), after: nm(r.after), beforePpg: r.before?.ppg ?? 0, afterPpg: r.after?.ppg ?? 0 })), cuts: ev.change.cuts.length, activeAfter: ev.change.activeAfter, limit: ev.change.limit },
+    values: { market: { give: Math.round(ev.values.market.give), get: Math.round(ev.values.market.get), net: Math.round(ev.values.market.net) }, nextYearNet: Math.round(ev.values.nextYear.net), points: ev.values.yours.points },
+    plausibility: { level: ev.plausibility.level, words: ev.plausibility.words, plus: ev.plausibility.plus.map((x) => x.text), minus: ev.plausibility.minus.map((x) => x.text) },
+    sender: { ok: ev.sender.ok, level: ev.sender.level, why: ev.sender.why }, partnerView: { label: ev.partnerView.label, mode: ev.partnerView.mode, reasons: ev.partnerView.reasons },
+    answers: { do: ev.answers.do, why: ev.answers.why, theyAgree: ev.answers.theyAgree, givingUp: ev.answers.givingUp, couldChange: ev.answers.couldChange, confidence: { level: ev.answers.confidence.level, text: ev.answers.confidence.text, decider: ev.answers.confidence.decider } },
     flip: { mode: other, say: ev2.say, points: ev2.columns?.accept?.points ?? null, nextYear: ev2.columns?.accept ? Math.round(ev2.columns.accept.nextYear) : null },
     counter: { works: cs.works.map(ch), cover: ch(cs.cover), near: ch(cs.near), checked: cs.checked },
   });
@@ -143,7 +147,7 @@ def('eng.scenario', 'A bundle of trades (legs with one or several partners) eval
   const trade = { legs: legs.flatMap((l) => [{ from: me, to: l.partner, assets: l.give.map((k) => find(D, me, k)) }, { from: l.partner, to: me, assets: l.get.map((k) => find(D, l.partner, k)) }]) };
   const problems = D.problems(trade); if (problems.length) return { ok: false, problems: problems.map((p) => p.text) };
   const e = D.evaluate(trade)[me], u = e.utility, held = (ids) => sum((D.team.get(me).picks ?? []).filter((p) => !ids.includes(`${p.season}.${p.round}.${p.origRosterId}`)), (p) => D.worth(p).price);
-  const gone = legs.flatMap((l) => l.give), got = legs.flatMap((l) => l.get).filter((k) => String(k).includes('.')), gainPrice = sum(got, (k) => D.worth(find(D, legs.find((l) => l.get.includes(k)).partner, k)).price);
+  const isPick = (k) => /^\d{4}\.\d\.\d+$/.test(k), gone = legs.flatMap((l) => l.give).filter(isPick), got = legs.flatMap((l) => l.get).filter(isPick), gainPrice = sum(got, (k) => D.worth(find(D, legs.find((l) => l.get.includes(k)).partner, k)).price);
   return strip({ ok: true, points: u.lineupPerWeek, title: u.title, titleBefore: u.titleBefore, wins: u.wins, nextYear: Math.round(e.longTerm.price12), marketGive: Math.round(e.market.give), marketGet: Math.round(e.market.get), capital: { before: Math.round(held([])), after: Math.round(held(gone) + gainPrice) }, mode: ctx.mode });
 });
 
@@ -163,7 +167,7 @@ def('eng.player', 'One player from your team\'s point of view. A market price, B
 def('eng.picks', 'Your draft picks valued by the four pick methods of valuation.mjs: A generic market price of the round and year; B projected slot (chance of each slot from the ORIGINAL team\'s strength times the provider\'s Early / Mid / Late price); C blend = A + confidence x (B - A); D market-consistent (the lowest the pick can become plus the upside above it, paid in the market\'s share). B is the primary projected worth, A the market reference, D the negotiation figure; C is kept for comparison. Ceiling = most to pay, floor = least to accept, in your mode. The slot status is confirmed (a draft order exists), configured (the league rule fixes it from final data), projected (depends on games or draws still to come) or unknown (no original team or no order rule decided: valued as a generic pick).', ({ league, clock, me = 1, also = [] }) => {
   const lg = leaguesDynasty[league], slotsFor = (() => {
     const made = lg.draft.slots?.[clock]; if (made) return { status: 'confirmed', map: made };
-    if (clock !== 'sunday-urgent' && lg.rules.maxPf) { const teams = lg.teams.map((t) => ({ id: t.id, w: t.w[1], pf: t.pf[1], maxPf: t.maxPf })); return { status: 'configured', map: FORMULAS['draft.order'].run({ teams, playoffTeams: lg.playoffTeams, rule: 'maxPf', playoffFinish: lg.playoffFinish }).slots }; }
+    if (clock !== 'sunday-urgent' && lg.leagueRules.maxPf) { const teams = lg.teams.map((t) => ({ id: t.id, w: t.w[1], pf: t.pf[1], maxPf: t.maxPf })); return { status: 'configured', map: FORMULAS['draft.order'].run({ teams, playoffTeams: lg.playoffTeams, rule: 'maxPf', playoffFinish: lg.playoffFinish }).slots }; }
     if (clock !== 'sunday-urgent') return { status: 'unknown', map: null };
     return { status: 'projected', map: null };
   })();
@@ -171,8 +175,7 @@ def('eng.picks', 'Your draft picks valued by the four pick methods of valuation.
   const board = ctx.mods.picksMod.createPicks({ params: ctx.params.picks, league: L.league, teams: L.teams, nextDraft, weeksPlayed: E.weeksPlayedOf(ctx.built, ctx.mods.leagueMod) }), strengths = L.teams.map((t) => ({ rosterId: t.rosterId, strength: t.strength })), proj = new Map();
   const projection = (ahead) => { if (!proj.has(ahead)) proj.set(ahead, ctx.mods.valuation.projectLeague(strengths, { r: board.correlationAt(ahead), n })); return proj.get(ahead); };
   const mine = (ctx.D.team.get(me).picks ?? []).map((p) => ({ season: p.season, round: p.round, orig: p.origRosterId, holder: me }));
-  const extra = lg.extraPicks.map((x) => ({ season: x.season, round: x.round, orig: null, holder: x.holder }));
-  const wanted = [...mine, ...also.map((a) => ({ season: a.season, round: a.round, orig: a.orig, holder: a.holder })), ...extra].sort((a, b) => a.season - b.season || a.round - b.round || (a.orig ?? 99) - (b.orig ?? 99));
+  const wanted = [...mine, ...also.map((a) => ({ season: a.season, round: a.round, orig: a.orig ?? null, holder: a.holder }))].sort((a, b) => a.season - b.season || a.round - b.round || (a.orig ?? 99) - (b.orig ?? 99));
   const rows = wanted.map((p) => {
     const first = p.season === nextDraft, known = first && slotsFor.map && p.orig != null ? slotsFor.map[p.orig] : null;
     const status = p.orig == null ? 'unknown' : first && slotsFor.status === 'unknown' ? 'unknown' : known ? slotsFor.status : 'projected';
@@ -185,13 +188,16 @@ def('eng.picks', 'Your draft picks valued by the four pick methods of valuation.
 });
 
 // ---- live draft
-def('draft.board', 'Live-draft assistance. Each prospect is scored for you: score = list value x need factor, where the need factor comes from your team\'s rank at his position (bottom third 1.15, middle 1.00, top third 0.90; a JUDGEMENT, like the pick mode factors). Rule for the other managers (ASSUMED): the team on the clock takes the best remaining prospect by list value. For each prospect the team on the clock could take, "if gone" gives your best pick among the rest. "take" is your best score among those still there at your slot under the assumed rule.', ({ prospects, made, onClock, mySlot, tags, factors }) => {
-  const taken = new Set(Object.values(made)), left = prospects.filter((p) => !taken.has(p.id)), score = (p) => rd(p.value * (factors[tags[p.pos] ?? 'average']), 0);
+def('tags.fromAssess', 'Your team\'s strength at each position from the engine\'s assessment: strength (top third of the league), average, or weakness (bottom third).', ({ positions }) => Object.fromEntries(positions.map((p) => [p.pos, p.tag])));
+def('draft.mySlots', 'The round-1 slots you hold in the next draft, lowest first: every confirmed or configured pick of round 1 of the draft year.', ({ rows, season }) => rows.filter((r) => r.round === 1 && r.season === season && r.slot).map((r) => r.slot).sort((a, b) => a - b));
+def('draft.board', 'Live-draft assistance. Each prospect is scored for you: score = list value x need factor, where the need factor comes from your team\'s strength at his position (strength / average / weakness, source assumptions.needFactors, a JUDGEMENT like the pick mode factors). Rule for the other managers (ASSUMED): the team on the clock takes the best remaining prospect by list value. "ifGone": for each of the three best remaining prospects by list value, what you would take if only he is gone when you pick. "take" is your best score among those left after the team on the clock picks.', ({ prospects, made, slots, mySlots, tags, factors }) => {
+  const taken = new Set(Object.values(made)), left = prospects.filter((p) => !taken.has(p.id)), score = (p) => Math.round(p.value * factors[tags[p.pos] ?? 'average']);
+  const nextSlot = Math.max(...Object.keys(made).map(Number)) + 1, onClock = Number(Object.keys(slots).find((k) => slots[k] === nextSlot)), mine = mySlots.find((s) => s >= nextSlot);
   const rows = prospects.map((p) => ({ id: p.id, value: p.value, rank: p.rank, tag: tags[p.pos] ?? 'average', score: score(p), taken: taken.has(p.id) }));
-  const pool = (gone) => left.filter((p) => !gone.includes(p.id)).sort((a, b) => score(b) - score(a));
-  const ifGone = left.filter((p) => p.value >= Math.max(...left.map((q) => q.value)) - 1500).sort((a, b) => b.value - a.value).slice(0, 3).map((p) => ({ ifTaken: p.id, youTake: pool([p.id])[0].id, score: score(pool([p.id])[0]) }));
-  const clockPick = [...left].sort((a, b) => b.value - a.value)[0], afterClock = pool([clockPick.id]);
-  return { onClock, mySlot, rows, ifGone, expectedClockPick: clockPick.id, take: afterClock[0].id, takeScore: score(afterClock[0]), runnerUp: afterClock[1].id, margin: score(afterClock[0]) - score(afterClock[1]) };
+  const best = (gone) => left.filter((p) => !gone.includes(p.id)).sort((a, b) => score(b) - score(a) || a.rank - b.rank);
+  const byValue = [...left].sort((a, b) => b.value - a.value), clockPick = byValue[0], after = best([clockPick.id]);
+  const ifGone = byValue.slice(0, 3).map((p) => { const t = best([p.id])[0]; return { ifTaken: p.id, youTake: t.id, score: score(t) }; });
+  return { nextSlot, onClock, mySlot: mine, picksBefore: mine - nextSlot, rows, expectedClockPick: clockPick.id, take: after[0].id, takeScore: score(after[0]), runnerUp: after[1].id, margin: score(after[0]) - score(after[1]), ifGone };
 });
 def('eng.tradeDown', 'A pick-for-picks swap on draft night valued with the pick methods: what you give (your slot) against what you get (their slot and a future pick), each by A (market), B (projected / tier price), D (market-consistent). net = get - give.', ({ league, clock, me, giveSlot, getSlot, future }) => {
   const ctx = open({ league, clock, me, slots: leaguesDynasty[league].draft.slots[clock] }), L = ctx.built.L, n = L.teams.length, market = ctx.mods.valuation.readMarket(ctx.rows, { n }), nextDraft = ctx.mods.leagueMod.nextDraftOf(L);
@@ -202,5 +208,12 @@ def('eng.tradeDown', 'A pick-for-picks swap on draft night valued with the pick 
   const give = pack(g), a = pack(t), b = pack(f);
   return { give, slot: a, future: b, net: { A: a.A + b.A - give.A, B: a.B + b.B - give.B, D: a.D + b.D - give.D } };
 });
+
+
+// ================================================================== text and derived confidence
+def('text.fmt', 'A sentence built from a template and values, so that every number in prose is traceable: {0} is the value as it is, {0%} a share shown as a whole percent, {0,} a whole number with thousands separators, {0+} a signed number with one decimal.', ({ tpl, args }) => tpl.replace(/\{(\d+)([%,+]?)\}/g, (_, i, f) => { const x = args[Number(i)]; return f === '%' ? `${Math.round(x * 100)}%` : f === ',' ? Math.round(x).toLocaleString('en-US') : f === '+' ? `${x >= 0 ? '+' : ''}${(Math.round(x * 10) / 10).toFixed(1)}` : String(x); }));
+def('confidence.gap', 'Confidence in a price comparison: gap = |A - B| / the larger of the two (how far the market and the projected worth disagree). Under 0.15 high, under 0.4 medium, else low (cut-offs are a JUDGEMENT). When the two measures disagree a lot, a single price is not trustworthy.', ({ a, b }) => { const g = Math.abs(a - b) / Math.max(1, Math.abs(a), Math.abs(b)); return { gap: rd(g, 3), level: g < 0.15 ? 'high' : g < 0.4 ? 'medium' : 'low' }; });
+def('confidence.scenario', 'Confidence in a plan: it counts how many of the three measures (market price net, value left after a year, weekly points) have the same sign as the largest of them, ignoring measures that are zero. All agree: fairly high. Two of three: medium. Otherwise low (a JUDGEMENT; the measures come from different scales, so disagreement is a warning).', ({ market, nextYear, points }) => { const m = [market, nextYear, points].filter((x) => Math.abs(x) > 0), big = m.reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a), 0), agree = m.filter((x) => Math.sign(x) === Math.sign(big)).length; return { agree, of: m.length, level: m.length && agree === m.length && m.length >= 2 ? 'fairly high' : agree >= 2 ? 'medium' : 'low' }; });
+def('player.stance', 'Stance on a player from three prices: if the market price A is above your selling floor (the larger of B and your value U) it is a sell; if A is below your acquisition ceiling (the smaller of B and U) it is a buy; in between, hold. A low price alone is never a buy.', ({ A, ceiling, floor }) => ({ stance: A > floor ? 'sell' : A < ceiling ? 'buy' : 'hold' }));
 
 export { assetLabel, SOURCE };

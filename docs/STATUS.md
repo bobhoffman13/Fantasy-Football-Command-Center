@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-27. Newest facts only; history is in git. **The newest status is on branch `lead/sync-retry`** (from main).
+Updated 2026-12-28. Newest facts only; history is in git. **The newest status is on branch `lead/sync-retry`** (from main).
 
 ## Now
 - Live: `main` = `daede13` (RC1, RC2, RC4, RC3 and RC5, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
@@ -62,7 +62,7 @@ Updated 2026-12-27. Newest facts only; history is in git. **The newest status is
   D independent validation (pick forecasting under different assumptions, synthetic vs historical out-of-sample, title-chance changes verified,
   the 21 TODO tests are known-defect assertions in test/audit/defect.mjs: reconcile and prepare verified repairs).
   Not included: production releases, automatic fantasy transactions, live archive activation, real notifications, external communications,
-  spending. Progress (checkpoint 2026-12-28 afternoon; everything on branches or in private folders, nothing released):
+  spending. Progress (checkpoint 2026-12-28 evening; everything on branches or in private folders, nothing released):
   - A preview: lead/preview 41a54aa (docs/PREVIEW.md). Own Tailscale node `ffcc-preview` (unit ffcc-preview-tailscaled) and a read-only loopback
     file server on 127.0.0.1:8901 (unit ffcc-preview); both enabled and running. Site built from a private manifest, 9 items: the comparison
     gallery, the five finalists, dynasty prototype 6202b49 (repaired), the draft-position demo 7f8aab1, the eight earlier designs; every page answers 200
@@ -101,9 +101,22 @@ Updated 2026-12-27. Newest facts only; history is in git. **The newest status is
     `unknownBecause` on picks, `kind` and `removedTradePrice` on counter changes, a removal's price null instead of 0). Lead's own
     comparison with v2.2: 8 values changed, 0 removed, no figure altered; rebuild identical; v2 to v2.2 byte-identical; 73 of 73 dataset
     tests; whole suite 830 tests, 809 pass, 0 fail, 21 todo. Its four commits carry the agent's own co-author line (not rewritten).
-    Sync brief `review/SYNC-V2.3.md`: sent to Flagship, Exchange 2.0, Sunday Night 2.0 (running); Front Office 2.0 and Playbook 2.0 next.
-    After each sync: copy to `<slug>/final/`, `OUT=p3 review/measure/runall.sh <slug>`, `strays.cjs`, `cmp.cjs <slug> p2 p3`. Then retake
-    the gallery pictures (`gallery/build.cjs`), update the manifest blurbs, `preview.sh build`.
+    **Final builds on v2.3: all five synced (brief `review/SYNC-V2.3.md`) and measured by the lead** (`cmp.cjs <slug> p2 p3`, results in
+    `review/measure/p3/`; same method and limits as pass 2): every bar unchanged for all five (wider than the screen 0, smallest text 12 px,
+    small targets 0, unnamed controls 0, console errors 0, outside requests 0, keyboard 20 of 20, 0 stray text). Bytes: Flagship 339,647,
+    Exchange 2.0 290,757 (still one 46 s ticker pass), Sunday Night 2.0 266,597, Front Office 2.0 293,092, Playbook 2.0 314,243 (longest
+    page 3.4 to 3.5 screens; 3.8 to 4 at 320). No build still says "Leave Rashad Mills out". Byte copies: `<slug>/pass1/`, `pass2/`, `final/`.
+    Not run after the sync: 195 px checks, the designers' own screenshots and videos; a real iPhone, Safari or VoiceOver never.
+    Seen, not followed up: on Sunday Night 2.0's Mills card the "He is out" option looks selected before any tap.
+    Gallery retaken from the final builds (50 pictures, none missing). Preview rebuilt (`preview.sh build`: 9 items, 202M; finalist blurbs
+    now say "After two rounds of review and refinement"; screens, videos, data files and the `final/` duplicates left out of the served site;
+    the earlier passes stay for comparison); local check on 127.0.0.1:8901: index, gallery, five finalists, dynasty all answer. Phone access to the
+    preview still waits for the owner's Tailscale sign-in (`preview.sh login`, then `preview.sh serve`).
+    **Interim phone link (2026-12-28): private artifact "Sprint 5 design finalists" (2gvRiZZ26NscU8atexah9d, owner only)**: one page that
+    opens each final build full screen, the gallery, a link to the dynasty artifact and the 37 decisions. Source and rebuild notes:
+    `~/.local/share/ffcc-private/design-round3/review-page/`. Tested by the lead only in a locked-down frame in desktop Chromium at 390 px
+    (five finalists render and navigate, both clocks switch, gallery opens the screens, 0 errors; 0 denylist terms); not opened on the
+    artifact host and not on an iPhone.
     Gallery: `design-round3/gallery/` (`build.cjs`, `demos.json`): ten moments, five designs side by side as phone-size pictures linked to
     the real screens, order rotated so none is always first, marks kept on the device only. Lead's walk at 320, 390 and 1280 px: no sideways
     scroll, no text under 12 px, no control under 44 px, 50 pictures load, marks survive a reload, 0 errors, 0 outside requests.
@@ -140,8 +153,9 @@ Updated 2026-12-27. Newest facts only; history is in git. **The newest status is
     archive); eight deliberate faults in the runner each fail a test; concurrency test repeated 6 times. Suite on the branch: 620 tests, 599
     pass, 0 fail, 21 todo (lead). Unit files are templates with placeholders. Not proven: a real power cut, a full disk, the real Sleeper.
     Owner question: where the second copy of a PC-only archive lives (docs/HISTORY.md, "PC timer").
-  - Next steps in order: the v2.3 sync of the five finalists with a final measurement; retake the gallery, update the preview blurbs and
-    rebuild the preview; milestone report with the consolidated owner decisions (private file, 37 items).
+  - Milestone reported to the owner 2026-12-28 (phone link, five finalists, dynasty demonstration, 37 decisions). Next: the owner's
+    decisions, first the design choice and the preview sign-in. Work that does not wait for them: none started; candidates are in the
+    decisions file. Optional checks not run: 195 px on the final builds; the Mills card default.
 - **H. Sprint 4** (owner, 2026-12-26; full conditions in the private memory `ffcc-standing-authorization`, "Sixth message").
   Decisions: archive stays OFF (owner asks Sleeper), no snapshot-on-launch, keep the code; pickups keep production behaviour (neither threshold),
   keep the study, write a 2027 evaluation method; alerts prototype only, R2D2 event interface study, no cross-project dependency.
@@ -273,7 +287,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **Sprint 5, consolidated (2026-12-28): 37 decisions with recommendations in the private file
   `~/.local/share/ffcc-private/reviews/OWNER-DECISIONS-2026-12-28.md`** (not in this repo: it names leagues). Groups: preview sign-in; the
   design choice; nine draft-order rules per league; seven trade valuation rules; pick forecasting; history archive; FantasyCalc; release of
-  the defect repairs; five dynasty trade questions; two design details. The entries below are older and partly superseded by it.
+  the defect repairs; five dynasty trade questions; five design details. The entries below are older and partly superseded by it.
 - **History host (sprint 4):** the private-repo job would stop at month ends (minutes used up today). Options: trim other private CI, run in the public repo's free Actions with a one-repo write token (new credential), or the PC timer. Owner checks github.com/settings/billing: plan, minutes used, Actions spending limit $0, reset date.
 - **History activation (sprint 3), two blockers:** (1) Sleeper's Terms of Use (22 Dec 2026, §12) forbid automated access and copying other
   users' information without written consent; the API docs allow non-commercial use. Recommendation: ask Sleeper for written consent; meanwhile

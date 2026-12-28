@@ -65,6 +65,7 @@ const CORE = [
   './js/views/tradefinder.js',
   './js/views/waivers.js',
 ];
+const savedCopyClients = new Set(); // pages that were answered from the saved copy
 const NETWORK_WAIT_MS = 5000; // connected but silent: after this long a saved copy answers instead
 
 self.addEventListener('install', (event) => {
@@ -88,21 +89,32 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // let Sleeper API calls pass through
 
+  // The page itself may be answered from the saved copy when the network is silent (NETWORK_WAIT_MS). Then every module that page
+  // asks for comes from the saved copy too: a new main.js with an old store.js would be a white screen. Other modules wait for the network.
+  const isPage = req.mode === 'navigate';
+  const clientId = isPage ? event.resultingClientId : event.clientId;
   event.respondWith((async () => {
     try {
+      if (!isPage && clientId && savedCopyClients.has(clientId)) {
+        const old = await caches.match(req);
+        if (old) return old;
+      }
       // 'no-cache': always ask the server, never answer from the browser's own 10-minute copy.
       const network = fetch(req, { cache: 'no-cache' }).then(async (fresh) => {
         if (fresh && fresh.ok) { const cache = await caches.open(CACHE); cache.put(req, fresh.clone()); }
         return fresh;
       });
       network.catch(() => {});
+      if (!isPage) return await network; // modules: the network, the saved copy only when it fails outright (below)
       const slow = new Promise((resolve) => setTimeout(() => resolve(null), NETWORK_WAIT_MS));
       const first = await Promise.race([network, slow]);
       if (first) return first;
-      return (await caches.match(req)) || (await network); // silent network: the saved copy; none saved: keep waiting
+      const saved = await caches.match(req);
+      if (saved) { if (clientId) savedCopyClients.add(clientId); return saved; }
+      return await network; // none saved: keep waiting
     } catch {
       const cached = await caches.match(req);
-      if (cached) return cached;
+      if (cached) { if (isPage && clientId) savedCopyClients.add(clientId); return cached; }
       if (req.mode === 'navigate') {
         const shell = await caches.match('./index.html');
         if (shell) return shell;

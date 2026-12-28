@@ -25,16 +25,34 @@ function worker({ fetch, saved = new Map() }) {
   vm.runInNewContext(read('sw.js'), { self, URL, Request, Response, AbortController, console, crypto, Uint8Array, setTimeout: (fn) => setImmediate(fn), clearTimeout: clearImmediate,
     caches: { open: async () => cache, keys: async () => [], delete: async () => true, match: cache.match }, fetch: (req, init) => { asked.push(init || (req instanceof Request ? { cache: req.cache } : undefined)); return fetch(req); } });
   const run = async (type, extra = {}) => { let p; on[type]({ waitUntil: (x) => { p = x; }, respondWith: (x) => { p = x; }, ...extra }); return p; };
-  return { added, asked, install: () => run('install'), get: (path) => run('fetch', { request: { method: 'GET', mode: 'cors', url: `https://app.test/${path}` } }) };
+  return { added, asked, install: () => run('install'), get: (path, extra = {}, mode = 'cors') => run('fetch', { request: { method: 'GET', mode, url: `https://app.test/${path}` }, ...extra }) };
 }
 
 defect('A3-34b', 'connected but nothing answers: the app waits for ever although a complete copy is on the phone', {
   run: () => {
-    const sw = worker({ fetch: () => new Promise(() => {}), saved: new Map([['https://app.test/js/main.js', 'saved copy']]) });
-    return Promise.race([sw.get('js/main.js'), new Promise((r) => setTimeout(() => r('still waiting'), 200))]);
+    const sw = worker({ fetch: () => new Promise(() => {}), saved: new Map([['https://app.test/index.html', 'saved page']]) });
+    return Promise.race([sw.get('index.html', {}, 'navigate'), new Promise((r) => setTimeout(() => r('still waiting'), 200))]);
   },
   now: (r) => assert.equal(r, 'still waiting'),
-  want: (r) => assert.equal(r, 'saved copy'),
+  want: (r) => assert.equal(r, 'saved page'),
+});
+
+// After a release a slow phone must not get a new main.js from the network and an old store.js from the saved copy.
+test('[right] a page answered from the saved copy gets its modules from the saved copy, never a mix of versions', async () => {
+  let slow = true;
+  const sw = worker({ fetch: async (f) => (slow ? new Promise(() => {}) : new Response('new module')), saved: new Map([['https://app.test/index.html', 'old page'], ['https://app.test/js/store.js', 'old store']]) });
+  assert.equal(await Promise.race([sw.get('index.html', { resultingClientId: 'c1' }, 'navigate'), new Promise((r) => setTimeout(() => r('hung'), 200))]), 'old page');
+  slow = false; // the network wakes up for the modules: this page still keeps one version
+  assert.equal(await sw.get('js/store.js', { clientId: 'c1' }), 'old store');
+});
+
+test('[right] a page answered by the network waits for the network for its modules, even when it is slow', async () => {
+  let wake;
+  const sw = worker({ fetch: async (f) => (String(f?.url ?? f).includes('store') ? new Promise((r) => { wake = () => r(new Response('new store')); }) : new Response('new page')), saved: new Map([['https://app.test/js/store.js', 'old store']]) });
+  await sw.get('index.html', { resultingClientId: 'c2' }, 'navigate');
+  const pending = sw.get('js/store.js', { clientId: 'c2' });
+  await new Promise((r) => setTimeout(r, 50)); wake();
+  assert.equal(await (await pending).text(), 'new store');
 });
 
 defect('A3-36', 'after the first visit only 1 of the app\'s modules is saved, so the first offline start is a blank screen', {

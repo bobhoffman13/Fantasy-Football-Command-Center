@@ -62,7 +62,7 @@ Updated 2026-12-27. Newest facts only; history is in git. **The newest status is
   D independent validation (pick forecasting under different assumptions, synthetic vs historical out-of-sample, title-chance changes verified,
   the 21 TODO tests are known-defect assertions in test/audit/defect.mjs: reconcile and prepare verified repairs).
   Not included: production releases, automatic fantasy transactions, live archive activation, real notifications, external communications,
-  spending. Progress (checkpoint 2026-12-28 midday; everything on branches or in private folders, nothing released):
+  spending. Progress (checkpoint 2026-12-28 afternoon; everything on branches or in private folders, nothing released):
   - A preview: lead/preview 41a54aa (docs/PREVIEW.md). Own Tailscale node `ffcc-preview` (unit ffcc-preview-tailscaled) and a read-only loopback
     file server on 127.0.0.1:8901 (unit ffcc-preview); both enabled and running. Site built from a private manifest, 9 items: the comparison
     gallery, the five finalists, dynasty prototype 6202b49 (repaired), the draft-position demo 7f8aab1, the eight earlier designs; every page answers 200
@@ -88,12 +88,22 @@ Updated 2026-12-27. Newest facts only; history is in git. **The newest status is
     `review/PASS2-MESSAGES.md`; builds kept as `<slug>/pass0|pass1|pass2/index.html`; measurements in `review/measure/` (pass 0), `p1/`, `p2/`,
     compare with `node cmp.cjs <slug> p1 p2`). **Pass 1 done for all five and measured by the lead at 390 and 320 px:** every bar holds for
     Sunday Night 2.0, Exchange 2.0, Front Office 2.0 (its overflow is gone, longest page 8.1 to 5.5 screens) and Playbook 2.0; Flagship held
-    all but page width. **Pass 2:** Flagship done and measured (too wide on 51 route visits to 0; all bars hold; 336 KB; two screenshots looked
-    at by the lead); Exchange 2.0, Sunday Night 2.0 and Front Office 2.0 running; Playbook 2.0 waits for an agent slot (its message is written).
-    After each report: copy to `<slug>/pass2/`, `OUT=p2 review/measure/runall.sh <slug>`, `strays.cjs <slug>`, `cmp.cjs`.
-    Then: one final dataset correction v2.3 (list in `shared/V2.3-TODO.md`: Mills wording, four L3 picks marked unknown but priced, the
-    Hoxburn free agent, a counter priced at 0) with one sync per finalist; retake the gallery pictures (`gallery/build.cjs`), update the
-    manifest blurbs, `preview.sh build`.
+    all but page width. **Pass 2 done for all five and measured by the lead (2026-12-28 afternoon; Chromium emulation, 390 and 320 px, 90
+    route visits each, both clocks):** all five never wider than the screen, smallest text 12 px, no control under 44 px, 0 unnamed controls,
+    0 errors, 0 outside requests, 0 stray text, no route reads the same under both clocks. Per finalist (worst contrast; longest page in
+    screens at 390, pass 1 to pass 2; bytes): Flagship 5.11, 4.6, 336,071 (too wide on 51 route visits to 0); Exchange 2.0 5.72, 7.6 to 4.3,
+    287,304 (same-under-both-clocks 12 to 0; one 46 s ticker pass on the Sunday Home is the only motion left); Sunday Night 2.0 6.24, 7 to
+    5.8, 262,719 (endless pulse gone, same-under-both-clocks 13 to 0; its own checks rerun by the lead: pass); Front Office 2.0 5.14, 5.5
+    to 3.9, 289,684; Playbook 2.0 5.56, 4.1 to 3.4, 310,078. Left open by the designers: Sunday Night 2.0 by-hand line only partly on the
+    first screen at 320x568 and no light theme; Playbook 2.0 counter message runs past the first screen at 320; 1280 px is two columns in
+    Flagship, Exchange 2.0 and Playbook 2.0 only. Screenshots looked at by the lead: seven. Not run: any real iPhone, Safari or VoiceOver.
+    **Dataset v2.3** (lead/design-world 632db6e, pushed; sha256 64a15790…c24602): words and three kinds of fields only (Mills sentence,
+    `unknownBecause` on picks, `kind` and `removedTradePrice` on counter changes, a removal's price null instead of 0). Lead's own
+    comparison with v2.2: 8 values changed, 0 removed, no figure altered; rebuild identical; v2 to v2.2 byte-identical; 73 of 73 dataset
+    tests; whole suite 830 tests, 809 pass, 0 fail, 21 todo. Its four commits carry the agent's own co-author line (not rewritten).
+    Sync brief `review/SYNC-V2.3.md`: sent to Flagship, Exchange 2.0, Sunday Night 2.0 (running); Front Office 2.0 and Playbook 2.0 next.
+    After each sync: copy to `<slug>/final/`, `OUT=p3 review/measure/runall.sh <slug>`, `strays.cjs`, `cmp.cjs <slug> p2 p3`. Then retake
+    the gallery pictures (`gallery/build.cjs`), update the manifest blurbs, `preview.sh build`.
     Gallery: `design-round3/gallery/` (`build.cjs`, `demos.json`): ten moments, five designs side by side as phone-size pictures linked to
     the real screens, order rotated so none is always first, marks kept on the device only. Lead's walk at 320, 390 and 1280 px: no sideways
     scroll, no text under 12 px, no control under 44 px, 50 pictures load, marks survive a reload, 0 errors, 0 outside requests.
@@ -130,9 +140,8 @@ Updated 2026-12-27. Newest facts only; history is in git. **The newest status is
     archive); eight deliberate faults in the runner each fail a test; concurrency test repeated 6 times. Suite on the branch: 620 tests, 599
     pass, 0 fail, 21 todo (lead). Unit files are templates with placeholders. Not proven: a real power cut, a full disk, the real Sleeper.
     Owner question: where the second copy of a PC-only archive lives (docs/HISTORY.md, "PC timer").
-  - Next steps in order: reviewer 2's report; verify the dynasty repairs (tests, browser walk), push, rebuild the preview, update the artifact;
-    refinement pass 1 for the other four finalists, then pass 2 from reviewer 2; re-measure, retake the gallery; milestone report with the
-    consolidated owner decisions.
+  - Next steps in order: the v2.3 sync of the five finalists with a final measurement; retake the gallery, update the preview blurbs and
+    rebuild the preview; milestone report with the consolidated owner decisions (private file, 37 items).
 - **H. Sprint 4** (owner, 2026-12-26; full conditions in the private memory `ffcc-standing-authorization`, "Sixth message").
   Decisions: archive stays OFF (owner asks Sleeper), no snapshot-on-launch, keep the code; pickups keep production behaviour (neither threshold),
   keep the study, write a 2027 evaluation method; alerts prototype only, R2D2 event interface study, no cross-project dependency.
@@ -261,7 +270,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
-- **Sprint 5, consolidated (2026-12-28): 34 decisions with recommendations in the private file
+- **Sprint 5, consolidated (2026-12-28): 37 decisions with recommendations in the private file
   `~/.local/share/ffcc-private/reviews/OWNER-DECISIONS-2026-12-28.md`** (not in this repo: it names leagues). Groups: preview sign-in; the
   design choice; nine draft-order rules per league; seven trade valuation rules; pick forecasting; history archive; FantasyCalc; release of
   the defect repairs; five dynasty trade questions; two design details. The entries below are older and partly superseded by it.

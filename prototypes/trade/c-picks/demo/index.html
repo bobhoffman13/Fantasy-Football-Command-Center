@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Pick positions: demonstration</title>
+<style>
+:root { --bg:#ffffff; --text:#16181d; --muted:#454b57; --card:#f4f5f8; --line:#8a909c; --accent:#0b4fb3; --accent-text:#ffffff; --warn-bg:#fff1d6; --warn-text:#5c3b00; --exp-bg:#ece8f7; --focus:#b3360b;
+  --c-confirmed:#0b5a2c; --c-configured:#6a2c8f; --c-projected:#0b4fb3; --c-unknown:#4a4f5a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111317; --text:#eceef2; --muted:#b9bec9; --card:#1b1e25; --line:#7b8190; --accent:#8db8ff; --accent-text:#0a1630; --warn-bg:#3a2d0c; --warn-text:#ffe2a6; --exp-bg:#2a2540; --focus:#ffb38a;
+  --c-confirmed:#8fe0a6; --c-configured:#d9b3f5; --c-projected:#9cc3ff; --c-unknown:#c3c8d3; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x:hidden; }
+main { max-width:720px; margin:0 auto; padding:12px 14px 48px; }
+h1 { font-size:1.4rem; line-height:1.25; margin:8px 0; } h2 { font-size:1.2rem; margin:24px 0 8px; } h3 { font-size:1.05rem; margin:0; }
+p, li, summary, label, button, pre, a { overflow-wrap:anywhere; }
+a { color:var(--accent); display:inline-block; padding:10px 0; min-height:44px; }
+.banner { background:var(--warn-bg); color:var(--warn-text); border:2px solid var(--line); border-radius:8px; padding:10px 12px; font-weight:600; margin:8px 0 12px; }
+fieldset { border:1px solid var(--line); border-radius:8px; margin:12px 0; padding:8px 10px 10px; min-width:0; } legend { font-weight:600; padding:0 6px; }
+.segs { display:flex; flex-wrap:wrap; gap:8px; }
+button.seg { flex:1 1 auto; min-height:44px; min-width:44px; padding:8px 12px; font:inherit; color:var(--text); background:var(--card); border:2px solid var(--line); border-radius:8px; cursor:pointer; }
+button.seg[aria-pressed="true"] { background:var(--accent); color:var(--accent-text); border-color:var(--accent); font-weight:700; }
+button.seg[aria-pressed="true"]::before { content:"\2713 "; }
+:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+details { margin:8px 0 0; } summary { min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:600; }
+pre { white-space:pre-wrap; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px; font-size:12px; line-height:1.4; margin:4px 0; }
+.factors { display:flex; flex-wrap:wrap; gap:12px; align-items:center; } .factors label { display:flex; gap:8px; align-items:center; min-height:44px; }
+input[type=number] { min-height:44px; width:5.5rem; font:inherit; padding:4px 8px; color:var(--text); background:var(--bg); border:2px solid var(--line); border-radius:6px; }
+.muted { color:var(--muted); } .basis { font-size:.9rem; color:var(--muted); }
+.card { background:var(--card); border:1px solid var(--line); border-left-width:8px; border-radius:8px; padding:10px 12px; margin:10px 0; }
+.s-confirmed { border-left-color:var(--c-confirmed); } .s-configured { border-left-color:var(--c-configured); } .s-projected { border-left-color:var(--c-projected); } .s-unknown { border-left-color:var(--c-unknown); border-left-style:dashed; }
+.card-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+.badge { font-weight:700; font-size:.85rem; padding:4px 10px; border:2px solid currentColor; border-radius:999px; background:var(--bg); }
+.b-confirmed { color:var(--c-confirmed); } .b-configured { color:var(--c-configured); } .b-projected { color:var(--c-projected); } .b-unknown { color:var(--c-unknown); border-style:dashed; }
+.role { margin:4px 0 0; color:var(--muted); font-size:.9rem; } .slot { margin:4px 0; font-size:1.15rem; font-weight:700; } .why { margin:6px 0; }
+.flag { margin:6px 0; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); font-size:.9rem; } .flag.warn { background:var(--warn-bg); color:var(--warn-text); border-width:2px; font-weight:600; }
+.vals { display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:8px; margin:8px 0; }
+.val { background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:6px 8px; min-width:0; } .val.main { border:3px solid var(--accent); grid-column:1 / -1; } .val.exp { background:var(--exp-bg); border-style:dashed; }
+.val-label { font-size:.8rem; color:var(--muted); } .val-num { font-size:1.2rem; font-weight:700; } .val.main .val-num { font-size:1.8rem; } .val-note { font-size:.8rem; color:var(--muted); }
+.how li { margin:6px 0; }
+@media (prefers-reduced-motion: no-preference) { button.seg { transition:background-color .15s; } }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Where will each draft pick land?</h1>
+  <p class="banner" role="note">Invented demonstration data. Review only: nothing is sent to Sleeper.</p>
+
+  <fieldset><legend>Moment in the season</legend><div class="segs" id="moment"></div><p id="blurb" class="muted"></p></fieldset>
+  <fieldset><legend>How the league orders non-playoff teams</legend><div class="segs" id="rule"></div></fieldset>
+  <fieldset><legend>Your direction (experimental)</legend><div class="segs" id="mode"></div>
+    <details><summary>Experimental factors</summary>
+      <div class="factors"><label>Contend <input id="f-contend" type="number" step="0.05" min="0.1" max="2.9" value="0.85" inputmode="decimal"></label>
+      <label>Build <input id="f-build" type="number" step="0.05" min="0.1" max="2.9" value="1.15" inputmode="decimal"></label></div>
+      <p class="muted">These two factors multiply the negotiation value. They are a judgement, not measured, and you can change them.</p></details></fieldset>
+
+  <p id="basis" class="basis"></p>
+  <h2>Look at these</h2><ul id="examples"></ul>
+  <div id="cards" aria-live="polite"></div>
+  <p id="issues" class="muted"></p>
+
+  <section class="how"><h2>How to read this</h2>
+    <ul>
+      <li><strong>Confirmed</strong>: Sleeper's own draft lists the slot. If the draft has not started, the commissioner can still change it.</li>
+      <li><strong>Configured</strong>: a slot you typed in as a note, for example what the commissioner told you. It beats a forecast and loses to Sleeper. If the two disagree, you are told.</li>
+      <li><strong>Projected</strong>: worked out from the results. Over a finished season it is exact except for ties and the playoff teams (their order needs the bracket). Mid-season it is a most likely slot with a range.</li>
+      <li><strong>Unknown</strong>: nothing to base a slot on, for example a draft two seasons away. We show no slot and no guess.</li>
+      <li>A traded pick always lands where the team it <em>came from</em> finishes. The holder only owns it.</li>
+      <li><strong>Projected worth (B)</strong> is the main figure: the price of the slot, or the chance-weighted price of the slots it may become. <strong>Generic market price (A)</strong> is what a plain "1st" costs. <strong>Negotiation range (D)</strong> is the stretch between the two readings of the market. The blend (C) and the personal figure are experiments.</li>
+      <li>An unknown pick is priced as a pick of any team: every slot equally likely.</li>
+    </ul>
+  </section>
+</main>
+<script type="module" src="demo.mjs"></script>
+</body>
+</html>

@@ -18,7 +18,10 @@ const sdWeek = (pos, pts) => (pos === 'K' || pos === 'DEF' ? 3.5 : PPG.pos[pos].
 const strip = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof v === 'number' ? rd(v, 3) : v)));
 
 export const FORMULAS = {};
-const def = (id, words, run) => { FORMULAS[id] = { id, words, run }; };
+// opts.since: 'v2.1' = a formula added in v2.1 (left out of the v2 documents, so v2 stays byte-identical); opts.words21: corrected wording used by the v2.1 documents
+const def = (id, words, run, opts = {}) => { FORMULAS[id] = { id, words, run, ...opts }; };
+export const wordsFor = (f, version) => (version === 'v2' ? f.words : f.words21 ?? f.words);
+export const formulasFor = (version) => Object.values(FORMULAS).filter((f) => version !== 'v2' || !f.since);
 
 // ================================================================== arithmetic
 def('math.sub', 'a minus b.', ({ a, b }) => rd(a - b, 4));
@@ -161,7 +164,7 @@ def('eng.player', 'One player from your team\'s point of view. A market price, B
   const total = (l) => optimalLineup(l.map((x) => D.who(x)).filter(Boolean), D.slots, (p) => D.pointsOf(p.id, me)).total, C = own ? total(ids) - total(ids.filter((x) => x !== id)) : total([...ids, id]) - total(ids);
   const per = D.params.perPoint.value[ctx.mode], U = w.later + per * C;
   return strip({ id, A: Math.round(w.price), B: Math.round(w.later), C: rd(C, 1), perPoint: per, mode: ctx.mode, U: Math.round(U), ceiling: Math.round(Math.min(U, w.later)), floor: Math.round(Math.max(U, w.later)), onMyTeam: own });
-});
+}, { words21: 'One player from your team\'s point of view. A market price, B expected value in a year, C weekly lineup points he adds (0 when he would not start). Your utility U = B + perPoint x C. perPoint (a result field) is the engine\'s value of one weekly point in your mode: the paper values contend 560, middle 320, build 170 (desk.mjs PARAMS.perPoint) multiplied by the league\'s price-scale factor, because the engine converts them to its own price scale; for Andre Kessler in L3 (build) the result is 77.249. Acquisition ceiling = min(U, B); selling floor = max(U, B): each always equals B or U, and the two coincide (no hold zone) when C is 0. A JUDGEMENT mirroring the pick rules: you do not pay above what he is worth to you or what he is expected to be worth, and you do not sell below either.' });
 
 // ---- draft picks: A generic market, B projected slot, C blend, D market-consistent, with ceiling and floor (prototypes/trade/c-picks/valuation.mjs)
 def('eng.picks', 'Your draft picks valued by the four pick methods of valuation.mjs: A generic market price of the round and year; B projected slot (chance of each slot from the ORIGINAL team\'s strength times the provider\'s Early / Mid / Late price); C blend = A + confidence x (B - A); D market-consistent (the lowest the pick can become plus the upside above it, paid in the market\'s share). B is the primary projected worth, A the market reference, D the negotiation figure; C is kept for comparison. Ceiling = most to pay, floor = least to accept, in your mode. The slot status is confirmed (a draft order exists), configured (the league rule fixes it from final data), projected (depends on games or draws still to come) or unknown (no original team or no order rule decided: valued as a generic pick).', ({ league, clock, me = 1, also = [] }) => {
@@ -211,9 +214,41 @@ def('eng.tradeDown', 'A pick-for-picks swap on draft night valued with the pick 
 
 
 // ================================================================== text and derived confidence
-def('text.fmt', 'A sentence built from a template and values, so that every number in prose is traceable: {0} is the value as it is, {0%} a share shown as a whole percent, {0,} a whole number with thousands separators, {0+} a signed number with one decimal.', ({ tpl, args }) => tpl.replace(/\{(\d+)([%,+]?)\}/g, (_, i, f) => { const x = args[Number(i)]; return f === '%' ? `${Math.round(x * 100)}%` : f === ',' ? Math.round(x).toLocaleString('en-US') : f === '+' ? `${x >= 0 ? '+' : ''}${(Math.round(x * 10) / 10).toFixed(1)}` : String(x); }));
+def('text.fmt', 'A sentence built from a template and values, so that every number in prose is traceable: {0} is the value as it is, {0%} a share shown as a whole percent, {0,} a whole number with thousands separators, {0+} a signed number with one decimal.', ({ tpl, args }) => tpl.replace(/\{(\d+)([%,+a]?)\}/g, (_, i, f) => { const x = args[Number(i)]; return f === 'a' ? `${/^[aeiou]/i.test(String(x)) ? 'an' : 'a'} ${x}` : f === '%' ? `${Math.round(x * 100)}%` : f === ',' ? Math.round(x).toLocaleString('en-US') : f === '+' ? `${x >= 0 ? '+' : ''}${(Math.round(x * 10) / 10).toFixed(1)}` : String(x); }), { words21: 'A sentence built from a template and values, so that every number in prose is traceable: {0} is the value as it is, {0%} a share shown as a whole percent, {0,} a whole number with thousands separators, {0+} a signed number with one decimal, {0a} the value after the article "a" or "an".' });
 def('confidence.gap', 'Confidence in a price comparison: gap = |A - B| / the larger of the two (how far the market and the projected worth disagree). Under 0.15 high, under 0.4 medium, else low (cut-offs are a JUDGEMENT). When the two measures disagree a lot, a single price is not trustworthy.', ({ a, b }) => { const g = Math.abs(a - b) / Math.max(1, Math.abs(a), Math.abs(b)); return { gap: rd(g, 3), level: g < 0.15 ? 'high' : g < 0.4 ? 'medium' : 'low' }; });
 def('confidence.scenario', 'Confidence in a plan: it counts how many of the three measures (market price net, value left after a year, weekly points) have the same sign as the largest of them, ignoring measures that are zero. All agree: fairly high. Two of three: medium. Otherwise low (a JUDGEMENT; the measures come from different scales, so disagreement is a warning).', ({ market, nextYear, points }) => { const m = [market, nextYear, points].filter((x) => Math.abs(x) > 0), big = m.reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a), 0), agree = m.filter((x) => Math.sign(x) === Math.sign(big)).length; return { agree, of: m.length, level: m.length && agree === m.length && m.length >= 2 ? 'fairly high' : agree >= 2 ? 'medium' : 'low' }; });
 def('player.stance', 'Stance on a player from three prices: if the market price A is above your selling floor (the larger of B and your value U) it is a sell; if A is below your acquisition ceiling (the smaller of B and U) it is a buy; in between, hold. A low price alone is never a buy.', ({ A, ceiling, floor }) => ({ stance: A > floor ? 'sell' : A < ceiling ? 'buy' : 'hold' }));
+
+// ================================================================== added in v2.1 (left out of the v2 documents)
+const V21 = { since: 'v2.1' };
+const isPickKey = (k) => /^\d{4}\.\d\.\d+$/.test(k);
+const legsTrade = (D, me, legs) => ({ legs: legs.flatMap((l) => [{ from: me, to: l.partner, assets: l.give.map((k) => find(D, me, k)) }, { from: l.partner, to: me, assets: l.get.map((k) => find(D, l.partner, k)) }]) });
+def('lineup.diff', 'Who enters and who leaves a lineup: "in" lists the starters of the second lineup who do not start in the first, "out" the reverse (ids, in slot order).', ({ before, after }) => {
+  const b = new Set(before.map((s) => s.id).filter(Boolean)), a = new Set(after.map((s) => s.id).filter(Boolean));
+  return { in: after.map((s) => s.id).filter((id) => id && !b.has(id)), out: before.map((s) => s.id).filter((id) => id && !a.has(id)) };
+}, V21);
+def('roster.dropCandidate', 'ASSUMED: a redraft roster is full, so an added player needs a drop. The candidate is the bench player with the lowest list value who is not injured (ties: the lower projection, then the id).', ({ bench }) => {
+  const ok = bench.filter((p) => !p.injured).sort((a, b) => a.value - b.value || a.pts - b.pts || (a.id < b.id ? -1 : 1));
+  return { id: ok.length ? ok[0].id : null };
+}, V21);
+def('eng.title', 'Title chance for your team before and after a bundle of trades (legs as in eng.scenario), on the same basis as eng.odds: the trade engine\'s season simulation (300 runs) with each of the five seeds; p is the mean over the seeds, lo and hi the lowest and highest seed. "before" is therefore exactly the eng.odds figure of the team. change = after.p - before.p (a difference of two chances, so it can be negative; before and after are chances).', ({ league, clock, legs, me = 1 }) => {
+  const rows = E.SEEDS.map((seed) => { const D = open({ league, clock, me, seed }).D, before = D.profile(me).title, u = D.evaluate(legsTrade(D, me, legs))[me].utility; return { before, after: u.titleBefore + u.title }; });
+  const pack = (k) => ({ p: rd(mean(rows.map((r) => r[k])), 3), lo: rd(Math.min(...rows.map((r) => r[k])), 3), hi: rd(Math.max(...rows.map((r) => r[k])), 3) }), before = pack('before'), after = pack('after');
+  return { before, after, change: rd(after.p - before.p, 3) };
+}, V21);
+def('eng.rosterAfter', 'Your roster after a two-team trade as the trade engine fills it: the free agents it picks up to refill an open roster spot (pickups). Player ids.', ({ league, clock, give, get, me = 1 }) => {
+  const D = open({ league, clock, me }).D, players = (l) => l.filter((k) => !isPickKey(k)), a = D.engine.rosterAfter(me, { add: players(get), drop: players(give) });
+  return { pickups: [...(a.pickups ?? [])].map(String) };
+}, V21);
+def('text.agree', 'The other manager\'s side of an offer in words: the engine\'s own opening (for example "Sun Kings (a contender)") followed by the reasons of the engine\'s plausibility check of THIS offer (plausibility.plus). For a "counter" answer the engine\'s own sentence lists the reasons of its internal counter, which the world does not show, so v2.1 rebuilds the sentence from the offer\'s own check.', ({ line, plus }) => {
+  const lead = line.slice(0, line.indexOf(': '));
+  return `${lead}: ${plus.length ? plus.join('; ') : 'the engine finds no strong reason on their side, so it may be a probing offer'}.`;
+}, V21);
+def('eng.pickPrices', 'The engine\'s market price (its own price scale, the figure eng.scenario adds up as draft capital) of each pick your team holds before a bundle of trades and after it. Not the A/B/C/D of eng.picks: those are the pick-valuation methods on the provider\'s scale, and eng.picks runs in its own clock.', ({ league, clock, legs, me = 1 }) => {
+  const D = open({ league, clock, me }).D, key = (p) => `${p.season}.${p.round}.${p.origRosterId}`, mine = (D.team.get(me).picks ?? []).map((p) => ({ key: key(p), price: D.worth(p).price }));
+  const gone = new Set(legs.flatMap((l) => l.give)), got = legs.flatMap((l) => l.get.filter(isPickKey).map((k) => ({ key: k, price: D.worth(find(D, l.partner, k)).price })));
+  const order = (a, b) => (a.key < b.key ? -1 : 1), whole = (l) => l.map((p) => ({ key: p.key, price: Math.round(p.price) })).sort(order);
+  return { before: whole(mine), after: whole([...mine.filter((p) => !gone.has(p.key)), ...got]) };
+}, V21);
 
 export { assetLabel, SOURCE };

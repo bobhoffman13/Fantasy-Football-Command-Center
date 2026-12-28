@@ -1,17 +1,19 @@
 // Builds world.v2.json, world.v2.calcs.json and CALCS.md from source.mjs and the repository engines. Deterministic: no clock, no randomness beyond the seeds in source.mjs.
 //   node prototypes/design-world/build.mjs
 // Every number and every sentence with a number in the world is either a source value (S) or the result of a calc.
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { SOURCE, leaguesDynasty } from './source.mjs';
 import { createStore, S, V, finalize } from './calc.mjs';
-import { FORMULAS } from './formulas.mjs';
+import { FORMULAS, formulasFor, wordsFor } from './formulas.mjs';
 
 const here = (f) => new URL(f, import.meta.url);
 const CLOCKS = ['sunday-urgent', 'offseason-quiet'], DYN = ['L1', 'L2', 'L3'], RED = ['L4', 'L5'], ALL = [...DYN, ...RED];
 const L = (k) => SOURCE.leagues[k], meIdx = (k) => L(k).teams.findIndex((t) => t.me || t.id === L(k).myTeam), meId = (k) => (L(k).myTeam ?? L(k).teams[meIdx(k)].id);
 
-export async function buildWorld() {
+// version 'v2' rebuilds the frozen v2 world byte for byte (provenance); 'v2.1' applies the corrections listed in CHANGES-v2.1.md. Every v2.1 branch is marked V21.
+export async function buildWorld({ version = 'v2' } = {}) {
+  const V21 = version === 'v2.1';
   const { calc, calcs } = createStore();
   const fmt = async (tpl, ...args) => (await calc('text.fmt', { tpl, args })).v;
   const pl = (id) => ({ id, pos: S(`players.${id}.pos`), pts: S(`players.${id}.proj`) });
@@ -75,7 +77,7 @@ export async function buildWorld() {
     home['sunday-urgent'].push({ league: k, team: S(`${base}.name`), rank, headline: sentence, title: o.title, playoffs: o.playoffs });
     if (dyn) {
       const rk = standing[`${k}|offseason-quiet`].at(`rank.${me}`), a = myAssess[k];
-      home['offseason-quiet'].push({ league: k, team: S(`${base}.name`), rank: rk, direction: a.at('label'), window: a.at('window'), headline: await fmt('{0}: finished {1}-{2}, rank {3} of {4}. The engine reads the team as a {5} (window {6}).', S(`leagues.${k}.name`), S(`${base}.w.1`), leagues[k].teams[mi].record['offseason-quiet'].l, rk, S(`leagues.${k}.n`), a.at('label'), a.at('window')) });
+      home['offseason-quiet'].push({ league: k, team: S(`${base}.name`), rank: rk, direction: a.at('label'), window: a.at('window'), headline: await fmt(V21 ? '{0}: finished {1}-{2}, rank {3} of {4}. The engine reads the team as {5a} (window {6}).' : '{0}: finished {1}-{2}, rank {3} of {4}. The engine reads the team as a {5} (window {6}).', S(`leagues.${k}.name`), S(`${base}.w.1`), leagues[k].teams[mi].record['offseason-quiet'].l, rk, S(`leagues.${k}.n`), a.at('label'), a.at('window')) });
     } else home['offseason-quiet'].push({ league: k, team: S(`${base}.name`), state: 'between seasons: no final record in this world', headline: 'No final standings are recorded for this redraft league; nothing to decide until next season.' });
   }
 
@@ -98,15 +100,19 @@ export async function buildWorld() {
     const wExp = await calc('math.mix', { p: pc.v, a: wH.v, b: wO.v }), cf = await calc('confidence.points', { delta: loss.v, sd: sdH.v });
     const mins = await minutesTo('inactives');
     items.push({ id: 'L1-mills', minutes: mins, stake: loss.v });
+    // V21: the replacement is read from the two lineups (v2 typed Dwayne Cole, but the best lineup without Mills starts Jorin Wexstead)
+    const swap = V21 ? await calc('lineup.diff', { before: healthy.at('starters'), after: out.at('starters') }) : null, repl = V21 ? swap.r.in[0] : 'p22';
+    const leftIn = { v: S('players.p7.proj') }; // a starter ruled out scores 0: the lineup loses his whole projection
     sunday.L1 = {
       player: S('players.p7.name'), status: S('players.p7.injury.status'), practice: S('players.p7.injury.practice'), playChance: pc.v, minutesToDecision: mins, decisionBy: S('players.p7.injury.decisionBy'),
       lineupIfHealthy: healthy.v, lineupIfOut: out.v, pointsAtStake: loss.v, opponent: { team: S(`leagues.${k}.teams.1.name`), lineup: oppLine.at('total') },
       winChance: { ifHealthy: wH.v, ifOut: wO.v, expected: wExp.v },
+      ...(V21 ? { replacementIfOut: swap.at('in.0'), pointsLostIfLeftIn: leftIn.v } : {}),
       answers: {
-        do: await fmt('Leave {0} out of the early lineup decision until the {1} inactives report; if he is ruled out start {2} at RB.', S('players.p7.name'), S('clocks.sunday-urgent.inactivesAt'), S('players.p22.name')),
+        do: await fmt('Leave {0} out of the early lineup decision until the {1} inactives report; if he is ruled out start {2} at RB.', S('players.p7.name'), S('clocks.sunday-urgent.inactivesAt'), S(`players.${repl}.name`)),
         why: [await fmt('He plays about {0%} of the time on his last practice report, so his expected points are {1}.', pc.v, (await calc('math.mul', { a: pc.v, b: S('players.p7.proj') })).v), await fmt('The lineup is worth {0} points with him and {1} without him: {2} at stake.', healthy.at('total'), out.at('total'), loss.v)],
         theyAgree: 'No other manager is involved: this is a lineup decision, not a trade.',
-        givingUp: await fmt('If he is out and you do nothing, you lose {0} points from the projected total.', loss.v),
+        givingUp: V21 ? await fmt('If he is ruled out and stays in the lineup he scores 0 and the lineup loses {0} points; starting {1} instead limits the loss to {2}.', leftIn.v, S(`players.${repl}.name`), loss.v) : await fmt('If he is out and you do nothing, you lose {0} points from the projected total.', loss.v),
         couldChange: await fmt('A full practice report would lift his chance of playing above {0%}; a downgrade to out moves your win chance to {1%}.', pc.v, wO.v),
         confidence: { level: cf.at('level'), text: await fmt('The swing of {0} points is {1} standard deviations of one weekly score.', loss.v, cf.at('z')) },
       },
@@ -123,16 +129,35 @@ export async function buildWorld() {
     const wSet = await wp(best.at('setTotal'), oppAvg.v, sdSet.v, S('assumptions.weeklySd')), wBest = await wp(best.at('bestTotal'), oppAvg.v, sdBest.v, S('assumptions.weeklySd'));
     const cf = await calc('confidence.points', { delta: best.at('delta'), sd: sdBest.v }), mins = await minutesTo('first');
     items.push({ id: `${k}-wren`, minutes: mins, stake: best.at('delta') });
+    // V21: a questionable starter of the fixed lineup (Rashad Mills in L4) gets his own figures; the drop is a computed candidate, not a typed "second kicker"
+    let also = null, alsoText = null, dropText = null;
+    if (V21) {
+      const q = best.r.starters.map((s) => s.id).find((id) => SOURCE.players[id]?.injury?.status === 'questionable');
+      if (q) {
+        const pq = await calc('injury.playChance', { practice: S(`players.${q}.injury.practice`), table: S('playOdds'), out: false });
+        const zero = (id) => (id === q ? { ...pl(id), pts: 0 } : pl(id)), ifOut = await calc('week.lineupChange', { slots, set, players: rosterOf(k).map(zero), add: adds ? [fa] : [] });
+        const d = await calc('lineup.diff', { before: best.at('starters'), after: ifOut.at('starters') }), loss = await calc('math.sub', { a: best.at('bestTotal'), b: ifOut.at('bestTotal') }), mq = await minutesTo('inactives');
+        also = { id: q, player: S(`players.${q}.name`), status: S(`players.${q}.injury.status`), playChance: pq.v, minutesToDecision: mq, replacementIfOut: d.at('in.0'), bestTotalIfOut: ifOut.at('bestTotal'), pointsAtStake: loss.v };
+        alsoText = await fmt('{0} ({1}, plays about {2%} of the time) also starts in this lineup: if he is ruled out at the {3} inactives, start {4} instead; the best lineup then scores {5}, {6} less.', S(`players.${q}.name`), S(`players.${q}.injury.status`), pq.v, S('clocks.sunday-urgent.inactivesAt'), S(`players.${d.r.in[0]}.name`), ifOut.at('bestTotal'), loss.v);
+      } else alsoText = await fmt('No other starter of this lineup is listed as questionable; the gain depends on projections that move after the {0} reports.', S('clocks.sunday-urgent.inactivesAt'));
+      if (adds) {
+        const bench = best.r.bench.map((id) => ({ id, value: S(`players.${id}.value`), pts: S(`players.${id}.proj`), injured: !!SOURCE.players[id].injury }));
+        const drop = await calc('roster.dropCandidate', { bench });
+        dropText = await fmt('A roster spot: the pickup needs a drop; the candidate is {0} ({1}), the healthy bench player with the lowest list value.', S(`players.${drop.r.id}.name`), S(`players.${drop.r.id}.role`));
+        also = { ...(also ? { alsoQuestionable: also } : { alsoQuestionable: null }), drop: drop.at('id') };
+      } else also = { alsoQuestionable: also, drop: null };
+    }
     sunday[k] = {
       player: S('players.p8.name'), status: S('players.p8.injury.status'), minutesToDecision: mins, opponent: { team: S(`leagues.${k}.teams.${L(k).opponent.team - 1}.name`), averagePoints: oppAvg.v },
       withoutPickup: noAdd.v, withPickup: withAdd.v, pickup: S('players.p18.name'), pickupHelps: { delta: await calc('math.sub', { a: withAdd.at('bestTotal'), b: noAdd.at('bestTotal') }).then((x) => x.v) },
       winChance: { ifNothing: wSet.v, ifFixed: wBest.v },
+      ...(V21 ? { ...also, absent: Object.fromEntries([...(also.alsoQuestionable ? [] : [['alsoQuestionable', 'no other starter of the fixed lineup is listed as questionable']]), ...(also.drop ? [] : [['drop', 'the move adds nobody, so nobody is dropped']])]) } : {}),
       answers: {
         do: adds ? await fmt('Add {0} from free agency and start him in place of {1}.', S('players.p18.name'), S('players.p8.name')) : await fmt('Move the best bench player into the lineup in place of {0}; the free agent {1} does not improve it.', S('players.p8.name'), S('players.p18.name')),
         why: [await fmt('The set lineup scores {0} projected points with {1} at zero; the best legal lineup scores {2}: {3} points more.', best.at('setTotal'), S('players.p8.name'), best.at('bestTotal'), best.at('delta')), await fmt('Win chance moves from {0%} to {1%} against an opponent averaging {2} points.', wSet.v, wBest.v, oppAvg.v)],
         theyAgree: 'No other manager is involved: this is a lineup decision, not a trade.',
-        givingUp: adds ? 'A roster spot: the pickup needs a drop (the second kicker never starts).' : 'Nothing: the move uses players already on your roster.',
-        couldChange: await fmt('If {0} is also ruled out the same move still applies; the gain depends on projections that move after the {1} reports.', S('players.p18.name'), S('clocks.sunday-urgent.inactivesAt')),
+        givingUp: adds ? (dropText ?? 'A roster spot: the pickup needs a drop (the second kicker never starts).') : 'Nothing: the move uses players already on your roster.',
+        couldChange: alsoText ?? await fmt('If {0} is also ruled out the same move still applies; the gain depends on projections that move after the {1} reports.', S('players.p18.name'), S('clocks.sunday-urgent.inactivesAt')),
         confidence: { level: cf.at('level'), text: await fmt('The swing of {0} points is {1} standard deviations of one weekly score.', best.at('delta'), cf.at('z')) },
       },
     };
@@ -142,6 +167,8 @@ export async function buildWorld() {
   const trades = {};
   const offer = (league, partner, give, get, extra = {}) => calc('eng.offer', { league, clock: 'sunday-urgent', partner, give, get, me: meId(league), ...extra });
   const sum = (o) => ({ say: o.at('say'), market: o.at('values.market'), points: o.at('accept.points'), titleBefore: o.at('accept.titleBefore'), titleAfter: o.at('accept.title'), nextYear: o.at('accept.nextYear'), plausibility: o.at('plausibility.words') });
+  const counter = {};
+  if (!V21) {
   {
     const t1 = await offer('L1', 2, ['p6'], ['p16', '2028.2.2']);
     const paper = await calc('math.sub', { a: t1.at('legal.totalAfter'), b: t1.at('legal.totalBefore') });
@@ -163,7 +190,6 @@ export async function buildWorld() {
   }
 
   // ---------------------------------------------------------------- 7. counteroffer preparation (t2 package A)
-  const counter = {};
   {
     const base = trades.t2, a = await offer('L2', 2, ['2027.1.2', 'p13'], ['p2', 'p14', '2027.2.2', '2028.2.2']);
     counter.source = 't2.packages.A'; counter.engineSays = a.at('say'); counter.search = a.at('counter'); counter.otherMode = a.at('flip');
@@ -173,13 +199,67 @@ export async function buildWorld() {
     counter.note = 'The engine finds a one-piece change that fully closes the gap only rarely (see search.works); when it does not, the counter above is a proposal the other manager may refuse, and the sender check says how likely that is.';
     void base;
   }
+  } else {
+    // V21: one evaluation shape for every offer. Title figures on the five-seed basis of eng.odds (eng.title), the title sentence and the other manager's
+    // sentence regenerated from the numbers they quote, the free-agent pickups named, the full expected next-year figure next to the counted one.
+    const clock = 'sunday-urgent', none = (why) => why;
+    const evaluate = async (league, partner, give, get) => {
+      const o = await offer(league, partner, give, get), r = o.r, me = meId(league), at = (p) => o.at(p);
+      const T = await calc('eng.title', { league, clock, legs: [{ partner, give, get }], me }), ra = await calc('eng.rosterAfter', { league, clock, give, get, me });
+      const keep = (path, over = {}) => { const obj = path ? path.split('.').reduce((x, k) => x[k], r) : r; return Object.fromEntries([...Object.keys(obj).map((k) => [k, k in over ? over[k] : at(path ? `${path}.${k}` : k)]), ...Object.keys(over).filter((k) => !(k in obj)).map((k) => [k, over[k]])]); };
+      const titleLine = Math.abs(T.r.change) >= 0.005 ? [await fmt('Title chance: {0%} now, {1%} after.', T.at('before.p'), T.at('after.p'))] : [];
+      const givingUp = [...r.answers.givingUp.map((s, i) => (s.startsWith('Title chance:') ? null : at(`answers.givingUp.${i}`))).filter(Boolean), ...titleLine];
+      const agree0 = (await calc('text.agree', { line: at('answers.theyAgree.0'), plus: at('plausibility.plus') })).v;
+      const theyAgree = [agree0, ...r.answers.theyAgree.slice(1).map((_, i) => at(`answers.theyAgree.${i + 1}`))];
+      const absent = {}; if (r.counter.cover === null) absent.cover = 'no single piece of theirs, added to the offer, closes the gap for your rules'; if (r.counter.near === null) absent.near = 'no one-piece change falls short: every change checked meets your rules';
+      const paper = await calc('math.sub', { a: at('legal.totalAfter'), b: at('legal.totalBefore') });
+      const evaluation = keep('', {
+        hold: keep('hold', { title: T.at('before.p') }),
+        accept: keep('accept', { title: T.at('after.p'), titleBefore: T.at('before.p'), titleChange: T.at('change') }),
+        legal: keep('legal', { pickups: ra.at('pickups') }),
+        values: keep('values', { nextYearExpected: at('accept.nextYear') }),
+        answers: keep('answers', { theyAgree, givingUp }),
+        counter: keep('counter', { absent: none(absent) }),
+      });
+      const paperSwap = { before: at('legal.totalBefore'), after: at('legal.totalAfter'), delta: paper.v, note: 'the sum of this week\'s projections of the best legal lineup before and after; the engine\'s figure above is the expected average over the weeks that remain, which also counts byes and absences' };
+      return { o, T, evaluation, paperSwap, answers: evaluation.answers };
+    };
+    const sum21 = (x) => ({ say: x.o.at('say'), market: x.o.at('values.market'), points: x.o.at('accept.points'), titleBefore: x.T.at('before.p'), titleAfter: x.T.at('after.p'), titleChange: x.T.at('change'), nextYear: x.o.at('accept.nextYear'), nextYearCounted: x.o.at('values.nextYearNet'), plausibility: x.o.at('plausibility.words') });
+    const onlyOne = 'a single offer: see evaluation', twoPackages = 'two packages: each has its own evaluation and paper swap under packages';
+    const shape = (o) => ({ league: o.league, from: o.from, to: o.to, incoming: o.incoming, evaluation: o.evaluation ?? null, packages: o.packages ?? null, paperSwap: o.paperSwap ?? null, hold: o.hold, grossAMinusB: o.grossAMinusB ?? null, netMarketA: o.netMarketA ?? null, netMarketB: o.netMarketB ?? null, comparison: o.comparison ?? null, answers: o.answers,
+      absent: Object.fromEntries([['evaluation', twoPackages], ['packages', onlyOne], ['paperSwap', twoPackages], ['grossAMinusB', onlyOne], ['netMarketA', onlyOne], ['netMarketB', onlyOne], ['comparison', onlyOne]].filter(([k]) => o[k] == null)) });
+    const t1 = await evaluate('L1', 2, ['p6'], ['p16', '2028.2.2']);
+    trades.t1 = shape({ league: 'L1', from: S('leagues.L1.teams.1.name'), to: S('leagues.L1.teams.0.name'), incoming: true, evaluation: t1.evaluation, paperSwap: t1.paperSwap, hold: { points: t1.o.at('hold.points'), title: t1.T.at('before.p') }, answers: t1.answers });
+    const a = await evaluate('L2', 2, ['2027.1.2', 'p13'], ['p2', 'p14', '2027.2.2', '2028.2.2']), b = await evaluate('L2', 2, ['2027.1.2', 'p5'], ['p3']);
+    const grossA = a.o.at('accept.marketGet'), grossB = b.o.at('accept.marketGet'), bigger = await calc('math.sub', { a: grossA, b: grossB }), netA = a.o.at('values.market.net'), netB = b.o.at('values.market.net');
+    const cf = await calc('confidence.scenario', { market: netB, nextYear: b.o.at('values.nextYearNet'), points: b.o.at('accept.points') });
+    trades.t2 = shape({ league: 'L2', from: S('leagues.L2.teams.1.name'), to: S('leagues.L2.teams.0.name'), incoming: true,
+      packages: { A: { ...sum21(a), grossIncoming: grossA, evaluation: a.evaluation, paperSwap: a.paperSwap }, B: { ...sum21(b), grossIncoming: grossB, evaluation: b.evaluation, paperSwap: b.paperSwap } }, grossAMinusB: bigger.v, netMarketA: netA, netMarketB: netB, hold: { points: a.o.at('hold.points'), title: a.T.at('before.p') },
+      answers: { do: await fmt('Do not accept Package A (it brings {0,} of market price but costs you {1,} net). Counter toward Package B.', grossA, (await calc('math.mul', { a: netA, b: -1 })).v), why: b.o.at('answers.why'), theyAgree: [...b.o.r.sender.why.map((_, i) => b.o.at(`sender.why.${i}`)), ...b.o.r.partnerView.reasons.map((_, i) => b.o.at(`partnerView.reasons.${i}`))], givingUp: b.answers.givingUp, couldChange: b.o.at('answers.couldChange'), confidence: { level: cf.at('level'), text: await fmt('{0} of {1} measures (market net, value next year, weekly points) point the same way.', cf.at('agree'), cf.at('of')) } },
+      comparison: await fmt('Package A brings {0,} of market price and Package B {1,}, yet the net market result for you is {2,} for A and {3,} for B; A is {4+} points a week, B is {5+}.', grossA, grossB, netA, netB, a.o.at('accept.points'), b.o.at('accept.points')) });
+    const t3 = await evaluate('L3', 3, ['p11'], ['2027.2.3', '2028.2.3']);
+    trades.t3 = shape({ league: 'L3', from: S('leagues.L3.teams.0.name'), to: S('leagues.L3.teams.2.name'), incoming: false, evaluation: t3.evaluation, paperSwap: t3.paperSwap, hold: { points: t3.o.at('hold.points'), title: t3.T.at('before.p') }, answers: t3.answers });
+    // counteroffer: the engine's search on package A, and the counter you would send (package B). The "do" is written for SENDING it, from the sender check.
+    counter.source = 't2.packages.A'; counter.engineSays = a.o.at('say'); counter.search = a.evaluation.counter; counter.otherMode = a.o.at('flip');
+    counter.proposal = { text: await fmt('Counter toward Package B: you give {0} and {1}, you get {2}.', S('players.p5.name'), 'your 2027 pick from Sun Kings', S('players.p3.name')), evaluation: b.evaluation, theyWouldSend: b.o.at('sender'), why: b.o.at('plausibility') };
+    const send = b.o.r.sender.ok ? 'Send this counter: you give {0} and {1}, you get {2}. For you it is {3+} points a week and {4,} of counted next-year value; the engine reads their side as "{5}".' : 'Send this counter only as an opening: you give {0} and {1}, you get {2}. For you it is {3+} points a week and {4,} of counted next-year value, but the engine reads their side as "{5}", so expect a refusal.';
+    counter.answers = { do: await fmt(send, S('players.p5.name'), 'your 2027 pick from Sun Kings', S('players.p3.name'), b.o.at('accept.points'), b.o.at('values.nextYearNet'), b.o.at('plausibility.words')), why: b.o.at('answers.why'), theyAgree: b.o.at('sender.why'), givingUp: b.answers.givingUp, couldChange: b.o.at('answers.couldChange'), confidence: { level: b.o.at('answers.confidence.level'), text: b.o.at('answers.confidence.text') } };
+    counter.note = 'The engine finds a one-piece change that fully closes the gap only rarely (the list of changes that work for both sides is usually empty); when it finds none, the counter above is a proposal the other manager may refuse, and the sender check says how likely that is.';
+  }
 
   // ---------------------------------------------------------------- 5. draft capital (original team, status, A/B/C/D, ceiling, floor)
   const capital = {};
-  for (const [k, clock] of [['L1', 'offseason-quiet'], ['L2', 'offseason-quiet'], ['L3', 'draft-night'], ['L3', 'sunday-urgent']]) {
+  const capitalClocks = [['L1', 'offseason-quiet'], ['L2', 'offseason-quiet'], ['L3', 'draft-night'], ['L3', 'sunday-urgent'], ...(V21 ? [['L3', 'offseason-quiet']] : [])];
+  for (const [k, clock] of capitalClocks) {
     const also = L(k).extraPicks.map((x) => ({ season: x.season, round: x.round, orig: null, holder: x.holder }));
     const r = await calc('eng.picks', { league: k, clock, me: meId(k), also });
-    (capital[k] ??= {})[clock] = { picks: r.v, valuation: 'B is the projected worth, A the market reference, D supports negotiation; C is experimental. Ceiling is the most to pay, floor the least to accept.' };
+    const valuation = 'B is the projected worth, A the market reference, D supports negotiation; C is experimental. Ceiling is the most to pay, floor the least to accept.';
+    if (!V21) { (capital[k] ??= {})[clock] = { picks: r.v, valuation }; continue; }
+    // V21: "picks" holds only your own picks (its length is the capital count); a pick of another team shown for the "unknown" status moves to otherPicks;
+    // the picks you traded away are listed from the league's traded-pick rows
+    const me = meId(k), idx = r.r.map((p, i) => [p, i]), tp = L(k).tradedPicks;
+    const tradedAway = tp.map((row, i) => [row, i]).filter(([row]) => row[2] === me && row[3] !== me).map(([row, i]) => ({ season: S(`leagues.${k}.tradedPicks.${i}.0`), round: S(`leagues.${k}.tradedPicks.${i}.1`), orig: S(`leagues.${k}.tradedPicks.${i}.2`), holder: S(`leagues.${k}.tradedPicks.${i}.3`), holderName: S(`leagues.${k}.teams.${row[3] - 1}.name`) }));
+    (capital[k] ??= {})[clock] = { picks: idx.filter(([p]) => p.holder === me).map(([, i]) => r.at(String(i))), otherPicks: idx.filter(([p]) => p.holder !== me).map(([, i]) => r.at(String(i))), tradedAway, valuation };
   }
 
   // ---------------------------------------------------------------- 2. quiet offseason day: what is worth a look
@@ -187,11 +267,14 @@ export async function buildWorld() {
   for (const k of DYN) {
     const t = await calc('eng.targets', { league: k, clock: 'offseason-quiet', me: meId(k), top: 3 }), buy = t.r.buy[0];
     const conf = buy ? await calc('confidence.gap', { a: t.at('buy.0.A'), b: t.at('buy.0.B') }) : null;
-    quiet[k] = { targets: t.v, ...(buy ? { answers: {
+    // V21: the "pay up to" figure is the acquisition ceiling of eng.player (min of value for you and future value), not the market price
+    const pv = V21 && buy ? await calc('eng.player', { league: k, clock: 'offseason-quiet', me: meId(k), id: buy.id }) : null;
+    const pay = pv ? (pv.r.A > pv.r.ceiling ? await fmt('You would pay up to about {0,} (your acquisition ceiling: the smaller of his worth to you, {1,}, and his expected worth in a year, {2,}); today\'s market price of {3,} is above it, so wait for a lower price.', pv.at('ceiling'), pv.at('U'), pv.at('B'), pv.at('A')) : await fmt('You would pay up to about {0,} (your acquisition ceiling: the smaller of his worth to you, {1,}, and his expected worth in a year, {2,}); today\'s market price of {3,} is within it.', pv.at('ceiling'), pv.at('U'), pv.at('B'), pv.at('A'))) : null;
+    quiet[k] = { targets: t.v, ...(pv ? { firstBuyValues: { id: pv.at('id'), market: pv.at('A'), futureValue: pv.at('B'), valueForYou: pv.at('U'), weeklyPointsForYou: pv.at('C'), acquisitionCeiling: pv.at('ceiling'), sellingFloor: pv.at('floor') } } : {}), ...(buy ? { answers: {
       do: await fmt('Look into {0} ({1}); do not make an offer before you have seen the other manager\'s price.', t.at('buy.0.name'), t.at('buy.0.pos')),
-      why: [t.at('buy.0.why'), await fmt('Market price {0,}, expected worth in a year {1,}, adds {2} weekly points to your best lineup.', t.at('buy.0.A'), t.at('buy.0.B'), t.at('buy.0.C'))],
+      why: V21 ? [...buy.why.map((_, i) => t.at(`buy.0.why.${i}`)), await fmt('Market price {0,}, expected worth in a year {1,}, adds {2} weekly points to your best lineup.', t.at('buy.0.A'), t.at('buy.0.B'), t.at('buy.0.C'))] : [t.at('buy.0.why'), await fmt('Market price {0,}, expected worth in a year {1,}, adds {2} weekly points to your best lineup.', t.at('buy.0.A'), t.at('buy.0.B'), t.at('buy.0.C'))],
       theyAgree: 'Not known: there is no offer yet, and the engine can judge only a concrete offer. Ask first.',
-      givingUp: await fmt('You would pay up to about {0,} in value (the market price today).', t.at('buy.0.A')),
+      givingUp: pay ?? await fmt('You would pay up to about {0,} in value (the market price today).', t.at('buy.0.A')),
       couldChange: 'News about his role or health, or a rise in the price list before you act.',
       confidence: { level: conf.at('level'), text: await fmt('Market price and projected worth differ by {0%} of the larger.', conf.at('gap')) } } } : {}) };
   }
@@ -202,7 +285,7 @@ export async function buildWorld() {
     const k = 'L3', me = meId(k), p = await calc('eng.player', { league: k, clock: 'offseason-quiet', me, id: 'p9' }), st = await calc('player.stance', { A: p.at('A'), ceiling: p.at('ceiling'), floor: p.at('floor') }), cf = await calc('confidence.gap', { a: p.at('A'), b: p.at('B') });
     intel.kessler = { name: S('players.p9.name'), pos: S('players.p9.pos'), age: S('players.p9.age'), role: S('players.p9.role'), trend: S('players.p9.trend'), listValue: S('players.p9.value'), market: p.at('A'), futureValue: p.at('B'), valueForYou: p.at('U'), weeklyPointsForYou: p.at('C'), acquisitionCeiling: p.at('ceiling'), sellingFloor: p.at('floor'), stance: st.at('stance'), mode: p.at('mode'),
       honesty: 'Three separate figures: what the market pays, what he is expected to be worth later, and what he is worth to this team. A market price below the future value is not proof of a bargain.',
-      answers: { do: await fmt('{0}: keep him unless a price above {1,} is offered.', S('players.p9.name'), p.at('floor')), why: [await fmt('Market {0,}, expected worth in a year {1,}, worth to your team {2,}.', p.at('A'), p.at('B'), p.at('U'))], theyAgree: 'Not known: no offer exists. A buyer would need to see the same rising role and trend.', givingUp: await fmt('He adds {0} weekly points to your best lineup today.', p.at('C')), couldChange: 'A change in his share of the carries, an injury, or the price list reversing its four-month climb.', confidence: { level: cf.at('level'), text: await fmt('Market price and projected worth differ by {0%} of the larger.', cf.at('gap')) } } };
+      answers: { do: V21 && st.r.stance === 'sell' ? await fmt('{0}: sell if a buyer pays near today\'s market price of {1,}; it is above your selling floor of {2,} (the larger of his expected worth in a year and his worth to your team).', S('players.p9.name'), p.at('A'), p.at('floor')) : await fmt('{0}: keep him unless a price above {1,} is offered.', S('players.p9.name'), p.at('floor')), why: [await fmt('Market {0,}, expected worth in a year {1,}, worth to your team {2,}.', p.at('A'), p.at('B'), p.at('U'))], theyAgree: 'Not known: no offer exists. A buyer would need to see the same rising role and trend.', givingUp: await fmt('He adds {0} weekly points to your best lineup today.', p.at('C')), couldChange: 'A change in his share of the carries, an injury, or the price list reversing its four-month climb.', confidence: { level: cf.at('level'), text: await fmt('Market price and projected worth differ by {0%} of the larger.', cf.at('gap')) } } };
   }
 
   // ---------------------------------------------------------------- 9. live draft (L3, draft night)
@@ -210,12 +293,13 @@ export async function buildWorld() {
   {
     const k = 'L3', clock = 'draft-night', as = await calc('eng.assess', { league: k, clock, team: meId(k) }), tags = await calc('tags.fromAssess', { positions: as.at('positions') });
     const mine = await calc('draft.mySlots', { rows: capital.L3['draft-night'].picks, season: 2027 });
-    const board = await calc('draft.board', { prospects: S('prospects'), made: S('draftMade'), slots: S('leagues.L3.draft.slots.draft-night'), mySlots: mine.v, tags: tags.v, factors: S('assumptions.needFactors') });
+    const PROS = V21 ? 'prospects21' : 'prospects';
+    const board = await calc('draft.board', { prospects: S(PROS), made: S('draftMade'), slots: S('leagues.L3.draft.slots.draft-night'), mySlots: mine.v, tags: tags.v, factors: S('assumptions.needFactors') });
     const td = await calc('eng.tradeDown', { league: k, clock, me: meId(k), giveSlot: S('draftOffer.mySlots.0'), getSlot: S('draftOffer.theirSlots.0'), future: S('draftOffer.theirPicks.0') });
     const gap = await calc('confidence.gap', { a: td.at('give.B'), b: (await calc('math.mul', { a: 1, b: td.at('slot.B') })).v });
     live.board = board.v; live.mySlots = mine.v; live.tradeDown = td.v;
     live.answers = {
-      do: await fmt('At slot {0}, take the best-scoring prospect left; the engine expects the team on the clock to take {1}.', S('draftOffer.mySlots.0'), S(`prospects.${SOURCE.prospects.findIndex((p) => p.id === board.r.expectedClockPick)}.name`)),
+      do: await fmt('At slot {0}, take the best-scoring prospect left; the engine expects the team on the clock to take {1}.', S('draftOffer.mySlots.0'), S(`${PROS}.${SOURCE.prospects.findIndex((p) => p.id === board.r.expectedClockPick)}.name`)),
       why: [await fmt('Scores use list value times your positional need; your top choice scores {0} and the next best {1}.', board.at('takeScore'), (await calc('math.sub', { a: board.at('takeScore'), b: board.at('margin') })).v)],
       theyAgree: 'The team on the clock is assumed to take the best remaining prospect by list value (an assumption, not a measurement).',
       givingUp: await fmt('Trading down gives up {0,} of projected worth for {1,} plus a future pick worth {2,}: net {3,} on the projected measure.', td.at('give.B'), td.at('slot.B'), td.at('future.B'), td.at('net.B')),
@@ -237,7 +321,13 @@ export async function buildWorld() {
       const s = await calc('eng.scenario', { league: 'L2', clock: 'sunday-urgent', legs: pl2.legs, me: 1 });
       if (!s.r.ok) throw new Error(`scenario ${key}: ${s.r.problems.join('; ')}`);
       const net = await calc('math.sub', { a: s.at('marketGet'), b: s.at('marketGive') }), cf = await calc('confidence.scenario', { market: net.v, nextYear: s.at('nextYear'), points: s.at('points') });
-      scenarios.plans[key] = { name: pl2.name, evaluation: s.v, marketNet: net.v, confidence: cf.v, legs: pl2.legs.map((l) => ({ partner: S(`leagues.L2.teams.${l.partner - 1}.id`), give: l.give, get: l.get })) };
+      // V21: "title" of eng.scenario is a CHANGE; it becomes titleChange next to titleBefore and titleAfter on the five-seed basis of eng.odds; capital lists its parts
+      let evaluation = s.v;
+      if (V21) {
+        const T = await calc('eng.title', { league: 'L2', clock: 'sunday-urgent', legs: pl2.legs, me: 1 }), pp = await calc('eng.pickPrices', { league: 'L2', clock: 'sunday-urgent', legs: pl2.legs, me: 1 });
+        evaluation = Object.fromEntries(Object.keys(s.r).flatMap((f) => (f === 'title' ? [['titleChange', T.at('change')]] : f === 'titleBefore' ? [['titleBefore', T.at('before.p')], ['titleAfter', T.at('after.p')]] : f === 'capital' ? [['capital', { before: s.at('capital.before'), after: s.at('capital.after'), picksBefore: pp.at('before'), picksAfter: pp.at('after') }]] : [[f, s.at(f)]])));
+      }
+      scenarios.plans[key] = { name: pl2.name, evaluation, marketNet: net.v, confidence: cf.v, legs: pl2.legs.map((l) => ({ partner: S(`leagues.L2.teams.${l.partner - 1}.id`), give: l.give, get: l.get })) };
     }
     scenarios.note = 'Compared on four measures that are kept apart: title chance now, weekly points, value left after a year, draft capital. No single score is computed on purpose.';
   }
@@ -246,32 +336,40 @@ export async function buildWorld() {
   const order = await calc('urgency.order', { items });
 
   const world = {
-    meta: { version: 'v2', seed: S('seed'), generator: 'prototypes/design-world/build.mjs', clockStates: S('clocks'), assumptions: S('assumptions'), notes: 'Invented data only. See README.md and CALCS.md.' },
+    meta: { version, seed: S('seed'), generator: 'prototypes/design-world/build.mjs', clockStates: S('clocks'), assumptions: S('assumptions'), notes: V21 ? 'Invented data only. See README.md, WORLD.md and the CALCS and CHANGES files of this version.' : 'Invented data only. See README.md and CALCS.md.' },
     proTeams: S('proTeams'), playOdds: S('playOdds'), pickRows: { note: S('pickRowNotes') },
     leagues,
-    players: Object.fromEntries([...worldPlayers, ...SOURCE.prospects.map(() => null).filter(Boolean)].sort().map((id) => [id, S(`players.${id}`)])),
-    prospects: S('prospects'),
+    players: null,
+    prospects: S(V21 ? 'prospects21' : 'prospects'),
     odds: Object.fromEntries(Object.entries(odds).map(([k, v]) => [k, v.v])),
     assessments: assess,
     demos: { home, quietDay: quiet, urgentSunday: { order: order.v, decisions: sunday }, assessments: { clock: 'offseason-quiet', ref: 'assessments' }, draftCapital: capital, incomingTrades: trades, counteroffer: counter, playerIntelligence: intel, liveDraft: live, scenarioComparison: scenarios },
   };
   void ev;
+  // V21: every player a text names is in "players" (v2 named Lenno Hoxburn, a free agent the engine picks up in t3, without listing him)
+  if (V21) {
+    const strings = []; const walk = (x) => { if (typeof x === 'string') strings.push(x); else if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
+    walk(finalize(world).json);
+    for (const [id, p] of Object.entries(SOURCE.players)) if (!worldPlayers.has(id) && strings.some((s) => s.includes(p.name))) worldPlayers.add(id);
+  }
+  world.players = Object.fromEntries([...worldPlayers].sort().map((id) => [id, S(`players.${id}`)]));
   return { world, calcs };
 }
 
-export async function run() {
-  const { world, calcs } = await buildWorld();
+export async function run(version = 'v2') {
+  const { world, calcs } = await buildWorld({ version });
   const { json, leaves } = finalize(world);
   const text = `${JSON.stringify(json)}\n`;
-  const calcDoc = `${JSON.stringify({ formulas: Object.fromEntries(Object.entries(FORMULAS).map(([id, f]) => [id, f.words])), calcs, leaves })}\n`;
+  const calcDoc = `${JSON.stringify({ formulas: Object.fromEntries(formulasFor(version).map((f) => [f.id, wordsFor(f, version)])), calcs, leaves })}\n`;
   return { text, calcDoc, json, leaves, calcs };
 }
 
-export function calcsMarkdown(calcs) {
-  const out = ['# Calculations of world v2', '', 'Generated by `build.mjs`; do not edit by hand. Every number in `world.v2.json` is a source value or the result of one of these formulas (see `world.v2.calcs.json` for each use: inputs and result).', ''];
-  for (const [id, f] of Object.entries(FORMULAS)) {
-    const used = calcs.filter((c) => c.formula === id), ex = used[0];
-    out.push(`## ${id}`, '', f.words, '', `Used ${used.length} time${used.length === 1 ? '' : 's'}.`, '');
+export function calcsMarkdown(calcs, version = 'v2') {
+  const file = version === 'v2' ? 'world.v2.json' : 'world.v2.1.json', calcsFile = version === 'v2' ? 'world.v2.calcs.json' : 'world.v2.1.calcs.json';
+  const out = [`# Calculations of world ${version}`, '', `Generated by \`build.mjs\`; do not edit by hand. Every number in \`${file}\` is a source value or the result of one of these formulas (see \`${calcsFile}\` for each use: inputs and result).`, ''];
+  for (const f of formulasFor(version)) {
+    const id = f.id, used = calcs.filter((c) => c.formula === id), ex = used[0];
+    out.push(`## ${id}`, '', wordsFor(f, version), '', `Used ${used.length} time${used.length === 1 ? '' : 's'}.`, '');
     if (ex) { const cut = (x) => { const s = JSON.stringify(x); return s.length > 380 ? `${s.slice(0, 380)} ...` : s; }; out.push(`Worked example (${ex.id}): inputs \`${cut(ex.inputs)}\` gives \`${cut(ex.result)}\`.`, ''); }
   }
   return `${out.join('\n')}\n`;
@@ -279,8 +377,11 @@ export function calcsMarkdown(calcs) {
 
 if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
   const t0 = process.hrtime.bigint();
-  const { text, calcDoc, calcs } = await run();
-  writeFileSync(here('./world.v2.json'), text); writeFileSync(here('./world.v2.calcs.json'), calcDoc); writeFileSync(here('./CALCS.md'), calcsMarkdown(calcs));
-  console.log(`world.v2.json ${text.length} bytes, calcs ${calcs.length}, sha256 ${createHash('sha256').update(text).digest('hex')}, ${Number((process.hrtime.bigint() - t0) / 1000000n)} ms`);
+  // v2 is frozen: it is only checked, never rewritten. v2.1 is written.
+  const v2 = await run('v2'), same = (f, s) => readFileSync(here(f), 'utf8') === s;
+  if (!same('./world.v2.json', v2.text) || !same('./world.v2.calcs.json', v2.calcDoc) || !same('./CALCS.md', calcsMarkdown(v2.calcs, 'v2'))) { console.error('v2 no longer regenerates byte-identically: fix the generator, do not rewrite v2'); process.exit(1); }
+  const { text, calcDoc, calcs } = await run('v2.1');
+  writeFileSync(here('./world.v2.1.json'), text); writeFileSync(here('./world.v2.1.calcs.json'), calcDoc); writeFileSync(here('./CALCS.v2.1.md'), calcsMarkdown(calcs, 'v2.1'));
+  console.log(`v2 unchanged; world.v2.1.json ${text.length} bytes, calcs ${calcs.length}, sha256 ${createHash('sha256').update(text).digest('hex')}, ${Number((process.hrtime.bigint() - t0) / 1000000n)} ms`);
 }
 void V; void leaguesDynasty;

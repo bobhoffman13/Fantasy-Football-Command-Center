@@ -281,6 +281,8 @@ export const prospects = [
   { id: 'r9', name: 'Ben Ashworth', pos: 'TE', college: 'Westfield', age: 22, value: 2200, rank: 9 },
   { id: 'r10', name: 'Gabe Torrance', pos: 'QB', college: 'Prairie Poly', age: 23, value: 1900, rank: 10 },
 ];
+// v2.1: the same class; r1's college was the placeholder "invented State" in v2 (kept above so that v2 regenerates byte-identically)
+export const prospects21 = prospects.map((p) => (p.id === 'r1' ? { ...p, college: 'Ironwood State' } : { ...p }));
 // picks already made on draft night: slot -> prospect id
 export const draftMade = { 1: 'r2' };
 // a trade-down offer on the table on draft night: Rising Tide (team 2, holds 1.06) offers 1.06 plus its 2028 2nd for your 1.03.
@@ -289,5 +291,5 @@ export const draftOffer = { from: 2, theirSlots: [6], theirPicks: [{ season: 202
 // ---- everything above, in one object. world.v2.calcs.json refers to values here by path ("src:players.p1.age").
 export const assumptions = { sims: 2000, seeds: [1, 2, 3, 4, 5], weeklySd: 20, needFactors: { strength: 0.9, average: 1, weakness: 1.15 }, note: 'ASSUMED: redraft weekly scores are normal draws with this spread around the points per game so far; the opponents of the redraft leagues are only known by their average' };
 export const SOURCE = {
-  seed: SEED, assumptions, proTeams, clocks, players, leagues: { ...leaguesDynasty, ...redraft }, pickRows, pickRowNotes, playOdds, prospects, draftMade, draftOffer,
+  seed: SEED, assumptions, proTeams, clocks, players, leagues: { ...leaguesDynasty, ...redraft }, pickRows, pickRowNotes, playOdds, prospects, prospects21, draftMade, draftOffer,
 };

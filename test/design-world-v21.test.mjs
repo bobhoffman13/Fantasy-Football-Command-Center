@@ -197,7 +197,7 @@ test('every constant stated in CALCS equals the one in the code', () => {
   for (const id of ['eng.odds', 'eng.title']) assert.ok(w(id).includes(String(SIMS)), id);
   for (const [id, cut] of [['confidence.gap', [0.15, 0.4]], ['confidence.points', [0.1, 0.25]]]) for (const c of cut) assert.ok(w(id).includes(String(c)), `${id} ${c}`);
   const calcs = read('CALCS.v2.1.md'); for (const id of Object.keys(FORMULAS).filter((f) => !FORMULAS[f].since || calcFile.calcs.some((c) => c.formula === f))) assert.ok(calcs.includes(id), id);
-  for (const id of Object.keys(FORMULAS).filter((f) => FORMULAS[f].since)) assert.ok(calcFile.calcs.some((c) => c.formula === id), `new formula ${id} is never used`);
+  for (const id of Object.keys(FORMULAS).filter((f) => FORMULAS[f].since === 'v2.1')) assert.ok(calcFile.calcs.some((c) => c.formula === id), `new formula ${id} is never used`); // formulas new in v2.1; later ones are checked by their own version's test
 });
 
 test('every total equals the sum of its parts under its formula', () => {

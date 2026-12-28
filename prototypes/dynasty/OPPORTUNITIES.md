@@ -1,6 +1,6 @@
-# Why strong teams get few offers, and what changed
+# Which teams get few trades, and what changed
 
-Invented leagues only. Numbers come from `node prototypes/dynasty/funnel-report.mjs` (measurement in `funnel.mjs`; size 11 pieces, up to 3 per side, 5 total). Nothing here loosens a gate.
+Invented leagues only. Numbers come from `node prototypes/dynasty/funnel-report.mjs > numbers.json` (about 1.5 minutes; measurement in `funnel.mjs`; size 11 pieces, up to 3 per side, 5 total). Nothing here loosens a gate.
 
 ## The funnel (pairs of packages, summed over all teams)
 
@@ -11,19 +11,20 @@ Invented leagues only. Numbers come from `node prototypes/dynasty/funnel-report.
 
 The two big cuts are the price window (about 83% die) and the other manager's plausibility (about 96% of what passes the owner test dies). Reasons counted (overlapping): sf-tep minPoints 606,087, minLater 584,430, giveUp 128,684, spend 159,244 on the owner side; partner level 0: 175,199, level 1: 69,582, fairRatio 1.24: 109,817. oneqb is the same shape.
 
-Strong contenders: sf-tep team 1 keeps 2,311 legal packages, team 9 keeps 3,013. oneqb team 1 (strong contender): 17,370 in the price window, 1,201 pass its own test, 7 pass the partner, 0 are legal. Its surplus is not what any rival is short of. The gates are right; this team truly has no good move and the screen says so.
+Few trades is not a property of strong teams. The two sf-tep strong contenders have the MOST legal packages (team 1: 2,311, team 9: 3,013); the fewest are sf-tep team 3 (competitive but vulnerable, 28) and oneqb teams 1 (strong contender), 7 (competitive but vulnerable) and 8 (rebuilding), with 0 each. oneqb team 1: 17,370 in the price window, 1,201 pass its own test, 7 pass the partner, 0 are legal; its surplus is not what any rival is short of. The gates are right; such a team truly has no good move and the screen says so.
 
 ## Gate or generator?
 
-Mostly the generator. The old inbox (`scenarios.mjs`) built one example for each of five hand-written shapes, in one direction, and showed 1 to 5 offers per team. Of those, 15 of 53 (sf-tep) and 1 of 29 (oneqb) were answered take, ask or change, and only 7 counters appeared in total. The search space holds thousands of legal packages (table above). Shapes at size 11 that survive both sides (sf-tep): pick plus player 6,576, picks for player 2,827, three or more pieces 625, one-for-two 29, two-for-one 6, like-for-like 2, position swap 2. At size 16 the same shapes grow (pick plus player 38,746), so more breadth finds more, but nothing new in kind: like-for-like and swaps stay rare because the engine's price window and level rules are tight for equal-value trades.
+Mostly the generator. The old inbox (`scenarios.mjs`) built one example for each of five hand-written shapes, in one direction, and showed 1 to 5 offers per team. Of those, 15 of 55 (sf-tep) and 1 of 31 (oneqb) were answered take, ask or change, and only 7 counters appeared in total. The search space holds thousands of legal packages (table above). Shapes at size 11 that survive both sides (sf-tep): pick plus player 6,576, picks for player 2,827, three or more pieces 625, one-for-two 29, two-for-one 6, like-for-like 2, position swap 2. At size 16 the same shapes grow (pick plus player 38,746), so more breadth finds more, but nothing new in kind: like-for-like and swaps stay rare because the engine's price window and level rules are tight for equal-value trades.
 
 ## What changed in generation
 
-`opportunities.mjs` now takes candidates from (a) the owner's own `findTrades` and (b) every other team's own search aimed at the owner. A trade is shown only if it is legal, keeps a quarterback, and passes acceptance for both sides: the sender's `judge` (own gain, partner plausibility) and the receiver's `answer` (take or ask). No threshold was changed. Result, per team (top three at most):
+`opportunities.mjs` now takes candidates from (a) the owner's own `findTrades` and (b) every other team's own search aimed at the owner. A trade is shown only if it is legal, keeps a quarterback, and passes acceptance for both sides. Since the repair of 2026-12-28 one rule decides for the owner: the owner's own desk must answer the trade **take** as an offer (`answer`, which counts a next-year gain at 60%); an **ask** is shown as a counter. The other team must send it (`judge`) or take it (`answer`). No threshold was changed. Result, per team (top three at most; candidates, then refused by your own desk as an offer, then by the other team):
 
-- sf-tep: 2 to 3 trades shown for every team, 0 teams empty (candidates 16 to 41, refused by the receiver 1 to 13).
-- oneqb: 3 teams get 0 trades or only a hold, 2 teams are explicitly empty with a reason; others 1 to 3.
-- Workable trades per team exceed the old inbox take/ask/change count (test "improved generation").
+- sf-tep: 3 trades for nine teams, 2 for teams 4, 8 and 12, none empty (candidates 16 to 41; refused by your desk 2 to 16, by the other team 0 to 6).
+- oneqb: 3 trades for team 2, 1 for teams 3 and 7, 0 for teams 1, 4, 5, 6, 8, 9 and 10, each with its reason on the page (candidates 1 to 13; most are refused by your own desk as an offer).
+- Before the repair the same pool showed 45 trades, 8 of which the owner's desk would have refused as offers; now 38 (36 take, 2 counters), none refused.
+- A hold card ("Not a trade") is no longer one of the three; it appears apart, only for a sell-list player whose candidate sales were checked (5 teams).
 
 ## Why counters are rare
 
@@ -35,4 +36,4 @@ Of 163 other-manager offers answered in sf-tep: take 98, ask 6, change 25, no 34
 
 ## Limits
 
-Player ceilings and floors are restatements of the desk's own limits (judgement). The hold rule is a prototype rule. The 1QB league yields few trades by its fixtures.
+Player ceilings and floors restate the desk's own limits (judgement); a player's ceiling is a per-trade allowance, not a value of the player. A pick's ceiling and floor restate its value for you and its projected worth (the lower and the higher). The hold rule is a prototype rule. The 1QB league yields few trades by its fixtures.

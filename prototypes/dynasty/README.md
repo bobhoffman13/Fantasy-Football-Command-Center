@@ -15,12 +15,23 @@ Tests: `node --test --test-timeout=120000 test/dynasty-proto.test.mjs test/direc
 - **Teams**: two invented leagues (Superflex TE-premium, 12 teams, week 9; 1QB, 10 teams, off-season). Each team shows its intended type and the engine's own label. Tap one to play as it.
 - **My team**: direction (engine label, owner override, "what if contending / rebuilding", side-by-side of what changes), competitive window, position-by-position rank against the league with
   vulnerabilities, who loses value soon, line-up and bench rank, future draft capital with the pick valuation (market price, price for this pick, expected worth, how sure).
+- **Moves**: up to three trades for your team that both sides accept (see the verdict rule below), each with one table on one price scale, the forced cuts on both sides, and the cost beyond next year. A "Not a trade" hold card stands apart and only when it has its own reason.
+- **Scenarios**: examples of accept, reject and counter, each found by search and each passing the sender check (below). A decision the search does not find twice is listed as not found.
 - **Offers**: example incoming offers built by rule for your team, plus a builder for your own. Each shows hold vs accept vs counter, the legal line-up before and after, forced cuts (with IR and taxi moves), and the six answers.
 - **Targets**: buy and sell candidates with a concrete package, the other team's direction, needs and surplus, and the six answers.
 - **Hard cases**: offers worth more on the price list that the engine does not recommend (below).
 
 The six answers on every recommendation: what to do, why, why the other manager would agree, what you give up, what could change it, how confident (low / medium / fairly high).
-A, B and C are always shown apart: **A** market price today, **B** expected value in a year, **C** value for your team. A market discount alone is never called undervaluation.
+A, B and C are always shown apart: **A** price today (trade-engine price, or list price where a table says so), **B** next-year value (the full figure and the 60% your desk counts, both labelled), **C** value for your team. A market discount alone is never called undervaluation.
+
+## Rules behind the figures
+- **One verdict per trade.** A trade is shown on Moves only if your own desk answers it **take** when it is put to you as an offer (`ownVerdict` in `opportunities.mjs`, which is `answer` in `d-trades/answer.mjs`), and the other team's desk would send or take it. An **ask** is shown as a counter: the card says to propose the better version first. The same rule decides whether you or they send first, so a recommendation does not depend on who moves first. The stricter offer rule counts a next-year gain at 60% (`OFFER.trust`); the alternative, your own search rule (`judge`, which counts it in full), let 8 of 45 trades through that your desk would refuse as offers. Result on the invented leagues: 38 trades (36 take, 2 counters), 0 contradictions.
+- **One price scale per table.** Every card and table is on the **trade-engine price** (the engine's paid-price curve, `D.worth`), and its rows add up to the headline (`cardTable`). Pick tables that use the pick valuation say **list price** in their heading and are kept separate. The two scales differ a lot for picks (one pick: 2,900 list against 831 trade-engine), so they are never mixed in one sum.
+- **One title chance.** Title chance before and after comes from the season simulation for both (`titleOf`), clamped to 0 to 100%, with the simulation's own noise as a range ("18% (17 to 20%)"). The linear slope is not shown. Playoff chance has a range too. 300 runs per team.
+- **Borderline labels.** A team label or a mode is called borderline, with the reason, when the cut lies within 2 standard errors of the simulation (`borderOf`, `NOISE_K` JUDGEMENT; one error matches the spread over 20 seeds). Advice that depends on the mode says what the engine would answer under the other mode.
+- **Headings follow the panel.** A "no" with a working change found by the search is a counter, not a reject (`verdictOf`, `headingOf`).
+- **Beyond next year.** Each card has one sentence comparing the engine's 24-month figures with its 12-month ones for what you give and what you get (`beyondYear`).
+- **Limits.** A pick's ceiling and floor are the lower of its value for you and its projected worth, and the higher; a player's ceiling is the per-trade allowance of the desk, not a valuation of the player.
 
 ## Which engine produces which number
 | Number | Source |
@@ -59,7 +70,8 @@ Pick capital is read against the league (1.4 times the middle team, or top third
 ## Known limits
 - Invented leagues, invented prices; real leagues need the adapter's data and real list values (not wired here). The engine's own texts that name the real price list are rewritten to "the invented price list".
 - A pack of several pieces for one star is valued by the engine at a discount, so the ratio on the price scale (shown first) and the engine's own ratio behind the partner's reasons can differ; the page shows both when they do. A sender rarely accepts to give "much more" on the list, so the hard cases are about 1.05 to 1.15 times, not 1.3.
-- Counteroffers are rare in the engine; the Offers view searches for one example per team when it exists. A strong team gets few plausible offers (1 to 5 per team).
+- Counteroffers are rare in the engine; the Offers view searches for one example per team when it exists. Some teams get no trade both sides accept (see `OPPORTUNITIES.md`); the page says so with the reason instead of filling the slot.
+- Scenarios: no hold example passes the sender check in the current search depth, so "hold" is listed as not found.
 - Team types are intentions; the engine's labels are pinned in the tests (the young and rebuilding teams read "rebuilding" or "asset accumulation").
 - Pick slots come from simulated team strength; no draft order is known. Tight-end and quarterback depth use a simple starter count. Season simulations use 300 runs (the lab uses 1,500).
 - Not final design: layout is for clarity only.

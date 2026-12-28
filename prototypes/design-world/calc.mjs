@@ -21,12 +21,12 @@ function plain(x, ptr, refs) {
 
 export function createStore() {
   const calcs = []; const byKey = new Map();
-  function calc(formula, inputs, env = {}) {
+  async function calc(formula, inputs, env = {}) {
     const def = FORMULAS[formula]; if (!def) throw new Error(`unknown formula ${formula}`);
     const refs = {}, raw = plain(inputs, '', refs), key = formula + JSON.stringify(raw);
     let entry = byKey.get(key);
     if (!entry) {
-      const result = JSON.parse(JSON.stringify(def.run(raw, env))); // JSON-clean, so the stored result is exactly what a reader sees
+      const result = JSON.parse(JSON.stringify(await def.run(raw, env))); // JSON-clean, so the stored result is exactly what a reader sees
       entry = { id: `c${String(calcs.length + 1).padStart(4, '0')}`, formula, inputs: raw, refs, result }; calcs.push(entry); byKey.set(key, entry);
     } else Object.assign(entry.refs, refs);
     return { id: entry.id, r: entry.result, at: (p) => { const v = getPath(entry.result, p); if (v === undefined) throw new Error(`${formula}: no result at ${p}`); return new V(v, `calc:${entry.id}#${p}`); }, v: new V(entry.result, `calc:${entry.id}#`) };

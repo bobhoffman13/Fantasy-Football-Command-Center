@@ -37,7 +37,7 @@ export function render(container, sub) {
   const activeId = getActiveLeagueId();
   const leagueBar = div({ class: 'league-bar' },
     span({ class: 'field-label' }, 'League'),
-    el('select', { class: 'select', onchange: (e) => setGlobalLeague(e.target.value) },
+    el('select', { class: 'select', 'aria-label': 'League', onchange: (e) => setGlobalLeague(e.target.value) },
       ...session.leagues.map((l) => el('option', { value: l.league_id, selected: l.league_id === activeId }, l.name))),
   );
   root.appendChild(leagueBar);

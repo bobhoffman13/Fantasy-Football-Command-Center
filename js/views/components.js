@@ -97,7 +97,7 @@ export function notifCredsCard() {
 
 function credInput(label, getValue, onChange) {
   let t = null;
-  const input = el('input', { type: 'text', class: 'input', value: getValue() || '', placeholder: label,
+  const input = el('input', { type: 'text', class: 'input', 'aria-label': `Pushover ${label}`, value: getValue() || '', placeholder: label,
     autocapitalize: 'none', autocorrect: 'off', spellcheck: false,
     oninput: (e) => { clearTimeout(t); const v = e.target.value.trim(); t = setTimeout(() => onChange(v), 500); } });
   return div({ class: 'field' }, span({ class: 'field-label' }, label), input);
@@ -121,6 +121,7 @@ export function leagueSelector(viewId, onChange, { filterCommish = false } = {})
 
   const select = el('select', {
     class: 'select',
+    'aria-label': 'League',
     onchange: (e) => {
       updateMap('lastLeagueByView', viewId, e.target.value);
       onChange(e.target.value);
@@ -154,11 +155,12 @@ export function asyncRegion(body) {
 
 // A debounced number input that persists via a setter. Avoids saving 1,10,100
 // while the user types "100". (Spec 5.2.5 / 5.4)
-export function debouncedNumberInput({ value, placeholder, min, max, onCommit, delay = 600 }) {
+export function debouncedNumberInput({ value, placeholder, label, min, max, onCommit, delay = 600 }) {
   let timer = null;
   const input = el('input', {
     type: 'number',
     class: 'input',
+    'aria-label': label || placeholder || 'Number',
     inputmode: 'numeric',
     value: value ?? '',
     placeholder: placeholder || '',

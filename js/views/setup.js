@@ -49,8 +49,8 @@ export function render(container) {
 
 function connectSection(settings, session, rerender) {
   const card = div({ class: 'card' }, sectionTitle('Sleeper account'));
-  const usernameInput = el('input', { type: 'text', class: 'input', placeholder: 'Sleeper username', value: settings.username || '', autocapitalize: 'none', autocorrect: 'off', spellcheck: false });
-  const seasonInput = el('input', { type: 'text', class: 'input season-input', inputmode: 'numeric', placeholder: 'Season', value: settings.season || SEASON_FALLBACK });
+  const usernameInput = el('input', { type: 'text', class: 'input', 'aria-label': 'Sleeper username', placeholder: 'Sleeper username', value: settings.username || '', autocapitalize: 'none', autocorrect: 'off', spellcheck: false });
+  const seasonInput = el('input', { type: 'text', class: 'input season-input', 'aria-label': 'Season', inputmode: 'numeric', placeholder: 'Season', value: settings.season || SEASON_FALLBACK });
   const status = div({ class: 'connect-status' });
 
   const connectBtn = btn({ class: 'btn btn-primary', onclick: async () => {
@@ -104,13 +104,13 @@ function leagueConfigSection(settings, session, rerender) {
     );
 
     // Commish toggle
-    const commishCb = el('input', { type: 'checkbox', checked: !!settings.commishFlags[lid] });
+    const commishCb = el('input', { type: 'checkbox', 'aria-label': `I am the commissioner of ${l.name}`, checked: !!settings.commishFlags[lid] });
     commishCb.addEventListener('change', () => {
       updateMap('commishFlags', lid, commishCb.checked ? true : undefined);
     });
 
     // Profile assignment — additive single-key update (never wipes siblings).
-    const assignSel = el('select', { class: 'select',
+    const assignSel = el('select', { class: 'select', 'aria-label': `Rankings for ${l.name}`,
       onchange: (e) => { updateMap('assignments', lid, e.target.value || undefined); rerender(); } },
       el('option', { value: '', selected: !settings.assignments[lid] }, `Default (legacy ${type})`),
       ...profiles.map((p) => el('option', { value: p.id, selected: settings.assignments[lid] === p.id }, `${p.name} (${p.type})`)),
@@ -121,7 +121,7 @@ function leagueConfigSection(settings, session, rerender) {
     const weeklySets = getWeeklySets();
     const weeklyAssigned = (settings.weeklyAssignments || {})[lid];
     const defaultSet = weeklySets.find((w) => w.id === settings.weeklyDefaultId);
-    const weeklySel = weeklySets.length ? el('select', { class: 'select',
+    const weeklySel = weeklySets.length ? el('select', { class: 'select', 'aria-label': `Weekly rankings for ${l.name}`,
       onchange: (e) => { updateMap('weeklyAssignments', lid, e.target.value || undefined); clearLookupCache(); rerender(); } },
       el('option', { value: '', selected: !weeklyAssigned },
         defaultSet ? `Default (${defaultSet.name})` : 'Default (none set)'),
@@ -185,9 +185,9 @@ function profilesSection(rerender) {
   }
 
   // New profile form
-  const nameInput = el('input', { type: 'text', class: 'input', placeholder: 'Profile name (e.g. Dynasty PPR)', value: newProfile.name,
+  const nameInput = el('input', { type: 'text', class: 'input', 'aria-label': 'Profile name', placeholder: 'Profile name (e.g. Dynasty PPR)', value: newProfile.name,
     oninput: (e) => { newProfile.name = e.target.value; } });
-  const typeSel = el('select', { class: 'select', onchange: (e) => { newProfile.type = e.target.value; } },
+  const typeSel = el('select', { class: 'select', 'aria-label': 'Profile type', onchange: (e) => { newProfile.type = e.target.value; } },
     el('option', { value: 'redraft', selected: newProfile.type === 'redraft' }, 'Redraft'),
     el('option', { value: 'dynasty', selected: newProfile.type === 'dynasty' }, 'Dynasty'),
   );
@@ -237,7 +237,7 @@ function weeklySection(rerender) {
     card.appendChild(list);
   }
 
-  const nameInput = el('input', { type: 'text', class: 'input',
+  const nameInput = el('input', { type: 'text', class: 'input', 'aria-label': 'Weekly set name',
     placeholder: 'Set name (e.g. Half PPR)', value: newWeekly.name,
     oninput: (e) => { newWeekly.name = e.target.value; } });
 
@@ -349,18 +349,18 @@ function autoRankingsSection(rerender) {
   const card = div({ class: 'card' },
     sectionTitle('Automatic rankings', 'Your PC downloads PlayerProfiler files daily; the app picks them up'));
 
-  const repoInput = el('input', { type: 'text', class: 'input', placeholder: 'owner/repository',
+  const repoInput = el('input', { type: 'text', class: 'input', 'aria-label': 'Data repository', placeholder: 'owner/repository',
     value: cfg.repo || DEFAULT_DATA_REPO, autocapitalize: 'none', autocorrect: 'off', spellcheck: false });
   const hasToken = !!getToken();
-  const tokenInput = el('input', { type: 'password', class: 'input', autocomplete: 'off',
+  const tokenInput = el('input', { type: 'password', class: 'input', 'aria-label': 'GitHub token', autocomplete: 'off',
     placeholder: hasToken ? 'Token saved — paste a new one to replace' : 'GitHub token (read-only, this repo only)' });
 
   const sets = getWeeklySets();
-  const weeklySel = el('select', { class: 'select', onchange: (e) => save({ weeklySetId: e.target.value }) },
+  const weeklySel = el('select', { class: 'select', 'aria-label': 'Weekly set for automatic rankings', onchange: (e) => save({ weeklySetId: e.target.value }) },
     el('option', { value: '', selected: !cfg.weeklySetId }, 'Default weekly set (or a new one)'),
     ...sets.map((s) => el('option', { value: s.id, selected: cfg.weeklySetId === s.id }, s.name)));
   const dynProfiles = getProfiles().filter((p) => p.type === 'dynasty');
-  const dynSel = el('select', { class: 'select', onchange: (e) => save({ dynastyProfileId: e.target.value }) },
+  const dynSel = el('select', { class: 'select', 'aria-label': 'Dynasty profile for automatic rankings', onchange: (e) => save({ dynastyProfileId: e.target.value }) },
     el('option', { value: '', selected: !cfg.dynastyProfileId }, 'New profile "PlayerProfiler Dynasty (automatic)"'),
     ...dynProfiles.map((p) => el('option', { value: p.id, selected: cfg.dynastyProfileId === p.id }, p.name)));
 

@@ -25,7 +25,7 @@ export function render(container) {
       return div({ class: 'list-row threshold-row' },
         span({}, l.name),
         debouncedNumberInput({
-          value: val, placeholder: 'e.g. 100', min: 1, max: 1000,
+          value: val, placeholder: 'e.g. 100', label: `Alert threshold for ${l.name}`, min: 1, max: 1000,
           onCommit: (n) => updateMap('thresholds', l.league_id, n == null ? undefined : n),
         }),
       );

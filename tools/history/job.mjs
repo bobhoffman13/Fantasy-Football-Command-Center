@@ -3,7 +3,7 @@
 // Reads <folder>/history-config.json ({ leagues, prices }, see snapshot.mjs). It only reads public answers of Sleeper (and of FantasyCalc
 // when prices are switched on) and writes files under <folder>/history/ plus <folder>/status.json; committing them is the caller's step.
 // It refuses any other path, so it can never touch rankings files, and any other host. It prints counts only, never league content.
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync, writeSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { snapshot, fileText, pricesOn } from './snapshot.mjs';
 
@@ -37,7 +37,16 @@ export function removeStrayParts(dir) {
   return n;
 }
 
-export async function runJob(dir, userId, { fetch: go = globalThis.fetch, pause = 5000, now, config = readConfig(dir) } = {}) {
+// Write under a temporary name, flush it to the disk, rename, flush the folder: after a power cut the real name holds the old file or the whole
+// new one, never a short one. `durable: false` skips the flushes (the year simulation writes many thousand files).
+export function writeWhole(f, text, durable = true) {
+  const fd = openSync(`${f}.part`, 'w');
+  try { writeSync(fd, text); if (durable) fsyncSync(fd); } finally { closeSync(fd); }
+  renameSync(`${f}.part`, f);
+  if (durable) { try { const d = openSync(dirname(f), 'r'); try { fsyncSync(d); } finally { closeSync(d); } } catch { /* a file system that cannot flush a folder */ } }
+}
+
+export async function runJob(dir, userId, { fetch: go = globalThis.fetch, pause = 5000, now, config = readConfig(dir), durable = true } = {}) {
   let changed = 0;
   const get = async (source, path) => {
     if (source !== 'sleeper' && !(source === 'fantasycalc' && pricesOn(config))) throw new Error(`${source} is not allowed`);
@@ -57,16 +66,14 @@ export async function runJob(dir, userId, { fetch: go = globalThis.fetch, pause 
     const f = join(dir, path), text = fileText(value);
     if (existsSync(f) && readFileSync(f, 'utf8') === text) return;
     mkdirSync(dirname(f), { recursive: true });
-    writeFileSync(`${f}.part`, text);           // never a half-written file under the real name
-    renameSync(`${f}.part`, f);
+    writeWhole(f, text, durable);                // never a half-written file under the real name
     changed++;
   };
   removeStrayParts(dir);
   let before = [], tracked = [];
   try { const s = JSON.parse(readFileSync(join(dir, 'status.json'), 'utf8')); before = s.leagues || []; tracked = s.tracked || []; } catch { /* the first run (or a damaged status.json: the configured leagues and their renewals are found again) */ }
   const r = await snapshot({ get, save, userId, before, tracked, config, ...(now ? { now } : {}) });
-  writeFileSync(join(dir, 'status.json.part'), JSON.stringify(r, null, 1) + '\n');
-  renameSync(join(dir, 'status.json.part'), join(dir, 'status.json'));
+  writeWhole(join(dir, 'status.json'), JSON.stringify(r, null, 1) + '\n', durable);
   return { ...r, changed };
 }
 

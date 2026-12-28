@@ -1,0 +1,16 @@
+# TEMPLATE, installed nowhere and enabled by nobody. Activation is the owner's decision (docs/HISTORY.md, "PC timer").
+# To install later: replace NODE (absolute path of node 22 or newer), TOOLS (a copy of tools/history at ONE reviewed commit of the app repository,
+# outside every working tree, so that what runs is what was reviewed), ARCHIVE (the local archive repository) and USER_ID (the Sleeper user id),
+# copy both files to ~/.config/systemd/user/, then `systemctl --user daemon-reload` and `systemctl --user enable --now ffcc-history.timer`.
+[Unit]
+Description=FFCC history: one daily copy of league rules, rosters and traded picks (read-only on Sleeper)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=NODE TOOLS/pc-run.mjs ARCHIVE USER_ID
+# A run takes about a minute; pc-run.mjs holds its own lock, so a manual run next to the timer does nothing.
+TimeoutStartSec=600
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes

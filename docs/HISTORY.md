@@ -35,6 +35,8 @@ Left out because they can be rebuilt: matchups, completed transactions, NFL stat
 - `tools/history/asof.mjs`: a file as it was at a moment.
 - `tools/history/simulate.mjs`: a synthetic year through the real code (see "Synthetic year").
 - `test/history.test.mjs`: 21 tests on an invented world; `test/history-year.test.mjs`: the synthetic year.
+- `tools/history/pc-run.mjs`: the same job as a PC timer would start it (lock, recovery, local commit; see "PC timer").
+  `tools/history/pc/`: unit file templates, installed nowhere. `test/history-pc.test.mjs`: 12 tests with real processes that are killed.
 
 ## Synthetic year (2026-12-26, no live data, nothing activated)
 `node tools/history/simulate.mjs [folder] [seed]` (about 15 seconds, CPU-light) drives the real job and snapshot code with a seeded fake Sleeper, a fake clock
@@ -108,6 +110,60 @@ concurrent runs (the workflow's `concurrency` is not exercised), and size on rea
 | Retrieval and restore | `asOf` reads any day; a `git bundle` restores every day | tests "asOf", "a git bundle ... restores every day" |
 | Missed runs and stale history | a failed run fails the workflow (GitHub's standard failure e-mail to the account, already on); a skipped schedule shows as a `ranAt` older than 2 days in `tools/history/check.mjs`, which every lead session runs; later an app line (`historyLine`, needs a release) | test "history check" |
 | Cost | about 1 minute a day, 30 to 35 a month | see "Open: Actions minutes" |
+
+## PC timer (owner's choice of 2026-12-27 as the first architecture; prepared and tested, NOT installed, NOT collecting)
+The owner chose the PC timer first, so that nothing depends on Actions minutes. Live collection stays off until the Sleeper question below is answered.
+
+**How it works.** A timer on the PC starts `node pc-run.mjs <archive folder> <user id>` once a day. The archive is a local git repository of its
+own, outside the app's repository, marked with an empty file `.ffcc-history-archive` and holding `history-config.json` (the leagues, prices off).
+The runner refuses any folder without the marker, any folder that looks like the app, and a config without leagues. It then:
+1. takes a lock inside `.git` (exclusive create). A second run that finds a live holder leaves at once (exit 0) and changes nothing. A holder
+   that is dead, or whose process number now belongs to another program, is taken over. A live holder older than six hours is not taken over:
+   exit 3, so that a hung run is seen and not papered over.
+2. removes a `.git/index.lock` that a killed git left (only when older than two minutes; a fresh one means git is at work: leave);
+3. checks the archive with `git fsck`; when that fails it writes nothing (exit 4) and the archive is restored from its backup;
+4. repairs what a killed run left: temporary files are removed; a saved file that is cut off is put back to the last committed copy; whole
+   files of a run that stopped half way become their own commit "History recovered <day>" without `status.json` (`check.mjs --audit` reports
+   it as a killed run); a run that had finished and only missed its commit is committed as the run it was, with its own status and date;
+5. runs the job (unchanged rules: a failed part never replaces a good file) and commits `History <day>` locally.
+It never pushes, pulls or fetches, needs no secret, and prints counts only. Exit codes: 0 done or another run active, 1 parts failed,
+2 not an archive, 3 lock held too long, 4 archive damaged.
+
+**Safe against a power cut, as far as code can be:** every saved file is written under a temporary name, flushed to the disk, renamed, and the
+folder flushed; git is told to flush what a commit needs (`core.fsync=committed`).
+
+**Tested (synthetic data, real processes, 2026-12-28):**
+| Case | Result |
+|---|---|
+| Four runs started at the same moment; again two runs with different data on top of existing history | one does the work, the others leave with exit 0, exactly one commit, tree clean, no lock left (repeated 6 times) |
+| Lock of a dead process; process number reused by another program; unreadable lock (new or old); two runs both seeing a stale lock; a fresh lock appearing between a run's two looks | taken over only when stale; a fresh lock is never cleared; a run never removes a lock that is not its own |
+| Live holder; live holder for 7 hours | busy (exit 0); stuck (exit 3), nothing changed |
+| Killed (SIGKILL) while holding the lock before writing; in the middle of the job; after the job before the commit; right after the commit | next run takes over and: nothing to repair; "recovered" commit plus its own run, audit names 1 killed run; the finished run committed with its own date and status, audit names none; nothing to repair |
+| Cut-off saved file, cut-off `status.json`, junk file, temporary files | all back at the last committed copy, nothing committed for them; a whole file next to a cut-off status is recovered as a stopped run, not as a finished one |
+| `.git/index.lock` fresh; old | run leaves; lock removed and run completes |
+| Archive with a missing git object | exit 4, files and history untouched |
+| One part fails | the rest and the status naming the failure are committed, exit 1 |
+| Every file of every commit in all of the above | no temporary file committed, every `.json` reads as JSON |
+Each of eight deliberate faults put into the runner (no live-holder check, no fsck, no recovery, damaged files kept, and so on) makes at least
+one of these tests fail.
+
+**Not proven:** a real power cut (a killed process loses nothing the system had already accepted; a power cut can, and only the flushes above
+answer that); a full disk; the real Sleeper; a year of real runs. The timer exists only while the PC and its Linux system are running;
+`Persistent=true` starts a missed run at the next start, but a day the PC was off the whole day stays a gap (reported by `check.mjs`).
+
+**What the PC timer lacks, compared with the scheduled job in the private repository:**
+- No failure e-mail. Exit codes 1, 3 and 4 show in the timer's log, and `check.mjs` (run by every lead session) reports a copy older than two
+  days. Notifications stay off by the owner's decision of 2026-12-27.
+- **No second copy (owner decision).** The scheduled job would have had the private GitHub repository as a second copy for free. A PC-only
+  archive lives on one disk. Choices: (a) a monthly `git bundle` into the PC's existing backups (already recommended above; needs no new
+  access); (b) in addition a daily plain `git push` of the archive to a private repository (costs no Actions minutes, uses the access the PC
+  already has for the rankings repository, but is a change to "never pushes" and a new place holding league data). Recommended: (a) at
+  activation, (b) only on the owner's yes.
+
+**To switch it on later (all of it the owner's yes, none of it done):** create the archive folder (`git init`, the marker file,
+`history-config.json` with the chosen leagues), copy `tools/history` at one reviewed commit to a fixed place outside every working tree,
+fill the four placeholders in `tools/history/pc/ffcc-history.service`, install and enable the timer through the PC's project tooling,
+add the archive folder to the PC's backups.
 
 ## Open: Sleeper's Terms of Use (material, back to the owner)
 The API documentation (docs.sleeper.com) offers the read-only API "free to use for non-commercial purposes", needs no key, asks to stay under

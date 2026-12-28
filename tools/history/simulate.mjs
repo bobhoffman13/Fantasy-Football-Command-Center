@@ -241,7 +241,7 @@ export async function simulateYear({ dir, seed = 20270901, days = 365, start = '
       const fetch = server(world, [...faulty, ...f.filter((x) => x.kind === 'flaky')]);
       const killed = what.includes('killed') || what.includes('killed-before-rename');
       const before = killed ? snapshotFiles(dir) : null;
-      const res = await runJob(dir, USER, { fetch, pause: 0, now: () => new Date(clock), config: config() });
+      const res = await runJob(dir, USER, { fetch, pause: 0, now: () => new Date(clock), config: config(), durable: false });
       runs.push({ label, real: new Date(real).toISOString(), failed: res.failed.length });
       if (killed && k === 0) {
         // The run died partway: some files written, one of them cut short (or a *.part never renamed), status.json not written.

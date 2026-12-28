@@ -1,0 +1,13 @@
+# TEMPLATE, installed nowhere and enabled by nobody. See ffcc-history.service.
+[Unit]
+Description=FFCC history, once a day
+
+[Timer]
+# Early morning, away from the full hour. Persistent: when the PC was off at that time the run happens at the next start
+# (the missed days themselves cannot be fetched later: they stay a gap, and check.mjs reports it).
+OnCalendar=*-*-* 03:41:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

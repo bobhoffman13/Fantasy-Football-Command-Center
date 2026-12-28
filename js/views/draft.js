@@ -134,7 +134,11 @@ async function load(leagueId, myToken) {
   };
   async function loadTradedPicks() {
     try { ingest(await getDraftTradedPicks(draftId), false); } catch { /* ignore */ }
-    try { ingest(await getLeagueTradedPicks(leagueId), true); } catch { /* ignore */ }
+    // The league list holds the future ROOKIE picks. A draft that is not rookies-only (the veteran startup draft) has its own list above: a rookie pick traded for the same season is not a startup pick.
+    const playerType = draft.settings?.player_type;
+    if (playerType == null || rookiesOnly) {
+      try { ingest(await getLeagueTradedPicks(leagueId), true); } catch { /* ignore */ }
+    }
   }
 
   // Which draft slot is on the clock at overall pick P (1-indexed).

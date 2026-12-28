@@ -170,3 +170,33 @@ export function glance(ctx) {
   });
 }
 const ord = (k) => (k % 10 === 1 && k % 100 !== 11 ? 'st' : k % 10 === 2 && k % 100 !== 12 ? 'nd' : k % 10 === 3 && k % 100 !== 13 ? 'rd' : 'th');
+
+// ---------------------------------------------------------------- scenarios: realistic offers of each of the four decisions
+const WANT = { accept: 'Accept', counter: 'Counter', hold: 'Hold', reject: 'Reject' };
+const KEEP = { accept: 'The offer helps you as it stands.', counter: 'Close, but not good enough as it stands: a changed offer would work for both sides.', hold: 'A no today that the engine itself says depends on something you have not decided (your direction, or how much of a price gap lasts).', reject: 'The offer hurts you and nothing close to it works for both sides.' };
+/**
+ * A deterministic search through the invented leagues for `per` realistic examples of each decision. Offers come from the other managers' own searches (incomingFor); every
+ * answer is the engine's (evaluateOffer). The decision for a "no" is hold when the engine says it flips under your other direction or across the measured range of what lasts; otherwise reject.
+ * `onProgress` is optional. Returns { list: [{ decision, league, me, partner, evaluation, ctx }], missing: [decision] }.
+ */
+export async function findScenarios(params, { per = 2, leagues = [['sf-tep', 12], ['oneqb', 10]], sims, onProgress = null } = {}) {
+  const got = { accept: [], counter: [], hold: [], reject: [] }, full = () => Object.values(got).every((l) => l.length >= per);
+  outer: for (const [key, n] of leagues) for (let me = 1; me <= n; me++) {
+    const ctx = openLeague(key, { me, params, ...(sims ? { sims } : {}) }); onProgress?.(`${key} team ${me}`);
+    for (const x of await incomingFor(ctx, { perSender: 3 })) {
+      const shallow = await evaluateOffer(ctx, { partner: x.partner, give: x.give, get: x.get }, { deep: false }), first = shallow.say === 'take' ? 'accept' : shallow.say === 'ask' || shallow.say === 'change' ? 'counter' : shallow.say === 'no' ? 'no' : null;
+      if (!first) continue; const want = first === 'no' ? null : first; if (want && got[want].length >= per) continue;
+      if (got[want ?? 'hold'].length >= per && got.reject.length >= per && first === 'no') continue;
+      if ([...Object.values(got).flat()].some((s) => s.league === key && s.me === me && s.partner === x.partner)) continue; // one example per pair of teams
+      const ev = await evaluateOffer(ctx, { partner: x.partner, give: x.give, get: x.get }), d = verdictOf(ev);
+      if (got[d] && got[d].length < per) got[d].push({ decision: d, league: key, me, partner: x.partner, evaluation: ev, ctx });
+      if (full()) break outer;
+    }
+  }
+  return { list: ['accept', 'reject', 'hold', 'counter'].flatMap((d) => got[d]), missing: Object.entries(got).filter(([, l]) => l.length < per).map(([d]) => d), WANT, KEEP };
+}
+/** For a counter: what the owner's rules were short by, and what the changed offer brings (the engine's own figures). null when the offer has no counter. */
+export function shortfallOf(ev) {
+  const c = ev.columns?.counter, g = ev.answers?.gap; if (!c || !g) return null;
+  return { missingPoints: g.points, missingLater: g.later, goal: g.goal, counterPoints: c.points, counterNextYear: c.nextYear, closes: (g.points <= 0.05 || c.points >= g.need.points - 1e-6) && (g.later <= 0.5 || c.nextYear >= g.need.later - 1e-6) };
+}

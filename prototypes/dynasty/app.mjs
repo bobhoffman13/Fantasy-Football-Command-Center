@@ -1,8 +1,9 @@
 // The page: draws what analysis.mjs computes. No network access except reading this repository's own static files (the engine parameters).
 import { loadParams } from './params.mjs';
-import { openLeague, teamView, targetsView, compareModes, evaluateOffer, rosterRows, picksOf, teamList, typeSignals, LABELS, TEAM_TYPES, modeWords, nameOf, playerName } from './analysis.mjs';
+import { openLeague, setPickFactors, pickFactors, DEFAULT_FACTORS, teamView, targetsView, compareModes, evaluateOffer, rosterRows, picksOf, teamList, typeSignals, LABELS, TEAM_TYPES, modeWords, nameOf, playerName } from './analysis.mjs';
 import { SCENARIOS, runScenario, runInbox } from './scenarios.mjs';
 import { LEAGUE_SPECS, LEAGUE_KEYS, INVENTED } from './leagues.mjs';
+import { opportunitiesFor, findScenarios, glance, shortfallOf, VERDICTS, VALUE_WORDS } from './opportunities.mjs';
 import * as desk from '../trade/d-trades/desk.mjs';
 
 const $ = (s) => document.querySelector(s), main = $('#main'), nav = $('#nav');
@@ -12,8 +13,8 @@ const money = (x) => `${x >= 0 ? '+' : '-'}${whole(Math.abs(x))}`;
 const tick = () => new Promise((r) => setTimeout(r, 20));
 const ul = (l) => (l.length ? `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
 
-const VIEWS = [['teams', '🏈', 'Teams'], ['team', '📋', 'My team'], ['offers', '📨', 'Offers'], ['targets', '🎯', 'Targets'], ['hard', '⚠️', 'Hard cases'], ['about', 'ℹ️', 'About']];
-const S = { league: 'sf-tep', me: 1, view: 'teams', direction: null, scenario: null, offer: null, compare: null, build: { partner: null, give: new Set(), get: new Set() }, buildResult: null, inbox: null, targets: null, hard: {}, params: null };
+const VIEWS = [['teams', '🏈', 'League'], ['team', '📋', 'My team'], ['moves', '🎯', 'Moves'], ['scenarios', '🎬', 'Scenarios'], ['offers', '📨', 'Offers'], ['more', '⚙️', 'More']];
+const S = { league: 'sf-tep', me: 1, view: 'teams', direction: null, scenario: null, offer: null, compare: null, build: { partner: null, give: new Set(), get: new Set() }, buildResult: null, inbox: null, targets: null, hard: {}, params: null, moves: null, scen: null, glance: null };
 const stateKey = () => `${S.league}|${S.me}|${S.direction}|${S.scenario}`;
 let ctxCache = { key: null, ctx: null };
 function ctx() { const k = stateKey(); if (ctxCache.key !== k) ctxCache = { key: k, ctx: openLeague(S.league, { me: S.me, params: S.params, direction: S.direction, scenario: S.scenario }) }; return ctxCache.ctx; }
@@ -32,7 +33,7 @@ const confTag = (c) => `<span class="tag ${c.level === 'low' ? 'bad' : c.level =
 function sixAnswers(a, say) {
   const sec = (title, body, open = false) => `<details ${open ? 'open' : ''}><summary>${title}</summary>${body}</details>`;
   return `<div class="say ${esc(say)}">${esc(a.do)}</div>
-  ${sec('Why?', ul(a.why), true)}${sec('Why would the other manager agree?', ul(a.theyAgree))}${sec('What am I giving up?', ul(a.givingUp))}${sec('What could change this?', ul(a.couldChange))}${sec(`How confident should I be? ${confTag(a.confidence)}`, `<p>${esc(a.confidence.text)}</p>${a.confidence.parts.length > 1 ? ul(a.confidence.parts.map((p) => `${p.level}: ${p.text}`)) : ''}`, true)}`;
+  ${sec('Why?', ul(a.why), true)}${sec('Why would the other manager agree?', ul(a.theyAgree))}${sec('What am I giving up?', ul(a.givingUp))}${sec('What could change this?', ul(a.couldChange))}${sec(`How confident should I be? ${confTag(a.confidence)}`, `<p>${esc(a.confidence.text)}</p>${a.confidence.parts?.length > 1 ? ul(a.confidence.parts.map((p) => `${p.level}: ${p.text}`)) : ''}`, true)}`;
 }
 function lineupTable(rows) {
   return `<table><thead><tr><th>Slot</th><th>Before</th><th>After</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.slot.replace('SUPER_FLEX', 'SFLEX'))}</td><td>${esc(r.before.name)} <span class="muted">${r.before.ppg.toFixed(1)}</span></td><td>${r.changed ? '<b>' : ''}${esc(r.after.name)} <span class="muted">${r.after.ppg.toFixed(1)}</span>${r.changed ? '</b>' : ''}</td></tr>`).join('')}</tbody></table>`;
@@ -71,7 +72,8 @@ const VIEW = {
     main.innerHTML = `<div class="card"><h2>Leagues and teams</h2>
       <p class="muted">${esc(INVENTED)}</p>
       <label>League <select id="leagueSel">${LEAGUE_KEYS.map((k) => `<option value="${k}" ${k === S.league ? 'selected' : ''}>${esc(LEAGUE_SPECS[k].name)} (${esc(LEAGUE_SPECS[k].short)})</option>`).join('')}</select></label></div>
-      <div class="card list"><h3>Choose which team is yours</h3>${list.map((t) => { const sig = typeSignals(c, t.id); return `<button class="item" data-me="${t.id}" ${t.id === S.me ? 'aria-current="true"' : ''}><b>${esc(t.name)}</b> <span class="muted">${t.record.wins}-${t.record.losses}</span><br><span class="tag">${esc(TEAM_TYPES[t.type].label)}</span> <span class="tag ${sig.mode === 'contend' ? 'good' : sig.mode === 'build' ? 'warn' : ''}">engine: ${esc(sig.label)}</span><br><span class="muted">${esc(TEAM_TYPES[t.type].intent)}</span></button>`; }).join('')}</div>`;
+      <div class="card"><p class="muted">Every team at a glance: contend, retool or rebuild with the engine's reason, then the window, where it is strong or weak, who is aging, and its draft capital. Tap a team to play as it.</p></div>
+      <div class="list">${(S.glance = S.glance?.key === `${S.league}|${S.me}` ? S.glance : { key: `${S.league}|${S.me}`, rows: glance(c) }).rows.map((t) => `<button class="item" data-me="${t.id}" ${t.id === S.me ? 'aria-current="true"' : ''}><b>${esc(t.name)}</b> <span class="muted">${t.record.wins}-${t.record.losses}</span> <span class="tag ${t.group === 'Contend' ? 'good' : t.group === 'Rebuild' ? 'warn' : ''}">${esc(t.group)}</span><br><span class="muted">${esc(t.reason)}</span><br><b>Window:</b> ${esc(t.window.state)}. <b>Strong:</b> ${esc(t.strengths.join(', ') || 'none')}. <b>Weak:</b> ${esc(t.weaknesses.join(', ') || 'none')}.<br><b>Risks:</b> ${esc([t.aging.length ? `aging ${t.aging.join(', ')}` : '', t.thin.length ? `thin at ${t.thin.join(', ')}` : '', t.old.length ? `old at ${t.old.join(', ')}` : ''].filter(Boolean).join('; ') || 'none flagged')}.<br><b>Picks:</b> ${t.capital.count} (${t.capital.firsts} firsts), ${ordinal(t.capital.rank)} of ${t.capital.of}, ${esc(t.capital.state)}.</button>`).join('')}</div>`;
     void picked;
   },
 
@@ -95,8 +97,48 @@ const VIEW = {
       <h3>Best of the bench</h3><table><tbody>${v.lineup.bench.map((s) => `<tr><td>${esc(s.name)} <span class="muted">${s.pos}, ${Math.floor(s.age ?? 0)}</span></td><td class="n">${s.ppg.toFixed(1)}</td></tr>`).join('')}</tbody></table></div>
     <div class="card"><h3>Future draft capital: <span class="tag ${p.state === 'substantial' ? 'good' : p.state === 'lacking' ? 'bad' : ''}">${esc(p.state)}</span></h3>
       <p>You hold ${p.held} picks (${p.own} of your own), ${ordinal(p.mine.rank)} most valuable of ${p.ranked} teams (league average ${p.average.toFixed(1)} picks). Each pick is shown three ways, never added together: the plain <b>market price</b>, the <b>price for this pick</b> given how well its slot is known, and its <b>expected worth</b> once the draft order is known.</p>
-      <table><thead><tr><th>Pick</th><th class="n">Market</th><th class="n">This pick</th><th class="n">Expected</th><th>Sure</th></tr></thead><tbody>${p.rows.filter((r) => r.status === 'open').map((r) => `<tr><td>${esc(r.label)}</td><td class="n">${whole(r.market ?? r.expected)}</td><td class="n">${whole(r.price ?? r.expected)}</td><td class="n">${whole(r.expected)}</td><td>${esc(r.sure)}</td></tr>`).join('')}</tbody></table>
+      <table><thead><tr><th>Pick</th><th class="n">Market (A)</th><th class="n">Projected worth (B)</th><th class="n">For you</th><th class="n">Ceiling</th><th class="n">Floor</th><th>Slot sure</th></tr></thead><tbody>${p.rows.filter((r) => r.status === 'open').map((r) => `<tr><td>${esc(r.label)}</td><td class="n">${whole(r.market ?? r.expected)}</td><td class="n"><b>${whole(r.expected)}</b></td><td class="n">${whole(r.utility)}</td><td class="n">${whole(r.ceiling)}</td><td class="n">${whole(r.floor)}</td><td>${esc(r.sure)}</td></tr>`).join('')}</tbody></table>
+      <p class="muted">Projected worth (B) is the primary figure; the market price (A) sits beside it. <b>For you</b> = negotiation price (D) times your factor (${esc(JSON.stringify(pickFactors()))}), an experimental assumption you can change under More. Negotiation prices (D): ${esc(p.rows.filter((r) => r.status === 'open').map((r) => `${r.label.replace(' round ', ' r')} ${whole(r.price ?? r.expected)}`).join('; '))}.</p>
+      <details><summary>Experimental: method C</summary><p class="muted">Method C (a blend of A and B by slot confidence) is kept only for comparison: ${esc(p.rows.filter((r) => r.status === 'open').map((r) => `${r.label.replace(' round ', ' r')} ${whole(r.experimental ?? r.expected)}`).join('; '))}.</p></details>
       <details><summary>How the pick prices work</summary>${ul(p.notes)}${ul([...new Set(p.rows.flatMap((r) => r.notes ?? []))])}</details></div>`;
+  },
+
+  async moves() {
+    const c = ctx(); if (!S.moves || S.moves.key !== stateKey()) S.moves = { key: stateKey(), v: await opportunitiesFor(c) };
+    const o = S.moves.v, fv = (v) => v.status !== 'open' ? `<tr><td>${esc(v.label)}</td><td colspan="5" class="muted">${esc(v.note)}</td></tr>` : `<tr><td>${esc(v.label)}</td><td class="n">${whole(v.market)}</td><td class="n">${whole(v.future)}</td><td class="n">${v.kind === 'pick' ? whole(v.utility) : `${signed(v.utility)} pts/wk`}</td><td class="n">${v.ceiling === null || v.ceiling === undefined ? '-' : whole(v.ceiling)}</td><td class="n">${v.floor === null || v.floor === undefined ? '-' : whole(v.floor)}</td></tr>`;
+    const table = (rows) => `<table><thead><tr><th></th><th class="n">${VALUE_WORDS.market}</th><th class="n">${VALUE_WORDS.future}</th><th class="n">${VALUE_WORDS.utility}</th><th class="n">${VALUE_WORDS.ceiling}</th><th class="n">${VALUE_WORDS.floor}</th></tr></thead><tbody>${rows.filter(Boolean).map(fv).join('')}</tbody></table>`;
+    const card = (x, i) => x.type === 'hold' ? `<div class="card"><h3>${i + 1}. ${esc(x.title)} <span class="tag">hold</span></h3>${sixAnswers(x.answers, 'no')}${table(x.values.give)}</div>` : `<div class="card"><h3>${i + 1}. ${esc(x.title)} <span class="tag ${x.goal === 'now' ? 'good' : 'warn'}">${x.goal === 'now' ? 'helps this season' : 'builds next year'}</span></h3>
+      <p><b>You send:</b> ${x.give.map(esc).join(', ')}<br><b>You get:</b> ${x.get.map(esc).join(', ')}<br><b>With:</b> ${esc(x.partnerName)}</p>
+      <p>Line-up ${signed(x.numbers.points)} points a week · next-year value ${money(x.numbers.nextYear)} · your title chance ${pct(x.numbers.titleBefore)} to ${pct(x.numbers.titleAfter)} · theirs ${pct(x.numbers.partnerTitleBefore)} to ${pct(x.numbers.partnerTitleAfter)}</p>
+      <p class="muted">Both sides check: ${esc(x.accept.via)}. Your desk says "${esc(x.accept.mine)}", theirs says "${esc(x.accept.theirs)}". Found by ${x.source === 'yours' ? 'your own search' : `${esc(x.partnerName)}'s own search`}.</p>
+      ${sixAnswers(x.answers, 'take')}
+      <details><summary>The five values, kept apart</summary><p class="muted">${esc(VALUE_WORDS.market)}, ${esc(VALUE_WORDS.future)}, ${esc(VALUE_WORDS.utility)}, ${esc(VALUE_WORDS.ceiling)}, ${esc(VALUE_WORDS.floor)}. Never added together. What you send:</p>${table(x.values.give)}<p class="muted">What you get:</p>${table(x.values.get)}</details>
+      <details><summary>Legal roster after the trade</summary>${lineupTable(x.roster.rows)}<p class="muted">Line-up ${x.roster.legal ? 'stays legal' : '<b>is not legal</b>'}; ${x.roster.cuts.length ? `forced cuts: ${esc(x.roster.cuts.map((k) => k.name).join(', '))}` : 'no forced cuts'}.</p></details>
+      <details><summary>Who the other manager is</summary>${ul(x.partnerView.reasons)}</details>
+      <div class="hand"><b>By hand in Sleeper (review only):</b> Trades, New trade with ${esc(x.partnerName)}: you send ${x.give.map(esc).join(', ')}; you get ${x.get.map(esc).join(', ')}.</div></div>`;
+    const list = (title, rows) => `<div class="card"><h3>${title}</h3>${rows.length ? `<ul>${rows.map((r) => `<li><b>${esc(r.label)}</b> appears in ${r.n} workable trade${r.n > 1 ? 's' : ''}.</li>`).join('')}</ul>` : '<p class="muted">None.</p>'}</div>`;
+    main.innerHTML = `<div class="card"><h2>My three best realistic opportunities</h2><p class="muted">At most three, fewer when fewer exist. A trade appears only if both managers' own desks would do it (one would send it, the other would take it as it stands) and the roster rules hold. The engine searched ${o.searched.candidates} candidate trades: ${o.searched.acceptedByBoth} passed both sides.</p></div>
+      ${o.items.map(card).join('')}
+      ${o.none ? `<div class="card"><h3>No trade works for you right now</h3>${ul(o.none.reasons)}</div>` : ''}
+      ${list('Worth acquiring', o.acquire)}${list('Worth selling', o.sell)}`;
+  },
+
+  async scenarios() {
+    if (!S.scen) S.scen = await findScenarios(S.params);
+    const sc = S.scen, fvRow = (x) => '';
+    void fvRow;
+    main.innerHTML = `<div class="card"><h2>Scenarios</h2><p class="muted">Realistic offers on the invented leagues, one decision each: ${Object.values(VERDICTS).join(', ')}. Tap one for the six answers. ${sc.missing.length ? `<b>Not found in these leagues: ${esc(sc.missing.join(', '))}.</b>` : ''}</p>
+      <div class="list">${sc.list.map((x, i) => `<button class="item" data-scen="${i}" ${S.offer === `s${i}` ? 'aria-current="true"' : ''}><span class="tag ${x.decision === 'accept' ? 'good' : x.decision === 'reject' ? 'bad' : 'warn'}">${esc(VERDICTS[x.decision])}</span> <b>${esc(nameOf(x.ctx, x.partner))}</b> to <b>${esc(nameOf(x.ctx, x.me))}</b> <span class="muted">(${esc(x.league === 'sf-tep' ? 'Superflex league' : '1QB league')})</span><br><span class="muted">${esc(x.evaluation.give.join(' + '))} for ${esc(x.evaluation.get.join(' + '))}</span></button>`).join('')}</div></div>`
+      + (typeof S.offer === 'string' && S.offer.startsWith('s') && sc.list[+S.offer.slice(1)] ? (() => { const x = sc.list[+S.offer.slice(1)], f = shortfallOf(x.evaluation); return `<div class="card"><h3>${esc(VERDICTS[x.decision])}: ${esc(sc.KEEP[x.decision])}</h3>${f ? `<p>Your rules were short by ${esc([f.missingLater > 0.5 ? `${whole(f.missingLater)} of next-year value` : '', f.missingPoints > 0.05 ? `${f.missingPoints.toFixed(1)} points a week` : ''].filter(Boolean).join(' and ') || 'nothing')}. The counter brings ${signed(f.counterPoints)} points a week and ${money(f.counterNextYear)} next year${f.closes ? ', which closes it' : ', which narrows it but does not close it'}.</p>` : ''}</div>${evaluationHtml(x.evaluation)}`; })() : '');
+  },
+
+  async more() {
+    const f = pickFactors();
+    main.innerHTML = `<div class="card"><h2>Settings: experimental assumptions</h2><p class="muted">The personal adjustment factors of the pick valuation. They are assumptions, not measurements: they change only <b>Value for you</b> of a pick (and the ceiling and floor built on it). Market price, projected worth, negotiation price and every verdict stay as they are. They reset when you reload.</p>
+      <label>Win now factor <input id="fContend" type="number" step="0.01" min="0.5" max="1.5" value="${f.contend}"></label><br>
+      <label>Build factor <input id="fBuild" type="number" step="0.01" min="0.5" max="1.5" value="${f.build}"></label><br>
+      <button class="btn" id="fApply">Apply</button> <button class="btn alt" id="fReset">Reset to ${DEFAULT_FACTORS.contend} and ${DEFAULT_FACTORS.build}</button><p id="fMsg" class="muted" role="status"></p></div>
+    <div class="card list"><h3>More views</h3><button class="item" data-view="targets"><b>Targets</b><br><span class="muted">Buy and sell candidates with the three-value cards.</span></button><button class="item" data-view="hard"><b>Hard cases</b><br><span class="muted">Offers that look good on price but are not.</span></button><button class="item" data-view="about"><b>About</b></button></div>`;
   },
 
   async offers() {
@@ -158,9 +200,12 @@ const ordinal = (k) => `${k}${suffix(k)}`;
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.view) return go(b.dataset.view);
-  if (b.dataset.me) { S.me = +b.dataset.me; S.direction = null; S.scenario = null; S.offer = null; S.buildResult = null; S.build = { partner: null, give: new Set(), get: new Set() }; return go('team'); }
+  if (b.dataset.me) { S.me = +b.dataset.me; S.direction = null; S.scenario = null; S.offer = null; S.moves = null; S.buildResult = null; S.build = { partner: null, give: new Set(), get: new Set() }; return go('team'); }
   if (b.dataset.scn !== undefined && b.closest('.seg')) { S.scenario = b.dataset.scn || null; return go('team'); }
   if (b.id === 'cmpBtn') { b.textContent = 'Working...'; await tick(); S.compare = compareModes(S.league, S.me, S.params, { direction: S.direction }); return go('team'); }
+  if (b.dataset.scen !== undefined) { S.offer = `s${b.dataset.scen}`; return go('scenarios'); }
+  if (b.id === 'fApply') { try { setPickFactors({ contend: +$('#fContend').value, build: +$('#fBuild').value }); S.moves = null; return go('more'); } catch (err) { $('#fMsg').textContent = err.message; return; } }
+  if (b.id === 'fReset') { setPickFactors(DEFAULT_FACTORS); S.moves = null; return go('more'); }
   if (b.dataset.offer !== undefined) { S.offer = +b.dataset.offer; return go('offers', { scroll: 'answer' }); }
   if (b.id === 'bGo') {
     const B = S.build; if (!B.give.size || !B.get.size) { S.buildResult = null; alert('Choose at least one piece on each side.'); return; }
@@ -169,7 +214,7 @@ document.addEventListener('click', async (e) => {
 });
 document.addEventListener('change', async (e) => {
   const t = e.target;
-  if (t.id === 'leagueSel') { S.league = t.value; S.me = 1; S.direction = null; S.scenario = null; S.offer = null; S.buildResult = null; S.compare = null; S.build = { partner: null, give: new Set(), get: new Set() }; return go('teams'); }
+  if (t.id === 'leagueSel') { S.league = t.value; S.me = 1; S.moves = null; S.glance = null; S.direction = null; S.scenario = null; S.offer = null; S.buildResult = null; S.compare = null; S.build = { partner: null, give: new Set(), get: new Set() }; return go('teams'); }
   if (t.id === 'dirSel') { S.direction = t.value || null; S.compare = null; return go('team'); }
   if (t.id === 'bPartner') { S.build = { partner: +t.value, give: new Set(S.build.give), get: new Set() }; S.buildResult = null; return go('offers'); }
   if (t.matches('input[data-side]')) { const set = S.build[t.dataset.side]; if (t.checked) set.add(t.value); else set.delete(t.value); }

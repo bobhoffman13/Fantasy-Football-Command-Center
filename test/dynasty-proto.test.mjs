@@ -246,3 +246,89 @@ test('invented data only: no real names leak into the league files', () => {
   assert.match(text, /INVENTED/);
   assert.doesNotMatch(text, /sleeper\.app|fantasycalc\.com|api\./i);
 });
+
+// ---- 9. Dynasty General Manager layer: opportunities, scenarios, five values, no-opportunity reasons (prototypes/dynasty/opportunities.mjs, funnel.mjs, OPPORTUNITIES.md)
+import { opportunitiesFor, acceptance, findScenarios, shortfallOf, fiveValues, glance, deskOf, verdictOf } from '../prototypes/dynasty/opportunities.mjs';
+import { funnel, GATES } from '../prototypes/dynasty/funnel.mjs';
+import { setPickFactors, pickFactors, DEFAULT_FACTORS, evaluateOffer as evalOffer } from '../prototypes/dynasty/analysis.mjs';
+import { answer } from '../prototypes/trade/d-trades/answer.mjs';
+import { sidesOf, keyOf } from '../prototypes/trade/d-trades/trades.mjs';
+
+const SAMPLE = [['sf-tep', 1], ['sf-tep', 5], ['sf-tep', 9], ['oneqb', 7]];
+test('every surfaced opportunity passes both sides\' acceptance, on desks opened fresh, and the roster rules', async () => {
+  for (const [key, me] of SAMPLE) {
+    const c = openLeague(key, { me, params }), o = await opportunitiesFor(c), trades = o.items.filter((i) => i.type === 'trade');
+    assert.ok(trades.length <= 3, 'at most three');
+    for (const it of trades) {
+      const D = c.D, Dp = openLeague(key, { me: it.partner, params }).D, mine = answer(D, it.trade), theirs = answer(Dp, it.trade);
+      assert.deepEqual(D.problems(it.trade), [], `${key}:${me} legal`);
+      const youSend = !!(D.judge(it.trade, 'now') ?? D.judge(it.trade, 'later')) && ['take', 'ask'].includes(theirs.say), theySend = !!(Dp.judge(it.trade, 'now') ?? Dp.judge(it.trade, 'later')) && ['take', 'ask'].includes(mine.say);
+      assert.ok(youSend || theySend, `${key}:${me} ${it.id}: one side sends, the other takes`);
+      assert.equal(it.accept.ok, true); assert.equal(acceptance(c, it.trade, it.partner).ok, true);
+      assert.ok(it.roster.legal, 'line-up stays legal');
+    }
+    assert.equal(new Set(trades.map((t) => t.partner)).size, trades.length, 'one trade per partner');
+  }
+});
+test('the title chances shown are the engine\'s own before and after numbers', async () => {
+  for (const [key, me] of SAMPLE.slice(0, 3)) {
+    const c = openLeague(key, { me, params }), o = await opportunitiesFor(c);
+    for (const it of o.items.filter((i) => i.type === 'trade')) {
+      const u = openLeague(key, { me, params }).D.evaluate(it.trade)[me].utility;
+      assert.equal(it.numbers.titleBefore, u.titleBefore); assert.ok(Math.abs(it.numbers.titleAfter - (u.titleBefore + u.title)) < 1e-12);
+      assert.equal(it.numbers.points, u.lineupPerWeek);
+    }
+  }
+});
+test('a team with no workable trade says so and why (never an empty screen, never a filler)', async () => {
+  const c = openLeague('oneqb', { me: 1, params }), o = await opportunitiesFor(c);
+  assert.equal(o.items.filter((i) => i.type === 'trade').length, 0); assert.ok(o.none && o.none.reasons.length >= 2, 'reasons given');
+  assert.match(o.none.reasons.join(' '), /package pairs the engine looked at/); assert.match(o.none.reasons.join(' '), /short|no rival|spare/i);
+  for (const [key, me] of [['oneqb', 5], ['oneqb', 2], ['sf-tep', 3]]) { const x = await opportunitiesFor(openLeague(key, { me, params })); if (!x.items.some((i) => i.type === 'trade')) assert.ok(x.none?.reasons.length, `${key}:${me}`); else assert.equal(x.none, null); }
+});
+test('improved generation: the old five-rule inbox never reached what the two-sided search finds', async () => {
+  const c = openLeague('sf-tep', { me: 9, params }), o = await opportunitiesFor(c), old = await runInbox(c);
+  assert.ok(o.searched.acceptedByBoth > old.length, `${o.searched.acceptedByBoth} workable trades against ${old.length} rule-built offers`);
+  assert.ok(o.searched.candidates >= o.searched.acceptedByBoth);
+});
+test('the four decisions each occur at least twice across the invented leagues, and a counter shows its changed offer and the shortfall it closes', async () => {
+  const sc = await findScenarios(params, { per: 2 }), by = (d) => sc.list.filter((x) => x.decision === d);
+  assert.deepEqual(sc.missing, []);
+  for (const d of ['accept', 'reject', 'hold', 'counter']) assert.ok(by(d).length >= 2, `${d}: ${by(d).length}`);
+  for (const x of sc.list) assert.equal(verdictOf(x.evaluation), x.decision);
+  for (const x of by('counter')) { const f = shortfallOf(x.evaluation); assert.ok(f, 'shortfall'); assert.ok(x.evaluation.columns.counter.give.length && x.evaluation.columns.counter.get.length, 'changed offer'); assert.ok(f.missingPoints > 0.05 || f.missingLater > 0.5 || x.evaluation.say === 'ask'); }
+  for (const x of by('hold')) assert.ok(x.evaluation.answers.rangeFlips || !x.evaluation.answers.flips[0].same);
+});
+test('the personal factors change only personalised pick values, never the market, projected, negotiation prices or any verdict', async () => {
+  const c = openLeague('sf-tep', { me: 1, params }), before = picksView(c).rows.filter((r) => r.status === 'open'), o1 = await opportunitiesFor(c), ids1 = o1.items.map((i) => i.id);
+  try {
+    setPickFactors({ contend: 0.7, build: 1.3 }); assert.equal(pickFactors().contend, 0.7);
+    const after = picksView(c).rows.filter((r) => r.status === 'open'), o2 = await opportunitiesFor(c);
+    assert.equal(after.length, before.length); let moved = 0;
+    for (let i = 0; i < before.length; i++) {
+      for (const k of ['market', 'price', 'expected', 'experimental', 'confidence']) assert.equal(after[i][k], before[i][k], k);
+      assert.ok(Math.abs(after[i].utility / before[i].utility - 0.7 / 0.85) < 1e-9); moved++;
+    }
+    assert.ok(moved > 0); assert.deepEqual(o2.items.map((i) => i.id), ids1); assert.equal(o2.searched.acceptedByBoth, o1.searched.acceptedByBoth);
+    assert.throws(() => setPickFactors({ contend: 9 }), /0.5 to 1.5/);
+  } finally { setPickFactors(DEFAULT_FACTORS); }
+  assert.deepEqual(pickFactors(), { ...DEFAULT_FACTORS, middle: 1 });
+});
+test('five values stay apart: a pick has market, projected worth, value for you, ceiling <= floor; a player has points, ceiling and floor', () => {
+  const c = openLeague('sf-tep', { me: 1, params }), pk = c.D.team.get(1).picks.map(keyOf).map((k) => fiveValues(c, k, 'sell')).filter((v) => v.status === 'open');
+  assert.ok(pk.length); for (const v of pk) { for (const k of ['market', 'future', 'utility', 'ceiling', 'floor', 'negotiation', 'experimental']) assert.ok(Number.isFinite(v[k]), k); assert.ok(v.ceiling <= v.floor + 1e-9); }
+  const p = fiveValues(c, c.D.team.get(1).players[0], 'sell'); assert.equal(p.kind, 'player'); assert.ok(p.market > 0 && Number.isFinite(p.future) && p.floor >= 0);
+});
+test('funnel: gates only ever narrow, the engine\'s thresholds are read from the desk, and the answer stats hook changes no answer', async () => {
+  const c = openLeague('sf-tep', { me: 4, params }), f = funnel(c.D, { size: 8 });
+  for (let i = 1; i < GATES.length; i++) assert.ok(f.gate[GATES[i]] <= f.gate[GATES[i - 1]] || GATES[i] === 'size', `${GATES[i]} <= ${GATES[i - 1]}`);
+  assert.ok(f.gate.partner >= f.gate.legal);
+  const inc = [...(await opportunitiesFor(c)).pool].slice(0, 6);
+  for (const x of inc) { const st = {}, a = answer(c.D, x.trade, { stats: st }), b = answer(c.D, x.trade); assert.equal(a.say, b.say); if (a.say === 'no' || a.say === 'change') assert.ok(st.variants >= st.partnerLevel && st.partnerLevel >= st.ownerGoal && st.ownerGoal >= st.fairRatio); }
+});
+test('every team at a glance has contend / retool / rebuild with the engine\'s reason, a window, picks', () => {
+  for (const key of Object.keys(LEAGUE_SPECS)) { const rows = glance(openLeague(key, { me: 1, params })); assert.equal(rows.length, LEAGUE_SPECS[key].n);
+    for (const r of rows) { assert.ok(['Contend', 'Retool', 'Rebuild'].includes(r.group)); assert.ok(r.reason.length > 20 && r.window.text && r.capital.of === rows.length); }
+    assert.ok(rows.some((r) => r.group === 'Contend') && rows.some((r) => r.group === 'Rebuild')); }
+});
+void deskOf; void evalOffer; void sidesOf;

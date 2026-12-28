@@ -2,7 +2,7 @@
 // marked "todo", so they neither fail nor count as passed. Repaired one? Delete its id here, then the test counts.
 import { test } from 'node:test';
 
-const OPEN = ["A2-08","A2-19","A2-20","A2-21","A2-26","A2-27","A2-28","A2-50","A3-17","A3-55","A3-35","A3-13","A3-10","A3-45"];
+const OPEN = ["A2-08","A2-19","A2-20","A2-21","A2-26","A2-27","A2-28","A2-50","A3-17","A3-55","A3-10","A3-45"];
 
 // run() returns whatever the app produces; want(result) says what is right (now(result) described the defect).
 export function defect(id, title, { run, want }) {

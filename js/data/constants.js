@@ -62,6 +62,7 @@ export const SNOOZE_FORGET_DAYS = 60;
 export const PLAYERS_CACHE_MS = 24 * 60 * 60 * 1000; // 24h
 export const GET_CACHE_MS = 5 * 60 * 1000; // 5m
 export const ACTIVITY_POLL_MS = 5 * 60 * 1000; // 5m
+export const ACTIVITY_CHECK_CACHE_MS = 4 * 60 * 1000; // must stay below ACTIVITY_POLL_MS
 
 export const NAV_AREAS = [
   { id: 'home', label: 'Home', icon: '🏠' },

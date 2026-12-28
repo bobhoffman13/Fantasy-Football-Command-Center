@@ -5,7 +5,7 @@
 // - Graceful errors; offline awareness.
 
 import { idbGet, idbSet } from '../lib/idb.js';
-import { GET_CACHE_MS, PLAYERS_CACHE_MS, SEASON_FALLBACK } from '../data/constants.js';
+import { GET_CACHE_MS, ACTIVITY_CHECK_CACHE_MS, PLAYERS_CACHE_MS, SEASON_FALLBACK } from '../data/constants.js';
 
 const BASE = 'https://api.sleeper.app/v1';
 
@@ -24,7 +24,9 @@ export class ApiError extends Error {
 
 // Core GET with dedup + short cache. cacheMs=0 disables caching. usable: an answer of the wrong shape is no answer.
 const isList = (x) => Array.isArray(x);
-async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeoutMs = 10000, usable = () => true } = {}) {
+// keep: the answer is also saved on the phone, so a start without a connection still knows it (up to a week old).
+const KEEP_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeoutMs = 10000, usable = () => true, keep = false } = {}) {
   const url = `${BASE}${path}`;
 
   const cached = memCache.get(url);
@@ -32,8 +34,19 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeout
 
   if (inFlight.has(url)) return inFlight.get(url);
 
+  // The old answer for when Sleeper cannot be reached: the one in memory, else (keep) the one saved on the phone. Its real age stays in memCache.
+  const fallback = async () => {
+    if (cached) return cached.data;
+    if (!keep) return undefined;
+    const saved = await idbGet('http:' + url);
+    if (!saved || !usable(saved.data) || Date.now() - saved.ts > KEEP_MAX_AGE_MS) return undefined;
+    memCache.set(url, { ts: saved.ts, data: saved.data });
+    return saved.data;
+  };
+
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    if (cached) return cached.data; // stale-but-better-than-nothing
+    const old = await fallback(); // stale-but-better-than-nothing
+    if (old !== undefined) return old;
     throw new ApiError('You appear to be offline.', { offline: true });
   }
 
@@ -42,7 +55,8 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeout
     try {
       res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(timeoutMs) });
     } catch (err) {
-      if (cached) return cached.data;
+      const old = await fallback();
+      if (old !== undefined) return old;
       throw new ApiError('Network error reaching Sleeper. Check your connection.', { offline: true });
     }
     if (res.status === 404) {
@@ -50,7 +64,7 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeout
       throw new ApiError('Not found.', { status: 404 });
     }
     if (!res.ok) {
-      if (cached && (res.status === 429 || res.status >= 500)) return cached.data;
+      if (res.status === 429 || res.status >= 500) { const old = await fallback(); if (old !== undefined) return old; }
       throw new ApiError(`Sleeper API error (${res.status}). Try again shortly.`, { status: res.status });
     }
     let data;
@@ -60,10 +74,12 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeout
       throw new ApiError('Sleeper returned an unexpected response.');
     }
     if (!usable(data)) {
-      if (cached) return cached.data;
+      const old = await fallback();
+      if (old !== undefined) return old;
       throw new ApiError('Sleeper sent an empty answer. Try again shortly.');
     }
     if (cacheMs > 0) memCache.set(url, { ts: Date.now(), data });
+    if (keep) idbSet('http:' + url, { ts: Date.now(), data }); // fire and forget
     return data;
   })();
 
@@ -132,21 +148,21 @@ export async function getWeekGames({ type, season, week } = {}) {
 export async function getUser(username) {
   const trimmed = (username || '').trim(); // mobile keyboards add trailing spaces
   if (!trimmed) throw new ApiError('Please enter a username.');
-  const data = await get(`/user/${encodeURIComponent(trimmed)}`, { allow404Null: true });
+  const data = await get(`/user/${encodeURIComponent(trimmed)}`, { allow404Null: true, keep: true });
   if (!data || !data.user_id) throw new ApiError(`No Sleeper user named "${trimmed}".`);
   return data;
 }
 
 export function getLeagues(userId, season = SEASON_FALLBACK) {
-  return get(`/user/${userId}/leagues/nfl/${season}`, { usable: isList });
+  return get(`/user/${userId}/leagues/nfl/${season}`, { usable: isList, keep: true });
 }
 
 export function getRosters(leagueId) {
-  return get(`/league/${leagueId}/rosters`, { usable: (x) => isList(x) && x.length > 0 });
+  return get(`/league/${leagueId}/rosters`, { usable: (x) => isList(x) && x.length > 0, keep: true });
 }
 
 export function getLeagueUsers(leagueId) {
-  return get(`/league/${leagueId}/users`, { usable: isList });
+  return get(`/league/${leagueId}/users`, { usable: isList, keep: true });
 }
 
 export function getMatchups(leagueId, week) {
@@ -154,7 +170,7 @@ export function getMatchups(leagueId, week) {
 }
 
 export function getTransactions(leagueId, week) {
-  return get(`/league/${leagueId}/transactions/${week}`);
+  return get(`/league/${leagueId}/transactions/${week}`, { cacheMs: ACTIVITY_CHECK_CACHE_MS }); // shorter than the 5-minute poll, or every second check only reads this copy
 }
 
 // --- Drafts ---

@@ -84,9 +84,33 @@ export function getState() {
 
 // --- settings ---
 
-function persistSettings() {
+// Two open windows share one saved copy. A save writes only what THIS window changed since it last read or wrote
+// (compared with `seen`), on top of what is saved now, so the other window's change is not lost.
+// whole: a restore or wipe replaces everything on purpose.
+let seen = JSON.stringify(state.settings);
+const isMap = (v) => v && typeof v === 'object' && !Array.isArray(v);
+function persistSettings({ whole = false } = {}) {
   try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+    let out = state.settings;
+    if (!whole) {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY)); } catch { /* unreadable: write ours whole */ }
+      if (isMap(saved)) {
+        const before = JSON.parse(seen);
+        out = { ...saved };
+        for (const [k, v] of Object.entries(state.settings)) {
+          if (JSON.stringify(v) === JSON.stringify(before[k])) continue; // not changed here
+          if (isMap(v) && isMap(before[k]) && isMap(saved[k])) { // a map: only the entries changed here
+            const m = { ...saved[k] };
+            for (const [kk, vv] of Object.entries(v)) if (JSON.stringify(vv) !== JSON.stringify(before[k][kk])) m[kk] = vv;
+            for (const kk of Object.keys(before[k])) if (!(kk in v)) delete m[kk];
+            out[k] = m;
+          } else out[k] = v;
+        }
+      }
+    }
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(out));
+    seen = JSON.stringify(state.settings);
   } catch { /* storage may be full or blocked; app still works in-memory */ }
 }
 
@@ -552,6 +576,7 @@ export async function loadPersisted() {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (raw) state.settings = { ...defaultSettings(), ...checkedSettings(JSON.parse(raw)).good };
   } catch { /* ignore corrupt settings */ }
+  seen = JSON.stringify(state.settings);
   for (const [key, set] of [[PROFILES_IDB_KEY, (v) => { state.profiles = v; }], [WEEKLY_IDB_KEY, (v) => { state.weeklySets = v; }]]) {
     try {
       const v = await idbGet(key, { strict: true });
@@ -570,6 +595,7 @@ export async function clearAllData() {
   await idbClearAll();
   unread.clear();                     // a wipe is meant: nothing stored to keep
   state.settings = defaultSettings();
+  seen = JSON.stringify(state.settings);
   state.profiles = [];
   state.weeklySets = [];
   state.session = { leagues: [], nflState: state.session.nflState, online: state.session.online };
@@ -611,7 +637,7 @@ export async function importBackup(data) {
   unread.clear();                     // a restore replaces the lists on purpose
   // What this phone has downloaded is not in the file: ask again.
   state.settings.autoRankings = { ...state.settings.autoRankings, applied: {}, held: {}, lastCheck: 0, lastResult: null };
-  persistSettings();
+  persistSettings({ whole: true });
   state.profiles = Array.isArray(data.profiles) ? data.profiles : [];
   await persistProfiles();
   // Backups predating weekly rankings simply have no sets to restore.

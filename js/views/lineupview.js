@@ -435,6 +435,7 @@ function reasonLine(inP, outP, isWeekly) {
     const a = inP.weekly?.proj, b = outP.weekly?.proj;
     if (a == null || b == null) return null;
     // The player coming out cannot play (Out, on bye, IR): that is the reason, not the points.
+    if (outP.startable === false && outP.questionable) return div({ class: 'muted small swap-why' }, `${outP.name} is Questionable and can play: your risk setting sits Questionable players.`);
     if (outP.startable === false) return div({ class: 'muted small swap-why' }, `${outP.name} cannot play this week${outP.reason ? ` (${outP.reason})` : ''}.`);
     if (a < b) return null; // never "-7.0 more points"
     const gap = (a - b).toFixed(1);

@@ -69,10 +69,12 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
     `ops/preview/preview.sh serve`. Exact address and notes: `~/.local/share/ffcc-private/preview/README.md`. Development HQ advised this set-up.
   - B finalists: brief and five addenda written (`~/.local/share/ffcc-private/design-round3/`); frozen dataset v2 in work on lead/design-world. Designers not started.
   - C dynasty GM experience: engineer working on lead/dynasty-proto. Not reviewed yet.
-  - D defects: lead/defects, 13 of 21 repaired (585 tests, 577 pass, 0 fail, 8 todo; checked by the lead). Independent review found 4 things to fix
-    (alert exit code loses state in Actions; service-worker mixed versions; draft trades skipped too broadly; capped target alerts lost): being corrected.
-    7 left need owner decisions (trade valuation rules, part of C), 1 has a wrong assertion (A3-17). Nothing released.
-  - D pick-forecast stress test, trade and title-chance review: not started.
+  - D defects: lead/defects dbb0398 (pushed, not released), 13 of 21 repaired, independently reviewed, the 4 review findings corrected with tests
+    (591 tests, 583 pass, 0 fail, 8 todo; checked by the lead). Table and known limits: docs/DEFECTS-RECONCILIATION.md on that branch.
+    7 left need owner decisions (trade valuation rules, part of C), 1 has a wrong assertion (A3-17). Not run: a live Actions run, real Pushover or Sleeper.
+  - Interruption 2026-12-27 about 21:10 to 22:30 PST: the agents' sign-in expired and all three stopped; resumed 22:33 from their commits
+    (design-world 06c8cf3 wip, dynasty-proto 8771e68, pick-value stress.mjs uncommitted).
+  - D pick-forecast stress test: engineer working on lead/pick-value. Trade and title-chance review: not started (after C lands).
   - FantasyCalc: published method and terms read; note and a draft inquiry (not sent) in `~/.local/share/ffcc-private/reviews/FANTASYCALC-2026-12-27.md`.
     Finding: the published app probably does not meet their attribution terms (no link in the initial HTML; not on every page). Proposal only.
   - Not started: confirmed draft positions; archive PC-timer architecture with concurrent, interrupted-write and recovery tests.

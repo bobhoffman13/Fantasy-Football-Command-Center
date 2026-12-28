@@ -154,3 +154,43 @@ test('cardTable on a trade that is not on the screen reconciles too (cuts and pi
   const { ctx, o } = await movesOf('sf-tep', 4);
   for (const x of o.pool.slice(0, 8)) { const t = cardTable(ctx, x.trade), e = ctx.D.evaluate(x.trade)[ctx.me]; assert.ok(Math.abs(t.total.effect - e.longTerm.price12) < 1e-6); }
 });
+
+// ---- 9. who moves first (lead's check after the repair)
+// A trade the partner would only make if they proposed it themselves (their desk, answering it as an offer, does not take it) must not be worded as "Propose to ...".
+const ALL_TEAMS = [...Array.from({ length: 12 }, (_, i) => ['sf-tep', i + 1]), ...Array.from({ length: 10 }, (_, i) => ['oneqb', i + 1])];
+test('who moves first: a card never tells you to propose a trade the partner would turn down as an offer; your own proposals come first', async () => {
+  let theirs = 0, yours = 0;
+  for (const [key, me] of ALL_TEAMS) {
+    const { o } = await movesOf(key, me);
+    let seenTheirs = false;
+    for (const x of o.items) {
+      assert.ok(x.firstMove === 'theirs' || x.firstMove === 'yours', 'every card says who moves first');
+      assert.equal(x.firstMove, x.accept.via === 'they propose' ? 'theirs' : 'yours');
+      if (x.firstMove === 'theirs') {
+        theirs++; seenTheirs = true;
+        assert.doesNotMatch(x.answers.do, /^Propose to /, `${key} ${me} -> ${x.partner}: told to propose what the partner would not take as an offer`);
+        assert.match(x.answers.do, /^Do not count on a yes if you send this yourself/); assert.match(x.answers.theyAgree[0], /^Only if the offer comes from them/);
+      } else {
+        yours++; assert.ok(!seenTheirs, `${key} ${me}: a trade you can propose is listed after one only they can offer`);
+        if (!x.counter) assert.match(x.answers.do, /^Propose to /);
+      }
+    }
+  }
+  assert.ok(theirs > 0 && yours > 0, 'both kinds were checked');
+});
+test('every shown trade says what happens beyond next year, also player for player', async () => {
+  let plain = 0;
+  for (const [key, me] of ALL_TEAMS) {
+    const { ctx, o } = await movesOf(key, me);
+    for (const x of o.items) {
+      const b = beyondYear(ctx, x.trade); assert.ok(b && /^Beyond next year: in the second year/.test(b.text), `${key} ${me} -> ${x.partner}: no beyond-a-year sentence`);
+      assert.ok(x.answers.givingUp.includes(b.text));
+      if (!('picksOut' in b)) {
+        plain++; const sd = sidesOf(x.trade).get(me), D = ctx.D, r = (l) => l.reduce((s, a) => s + D.worth(a).engine.longTerm.price24, 0) / l.reduce((s, a) => s + D.worth(a).engine.longTerm.price12, 0);
+        assert.ok(Math.abs(b.out - r(sd.gives)) < 1e-9 && Math.abs(b.in - r(sd.gets)) < 1e-9, 'the two ratios are the engine\'s 24-month over 12-month figures');
+        assert.match(b.text, b.in - b.out > 0.02 ? /looks better after the first year/ : b.out - b.in > 0.02 ? /looks worse after the first year/ : /changes little/);
+      }
+    }
+  }
+  assert.ok(plain > 0, 'a trade without the picks-against-players shape was checked');
+});

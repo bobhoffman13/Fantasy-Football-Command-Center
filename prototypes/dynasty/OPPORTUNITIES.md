@@ -26,6 +26,10 @@ Mostly the generator. The old inbox (`scenarios.mjs`) built one example for each
 - Before the repair the same pool showed 45 trades, 8 of which the owner's desk would have refused as offers; now 38 (36 take, 2 counters), none refused.
 - A hold card ("Not a trade") is no longer one of the three; it appears apart, only for a sell-list player whose candidate sales were checked (5 teams).
 
+**Who moves first (lead's check, 2026-12-28).** "Passes acceptance for the partner" has two forms: the partner takes it as an offer from you ("you propose"), or the partner's own search would send it ("they propose"). In the second form the partner's desk often does not take the same trade as a received offer, because a received offer counts next-year gain at 60%. Such a card therefore no longer says "Propose to ...": it says not to count on a yes if you send it, carries the chip "only if they offer it" and `firstMove: 'theirs'`, and is chosen only after the trades you can propose yourself. In the two invented leagues: 38 trades shown, 34 you can propose, 4 only if they offer.
+
+**Beyond next year.** Every shown trade states the second year: picks against players where they go opposite ways, otherwise everything sent against everything received (the engine's 24-month over 12-month figures).
+
 ## Why counters are rare
 
 Of 163 other-manager offers answered in sf-tep: take 98, ask 6, change 25, no 34 (oneqb 29: take 9, change 8, no 12). The counter search tried 17,146 variants in sf-tep; 4,621 failed the partner level, 874 the owner goal, 710 the fair ratio; 248 reached the exact check and 49 passed. So a counter needs a one or two piece change that keeps the asked-for piece AND satisfies both sides; that is a narrow target, so counters are rare by construction, not by a bug. Rule-built one-for-one offers almost never hit it (1 in about 100).

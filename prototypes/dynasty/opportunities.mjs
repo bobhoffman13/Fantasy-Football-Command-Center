@@ -97,7 +97,7 @@ export function cardTable(ctx, trade, e = ctx.D.evaluate(trade)) {
   return { scale: SCALES.engine, rows, total, headline: { give: m.market.give, get: m.market.get, nextYear: m.longTerm.price12 }, listRows };
 }
 
-/** Beyond one year: the engine's 24-month figures against its 12-month ones (a ratio, so the scale cancels): one plain sentence when picks go one way and players the other. null otherwise. */
+/** Beyond one year: the engine's 24-month figures against its 12-month ones (a ratio, so the scale cancels): one plain sentence: picks against players when they go opposite ways, otherwise everything sent against everything received. null only when a side has no next-year value. */
 export function beyondYear(ctx, trade) {
   const { D, me } = ctx, sd = sidesOf(trade).get(me), keep = (l) => { const y1 = sum(l, (a) => D.worth(a).engine.longTerm.price12); return y1 > 0 ? sum(l, (a) => D.worth(a).engine.longTerm.price24) / y1 : null; };
   const men = (l) => l.filter((a) => !isPick(a)), pk = (l) => l.filter(isPick);
@@ -106,7 +106,8 @@ export function beyondYear(ctx, trade) {
     return { picks: a, players: b, picksOut, text: `Beyond next year: in the second year (the engine's 24-month figures against its 12-month ones) ${who[0]} go to about ${pct(a)} of their next-year value and ${who[1]} to about ${pct(b)}, so ${worse ? (picksOut ? 'the cost of this trade keeps growing after the first year' : 'the gain from this trade keeps growing after the first year') : 'the difference does not grow after the first year'}.` }; };
   if (pk(sd.gives).length && men(sd.gets).length) return say(pk(sd.gives), men(sd.gets), true);
   if (pk(sd.gets).length && men(sd.gives).length) return say(pk(sd.gets), men(sd.gives), false);
-  return null;
+  const out = keep(sd.gives), inn = keep(sd.gets); if (out === null || inn === null) return null;
+  return { out, in: inn, text: `Beyond next year: in the second year (the engine's 24-month figures against its 12-month ones) what you send goes to about ${pct(out)} of its next-year value and what you get to about ${pct(inn)}, so ${inn < out - 0.02 ? 'this trade looks worse after the first year than the one-year figures show' : inn > out + 0.02 ? 'this trade looks better after the first year than the one-year figures show' : 'the second year changes little'}.` };
 }
 
 /** Everything the screen shows for one surfaced trade. p: a findTrades result. */
@@ -115,12 +116,16 @@ export async function present(ctx, p, acc) {
   const ev = await evaluateOffer(ctx, { partner, give: give.map(keyOf), get: get.map(keyOf) }), k = kindOf(ctx, give, get);
   const a = ev.answers, partnerName = nameOf(ctx, partner), t = titleOf(D, e), tp = titleOf(D, e, partner), counter = acc?.counter && ev.columns.counter ? { give: ev.columns.counter.give, get: ev.columns.counter.get } : null;
   const send = `send ${names(ctx, give).join(' + ')}, get ${names(ctx, get).join(' + ')}`;
-  const answers = { ...a, do: counter ? `Counter: propose to ${partnerName} the better version first (send ${counter.give.join(' + ')}, get ${counter.get.join(' + ')}). The trade as it stands (${send}) is still worth doing if they refuse.` : `Propose to ${partnerName}: ${send}.` };
+  const answers = { ...a, do: counter ? `Counter: propose to ${partnerName} the better version first (send ${counter.give.join(' + ')}, get ${counter.get.join(' + ')}). The trade as it stands (${send}) is still worth doing if they refuse.`
+    // "they propose": their own reckoning would send it, but as an offer from you their desk does not say yes. Never worded as a proposal that will be accepted.
+    : acc?.via === 'they propose' ? `Do not count on a yes if you send this yourself: ${partnerName} would propose it by their own reckoning, but answering it as an offer from you their desk says "${acc.theirs}". If they offer it, take it (${send}). You can mention your interest; sending it as it stands will likely bring a request for a change.`
+    : `Propose to ${partnerName}: ${send}.` };
+  if (acc?.via === 'they propose') answers.theyAgree = [`Only if the offer comes from them: their desk would send this trade, but asked to answer it as an offer it says "${acc.theirs}" (an offer from someone else is counted more carefully than one's own idea).`, ...answers.theyAgree];
   const beyond = beyondYear(ctx, p.trade); if (beyond) answers.givingUp = [...answers.givingUp, beyond.text];
   const partnerCuts = theirs.utility.cuts.map((id) => ({ id, name: playerName(ctx, id), price: D.worth(id).price }));
   if (partnerCuts.length) answers.theyAgree = [...answers.theyAgree, `${partnerName} would have to cut ${partnerCuts.map((c) => c.name).join(', ')} to stay at the roster limit.`];
   return {
-    id: `${partner}:${give.map(keyOf).sort().join('+')}>${get.map(keyOf).sort().join('+')}`, ...k, goal: p.goal, partner, partnerName, giveKeys: give.map(keyOf), getKeys: get.map(keyOf), give: names(ctx, give), get: names(ctx, get), trade: p.trade, counter, verdict: verdictOf(ev),
+    id: `${partner}:${give.map(keyOf).sort().join('+')}>${get.map(keyOf).sort().join('+')}`, ...k, goal: p.goal, partner, partnerName, giveKeys: give.map(keyOf), getKeys: get.map(keyOf), give: names(ctx, give), get: names(ctx, get), trade: p.trade, counter, verdict: verdictOf(ev), firstMove: acc?.via === 'they propose' ? 'theirs' : 'yours',
     numbers: { points: mine.utility.lineupPerWeek, nextYear: mine.longTerm.price12, nextYearCounted: ev.nextYear.counted, titleBefore: t.before, titleAfter: t.after, title: t, partnerTitleBefore: tp.before, partnerTitleAfter: tp.after, partnerTitle: tp, marketGive: mine.market.give, marketGet: mine.market.get, spread: mine.market.spread, partnerPoints: theirs.utility.lineupPerWeek, partnerNextYear: theirs.longTerm.price12 },
     values: { give: give.map((x) => fiveValues(ctx, keyOf(x), 'sell')), get: get.map((x) => fiveValues(ctx, keyOf(x), 'acquire')) }, table: cardTable(ctx, p.trade, e), beyond, partnerCuts,
     roster: ev.change, accept: acc, partnerView: ev.partnerView, plausibility: p.others?.[0]?.words ?? null, answers, evaluation: ev,
@@ -148,8 +153,8 @@ export async function opportunitiesFor(ctx, { top = 3, look = 40 } = {}) {
   for (const x of pool) { x.gain = x.acc.gain; x.goalNow = x.acc.goal ?? x.goal; }
   const goalOrder = ctx.mode === 'build' ? ['later', 'now'] : ['now', 'later'], byGoal = goalOrder.map((g) => pool.filter((x) => x.goalNow === g).sort((a, b) => b.gain - a.gain));
   const ordered = []; if (ctx.mode === 'middle') { for (let i = 0; i < Math.max(...byGoal.map((l) => l.length), 0); i++) for (const l of byGoal) if (l[i]) ordered.push(l[i]); } else ordered.push(...byGoal.flat());
-  const chosen = [], partners = new Set(), heads = new Set();
-  for (const x of ordered) { if (chosen.length >= top) break; if (partners.has(x.partner) || heads.has(x.head) || heads.has(x.mineKey)) continue; chosen.push(x); partners.add(x.partner); heads.add(x.head); heads.add(x.mineKey); }
+  const chosen = [], partners = new Set(), heads = new Set(), byMove = [...ordered.filter((x) => x.acc.via === 'you propose'), ...ordered.filter((x) => x.acc.via !== 'you propose')]; // what you can propose yourself first
+  for (const x of byMove) { if (chosen.length >= top) break; if (partners.has(x.partner) || heads.has(x.head) || heads.has(x.mineKey)) continue; chosen.push(x); partners.add(x.partner); heads.add(x.head); heads.add(x.mineKey); }
   const items = []; for (const x of chosen) items.push({ type: 'trade', source: x.source, ...(await present(ctx, { trade: x.trade, partner: x.partner, goal: x.goalNow, others: null }, x.acc)) });
   // worth acquiring / selling: the pieces that appear in the most trades that both sides accept (never a piece that appears in none)
   const count = (sideOf) => { const m = new Map(); for (const x of pool) for (const a of sidesOf(x.trade).get(me)[sideOf]) m.set(keyOf(a), (m.get(keyOf(a)) ?? 0) + 1); return [...m].sort((a, b) => b[1] - a[1]).slice(0, 4); };

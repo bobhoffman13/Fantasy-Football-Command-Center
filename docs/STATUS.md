@@ -62,19 +62,22 @@ Updated 2026-12-27. Newest facts only; history is in git. **The newest status is
   D independent validation (pick forecasting under different assumptions, synthetic vs historical out-of-sample, title-chance changes verified,
   the 21 TODO tests are known-defect assertions in test/audit/defect.mjs: reconcile and prepare verified repairs).
   Not included: production releases, automatic fantasy transactions, live archive activation, real notifications, external communications,
-  spending. Progress (checkpoint 2026-12-28 morning; everything on branches or in private folders, nothing released):
+  spending. Progress (checkpoint 2026-12-28 midday; everything on branches or in private folders, nothing released):
   - A preview: lead/preview 41a54aa (docs/PREVIEW.md). Own Tailscale node `ffcc-preview` (unit ffcc-preview-tailscaled) and a read-only loopback
     file server on 127.0.0.1:8901 (unit ffcc-preview); both enabled and running. Site built from a private manifest, 9 items: the comparison
-    gallery, the five finalists, dynasty prototype 7f6b2d7, the draft-position demo 7f8aab1, the eight earlier designs; every page answers 200
+    gallery, the five finalists, dynasty prototype 6202b49 (repaired), the draft-position demo 7f8aab1, the eight earlier designs; every page answers 200
     locally. **Waiting: the owner opens the node's sign-in link** (`preview.sh login` prints a fresh one), then `preview.sh serve`. Exact address
-    and notes: `~/.local/share/ffcc-private/preview/README.md`. Interim phone link: the private dynasty artifact (7f6b2d7).
+    and notes: `~/.local/share/ffcc-private/preview/README.md`. Interim phone link: the private dynasty artifact (updated to 6202b49).
   - B finalists: five first builds in `~/.local/share/ffcc-private/design-round3/<slug>/` (exchange-2, sunday-night-2, front-office-2,
     playbook-2, flagship), each kept unchanged as `<slug>/pass0/index.html`. Common measurement by the lead (`review/MEASURE.md`, Chromium at
-    390 and 320 px, 90 route visits each, both clocks; not an iPhone): no sideways scroll, smallest text 12 px, no control under 44 px, no
+    390 and 320 px, 90 route visits each, both clocks; not an iPhone): **corrected 2026-12-28:** the first report said no sideways scroll; the
+    check missed pages that make a phone browser widen itself (found by reviewer 2). Corrected rule, same stored measurements: Front Office 2.0
+    too wide on 2 route visits at 390 px and 10 at 320 px, Flagship on 53 and 55; the other three none. Otherwise: smallest text 12 px, no control under 44 px, no
     contrast failure on solid backgrounds (worst 5.09 to 6.24), every control named, focus marked, no animation under reduced motion, 0 console
     errors, 0 outside requests, 222 to 284 KB. Not measured: text over gradients, graphics contrast, screen readers.
     Review: reviewer 1 (busy-manager lens, six timed tasks) done, `review/r1/REVIEW.md`, no winner or ranking; three of its findings checked by
-    the lead in the page sources. Reviewer 2 (design critic lens) running on the pass-0 copies, `review/r2/`. Lead's scan of every route for
+    the lead in the page sources. Reviewer 2 (design critic lens) done on the pass-0 copies, `review/r2/REVIEW.md`: scores, five problems each,
+    "second pass: yes" for all five, no winner; its six shared data faults are already corrected in v2.2 (checked by the lead). Lead's scan of every route for
     empty fields and leaked field names: `review/measure/strays.cjs` and `<slug>-strays.json` (real hits: a field name in Exchange 2.0 and
     Flagship; the rest are headings before a graphic).
     Dataset v2.2 on lead/design-world 56262a7 (pushed): two named price scales ("list price", "trade-engine price"), renamed fields, triage of
@@ -82,21 +85,27 @@ Updated 2026-12-27. Newest facts only; history is in git. **The newest status is
     v2 and v2.1 byte-identical, v2.2 sha256 f09571aa…ec99; 47 of 47 dataset tests; whole suite 804 tests, 783 pass, 0 fail, 21 todo.
     Its eight commits carry the agents' own co-author line, not the lead's (not rewritten).
     Refinement pass 1 (brief `review/REFINE-1.md`: move to v2.2, reviewer 1's five findings each, counter text and by-hand line higher, live
-    draft from Picks, no stray text, clock in the address): Flagship running; the other four start as agent slots free. Pass 2 follows
-    reviewer 2. Then the lead re-measures with `review/measure/` and retakes the gallery pictures.
+    draft from Picks, no stray text, clock in the address): Flagship done (kept as `flagship/pass1/index.html`; lead's re-measure in
+    `review/measure/p1/`: 0 small text, 0 small controls, 0 contrast failures, 0 errors, 0 stray text on 48 routes, 329 KB (+13%), but still
+    wider than the screen on 51 route visits at 390 px and 53 at 320 px, which goes into its pass 2). Exchange 2.0, Sunday Night 2.0 and Front
+    Office 2.0 running; Playbook 2.0 not started (waits for an agent slot). Pass 2 brief written: `review/REFINE-2.md` (reviewer 2's findings,
+    page never wider than the screen, nothing cut at 195 px, motion once, long pages lead with the decision, desktop width). After each
+    report the lead copies the build to `<slug>/pass1/`, re-measures (`OUT=p1 review/measure/runall.sh <slug>`, `strays.cjs <slug>`) and sends
+    the pass-2 message; at the end the gallery pictures are retaken (`gallery/build.cjs`) and the preview rebuilt.
     Gallery: `design-round3/gallery/` (`build.cjs`, `demos.json`): ten moments, five designs side by side as phone-size pictures linked to
     the real screens, order rotated so none is always first, marks kept on the device only. Lead's walk at 320, 390 and 1280 px: no sideways
     scroll, no text under 12 px, no control under 44 px, 50 pictures load, marks survive a reload, 0 errors, 0 outside requests.
-  - C dynasty GM experience: lead/dynasty-proto 7f6b2d7 (pushed; 767 tests, 746 pass, 0 fail, 21 todo, run by the lead). The My team overflow and
-    the navigation fault are fixed; lead's browser walk of all six views at 390 px: no overflow, no small text, 0 errors (Offers has 22 px
-    checkboxes inside 44 px rows). **Independent trade review done 2026-12-28 and it found four blockers** (private:
-    `~/.local/share/ffcc-private/reviews/TRADE-REVIEW-2026-12-28.md`, scripts beside it): 12 of 45 trades shown in Moves are ones the owner's own
-    desk would not take (the proposing path counts next-year value in full, a received offer at 60%); the five-value table mixes two price scales;
-    one card can show two title chances, one of them negative; scenario headings contradict their panels. Major: labels that depend on simulation
-    noise near a cut, two next-year figures unlabelled, scenarios skip the sender check, cost beyond one year not shown. Sound: each side judged
-    by its own desk, all rosters legal, the funnel explaining rare counters reproduces. The lead recounted blocker 1 from the saved output (45
-    shown, 33 take). Repair: engineer running on lead/dynasty-proto from the private brief `briefs/DYNASTY-REPAIR-2026-12-28.md` (local commits, not pushed
-    or verified yet). Until repaired and verified, the prototype in the preview and the artifact shows these faults.
+  - C dynasty GM experience: lead/dynasty-proto 6202b49 (pushed; whole suite 781 tests, 760 pass, 0 fail, 21 todo, run by the lead). The
+    independent trade review of 2026-12-28 (private: `~/.local/share/ffcc-private/reviews/TRADE-REVIEW-2026-12-28.md`) found four blockers; all
+    four are repaired (engineer, 4 commits) and recounted by the lead with its own script: 38 trades shown across the two invented leagues, the
+    owner's own desk takes 34 and counters 4 (shown as counters), none contradicts; all legal; every table names its price scale and its rows add
+    up to the headline (38 of 38); one title chance per card, never negative, change equals after minus before. Two leftovers found and fixed by
+    the lead (6202b49, two tests that fail when either fix is undone): a card for a trade the other manager would only send themselves no longer
+    says "Propose to ..." (chip "only if they offer it", 4 of 38, listed after the ones the owner can propose); every trade states the second
+    year, also player for player. Lead's browser walk at 390 and 320 px, all views: page never wider than the screen, no text under 12 px,
+    0 errors, 0 outside requests; Scenarios first open 6.4 s; Offers has 22 px checkboxes inside 44 px rows. Known gap: Scenarios finds no
+    realistic "hold" example and says so. Teams with no trade: 7 of 10 in the 1QB league, each with reasons. Five owner questions from this
+    are in the decision list (items 28 to 32).
   - D defects: lead/defects dbb0398 (pushed, not released), 13 of 21 repaired, independently reviewed, the 4 review findings corrected with tests
     (591 tests, 583 pass, 0 fail, 8 todo; checked by the lead). Table and known limits: docs/DEFECTS-RECONCILIATION.md on that branch.
     7 left need owner decisions (trade valuation rules, part of C), 1 has a wrong assertion (A3-17). Not run: a live Actions run, real Pushover or Sleeper.
@@ -250,6 +259,10 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
+- **Sprint 5, consolidated (2026-12-28): 34 decisions with recommendations in the private file
+  `~/.local/share/ffcc-private/reviews/OWNER-DECISIONS-2026-12-28.md`** (not in this repo: it names leagues). Groups: preview sign-in; the
+  design choice; nine draft-order rules per league; seven trade valuation rules; pick forecasting; history archive; FantasyCalc; release of
+  the defect repairs; five dynasty trade questions; two design details. The entries below are older and partly superseded by it.
 - **History host (sprint 4):** the private-repo job would stop at month ends (minutes used up today). Options: trim other private CI, run in the public repo's free Actions with a one-repo write token (new credential), or the PC timer. Owner checks github.com/settings/billing: plan, minutes used, Actions spending limit $0, reset date.
 - **History activation (sprint 3), two blockers:** (1) Sleeper's Terms of Use (22 Dec 2026, §12) forbid automated access and copying other
   users' information without written consent; the API docs allow non-commercial use. Recommendation: ask Sleeper for written consent; meanwhile

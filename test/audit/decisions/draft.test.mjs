@@ -126,6 +126,13 @@ defect('A2-50', 'in a startup draft the board takes trades of this year\'s ROOKI
   want: (n) => assert.deepEqual(n, [6, 19, 30, 43]),
 });
 
+test('[right] an all-player yearly draft in an existing dynasty league still shows the league\'s pick trades, even when the draft list has none', async () => {
+  const t = table({ extra: rookies(70) }), trades = [{ season: '2027', round: 1, roster_id: 1, previous_owner_id: 1, owner_id: 4 }, { season: '2027', round: 2, roster_id: 1, previous_owner_id: 1, owner_id: 4 }, { season: '2027', round: 1, roster_id: 9, previous_owner_id: 9, owner_id: 1 }];
+  await world(t, { league: { previous_league_id: 'last-year' }, rosters: t.squads.map(() => ({ players: [], starters: [] })), draft: draftObj({ type: 'snake', settings: { rounds: 20, player_type: 0 } }), draftTraded: [], leagueTraded: trades });
+  const v = await renderView('draft'), n = numbers(v).slice(0, 4); v.cleanup?.();
+  assert.deepEqual(n, [SLOT(9), 30, 43, 54]);
+});
+
 defect('A2-44', 'after the draft is finished the assistant still shows "Top 3 picks now"', {
   run: async () => {
     const t = table({ extra: rookies(70) }), picks = Array.from({ length: 48 }, (_, i) => ({ pick_no: i + 1, round: 1 + Math.floor(i / 12), draft_slot: (i % 12) + 1, roster_id: slotMap[(i % 12) + 1], picked_by: '', player_id: t.free[i] }));

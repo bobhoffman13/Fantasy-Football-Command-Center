@@ -134,9 +134,10 @@ async function load(leagueId, myToken) {
   };
   async function loadTradedPicks() {
     try { ingest(await getDraftTradedPicks(draftId), false); } catch { /* ignore */ }
-    // The league list holds the future ROOKIE picks. A draft that is not rookies-only (the veteran startup draft) has its own list above: a rookie pick traded for the same season is not a startup pick.
-    const playerType = draft.settings?.player_type;
-    if (playerType == null || rookiesOnly) {
+    // The league list holds the future ROOKIE picks. Only the veteran startup draft of a NEW dynasty league (dynasty, no previous season,
+    // not rookies-only) has its own list above, and a rookie pick traded for the same season is not a startup pick. Every other draft keeps the league list.
+    const startup = ctx.league?.settings?.type === 2 && !ctx.league?.previous_league_id && draft.settings?.player_type != null && !rookiesOnly;
+    if (!startup) {
       try { ingest(await getLeagueTradedPicks(leagueId), true); } catch { /* ignore */ }
     }
   }

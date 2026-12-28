@@ -10,7 +10,7 @@ Pickup logic was not touched. Waiver alerts stay unscheduled and no notification
 | A3-18 | Refused push marked as sent | Alert lost for good | b | Only a delivered push is marked sent; retried next run | fc1aeeb |
 | A3-19 | One failing league stops the rest | Later leagues skipped, sent alerts repeat | b | Each league isolated, state saved, exit code 1 if any failed | fc1aeeb |
 | A3-20 | Public log names leagues, ranks, targets | Log full of private names | b | Log carries counts only | fc1aeeb |
-| A3-21 | First run floods | 41 pushes, target twice | b | Max 5 pushes per league and run (4 + one summary); a watched player gets one alert. User notices: fewer pushes. The cap of 5 is a tunable constant (MAX_PUSHES) | fc1aeeb |
+| A3-21 | First run floods | 41 pushes, target twice | b | Max 5 pushes per league and run (4 + one summary); a watched player gets one alert. Review fixes: Target Alerts are never capped away (they come first and always get their own push; the cap only limits ranked free agents); a failing league or refused push exits 0 with a `::warning::` line (counts only), because the workflow's actions/cache keeps the state only after a successful job User notices: fewer pushes. The cap of 5 is a tunable constant (MAX_PUSHES) | fc1aeeb |
 | A3-34b | Silent network waits for ever | No answer | b | After 5 s the saved copy answers (no copy: keeps waiting) | 7f2a0d4 |
 | A3-36 | Only 1 module saved on first visit | Blank first offline start | b | sw.js saves every js file, CSS, manifest on install (list must follow new files; the test fails if one is missing) | 7f2a0d4 |
 | A3-37 | "Always fresh" served from browser copy | 10-minute-old files | b | fetch with cache: 'no-cache' | 7f2a0d4 |
@@ -30,3 +30,22 @@ Pickup logic was not touched. Waiver alerts stay unscheduled and no notification
 | A2-28 | Targets: same player to three managers; sole QB | No alternative or warning | c | Decide: one offer per player, and a flag when the offered player is a position's only starter. Recommend yes to both | none |
 
 Sprint 5 part C (dynasty GM experience: market price vs personal value, acquisition ceiling, selling floor, legal roster consequences) covers these seven; fixing them one by one first would be rework.
+
+## Review fixes (second round)
+
+| Finding | Fix | Commit | Test |
+|---|---|---|---|
+| Alert run failed on one failing league or push, so actions/cache did not save the state and sent alerts repeated | Exit 0, state saved, `::warning::` with counts only. A failing league is visible as a warning in the run log | 060f9c3 | companion: "one league fails and one push is refused: the run still exits 0, keeps the state..." |
+| Service worker 5 s fallback per module could mix versions | Only the page (navigate) races the timeout. A page answered from the saved copy gets its modules from it; other modules wait for the network and use the saved copy only when it fails. A3-34b now requests the page (the assertion's intent: the app does not hang) | fd1d6c6 | static: "a page answered from the saved copy gets its modules from the saved copy..." and "...waits for the network for its modules" |
+| Draft: league pick trades skipped for every non rookies-only draft | Skipped only for the startup draft of a new dynasty league (`settings.type === 2`, no `previous_league_id`, not rookies-only) | a447c5b | draft: "an all-player yearly draft in an existing dynasty league still shows the league's pick trades" |
+| A watched target above the cap fell into the summary | Chosen: targets do not count against the cap and are never summarised; ranked free agents get what is left of the 5 (at least one summary push) | b228ce8 | companion: "more watched targets than the push cap..." |
+| Lineup said "cannot play (Questionable (sat))" | Own wording: he can play, the risk setting sits him | 30ccde1 | lineup-text: "a Questionable starter sat by the risk setting..." |
+
+Proposal, not done (the workflow was not edited): if the state should survive even a failed job, split actions/cache into restore and a separate save step with `if: always()`. With the exit-0 fix this is not needed for league or push failures.
+
+## Known limits (left alone)
+
+- Merge-on-save of settings is one level deep: lists and nested maps below the first level are still last-write-wins, and there is no storage listener, so another window's change shows only after a reload.
+- On a Sleeper error while online, saved rosters up to 7 days old are returned, and only Home shows their age.
+- A push that Pushover accepted but whose answer was lost can be sent twice.
+- Older Actions run logs (before this fix) still contain names.

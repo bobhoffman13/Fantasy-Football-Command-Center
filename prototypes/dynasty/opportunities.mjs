@@ -139,10 +139,12 @@ export async function whyNone(ctx, searched = null) {
 
 // ---------------------------------------------------------------- offers other managers' own searches would send me
 /** Each other team searches (with its own desk) for what it would send to this team; this team's desk answers each. A census of what could arrive, not a forecast. */
+/** Let the browser paint and answer taps between slow steps (one macrotask turn; harmless in Node). */
+const breathe = () => new Promise((r) => setTimeout(r, 0));
 export async function incomingFor(ctx, { perSender = 3 } = {}) {
   const { me, D } = ctx, out = [];
   for (const t of D.L.teams) {
-    if (t.rosterId === me) continue; const sx = deskOf(ctx, t.rosterId);
+    if (t.rosterId === me) continue; await breathe(); const sx = deskOf(ctx, t.rosterId);
     for (const p of findTrades(sx.D, { partners: [me], show: perSender })) {
       const sd = sidesOf(p.trade), give = sd.get(me).gives.map(keyOf), get = sd.get(me).gets.map(keyOf), key = `${t.rosterId}:${give.sort().join('+')}>${get.sort().join('+')}`;
       if (out.some((x) => x.key === key)) continue;
@@ -182,7 +184,7 @@ const KEEP = { accept: 'The offer helps you as it stands.', counter: 'Close, but
 export async function findScenarios(params, { per = 2, leagues = [['sf-tep', 12], ['oneqb', 10]], sims, onProgress = null } = {}) {
   const got = { accept: [], counter: [], hold: [], reject: [] }, full = () => Object.values(got).every((l) => l.length >= per);
   outer: for (const [key, n] of leagues) for (let me = 1; me <= n; me++) {
-    const ctx = openLeague(key, { me, params, ...(sims ? { sims } : {}) }); onProgress?.(`${key} team ${me}`);
+    await breathe(); const ctx = openLeague(key, { me, params, ...(sims ? { sims } : {}) }); onProgress?.(`${key} team ${me}`);
     for (const x of await incomingFor(ctx, { perSender: 3 })) {
       const shallow = await evaluateOffer(ctx, { partner: x.partner, give: x.give, get: x.get }, { deep: false }), first = shallow.say === 'take' ? 'accept' : shallow.say === 'ask' || shallow.say === 'change' ? 'counter' : shallow.say === 'no' ? 'no' : null;
       if (!first) continue; const want = first === 'no' ? null : first; if (want && got[want].length >= per) continue;

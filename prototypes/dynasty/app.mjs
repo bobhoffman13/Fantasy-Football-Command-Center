@@ -13,16 +13,25 @@ const money = (x) => `${x >= 0 ? '+' : '-'}${whole(Math.abs(x))}`;
 const tick = () => new Promise((r) => setTimeout(r, 20));
 const ul = (l) => (l.length ? `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
 
-const VIEWS = [['teams', '🏈', 'League'], ['team', '📋', 'My team'], ['moves', '🎯', 'Moves'], ['scenarios', '🎬', 'Scenarios'], ['offers', '📨', 'Offers'], ['more', '⚙️', 'More']];
+const svg = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+const ICONS = {
+  teams: svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
+  team: svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'),
+  moves: svg('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
+  scenarios: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>'),
+  offers: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
+  more: svg('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
+};
+const VIEWS = [['teams', 'League'], ['team', 'My team'], ['moves', 'Moves'], ['scenarios', 'Scenarios'], ['offers', 'Offers'], ['more', 'More']];
 const S = { league: 'sf-tep', me: 1, view: 'teams', direction: null, scenario: null, offer: null, compare: null, build: { partner: null, give: new Set(), get: new Set() }, buildResult: null, inbox: null, targets: null, hard: {}, params: null, moves: null, scen: null, glance: null };
 const stateKey = () => `${S.league}|${S.me}|${S.direction}|${S.scenario}`;
 let ctxCache = { key: null, ctx: null };
 function ctx() { const k = stateKey(); if (ctxCache.key !== k) ctxCache = { key: k, ctx: openLeague(S.league, { me: S.me, params: S.params, direction: S.direction, scenario: S.scenario }) }; return ctxCache.ctx; }
 
 // ---------------------------------------------------------------- shell
-function drawNav() { nav.innerHTML = VIEWS.map(([id, icon, name]) => `<button data-view="${id}" ${S.view === id ? 'aria-current="page"' : ''}><b aria-hidden="true">${icon}</b>${name}</button>`).join(''); }
+function drawNav() { nav.innerHTML = VIEWS.map(([id, name]) => `<button data-view="${id}" ${S.view === id ? 'aria-current="page"' : ''}><b aria-hidden="true">${ICONS[id]}</b>${name}</button>`).join(''); }
 function drawWho() { const c = ctx(); $('#who').textContent = `${LEAGUE_SPECS[S.league].short} · you are ${nameOf(c, S.me)} · ${c.dir.label}${c.scenario ? ` (what-if: ${modeWords(c.scenario)})` : ''}`; }
-async function go(view, { scroll = null } = {}) { S.view = view; drawNav(); main.innerHTML = '<p class="spin">Working with the engine...</p>'; await tick(); try { await VIEW[view](); } catch (e) { main.innerHTML = `<div class="card"><h2>Something went wrong</h2><p class="warnbox">${esc(e.message)}</p></div>`; console.error(e); } drawWho(); const target = scroll && document.getElementById(scroll); if (target) { target.scrollIntoView({ block: 'start' }); target.focus({ preventScroll: true }); } else { main.focus({ preventScroll: true }); window.scrollTo(0, 0); } }
+async function go(view, { scroll = null } = {}) { S.view = view; drawNav(); main.innerHTML = '<p class="spin" role="status">Working with the engine...</p>'; await tick(); try { await VIEW[view](); } catch (e) { main.innerHTML = `<div class="card"><h2>Something went wrong</h2><p class="warnbox">${esc(e.message)}</p></div>`; console.error(e); } drawWho(); const target = scroll && document.getElementById(scroll); if (target) { target.scrollIntoView({ block: 'start' }); target.focus({ preventScroll: true }); } else { main.focus({ preventScroll: true }); window.scrollTo(0, 0); } }
 
 // ---------------------------------------------------------------- pieces
 const three = (v) => `<div class="three">
@@ -188,7 +197,7 @@ const VIEW = {
   async about() {
     main.innerHTML = `<div class="card"><h2>About this prototype</h2><p>${esc(INVENTED)}</p>
       <p>It runs the repository's real trade engine in your browser on made-up leagues, so you can judge the whole experience before anything goes into the app. It does not change the app, calls no website and sends nothing anywhere.</p>
-      <h3>Three kinds of value, always kept apart</h3>${ul(['A. Market price today: where the price list puts the player or pick. A low price alone never means a bargain.', 'B. Expected value in a year: what the engine expects to be left of a price gap after a year (about 47% of a gap lasts), with its age and pick view as far as it is trusted.', 'C. Value for your team: weekly line-up points, title chance, forced roster moves.'])}
+      <h3>Five values, always kept apart</h3>${ul(['Market price: where the price list puts the player or pick today (for picks, the generic market row, A). A low price alone never means a bargain.', 'Projected future value: what the engine expects to be left of a price gap after a year (about 47% of a gap lasts); for picks, the projected worth (B) once the slot is weighed, the main number.', 'Value for you: what it is worth to your team: line-up points, title chance, forced roster moves; for picks, the negotiation price (D) times your factor (0.85 win now, 1.15 build, experimental, changeable under More).', 'Acquisition ceiling: the most you should pay (JUDGEMENT, restating the engine limits).', 'Selling floor: the least you should accept (JUDGEMENT).'])}
       <h3>Labels</h3>${ul(['REAL / MEASURED: measured on real trades or by a seeded experiment (shown in the engine text).', 'MARKET: read off a price list on one date. Here the price list is INVENTED.', 'JUDGEMENT / ASSUMED: a choice, not measured: the team direction cut-offs, the window text, the confidence words, the flex-slot split, the invented prices.'])}
       <p class="muted">Read the README in this folder for which engine produces which number and the known limits.</p></div>`;
   },
@@ -226,3 +235,7 @@ document.addEventListener('change', async (e) => {
   catch (e) { main.innerHTML = `<div class="card"><h2>Could not start</h2><p class="warnbox">${esc(e.message)}</p><p>Open this page through a web server from the repository root, for example <code>python3 -m http.server 8080</code>, then <code>/prototypes/dynasty/index.html</code>.</p></div>`; console.error(e); }
 })();
 void desk; void playerName;
+
+// wide tables scroll inside their own box, never the page
+const wrapTables = () => { for (const t of main.querySelectorAll('table')) if (!t.parentElement.classList.contains('scroll')) { const w = document.createElement('div'); w.className = 'scroll'; w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Table, scrolls sideways'); t.replaceWith(w); w.append(t); } };
+new MutationObserver(wrapTables).observe(main, { childList: true, subtree: true });

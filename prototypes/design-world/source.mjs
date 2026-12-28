@@ -228,7 +228,7 @@ export const pickRowNotes = '2027 superflex rows are the v1 provider rows (gener
 
 // ---- redraft leagues: only the owner's own team is detailed. Opponents are given as standings (record, points scored) and, for this week, one opponent.
 function standings(names, wins, games, base, step) { return names.map((name, i) => ({ id: i + 1, name, w: wins[i], l: games - wins[i], pf: Math.round(games * (base + step * (wins[i] - 5)) + (i * 7) % 19) })); }
-const L4names = ["Larry's Leftovers", 'Mud Season', 'Graph Paper Gang', 'Late Night Lions Club', 'Sandbar Saints', 'Kettle Corn Kings', 'Wild Card Wizards', 'Pebble Beach Boys', 'Soup Kitchen', 'Twine & Thread', 'Orchard Row', 'Brass Band'];
+const L4names = ["Larry's Leftovers", 'Mud Season', 'Graph Paper Gang', 'Late Night Lynx Club', 'Sandbar Saints', 'Kettle Corn Kings', 'Wild Card Wizards', 'Pebble Beach Boys', 'Soup Kitchen', 'Twine & Thread', 'Orchard Row', 'Brass Band'];
 const L5names = ['Fourth Quarter Heroes', 'Cold Open', 'Paper Planes', 'Moss Hill', 'Night Owls FC', 'Rope Swing', 'Gear Heads', 'Sunday Silver', 'Tide Pool', 'Last Place Larry'];
 export const redraft = {
   L4: { id: 'L4', name: 'Hail Larry', type: 'redraft', format: '1QB, 12 teams, half PPR', n: 12, color: '#F59E0B', ppr: 0.5, starters: ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'K', 'DEF'], games: [10, 14], playoffTeams: 6, myTeam: 1,

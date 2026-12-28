@@ -237,7 +237,7 @@ export async function buildWorld() {
       const s = await calc('eng.scenario', { league: 'L2', clock: 'sunday-urgent', legs: pl2.legs, me: 1 });
       if (!s.r.ok) throw new Error(`scenario ${key}: ${s.r.problems.join('; ')}`);
       const net = await calc('math.sub', { a: s.at('marketGet'), b: s.at('marketGive') }), cf = await calc('confidence.scenario', { market: net.v, nextYear: s.at('nextYear'), points: s.at('points') });
-      scenarios.plans[key] = { name: pl2.name, evaluation: s.v, marketNet: net.v, confidence: cf.v, legs: pl2.legs };
+      scenarios.plans[key] = { name: pl2.name, evaluation: s.v, marketNet: net.v, confidence: cf.v, legs: pl2.legs.map((l) => ({ partner: S(`leagues.L2.teams.${l.partner - 1}.id`), give: l.give, get: l.get })) };
     }
     scenarios.note = 'Compared on four measures that are kept apart: title chance now, weekly points, value left after a year, draft capital. No single score is computed on purpose.';
   }
@@ -246,7 +246,7 @@ export async function buildWorld() {
   const order = await calc('urgency.order', { items });
 
   const world = {
-    meta: { version: 2, seed: S('seed'), generator: 'prototypes/design-world/build.mjs', clockStates: S('clocks'), assumptions: S('assumptions'), notes: 'Invented data only. See README.md and CALCS.md.' },
+    meta: { version: 'v2', seed: S('seed'), generator: 'prototypes/design-world/build.mjs', clockStates: S('clocks'), assumptions: S('assumptions'), notes: 'Invented data only. See README.md and CALCS.md.' },
     proTeams: S('proTeams'), playOdds: S('playOdds'), pickRows: { note: S('pickRowNotes') },
     leagues,
     players: Object.fromEntries([...worldPlayers, ...SOURCE.prospects.map(() => null).filter(Boolean)].sort().map((id) => [id, S(`players.${id}`)])),

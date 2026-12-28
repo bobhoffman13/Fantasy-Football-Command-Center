@@ -18,7 +18,7 @@ export const OFFER = {
 };
 const doubt = (x) => (x > 0 ? OFFER.trust.value * x : x), sum = (l, f) => l.reduce((s, x) => s + f(x), 0), men = (l) => l.filter((a) => !isPick(a)), heavy = (D, l) => l.reduce((a, b) => (D.worth(b).price > D.worth(a).price ? b : a));
 
-export function answer(D, offer, { goals = D.dynasty ? ['now', 'later'] : ['now'], size = 8, most = 3, total = 6, tries = 40, raw = null } = {}) {
+export function answer(D, offer, { goals = D.dynasty ? ['now', 'later'] : ['now'], size = 8, most = 3, total = 6, tries = 40, raw = null, stats = null } = {}) {
   const sides = sidesOf(offer), me = D.me, partner = [...sides.keys()].find((id) => id !== me), P = (k) => D.params[k].value;
   if (!sides.has(me) || sides.size !== 2) return { say: 'impossible', problems: [{ code: 'shape', text: 'Only offers between you and one other team can be answered.' }] };
   const problems = D.problems(offer); if (problems.length) return { say: 'impossible', problems, partner };
@@ -42,8 +42,10 @@ export function answer(D, offer, { goals = D.dynasty ? ['now', 'later'] : ['now'
     const level = D.levelOf(his, hisNow, hisLater, Math.max(give, get), mode, star, 0, D.profile(partner).later) & 3, fake = { rosterId: me, mode: D.profile(me).mode, market: { give, get }, utility: { lineupPerWeek: now + 0.2 }, longTerm: { price12: later } };
     return { S, T, n, his, level, gains: goals.map((goal) => ({ goal, gain: gainOf(fake, goal) })).filter((x) => x.gain !== null) };
   };
-  const one = steps({ S: S0, T: T0 }), all = [...one.map((v) => quick(v, 1)), ...one.flatMap(steps).map((v) => quick(v, 2))].filter((v) => v.level >= 2 && v.gains.length && v.his >= -Math.log(P('fairRatio')));
-  const exact = (v, goal) => { const trade = twoTeam(me, partner, v.S, v.T), j = D.judge(trade, goal); return j && j.level >= 2 && !D.problems(trade).length ? { trade, key: tradeKey(trade), partner, changes: v.n, his: D.priceEdge(j.sides[partner]), guess: v.his, ...j } : null; };
+  const one = steps({ S: S0, T: T0 }), tried = [...one.map((v) => quick(v, 1)), ...one.flatMap(steps).map((v) => quick(v, 2))], all = tried.filter((v) => v.level >= 2 && v.gains.length && v.his >= -Math.log(P('fairRatio')));
+  // `stats` (optional, measurement only, changes no answer): how many one- or two-change versions there were and how many survive each test of the counter search.
+  if (stats) Object.assign(stats, { variants: tried.length, partnerLevel: tried.filter((v) => v.level >= 2).length, ownerGoal: tried.filter((v) => v.level >= 2 && v.gains.length).length, fairRatio: all.length, exactTried: 0, exactOk: 0 });
+  const exact = (v, goal) => { const trade = twoTeam(me, partner, v.S, v.T), j = D.judge(trade, goal), ok = j && j.level >= 2 && !D.problems(trade).length; if (stats) { stats.exactTried++; if (ok) stats.exactOk++; } return ok ? { trade, key: tradeKey(trade), partner, changes: v.n, his: D.priceEdge(j.sides[partner]), guess: v.his, ...j } : null; };
   const openAt = -Math.log(P('openAt')), first = (l, goal, dearest = Infinity) => { for (const v of l.slice(0, tries)) { const x = exact(v, goal); if (x && x.his <= dearest + 1e-9) return x; } return null; }, found = [];
   if (good.length) { // worth it, but under the price
     const { goal } = good[0], gain = (v) => v.gains.find((g) => g.goal === goal)?.gain ?? -Infinity, ask = first(all.filter((v) => v.his <= openAt && gain(v) > -Infinity).sort((a, b) => gain(b) - gain(a)), goal, openAt);

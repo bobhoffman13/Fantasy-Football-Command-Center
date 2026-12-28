@@ -102,7 +102,7 @@ export function picksView(ctx) {
   const avg = sum(cap, (c) => c.count) / cap.length, rows = (cmp?.rows ?? []).map((r) => {
     const v = r.v; if (v.status !== 'open') return { key: r.key, label: r.label, from: r.from, text: r.text, status: v.status };
     const sure = [[0.9, 'high'], [0.6, 'fairly high'], [0.25, 'medium'], [0, 'low']].find(([c]) => v.confidence >= c)[1];
-    return { key: r.key, label: r.label, from: r.from, fromName: nameOf(ctx, r.from), status: 'open', season: +r.key.split('.')[0], round: +r.key.split('.')[1], market: v.methods.A, price: v.methods.D, expected: v.methods.B, ceiling: v.ceiling.value, floor: v.floor.value, confidence: v.confidence, sure, expectedSlot: v.expectedSlot, notes: v.reasons, text: r.text };
+    return { key: r.key, label: r.label, from: r.from, fromName: nameOf(ctx, r.from), status: 'open', season: +r.key.split('.')[0], round: +r.key.split('.')[1], market: v.methods.A, price: v.methods.D, expected: v.methods.B, experimental: v.methods.C, utility: v.utility.value, factor: v.utility.factor, ceiling: v.ceiling.value, floor: v.floor.value, confidence: v.confidence, sure, expectedSlot: v.expectedSlot, notes: v.reasons, text: r.text };
   });
   const state = mine.count >= avg * 1.4 || mine.rank <= 2 ? 'substantial' : mine.count <= avg * 0.5 ? 'lacking' : 'typical';
   return { rows: rows.map((r) => ({ ...r, notes: (r.notes ?? []).map(invented) })), notes: (cmp?.notes ?? []).map(invented), mine, capital: cap, average: avg, state, own: (team.picks ?? []).filter((p) => p.origRosterId === ctx.me).length, held: (team.picks ?? []).length, ranked: cap.length };
@@ -338,7 +338,7 @@ async function advise(ctx, { j, r, e, change, plaus, partner, counter, pickConf,
   if (!change5.length) change5.push('Nothing in the engine\'s own measurements would change this answer.');
   const use = { points: decider === 'points', price: decider === 'price', pick: decider === 'later' && flipsRange, later: null, qb: false };
   const conf = confidenceOf({ points: now, marketNet: market.net, spread: e.market.spread, pickConfidence: pickConf.length ? Math.min(...pickConf) : null, close: r.say === 'ask' || r.say === 'change', qbRule: !!r.short, use, later: decider === 'later' ? { flips: flipsRange, short: Math.max(goalGap.later, Math.abs(later)), spread: e.market.spread, clear: Math.max(goalGap.later, Math.abs(later)) >= e.market.spread, share: Math.round(100 * L.value), lo: Math.round(100 * L.interval[0]), hi: Math.round(100 * L.interval[1]) } : null });
-  return { do: doText, why, theyAgree: agree, givingUp: giving, couldChange: change5, flips, confidence: { ...conf, decider }, counterSearch: counterSearchResult, gap: goalGap, three: { market, future: vals.nextYear, yours: vals.yours } };
+  return { do: doText, why, theyAgree: agree, givingUp: giving, couldChange: change5, flips, confidence: { ...conf, decider }, rangeFlips: flipsRange, counterSearch: counterSearchResult, gap: goalGap, three: { market, future: vals.nextYear, yours: vals.yours } };
 }
 
 // ---------------------------------------------------------------- buy and sell targets, with the partner's own reason
@@ -387,4 +387,14 @@ export function rosterRows(ctx, rosterId) {
 }
 export function picksOf(ctx, rosterId) { return (ctx.D.team.get(rosterId).picks ?? []).map((p) => ({ key: desk.keyOf(p), label: `${p.season} round ${p.round}${p.origRosterId !== rosterId ? ` (from ${nameOf(ctx, p.origRosterId)})` : ' (own)'}`, season: p.season, round: p.round, orig: p.origRosterId, price: ctx.D.worth(p).price })).sort((a, b) => a.season - b.season || a.round - b.round); }
 export const teamList = (ctx) => ctx.D.L.teams.map((t) => ({ id: t.rosterId, name: t.name, type: ctx.teamTypes[t.rosterId], record: t.record }));
-export { weeksPlayedOf, rosterNotes };
+export { weeksPlayedOf, rosterNotes, positionStats, surplusOf };
+
+// ---------------------------------------------------------------- the personal adjustment factors of the pick valuation (valuation.mjs UTILITY: 0.85 win now, 1.0 middle, 1.15 build)
+// EXPERIMENTAL ASSUMPTIONS the owner approved as configurable, not measured. They move only the personalised value of a pick (and the ceiling and floor that are built on it);
+// the market price (A), the projected worth (B), the negotiation price (D) and every engine verdict are untouched. The change lasts until the page is reloaded.
+export const DEFAULT_FACTORS = Object.freeze({ contend: 0.85, build: 1.15 });
+export const pickFactors = () => ({ contend: valuation.UTILITY.value.contend, middle: valuation.UTILITY.value.middle, build: valuation.UTILITY.value.build });
+export function setPickFactors({ contend = DEFAULT_FACTORS.contend, build = DEFAULT_FACTORS.build } = {}) {
+  for (const [k, v] of [['win now', contend], ['build', build]]) if (!(Number.isFinite(v) && v >= 0.5 && v <= 1.5)) throw new Error(`The ${k} factor must be a number from 0.5 to 1.5.`);
+  valuation.UTILITY.value.contend = contend; valuation.UTILITY.value.build = build; return pickFactors();
+}

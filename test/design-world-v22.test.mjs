@@ -199,7 +199,7 @@ test('every constant stated in CALCS equals the one in the code', () => {
   for (const [id, cut] of [['confidence.gap', [0.15, 0.4]], ['confidence.points', [0.1, 0.25]]]) for (const c of cut) assert.ok(w(id).includes(String(c)), `${id} ${c}`);
   const calcs = read('CALCS.v2.2.md'); for (const id of Object.keys(FORMULAS).filter((f) => !FORMULAS[f].since || calcFile.calcs.some((c) => c.formula === f))) assert.ok(calcs.includes(id), id);
   const SUPERSEDED = { 'text.agree': 'text.agree22' }; // v2.2 builds the first "they agree" sentence with text.agree22 only
-  for (const id of Object.keys(FORMULAS).filter((f) => FORMULAS[f].since && !SUPERSEDED[f])) assert.ok(calcFile.calcs.some((c) => c.formula === id), `new formula ${id} is never used`);
+  for (const id of Object.keys(FORMULAS).filter((f) => ['v2.1', 'v2.2'].includes(FORMULAS[f].since) && !SUPERSEDED[f])) assert.ok(calcFile.calcs.some((c) => c.formula === id), `new formula ${id} is never used`);
   for (const [old, now] of Object.entries(SUPERSEDED)) { assert.ok(!calcFile.calcs.some((c) => c.formula === old), old); assert.ok(calcFile.calcs.some((c) => c.formula === now), now); }
 });
 

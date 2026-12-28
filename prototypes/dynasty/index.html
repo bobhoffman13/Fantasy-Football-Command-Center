@@ -36,7 +36,8 @@ select { min-height:44px; padding:6px 8px; border:1px solid var(--line); border-
 .seg button { flex:1; min-height:44px; border:0; background:#fff; color:var(--accent); font-size:14px; padding:4px 6px; }
 .seg button[aria-pressed="true"] { background:var(--accent); color:#fff; }
 .scroll { overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; }
-main, .card { min-width:0; }
+main, .card { min-width:0; overflow-wrap:anywhere; }
+input[type="number"], input[type="text"], select { min-height:44px; min-width:44px; }
 table { width:100%; border-collapse:collapse; font-size:14px; }
 th, td { text-align:left; padding:6px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
 th { font-weight:600; color:var(--mute); font-size:12px; text-transform:none; }

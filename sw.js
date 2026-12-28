@@ -8,12 +8,69 @@
 // manages its own API caching/offline handling.
 
 const CACHE = 'ffcc-v1';
-const CORE = ['./', './index.html', './app.webmanifest', './css/styles.css', './js/main.js'];
+// Every file the app needs to start, so the first offline launch after the first visit is not a blank screen.
+// Keep this list equal to the modules js/main.js loads (test/audit/platform/static.test.mjs checks it).
+const CORE = [
+  './',
+  './index.html',
+  './app.webmanifest',
+  './css/styles.css',
+  './js/activity.js',
+  './js/api/fantasycalc.js',
+  './js/api/sleeper.js',
+  './js/data/constants.js',
+  './js/data/templates.js',
+  './js/lib/actionplan.js',
+  './js/lib/alertconfig.js',
+  './js/lib/autosync.js',
+  './js/lib/clockwatch.js',
+  './js/lib/csv.js',
+  './js/lib/dom.js',
+  './js/lib/draftstrategy.js',
+  './js/lib/format.js',
+  './js/lib/gameclock.js',
+  './js/lib/idb.js',
+  './js/lib/league.js',
+  './js/lib/lineup.js',
+  './js/lib/match.js',
+  './js/lib/maxflow.js',
+  './js/lib/players.js',
+  './js/lib/playoffinsights.js',
+  './js/lib/playoffmsg.js',
+  './js/lib/playoffs.js',
+  './js/lib/playoffsim.js',
+  './js/lib/rollover.js',
+  './js/lib/rosterrank.js',
+  './js/lib/teams.js',
+  './js/lib/tradevalue.js',
+  './js/lib/weekly.js',
+  './js/main.js',
+  './js/rankingsync.js',
+  './js/router.js',
+  './js/store.js',
+  './js/views/commish.js',
+  './js/views/components.js',
+  './js/views/draft.js',
+  './js/views/freeagents.js',
+  './js/views/home.js',
+  './js/views/leagues.js',
+  './js/views/lineupview.js',
+  './js/views/matchup.js',
+  './js/views/overview.js',
+  './js/views/playoffrace.js',
+  './js/views/rosterrank.js',
+  './js/views/setup.js',
+  './js/views/targets.js',
+  './js/views/tools.js',
+  './js/views/tradefinder.js',
+  './js/views/waivers.js',
+];
+const NETWORK_WAIT_MS = 5000; // connected but silent: after this long a saved copy answers instead
 
 self.addEventListener('install', (event) => {
   self.skipWaiting(); // activate the new worker immediately
   event.waitUntil(
-    caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))),
+    caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => fetch(u, { cache: 'reload' }).then((r) => (r.ok ? c.put(u, r) : null)).catch(() => {})))),
   );
 });
 
@@ -33,12 +90,16 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     try {
-      const fresh = await fetch(req);
-      if (fresh && fresh.ok) {
-        const cache = await caches.open(CACHE);
-        cache.put(req, fresh.clone());
-      }
-      return fresh;
+      // 'no-cache': always ask the server, never answer from the browser's own 10-minute copy.
+      const network = fetch(req, { cache: 'no-cache' }).then(async (fresh) => {
+        if (fresh && fresh.ok) { const cache = await caches.open(CACHE); cache.put(req, fresh.clone()); }
+        return fresh;
+      });
+      network.catch(() => {});
+      const slow = new Promise((resolve) => setTimeout(() => resolve(null), NETWORK_WAIT_MS));
+      const first = await Promise.race([network, slow]);
+      if (first) return first;
+      return (await caches.match(req)) || (await network); // silent network: the saved copy; none saved: keep waiting
     } catch {
       const cached = await caches.match(req);
       if (cached) return cached;

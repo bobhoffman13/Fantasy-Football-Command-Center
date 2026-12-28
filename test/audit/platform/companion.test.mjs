@@ -45,7 +45,7 @@ function machine(cfg) {
     const file = join(cwd, 'pushed.log');
     const pushed = existsSync(file) ? readFileSync(file, 'utf8').trim().split('\n') : [];
     rmSync(file, { force: true });
-    return { exit: r.status, log: r.stdout + r.stderr, pushed };
+    return { exit: r.status, log: r.stdout + r.stderr, pushed, state: existsSync(join(cwd, '.ffcc-alert-state.json')) ? JSON.parse(readFileSync(join(cwd, '.ffcc-alert-state.json'), 'utf8')) : null };
   };
 }
 
@@ -104,6 +104,21 @@ defect('A3-17', 'exporting the alert file before the player list has loaded give
   },
   now: (r) => assert.deepEqual(r, { early: 0, warned: false, later: 1 }),
   want: (r) => assert.ok(r.early === 1 || r.warned),
+});
+
+// The workflow keeps .ffcc-alert-state.json with actions/cache, which saves only when the job succeeds: a failing run would send the alerts that went out again, every run.
+test('[right] one league fails and one push is refused: the run still exits 0, keeps the state, and the log warns with counts only', () => {
+  const go = machine({ leagues: [league('A'), league('B')] });
+  const r = go({ rosters: { A: but('p3'), B: 503 } });
+  assert.equal(r.exit, 0);
+  assert.equal(r.pushed.length, 1);
+  assert.deepEqual(Object.keys(r.state.alerted), ['A:p3'], 'the alert that went out is recorded');
+  assert.match(r.log, /::warning::1 league check/);
+  assert.doesNotMatch(r.log, /League|Synthetic|#3/);
+  const refused = machine({ leagues: [league('A')] })({ rosters: { A: but('p3') }, pushover: 500 });
+  assert.equal(refused.exit, 0);
+  assert.match(refused.log, /::warning::1 /);
+  assert.deepEqual(refused.state.alerted, {}, 'a refused push is not recorded');
 });
 
 test('[right] an alert comes once, stays quiet, and comes again after the player was rostered and dropped', () => {

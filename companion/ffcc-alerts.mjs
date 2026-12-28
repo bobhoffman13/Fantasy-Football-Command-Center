@@ -111,10 +111,12 @@ async function main() {
     }
    } catch (e) { failed++; console.error('A league could not be checked: ' + String(e.message).replace(/\/league\/\w+\//, '/league/…/')); }
   }
-  console.log(sent + ' alert push(es) sent' + (failed ? ', ' + failed + ' failed and will be tried again next run' : '') + '.');
+  console.log(sent + ' alert push(es) sent.');
+  // Counts only, no names (this log is public). Not a failed run: the workflow keeps the state only when the job succeeds,
+  // and a failed run would send the alerts that did go out again on every later run.
+  if (failed) console.log('::warning::' + failed + ' league check(s) or push(es) failed and will be tried again next run.');
 
   await fs.writeFile(STATE_PATH, JSON.stringify(state, null, 2));
-  if (failed) process.exitCode = 1; // visible in the run list, after the state is saved
 }
 
 main().catch((e) => { console.error('The alert run stopped: ' + (e && e.message)); process.exit(1); });

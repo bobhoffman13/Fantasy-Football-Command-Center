@@ -20,8 +20,11 @@ const strip = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof v === 'numbe
 export const FORMULAS = {};
 // opts.since: 'v2.1' = a formula added in v2.1 (left out of the v2 documents, so v2 stays byte-identical); opts.words21: corrected wording used by the v2.1 documents
 const def = (id, words, run, opts = {}) => { FORMULAS[id] = { id, words, run, ...opts }; };
-export const wordsFor = (f, version) => (version === 'v2' ? f.words : f.words21 ?? f.words);
-export const formulasFor = (version) => Object.values(FORMULAS).filter((f) => version !== 'v2' || !f.since);
+// opts.since 'v2.2' / opts.words22 likewise for v2.2. A version's documents list the formulas that exist in it, each with the newest wording up to that version.
+export const VERSIONS = ['v2', 'v2.1', 'v2.2'];
+const vi = (v) => VERSIONS.indexOf(v);
+export const wordsFor = (f, version) => (version === 'v2' ? f.words : version === 'v2.1' ? f.words21 ?? f.words : f.words22 ?? f.words21 ?? f.words);
+export const formulasFor = (version) => Object.values(FORMULAS).filter((f) => !f.since || vi(f.since) <= vi(version));
 
 // ================================================================== arithmetic
 def('math.sub', 'a minus b.', ({ a, b }) => rd(a - b, 4));
@@ -250,5 +253,48 @@ def('eng.pickPrices', 'The engine\'s market price (its own price scale, the figu
   const order = (a, b) => (a.key < b.key ? -1 : 1), whole = (l) => l.map((p) => ({ key: p.key, price: Math.round(p.price) })).sort(order);
   return { before: whole(mine), after: whole([...mine.filter((p) => !gone.has(p.key)), ...got]) };
 }, V21);
+
+// ================================================================== added in v2.2 (left out of the v2 and v2.1 documents)
+const V22 = { since: 'v2.2' };
+const playersOf = (l) => l.filter((a) => typeof a !== 'object').map(String);
+def('eng.items', 'Each asset of a two-team offer with its trade-engine price: the price the trade engine itself gives that player or pick on the offer\'s clock, rounded. The two sides add up to the offer\'s marketGive and marketGet (values.market) up to rounding, at most half a point per asset. One scale only: a pick here is never shown with its list price.', ({ league, clock, partner, give, get, me = 1 }) => {
+  const D = open({ league, clock, me }).D, row = (team) => (k) => ({ key: String(k), tradePrice: Math.round(D.worth(find(D, team, k)).price) });
+  return { give: give.map(row(me)), get: get.map(row(partner)) };
+}, V22);
+def('eng.pickTrade', 'The trade-engine price of draft picks on one clock (rounded): the same figure the trade engine uses for the pick in offers, scenarios and the draft-capital rank. Input: picks as {key, holder}; a pick without a key (original team unknown) has no trade-engine price (null).', ({ league, clock, me = 1, picks }) => {
+  const D = open({ league, clock, me }).D;
+  return picks.map(({ key, holder }) => { const a = key ? find(D, holder, key) : null; return { key, tradePrice: a ? Math.round(D.worth(a).price) : null }; });
+}, V22);
+def('eng.counterDetail', 'Facts behind the one-piece changes of eng.offer (same search, same order): for the offer as it stands and for each change, the free agents the engine picks up to refill your roster (pickups), and for each change which of your rules it meets (goal: "now" = this season, "later" = next year) and the shortfall left (0 = none, in next-year value on the trade-engine scale). base.level / base.words: the other side\'s plausibility of the offer as it stands.', async ({ league, clock, partner, give, get, me = 1 }) => {
+  const ctx = withTypes(open({ league, clock, me })), D = ctx.D, ev = await A.evaluateOffer(ctx, { partner, give, get }, { deep: false }), cs = A.counterSearch(ctx, ev.offer);
+  const pickups = (add, drop) => [...(D.engine.rosterAfter(me, { add, drop }).pickups ?? [])].map(String);
+  const one = (r) => (r ? { pickups: pickups(playersOf(r.T), playersOf(r.S)), goal: r.gap.goal, shortfall: Math.round(r.gap.value) } : null);
+  return { base: { level: ev.plausibility.level, words: ev.plausibility.words, pickups: pickups(get.filter((k) => !isPickKey(k)), give.filter((k) => !isPickKey(k))) }, works: cs.works.map(one), cover: one(cs.cover), near: one(cs.near) };
+}, V22);
+const RELABEL = [['on the engine\'s own price scale', 'at trade-engine prices'], ['on the price list', 'at trade-engine prices'], ['at market price', 'at trade-engine prices']];
+def('text.relabel', `The trade engine's own sentences name its price scale in several ways; v2.2 uses the one fixed label "trade-engine price" so that it is never mistaken for the list price. Replacements: ${RELABEL.map(([a, b]) => `"${a}" becomes "${b}"`).join('; ')}. Nothing else changes, numbers included.`, ({ texts }) => texts.map((t) => RELABEL.reduce((x, [a, b]) => x.split(a).join(b), t)), V22);
+def('text.agree22', 'The other manager\'s side of an offer in words (v2.2 form of text.agree): the engine\'s opening, then the reasons of the plausibility check of this offer (plus). When the check finds no reason on their side, the sentence says so and quotes the check\'s verdict (for example "they should refuse") instead of guessing at a probing offer.', ({ line, plus, words }) => {
+  const lead = line.slice(0, line.indexOf(': '));
+  return plus.length ? `${lead}: ${plus.join('; ')}.` : `${lead}: the engine finds no reason on their side to agree (${words}).`;
+}, V22);
+def('math.counted', 'The counted next-year figure of the trade engine: a positive expected gain counts at 60% (an offer\'s promised gain is distrusted), a loss counts in full; rounded. The same rule as values.nextYearNet.', ({ x }) => Math.round(x > 0 ? 0.6 * x : x), V22);
+def('math.total', 'The sum of a list of whole numbers (null entries are left out).', ({ parts }) => sum(parts.filter((x) => x != null)), V22);
+
+// v2.2 wording: every formula that returns prices names its scale (source priceScales: "list price" and "trade-engine price"; never added together or compared)
+const scale22 = {
+  'eng.prices': 'Prices on the trade-engine scale (trade-engine price).',
+  'eng.assess': 'The draft-capital rank and the aging figures (now, later) are on the trade-engine scale.',
+  'eng.offer': 'Every price, market and next-year figure is a trade-engine price. In v2.2 the counter changes are relabelled by the world: later becomes nextYearExpected (the full expected figure), nextYearCounted is added (60% rule) and price becomes tradePrice.',
+  'eng.scenario': 'Market and capital figures are trade-engine prices; the capital totals are the sums listed by eng.pickPrices.',
+  'eng.targets': 'A and B are trade-engine prices; C is weekly points.',
+  'eng.player': 'A, B, U, ceiling and floor are trade-engine prices (not the list value of the player).',
+  'eng.picks': 'Scale: every figure (A, B, C, D, ceiling, floor) is a list price, from the format\'s price list of picks. The same pick\'s trade-engine price is a different figure (eng.pickTrade, field tradePrice): never add or compare the two.',
+  'eng.tradeDown': 'Scale: list prices (the pick methods of eng.picks).',
+  'eng.pickPrices': 'Scale: trade-engine prices (in v2.2 the world names each one tradePrice).',
+  'confidence.gap': 'Both figures compared are on the same scale (trade-engine prices for players).',
+  'draft.board': 'Scores and values are list prices (times a need factor).',
+  'confidence.scenario': 'The market figure is a trade-engine price; for a trade the next-year figure is the counted one (values.nextYearNet).',
+};
+for (const [id, add] of Object.entries(scale22)) FORMULAS[id].words22 = `${FORMULAS[id].words21 ?? FORMULAS[id].words} ${add}`;
 
 export { assetLabel, SOURCE };

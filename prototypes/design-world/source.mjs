@@ -288,8 +288,44 @@ export const draftMade = { 1: 'r2' };
 // a trade-down offer on the table on draft night: Rising Tide (team 2, holds 1.06) offers 1.06 plus its 2028 2nd for your 1.03.
 export const draftOffer = { from: 2, theirSlots: [6], theirPicks: [{ season: 2028, round: 2, orig: 2 }], mySlots: [3] };
 
+// v2.2: the two price scales of the world, with the fixed words a screen shows for each, and which field holds which (JSON-pointer patterns, * = any one key).
+// Both are legitimate; they must never be added together or compared with each other.
+export const priceScales = {
+  list: { label: 'list price', means: 'The consensus value list of the league format (what a price list publishes for a player or a draft pick). The pick sheet (methods A to D, ceiling, floor), the trade-down valuation, the price-list value of players and prospects and the live-draft scores are on this scale.' },
+  trade: { label: 'trade-engine price', means: 'What the trade engine expects a manager to really pay in a trade: the list rank turned into a price on the curve of real accepted trades, scaled to the league. Every offer, counter, scenario, buy and sell list, player value for your team, next-year value and the draft-capital rank are on this scale.' },
+};
+export const priceFields = [
+  ['/players/*/value', 'list'], ['/players/*/trend/*', 'list'], ['/prospects/*/value', 'list'],
+  ['/demos/playerIntelligence/kessler/listValue', 'list'], ['/demos/playerIntelligence/kessler/trend/*', 'list'],
+  ['/demos/draftCapital/*/*/picks/*/A', 'list'], ['/demos/draftCapital/*/*/picks/*/B', 'list'], ['/demos/draftCapital/*/*/picks/*/C', 'list'], ['/demos/draftCapital/*/*/picks/*/D', 'list'],
+  ['/demos/draftCapital/*/*/picks/*/ceiling', 'list'], ['/demos/draftCapital/*/*/picks/*/floor', 'list'],
+  ['/demos/draftCapital/*/*/otherPicks/*/A', 'list'], ['/demos/draftCapital/*/*/otherPicks/*/B', 'list'], ['/demos/draftCapital/*/*/otherPicks/*/C', 'list'], ['/demos/draftCapital/*/*/otherPicks/*/D', 'list'],
+  ['/demos/draftCapital/*/*/otherPicks/*/ceiling', 'list'], ['/demos/draftCapital/*/*/otherPicks/*/floor', 'list'],
+  ['/demos/draftCapital/*/*/listTotals/*', 'list'],
+  ['/demos/draftCapital/*/*/picks/*/tradePrice', 'trade'], ['/demos/draftCapital/*/*/otherPicks/*/tradePrice', 'trade'], ['/demos/draftCapital/*/*/tradedAway/*/tradePrice', 'trade'], ['/demos/draftCapital/*/*/tradeTotal', 'trade'],
+  ['/demos/liveDraft/board/rows/*/value', 'list'], ['/demos/liveDraft/board/rows/*/score', 'list'], ['/demos/liveDraft/board/takeScore', 'list'], ['/demos/liveDraft/board/margin', 'list'], ['/demos/liveDraft/board/ifGone/*/score', 'list'],
+  ['/demos/liveDraft/tradeDown/give/*', 'list'], ['/demos/liveDraft/tradeDown/slot/*', 'list'], ['/demos/liveDraft/tradeDown/future/*', 'list'], ['/demos/liveDraft/tradeDown/net/*', 'list'],
+  ['/assessments/*/*/aging/*/now', 'trade'], ['/assessments/*/*/aging/*/later', 'trade'],
+  ['/demos/quietDay/*/targets/*/*/A', 'trade'], ['/demos/quietDay/*/targets/*/*/B', 'trade'],
+  ['/demos/quietDay/*/firstBuyValues/market', 'trade'], ['/demos/quietDay/*/firstBuyValues/futureValue', 'trade'], ['/demos/quietDay/*/firstBuyValues/valueForYou', 'trade'], ['/demos/quietDay/*/firstBuyValues/acquisitionCeiling', 'trade'], ['/demos/quietDay/*/firstBuyValues/sellingFloor', 'trade'],
+  ['/demos/playerIntelligence/kessler/market', 'trade'], ['/demos/playerIntelligence/kessler/futureValue', 'trade'], ['/demos/playerIntelligence/kessler/valueForYou', 'trade'], ['/demos/playerIntelligence/kessler/acquisitionCeiling', 'trade'], ['/demos/playerIntelligence/kessler/sellingFloor', 'trade'],
+  ['**/evaluation/hold/nextYear', 'trade'], ['**/evaluation/accept/nextYear', 'trade'], ['**/evaluation/accept/marketGive', 'trade'], ['**/evaluation/accept/marketGet', 'trade'],
+  ['**/evaluation/values/market/*', 'trade'], ['**/evaluation/values/nextYearNet', 'trade'], ['**/evaluation/values/nextYearExpected', 'trade'], ['**/evaluation/flip/nextYear', 'trade'],
+  ['**/evaluation/items/*/*/tradePrice', 'trade'],
+  ['**/counter/works/*/nextYearExpected', 'trade'], ['**/counter/works/*/nextYearCounted', 'trade'], ['**/counter/works/*/tradePrice', 'trade'],
+  ['**/counter/cover/nextYearExpected', 'trade'], ['**/counter/cover/nextYearCounted', 'trade'], ['**/counter/cover/tradePrice', 'trade'],
+  ['**/counter/near/nextYearExpected', 'trade'], ['**/counter/near/nextYearCounted', 'trade'], ['**/counter/near/tradePrice', 'trade'],
+  ['/demos/counteroffer/search/near/nextYearExpected', 'trade'], ['/demos/counteroffer/search/near/nextYearCounted', 'trade'], ['/demos/counteroffer/search/near/tradePrice', 'trade'],
+  ['/demos/incomingTrades/t2/packages/*/market/*', 'trade'], ['/demos/incomingTrades/t2/packages/*/nextYear', 'trade'], ['/demos/incomingTrades/t2/packages/*/nextYearCounted', 'trade'], ['/demos/incomingTrades/t2/packages/*/grossIncoming', 'trade'],
+  ['/demos/incomingTrades/t2/grossAMinusB', 'trade'], ['/demos/incomingTrades/t2/netMarketA', 'trade'], ['/demos/incomingTrades/t2/netMarketB', 'trade'],
+  ['/demos/counteroffer/otherMode/nextYear', 'trade'],
+  ['/demos/scenarioComparison/plans/*/evaluation/nextYear', 'trade'], ['/demos/scenarioComparison/plans/*/evaluation/marketGive', 'trade'], ['/demos/scenarioComparison/plans/*/evaluation/marketGet', 'trade'], ['/demos/scenarioComparison/plans/*/marketNet', 'trade'],
+  ['/demos/scenarioComparison/plans/*/evaluation/capital/before', 'trade'], ['/demos/scenarioComparison/plans/*/evaluation/capital/after', 'trade'],
+  ['/demos/scenarioComparison/plans/*/evaluation/capital/picksBefore/*/tradePrice', 'trade'], ['/demos/scenarioComparison/plans/*/evaluation/capital/picksAfter/*/tradePrice', 'trade'],
+];
+
 // ---- everything above, in one object. world.v2.calcs.json refers to values here by path ("src:players.p1.age").
 export const assumptions = { sims: 2000, seeds: [1, 2, 3, 4, 5], weeklySd: 20, needFactors: { strength: 0.9, average: 1, weakness: 1.15 }, note: 'ASSUMED: redraft weekly scores are normal draws with this spread around the points per game so far; the opponents of the redraft leagues are only known by their average' };
 export const SOURCE = {
-  seed: SEED, assumptions, proTeams, clocks, players, leagues: { ...leaguesDynasty, ...redraft }, pickRows, pickRowNotes, playOdds, prospects, prospects21, draftMade, draftOffer,
+  seed: SEED, assumptions, proTeams, clocks, players, leagues: { ...leaguesDynasty, ...redraft }, pickRows, pickRowNotes, playOdds, prospects, prospects21, draftMade, draftOffer, priceScales, priceFields,
 };

@@ -93,4 +93,85 @@ export function changes() {
   return `${out.join('\n')}`;
 }
 
-if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) { const text = changes(); writeFileSync(here('./CHANGES-v2.1.md'), `${text}\n`); console.log(text.split('\n').slice(0, 8).join('\n')); }
+// v2.2: the same method, in two parts (from v2.1, and the complete list from v2, because the designers migrate from v2).
+const C = '(?:/demos/incomingTrades/t[13]/evaluation/counter|/demos/incomingTrades/t2/packages/[AB]/evaluation/counter|/demos/counteroffer/proposal/evaluation/counter|/demos/counteroffer/search)';
+export const ITEMS22 = [
+  ['S1', 'Two price scales under one name: offers price pick 2027.1.2 at 888, the pick sheet at 2,966; scenario capital 4,112 could not be rebuilt from the sheet; Kessler listValue 4,200 against price 1,253 (front-office-2 1 and 9, flagship 5, playbook)'],
+  ['S2', 'Display texts named the trade-engine scale "market price", "the price list" or "the engine\'s own price scale"'],
+  ['N1', 'The nested answer of t2 package B and of the counter proposal said "Accept this offer" for a package the other side would refuse'],
+  ['N2', 'The "they agree" sentence of package B called a package they would refuse "a probing offer"'],
+  ['W', 'Counter options marked as working were worse than the plain trade with no reason given (t3: -5.35 against -1.77 points; sunday-night-2 13, front-office-2 6, playbook)'],
+  ['Y', 'Counter "later" was the full expected next-year figure while the answers quote the counted one (playbook)'],
+  ['K', 'L1 and L2 had no pick sheet on the Sunday clock, the clock of the trades (sunday-night-2 6)'],
+  ['D1', 'Live draft "onClock" read as a slot number next to nextSlot (sunday-night-2 18, front-office-2, playbook)'],
+  ['D2', 'Live draft trade-down offer had no slots and no origin of the future pick (playbook)'],
+  ['meta', 'Version and price-scale map'],
+];
+const PRICES = 'the trade-engine price of the asset (D.worth, the scale of offers and scenarios); a list-price figure beside it is another scale';
+const RULES22 = [
+  [/^\/meta\/version$/, 'meta', 'version'],
+  [/^\/meta\/(priceScales|priceFields)$/, 'S1', 'added: the two scales with their fixed labels, and the scale of every price-like field (JSON-pointer patterns, * is one key)'],
+  [/^\/demos\/draftCapital\/L[12]\/sunday-urgent$/, 'K', 'added: the pick sheet on the Sunday clock, with list prices and trade-engine prices'],
+  [/^\/demos\/draftCapital\/L\d\/[a-z-]+\/(picks|otherPicks|tradedAway)\/\d+\/tradePrice$/, 'S1', `added: ${PRICES}; null when the engine cannot price the pick (status unknown)`],
+  [/^\/demos\/draftCapital\/L\d\/[a-z-]+\/(picks|otherPicks|tradedAway)$/, 'S1', 'every pick also carries tradePrice, the trade-engine price'],
+  [/^\/demos\/draftCapital\/L\d\/[a-z-]+\/listTotals$/, 'S1', 'added: the sums of A, B, C and D over your picks, list prices'],
+  [/^\/demos\/draftCapital\/L\d\/[a-z-]+\/tradeTotal$/, 'S1', 'added: the sum of tradePrice over your picks, the trade-engine figure that scenario capital uses'],
+  [/^\/demos\/draftCapital\/L\d\/[a-z-]+\/valuation$/, 'S1', 'names the scale of each figure on the sheet'],
+  [new RegExp(`^${EV}/items$`), 'S1', 'added: the trade-engine price of every asset given and got; each side adds up to values.market'],
+  [/^\/demos\/scenarioComparison\/plans\/\w+\/evaluation\/capital\/picks(Before|After)\/\d+\/(tradePrice|price)$/, 'S1', 'renamed from price to tradePrice (the trade-engine price)'],
+  [/^\/demos\/scenarioComparison\/plans\/\w+\/evaluation\/capital\/picks(Before|After)$/, 'S1', 'per-pick figures under the name tradePrice'],
+  [new RegExp(`^${C}/(works/\\d+|cover|near)/(price|tradePrice)$`), 'S1', 'renamed from price to tradePrice: the trade-engine price of the asset the option adds or removes'],
+  [new RegExp(`^${C}/(works/\\d+|cover|near)/(later|nextYearExpected)$`), 'Y', 'renamed from later to nextYearExpected: the full expected next-year change of the option'],
+  [new RegExp(`^${C}/(works/\\d+|cover|near)/nextYearCounted$`), 'Y', 'added: the counted figure (a positive expected gain counts at 60%), the scale of values.nextYearNet and of the answers'],
+  [new RegExp(`^${C}/(works/\\d+|cover|near)/pickups$`), 'W', 'added: free agents the engine picks up to refill your roster with this option'],
+  [new RegExp(`^${C}/works/\\d+/note$`), 'W', 'added: why a working option is better or worse for you than the offer as it stands'],
+  [new RegExp(`^${C}/basePickups$`), 'W', 'added: free agents the engine picks up with the offer as it stands'],
+  [new RegExp(`^${C}/(works|cover|near)$`), 'W', 'the options with their new fields'],
+  [/^\/demos\/incomingTrades\/t2\/packages\/B\/evaluation\/answers\/do$|^\/demos\/counteroffer\/proposal\/evaluation\/answers\/do$/, 'N1', 'written from the sender check: helps you, they would refuse, so propose it as a counter'],
+  [/^\/demos\/incomingTrades\/t2\/packages\/B\/evaluation\/answers\/theyAgree\/0$|^\/demos\/counteroffer\/proposal\/evaluation\/answers\/theyAgree\/0$/, 'N2', 'says the engine finds no reason on their side and quotes the sender verdict (text.agree22)'],
+  [/\/(answers\/(why\/\d+|theyAgree\/\d+|confidence\/text|do|givingUp|couldChange)|kessler\/honesty|plausibility\/(plus|minus)\/\d+|why\/minus\/\d+|comparison)$/, 'S2', 'the scale named by its fixed label (trade-engine price, or list prices on the draft board)'],
+  [/^\/demos\/liveDraft\/board\/(onClock|onClockTeamId|onClockTeamName)$/, 'D1', 'onClock renamed to onClockTeamId (a team id, not a slot), with the team name beside it'],
+  [/^\/demos\/liveDraft\/tradeDown\/offer$/, 'D2', 'added: who offers, your slot and theirs, and the future pick with season, round and original team'],
+];
+
+const touches = (p, d) => d.some((e) => e.path === p || e.path.startsWith(`${p}/`) || p.startsWith(`${e.path}/`));
+const line = (e, reason) => `- \`${e.path}\` **${e.kind}**${e.kind === 'added' ? `: ${fmt(e.new)}` : e.kind === 'removed' ? `: was ${fmt(e.old)}` : `: ${fmt(e.old)} -> ${fmt(e.new)}`}. ${reason}.`;
+const stats = (a, b, d, na, nb) => {
+  const lo = leafCount(a), ln = leafCount(b), ch = d.filter((e) => e.kind === 'changed').length, add = d.filter((e) => e.kind === 'added'), rem = d.filter((e) => e.kind === 'removed'), rep = d.filter((e) => e.kind === 'replaced');
+  const remL = rem.reduce((s, e) => s + leafCount(e.old), 0), repL = rep.reduce((s, e) => s + leafCount(e.old), 0);
+  return `- Leaf values: ${na} ${lo}, ${nb} ${ln}. Changed in place: ${ch}. Added: ${add.reduce((s, e) => s + leafCount(e.new), 0)} (in ${add.length} new fields). Removed: ${remL} (in ${rem.length} fields). Lists replaced as a whole (their length changed): ${rep.length} (${repL} old leaves, ${rep.reduce((s, e) => s + leafCount(e.new), 0)} new). Every other ${na} leaf (${lo - ch - remL - repL} of ${lo}) is byte-identical in ${nb}.`;
+};
+export function changes22() {
+  const read = (f) => JSON.parse(readFileSync(here(f), 'utf8'));
+  const v2 = read('./world.v2.json'), v21 = read('./world.v2.1.json'), v22 = read('./world.v2.2.json');
+  const d22 = diffWorlds(v21, v22), d21 = diffWorlds(v2, v21), dAll = diffWorlds(v2, v22);
+  const sha = (f) => createHash('sha256').update(readFileSync(here(f))).digest('hex');
+  const out = ['# Changes in world v2.2', '', 'Generated by `changes.mjs` from field-by-field diffs of `world.v2.json`, `world.v2.1.json` and `world.v2.2.json`; do not edit by hand. Every difference is listed; the script stops on a difference that has no annotation.', '',
+    `- world.v2.json sha256 \`${sha('./world.v2.json')}\` (unchanged)`, `- world.v2.1.json sha256 \`${sha('./world.v2.1.json')}\` (unchanged)`, `- world.v2.2.json sha256 \`${sha('./world.v2.2.json')}\``, '',
+    'Kinds: **changed** (same path, new value), **added** (new path), **removed** (path gone), **replaced** (a list whose length changed: the whole old and new list). Paths are JSON pointers; `~1` stands for `/`.', '',
+    'Part 1 lists what changed from v2.1. Part 2 is the complete list from v2, for a design built on v2: every v2 to v2.2 difference with the reason from v2.1, from v2.2, or both.', '',
+    '# Part 1: from v2.1 to v2.2', '', stats(v21, v22, d22, 'v2.1', 'v2.2'), ''];
+  const g1 = new Map(ITEMS22.map(([id]) => [id, []]));
+  for (const e of d22) {
+    const rule = RULES22.find(([re]) => re.test(e.path)); if (!rule) throw new Error(`no v2.2 annotation for ${e.kind} ${e.path}`);
+    g1.get(rule[1]).push(line(e, rule[2].replace(/^added: /, '')));
+  }
+  for (const [id, title] of ITEMS22) { const l = g1.get(id); if (l.length) out.push(`## ${id}. ${title}`, '', ...l, ''); }
+  out.push('# Part 2: from v2 to v2.2 (complete)', '', stats(v2, v22, dAll, 'v2', 'v2.2'), '');
+  const titles = new Map([...ITEMS22.map(([id, t]) => [`v2.2 ${id}`, t]), ...ITEMS.map(([id, t]) => [`v2.1 ${id}`, t])]);
+  const g2 = new Map([...titles.keys()].map((k) => [k, []]));
+  for (const e of dAll) {
+    const r21 = touches(e.path, d21) ? RULES.find(([re]) => re.test(e.path)) : null, r22 = touches(e.path, d22) ? RULES22.find(([re]) => re.test(e.path)) : null;
+    if (!r21 && !r22) throw new Error(`no annotation for ${e.kind} ${e.path} (v2 to v2.2)`);
+    const why = [r21 && `v2.1 (${r21[1]}): ${r21[2].replace(/^added: /, '')}`, r22 && `v2.2 (${r22[1]}): ${r22[2].replace(/^added: /, '')}`, !r22 && touches(e.path, d22) && 'the value includes the v2.2 changes under this path, see Part 1'].filter(Boolean).join('; ');
+    g2.get(r22 ? `v2.2 ${r22[1]}` : `v2.1 ${r21[1]}`).push(line(e, why));
+  }
+  for (const [k, t] of titles) { const l = g2.get(k); if (l.length) out.push(`## ${k}. ${t}`, '', ...l, ''); }
+  out.push('## Items with no data change', '', 'v2.1: items 10, 11, 12, 13, 14, 18, 23, 26, 32, 33, 34 and the L3 free-agent finding. v2.2: capital rank against capital state, titleTimes, practice days, the experts\' disagreement figure, partnerView clock, clocks of assessments and trades, rival assessment detail, winChance.ifNothing, the Wren split, slots 3 and 6 sharing one list price, and the missing retool plan. All are documentation in WORLD.md; see the triage table there.', '');
+  return out.join('\n');
+}
+
+if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
+  const text = changes(); writeFileSync(here('./CHANGES-v2.1.md'), `${text}\n`);
+  const t22 = changes22(); writeFileSync(here('./CHANGES-v2.2.md'), `${t22}\n`); console.log(t22.split('\n').filter((l) => l.startsWith('- Leaf') || l.startsWith('#')).join('\n'));
+}

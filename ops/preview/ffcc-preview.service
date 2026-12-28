@@ -1,0 +1,17 @@
+# systemd user unit: the FFCC private preview's file server. Read-only, loopback only (127.0.0.1:8901).
+# Node's permission model limits it to reading the site folder and its own script. See docs/PREVIEW.md.
+[Unit]
+Description=FFCC private preview (static files on 127.0.0.1:8901)
+After=default.target
+
+[Service]
+Type=simple
+Environment=FFCC_PREVIEW_ROOT=%h/.local/share/ffcc-private/preview/site
+Environment=FFCC_PREVIEW_PORT=8901
+ExecStart=%h/.nvm/versions/node/v24.22.2/bin/node --permission --allow-fs-read=%h/.local/share/ffcc-private/preview/site --allow-fs-read=%h/.local/share/ffcc-private/preview/server.mjs %h/.local/share/ffcc-private/preview/server.mjs
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

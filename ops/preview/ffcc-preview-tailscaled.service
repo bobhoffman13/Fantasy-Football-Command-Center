@@ -1,0 +1,15 @@
+# systemd user unit: a separate, unprivileged Tailscale node for the FFCC private preview only (userspace
+# networking, no root, no TUN device). It has its own state folder, socket and hostname, so it shares nothing
+# with any other application's Tailscale node. See docs/PREVIEW.md.
+[Unit]
+Description=Tailscale (userspace) for the FFCC private preview
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/tailscaled --tun=userspace-networking --statedir=%h/.local/state/tailscale-ffcc --socket=%t/tailscaled-ffcc.sock --port=0
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

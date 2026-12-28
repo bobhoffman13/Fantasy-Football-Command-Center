@@ -35,12 +35,18 @@ async function getPlayers() {
   await fs.writeFile(PLAYERS_PATH, JSON.stringify({ fetchedAt: Date.now(), players }));
   return players;
 }
+// The log of a run is public on GitHub: it never carries league names, ranks or player names.
+// Returns true when the alert is handled (sent, or no keys so only logged), false when the push service refused or could not be reached.
 async function pushover(token, user, title, message) {
-  if (!token || !user) { console.log('[no pushover creds] ' + title + ': ' + message); return; }
+  if (!token || !user) { console.log('[no pushover creds] an alert was not sent'); return true; }
   const body = new URLSearchParams({ token, user, title, message });
-  const r = await fetch('https://api.pushover.net/1/messages.json', { method: 'POST', body });
-  if (!r.ok) console.error('Pushover failed:', r.status, await r.text());
+  try {
+    const r = await fetch('https://api.pushover.net/1/messages.json', { method: 'POST', body });
+    if (!r.ok) { console.error('Pushover failed: status ' + r.status); return false; }
+    return true;
+  } catch { console.error('Pushover failed: no answer'); return false; }
 }
+const MAX_PUSHES = 5; // per league and run: a first run must not send one push for every free player under the limit
 
 async function main() {
   const cfg = await readJson(CONFIG_PATH, null);
@@ -48,8 +54,11 @@ async function main() {
   const state = await readJson(STATE_PATH, { alerted: {} });
   const players = await getPlayers();
   const interest = cfg.interest || [];
+  const watched = new Set(interest.map((it) => it.id));
+  let failed = 0, sent = 0;
 
   for (const league of cfg.leagues || []) {
+   try {
     const rosters = await getJson(BASE + '/league/' + league.leagueId + '/rosters');
     const rostered = new Set();
     for (const r of rosters) for (const id of r.players || []) rostered.add(id);
@@ -61,7 +70,7 @@ async function main() {
     if (league.threshold && Object.keys(rankings).length) {
       for (const [pid, rank] of Object.entries(rankings)) {
         if (rank > league.threshold) continue;
-        if (rostered.has(pid)) continue;
+        if (rostered.has(pid) || watched.has(pid)) continue; // a watched player gets his own Target Alert, once
         const key = league.leagueId + ':' + pid;
         if (state.alerted[key]) continue; // already alerted while available
         const p = players[pid] || {};
@@ -87,17 +96,25 @@ async function main() {
 
     // Target alerts first, then ranked FAs by rank.
     hits.sort((a, b) => (a.interest === b.interest ? ((a.rank ?? 1e9) - (b.rank ?? 1e9)) : (a.interest ? -1 : 1)));
-    for (const h of hits) {
+    const single = hits.length > MAX_PUSHES ? hits.slice(0, MAX_PUSHES - 1) : hits, rest = hits.slice(single.length);
+    for (const h of single) {
       const title = league.name + (h.interest ? ' — Target Alert' : ' — FA Alert');
       const msg = (h.interest ? '⭐ ' : '#' + h.rank + ' ') + h.name + ' (' + h.pos + ') is available!';
-      await pushover(cfg.pushover?.token, cfg.pushover?.user, title, msg);
+      if (!(await pushover(cfg.pushover?.token, cfg.pushover?.user, title, msg))) { failed++; continue; } // not marked as sent: it comes again next run
       state.alerted[h.key] = Date.now();
-      console.log('ALERT ' + title + ': ' + msg);
+      sent++;
     }
-    if (!hits.length) console.log('No new alerts for ' + league.name + '.');
+    if (rest.length) { // the rest in one push, so the first run is not a flood
+      const best = rest[0];
+      const msg = rest.length + ' more free players under your limit, best: ' + (best.rank != null ? '#' + best.rank + ' ' : '') + best.name + '.';
+      if (await pushover(cfg.pushover?.token, cfg.pushover?.user, league.name + ' — FA Alert', msg)) { for (const h of rest) state.alerted[h.key] = Date.now(); sent++; } else failed++;
+    }
+   } catch (e) { failed++; console.error('A league could not be checked: ' + String(e.message).replace(/\/league\/\w+\//, '/league/…/')); }
   }
+  console.log(sent + ' alert push(es) sent' + (failed ? ', ' + failed + ' failed and will be tried again next run' : '') + '.');
 
   await fs.writeFile(STATE_PATH, JSON.stringify(state, null, 2));
+  if (failed) process.exitCode = 1; // visible in the run list, after the state is saved
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => { console.error('The alert run stopped: ' + (e && e.message)); process.exit(1); });

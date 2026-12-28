@@ -62,7 +62,20 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   D independent validation (pick forecasting under different assumptions, synthetic vs historical out-of-sample, title-chance changes verified,
   the 21 TODO tests are known-defect assertions in test/audit/defect.mjs: reconcile and prepare verified repairs).
   Not included: production releases, automatic fantasy transactions, live archive activation, real notifications, external communications,
-  spending. Progress: started 2026-12-27.
+  spending. Progress (2026-12-27):
+  - A preview: built on lead/preview 41a54aa (docs/PREVIEW.md). Own Tailscale node `ffcc-preview` (unit ffcc-preview-tailscaled) and a read-only
+    loopback file server on 127.0.0.1:8901 (unit ffcc-preview); both enabled and running. Site built from a private manifest: eight earlier designs,
+    dynasty prototype 3206805; checked in Chromium at 390 px, 0 errors (not on an iPhone). **Waiting: the owner opens the node's sign-in link**; then
+    `ops/preview/preview.sh serve`. Exact address and notes: `~/.local/share/ffcc-private/preview/README.md`. Development HQ advised this set-up.
+  - B finalists: brief and five addenda written (`~/.local/share/ffcc-private/design-round3/`); frozen dataset v2 in work on lead/design-world. Designers not started.
+  - C dynasty GM experience: engineer working on lead/dynasty-proto. Not reviewed yet.
+  - D defects: lead/defects, 13 of 21 repaired (585 tests, 577 pass, 0 fail, 8 todo; checked by the lead). Independent review found 4 things to fix
+    (alert exit code loses state in Actions; service-worker mixed versions; draft trades skipped too broadly; capped target alerts lost): being corrected.
+    7 left need owner decisions (trade valuation rules, part of C), 1 has a wrong assertion (A3-17). Nothing released.
+  - D pick-forecast stress test, trade and title-chance review: not started.
+  - FantasyCalc: published method and terms read; note and a draft inquiry (not sent) in `~/.local/share/ffcc-private/reviews/FANTASYCALC-2026-12-27.md`.
+    Finding: the published app probably does not meet their attribution terms (no link in the initial HTML; not on every page). Proposal only.
+  - Not started: confirmed draft positions; archive PC-timer architecture with concurrent, interrupted-write and recovery tests.
 - **H. Sprint 4** (owner, 2026-12-26; full conditions in the private memory `ffcc-standing-authorization`, "Sixth message").
   Decisions: archive stays OFF (owner asks Sleeper), no snapshot-on-launch, keep the code; pickups keep production behaviour (neither threshold),
   keep the study, write a 2027 evaluation method; alerts prototype only, R2D2 event interface study, no cross-project dependency.

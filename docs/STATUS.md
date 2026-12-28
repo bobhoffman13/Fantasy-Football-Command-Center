@@ -46,6 +46,23 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
+- **I. Sprint 5** (owner, 2026-12-27; full conditions in the private memory `ffcc-standing-authorization`, "Seventh message").
+  Decisions: Actions capacity is Development HQ's job (no purchases, no new credentials); history archive on a PC timer, tested with synthetic
+  data (concurrent runs, interrupted writes, recovery), NOT activated until Sleeper answers; pick valuation shows B as primary projected worth,
+  A beside it as market reference, D as negotiation support, C kept for experiments, personal factors 0.85/1.15 as configurable experimental
+  assumptions; FantasyCalc methodology research + a draft inquiry for the owner (not sent); confirmed draft positions from the existing read-only
+  Sleeper draft integration (confirmed / configured / projected / unknown; traded picks, original owners, Max PF, standings, playoffs,
+  commissioner overrides); pickups unchanged; notifications and new schedules off.
+  Priorities: A (first) private iPhone preview over the existing Tailscale as Japan 2027 did, coordinated with Development HQ, isolated
+  (hostname, cookies, storage, ports, access), synthetic data only, no public exposure: 8 designs, dynasty prototype, trade and pick demos,
+  finalists, mobile gallery; durable connection and restart notes. B design finalist round: Exchange 2.0, Sunday Night 2.0, Front Office 2.0,
+  Playbook 2.0, Flagship (new, independent); corrected and frozen shared dataset with reproducible calculations; ten demonstrations each; at
+  least two refinement passes where evidence supports; owner chooses. C dynasty GM experience (dynasty + trade prototypes integrated; three best
+  realistic opportunities per team; accept/reject/hold/counter; why strong teams get few offers and counters are rare; no manufactured trades).
+  D independent validation (pick forecasting under different assumptions, synthetic vs historical out-of-sample, title-chance changes verified,
+  the 21 TODO tests are known-defect assertions in test/audit/defect.mjs: reconcile and prepare verified repairs).
+  Not included: production releases, automatic fantasy transactions, live archive activation, real notifications, external communications,
+  spending. Progress: started 2026-12-27.
 - **H. Sprint 4** (owner, 2026-12-26; full conditions in the private memory `ffcc-standing-authorization`, "Sixth message").
   Decisions: archive stays OFF (owner asks Sleeper), no snapshot-on-launch, keep the code; pickups keep production behaviour (neither threshold),
   keep the study, write a 2027 evaluation method; alerts prototype only, R2D2 event interface study, no cross-project dependency.

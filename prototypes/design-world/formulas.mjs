@@ -21,9 +21,10 @@ export const FORMULAS = {};
 // opts.since: 'v2.1' = a formula added in v2.1 (left out of the v2 documents, so v2 stays byte-identical); opts.words21: corrected wording used by the v2.1 documents
 const def = (id, words, run, opts = {}) => { FORMULAS[id] = { id, words, run, ...opts }; };
 // opts.since 'v2.2' / opts.words22 likewise for v2.2. A version's documents list the formulas that exist in it, each with the newest wording up to that version.
-export const VERSIONS = ['v2', 'v2.1', 'v2.2'];
+export const VERSIONS = ['v2', 'v2.1', 'v2.2', 'v2.3']; // opts.since 'v2.3' / opts.words23 likewise for v2.3
 const vi = (v) => VERSIONS.indexOf(v);
-export const wordsFor = (f, version) => (version === 'v2' ? f.words : version === 'v2.1' ? f.words21 ?? f.words : f.words22 ?? f.words21 ?? f.words);
+const WORDS_KEY = { 'v2': 'words', 'v2.1': 'words21', 'v2.2': 'words22', 'v2.3': 'words23' };
+export const wordsFor = (f, version) => VERSIONS.slice(0, vi(version) + 1).reverse().map((v) => f[WORDS_KEY[v]]).find((w) => w !== undefined);
 export const formulasFor = (version) => Object.values(FORMULAS).filter((f) => !f.since || vi(f.since) <= vi(version));
 
 // ================================================================== arithmetic
@@ -296,5 +297,21 @@ const scale22 = {
   'confidence.scenario': 'The market figure is a trade-engine price; for a trade the next-year figure is the counted one (values.nextYearNet).',
 };
 for (const [id, add] of Object.entries(scale22)) FORMULAS[id].words22 = `${FORMULAS[id].words21 ?? FORMULAS[id].words} ${add}`;
+
+
+// ================================================================== v2.3: two corrections of meaning, no figure changes
+const V23 = { since: 'v2.3' };
+const ORDER_RULE_NOTE = 'The draft order of this league is set by the commissioner and is not decided yet, so the slot is unknown although the original team is known. Every slot is taken as equally likely: B is the average over the slots of the Early, Mid or Late list price of each slot; A is the generic list price of the round, and C and D equal A because nothing is known about the slot.';
+def('pick.unknown', `Why a pick has status "unknown" (unknownBecause): "original-team" when its original team is not recorded, "order-rule" when the original team is known but the league has no decided order rule for the next draft (the commissioner sets it), null for any other status. An "order-rule" pick gets this note instead of the generic-team sentence of the pick method: "${ORDER_RULE_NOTE}"`, ({ orig, status, notes }) => {
+  const because = status !== 'unknown' ? null : orig == null ? 'original-team' : 'order-rule';
+  return { unknownBecause: because, notes: because === 'order-rule' ? [ORDER_RULE_NOTE, ...notes.filter((n) => !/original team of this pick is unknown/.test(n))] : notes };
+}, V23);
+def('eng.counterKind', 'The kind of each one-piece change of eng.offer (same search, same order): add (a piece joins one side), swap (a piece of theirs replaces one), remove (a piece leaves the deal). addedTradePrice is the trade-engine price of the piece the change adds (null for a removal: nothing is added); removedTradePrice the trade-engine price of the piece it takes out (null for an addition). Both rounded.', async ({ league, clock, partner, give, get, me = 1 }) => {
+  const ctx = withTypes(open({ league, clock, me })), D = ctx.D, ev = await A.evaluateOffer(ctx, { partner, give, get }, { deep: false }), cs = A.counterSearch(ctx, ev.offer);
+  const one = (r) => (r ? { kind: r.kind, side: r.side, addedTradePrice: r.a ? Math.round(D.worth(r.a).price) : null, removedTradePrice: r.out ? Math.round(D.worth(r.out).price) : null } : null);
+  return { works: cs.works.map(one), cover: one(cs.cover), near: one(cs.near) };
+}, V23);
+FORMULAS['eng.picks'].words23 = `${wordsFor(FORMULAS['eng.picks'], 'v2.2')} A pick with status unknown is valued with every slot equally likely: B = the average over the slots of the Early / Mid / Late list price of each slot (with 10 teams slots 1-3 Early, 4-6 Mid, 7-10 Late), A = C = D = the generic list price, confidence 0; pick.unknown says why the status is unknown.`;
+FORMULAS['eng.offer'].words23 = `${wordsFor(FORMULAS['eng.offer'], 'v2.2')} In v2.3 a change that removes a piece has tradePrice null instead of 0, and every change carries its kind and removedTradePrice (eng.counterKind).`;
 
 export { assetLabel, SOURCE };

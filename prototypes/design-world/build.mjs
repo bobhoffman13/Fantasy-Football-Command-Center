@@ -13,7 +13,7 @@ const L = (k) => SOURCE.leagues[k], meIdx = (k) => L(k).teams.findIndex((t) => t
 
 // version 'v2' rebuilds the frozen v2 world byte for byte (provenance); 'v2.1' applies the corrections listed in CHANGES-v2.1.md. Every v2.1 branch is marked V21.
 export async function buildWorld({ version = 'v2' } = {}) {
-  const V21 = version !== 'v2', V22 = version === 'v2.2'; // v2.2 keeps every v2.1 correction and adds the V22 ones
+  const vi = VERSIONS.indexOf(version), V21 = vi >= 1, V22 = vi >= 2, V23 = vi >= 3; // each version keeps every earlier correction and adds its own
   const { calc, calcs } = createStore();
   // V22: templates name the price scale with its fixed label (list price / trade-engine price)
   const T22 = [["today's market price", "today's trade-engine price"], ['Market price {0,}, expected worth', 'Trade-engine price {0,}, expected worth'], ['Market {0,}, expected worth', 'Trade-engine price {0,}, expected worth'],
@@ -112,7 +112,7 @@ export async function buildWorld({ version = 'v2' } = {}) {
       winChance: { ifHealthy: wH.v, ifOut: wO.v, expected: wExp.v },
       ...(V21 ? { replacementIfOut: swap.at('in.0'), pointsLostIfLeftIn: leftIn.v } : {}),
       answers: {
-        do: await fmt('Leave {0} out of the early lineup decision until the {1} inactives report; if he is ruled out start {2} at RB.', S('players.p7.name'), S('clocks.sunday-urgent.inactivesAt'), S(`players.${repl}.name`)),
+        do: await fmt(V23 ? 'Keep {0} in your lineup for now. At the {1} inactives report, only if he is ruled out, start {2} at RB instead.' : 'Leave {0} out of the early lineup decision until the {1} inactives report; if he is ruled out start {2} at RB.', S('players.p7.name'), S('clocks.sunday-urgent.inactivesAt'), S(`players.${repl}.name`)),
         why: [await fmt('He plays about {0%} of the time on his last practice report, so his expected points are {1}.', pc.v, (await calc('math.mul', { a: pc.v, b: S('players.p7.proj') })).v), await fmt('The lineup is worth {0} points with him and {1} without him: {2} at stake.', healthy.at('total'), out.at('total'), loss.v)],
         theyAgree: 'No other manager is involved: this is a lineup decision, not a trade.',
         givingUp: V21 ? await fmt('If he is ruled out and stays in the lineup he scores 0 and the lineup loses {0} points; starting {1} instead limits the loss to {2}.', leftIn.v, S(`players.${repl}.name`), loss.v) : await fmt('If he is out and you do nothing, you lose {0} points from the projected total.', loss.v),
@@ -210,6 +210,7 @@ export async function buildWorld({ version = 'v2' } = {}) {
     // with both next-year figures labelled and, when it is listed as working but is worse for you than the offer as it stands, the reason in words
     const evaluate22 = async ({ league, partner, give, get, me, o, at }) => {
       const r = o.r, items = await calc('eng.items', { league, clock, partner, give, get, me }), cd = await calc('eng.counterDetail', { league, clock, partner, give, get, me });
+      const ck = V23 ? await calc('eng.counterKind', { league, clock, partner, give, get, me }) : null; // v2.3: kind of each change; a removal adds nothing, so its tradePrice is null
       const doText = r.say === 'take' && !r.sender.ok
         ? await fmt('This package would help you ({0+} points a week, {1,} of counted next-year value), but {2} would have little reason to agree to it ("{3}"). Do not wait for it as an offer: propose it as your counter and expect a refusal.', at('accept.points'), at('values.nextYearNet'), at('partnerName'), at('plausibility.words'))
         : at('answers.do');
@@ -218,7 +219,9 @@ export async function buildWorld({ version = 'v2' } = {}) {
       const change = async (p, dp, isWork) => {
         const x = p.split('.').slice(1).reduce((y, k) => y?.[k], r.counter), det = dp.split('.').reduce((y, k) => y?.[k], cd.r);
         const counted = await calc('math.counted', { x: at(`${p}.later`) });
-        const row = { text: at(`${p}.text`), points: at(`${p}.points`), nextYearExpected: at(`${p}.later`), nextYearCounted: counted.v, level: at(`${p}.level`), works: at(`${p}.works`), tradePrice: at(`${p}.price`), pickups: cd.at(`${dp}.pickups`) };
+        const row = V23
+          ? { text: at(`${p}.text`), kind: ck.at(`${dp}.kind`), points: at(`${p}.points`), nextYearExpected: at(`${p}.later`), nextYearCounted: counted.v, level: at(`${p}.level`), works: at(`${p}.works`), tradePrice: ck.at(`${dp}.addedTradePrice`), removedTradePrice: ck.at(`${dp}.removedTradePrice`), pickups: cd.at(`${dp}.pickups`) }
+          : { text: at(`${p}.text`), points: at(`${p}.points`), nextYearExpected: at(`${p}.later`), nextYearCounted: counted.v, level: at(`${p}.level`), works: at(`${p}.works`), tradePrice: at(`${p}.price`), pickups: cd.at(`${dp}.pickups`) };
         if (!isWork) return row;
         const worse = x.points < r.accept.points - 0.05 || x.later < r.accept.nextYear, lost = cd.r.base.pickups.filter((id) => !det.pickups.includes(id));
         const spot = lost.length ? await fmt(', because the offer as it stands lets the engine pick up the free agent {0} and this change uses that roster spot instead', nameOfId(lost[0])) : '';
@@ -305,7 +308,10 @@ export async function buildWorld({ version = 'v2' } = {}) {
     // V22: every pick also carries its trade-engine price (tradePrice, the figure offers and scenarios use), next to the list-price methods A to D; totals per scale
     const keyOf = (p) => (p.orig == null ? null : `${p.season}.${p.round}.${p.orig}`), away = tp.filter((row) => row[2] === me && row[3] !== me);
     const tpr = await calc('eng.pickTrade', { league: k, clock, me, picks: [...r.r.map((p) => ({ key: keyOf(p), holder: p.holder })), ...away.map((row) => ({ key: `${row[0]}.${row[1]}.${row[2]}`, holder: row[3] }))] });
-    const withTrade = (i) => Object.fromEntries([...Object.keys(r.r[i]).flatMap((f) => (f === 'floor' ? [[f, r.at(`${i}.${f}`)], ['tradePrice', tpr.at(`${i}.tradePrice`)]] : [[f, r.at(`${i}.${f}`)]]))]);
+    // V23: why an "unknown" pick is unknown (unknownBecause), and a note that says so
+    const pu = V23 ? await Promise.all(r.r.map((_, i) => calc('pick.unknown', { orig: r.at(`${i}.orig`), status: r.at(`${i}.status`), notes: r.at(`${i}.notes`) }))) : null;
+    const field = (i, f) => (f === 'floor' ? [[f, r.at(`${i}.${f}`)], ['tradePrice', tpr.at(`${i}.tradePrice`)]] : V23 && f === 'status' ? [[f, r.at(`${i}.${f}`)], ['unknownBecause', pu[i].at('unknownBecause')]] : V23 && f === 'notes' ? [[f, pu[i].at('notes')]] : [[f, r.at(`${i}.${f}`)]]);
+    const withTrade = (i) => Object.fromEntries(Object.keys(r.r[i]).flatMap((f) => field(i, f)));
     const mineIdx = idx.filter(([p]) => p.holder === me).map(([, i]) => i), tot = async (f) => (await calc('math.total', { parts: mineIdx.map((i) => (f === 'tradePrice' ? tpr.at(`${i}.tradePrice`) : r.at(`${i}.${f}`))) })).v;
     const listTotals = { A: await tot('A'), B: await tot('B'), C: await tot('C'), D: await tot('D') }, tradeTotal = await tot('tradePrice');
     const away22 = tradedAway.map((row, j) => ({ ...row, tradePrice: tpr.at(`${r.r.length + j}.tradePrice`) }));
@@ -394,7 +400,7 @@ export async function buildWorld({ version = 'v2' } = {}) {
   const order = await calc('urgency.order', { items });
 
   const world = {
-    meta: { version, seed: S('seed'), generator: 'prototypes/design-world/build.mjs', clockStates: S('clocks'), assumptions: S('assumptions'), notes: V21 ? 'Invented data only. See README.md, WORLD.md and the CALCS and CHANGES files of this version.' : 'Invented data only. See README.md and CALCS.md.', ...(V22 ? { priceScales: S('priceScales'), priceFields: S('priceFields') } : {}) },
+    meta: { version, seed: S('seed'), generator: 'prototypes/design-world/build.mjs', clockStates: S('clocks'), assumptions: S('assumptions'), notes: V21 ? 'Invented data only. See README.md, WORLD.md and the CALCS and CHANGES files of this version.' : 'Invented data only. See README.md and CALCS.md.', ...(V22 ? { priceScales: S('priceScales'), priceFields: S(V23 ? 'priceFields23' : 'priceFields') } : {}) },
     proTeams: S('proTeams'), playOdds: S('playOdds'), pickRows: { note: S('pickRowNotes') },
     leagues,
     players: null,

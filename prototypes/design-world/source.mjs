@@ -324,8 +324,11 @@ export const priceFields = [
   ['/demos/scenarioComparison/plans/*/evaluation/capital/picksBefore/*/tradePrice', 'trade'], ['/demos/scenarioComparison/plans/*/evaluation/capital/picksAfter/*/tradePrice', 'trade'],
 ];
 
+// v2.3: a counter change also carries the trade-engine price of the piece it takes out (removedTradePrice)
+export const priceFields23 = [...priceFields, ['**/counter/works/*/removedTradePrice', 'trade'], ['**/counter/cover/removedTradePrice', 'trade'], ['**/counter/near/removedTradePrice', 'trade'], ['/demos/counteroffer/search/near/removedTradePrice', 'trade']];
+
 // ---- everything above, in one object. world.v2.calcs.json refers to values here by path ("src:players.p1.age").
 export const assumptions = { sims: 2000, seeds: [1, 2, 3, 4, 5], weeklySd: 20, needFactors: { strength: 0.9, average: 1, weakness: 1.15 }, note: 'ASSUMED: redraft weekly scores are normal draws with this spread around the points per game so far; the opponents of the redraft leagues are only known by their average' };
 export const SOURCE = {
-  seed: SEED, assumptions, proTeams, clocks, players, leagues: { ...leaguesDynasty, ...redraft }, pickRows, pickRowNotes, playOdds, prospects, prospects21, draftMade, draftOffer, priceScales, priceFields,
+  seed: SEED, assumptions, proTeams, clocks, players, leagues: { ...leaguesDynasty, ...redraft }, pickRows, pickRowNotes, playOdds, prospects, prospects21, draftMade, draftOffer, priceScales, priceFields, priceFields23,
 };

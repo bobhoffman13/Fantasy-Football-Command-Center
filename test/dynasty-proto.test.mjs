@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadParams } from '../prototypes/dynasty/params.mjs';
-import { openLeague, typeSignals, teamView, targetsView, evaluateOffer, picksView, clearCaches, confidenceOf, startersNeeded, counterSearch, gapsOf } from '../prototypes/dynasty/analysis.mjs';
+import { openLeague, typeSignals, teamView, targetsView, evaluateOffer, picksView, clearCaches, confidenceOf, startersNeeded, counterSearch, gapsOf, borderOf } from '../prototypes/dynasty/analysis.mjs';
 import { SCENARIOS, runScenario, runInbox } from '../prototypes/dynasty/scenarios.mjs';
 import { LEAGUE_SPECS, buildLeague } from '../prototypes/dynasty/leagues.mjs';
 
@@ -27,6 +27,8 @@ for (const key of Object.keys(LEAGUE_SPECS)) {
 }
 
 // ---- 2. what the engine reads for every team, pinned (a silent change in the league or the engine shows here). The intended type and the engine's own label differ on purpose in places.
+// A team within the simulation's noise of a cut is NOT pinned (its label flips across seeds: sf-tep 9 and 7, oneqb 3): there the rule is tested instead, the label must be one of
+// the two the page names as borderline (test/dynasty-repair.test.mjs tests the borderline rule itself).
 const LABELS_NOW = {
   'sf-tep': { 1: 'strong contender', 2: 'contender', 3: 'competitive but vulnerable', 4: 'rebuilding', 5: 'rebuilding', 6: 'asset accumulation', 7: 'competitive but vulnerable', 8: 'rebuilding', 9: 'strong contender', 10: 'rebuilding', 11: 'rebuilding', 12: 'rebuilding' },
   oneqb: { 1: 'strong contender', 2: 'competitive but vulnerable', 3: 'uncertain', 4: 'asset accumulation', 5: 'rebuilding', 6: 'asset accumulation', 7: 'competitive but vulnerable', 8: 'rebuilding', 9: 'rebuilding', 10: 'rebuilding' },
@@ -36,7 +38,9 @@ for (const key of Object.keys(LEAGUE_SPECS)) {
     const c = openLeague(key, { me: 1, params });
     for (const [id, type] of Object.entries(c.teamTypes)) {
       const s = typeSignals(c, +id);
-      assert.equal(s.label, LABELS_NOW[key][id], `${key} team ${id} (${type}) label`);
+      const b = borderOf(c.D, +id);
+      if (b.label.borderline) { assert.ok(b.label.between.includes(s.label) && b.label.between.includes(LABELS_NOW[key][id]), `${key} team ${id}: borderline between ${b.label.between}`); }
+      else assert.equal(s.label, LABELS_NOW[key][id], `${key} team ${id} (${type}) label`);
       if (type === 'pick-rich') assert.ok(s.firsts >= 6 && s.capitalRank <= 2, `${key} ${id}`);
       if (type === 'pick-poor') assert.equal(s.picks, 0);
       if (type === 'weak-qb') assert.equal(s.startableQbs, 1);
@@ -291,12 +295,15 @@ test('improved generation: the old five-rule inbox never reached what the two-si
   assert.ok(o.searched.acceptedByBoth > old.length, `${o.searched.acceptedByBoth} workable trades against ${old.length} rule-built offers`);
   assert.ok(o.searched.candidates >= o.searched.acceptedByBoth);
 });
-test('the four decisions each occur at least twice across the invented leagues, and a counter shows its changed offer and the shortfall it closes', async () => {
+// Since the 2026-12-28 repair every example must pass the README's sender check; no realistic "hold" exists in these leagues at this depth, and the page says so.
+test('scenarios: every example passes the sender check, each decision found is shown at least twice or listed as not found, and a counter shows its changed offer', async () => {
   const sc = await findScenarios(params, { per: 2 }), by = (d) => sc.list.filter((x) => x.decision === d);
-  assert.deepEqual(sc.missing, []);
-  for (const d of ['accept', 'reject', 'hold', 'counter']) assert.ok(by(d).length >= 2, `${d}: ${by(d).length}`);
-  for (const x of sc.list) assert.equal(verdictOf(x.evaluation), x.decision);
-  for (const x of by('counter')) { const f = shortfallOf(x.evaluation); assert.ok(f, 'shortfall'); assert.ok(x.evaluation.columns.counter.give.length && x.evaluation.columns.counter.get.length, 'changed offer'); assert.ok(f.missingPoints > 0.05 || f.missingLater > 0.5 || x.evaluation.say === 'ask'); }
+  for (const d of ['accept', 'reject', 'counter']) assert.ok(by(d).length >= 2, `${d}: ${by(d).length}`);
+  for (const d of ['accept', 'reject', 'hold', 'counter']) assert.equal(sc.missing.includes(d), by(d).length < 2, `${d} is listed as missing exactly when fewer than two were found`);
+  for (const x of sc.list) { assert.equal(verdictOf(x.evaluation), x.decision); assert.equal(x.evaluation.sender.ok, true, `${x.league} ${x.partner} -> ${x.me} passes the sender check`); }
+  for (const x of by('reject')) assert.equal(x.evaluation.answers.counterSearch.works.length, 0, 'reject never sits above a change that works');
+  // a shortfall is shown from 0.01 points a week (analysis.mjs pointsGap), so it is tested from there
+  for (const x of by('counter')) { assert.ok(x.evaluation.columns.counter, 'counter column'); const f = shortfallOf(x.evaluation); assert.ok(f, 'shortfall'); assert.ok(x.evaluation.columns.counter.give.length && x.evaluation.columns.counter.get.length, 'changed offer'); assert.ok(f.missingPoints > 0.005 || f.missingLater > 0.5 || x.evaluation.say === 'ask'); }
   for (const x of by('hold')) assert.ok(x.evaluation.answers.rangeFlips || !x.evaluation.answers.flips[0].same);
 });
 test('the personal factors change only personalised pick values, never the market, projected, negotiation prices or any verdict', async () => {

@@ -7,7 +7,7 @@ import * as picksMod from '../trade/c-picks/picks.mjs';
 import * as valuation from '../trade/c-picks/valuation.mjs';
 import * as leagueMod from '../../test/shared/js/league.mjs';
 import { optimalLineup } from '../../test/shared/js/lineup.mjs';
-import { teamDirection, effectsOf, LABELS } from '../trade/d-trades/direction.mjs';
+import { teamDirection, effectsOf, LABELS, CUTS } from '../trade/d-trades/direction.mjs';
 import { buySell } from '../trade/d-trades/targets.mjs';
 import { findTrades, label as assetLabel } from '../trade/d-trades/trades.mjs';
 import { rosterNotes } from '../trade/d-trades/context.mjs';
@@ -37,12 +37,43 @@ export function openLeague(key, { me = 1, params, direction = null, scenario = n
   const mode = scenario ?? read.mode;
   if (mode !== D.profile(built.me).mode) D = make({ [built.me]: mode });
   if (market) for (const t of built.L.teams) for (const p of D.team.get(t.rosterId)?.picks ?? []) D.worth(p); // every pick priced once, so the pick counts are complete
-  const dir = { ...read, mode, effects: effectsOf(D, mode), scenario };
+  const dir = { ...read, mode, effects: effectsOf(D, mode), scenario, border: borderOf(D, built.me, { chosen: !!scenario || read.overridden }) };
   return { key, me: built.me, built, D, dir, mode, market, rows, params, teamTypes: made.teamTypes, spec: made.spec, names: new Map(built.L.teams.map((t) => [t.rosterId, t.name])), mods: { picksMod, leagueMod, valuation }, direction, sims };
 }
 export const nameOf = (ctx, id) => ctx.names.get(id) ?? `Team ${id}`;
 export const playerName = (ctx, id) => ctx.D.who(String(id))?.name ?? String(id);
 const playerOf = (ctx, id) => ctx.D.who(String(id));
+
+// ---------------------------------------------------------------- the simulation's own noise, in words
+// Every title and playoff chance comes from one season simulation (SIMS runs, common random numbers for before and after). The engine reports one standard error of each
+// (engine.mjs baseline: titleNoise, playoffsNoise; utility: titleNoise of a change). A figure is shown with the range of two standard errors, in whole points.
+export const NOISE_K = 2; // JUDGEMENT: within two standard errors of a cut counts as "borderline" (measured: one error matches the spread over 20 seeds)
+export const MODE_CUTS = { contend: 1.4, build: 0.5 }; // the desk's own mode rule (desk.mjs profile): title chance as a multiple of an average team
+const clamp01 = (x) => Math.min(1, Math.max(0, x)), pts = (x) => (Math.abs(x) >= 2 ? Math.round(x).toString() : x.toFixed(1)), spts = (x) => `${x >= 0 ? '+' : '-'}${pts(Math.abs(x))}`;
+/** A chance with its range, without false precision: "18% (17 to 20%)", "under 1%", or one figure when the range rounds to it. */
+export function chanceWords(p, se = 0) {
+  const lo = clamp01(p - NOISE_K * (se ?? 0)), hi = clamp01(p + NOISE_K * (se ?? 0)), r = (x) => Math.round(100 * x);
+  if (r(hi) < 1) return 'under 1%';
+  return r(lo) === r(hi) ? `${r(p)}%` : `${r(p)}% (${r(lo)} to ${r(hi)}%)`;
+}
+/** One trade's title chance for one team, from the season simulation only (never the linear slope). e: D.evaluate(trade) with the default season method. */
+export function titleOf(D, e, id = D.me) {
+  const u = e[id].utility, before = clamp01(u.titleBefore), after = clamp01(u.titleBefore + u.title), change = after - before, noise = u.titleNoise ?? 0, beforeNoise = D.profile(id).titleNoise ?? 0;
+  const lo = 100 * (change - NOISE_K * noise), hi = 100 * (change + NOISE_K * noise), clear = Math.abs(change) > NOISE_K * noise;
+  const short = `${pct(before)} to ${pct(after)}`, delta = clear ? `${spts(100 * change)} points (${pts(lo)} to ${pts(hi)})` : 'no change the simulation can tell from zero';
+  return { before, after, change, noise, beforeNoise, clear, short, delta, text: `${chanceWords(before, beforeNoise)} now, ${pct(after)} after: ${delta}` };
+}
+/** Is a team's label or mode within the simulation's noise of a cut? Then it is borderline between the two, with the reason. chosen: the owner chose the mode (no mode border). */
+export function borderOf(D, id = D.me, { chosen = false } = {}) {
+  const n = D.L.teams.length, p = D.profile(id), se = p.titleNoise ?? 0, lo = clamp01(p.title - NOISE_K * se), hi = clamp01(p.title + NOISE_K * se);
+  const at = (title) => teamDirection({ ...D, profile: (x) => (x === id ? { ...D.profile(x), title } : D.profile(x)) }, id).auto, shown = teamDirection(D, id).auto;
+  const labels = [...new Set([shown, at(lo), at(hi)])], modeAt = (t) => (t * n >= MODE_CUTS.contend ? 'contend' : t * n <= MODE_CUTS.build && D.dynasty ? 'build' : D.dynasty ? 'middle' : 'contend');
+  const modes = chosen ? [p.mode] : [...new Set([p.mode, modeAt(lo), modeAt(hi)])], times = p.title * n, range = `${(lo * n).toFixed(1)} to ${(hi * n).toFixed(1)}`;
+  const cutsIn = (list) => list.filter((c) => lo * n <= c && c <= hi * n), chance = chanceWords(p.title, se);
+  const label = labels.length > 1 ? { borderline: true, between: labels, text: `On the border between "${labels.join('" and "')}": the title chance, ${chance}, is ${times.toFixed(2)} times an average team (${range} within the simulation's noise), and the line is at ${cutsIn([CUTS.strong, CUTS.contend, CUTS.vulnerable, CUTS.rebuild]).map((c) => `${c} times`).join(' and ') || 'a cut of the label rule'}.` } : { borderline: false, between: [shown], text: null };
+  const mode = modes.length > 1 ? { borderline: true, between: modes, other: modes.find((m) => m !== p.mode), text: `The desk's mode is on the border between "${modes.map(modeWords).join('" and "')}": the title chance is ${times.toFixed(2)} times an average team (${range} within the simulation's noise), and the line is at ${cutsIn([MODE_CUTS.contend, MODE_CUTS.build]).join(' and ')} times. Advice that depends on the mode says so.` } : { borderline: false, between: modes, other: null, text: null };
+  return { title: p.title, titleNoise: se, playoffs: p.playoffs, playoffsNoise: p.playoffsNoise ?? 0, times, label, mode, any: label.borderline || mode.borderline };
+}
 
 // ---------------------------------------------------------------- team-wide measures used to rank every team against the others
 function lineupOf(ctx, rosterId, ids = null, viewer = null) {
@@ -168,8 +199,8 @@ export function confidenceOf({ points = null, marketNet = null, spread = null, p
     else add('fairly high', gain ? `A promise of ${signed(points)} points a week: on real trades that promised more than 4, 14 to 22% still made the line-up worse.` : `The line-up loses ${a.toFixed(1)} points a week. The engine measured its error rates on promised gains, so none is quoted for a loss; a loss over 4 points is far above the 2-point noise floor.`, 'points');
   }
   if (marketNet !== null && spread > 0 && use.price) {
-    const z = Math.abs(marketNet) / spread, side = marketNet >= 0 ? `You get ${whole(Math.abs(marketNet))} more than you give` : `You give ${whole(Math.abs(marketNet))} more than you get`;
-    if (z < 0.5) add('low', `${side} on the price list, much less than the experts' own disagreement about these players (${whole(spread)}).`, 'price'); else if (z < 1) add('medium', `${side} on the price list, about as much as the experts' disagreement (${whole(spread)}).`, 'price'); else add('fairly high', `${side} on the price list, more than the experts' disagreement (${whole(spread)}).`, 'price');
+    const z = Math.abs(marketNet) / spread, side = marketNet >= 0 ? `You get ${whole(Math.abs(marketNet))} more than you give at trade-engine prices` : `You give ${whole(Math.abs(marketNet))} more than you get at trade-engine prices`;
+    if (z < 0.5) add('low', `${side}, much less than the experts' own disagreement about these players (${whole(spread)}).`, 'price'); else if (z < 1) add('medium', `${side}, about as much as the experts' disagreement (${whole(spread)}).`, 'price'); else add('fairly high', `${side}, more than the experts' disagreement (${whole(spread)}).`, 'price');
   }
   if (later) add(later.flips || !later.clear ? 'medium' : 'fairly high', later.flips ? `The answer rests on next-year value, and only about ${later.share}% of a price gap lasts a year (measured range ${later.lo}% to ${later.hi}%): across that range the answer changes.` : later.clear ? `Next-year value decides it, and the answer is the same across the measured range of what lasts a year (${later.lo}% to ${later.hi}%); it is short by ${whole(later.short)}, more than the experts' own disagreement (${whole(later.spread)}).` : `Next-year value decides it and the answer is the same across the measured range of what lasts a year (${later.lo}% to ${later.hi}%), but the gap (${whole(later.short)}) is not larger than the experts' own disagreement (${whole(later.spread)}).`, 'later');
   if (qbRule) add('medium', 'The no rests on the engine\'s quarterback rule: on real trades that left fewer than two starting quarterbacks, 42% went wrong and only a third of the promised points arrived.', 'qb');
@@ -185,6 +216,7 @@ export function partnerView(ctx, rosterId, { give = [], get = [] } = {}) {
   const needs = Object.keys(ps.need).filter((pos) => rankDesc([...ps.byTeam.values()].map((x) => x[pos].total), row[pos].total) > n - third).map((pos) => ({ pos, rank: rankDesc([...ps.byTeam.values()].map((x) => x[pos].total), row[pos].total) }));
   const reasons = [`${team.name} is ${dir.label} (${modeWords(dir.mode)}): ${dir.text}.`];
   if (needs.length) reasons.push(`Needs: ${needs.map((x) => `${x.pos} (${ord(x.rank)} of ${n})`).join(', ')}.`);
+  const border = borderOf(D, rosterId); if (border.label.borderline) reasons.push(border.label.text);
   if (surplus.length) reasons.push(`Surplus: ${surplus.map((s) => `${s.count} spare ${s.pos}${s.count > 1 ? 's' : ''} (${s.players.slice(0, 2).map((id) => playerName(ctx, id)).join(', ')})`).join('; ')}.`);
   const getsBack = give.map((a) => (typeof a === 'string' ? playerOf(ctx, a) : null)).filter(Boolean), sends = get.map((a) => (typeof a === 'string' ? playerOf(ctx, a) : null)).filter(Boolean);
   if (dir.mode === 'build' && sends.some((p) => (p.age ?? 0) >= 27.5)) reasons.push('A rebuilding team has little use for its older players: they lose value each year.');
@@ -203,9 +235,9 @@ export function pickValuer(ctx) {
 
 // ---------------------------------------------------------------- an offer someone sent you: hold / accept / counter side by side
 const idsOf = (list) => list.filter((a) => !desk.isPick(a)).map(desk.keyOf);
-function sideSummary(ctx, e, extra = {}) { // one column of the hold / accept / counter table
-  const { D } = ctx, u = e.utility, cutNames = u.cuts.map((c) => playerName(ctx, c)), taxi = (u.taxi ?? []).map((c) => playerName(ctx, c)), ir = (u.reserve ?? []).map((c) => playerName(ctx, c));
-  return { points: u.lineupPerWeek, title: u.titleBefore + u.title, titleBefore: u.titleBefore, wins: u.wins, nextYear: e.longTerm.price12, marketGive: e.market.give, marketGet: e.market.get, cuts: cutNames, cutPrice: sum(u.cuts, (c) => D.worth(c).price), taxi, ir, ...extra };
+function sideSummary(ctx, e, extra = {}, season = null) { // one column of the hold / accept / counter table. season: the same side from D.evaluate (season simulation): the only title chance shown
+  const { D } = ctx, u = e.utility, t = season ? titleOf(D, { [e.rosterId]: season }, e.rosterId) : null, cutNames = u.cuts.map((c) => playerName(ctx, c)), taxi = (u.taxi ?? []).map((c) => playerName(ctx, c)), ir = (u.reserve ?? []).map((c) => playerName(ctx, c));
+  return { points: u.lineupPerWeek, title: t ? t.after : null, titleBefore: t ? t.before : null, titleChange: t, wins: u.wins, nextYear: e.longTerm.price12, marketGive: e.market.give, marketGet: e.market.get, cuts: cutNames, cutPrice: sum(u.cuts, (c) => D.worth(c).price), taxi, ir, ...extra };
 }
 export function rosterChange(ctx, trade, utility = null) { // the legal line-up before and after, and the forced roster moves, by name
   const { D, me } = ctx, sides = desk.sidesOf(trade), s = sides.get(me), add = idsOf(s.gets), drop = idsOf(s.gives), after = D.engine.rosterAfter(me, { add, drop }), u = (utility ?? D.evaluate(trade)[me].utility), ownCuts = u.cuts; // the engine's own cuts: only those the trade causes
@@ -217,20 +249,25 @@ const SAYS = { take: 'accept it', ask: 'ask for more first', change: 'send a cou
 const SAY = { take: 'Accept', ask: 'Counter first, accept only as a fallback', change: 'Counter, do not accept as it stands', no: 'Hold: say no', impossible: 'Cannot be done' };
 
 // give / get: keys of your assets and of the partner's (player id, or "season.round.originalTeam" for a pick). Returns everything the screen shows for the offer.
-export async function evaluateOffer(ctx, { partner, give, get, alt = null }, { deep = true } = {}) {
+export async function evaluateOffer(ctx, { partner, give, get, alt = null }, { deep = true, search = true } = {}) { // search: false skips the one-change search (a quicker deep look)
   const { D, me, built } = ctx, out = { desk: D, direction: ctx.dir }, j = await judgeOffer(out, built, { partner, give, get });
   if (j.say === 'impossible') return { say: 'impossible', do: SAY.impossible, lines: j.lines, partner, answers: null, give, get };
-  const r = j.raw, e = r.sides[me], offer = r.offer, change = rosterChange(ctx, offer, e.utility), partnerSide = r.sides[partner];
+  const r = j.raw, e = r.sides[me], offer = r.offer, change = rosterChange(ctx, offer, e.utility), partnerSide = r.sides[partner], season = deep ? D.evaluate(offer) : null, title = season ? titleOf(D, season) : null; // a shallow look (classification) needs no title chance
   const plaus = D.plausibility(partnerSide), counter = r.counters?.[0] ?? null;
   const what = (l) => l.map((a) => assetLabel(D, a));
-  const columns = { hold: { points: 0, title: D.profile(me).title, nextYear: 0, text: 'Nothing changes. You keep your roster and your picks.' }, accept: sideSummary(ctx, e, { later: r.later }) };
+  const columns = { hold: { points: 0, title: D.profile(me).title, titleBefore: D.profile(me).title, nextYear: 0, later: 0, text: 'Nothing changes. You keep your roster and your picks.' }, accept: sideSummary(ctx, e, { later: r.later }, season?.[me] ?? null) };
   if (counter) { const cs = counter.ask.sides[me]; const cside = desk.sidesOf(counter.ask.trade).get(me);
-    columns.counter = { ...sideSummary(ctx, cs), trade: counter.ask.trade, give: what(cside.gives), get: what(cside.gets), settle: counter.settle?.key !== counter.ask.key ? counter.settle : null, level: counter.ask.level, change: rosterChange(ctx, counter.ask.trade, cs.utility) }; }
+    columns.counter = { ...sideSummary(ctx, cs, { later: cs.longTerm.price12 }, deep ? D.evaluate(counter.ask.trade)[me] : null), trade: counter.ask.trade, give: what(cside.gives), get: what(cside.gets), settle: counter.settle?.key !== counter.ask.key ? counter.settle : null, level: counter.ask.level, change: rosterChange(ctx, counter.ask.trade, cs.utility) }; }
   const pv = pickValuer(ctx), pickConf = [...desk.sidesOf(offer).get(me).gives, ...desk.sidesOf(offer).get(me).gets].filter(desk.isPick).map((p) => pv(p)).filter((v) => v.status === 'open').map((v) => v.confidence);
   const sender = senderCheck(ctx, { partner, give, get, plaus });
-  j.values.market.text = `A. Market today: you send ${whole(j.values.market.give)}, you get ${whole(j.values.market.get)} on this prototype's invented price list, put on the engine's price scale.`; j.lines = j.lines.map(invented); j.notes = j.notes.map(invented);
-  const adv = await advise(ctx, { j, r, e, change, plaus, partner, counter, pickConf, offerKeys: { partner, give, get }, deep });
-  return { say: r.say, do: SAY[r.say], partner, partnerName: nameOf(ctx, partner), give: what(desk.sidesOf(offer).get(me).gives), get: what(desk.sidesOf(offer).get(me).gets), offer, columns, change, values: j.values, notes: j.notes, lines: j.lines, raw: r, plausibility: plaus, answers: adv, sender, partnerView: partnerView(ctx, partner, { give, get }), alt };
+  j.values.market.text = `A. Market today: you send ${whole(j.values.market.give)}, you get ${whole(j.values.market.get)} at trade-engine prices (this prototype's invented price list put on the engine's paid-price curve).`; j.lines = j.lines.map(invented); j.notes = j.notes.map(invented);
+  const adv = await advise(ctx, { j, r, e, change, plaus, partner, counter, pickConf, offerKeys: { partner, give, get }, deep, search, title });
+  // a no for which the one-piece search found a change that works for both sides: that change is the counter column (the engine's own two-step search did not reach it)
+  const w = adv.counterSearch?.works?.[0];
+  if (!counter && w) { const cs = D.evaluate(w.trade, { method: 'linear' })[me], cside = desk.sidesOf(w.trade).get(me); columns.counter = { ...sideSummary(ctx, cs, { later: cs.longTerm.price12 }, D.evaluate(w.trade)[me]), trade: w.trade, give: what(cside.gives), get: what(cside.gets), settle: null, level: w.level, change: rosterChange(ctx, w.trade, cs.utility), fromSearch: true }; }
+  const full = e.longTerm.price12, sg = (x) => `${x >= 0 ? '+' : '-'}${whole(Math.abs(x))}`;
+  if (Math.abs(full - r.later) > 0.5) j.lines = j.lines.map((l) => l.replace(`next-year value ${sg(r.later)}`, `next-year value ${sg(r.later)} (the 60% your desk counts of ${sg(full)} in full)`));
+  return { say: r.say, do: SAY[r.say], partner, partnerName: nameOf(ctx, partner), give: what(desk.sidesOf(offer).get(me).gives), get: what(desk.sidesOf(offer).get(me).gets), offer, columns, change, values: j.values, notes: j.notes, lines: j.lines, raw: r, plausibility: plaus, answers: adv, title, nextYear: { full, counted: r.later }, sender, partnerView: partnerView(ctx, partner, { give, get }), alt };
 }
 
 
@@ -268,7 +305,8 @@ export function counterSearch(ctx, offer) {
   return { works: works.slice(0, 3), cover, near, refused, checked: rows.length };
 }
 const sayChange = (D, v) => v.kind === 'add' ? (v.side === 'theirs' ? `ask for ${assetLabel(D, v.a)} as well` : `add ${assetLabel(D, v.a)} from your side`) : v.kind === 'remove' ? (v.side === 'theirs' ? `leave them ${assetLabel(D, v.out)}` : `keep ${assetLabel(D, v.out)}`) : `ask for ${assetLabel(D, v.a)} instead of ${assetLabel(D, v.out)}`;
-const gapText = (g, perPoint) => { const bits = []; if (g.later > 0.5) bits.push(`+${whole(g.later)} of next-year value`); if (g.points > 0.05) bits.push(`+${g.points.toFixed(1)} points a week`); return bits.length ? bits.join(' and ') : 'nothing'; };
+export const pointsGap = (x) => `+${x < 0.1 ? x.toFixed(2) : x.toFixed(1)} points a week`; // a shortfall under a tenth of a point is still a shortfall: never shown as "nothing"
+const gapText = (g, perPoint) => { const bits = []; if (g.later > 0.5) bits.push(`+${whole(g.later)} of next-year value`); if (g.points > 0.005) bits.push(pointsGap(g.points)); return bits.length ? bits.join(' and ') : 'nothing'; };
 
 // Would the team that sends this offer plausibly send it? The engine's own plausibility from THEIR side must be 2 or more ("could go either way"), and they must keep a
 // starting quarterback (in superflex as many as they had, up to the number the league starts).
@@ -294,16 +332,17 @@ async function flipOf(ctx, { partner, give, get }, now) {
 }
 
 // The six answers, written for an ordinary fantasy manager. Every number is the engine's.
-async function advise(ctx, { j, r, e, change, plaus, partner, counter, pickConf, offerKeys, deep }) {
+async function advise(ctx, { j, r, e, change, plaus, partner, counter, pickConf, offerKeys, deep, search = true, title }) {
   const { D, me } = ctx, mode = ctx.mode, now = r.now, later = r.later, nm = (l) => l.map((a) => assetLabel(D, a)).join(' and '), partnerName = nameOf(ctx, partner);
-  const s = desk.sidesOf(r.offer).get(me), vals = j.values, market = vals.market, pv = partnerView(ctx, partner, offerKeys), pMode = D.profile(partner).mode;
+  let modeBorder = null; const s = desk.sidesOf(r.offer).get(me), vals = j.values, market = vals.market, pv = partnerView(ctx, partner, offerKeys), pMode = D.profile(partner).mode;
   const plain = (m) => (m === 'contend' ? 'a contender' : m === 'build' ? 'rebuilding' : 'in the middle');
-  const doText = { take: `Accept this offer. It helps you (${signed(now)} points a week, next-year value ${later >= 0 ? '+' : '-'}${whole(Math.abs(later))}).`, ask: 'Do not accept yet. Ask for a better version first; if they refuse, the offer as it stands is still worth taking.', change: 'Do not accept it as it is. Send a counteroffer.', no: 'Say no (hold).', impossible: 'This cannot be done.' }[r.say];
+  const full = e.longTerm.price12, sg = (x) => `${x >= 0 ? '+' : '-'}${whole(Math.abs(x))}`, nextWords = Math.abs(full - later) > 0.5 ? `${sg(full)} in full, of which your desk counts ${sg(later)} (60%: offers from others deliver less next-year value than they promise)` : sg(later);
+  const doText = { take: `Accept this offer. It helps you (${signed(now)} points a week, next-year value ${nextWords}).`, ask: 'Do not accept yet. Ask for a better version first; if they refuse, the offer as it stands is still worth taking.', change: 'Do not accept it as it is. Send a counteroffer.', no: 'Say no (hold).', impossible: 'This cannot be done.' }[r.say];
   const why = [];
   why.push(`Points: ${signed(now)} a week in your best line-up.`);
-  why.push(`Next year: ${later >= 0 ? '+' : '-'}${whole(Math.abs(later))} of value expected to be left, which is not the same as today's price.`);
+  why.push(`Next year: ${nextWords} of value expected to be left, which is not the same as today's price.`);
   const listRatio = market.get / Math.max(1, market.give), engineRatio = Math.exp(r.edge);
-  why.push(`Price today: you send ${whole(market.give)} and get ${whole(market.get)} on the engine's own price scale (${market.net >= 0 ? 'in your favour' : 'against you'}), ${listRatio.toFixed(2)} times what you send.${Math.abs(engineRatio / listRatio - 1) > 0.03 ? ` The engine then counts several small pieces for one star at a discount, so its own price ratio for this deal is ${engineRatio.toFixed(2)}; that is the number behind "times what they give" in the other manager's reasons.` : ''}`);
+  why.push(`Price today: you send ${whole(market.give)} and get ${whole(market.get)} at trade-engine prices (${market.net >= 0 ? 'in your favour' : 'against you'}), ${listRatio.toFixed(2)} times what you send.${Math.abs(engineRatio / listRatio - 1) > 0.03 ? ` The engine then counts several small pieces for one star at a discount, so its own price ratio for this deal is ${engineRatio.toFixed(2)}; that is the number behind "times what they give" in the other manager's reasons.` : ''}`);
   if (r.short) why.push(r.left === 1 ? 'You would be left with one starting quarterback in a superflex league.' : 'You would be left with no starting quarterback in a superflex league.');
   if (j.notes.length) why.push(...j.notes);
   // 2. why would THEY agree: and, for a no, why they sent it at all
@@ -318,13 +357,14 @@ async function advise(ctx, { j, r, e, change, plaus, partner, counter, pickConf,
   if (change.taxi.length) giving.push(`Moves to your taxi squad instead of a cut: ${change.taxi.join(', ')}.`);
   if (change.reserve.length) giving.push(`Goes on injured reserve: ${change.reserve.join(', ')}.`);
   if (s.gives.some(desk.isPick)) giving.push('Draft picks leave with their original owner stated: whose pick it is decides what it is worth.');
-  if (Math.abs(e.utility.title) >= 0.005) giving.push(`Title chance: ${pct(e.utility.titleBefore)} now, ${pct(e.utility.titleBefore + e.utility.title)} after.`);
+  if (title && (title.clear || Math.abs(title.change) >= 0.005)) giving.push(`Title chance (season simulation): ${title.text}.`);
+  if (ctx.dir.border?.mode.borderline && r.say !== 'impossible' && deep) { const other = ctx.dir.border.mode.other, c2 = openLeague(ctx.key, { me, params: ctx.params, direction: ctx.direction, scenario: other, sims: ctx.sims }), alt = await evaluateOffer(c2, offerKeys, { deep: false }); modeBorder = { other, say: alt.say, same: alt.say === r.say }; }
   // 4. what could change it: the engine re-run under the other mode, the break-even numbers, and the sources that bear on THIS answer
   const gap = gapsOf(D, e, later), goalGap = gap.best, flips = [], change5 = [];
   let counterSearchResult = null;
   if (deep && r.say !== 'impossible') {
     const f = await flipOf(ctx, offerKeys, r.say); flips.push(f); change5.push(f.text);
-    if (r.say !== 'take') { counterSearchResult = counterSearch(ctx, r.offer); const cs = counterSearchResult;
+    if (r.say !== 'take' && search) { counterSearchResult = counterSearch(ctx, r.offer); const cs = counterSearchResult;
       if (goalGap.value > EPS) change5.push(`What is missing for your rules (${modeWords(mode)}): ${gapText(goalGap, gap.perPoint)}${cs.cover ? `. Their cheapest single piece that covers it: ${assetLabel(D, cs.cover.a)} (priced ${whole(cs.cover.price)}); the engine reads their side of that as "${D.WORDS[cs.cover.level]}".` : '. No single piece of theirs closes that gap.'}`);
       if (cs.works.length) change5.push(`One change that works for both sides: ${cs.works.map((w) => `${sayChange(D, w)} (${signed(w.points)} points a week, ${w.later >= 0 ? '+' : '-'}${whole(Math.abs(w.later))} next year)`).join('; or ')}.`);
       else { if (cs.refused) change5.push(`One change meets your rules (${sayChange(D, cs.refused)}), but the engine reads their side as "${D.WORDS[cs.refused.level]}", so it is not a counteroffer.`); if (cs.near) change5.push(`The closest change that keeps their side workable (${sayChange(D, cs.near)}) is still short by ${gapText(cs.near.gap, gap.perPoint)}.`); } }
@@ -338,7 +378,8 @@ async function advise(ctx, { j, r, e, change, plaus, partner, counter, pickConf,
   if (!change5.length) change5.push('Nothing in the engine\'s own measurements would change this answer.');
   const use = { points: decider === 'points', price: decider === 'price', pick: decider === 'later' && flipsRange, later: null, qb: false };
   const conf = confidenceOf({ points: now, marketNet: market.net, spread: e.market.spread, pickConfidence: pickConf.length ? Math.min(...pickConf) : null, close: r.say === 'ask' || r.say === 'change', qbRule: !!r.short, use, later: decider === 'later' ? { flips: flipsRange, short: Math.max(goalGap.later, Math.abs(later)), spread: e.market.spread, clear: Math.max(goalGap.later, Math.abs(later)) >= e.market.spread, share: Math.round(100 * L.value), lo: Math.round(100 * L.interval[0]), hi: Math.round(100 * L.interval[1]) } : null });
-  return { do: doText, why, theyAgree: agree, givingUp: giving, couldChange: change5, flips, confidence: { ...conf, decider }, rangeFlips: flipsRange, counterSearch: counterSearchResult, gap: goalGap, three: { market, future: vals.nextYear, yours: vals.yours } };
+  if (modeBorder) change5.push(`${ctx.dir.border.mode.text} This answer uses "${modeWords(mode)}"; under "${modeWords(modeBorder.other)}" the engine would ${modeBorder.same ? 'give the same answer' : SAYS[modeBorder.say]}.`);
+  return { do: doText, why, theyAgree: agree, givingUp: giving, couldChange: change5, flips, modeBorder, confidence: { ...conf, decider }, rangeFlips: flipsRange, counterSearch: counterSearchResult, gap: goalGap, three: { market, future: vals.nextYear, yours: vals.yours } };
 }
 
 // ---------------------------------------------------------------- buy and sell targets, with the partner's own reason

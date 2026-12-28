@@ -121,6 +121,15 @@ test('[right] one league fails and one push is refused: the run still exits 0, k
   assert.deepEqual(refused.state.alerted, {}, 'a refused push is not recorded');
 });
 
+test('[right] more watched targets than the push cap: every target gets its own Target Alert, only ranked free agents are summarised', () => {
+  const interest = [3, 4, 5, 6, 7, 8].map((n) => ({ id: `p${n}`, name: `Synthetic Player ${n}`, pos: 'WR' }));
+  const r = machine({ leagues: [league('A', 40)], interest })({ rosters: { A: but(...Array.from({ length: 40 }, (_, i) => `p${i + 1}`)) } });
+  const targets = r.pushed.filter((m) => m.includes('Target Alert'));
+  assert.equal(targets.length, 6, 'all six targets, none left in the summary');
+  assert.equal(r.pushed.length, 7, 'six targets and one summary of the ranked players');
+  for (const n of [3, 4, 5, 6, 7, 8]) assert.ok(r.state.alerted[`A:int:p${n}`], `target p${n} recorded`);
+});
+
 test('[right] an alert comes once, stays quiet, and comes again after the player was rostered and dropped', () => {
   const go = machine({ leagues: [league('A'), league('B')] });
   const world = (free) => ({ rosters: { A: but(...free), B: but() } });

@@ -96,7 +96,11 @@ async function main() {
 
     // Target alerts first, then ranked FAs by rank.
     hits.sort((a, b) => (a.interest === b.interest ? ((a.rank ?? 1e9) - (b.rank ?? 1e9)) : (a.interest ? -1 : 1)));
-    const single = hits.length > MAX_PUSHES ? hits.slice(0, MAX_PUSHES - 1) : hits, rest = hits.slice(single.length);
+    // Target Alerts are never capped away: they come first and always get their own push. The cap only limits the ranked free agents after them.
+    const targets = hits.filter((h) => h.interest), ranked = hits.filter((h) => !h.interest);
+    const room = Math.max(0, MAX_PUSHES - targets.length);
+    const singleRanked = ranked.length > room ? ranked.slice(0, Math.max(0, room - 1)) : ranked, rest = ranked.slice(singleRanked.length);
+    const single = [...targets, ...singleRanked];
     for (const h of single) {
       const title = league.name + (h.interest ? ' — Target Alert' : ' — FA Alert');
       const msg = (h.interest ? '⭐ ' : '#' + h.rank + ' ') + h.name + ' (' + h.pos + ') is available!';

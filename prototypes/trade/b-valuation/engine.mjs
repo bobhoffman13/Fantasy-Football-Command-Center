@@ -245,6 +245,9 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
   const due = new Map(teams.map((t) => { const r = activeOf(t).length > limit ? rosterAfter(t.rosterId, {}) : null; return [t.rosterId, { cuts: r?.cuts ?? [], taxi: r?.taxi ?? [] }]; }));
   const base = teams.map((t) => weekly(playable(t).filter((id) => !due.get(t.rosterId).cuts.includes(id) && !due.get(t.rosterId).taxi.includes(id)))); let odds0 = null; const titles0 = new Float32Array(sims * teams.length), baseline = () => (odds0 ??= sim.run(base, titles0));
 
+  // One standard error of a team's baseline title and playoff chance from this very run (Monte Carlo error, not a model error): title from the spread of the per-season
+  // title chances, playoffs from the share of seasons in. Measurement only: nothing in the engine reads it.
+  const noise0 = new Map(), noiseOf = (i, o) => { if (!noise0.has(i)) { let q = 0; for (let s = i; s < titles0.length; s += teams.length) q += (titles0[s] - o.title) ** 2; noise0.set(i, { titleNoise: Math.sqrt(q / Math.max(1, sims - 1) / sims), playoffsNoise: Math.sqrt(o.playoffs * (1 - o.playoffs) / sims) }); } return noise0.get(i); };
   // Quantity 3. moves: { rosterId: { add, drop } }. Returns one result per team involved. titleNoise = one standard error of the title change.
   function utility(moves, { method = 'season' } = {}) {
     const stats = base.slice(), info = {}, taken = new Set(), season = method === 'season', ids = Object.keys(moves).map((id) => (index.has(Number(id)) ? Number(id) : id));
@@ -311,5 +314,5 @@ export function createEngine({ league, universe, teams, freeAgents = [], aging, 
     };
     return { [a]: side(a, bGives, aGives), [b]: side(b, aGives, bGives) };
   }
-  return { evaluate, trade, utility, rosterAfter, due: (id) => due.get(id).cuts, dueTaxi: (id) => due.get(id).taxi, playable, activeOf, reserveOf, replacement, baseline: () => Object.fromEntries(baseline().map((o, i) => [teams[i].rosterId, { ...o, lineup: avgLineup(base[i]) }])), leverage: (id) => leverage(index.get(id)), weekly, model, sim };
+  return { evaluate, trade, utility, rosterAfter, due: (id) => due.get(id).cuts, dueTaxi: (id) => due.get(id).taxi, playable, activeOf, reserveOf, replacement, baseline: () => Object.fromEntries(baseline().map((o, i) => [teams[i].rosterId, { ...o, lineup: avgLineup(base[i]), ...noiseOf(i, o) }])), leverage: (id) => leverage(index.get(id)), weekly, model, sim };
 }

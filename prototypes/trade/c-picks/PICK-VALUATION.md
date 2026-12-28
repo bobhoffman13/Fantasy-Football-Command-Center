@@ -4,7 +4,7 @@ Sprint 4, item 1 (approved research). Nothing here changes a screen other than a
 
 Labels used for every finding:
 **MEASURED** = our own executable experiment (seeded, rerunnable); **MARKET OBSERVATION** = read off FantasyCalc's public rows on one date;
-**PROVIDER STATEMENT** = what FantasyCalc itself says (see 2.4: we could not read it); **ASSUMPTION / JUDGEMENT** = a choice, not measured.
+**PROVIDER STATEMENT** = what FantasyCalc itself says (see 2.4); **ASSUMPTION / JUDGEMENT** = a choice, not measured.
 
 Rerun everything:
 ```bash
@@ -75,11 +75,19 @@ Conclusion: **the gap cannot be attributed to an uncertainty discount alone.** A
   Sleeper's draft order is used as known (`withConfirmedSlot`, `built.draftSlots`), but the lab view does not load Sleeper's draft object yet: the app has the
   calls (draft screen), the lab does not use them. Playoff results are not read either, so after the season r 0.99 still misplaces playoff teams a little (4.2).
 
-### 2.4 Provider statement (could not be checked)
+### 2.4 Provider statement
 
-fantasycalc.com is a client-rendered app; its FAQ text could not be read without a browser, and no search result came from the site. Second-hand only:
-a third-party article says FantasyCalc values come from real trades and that FantasyCalc "greatly devalues future picks, partially because it's agnostic as
-to where they'll end up" (thirdc.cc, "are you overpaying for picks"). **We have no PROVIDER STATEMENT on how tier and plain rows are computed.** Open question 1.
+**PROVIDER STATEMENT** (FantasyCalc FAQ, read by the lead on 2026-12-27):
+- values come from real trades;
+- an optimization pass sets the initial values;
+- trades with a large value gap are removed;
+- the algorithm runs separately for 1QB and superflex, and a regression adjusts for TE premium, PPR and team count;
+- the final value is a recency-weighted average of implied trade values;
+- values follow an exponential curve.
+
+**Not published:** how pick rows are priced, what Early / Mid / Late cover, and the recency half-life. So the question of section 1 (why the plain
+"1st" row is below every tier) is still not answered by the provider. Earlier, second-hand only: a third-party article says FantasyCalc "greatly devalues
+future picks, partially because it's agnostic as to where they'll end up" (thirdc.cc, "are you overpaying for picks"). Open question 1 narrows to the pick rows.
 
 ## 3. The methods (valuation.mjs)
 
@@ -257,7 +265,9 @@ rookie draft (section 2.3). The lab's trade search otherwise uses the existing p
 - The target in the experiment is today's tier price of the realised slot: the market's drift toward the draft (tier rows +4 to 6% in 30 days) is not modelled.
 - The simulated world is fitted to two REAL correlations; its weekly-score model, playoff sizes, lottery weights and toilet-bowl rule are ASSUMPTIONS.
 - Picks one or more drafts ahead are not simulated; their r comes from picks.json (REAL one year ahead, ASSUMED later).
-- One date of provider rows; no view into FantasyCalc's trades, labels or windows. No provider statement could be read.
+- One date of provider rows; no view into FantasyCalc's trades, labels or windows. The provider's FAQ (2.4) says nothing about pick rows.
+- All accuracy here is SYNTHETIC and in-sample. Scored in worlds unlike the calibration world (`STRESS.md`), B holds up in season, but is no better than A
+  when preseason strength predicts little, and its ranges are too narrow when the draft rule is not reverse standings and at week 12. There is no historical test.
 - Tiers are thirds of the round; within a tier every slot has the tier price (the provider gives no single slots), so convexity inside a tier is ignored.
 
 ## 10. Recommendation (not a decision)

@@ -301,6 +301,7 @@ test('the four decisions each occur at least twice across the invented leagues, 
 });
 test('the personal factors change only personalised pick values, never the market, projected, negotiation prices or any verdict', async () => {
   const c = openLeague('sf-tep', { me: 1, params }), before = picksView(c).rows.filter((r) => r.status === 'open'), o1 = await opportunitiesFor(c), ids1 = o1.items.map((i) => i.id);
+  const shared = JSON.stringify((await import('../prototypes/trade/c-picks/valuation.mjs')).UTILITY.value);
   try {
     setPickFactors({ contend: 0.7, build: 1.3 }); assert.equal(pickFactors().contend, 0.7);
     const after = picksView(c).rows.filter((r) => r.status === 'open'), o2 = await opportunitiesFor(c);
@@ -313,6 +314,16 @@ test('the personal factors change only personalised pick values, never the marke
     assert.throws(() => setPickFactors({ contend: 9 }), /0.5 to 1.5/);
   } finally { setPickFactors(DEFAULT_FACTORS); }
   assert.deepEqual(pickFactors(), { ...DEFAULT_FACTORS, middle: 1 });
+  assert.equal(JSON.stringify((await import('../prototypes/trade/c-picks/valuation.mjs')).UTILITY.value), shared, 'the shared valuation constants are never mutated');
+});
+test('factors passed to one call change that call only: a later default call is unchanged', () => {
+  const c = openLeague('sf-tep', { me: 1, params }), open = (r) => r.rows.filter((x) => x.status === 'open');
+  const d1 = open(picksView(c)), once = open(picksView(c, { contend: 0.6, build: 1.4 })), d2 = open(picksView(c));
+  assert.deepEqual(d2.map((r) => r.utility), d1.map((r) => r.utility));
+  assert.ok(once.some((r, i) => r.utility !== d1[i].utility), 'the explicit factors did move the personal value');
+  assert.deepEqual(once.map((r) => [r.market, r.price, r.expected, r.experimental]), d1.map((r) => [r.market, r.price, r.expected, r.experimental]));
+  assert.deepEqual(pickFactors(), { ...DEFAULT_FACTORS, middle: 1 });
+  assert.throws(() => picksView(c, { build: 3 }), /0.5 to 1.5/);
 });
 test('five values stay apart: a pick has market, projected worth, value for you, ceiling <= floor; a player has points, ceiling and floor', () => {
   const c = openLeague('sf-tep', { me: 1, params }), pk = c.D.team.get(1).picks.map(keyOf).map((k) => fiveValues(c, k, 'sell')).filter((v) => v.status === 'open');

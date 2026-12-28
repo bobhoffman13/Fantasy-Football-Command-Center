@@ -97,10 +97,10 @@ export function pickCapital(ctx) {
   for (const r of rows) r.rank = rankDesc(rows.map((x) => x.price), r.price);
   return rows;
 }
-export function picksView(ctx) {
+export function picksView(ctx, factors = active) {
   const { built, D } = ctx, cmp = comparePicks(built, ctx.rows, ctx.params.picks, ctx.mods, { mode: D.profile(ctx.me).mode }), cap = pickCapital(ctx), mine = cap.find((c) => c.rosterId === ctx.me), team = D.team.get(ctx.me);
   const avg = sum(cap, (c) => c.count) / cap.length, rows = (cmp?.rows ?? []).map((r) => {
-    const v = r.v; if (v.status !== 'open') return { key: r.key, label: r.label, from: r.from, text: r.text, status: v.status };
+    const v = reprice(r.v, checkFactors(factors)); if (v.status !== 'open') return { key: r.key, label: r.label, from: r.from, text: r.text, status: v.status };
     const sure = [[0.9, 'high'], [0.6, 'fairly high'], [0.25, 'medium'], [0, 'low']].find(([c]) => v.confidence >= c)[1];
     return { key: r.key, label: r.label, from: r.from, fromName: nameOf(ctx, r.from), status: 'open', season: +r.key.split('.')[0], round: +r.key.split('.')[1], market: v.methods.A, price: v.methods.D, expected: v.methods.B, experimental: v.methods.C, utility: v.utility.value, factor: v.utility.factor, ceiling: v.ceiling.value, floor: v.floor.value, confidence: v.confidence, sure, expectedSlot: v.expectedSlot, notes: v.reasons, text: r.text };
   });
@@ -198,7 +198,7 @@ export function pickValuer(ctx) {
   const { built } = ctx, L = built.L, n = L.teams.length, market = valuation.readMarket(ctx.rows, { n }), nextDraft = leagueMod.nextDraftOf(L), teamIds = L.teams.map((t) => t.rosterId);
   const board = picksMod.createPicks({ params: ctx.params.picks, league: L.league, teams: L.teams, nextDraft, weeksPlayed: weeksPlayedOf(built, leagueMod) }), strengths = L.teams.map((t) => ({ rosterId: t.rosterId, strength: t.strength })), by = new Map();
   const projection = (ahead) => { if (!by.has(ahead)) by.set(ahead, valuation.projectLeague(strengths, { r: board.correlationAt(ahead), n })); return by.get(ahead); };
-  return (ctx._pv = (pick) => valuation.valuePick({ market, pick, n, nextDraft, projection: projection(Math.max(0, pick.season - nextDraft)), mode: ctx.D.profile(ctx.me).mode, teamIds }));
+  return (ctx._pv = (pick, factors) => reprice(valuation.valuePick({ market, pick, n, nextDraft, projection: projection(Math.max(0, pick.season - nextDraft)), mode: ctx.D.profile(ctx.me).mode, teamIds }), factors === undefined ? active : checkFactors(factors)));
 }
 
 // ---------------------------------------------------------------- an offer someone sent you: hold / accept / counter side by side
@@ -393,8 +393,17 @@ export { weeksPlayedOf, rosterNotes, positionStats, surplusOf };
 // EXPERIMENTAL ASSUMPTIONS the owner approved as configurable, not measured. They move only the personalised value of a pick (and the ceiling and floor that are built on it);
 // the market price (A), the projected worth (B), the negotiation price (D) and every engine verdict are untouched. The change lasts until the page is reloaded.
 export const DEFAULT_FACTORS = Object.freeze({ contend: 0.85, build: 1.15 });
-export const pickFactors = () => ({ contend: valuation.UTILITY.value.contend, middle: valuation.UTILITY.value.middle, build: valuation.UTILITY.value.build });
-export function setPickFactors({ contend = DEFAULT_FACTORS.contend, build = DEFAULT_FACTORS.build } = {}) {
+let active = { contend: DEFAULT_FACTORS.contend, middle: 1, build: DEFAULT_FACTORS.build }; // the page's setting; the shared valuation.UTILITY is never touched
+export const pickFactors = () => ({ ...active });
+const checkFactors = ({ contend = DEFAULT_FACTORS.contend, build = DEFAULT_FACTORS.build } = {}) => {
   for (const [k, v] of [['win now', contend], ['build', build]]) if (!(Number.isFinite(v) && v >= 0.5 && v <= 1.5)) throw new Error(`The ${k} factor must be a number from 0.5 to 1.5.`);
-  valuation.UTILITY.value.contend = contend; valuation.UTILITY.value.build = build; return pickFactors();
+  return { contend, middle: 1, build };
+};
+/** The page-wide setting. Any function below also takes the factors as an argument, which wins for that one call and changes nothing else. */
+export function setPickFactors(f = {}) { active = checkFactors(f); return pickFactors(); }
+/** Recompute only the personal value of a priced pick (and the ceiling and floor built on it) for the given factors; A, B, C, D are not touched. Pure. */
+export function reprice(v, factors = active) {
+  if (v.status !== 'open') return v;
+  const f = factors[v.utility.mode] ?? 1, M = v.methods, U = (M.D ?? M.B) * f, H = v.confidence > 0 ? M.B : (M.A ?? M.B);
+  return { ...v, utility: { ...v.utility, value: U, factor: f }, ceiling: { ...v.ceiling, value: Math.min(U, H) }, floor: { ...v.floor, value: Math.max(U, H) } };
 }

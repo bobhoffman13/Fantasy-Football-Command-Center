@@ -14,7 +14,7 @@ import { enrichPlayer, playerPositions } from '../lib/players.js';
 import { getState, getActiveLeagueId } from '../store.js';
 import { getLeagueDrafts, getDraft, getDraftPicks, getDraftTradedPicks, getLeagueTradedPicks } from '../api/sleeper.js';
 import { recommendDraftPicks, starterTargets } from '../lib/draftstrategy.js';
-import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, byeBadge, emptyBlock, sectionTitle } from './components.js';
+import { asyncRegion, matchDiagnostic, isTooOld, withheld, rankBadge, injuryBadge, byeBadge, emptyBlock, sectionTitle } from './components.js';
 
 const POSITIONS = ['ALL', 'QB', 'RB', 'WR', 'TE', 'K', 'DEF'];
 const POS_ORDER = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF'];
@@ -311,7 +311,7 @@ async function load(leagueId, myToken) {
 
   function paintAll() {
     mount(statusHost, statusBanner(draft, totalPicks));
-    mount(recHost, recommendationsCard(recommendations));
+    mount(recHost, recommendations.length && isTooOld(ctx.ranking) ? withheld('Draft assistant', ctx.ranking, 'Pick advice') : recommendationsCard(recommendations));
     mount(summaryHost, rosterSummary(myRosterPlayers.length, posStats));
     paintList();
   }

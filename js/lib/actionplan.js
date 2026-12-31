@@ -559,7 +559,7 @@ function genWeeklyPickup(ctx) {
     && (before.has(p.playerId) || after.has(p.playerId)) && before.get(p.playerId) !== after.get(p.playerId));
   const parked = new Set([...(ctx.myRoster.taxi || []), ...(ctx.myRoster.reserve || [])]); // they use no bench spot
   const full = ctx.myPlayers.filter((p) => !parked.has(p.playerId)).length >= slots.length;
-  const drop = full ? dropCandidate(lineup, new Set([...parked, ...lockedIds])) : null;
+  const drop = full && !ctx.oldRankings ? dropCandidate(lineup, new Set([...parked, ...lockedIds])) : null;
   const droppable = lineup.bench.filter((p) => !parked.has(p.playerId)); // a locked one among them cannot go
   const points = Math.max(1, Math.round(gain));
   // A healthy starter without a projection most likely plays (a name the file did not match, a short file): the gain is
@@ -569,6 +569,7 @@ function genWeeklyPickup(ctx) {
     : `about ${points} point${points === 1 ? '' : 's'} more.`;
   const dropText = drop ? ` Drop: ${drop.name}.`
     : full && droppable.length && droppable.every((p) => lockedIds.has(p.playerId)) ? ' Your roster is full and nobody on your bench can be dropped before their game: pick someone whose game has not started.'
+    : full && ctx.oldRankings ? ' Your roster is full: decide yourself whom to drop, the season list is too old to name one.'
     : full ? ' Your roster is full: pick someone to drop.' : ' You have a free spot.';
   const why = ['Free in this league. Sleeper may ask for a waiver claim instead of an instant add.'];
   const rw = realWorldNote(player);

@@ -377,7 +377,7 @@ function paintPlan(host, league) {
   for (const { name, h } of planHealth(input)) {
     if (h.level === 'ok') continue;
     nodes.push(div({ class: 'diag diag-warn plan-health' }, div({}, `“${name}”`), healthLine(h),
-      h.level === 'stale' && !h.parts ? div({ class: 'health-problem' }, 'Ideas from this list are on hold until your PC has checked again. Starters who cannot play are still named.') : null));
+      h.level === 'stale' && !h.parts ? div({ class: 'health-problem' }, 'Ideas from this list are on hold until your PC has checked again and this phone has synced. Starters who cannot play are still named.') : null));
   }
 
   if (!input.myRoster) {

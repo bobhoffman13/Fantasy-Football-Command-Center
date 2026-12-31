@@ -57,7 +57,7 @@ export function healthLine(h) {
 // In place of advice that is held back because the list is too old.
 export function withheld(title, ranking, what) {
   return div({ class: 'card' }, sectionTitle(title, 'on hold'),
-    div({ class: 'diag diag-warn' }, `⛔ ${what} is not shown: “${ranking.name}” is too old to act on (${healthOf(ranking).text}). It comes back when your PC has checked again.`));
+    div({ class: 'diag diag-warn' }, `⛔ ${what} is not shown: “${ranking.name}” is too old to act on (${healthOf(ranking).text}). It comes back when your PC has checked again and this phone has synced.`));
 }
 
 // Match diagnostic banner. Shows prominent warning when below threshold. The percentage is about names only;

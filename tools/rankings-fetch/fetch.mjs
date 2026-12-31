@@ -45,6 +45,7 @@ const LOGIN_URL = at(`${SITE}/login/`);
 const CONFIG = readJson(process.env.FFCC_REFRESH_CONFIG || join(homedir(), '.config', 'ffcc-rankings', 'refresh.json'), {});
 const LOCK_FILE = join(ROOT, 'run.lock');
 const LOCK_BUSY = 75;
+process.umask(0o077); // lists, state and log are for the owner only
 const PARSERS = { weekly: parseWeeklyRankingsCsv, season: parseRankingsCsv };
 
 const args = new Set(process.argv.slice(2));
@@ -60,7 +61,8 @@ if (SCOPE && !ONLY) { console.error('--only must be weekly, dynasty or all'); pr
 function step(state, extra = {}) { if (JOB) console.log(`@@${JSON.stringify({ state, ...extra })}`); }
 
 function log(msg) {
-  const line = `${new Date().toISOString()} ${msg}`;
+  // First line only: the details of a browser error can contain what was typed, the password included.
+  const line = `${new Date().toISOString()} ${String(msg).split('\n')[0]}`;
   console.log(line);
   try { mkdirSync(ROOT, { recursive: true }); appendFileSync(LOG_FILE, line + '\n'); } catch { /* console is enough */ }
 }
@@ -199,6 +201,7 @@ async function main() {
 
   if (!DISCOVER) { // counted before the sign-in, so a crash counts too
     state.tries = { date: localDate(now), n: tries + 1 };
+    state.unpublished = true; // until publish() has worked: a run that is stopped in between is made good by the next one
     writeFile(STATE_FILE, JSON.stringify(state, null, 2));
   }
   step('checking');
@@ -318,7 +321,9 @@ function syncToDataRepo(checks) {
     entries.push({ path: f.to, kind: f.kind, sha256: createHash('sha256').update(text).digest('hex'), rows: parse(text).rows.length });
   }
   if (!entries.length) return;
-  const prev = readJson(join(DATA_REPO, 'manifest.json'), null);
+  // Compared with the last commit, not the folder: a run stopped before its commit has already written the new files there.
+  let prev = null;
+  try { prev = JSON.parse(git('show', 'HEAD:manifest.json')); } catch { /* the first one */ }
   const { changed, manifest } = buildManifest(entries, prev, new Date(), checks);
   if (changed) {
     writeFile(join(DATA_REPO, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');

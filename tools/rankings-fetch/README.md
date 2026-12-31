@@ -23,7 +23,7 @@ a half-empty download never overwrites good rankings.
 4. Install: the job runs from its own clone, not from the working folder.
    `git clone ~/code/Fantasy-Football-Command-Center ~/.local/share/ffcc-rankings/app && cd ~/.local/share/ffcc-rankings/app && npm ci --ignore-scripts`
    then `cp tools/rankings-fetch/systemd/ffcc-rankings.* ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now ffcc-rankings.timer`
-   Update after a change to the tool or the CSV parser: `git -C ~/.local/share/ffcc-rankings/app pull`.
+   Update after a change to the tool or the CSV parser: `cd ~/.local/share/ffcc-rankings/app && git fetch -q origin && git checkout -q --detach origin/main && npm ci --ignore-scripts`. (its origin is the working folder, so `main` there must be up to date first.)
    Remove: `systemctl --user disable --now ffcc-rankings.timer` and delete the two files.
    The service pins Node's path (nvm); after a Node upgrade, update it.
 

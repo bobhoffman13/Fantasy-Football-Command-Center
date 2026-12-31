@@ -21,7 +21,7 @@ phone (app)  --Tailscale https-->  refresh service on the PC  -->  fetch.mjs --o
   of this kind passes connections from the private network on to any program listening on this PC. UDP is not covered; a rule in the
   Tailscale console that allows only tcp:443 to this node closes that too (owner, optional).
 - **The key stays out of the log:** Tailscale writes the address it passes requests to, key included, into its log when a connection fails or
-  the setting changes. The node's unit replaces it with `(key)` before the log is kept. (Found 2026-12-31; the key was replaced that day.)
+  the setting changes. The node's unit replaces it with `(key)` before the log is kept. (Found 2026-12-31 and the key replaced that day; the old one in earlier log lines opens nothing.)
 - **The PC** does the rest exactly as on schedule: sign-in, scoring check, parser, row count, publish.
 
 | Situation | What happens |
@@ -30,7 +30,7 @@ phone (app)  --Tailscale https-->  refresh service on the PC  -->  fetch.mjs --o
 | A scheduled run is busy | The refresh waits for it (one lock) and does not download again what was just checked |
 | Checked less than 15 minutes ago | No download; "checked N min ago" |
 | More than 6 on-demand refreshes in a day, or 3 failed ones | Refused until tomorrow; the schedule goes on and counts its own failures |
-| What uses up one of the 6 | Only a refresh for which the PC really signed in to PlayerProfiler. Not: a scheduled run, a request that never arrived, gaming mode, no internet, "checked N min ago", a second tap, "Test connection" |
+| What uses up one of the 6 | Only a refresh for which the PC really signed in to PlayerProfiler. Not: a scheduled run, a request that never arrived, gaming mode, no internet, "checked N min ago", a second tap, "Test connection". Those have a ceiling of 40 starts a day |
 | Longer than 10 minutes on the PC, 15 on the phone | Stopped, shown as failed |
 | Bad, short or wrongly scored file | Refused; the last good list stays on the PC, in the repo and on the phone |
 | Upload fails, or the run is stopped before it | Kept as "not published"; the next hourly run sends it, in gaming mode too |

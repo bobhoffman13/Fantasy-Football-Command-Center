@@ -127,7 +127,7 @@ test('a daily limit, and a new day', async (t) => {
 });
 
 test('only a refresh that asked the provider is counted', async (t) => {
-  const s = await service(t, { limits: { perDay: 2, keep: 3 } }), left = async () => (await s.status()).allowance.left;
+  const s = await service(t, { limits: { perDay: 2 } }), left = async () => (await s.status()).allowance.left;
   let n = 0;
   const other = async (last) => { await s.ask('dynasty', ++n); s.runs.at(-1).step(last); };
   assert.equal(await left(), 2);
@@ -139,12 +139,31 @@ test('only a refresh that asked the provider is counted', async (t) => {
   assert.equal(await left(), 1, 'counted from the sign-in on, not only when it ends');
   s.runs.at(-1).step({ state: 'downloading' }); s.runs.at(-1).step({ state: 'failed' });
   assert.equal(await left(), 1, 'a failed download has asked the provider too');
-  for (let i = 0; i < 6; i++) await other({ state: 'unavailable' });
-  assert.equal(await left(), 1, 'many others do not push the counted one out of the record');
   await s.ask('dynasty', ++n); s.runs.at(-1).step({ state: 'checking' }); s.runs.at(-1).step({ state: 'done' });
   assert.deepEqual([await left(), (await s.ask('dynasty', ++n)).status], [0, 429]);
   const old = await service(t, { limits: { perDay: 2 }, jobs: JSON.stringify([{ id: uuid(1), scope: 'dynasty', state: 'done', createdAt: s.clock.now }]) });
   assert.equal((await old.status()).allowance.left, 1, 'a job from before the mark counts');
+});
+
+test('refreshes that do not count have a ceiling too, also after a restart, and an old request is still known', async (t) => {
+  const s = await service(t, { limits: { keep: 5 } });
+  await s.ask('dynasty', 1); s.runs[0].step({ state: 'checking' }); s.runs[0].step({ state: 'failed' });
+  for (let n = 2; n <= 5; n++) { assert.equal((await s.status()).allowance.left, 5); await s.ask('dynasty', n); s.runs.at(-1).step({ state: 'unavailable' }); }
+  assert.deepEqual([(await s.ask('dynasty', 6)).status, s.runs.length], [429, 5]);
+  assert.deepEqual([(await s.ask('dynasty', 1)).body.job.state, s.runs.length], ['failed', 5]);
+  const { allowance } = await s.status(); assert.deepEqual([allowance.left, allowance.blocked], [0, 'limit']);
+  const again = await service(t, { limits: { keep: 5 }, jobs: readFileSync(join(s.root, 'refresh-jobs.json'), 'utf8') });
+  assert.equal((await again.ask('dynasty', 7)).status, 429);
+  again.clock.now += 24 * 3600e3; assert.equal((await again.ask('dynasty', 7)).status, 202);
+  assert.equal((await (await service(t, { jobs: '[null, 3]' })).status()).ok, true, 'a damaged record does not stop the service');
+});
+
+test('the key is taken out of what Tailscale logs, however the address is written', async () => {
+  const unit = readFileSync('tools/rankings-fetch/systemd/ffcc-refresh-tailscaled.service', 'utf8');
+  const script = unit.match(/sed -uE "([^"]+)"/)[1].replaceAll('%%', '%').replaceAll('\\\\', '\\'); // as systemd hands it to the shell
+  const lines = ['http://127.0.0.1:8902/', 'http://localhost:8902/', 'http://127.0.0.1:8902//', 'http%3A%2F%2F127.0.0.1%3a8902%2F'].map((a) => `error: ${a}${KEY}/v1/status refused`);
+  const out = await new Promise((resolve, reject) => { const c = execFile('sed', ['-uE', script], (e, o) => (e ? reject(e) : resolve(o))); c.stdin.end(`${lines.join('\n')}\n`); });
+  assert.ok(!out.includes(KEY), out); assert.equal(out.match(/\(key\)\/v1\/status refused/g).length, 4);
 });
 
 test('the status says what the phone shows, and starts nothing', async (t) => {

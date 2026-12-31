@@ -92,7 +92,7 @@ test('refresh from the phone: phone -> PC -> phone, and everything that can go w
   });
   const origin = `http://127.0.0.1:${await listen(web)}`;
   let child = null; const start = runFetch(env);
-  const service = createRefreshService({ root: at('rankings'), limits: { ...LIMITS, perDay: 100 }, run: (...a) => (child = start(...a)), mode: async () => ({ ready: pcAi, mode: pcAi ? 'ai' : 'gaming' }),
+  const service = createRefreshService({ root: at('rankings'), limits: { ...LIMITS, perDay: 100, keep: 500 }, run: (...a) => (child = start(...a)), mode: async () => ({ ready: pcAi, mode: pcAi ? 'ai' : 'gaming' }),
     config: { key: KEY, allowedUser: OWNER, host: new URL(PC).host, origin, manualLive: true } });
   const servicePort = await listen(service);
   // What `tailscale serve` does: puts the key in front of the path; the name and the caller come in their own headers.

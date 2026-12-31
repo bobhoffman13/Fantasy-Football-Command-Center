@@ -30,7 +30,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scopeGroups, localDate, nextCheck, triesToday, GROUPS, COOLDOWN_MS, MAX_TRIES_PER_DAY } from './schedule.mjs';
 
-export const LIMITS = { cooldownMs: COOLDOWN_MS, perDay: 6, jobMs: 10 * 60 * 1000, keep: 20 };
+export const LIMITS = { cooldownMs: COOLDOWN_MS, perDay: 6, jobMs: 10 * 60 * 1000, keep: 40 }; // keep: jobs remembered, and the most started in a day whether they count or not
 const KILL_MS = 10000; // a download that does not stop when asked is ended after this
 const FINAL = new Set(['done', 'failed', 'unavailable', 'recent']);
 const ID = /^[0-9a-f-]{16,40}$/i;
@@ -39,12 +39,13 @@ export function createRefreshService({ config, root, run, mode = pcMode, now = (
   const FILE = join(root, 'refresh-jobs.json');
   const read = (f, d) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return d; } };
   let jobs = read(FILE, []);
-  if (!Array.isArray(jobs)) jobs = [];
+  jobs = Array.isArray(jobs) ? jobs.filter((j) => j && typeof j === 'object') : [];
   // One of the day's refreshes is used up only when PlayerProfiler was really asked: not by a refresh that found the PC in gaming
   // mode or without internet, that got the answer of a scheduled run, or that never arrived. (No mark: from before the mark existed.)
-  const counts = (j) => j.asked !== false && localDate(new Date(j.createdAt)) === localDate(new Date(now()));
+  const isToday = (j) => localDate(new Date(j.createdAt)) === localDate(new Date(now())), counts = (j) => j.asked !== false && isToday(j);
+  const refreshesLeft = () => (jobs.filter(isToday).length >= limits.keep ? 0 : Math.max(0, limits.perDay - jobs.filter(counts).length));
   const save = () => {
-    jobs = jobs.filter((j, i) => i >= jobs.length - limits.keep || counts(j)); // today's counted ones stay, however many others came after
+    jobs = jobs.slice(-limits.keep); // all of today's are among them
     mkdirSync(root, { recursive: true });
     writeFileSync(`${FILE}.tmp`, JSON.stringify(jobs)); renameSync(`${FILE}.tmp`, FILE);
   };
@@ -61,7 +62,7 @@ export function createRefreshService({ config, root, run, mode = pcMode, now = (
 
   // Everything the phone shows before a refresh. Only reads.
   async function status() {
-    const s = pcState(), t = now(), today = new Date(t), left = Math.max(0, limits.perDay - jobs.filter(counts).length);
+    const s = pcState(), t = now(), today = new Date(t), left = refreshesLeft();
     const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1).getTime();
     const blocked = !left ? 'limit' : triesToday({ tries: s.jobTries }, localDate(today)) >= MAX_TRIES_PER_DAY ? 'failures' : null;
     const source = (g) => {
@@ -90,8 +91,8 @@ export function createRefreshService({ config, root, run, mode = pcMode, now = (
       const job = { id, scope, state: 'recent', createdAt: t, endedAt: t, checkedAt: checked, message: `The PC checked ${Math.max(1, Math.round((t - checked) / 60000))} min ago.` };
       return [200, { job }]; // no download, nothing to keep
     }
-    if (jobs.filter(counts).length >= limits.perDay) {
-      return [429, { error: 'daily_limit', message: `That is ${limits.perDay} refreshes today, the most allowed. The normal schedule goes on.` }];
+    if (!refreshesLeft()) {
+      return [429, { error: 'daily_limit', message: 'No refreshes are left today. The normal schedule goes on.' }];
     }
     const job = { id, scope, state: 'waiting', createdAt: t, asked: false };
     jobs.push(job);
@@ -156,7 +157,7 @@ export function createRefreshService({ config, root, run, mode = pcMode, now = (
 let asking = null;
 export function pcMode() {
   asking ??= new Promise((resolve) => {
-    execFile('ai-mode', ['mode'], { timeout: 5000 }, (e, out) => { const word = String(out || '').trim(); resolve({ ready: !e, mode: ['ai', 'testing', 'gaming', 'unsettled'].includes(word) ? word : 'unknown' }); });
+    execFile('ai-mode', ['mode'], { timeout: 9000 }, (e, out) => { const word = String(out || '').trim(); resolve({ ready: !e, mode: ['ai', 'testing', 'gaming', 'unsettled'].includes(word) ? word : 'unknown' }); });
   }).finally(() => setTimeout(() => { asking = null; }, 3000).unref()); // many questions at once start one program
   return asking;
 }

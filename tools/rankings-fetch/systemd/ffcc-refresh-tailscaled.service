@@ -7,7 +7,7 @@ After=default.target
 [Service]
 Type=simple
 # Tailscale logs the address it passes requests on to, and that contains the service's key: the key is taken out before the log is written.
-ExecStart=/bin/bash -c 'exec /usr/bin/python3 -I %h/.local/share/ffcc-rankings/app/tools/rankings-fetch/confine.py 443,8902 -- %h/.local/bin/tailscaled --no-logs-no-support --tun=userspace-networking --statedir=%h/.local/state/tailscale-ffcc-refresh --socket=%t/tailscaled-ffcc-refresh.sock --port=0 > >(exec sed -uE "s#(127\\.0\\.0\\.1:8902/)[A-Za-z0-9_-]+#\\1(key)#g") 2>&1'
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 -I %h/.local/share/ffcc-rankings/app/tools/rankings-fetch/confine.py 443,8902 -- %h/.local/bin/tailscaled --no-logs-no-support --tun=userspace-networking --statedir=%h/.local/state/tailscale-ffcc-refresh --socket=%t/tailscaled-ffcc-refresh.sock --port=0 > >(exec sed -uE "s#((:|%%3A)[0-9]+(/|%%2F)+)[A-Za-z0-9_-]{32,}#\\1(key)#gI") 2>&1'
 Restart=always
 RestartSec=10
 NoNewPrivileges=yes

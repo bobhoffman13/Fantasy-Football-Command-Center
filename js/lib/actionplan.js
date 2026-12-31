@@ -82,7 +82,7 @@ function ordinal(n) {
 //   nflState, consensus, isSnoozed(key) -> bool,
 //   scores, scoresAt, now  // this week's games (api.sleeper.com scores list) and when they were fetched. scores: undefined = the
 //                          // kick-off clock is off (old behaviour); null = the fetch failed: every game is unknown.
-//   oldRankings,      // the season list is too old to act on: no add, buy or sell ideas from it (lineup advice stays)
+//   oldRankings,      // the season list is too old to act on: nothing that rests on its ranks or values (a starter who cannot play is named anyway)
 // }
 export function recommendActions(input) {
   const {
@@ -118,7 +118,7 @@ export function recommendActions(input) {
   const deadline = Number(league?.settings?.trade_deadline) || 0;
   const tradesOpen = !inSeason || !(deadline > 0 && deadline < 99 && week != null && week > deadline);
   // Buying and selling compare your list's values with the market's: an old list invents the difference.
-  const needs = tradesOpen ? genPositionalWeakness(ctx) : [];
+  const needs = tradesOpen && !oldRankings ? genPositionalWeakness(ctx) : [];
   const weak = new Set(needs.map((c) => c.key));
   const candidates = [
     ...genUnfilledSlots(ctx),
@@ -497,7 +497,7 @@ function genLineupSwaps(ctx) {
       if (inP.weekly?.opponent) why.push(`${inP.name} draws ${inP.weekly.opponent}.`);
     } else {
       gap = (outP.rank ?? 300) - (inP.rank ?? 300);
-      if (gap <= 0 && !idle) continue;
+      if (!idle && (gap <= 0 || ctx.oldRankings)) continue;
       detail = idle ? `${outP.name} ${whyIdle(outP)}. ${inP.name} can play, and is on your bench.`
         : `${inP.name} is ${gap} spots higher in the rankings assigned to this league and is currently on your bench.`;
       why = [`Your rankings have ${inP.name} at #${inP.rank ?? '—'} and ${outP.name} at #${outP.rank ?? '—'}.`];

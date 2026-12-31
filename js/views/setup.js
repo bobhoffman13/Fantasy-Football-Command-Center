@@ -368,7 +368,7 @@ function autoRankingsSection(rerender) {
   const status = div({ class: 'muted small' });
   const r = cfg.lastResult;
   // This is the phone looking at GitHub, not the PC looking at PlayerProfiler: the words must keep the two apart.
-  if (r) mount(status, span({ class: r.error ? 'err-text' : '' }, `${r.error ? '⚠ ' : ''}${r.message} · phone synced ${relativeTime(r.at)}`));
+  if (r) mount(status, span({ class: r.error ? 'err-text' : '' }, `${r.error ? '⚠ ' : ''}${r.message} · ${r.error ? 'tried' : 'phone synced'} ${relativeTime(r.at)}`));
   else mount(status, span({}, hasToken ? 'Not checked yet.' : 'Not set up.'));
 
   const checkBtn = btn({ class: 'btn btn-sm', onclick: async () => {

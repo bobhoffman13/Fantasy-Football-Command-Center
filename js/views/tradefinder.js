@@ -180,7 +180,7 @@ async function load(leagueId) {
 
   function paint() {
     const pkg = myValued.filter((p) => local.selectedIds.includes(p.playerId));
-    mount(resultsHost, packageSummary(pkg), upgradeList(pkg, targets, arbThreshold));
+    mount(resultsHost, packageSummary(pkg), isTooOld(ctx.ranking) ? withheld('Upgrades', ctx.ranking, 'Trade advice') : upgradeList(pkg, targets, arbThreshold));
   }
   paint();
 

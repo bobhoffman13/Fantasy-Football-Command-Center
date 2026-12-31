@@ -265,7 +265,7 @@ async function load(leagueId) {
     const isBundle = valued.length >= 2;
 
     const getRows = targets.map((t) => {
-      const buyLow = threshold !== Infinity && t.arbDelta != null && t.arbDelta >= threshold;
+      const buyLow = !isTooOld(ctx.ranking) && threshold !== Infinity && t.arbDelta != null && t.arbDelta >= threshold;
       return div({ class: 'player-row target-row' },
         div({ class: 'pr-main' },
           span({ class: 'pr-name' }, t.name),
@@ -280,7 +280,9 @@ async function load(leagueId) {
     });
 
     let rec;
-    if (!valued.length) {
+    if (isTooOld(ctx.ranking)) {
+      rec = div({ class: 'int-offer muted small' }, '⛔ No offer is suggested: the rankings are too old to act on.');
+    } else if (!valued.length) {
       rec = div({ class: 'int-offer muted small' }, 'No Lifetime Value for these players — can’t size an offer.');
     } else {
       const offer = suggestPackageForValue(combinedLV, myValued, isBundle ? 4 : 2);

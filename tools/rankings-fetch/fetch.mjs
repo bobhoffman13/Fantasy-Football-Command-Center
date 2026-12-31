@@ -177,8 +177,10 @@ async function main() {
   // Runs from before these records existed: the time of the last successful check is still known per group.
   state.checks = seedChecks(state, targets);
   let due = DISCOVER ? [] : dueGroups(now, state, { force: FORCE, only: ONLY, cadence: CONFIG.dynastyCadence });
-  // Files that were checked but could not be published are sent first, without asking the provider for them again.
+  // Files that were checked but could not be published are sent first, without asking the provider for them again,
+  // and whatever stops the download below (gaming mode, too many failures) does not stop them.
   if (state.unpublished && !DISCOVER) {
+    if (!JOB && due.length) publish(state);
     if (JOB) due = due.filter((g) => !checkedRecently(state, g, now));
     if (!due.length) {
       step('publishing');

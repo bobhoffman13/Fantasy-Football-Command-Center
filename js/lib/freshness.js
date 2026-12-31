@@ -12,10 +12,11 @@ const CLOCK_SLACK = 10 * 60000;
 export const LEVELS = ['ok', 'unknown', 'warn', 'stale']; // from best to worst
 
 // When a source counts as getting old (warn) and as too old to act on (stale), since the last successful check.
-// Dynasty values move a little every day: a day and a half, then a week. Weekly files are downloaded every morning
+// Dynasty values move a little every day: a day and a half, then a week and
+// a half day (the weekly check comes after 6.5 days, so one missed day does not stop all advice). Weekly files are downloaded every morning
 // from Wednesday to Sunday, so from Sunday to Wednesday morning nothing new is expected.
 export function limits(kind, now = Date.now()) {
-  if (kind === 'dynasty') return { warn: 36 * HOUR, stale: 7 * DAY };
+  if (kind === 'dynasty') return { warn: 36 * HOUR, stale: 7.5 * DAY };
   const daily = [4, 5, 6, 0].includes(new Date(now).getDay());
   return { warn: (daily ? 30 : 78) * HOUR, stale: 4 * DAY };
 }
@@ -84,6 +85,8 @@ export function sourceHealth(path, cfg, now = Date.now()) {
   if (out.failed) worse('warn', out.rejected ? `The newest file was not accepted (${out.error.replace(/^rejected: /, '')}). The last good list stays.` : 'The last try to check the source failed. The last good list stays.');
   if (out.held) worse('warn', 'A much shorter new list is held back on this phone until the next check confirms it.');
   else if (!out.onPhone) worse('warn', 'A newer list is published but not on this phone yet.');
+  // The PC's check is about its own list. The one on this phone has been out of date since the contents changed.
+  if (!out.onPhone && !future && changedAt && now - changedAt > lim.stale) { worse('stale', `The list on this phone is from before ${ago(changedAt, now)}.`); }
   if (out.syncError) worse('warn', `The last sync failed: ${out.syncError}`);
   else if (syncedAt && !future && now - syncedAt > DAY && level !== 'ok') out.problems.push(`This phone last synced ${ago(syncedAt, now)}.`);
   return { ...out, level, text, aged };

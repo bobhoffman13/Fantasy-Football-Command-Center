@@ -64,6 +64,8 @@ test('rejected on the PC, held back on the phone, and not yet on the phone are t
   assert.deepEqual([held.level, held.held], ['warn', true]);
   const behind = sourceHealth(DYN, cfg({ applied: { [DYN]: 'old' } }), NOW);
   assert.match(behind.problems.join(), /not on this phone yet/);
+  assert.equal(behind.level, 'warn');
+  assert.equal(level(DYN, { applied: { [DYN]: 'old' }, dyn: { changed: 9 * D, checked: H } }), 'stale', 'the PC is current, the phone is not');
 });
 
 test('a failed phone sync is named as that, and the source keeps its own time', () => {
@@ -208,12 +210,15 @@ test('a file with the wrong scoring inside is refused', () => {
   assert.match(columnProblem('Rank,Name\n1,A', { Type: '2qbtep' }), /no Type column/);
 });
 
-test('Home: an old list gives no add, buy or sell ideas; lineup advice stays', () => {
+test('Home: an old list gives nothing by rank or value; a starter who cannot play is still named', () => {
   const p = (id, pos, rank, o = {}) => ({ playerId: id, name: `Syn ${id}`, positions: [pos], team: 'DET', rank, lifetimeValue: 500 - rank, startable: true, age: 24, ...o });
   const input = { league: { roster_positions: ['WR', 'BN'], settings: {} }, isDynasty: true, myRoster: { players: ['a', 'b'], starters: ['b'] },
     myPlayers: [p('a', 'WR', 5), p('b', 'WR', 200)], freeAgents: [p('f', 'WR', 10)], nflState: { season_type: 'regular', week: 5, display_week: 5 } };
   const keys = (o) => recommendActions({ ...input, ...o }).actions.map((x) => x.key.split(':')[0]);
   assert.ok(keys({}).includes('fa'), JSON.stringify(keys({})));
   assert.ok(!keys({ oldRankings: true }).includes('fa'));
-  assert.ok(keys({ oldRankings: true }).includes('lineup'));
+  assert.ok(keys({}).includes('lineup'));
+  assert.ok(!keys({ oldRankings: true }).includes('lineup'), 'both can play: only the old ranks say who is better');
+  const hurt = { ...input, myPlayers: [input.myPlayers[0], { ...input.myPlayers[1], startable: false, injuryStatus: 'Out' }] };
+  assert.ok(recommendActions({ ...hurt, oldRankings: true }).actions.some((x) => x.key.startsWith('lineup')));
 });

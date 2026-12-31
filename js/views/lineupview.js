@@ -135,7 +135,7 @@ async function load(leagueId) {
         `⚠ ${unfilled.length} slot(s) could not be filled with a healthy, available player: ${unfilled.join(', ')}.`));
     }
 
-    const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly, clock, heldBack) : null;
+    const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly, clock, heldBack, !weekly && isTooOld(ctx.ranking) ? ctx.ranking : null) : null;
     if (changes) out.appendChild(changes);
 
     if (weekly || ctx.ranking) {
@@ -277,7 +277,7 @@ function coverageBlock(weekly, ctx) {
 
 // --- changes versus the lineup currently set in Sleeper ---
 
-function lineupChanges(starters, players, currentStarters, isWeekly, clock = null, heldBack = []) {
+function lineupChanges(starters, players, currentStarters, isWeekly, clock = null, heldBack = [], oldList = null) {
   const current = new Set((currentStarters || []).filter((id) => id && id !== '0'));
   if (!current.size) return null;
 
@@ -300,11 +300,12 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
   sitDown.sort((a, b) => key(b) - key(a) || 0);
 
   const rows = [];
-  let warned = false;
+  let warned = false, waiting = 0;
   for (const { inP, outP } of pairLineupChanges(bringIn, sitDown, { starters, current: currentStarters })) {
     // A started game cannot be undone: never offer a move Sleeper would refuse.
     const locked = [inP, outP].filter((p) => p?.game?.locked === true);
     if (locked.length) continue; // cannot happen with locked players held in place; kept as a guard
+    if (oldList && outP?.startable) { waiting++; continue; } // both can play: only an old list says who is better
     const unsure = clock && [inP, outP].some((p) => p && p.game && p.game.locked === null);
     if (unsure) warned = true;
     const upcoming = [inP, outP].filter((p) => p?.game?.state === 'upcoming').sort((a, b) => a.game.kickoff - b.game.kickoff);
@@ -326,7 +327,8 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
   return div({ class: 'card' },
     sectionTitle('Changes to make', `${rows.length}`),
     lockedNote,
-    rows.length ? div({ class: 'list' }, ...rows) : emptyBlock('Nothing left that can still be changed.'));
+    waiting ? div({ class: 'diag diag-warn' }, `⛔ Start and sit advice by rank is on hold: “${oldList.name}” is too old to act on. Only starters who cannot play are named.`) : null,
+    rows.length ? div({ class: 'list' }, ...rows) : waiting ? null : emptyBlock('Nothing left that can still be changed.'));
 }
 
 // --- available players who would start for you ---

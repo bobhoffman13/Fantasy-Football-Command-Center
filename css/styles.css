@@ -575,3 +575,14 @@ body, .app-nav { padding-left: env(safe-area-inset-left, 0px); padding-right: en
 .sh-fact { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 13px; }
 .sh-fact > :first-child { flex: none; }
 .sh-fact > :last-child { text-align: right; overflow-wrap: anywhere; min-width: 0; }
+
+/* Refresh asked for on the phone */
+.refresh-inline { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 8px; font-weight: 400; }
+.refresh-inline > [role=status] { flex: 1 1 180px; min-width: 0; }
+.refresh-buttons { display: grid; gap: 8px; margin: 10px 0; }
+.refresh-now { display: flex; gap: 8px; align-items: baseline; font-size: 13px; overflow-wrap: anywhere; }
+.refresh-now .spinner-sm { width: 14px; height: 14px; border-width: 2px; flex: none; align-self: center; }
+.refresh-complete .health-icon, .refresh-nochange .health-icon { color: #7fe0a8; font-weight: 800; }
+.refresh-failed .health-icon, .refresh-unavailable .health-icon { color: var(--warn); font-weight: 800; }
+.refresh-setup { margin-top: 10px; }
+.refresh-setup summary { min-height: 44px; padding: 11px 0; cursor: pointer; }

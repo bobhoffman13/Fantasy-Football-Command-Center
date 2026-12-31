@@ -3,6 +3,7 @@
 import { el, div, span, btn, mount } from '../lib/dom.js';
 import { tierForRank, LOW_MATCH_THRESHOLD, STALE_DAYS } from '../data/constants.js';
 import { getState, setSettings, updateMap } from '../store.js';
+import { refreshButton } from './refreshui.js';
 import { rankingHealth, tooOldToAct, levelLabel, ICONS } from '../lib/freshness.js';
 
 export function rankBadge(rank) {
@@ -81,6 +82,7 @@ export function matchDiagnostic(diagnostic, { compact = false, ranking = null } 
     children.push(div({ class: 'diag-hint' }, 'Your CSV names may be out of sync with Sleeper. Check spelling/suffixes.'));
   }
   if (health) children.push(healthLine(health));
+  if (health && !health.manual) children.push(refreshButton('dynasty')); // the list that the PC can fetch
   return div({ class: `diag ${low || (health && health.level !== 'ok') ? 'diag-warn' : 'diag-ok'}` }, ...children);
 }
 

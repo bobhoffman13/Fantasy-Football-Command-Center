@@ -17,6 +17,7 @@ import { daysSince, relativeTime } from '../lib/format.js';
 import { getToken, setToken, syncRankings } from '../rankingsync.js';
 import { sectionTitle, notifCredsCard, healthLine, healthOf } from './components.js';
 import { sourceHealthSection } from './sourcehealth.js';
+import { refreshCard } from './refreshui.js';
 
 // Local UI state for the new-profile form (persists across re-renders).
 const newProfile = { name: '', type: 'redraft' };
@@ -37,6 +38,7 @@ export function render(container) {
   root.appendChild(profilesSection(rerender));
   root.appendChild(weeklySection(rerender));
   root.appendChild(autoRankingsSection(rerender));
+  root.appendChild(refreshCard(rerender));
   root.appendChild(sourceHealthSection());
   root.appendChild(legacySection(rerender));
   root.appendChild(riskSection(settings, rerender));

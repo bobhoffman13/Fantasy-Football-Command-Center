@@ -20,6 +20,7 @@ import {
   asyncRegion, matchDiagnostic, healthLine, isTooOld, withheld, rankBadge, weeklyBadge, projBadge,
   injuryBadge, byeBadge, emptyBlock, sectionTitle,
 } from './components.js';
+import { refreshButton } from './refreshui.js';
 
 const local = { leagueId: null, body: null, stopWatch: null, loadSeq: 0 };
 
@@ -177,6 +178,7 @@ function asSet(rosterPositions, current, players) {
 
 function sourceBanner(weekly, ctx) {
   if (weekly) {
+    const health = weeklyHealth(weekly, getState().settings.autoRankings);
     const scope = weekly.source === 'league' ? 'this league only' : 'default for all leagues';
     return div({ class: 'card weekly-source' },
       div({ class: 'ws-head' },
@@ -186,7 +188,8 @@ function sourceBanner(weekly, ctx) {
       div({ class: 'muted small' },
         `Ranked by projected points · ${weekly.rows.length} players · ${scope} · `
         + `newest file ${daysSince(weekly.uploadedAt)}d old`),
-      healthLine(weeklyHealth(weekly, getState().settings.autoRankings)),
+      healthLine(health),
+      health?.parts?.some((p) => !p.manual) ? refreshButton('weekly') : null, // files that the PC can fetch
       weekly.tePremium
         ? div({ class: 'muted small' },
           `TE premium: +${weekly.tePremium} per TE reception added to TE projections (marked *). `

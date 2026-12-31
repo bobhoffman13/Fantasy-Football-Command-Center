@@ -67,6 +67,8 @@ function log(msg) {
   try { mkdirSync(ROOT, { recursive: true }); appendFileSync(LOG_FILE, line + '\n'); } catch { /* console is enough */ }
 }
 
+const sha = (text) => createHash('sha256').update(text).digest('hex');
+
 function readJson(path, fallback) {
   try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return fallback; }
 }
@@ -179,18 +181,24 @@ async function main() {
   // Runs from before these records existed: the time of the last successful check is still known per group.
   state.checks = seedChecks(state, targets);
   let due = DISCOVER ? [] : dueGroups(now, state, { force: FORCE, only: ONLY, cadence: CONFIG.dynastyCadence });
-  // Files that were checked but could not be published are sent first, without asking the provider for them again,
-  // and whatever stops the download below (gaming mode, too many failures) does not stop them.
-  if (state.unpublished && !DISCOVER) {
-    if (!JOB && due.length) publish(state);
-    if (JOB) due = due.filter((g) => !checkedRecently(state, g, now));
-    if (!due.length) {
-      step('publishing');
-      const error = publish(state);
-      if (!error) step('done', { files: [], changed: true, message: 'The PC published the files it already had.' });
-      else { step('failed', { code: 'publish_failed', message: PUBLISH_FAILED }); process.exitCode = 1; }
-      return;
+  // A refresh asked for by hand waited for the lock, or came right after another run: what was just checked is not asked for again.
+  const outcome = []; // per file: { path, changed, sha256, checkedAt } or { path, error }
+  if (JOB) {
+    for (const g of due.filter((x) => checkedRecently(state, x, now))) {
+      for (const f of syncFiles(ROOT, targets).filter((x) => x.kind === g && existsSync(x.from))) {
+        outcome.push({ path: f.to, changed: false, sha256: sha(readFileSync(f.from, 'utf8')), checkedAt: state.checks[f.to]?.checkedAt });
+      }
     }
+    due = due.filter((g) => !checkedRecently(state, g, now));
+  }
+  // Files that were checked but could not be published are sent without asking the provider for them again,
+  // and whatever stops the download below (gaming mode, too many failures) does not stop them.
+  if (!DISCOVER && !JOB && due.length && state.unpublished) publish(state);
+  if (!DISCOVER && !due.length && (JOB || state.unpublished)) {
+    step('publishing');
+    if (!publish(state)) step('done', { files: outcome, changed: false });
+    else { step('failed', { code: 'publish_failed', message: PUBLISH_FAILED }); process.exitCode = 1; }
+    return;
   }
   if (!DISCOVER && !due.length) return; // nothing due: quiet exit, no browser
   const tries = triesToday(state, localDate(now));
@@ -209,9 +217,8 @@ async function main() {
     const path = pathOf(group, t);
     state.checks[path] = { provider: 'PlayerProfiler', scoring: t.scoring || null, ...recordCheck(state.checks[path], result, new Date()) };
   };
-  const outcome = []; // per file: { path, changed } or { path, error }
   const { chromium } = await import('playwright');
-  const ctx = await chromium.launchPersistentContext(PROFILE, { headless: true, acceptDownloads: true });
+  const ctx = await chromium.launchPersistentContext(PROFILE, { headless: true, acceptDownloads: true, handleSIGTERM: false });
   let failed = 0;
   try {
     const page = ctx.pages()[0] || await ctx.newPage();
@@ -229,9 +236,8 @@ async function main() {
           const check = checkCsv(text, PARSERS[t.parser], t.minRows);
           const wrong = check.ok ? columnProblem(text, t.expectColumn) : check.why;
           if (wrong) throw Object.assign(new Error(`rejected: ${wrong}`), { rejected: true });
-          const hash = (s) => createHash('sha256').update(s).digest('hex');
           const newest = (group === 'weekly' ? weeklyPaths : dynastyPaths)(ROOT, date, t.name)[1];
-          const changed = !existsSync(newest) || hash(readFileSync(newest, 'utf8')) !== hash(text);
+          const changed = !existsSync(newest) || sha(readFileSync(newest, 'utf8')) !== sha(text);
           if (group === 'weekly') {
             for (const p of weeklyPaths(ROOT, date, t.name)) writeFile(p, text);
             log(`weekly ${t.name}: ${check.rows} rows saved`);
@@ -245,7 +251,7 @@ async function main() {
             }
           }
           note(group, t, { ok: true });
-          outcome.push({ path: pathOf(group, t), changed, sha256: hash(text) });
+          outcome.push({ path: pathOf(group, t), changed, sha256: sha(text), checkedAt: state.checks[pathOf(group, t)].checkedAt });
         } catch (e) {
           groupOk = false; failed++;
           const said = e.message.split('\n')[0];
@@ -259,6 +265,7 @@ async function main() {
       if (groupOk && group === 'dynasty') state.dynastyCheckedAt = now.getTime();
     }
     if (!failed) state.tries = { date, n: 0 };
+    state.unpublished = true; // until publish() below has worked: a run stopped in between is made good by the next one
     writeFile(STATE_FILE, JSON.stringify(state, null, 2));
 
     const weeklyDir = join(ROOT, 'weekly');
@@ -318,7 +325,7 @@ function syncToDataRepo(checks) {
     const text = readFileSync(f.from, 'utf8');
     const parse = f.kind === 'weekly' ? PARSERS.weekly : PARSERS.season;
     writeFile(join(DATA_REPO, f.to), text);
-    entries.push({ path: f.to, kind: f.kind, sha256: createHash('sha256').update(text).digest('hex'), rows: parse(text).rows.length });
+    entries.push({ path: f.to, kind: f.kind, sha256: sha(text), rows: parse(text).rows.length });
   }
   if (!entries.length) return;
   // Compared with the last commit, not the folder: a run stopped before its commit has already written the new files there.
@@ -345,5 +352,7 @@ if (!process.env.FFCC_LOCKED) {
   else if (r.status === LOCK_BUSY) { step('failed', { code: 'busy', message: 'Another download is still running. Try again in a few minutes.' }); if (!JOB) log('skipped: another run is busy'); }
   else process.exitCode = r.status ?? 1;
 } else {
-  main().catch((e) => { log(`FAILED ${e.message}`); step('failed', { code: 'error', message: 'The download on the PC failed.' }); process.exitCode = 1; });
+  // Stopped (time limit, shutdown): say that, instead of going on without a browser and blaming the provider.
+  process.on('SIGTERM', () => { log('stopped before the end'); step('failed', { code: 'interrupted', message: 'The refresh was stopped before it was finished. Your last good rankings stay.' }); process.exit(1); });
+  main().catch((e) => { log(`FAILED ${e.message}`); step('failed', { code: 'error', message: 'The download on the PC failed. Your last good rankings stay.' }); process.exitCode = 1; });
 }

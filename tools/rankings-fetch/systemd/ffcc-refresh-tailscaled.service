@@ -1,0 +1,13 @@
+# A separate, unprivileged Tailscale node for the refresh service only: own state, socket and name.
+[Unit]
+Description=Tailscale (userspace) for the FFCC refresh service
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/tailscaled --tun=userspace-networking --statedir=%h/.local/state/tailscale-ffcc-refresh --socket=%t/tailscaled-ffcc-refresh.sock --port=0
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

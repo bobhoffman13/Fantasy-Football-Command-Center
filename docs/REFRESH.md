@@ -1,7 +1,7 @@
 # Refresh from the phone
 
 One tap on the phone: the PC looks at PlayerProfiler, checks the file, publishes it, and the phone syncs. Built and tested with
-invented data. Installed 2026-12-31 but **off** (`manualLive` false) until the node is signed in and checked and the owner has confirmed on-demand downloads.
+invented data. Installed and switched on 2026-12-31 on the owner's decision; the dynasty schedule stays weekly.
 
 ## How it works
 ```
@@ -65,8 +65,7 @@ Off again: `systemctl --user disable --now ffcc-refresh ffcc-refresh-tailscaled`
 service (now exactly one login and one web address are allowed); nothing is prepared for it.
 
 ## Open, for the owner
-- **PlayerProfiler's terms** (read 2026-12-30) forbid "scraping or similar techniques" and do not mention the CSV export or personal
-  automation. Whether more automatic downloads are allowed is not settled. Daily checks and this feature stay off until then.
-- The new Tailscale node (one sign-in) and installing the service.
+- **PlayerProfiler's terms** (read 2026-12-30) forbid "scraping or similar techniques" and do not mention the CSV export. The owner decided on
+  2026-12-31: weekly check plus refreshes by hand; daily checks stay off.
 - The app has no Content-Security-Policy: script injected into its page could press these buttons too (at most 6 downloads a day). Known, not a blocker.
 - Not tested: a real iPhone (Safari and home-screen app) against a real Tailscale address.

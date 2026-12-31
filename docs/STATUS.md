@@ -47,8 +47,11 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
 
 ## Approved scope
 - **J. Rankings freshness, and refresh from the phone** (owner, 2026-12-30; two messages). **Both candidates released 2026-12-31** (owner's yes), see Delivered.
-  The refresh service and its Tailscale node are installed and running, on-demand downloads still OFF (`manualLive` false).
-  Next: owner signs the node in; lead runs `serve` and the check in docs/REFRESH.md, then switches on; owner enters the address on the phone.
+  **Owner's decision 2026-12-31:** dynasty stays on its weekly check, plus a refresh the owner triggers by hand ("It's ok for me to download"). Daily stays off.
+  Refresh service connected on its own Tailscale node (signed in by the owner; key expires 2027-06-29) and on-demand downloads ON. The PC's clone
+  runs `f6a25ba` from `lead/next`, not main: Tailscale serves a socket file only with administrator rights, so the service now uses a local port
+  behind a random key (tests: 625 unit, 0 fail; phone-PC-phone 16 of 16). It touches no app file; it goes to main with the next release.
+  Not run yet: a request over the real Tailscale address, a real iPhone, a live on-demand download, a made-up login from another device.
   Why: the app showed the dynasty list saved on 2026-12-26 correctly, but PlayerProfiler had changed since, the PC looked only every 6.5 days,
   and no screen said how old the list was.
   - **Candidate 1, freshness: `7031ce2`** (3 commits on `daede13`). Each list shows when the PC last checked the provider, when its contents
@@ -310,9 +313,8 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
-- **J, 2026-12-31:** sign in the node `ffcc-refresh` (a fresh link: docs/REFRESH.md, set-up 4) and confirm that the PC may download on demand
-  (and daily?) although PlayerProfiler has not been asked: the owner answered "It's ok" on 2026-12-31, not clear whether that means go ahead
-  or ask first. Draft inquiry ready, not sent. The other projects' unconfined Tailscale nodes: passed to Development HQ on the owner's request.
+- **J, 2026-12-31:** enter the PC's address in Setup on the phone and try "Refresh Dynasty Rankings". The other projects' unconfined Tailscale
+  nodes: passed to Development HQ on the owner's request.
 - **Sprint 5, consolidated (2026-12-28): 37 decisions with recommendations in the private file
   `~/.local/share/ffcc-private/reviews/OWNER-DECISIONS-2026-12-28.md`** (not in this repo: it names leagues). Groups: preview sign-in; the
   design choice; nine draft-order rules per league; seven trade valuation rules; pick forecasting; history archive; FantasyCalc; release of

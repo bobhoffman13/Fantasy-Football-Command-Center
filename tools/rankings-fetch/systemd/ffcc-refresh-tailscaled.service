@@ -6,7 +6,7 @@ After=default.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 -I %h/.local/share/ffcc-rankings/app/tools/rankings-fetch/confine.py 443 -- %h/.local/bin/tailscaled --no-logs-no-support --tun=userspace-networking --statedir=%h/.local/state/tailscale-ffcc-refresh --socket=%t/tailscaled-ffcc-refresh.sock --port=0
+ExecStart=/usr/bin/python3 -I %h/.local/share/ffcc-rankings/app/tools/rankings-fetch/confine.py 443,8902 -- %h/.local/bin/tailscaled --no-logs-no-support --tun=userspace-networking --statedir=%h/.local/state/tailscale-ffcc-refresh --socket=%t/tailscaled-ffcc-refresh.sock --port=0
 Restart=on-failure
 RestartSec=10
 NoNewPrivileges=yes

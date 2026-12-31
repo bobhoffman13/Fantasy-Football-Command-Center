@@ -19,6 +19,7 @@ import { createRefreshService, runFetch, LIMITS } from '../../tools/rankings-fet
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FIX = join(ROOT, 'test', 'smoke', 'fixtures');
 const SHOTS = process.env.REFRESH_SHOTS || '';
+const KEY = 'invented-key-0123456789-0123456789';
 const PC = 'https://ffcc-refresh.example.ts.net', OWNER = 'owner@example.invalid', LEAGUE = '1100000000000000001';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json' };
 const listen = (server) => new Promise((r) => server.listen(0, '127.0.0.1', () => r(server.address().port)));
@@ -92,11 +93,11 @@ test('refresh from the phone: phone -> PC -> phone, and everything that can go w
   const origin = `http://127.0.0.1:${await listen(web)}`;
   let child = null; const start = runFetch(env);
   const service = createRefreshService({ root: at('rankings'), limits: { ...LIMITS, perDay: 100 }, run: (...a) => (child = start(...a)),
-    config: { allowedUser: OWNER, host: new URL(PC).host, origin, manualLive: true } });
-  const socketPath = at('service.sock'); await new Promise((r) => service.listen(socketPath, r));
-  // What `tailscale serve` does with a socket file: Host becomes localhost, the name and the caller come in their own headers.
+    config: { key: KEY, allowedUser: OWNER, host: new URL(PC).host, origin, manualLive: true } });
+  const servicePort = await listen(service);
+  // What `tailscale serve` does: puts the key in front of the path; the name and the caller come in their own headers.
   const viaTailscale = (method, path, body) => new Promise((resolve, reject) => {
-    const req = request({ socketPath, method, path, headers: { host: 'localhost', 'x-forwarded-host': new URL(PC).host, origin, 'content-type': 'application/json', 'tailscale-user-login': OWNER } },
+    const req = request({ host: '127.0.0.1', port: servicePort, method, path: `/${KEY}${path}`, headers: { host: new URL(PC).host, 'x-forwarded-host': new URL(PC).host, origin, 'content-type': 'application/json', 'tailscale-user-login': OWNER } },
       (res) => { let text = ''; res.on('data', (d) => { text += d; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: text })); });
     req.on('error', reject); req.end(body || undefined);
   });

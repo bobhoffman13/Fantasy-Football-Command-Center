@@ -3,23 +3,27 @@
 // no addresses and no credentials are accepted or returned. Rankings never pass through here;
 // the phone reads them from the private data repo with its read-only token, as always.
 //
-// Reached only through Tailscale: it listens on a socket file only this user can open, and `tailscale serve`
-// on the owner's private network puts https in front and adds who is calling. Never on a network port: other
-// programs could reach that, and write the caller's name themselves. See docs/REFRESH.md.
+// Reached only through Tailscale: it listens on 127.0.0.1, and `tailscale serve` on the owner's private network
+// puts https in front and adds who is calling. Others can reach a local port too (another Tailscale node on this PC
+// may pass connections on) and could write the caller's name themselves, so every path must start with a random key
+// that only this user's settings file and this node's `serve` target contain. (A socket file would do without a key,
+// but Tailscale only serves one with administrator rights.) See docs/REFRESH.md.
 //
 //   GET  /v1/status        is the PC there, is refreshing switched on, the running or last job
 //   POST /v1/refresh       { "scope": "dynasty" | "weekly" | "all", "id": "<uuid from the phone>" }
 //   GET  /v1/jobs/<id>     one job
 //
-// Settings, ~/.config/ffcc-rankings/refresh.json (no secrets):
+// Settings, ~/.config/ffcc-rankings/refresh.json (readable by this user only):
 //   allowedUser   the owner's Tailscale login; without it every request is refused
 //   host          the service's tailnet name, e.g. "ffcc-refresh.<tailnet>.ts.net"
 //   origin        the app's address (default: the published app)
+//   key           random, 32 characters or more; the service does not start without it. Secret: never logged or sent
 //   manualLive    true only once on-demand downloads are allowed; default false = refused
 
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
-import { readFileSync, writeFileSync, renameSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -88,6 +92,8 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
     return [202, { job }];
   }
 
+  if (!/^[\w-]{32,}$/.test(config.key || '')) throw new Error('refresh.json needs a random "key" of 32 characters or more');
+  const digest = (s) => createHash('sha256').update(s).digest(), KEY = digest(config.key);
   const origin = config.origin || 'https://bobhoffman13.github.io';
   const server = createServer((req, res) => {
     const send = (code, body) => {
@@ -95,9 +101,12 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
         ...(req.headers.origin === origin ? { 'Access-Control-Allow-Origin': origin } : {}) });
       res.end(JSON.stringify(body));
     };
+    const [, key, ...rest] = req.url.split('?')[0].split('/');
+    if (!timingSafeEqual(digest(key || ''), KEY)) { res.writeHead(403); return res.end(); }
+    const path = `/${rest.join('/')}`;
     // Only the app's own page, on the service's own name, by the owner. `tailscale serve` writes the login
-    // itself and drops one sent by the caller; the name is what the caller asked for (to a socket file it sends
-    // "Host: localhost"), which a web page cannot choose. The login is what counts.
+    // itself and drops one sent by the caller; the name is what the caller asked for (X-Forwarded-Host),
+    // which a web page cannot choose. The login is what counts.
     if (!config.host || req.headers['x-forwarded-host'] !== config.host || req.headers.origin !== origin) return send(403, { error: 'forbidden' });
     if (req.method === 'OPTIONS') {
       res.writeHead(204, { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'content-type',
@@ -105,7 +114,6 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
       return res.end();
     }
     if (!config.allowedUser || req.headers['tailscale-user-login'] !== config.allowedUser) return send(403, { error: 'forbidden' });
-    const path = req.url.split('?')[0];
     if (req.method === 'GET' && path === '/v1/status') return send(200, { ok: true, enabled: config.manualLive === true, job: active() || jobs.at(-1) || null });
     if (req.method === 'GET' && path.startsWith('/v1/jobs/')) {
       const job = jobs.find((j) => j.id === path.slice(9));
@@ -147,9 +155,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const file = process.env.FFCC_REFRESH_CONFIG || join(homedir(), '.config', 'ffcc-rankings', 'refresh.json');
   const config = JSON.parse(readFileSync(file, 'utf8'));
   const root = process.env.FFCC_RANKINGS_DIR || join(homedir(), 'rankings');
-  const socket = process.env.FFCC_REFRESH_SOCKET || join(process.env.XDG_RUNTIME_DIR || `/run/user/${process.getuid()}`, 'ffcc-refresh', 'service.sock');
+  const port = Number(process.env.FFCC_REFRESH_PORT ?? 8902);
   process.umask(0o077);
-  mkdirSync(dirname(socket), { recursive: true });
-  rmSync(socket, { force: true }); // left behind by a run that was killed
-  createRefreshService({ config, root, run: runFetch() }).listen(socket, () => console.log(`refresh service on ${socket}, on-demand downloads ${config.manualLive === true ? 'on' : 'off'}`));
+  const server = createRefreshService({ config, root, run: runFetch() }).listen(port, '127.0.0.1', () => console.log(`refresh service on 127.0.0.1:${server.address().port}, on-demand downloads ${config.manualLive === true ? 'on' : 'off'}`));
 }

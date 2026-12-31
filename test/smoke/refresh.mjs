@@ -257,7 +257,10 @@ test('refresh from the phone: phone -> PC -> phone, and everything that can go w
     for (let i = 0; i < 3; i++) { await press('Refresh Dynasty Rankings'); assert.equal((await ended()).phase, 'failed'); }
     site.dynasty = good; site.downloads.length = 0; await press('Refresh Dynasty Rankings');
     assert.match((await ended()).message, /failed 3 times today/); assert.equal(site.downloads.length, 0);
-    assert.equal(await scheduled('--only=dynasty'), 0); assert.deepEqual(site.downloads, ['dynasty/All']);
+    // It also waits for a download that is still running instead of giving up until the next hour.
+    const lock = at('rankings', 'run.lock'); assert.ok(existsSync(lock));
+    const holder = execFile('flock', [lock, 'sleep', '2']); await sleep(300);
+    assert.equal(await scheduled('--only=dynasty'), 0); assert.deepEqual(site.downloads, ['dynasty/All']); assert.equal(holder.exitCode, 0);
   });
 
   await t.test('stopped while publishing: not called done, and the next hourly run publishes, in gaming mode too', async () => {

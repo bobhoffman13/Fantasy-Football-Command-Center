@@ -95,8 +95,9 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
         ...(req.headers.origin === origin ? { 'Access-Control-Allow-Origin': origin } : {}) });
       res.end(JSON.stringify(body));
     };
-    // Only the app's own page, on the service's own name, by the owner. The name and login headers are written by
-    // `tailscale serve`, which replaces ones sent by the caller (to a socket file it sends "Host: localhost").
+    // Only the app's own page, on the service's own name, by the owner. `tailscale serve` writes the login
+    // itself and drops one sent by the caller; the name is what the caller asked for (to a socket file it sends
+    // "Host: localhost"), which a web page cannot choose. The login is what counts.
     if (!config.host || req.headers['x-forwarded-host'] !== config.host || req.headers.origin !== origin) return send(403, { error: 'forbidden' });
     if (req.method === 'OPTIONS') {
       res.writeHead(204, { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'content-type',
@@ -125,7 +126,7 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
   return server;
 }
 
-// The one program it can start: fetch.mjs with a scope from the fixed list. Its own process group, so stopping it stops the browser too.
+// The one program it can start: fetch.mjs with a scope from the fixed list. Its own process group, so stopping it reaches everything it runs; the hidden browser is closed by fetch.mjs itself.
 export function runFetch(env = process.env) {
   const script = join(dirname(fileURLToPath(import.meta.url)), 'fetch.mjs');
   return (scope, id, onStep, onExit) => {

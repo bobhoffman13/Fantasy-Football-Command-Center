@@ -345,10 +345,11 @@ function syncToDataRepo(checks) {
   log(changed ? `synced to data repo: ${entries.map((e) => e.path).join(', ')}` : 'synced to data repo: sent an earlier change that had not been sent');
 }
 
-// Run again under the lock. A scheduled run gives way at once (the next hour comes); one asked for by hand waits.
+// Run again under the lock. Both kinds wait a few minutes: a scheduled run that gave way to one asked for by hand
+// would miss the last Sunday download before kick-off. What is due is worked out after the wait.
 if (!process.env.FFCC_LOCKED) {
   mkdirSync(ROOT, { recursive: true });
-  const r = spawnSync('flock', ['-E', String(LOCK_BUSY), ...(JOB ? ['-w', '180'] : ['-n']), LOCK_FILE, process.execPath, ...process.argv.slice(1)],
+  const r = spawnSync('flock', ['-E', String(LOCK_BUSY), '-w', JOB ? '180' : '300', LOCK_FILE, process.execPath, ...process.argv.slice(1)],
     { stdio: 'inherit', env: { ...process.env, FFCC_LOCKED: '1' } });
   if (r.error) { log(`FAILED no lock: ${r.error.message}`); process.exitCode = 1; }
   else if (r.status === LOCK_BUSY) { step('failed', { code: 'busy', message: 'Another download is still running. Try again in a few minutes.' }); if (!JOB) log('skipped: another run is busy'); }

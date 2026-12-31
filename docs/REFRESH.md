@@ -16,7 +16,8 @@ phone (app)  --Tailscale https-->  refresh service on the PC  -->  fetch.mjs --o
   front and writes the caller's login and the name that was called. The service checks both (the name against DNS rebinding) and the
   app's address (against other websites open on the phone). On a port, another program could write the login itself.
 - **Its Tailscale node** starts through `confine.py`: the kernel refuses it every TCP connection except port 443. Without that, a node
-  of this kind passes connections from the private network on to any program listening on this PC.
+  of this kind passes connections from the private network on to any program listening on this PC. UDP is not covered; a rule in the
+  Tailscale console that allows only tcp:443 to this node closes that too (owner, optional).
 - **The PC** does the rest exactly as on schedule: sign-in, scoring check, parser, row count, publish.
 
 | Situation | What happens |
@@ -41,6 +42,9 @@ phone (app)  --Tailscale https-->  refresh service on the PC  -->  fetch.mjs --o
 3. Copy both `systemd/ffcc-refresh*` files to `~/.config/systemd/user/`, `systemctl --user daemon-reload`, enable and start them.
 4. Owner, once: sign the new node in. `tailscale --socket=$XDG_RUNTIME_DIR/tailscaled-ffcc-refresh.sock up --hostname=ffcc-refresh` prints the link.
 5. `tailscale --socket=… serve --bg --https=443 unix:$XDG_RUNTIME_DIR/ffcc-refresh/service.sock`. **Never `funnel`**: that would make it public.
+   Check that `serve status` shows exactly the name in `host` (if the name was taken it becomes `ffcc-refresh-1`, and every request is refused),
+   and decide in the Tailscale console whether the node's key expires. While still off: `/v1/status` answers 200 from the phone's app,
+   and 403 to another login that sends a made-up `Tailscale-User-Login`.
    Then, once PlayerProfiler's permission is settled: `"manualLive": true` and `systemctl --user restart ffcc-refresh` (read at the start only).
 6. Phone: Setup, "Refresh now", "PC connection": enter `https://ffcc-refresh.<tailnet>.ts.net`.
 

@@ -3,10 +3,9 @@
 Updated 2026-12-31. Newest facts only; history is in git. **The newest status is on branch `lead/next`** (from main).
 
 ## Now
-- **Waiting for the owner: release candidate `78b50c6`** (`lead/rc-refresh-2`, 3 commits on `main` `87cb966`): connection test and status facts for the refresh
-  from the phone, and the service exactly as it runs on the PC, with the review's corrections. Evidence and limits: scope K below.
+- Nothing waits for release. The PC clone and both refresh units run `78b50c6`, the same as `main`.
 - `lead/next` also holds the hidden `#/tradelab` dynasty GM (My team, Moves, Offers, Targets; same code as `prototypes/dynasty`). Experiment, not in the candidate.
-- Live: `main` = `87cb966` (RC1 to RC5 of 2026-12-26, plus freshness and refresh from the phone, 2026-12-31). Published by GitHub Pages; **every push to main goes live**.
+- Live: `main` = `78b50c6` (RC1 to RC5 of 2026-12-26; freshness, refresh from the phone, connection test, 2026-12-31). Published by GitHub Pages; **every push to main goes live**.
 - Owner's product decisions (21 points) and the standing authorization of 2026-12-26 are kept PRIVATE in the project's Claude memory
   (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.
 - Released 2026-12-26 (owner's yes, exact commits): RC1 `9777719` (merge of `lead/invented-tests` `2b3e1dc`: invented test fixtures instead of
@@ -59,7 +58,9 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
     The refresh key had been written to a log on this PC during a check; it was replaced the same night and the old one opens nothing.
     Recovery on the installed service: service killed 9 s, node killed 11 s, cold start 3 s, Tailscale off and on 2 s. **Not run:** PC reboot, WSL restart with these units, a real
     network cut, a real iPhone, a live on-demand download, a made-up login from another device.
-    After a yes: push to main, then move the PC clone and both units to it, repeat the recovery table.
+    **Released 2026-12-31 07:50 PST** (owner's yes). CI and Pages green, all 57 app files live equal `main`, live site opened in a fresh browser: 0 errors, button present. PC clone and
+    units moved; recovery repeated: 9 s, 12 s, 3 s, 1 s, reconnect at once; other websites and hosts refused, forged login replaced, Funnel off, 6 of 6 refreshes left.
+    Undo: `git revert` of `f8cd9d9..78b50c6` on main, PC clone back to `f6a25ba` with its unit files.
   - **Trade lab on the owner's three real dynasty leagues** (public read-only APIs, output private). The first run found that the lab failed altogether from the
     week after the first play-off week on. Fixed with nine more findings of that run and an independent review: next season's plan during play-offs, one answer per offer, roster counted
     once, last in picks no longer "typical", cautions on every tab, picks beyond a year read the right way round. All three leagues now run in today's state (week 17), 0 errors, never too
@@ -292,6 +293,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Next: then one release of `lead/roadmap` to main (needs the owner's yes). Dynasty/rookie-draft part of C waits for the owner's input.
 
 ## Delivered
+- 2026-12-31 `78b50c6`: the owner can test the phone's connection to the PC without a download, and sees what is left, the last success and the next check. Owner needed: once (yes).
 - 2026-12-31 release `87cb966` (owner's yes): every list shows how old it is, advice waits on a list that is too old, Source health in Setup,
   and the refresh buttons (they appear once the PC is connected). No-ff merge of `7008446`, trees equal. On that commit: 606 unit tests pass, 0 fail;
   phone-PC-phone 16 of 16; screens and kick-off 2 of 2. CI on main and Pages green; all 19 changed app files live equal the repo; live site opened

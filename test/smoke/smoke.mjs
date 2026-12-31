@@ -20,6 +20,7 @@ import { chromium } from 'playwright';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FIX = join(ROOT, 'test', 'smoke', 'fixtures');
 const SHOTS = process.env.SMOKE_SHOTS || '';
+const LAB_SHOTS = process.env.LAB_SHOTS || '';
 const LEAGUE_IDS = ['1100000000000000001', '1100000000000000002'];
 const LEAGUE_VIEWS = ['lineup', 'matchup', 'freeagents', 'rosterrank', 'tradefinder', 'draft', 'targets', 'transactions'];
 const OTHER_ROUTES = ['home', 'commish/messages', 'commish/dues', 'tools/playoff', 'tools/draft', 'setup'];
@@ -68,6 +69,7 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
   const problems = [];
   let page = null;
   if (SHOTS) await mkdir(SHOTS, { recursive: true });
+  if (LAB_SHOTS) await mkdir(LAB_SHOTS, { recursive: true });
   try {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1,
@@ -203,13 +205,55 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
 
     // --- Trade lab (hidden prototype route, reached by a small link on the Trades screen) ---
     const shot = async (name) => { if (SHOTS) await page.screenshot({ path: join(SHOTS, `${name}.png`), fullPage: true }); };
-    const labDone = () => page.waitForFunction(() => document.querySelector('.tradelab .tl-head') || document.querySelector('.tradelab .empty') || document.querySelector('.tradelab .errbox'), null, { timeout: 60_000 });
+    // The team view comes first, then the search finishes (or the screen says why there is nothing).
+    const labDone = () => page.waitForFunction(() => {
+      const lab = document.querySelector('.tradelab');
+      return !!lab && !!(lab.querySelector('.tl-head') || lab.querySelector('.empty') || lab.querySelector('.errbox')) && !lab.querySelector('.tl-progress, .loading');
+    }, null, { timeout: 90_000 });
+    let workers = 0;
+    page.on('worker', () => { workers++; });
+    // Counts the move lists a worker really delivered.
+    await page.evaluate(() => {
+      window.__workerMoves = 0;
+      window.Worker = class extends window.Worker { constructor(...a) { super(...a); this.addEventListener('message', (e) => { if (e.data?.result?.items) window.__workerMoves++; }); } };
+    });
     const lab = async (id, name) => {
       screen = name;
       await page.evaluate(async (lid) => { (await import('/js/store.js')).setGlobalLeague(lid); location.hash = '#/home'; }, id);
       await page.evaluate(() => { location.hash = '#/tradelab'; });
-      await labDone(); await settle(page, name, problems); await shot(name.replace(/[^\w-]+/g, '_'));
-      return page.evaluate(() => document.querySelector('.tradelab')?.innerText || '');
+      await labDone(); await settle(page, name, problems);
+      return page.evaluate(() => document.querySelector('.tradelab')?.textContent || '');
+    };
+    const tab = async (name) => { await page.locator('.tl-tab', { hasText: name }).click(); };
+    // Phone rules for what is on the lab screen now: no sideways scroll, text of at least 12px, controls at least 44px high.
+    const phoneCheck = async (where) => {
+      const found = await page.evaluate(() => {
+        const out = [], lab = document.querySelector('.tradelab'), seen = (e) => e.getClientRects().length > 0;
+        for (const d of lab.querySelectorAll('details')) d.open = true;
+        if (document.documentElement.scrollWidth - window.innerWidth > 1) out.push(`page scrolls sideways by ${document.documentElement.scrollWidth - window.innerWidth}px`);
+        for (const e of lab.querySelectorAll('*')) {
+          if (!seen(e)) continue;
+          if (e.tagName !== 'OPTION' && [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12) out.push(`text of ${getComputedStyle(e).fontSize}: ${e.textContent.trim().slice(0, 40)}`);
+          if (e.matches('button, select, summary, label.tl-pick') && e.getBoundingClientRect().height < 43.5) out.push(`control ${Math.round(e.getBoundingClientRect().height)}px high: ${e.textContent.trim().slice(0, 40)}`);
+          if (e.getBoundingClientRect().right > window.innerWidth + 1) out.push(`wider than the screen: ${e.tagName}.${e.className}`);
+        }
+        return [...new Set(out)].slice(0, 12);
+      });
+      for (const f of found) problems.push(`[${where}] ${f}`);
+    };
+    // Every view at both phone widths. LAB_SHOTS saves a 390px picture of each.
+    const walk = async (label) => {
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        for (const [name, file] of [['My team', 'team'], ['Moves', 'moves'], ['Offers', 'offers'], ['Targets', 'targets']]) {
+          await tab(name); await phoneCheck(`${label} ${name} ${width}px`);
+          if (LAB_SHOTS && width === 390) {
+            await page.evaluate(() => { for (const d of document.querySelectorAll('.tradelab details')) d.open = false; });
+            await page.screenshot({ path: join(LAB_SHOTS, `${label}-${file}.png`), fullPage: true });
+          }
+        }
+      }
+      await tab('My team');
     };
     screen = 'tradefinder link';
     await page.evaluate(async (lid) => { (await import('/js/store.js')).setGlobalLeague(lid); location.hash = '#/leagues/tradefinder'; }, LEAGUE_IDS[0]);
@@ -219,6 +263,8 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
     assert.match(inSeason, /Prototype — check before offering; nothing is sent/);
     assert.match(inSeason, /trade deadline of this league was week 13/);
     assert.match(inSeason, /\d+ active \+ \d+ taxi \+ \d+ IR/);
+    assert.ok(workers >= 1, 'the search runs in a worker, not on the screen\'s thread');
+    await walk('in-season');
     // A redraft league is active: the lab offers only the dynasty league and runs on that one.
     const redraft = await lab(LEAGUE_IDS[1], 'tradelab (redraft league active)');
     assert.equal(await page.locator('.tradelab > .league-bar select option').count(), 1, 'only dynasty leagues can be picked');
@@ -227,19 +273,29 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
     // The offseason: the deadline no longer applies and the engine has to produce ideas.
     await page.evaluate(async () => { const s = await import('/js/store.js'); s.setSession({ nflState: { ...s.getState().session.nflState, season_type: 'off', week: 0, display_week: 0 } }); });
     const off = await lab(LEAGUE_IDS[0], 'tradelab (offseason)');
-    assert.match(off, /Offseason/); assert.match(off, /\n(Give|GIVE)\s*\n/i);
-    assert.ok(await page.locator('.tl-card').count() >= 1, 'at least one trade idea is shown in the offseason');
-    for (const t of await page.locator('.tl-card .tl-proto').allInnerTexts()) assert.match(t, /Prototype — check before offering; nothing is sent/);
-    // Team direction and answering an offer (sprint 3): the lab's reading is shown, and an offer of two chosen pieces gets an answer on the screen.
-    assert.match(await page.locator('.tl-direction').innerText(), /Your direction[\s\S]*Title chance/);
-    await page.locator('.tl-targets summary').click();
-    assert.match(await page.locator('.tl-targets').innerText(), /A [\d,]+ · B [\d,]+/, 'buy and sell targets show A and B apart');
-    await page.locator('.tl-offer summary').click();
-    await page.locator('.tl-offer input[data-side="give"]').nth(4).check(); await page.locator('.tl-offer input[data-side="get"]').nth(2).check();
+    const timing = await page.evaluate(() => { const b = document.querySelector('.tradelab > .view-body'); return { team: +b.dataset.teamMs, moves: +b.dataset.movesMs }; });
+    console.log(`trade lab: team view after ${timing.team} ms, moves after ${timing.moves} ms (from opening the screen, this computer)`);
+    assert.match(off, /Offseason/); assert.match(off, /Your direction/); assert.match(off, /Title chance/);
+    assert.ok(await page.locator('.tl-card').count() >= 1, 'at least one trade both sides take is shown in the offseason');
+    assert.ok(await page.evaluate(() => window.__workerMoves >= 1), 'the moves came from the worker, not from the fallback on the screen\'s thread');
+    for (const t of await page.locator('.tl-card').allTextContents()) { assert.match(t, /Who moves first/); assert.match(t, /title chance/i); assert.match(t, /Prototype — check before offering; nothing is sent/); }
+    await tab('Targets');
+    assert.match(await page.locator('.tl-panel-targets').innerText(), /A [\d,]+ · B [\d,]+/, 'buy and sell targets show A and B apart');
+    await tab('Offers');
+    await page.locator('.tl-offer .tl-list').first().locator('input').nth(2).check(); await page.locator('.tl-offer .tl-list').nth(1).locator('input').nth(4).check();
     await page.locator('.tl-offer button', { hasText: 'Judge this offer' }).click();
-    await page.locator('.tl-offer .tl-say').waitFor({ timeout: 30_000 });
-    assert.match(await page.locator('.tl-offer .tl-answer').innerText(), /Prototype — nothing is sent/);
-    if (SHOTS) await page.screenshot({ path: join(SHOTS, 'tradelab-offer.png'), fullPage: true });
+    await page.locator('.tl-answer .tl-say').waitFor({ timeout: 30_000 });
+    assert.match(await page.locator('.tl-answer').innerText(), /^(Accept|Reject|Hold|Counter)[\s\S]*nothing is sent/i);
+    await walk('offseason');
+    // Another direction runs the lab again with it.
+    await page.locator('.tl-dir-select').selectOption('rebuilding'); await labDone();
+    assert.match(await page.locator('.tl-direction').textContent(), /rebuilding \(your choice\)/);
+    // Leaving while the search runs: nothing of it arrives, nothing fails.
+    screen = 'tradelab (leaving early)';
+    await page.locator('.tl-dir-select').selectOption('');
+    await page.evaluate(() => { location.hash = '#/home'; });
+    await settle(page, screen, problems); await page.waitForTimeout(1500);
+    assert.equal(await page.locator('.tradelab').count(), 0);
   } catch (err) {
     if (SHOTS && page) await page.screenshot({ path: join(SHOTS, 'FAILURE.png'), fullPage: true }).catch(() => {});
     throw new Error(`${err.message}\nproblems so far:\n${problems.join('\n') || '(none)'}`);

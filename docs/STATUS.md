@@ -3,6 +3,7 @@
 Updated 2026-12-31. Newest facts only; history is in git. **The newest status is on branch `lead/next`** (from main).
 
 ## Now
+- `lead/gm-lab` (local, not released): the hidden `#/tradelab` screen gives the dynasty GM views (My team, Moves, Offers, Targets) on the loaded league, from the same code as `prototypes/dynasty`. Checked with unit and smoke tests on invented fixtures at 320 and 390 px; not checked on a real phone.
 - Live: `main` = `87cb966` (RC1 to RC5 of 2026-12-26, plus freshness and refresh from the phone, 2026-12-31). Published by GitHub Pages; **every push to main goes live**.
 - Owner's product decisions (21 points) and the standing authorization of 2026-12-26 are kept PRIVATE in the project's Claude memory
   (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.

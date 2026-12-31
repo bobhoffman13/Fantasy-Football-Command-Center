@@ -98,7 +98,8 @@ export function buildTradeLab(input) {
   const universe = { season: num(league.season), players: universePlayers, byId: new Map(universePlayers.map((p) => [p.id, p])) };
 
   // ---- teams
-  const teamIds = rosters.map((r) => r.roster_id), pickMap = picksFor({ league: leagueIn, teamIds, tradedPicks });
+  // null: the traded-picks list did not load, so who holds which pick is unknown and no team is given any (never assumed to be its own).
+  const teamIds = rosters.map((r) => r.roster_id), picksKnown = tradedPicks !== null, pickMap = picksKnown ? picksFor({ league: leagueIn, teamIds, tradedPicks }) : new Map(teamIds.map((id) => [id, []]));
   const teams = rosters.map((r) => {
     const set = new Set(teamPlayers.get(r.roster_id)), keep = (l) => [...new Set((l || []).map(String))].filter((id) => set.has(id)), u = usersById[r.owner_id];
     return {
@@ -127,5 +128,5 @@ export function buildTradeLab(input) {
   } else notes.push('Your rankings profile covers too few of these players to count; the lab uses the market order only.');
   const settings = leagueIn.settings, reserveSlots = num(settings.reserve_slots, 0), taxiSlots = num(settings.taxi_slots, 0);
   const summary = { teams: teams.length, format: sf ? 'Superflex' : '1QB', slots: slots.length, taxiSlots, reserveSlots, ownRanked: Object.keys(views).length, universe: universePlayers.length, freeAgents: free.length };
-  return { ok: true, L, me: me.roster_id, inSeason, offseason, week, list, raw, views: Object.keys(views).length ? { value: views } : null, summary, notes };
+  return { ok: true, picksKnown, L, me: me.roster_id, inSeason, offseason, week, list, raw, views: Object.keys(views).length ? { value: views } : null, summary, notes };
 }

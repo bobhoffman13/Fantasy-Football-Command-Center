@@ -9,7 +9,8 @@ rankings (CSV) laid over every roster, free agent and lineup decision.
 
 ## What it does today
 - Connects to a Sleeper account (public Sleeper API, no login) and lists the leagues; each league marked dynasty/redraft and commish.
-- Ranking profiles from uploaded CSVs, assigned per league; weekly projection files (TE premium is built in open PR #3, not yet merged).
+- Ranking profiles from uploaded CSVs, assigned per league; weekly projection files, with TE premium. The PC downloads the owner's lists on a schedule and the phone syncs them (`tools/rankings-fetch/`).
+- Built, waiting for release (STATUS.md, J): how current each list is, advice that waits when a list is too old, and a refresh from the phone.
 - Views: home action plan, overview, matchup, lineup optimizer, free agents, waivers, targets, trade finder (FantasyCalc values),
   roster rank (weakest 10 vs best 10 free agents), playoff race and simulation, commish tools, draft.
 - Installable on the iPhone as a PWA (service worker, manifest).

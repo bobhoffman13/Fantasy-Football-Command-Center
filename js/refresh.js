@@ -9,10 +9,10 @@ import { syncRankings, syncConfigured, changesOf } from './rankingsync.js';
 import { getPlayers, getRosters } from './api/sleeper.js';
 import { buildRankingLookup } from './lib/match.js';
 import { mergeWeeklySet } from './lib/weekly.js';
-import { SCOPES, FINAL, EXPIRES_MS, KEPT, NOT_REACHED, LOST, cleanUrl, phaseOf, missingOnPhone, changedPaths, summary } from './lib/refreshflow.js';
+import { SCOPES, FINAL, EXPIRES_MS, KEPT, LOST, cleanUrl, diagnose, phaseOf, missingOnPhone, changedPaths, summary } from './lib/refreshflow.js';
 
 const URL_KEY = 'ffcc:refreshUrl', JOB_KEY = 'ffcc:refreshJob';
-export const TIMING = { ask: 10000, poll: 2000, lost: 6, syncTries: 8, syncWait: 5000 }; // ms and counts; tests shorten them
+export const TIMING = { ask: 10000, probe: 4000, poll: 2000, lost: 6, syncTries: 8, syncWait: 5000 }; // ms and counts; tests shorten them
 
 const load = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const store = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* works without, but not across a restart */ } };
@@ -51,6 +51,27 @@ async function call(path, body) {
   throw new Refused(data?.message || 'The PC refused the request. Check that this phone is signed in to Tailscale as you.');
 }
 
+// Is the PC there, and what does it say? Only a question: starts no download and uses up no refresh. The answer is for diagnose().
+// url: also one that is typed in but not saved yet.
+export async function checkConnection(url = getRefreshUrl()) {
+  if (navigator.onLine === false) return { reach: 'offline' };
+  const get = (ms, o) => fetch(`${url}/v1/status`, { signal: AbortSignal.timeout(ms), cache: 'no-store', ...o });
+  let res;
+  try { res = await get(TIMING.ask); } catch (e) {
+    if (e?.name === 'TimeoutError') return { reach: 'none', slow: true };
+    // The browser does not say why. An answer it may not show us (Tailscale's own error page when the service is
+    // stopped) still counts as an answer when nothing is asked to be shown.
+    try { await get(TIMING.probe, { mode: 'no-cors' }); return { reach: 'silent' }; } catch { return { reach: 'none', slow: false }; }
+  }
+  if (res.status === 403) return { reach: 'refused' };
+  const status = res.ok ? await res.json().catch(() => null) : null;
+  return status?.ok === true ? { reach: 'ok', status } : { reach: 'silent' };
+}
+async function whyNot() {
+  const d = diagnose(await checkConnection());
+  return `${d.ready ? 'The request did not get through, but the PC answers now. Try again: it never downloads twice.' : d.advice} ${KEPT}`;
+}
+
 // Start one, or join the one that is running. scope: 'dynasty' | 'weekly' | 'all'.
 export function startRefresh(scope) {
   if (running) return running;
@@ -83,7 +104,7 @@ async function follow() {
     set({ phase: 'requesting', message: '' });
     const ask = { scope: current.scope, id: current.id };
     job = await call('/v1/refresh', ask) || await call('/v1/refresh', ask); // same id: asking twice starts one
-    if (!job) return giveUp({ phase: 'unavailable', message: NOT_REACHED });
+    if (!job) return giveUp({ phase: 'unavailable', message: await whyNot() });
     if (phaseOf(job)) set({ jobId: job.id, scope: SCOPES[job.scope] ? job.scope : current.scope }); // another one may have been running already: follow that, with what it covers
   }
   let silent = 0;

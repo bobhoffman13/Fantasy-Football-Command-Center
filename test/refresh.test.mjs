@@ -8,7 +8,8 @@ import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync, mkdirSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRefreshService, LIMITS } from '../tools/rankings-fetch/service.mjs';
-import { cleanUrl, phaseOf, missingOnPhone, changedPaths, summary, PHASES } from '../js/lib/refreshflow.js';
+import { nextCheck, TIMER, DYNASTY_EVERY_MS } from '../tools/rankings-fetch/schedule.mjs';
+import { cleanUrl, phaseOf, missingOnPhone, changedPaths, summary, diagnose, statusLines, PHASES } from '../js/lib/refreshflow.js';
 
 const KEY = 'invented-key-0123456789-0123456789';
 const CONFIG = { key: KEY, allowedUser: 'owner@example.invalid', host: 'ffcc-refresh.example.ts.net', origin: 'https://app.example', manualLive: true };
@@ -23,7 +24,8 @@ async function service(t, { config = CONFIG, limits = {}, state = {}, jobs = nul
   const clock = { now: Date.parse('2026-12-30T12:00:00') }, runs = [];
   const broken = { run: false };
   const run = (scope, id, step, exit) => { if (broken.run) throw new Error('cannot start'); const r = { scope, id, step, exit, stopped: false }; runs.push(r); return { stop: () => { r.stopped = true; } }; };
-  const server = createRefreshService({ config, root, run, now: () => clock.now, limits: { ...LIMITS, ...limits } });
+  const pc = { ready: true, mode: 'ai' };
+  const server = createRefreshService({ config, root, run, mode: async () => pc, now: () => clock.now, limits: { ...LIMITS, ...limits } });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   t.after(() => { server.close(); server.closeAllConnections(); rmSync(root, { recursive: true, force: true }); });
   const send = (method, path, body, headers = {}, key = `/${KEY}`) => new Promise((resolve, reject) => {
@@ -33,7 +35,7 @@ async function service(t, { config = CONFIG, limits = {}, state = {}, jobs = nul
     });
     req.on('error', reject); req.end(body == null ? undefined : typeof body === 'string' ? body : JSON.stringify(body));
   });
-  return { root, clock, runs, send, broken, ask: (scope, id, h) => send('POST', '/v1/refresh', { scope, id: uuid(id) }, h), setState: (s) => writeFileSync(join(root, 'state.json'), JSON.stringify(s)) };
+  return { root, clock, runs, send, broken, pc, status: async () => (await send('GET', '/v1/status')).body, ask: (scope, id, h) => send('POST', '/v1/refresh', { scope, id: uuid(id) }, h), setState: (s) => writeFileSync(join(root, 'state.json'), JSON.stringify(s)) };
 }
 
 test('only the app, on the right name, by the owner', async (t) => {
@@ -118,10 +120,89 @@ test('checked a moment ago: the provider is not asked again, unless the phone ca
 
 test('a daily limit, and a new day', async (t) => {
   const s = await service(t, { limits: { perDay: 2 } });
-  for (const n of [1, 2]) { await s.ask('dynasty', n); s.runs.at(-1).step({ state: 'done' }); }
+  for (const n of [1, 2]) { await s.ask('dynasty', n); s.runs.at(-1).step({ state: 'checking' }); s.runs.at(-1).step({ state: 'done' }); }
   assert.equal((await s.ask('dynasty', 3)).status, 429);
   s.clock.now += 24 * 3600e3;
   assert.equal((await s.ask('dynasty', 4)).status, 202);
+});
+
+test('only a refresh that asked the provider is counted', async (t) => {
+  const s = await service(t, { limits: { perDay: 2, keep: 3 } }), left = async () => (await s.status()).allowance.left;
+  let n = 0;
+  const other = async (last) => { await s.ask('dynasty', ++n); s.runs.at(-1).step(last); };
+  assert.equal(await left(), 2);
+  await other({ state: 'unavailable', code: 'pc_busy' }); await other({ state: 'unavailable', code: 'no_network' });
+  await other({ state: 'done', changed: false }); // waited for a scheduled run and got its answer: never "checking"
+  await s.ask('dynasty; ls', ++n); await s.send('GET', '/v1/status'); s.setState({ dynastyCheckedAt: s.clock.now - 60000 }); await s.ask('dynasty', ++n); s.setState({});
+  assert.equal(await left(), 2, 'gaming mode, no internet, a scheduled run, a refused word, a question and "just checked" are free');
+  await s.ask('dynasty', ++n); s.runs.at(-1).step({ state: 'checking' });
+  assert.equal(await left(), 1, 'counted from the sign-in on, not only when it ends');
+  s.runs.at(-1).step({ state: 'downloading' }); s.runs.at(-1).step({ state: 'failed' });
+  assert.equal(await left(), 1, 'a failed download has asked the provider too');
+  for (let i = 0; i < 6; i++) await other({ state: 'unavailable' });
+  assert.equal(await left(), 1, 'many others do not push the counted one out of the record');
+  await s.ask('dynasty', ++n); s.runs.at(-1).step({ state: 'checking' }); s.runs.at(-1).step({ state: 'done' });
+  assert.deepEqual([await left(), (await s.ask('dynasty', ++n)).status], [0, 429]);
+  const old = await service(t, { limits: { perDay: 2 }, jobs: JSON.stringify([{ id: uuid(1), scope: 'dynasty', state: 'done', createdAt: s.clock.now }]) });
+  assert.equal((await old.status()).allowance.left, 1, 'a job from before the mark counts');
+});
+
+test('the status says what the phone shows, and starts nothing', async (t) => {
+  const s = await service(t, { config: { ...CONFIG, dynastyCadence: 'weekly' } }), at = (x) => Date.parse(x);
+  s.setState({ dynastyCheckedAt: s.clock.now - 5 * 60000, weeklyDoneAt: at('2026-12-30T07:15:00') });
+  let r = await s.status();
+  assert.deepEqual(r.pc, { ready: true, mode: 'ai' });
+  assert.deepEqual([r.allowance.left, r.allowance.blocked, r.allowance.resetsAt], [6, null, at('2026-12-31T00:00:00')]);
+  assert.deepEqual(r.sources.weekly, { checkedAt: at('2026-12-30T07:15:00'), nextAt: at('2026-12-31T07:13:00'), allowedAt: null });
+  assert.equal(r.sources.dynasty.allowedAt, s.clock.now + 10 * 60000);
+  s.setState({ jobTries: { date: '2026-12-30', n: 3 } });
+  r = await s.status();
+  assert.deepEqual([r.allowance.blocked, r.sources.dynasty.allowedAt], ['failures', at('2026-12-31T00:00:00')]);
+  await s.ask('weekly', 1); s.runs[0].step({ state: 'checking' }); s.clock.now += 60000; s.runs[0].step({ state: 'done' });
+  assert.deepEqual((await s.status()).lastDone, { scope: 'weekly', endedAt: s.clock.now });
+  s.pc.ready = false; s.pc.mode = 'gaming';
+  assert.deepEqual((await s.status()).pc, { ready: false, mode: 'gaming' });
+  assert.equal(s.runs.length, 1);
+  const text = JSON.stringify(await s.status());
+  for (const secret of [KEY, CONFIG.allowedUser, s.root]) assert.ok(!text.includes(secret));
+  assert.equal((await s.send('GET', '/v1/status', null, { 'tailscale-user-login': 'someone@example.invalid' })).status, 403);
+});
+
+test('the next automatic check follows the rule of the run itself and the hours of the timer', () => {
+  const timer = readFileSync(new URL('../tools/rankings-fetch/systemd/ffcc-rankings.timer', import.meta.url), 'utf8').match(/OnCalendar=\*-\*-\* (\d+)\.\.(\d+):(\d+)/).slice(1).map(Number);
+  assert.deepEqual(timer, [TIMER.from, TIMER.to, TIMER.minute]);
+  const d = (x) => new Date(x), ms = (x) => d(x).getTime(), wed = d('2026-12-30T12:00:00');
+  assert.equal(nextCheck('dynasty', wed, {}), ms('2026-12-30T12:13:00'), 'never checked: the next hourly run');
+  const checked = ms('2026-12-30T12:00:00');
+  assert.equal(nextCheck('dynasty', wed, { dynastyCheckedAt: checked }), ms('2027-01-06T07:13:00'), `${DYNASTY_EVERY_MS / 864e5} days later is at midnight: the first run of that morning`);
+  assert.equal(nextCheck('dynasty', wed, { dynastyCheckedAt: checked }, 'daily'), ms('2026-12-31T07:13:00'));
+  assert.equal(nextCheck('weekly', d('2026-12-27T07:20:00'), { weeklyDoneAt: ms('2026-12-27T07:15:00') }), ms('2026-12-27T08:13:00'), 'Sunday has three');
+  assert.equal(nextCheck('weekly', d('2026-12-27T09:20:00'), { weeklyDoneAt: ms('2026-12-27T09:15:00') }), ms('2026-12-30T07:13:00'), 'none on Monday and Tuesday');
+  assert.equal(nextCheck('dynasty', wed, { tries: { date: '2026-12-30', n: 3 } }), ms('2026-12-31T07:13:00'), 'given up for today');
+});
+
+test('phone: a failed connection test says what to do, and guesses nothing it cannot know', () => {
+  const status = { ok: true, enabled: true, pc: { ready: true, mode: 'ai' } }, of = (seen) => { const d = diagnose(seen); return [d.ready, d.checks.map((c) => c.ok)]; };
+  assert.deepEqual(of({ reach: 'ok', status }), [true, [true, true, true, true, true]]);
+  assert.deepEqual(of({ reach: 'ok', status: { ...status, enabled: false } }), [false, [true, true, true, false, true]]);
+  assert.deepEqual(of({ reach: 'ok', status: { ...status, pc: { ready: false, mode: 'gaming' } } }), [false, [true, true, true, true, false]]);
+  assert.deepEqual(of({ reach: 'ok', status: { ok: true, enabled: true } }), [true, [true, true, true, true, null]], 'an older service');
+  assert.deepEqual(of({ reach: 'refused' }), [false, [true, true, false, null, null]]);
+  assert.deepEqual(of({ reach: 'silent' }), [false, [true, false, null, null, null]]);
+  assert.deepEqual(of({ reach: 'none', slow: true }), [false, [false, null, null, null, null]]);
+  assert.deepEqual(of({ reach: 'offline' }), [false, [null, null, null, null, null]]);
+  assert.match(diagnose({ reach: 'none', slow: false }).advice, /Tailscale/); assert.match(diagnose({ reach: 'none', slow: true }).advice, /off or asleep/);
+  assert.match(diagnose({ reach: 'ok', status: { ...status, pc: { ready: false, mode: 'gaming' } } }).advice, /Gaming Mode.*AI Mode/);
+});
+
+test('phone: the facts beside the buttons', () => {
+  const now = 1e12, words = { ago: (x) => `${(now - x) / 60000}m ago`, when: (x) => `T+${(x - now) / 60000}` };
+  const s = { allowance: { perDay: 6, left: 4, resetsAt: now + 600000, blocked: null }, lastDone: { scope: 'dynasty', endedAt: now - 120000 }, unpublished: true,
+    sources: { dynasty: { checkedAt: now - 120000, nextAt: now + 6e5, allowedAt: now + 61000 }, weekly: { checkedAt: null, nextAt: null, allowedAt: null } } };
+  assert.deepEqual(statusLines(s, now, words), [['Refreshes left today', '4 of 6'], ['Last refresh from here', 'Dynasty Rankings, 2m ago'],
+    ['Dynasty', 'PC checked 2m ago; next automatic check about T+10; can be refreshed again in 2 minutes'], ['Weekly', 'not checked yet'], ['Note', 'The PC has checked files that are not published yet. It sends them within the hour.']]);
+  assert.equal(statusLines({ ...s, allowance: { ...s.allowance, left: 0, blocked: 'limit' } }, now, words)[0][1], '0 of 6, again T+10');
+  assert.deepEqual(statusLines({ ok: true, enabled: true }, now, words), [], 'an older service');
 });
 
 test('a download that dies, hangs or was cut by a restart ends as failed', async (t) => {

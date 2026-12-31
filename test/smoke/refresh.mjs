@@ -68,7 +68,7 @@ test('refresh from the phone: phone -> PC -> phone, and everything that can go w
   mkdirSync(at('bin'));
   writeFileSync(at('credentials.env'), 'PP_USER=invented\nPP_PASS=invented\n');
   writeFileSync(at('config.json'), '{}');
-  const aiMode = (on) => { writeFileSync(at('bin', 'ai-mode'), `#!/bin/sh\nexit ${on ? 0 : 1}\n`); chmodSync(at('bin', 'ai-mode'), 0o755); };
+  let pcAi = true; const aiMode = (on) => { pcAi = on; writeFileSync(at('bin', 'ai-mode'), `#!/bin/sh\nexit ${on ? 0 : 1}\n`); chmodSync(at('bin', 'ai-mode'), 0o755); };
   aiMode(true);
   const env = { ...process.env, PATH: `${at('bin')}:${process.env.PATH}`, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null',
     FFCC_RANKINGS_DIR: at('rankings'), FFCC_DATA_REPO_DIR: at('clone'), FFCC_CREDENTIALS_FILE: at('credentials.env'), FFCC_BROWSER_PROFILE: at('profile'),
@@ -92,12 +92,12 @@ test('refresh from the phone: phone -> PC -> phone, and everything that can go w
   });
   const origin = `http://127.0.0.1:${await listen(web)}`;
   let child = null; const start = runFetch(env);
-  const service = createRefreshService({ root: at('rankings'), limits: { ...LIMITS, perDay: 100 }, run: (...a) => (child = start(...a)),
+  const service = createRefreshService({ root: at('rankings'), limits: { ...LIMITS, perDay: 100 }, run: (...a) => (child = start(...a)), mode: async () => ({ ready: pcAi, mode: pcAi ? 'ai' : 'gaming' }),
     config: { key: KEY, allowedUser: OWNER, host: new URL(PC).host, origin, manualLive: true } });
   const servicePort = await listen(service);
   // What `tailscale serve` does: puts the key in front of the path; the name and the caller come in their own headers.
   const viaTailscale = (method, path, body) => new Promise((resolve, reject) => {
-    const req = request({ host: '127.0.0.1', port: servicePort, method, path: `/${KEY}${path}`, headers: { host: new URL(PC).host, 'x-forwarded-host': new URL(PC).host, origin, 'content-type': 'application/json', 'tailscale-user-login': OWNER } },
+    const req = request({ host: '127.0.0.1', port: servicePort, method, path: `/${KEY}${path}`, headers: { host: new URL(PC).host, 'x-forwarded-host': new URL(PC).host, origin, 'content-type': 'application/json', 'tailscale-user-login': net.login } },
       (res) => { let text = ''; res.on('data', (d) => { text += d; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: text })); });
     req.on('error', reject); req.end(body || undefined);
   });
@@ -105,7 +105,7 @@ test('refresh from the phone: phone -> PC -> phone, and everything that can go w
   const browser = await chromium.launch(), problems = [];
   t.after(async () => { await browser.close(); child?.stop(); for (const s of [web, service, site.server]) { s.close(); s.closeAllConnections(); } await sleep(200); rmSync(home, { recursive: true, force: true, maxRetries: 5 }); });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: SHOTS ? 2 : 1, serviceWorkers: 'block' });
-  const net = { pc: true, github: true, tokens: new Set(), toPc: 0 };
+  const net = { pc: true, service: true, replies: true, login: OWNER, github: true, tokens: new Set(), toPc: 0 };
   await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => { problems.push(`unexpected request: ${r.request().url()}`); return r.abort(); });
   await context.route('https://api.fantasycalc.com/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: readFileSync(join(FIX, 'fantasycalc.json')) }));
   await context.route('https://api.sleeper.com/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: readFileSync(join(FIX, 'scores-regular-2026-15.json')) }));
@@ -124,8 +124,10 @@ test('refresh from the phone: phone -> PC -> phone, and everything that can go w
   await context.route(`${PC}/**`, async (r) => {
     net.toPc++;
     if (!net.pc) return r.abort('timedout');
+    if (!net.service) return r.fulfill({ status: 502, body: '' }); // Tailscale's own error page, without permission to read it
     if (/authorization|cookie/i.test(Object.keys(r.request().headers()).join())) problems.push('a credential was sent to the PC');
     const a = await viaTailscale(r.request().method(), new URL(r.request().url()).pathname, r.request().postData());
+    if (!net.replies) return r.abort('connectionreset'); // it arrived, the answer did not
     return r.fulfill({ status: a.status, headers: a.headers, body: a.body });
   });
 
@@ -208,6 +210,37 @@ test('refresh from the phone: phone -> PC -> phone, and everything that can go w
     let r = await ended(); assert.equal(r.phase, 'unavailable'); assert.match(r.message, /off or asleep/); await showCard(); await shot('5-offline'); net.pc = true;
     aiMode(false); site.downloads.length = 0; await press('Refresh Dynasty Rankings');
     r = await ended(); assert.equal(r.phase, 'unavailable'); assert.match(r.message, /gaming mode/); assert.equal(site.downloads.length, 0); aiMode(true);
+  });
+
+  await t.test('test connection: every state in words, nothing downloaded, nothing used up', async () => {
+    hoursPass(); await setup(); site.downloads.length = 0; const signIns = site.signIns, left = async () => JSON.parse((await viaTailscale('GET', '/v1/status')).body).allowance.left, before = await left();
+    if (!(await page.getByLabel('Private address of the PC').isVisible())) await page.locator('.refresh-setup summary').click();
+    const testIt = async () => { await page.getByRole('button', { name: 'Test connection' }).click(); await page.waitForFunction(() => /[✓✕–]/.test(document.querySelector('.refresh-test')?.textContent || '')); return page.locator('.refresh-test').innerText(); };
+    assert.match(await testIt(), /PC ready to download\s+Everything works.*downloaded nothing/s); await showCard(); await shot('7-test-ok');
+    aiMode(false); assert.match(await testIt(), /PC ready to download: no\s.*Gaming Mode/s); aiMode(true); await shot('8-test-gaming');
+    net.pc = false; assert.match(await testIt(), /PC reachable: no\s.*Tailscale is not connected/s); assert.match(await page.locator('.refresh-status').innerText(), /Not connected/); net.pc = true; await shot('9-test-off');
+    net.service = false; assert.match(await testIt(), /Refresh service running: no\s.*restarts by itself/s); net.service = true;
+    net.login = 'someone@example.invalid'; assert.match(await testIt(), /Signed in as you: no\s.*your own account/s); net.login = OWNER;
+    await page.getByLabel('Private address of the PC').fill('nonsense'); await page.getByRole('button', { name: 'Test connection' }).click(); await page.getByText('Enter the address first').waitFor();
+    assert.deepEqual([site.downloads.length, site.signIns - signIns, await left()], [0, 0, before]);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); assert.ok(wide <= 0, `${wide}px too wide`);
+  });
+
+  await t.test('the card shows refreshes left and the next checks, and follows a refresh', async () => {
+    await page.evaluate(() => { location.hash = '#/home'; }); await setup(); await page.getByText('Refreshes left today').waitFor();
+    const facts = () => page.locator('.refresh-facts').innerText(), left = async () => Number((await facts()).match(/(\d+) of 100/)[1]), was = await left();
+    assert.match(await facts(), /Dynasty\s+PC checked .* next automatic check about/);
+    net.pc = false; await press('Refresh Dynasty Rankings'); await ended(); net.pc = true; // never arrived
+    await page.evaluate(() => { location.hash = '#/home'; }); await setup(); await page.getByText('Refreshes left today').waitFor(); assert.equal(await left(), was);
+    hoursPass(); await press('Refresh Dynasty Rankings'); await ended();
+    await page.waitForFunction((n) => document.querySelector('.refresh-facts')?.textContent.includes(`${n} of 100`), was - 1); assert.match(await facts(), /can be refreshed again in 15 minutes/); await showCard(); await shot('10-status');
+  });
+
+  await t.test('the request arrives but its answer is lost, and the app is closed: one download', async () => {
+    hoursPass(); site.downloads.length = 0; site.delay = 1500; net.replies = false; await press('Refresh Dynasty Rankings');
+    await sleep(100); await page.reload(); net.replies = true; await watch(); await ended();
+    await press('Refresh Dynasty Rankings'); const r = await ended(); assert.equal(r.phase, 'nochange', r.message);
+    assert.equal(site.downloads.length, 1); site.delay = 0;
   });
 
   await t.test('duplicate requests: one download', async () => {

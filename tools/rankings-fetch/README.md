@@ -23,8 +23,21 @@ a half-empty download never overwrites good rankings.
 4. Install: the job runs from its own clone, not from the working folder.
    `git clone ~/code/Fantasy-Football-Command-Center ~/.local/share/ffcc-rankings/app && cd ~/.local/share/ffcc-rankings/app && npm ci --ignore-scripts`
    then `cp tools/rankings-fetch/systemd/ffcc-rankings.* ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now ffcc-rankings.timer`
-   Update after a change to the tool or the CSV parser: `git -C ~/.local/share/ffcc-rankings/app pull`.
+   Update after a change to the tool or the CSV parser: `cd ~/.local/share/ffcc-rankings/app && git fetch -q origin && git checkout -q --detach origin/main && npm ci --ignore-scripts`. (its origin is the working folder, so `main` there must be up to date first.)
+   If the refresh service is installed (docs/REFRESH.md), then also `systemctl --user try-restart ffcc-refresh`: it keeps running its old code otherwise.
    Remove: `systemctl --user disable --now ffcc-rankings.timer` and delete the two files.
    The service pins Node's path (nvm); after a Node upgrade, update it.
 
+## How often dynasty is checked
+Once a week unless `~/.config/ffcc-rankings/refresh.json` says `{ "dynastyCadence": "daily" }` (then once per local calendar day, from
+7:00). Daily is off: PlayerProfiler's terms are to be cleared up first, and that is the owner's decision.
+
+`state.json` and the published `manifest.json` keep, per file, `checkedAt` (last successful look at PlayerProfiler, also when nothing had
+changed), `attemptAt` and `error` (last try). `savedAt` is when the contents last changed. A failed try never moves `checkedAt`.
+Only one run works at a time (kernel lock on `~/rankings/run.lock`). Files whose upload failed are sent by the next hourly run
+without downloading them again.
+
 After 3 failed runs in a day it stops until the next day. Look in `~/rankings/fetch.log`.
+
+## Refresh from the phone
+`service.mjs` starts this same tool with `--only=<dynasty|weekly|all>`. Not installed yet; design, setup and limits: `docs/REFRESH.md`.

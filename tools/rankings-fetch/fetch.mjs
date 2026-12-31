@@ -4,6 +4,7 @@
 //
 //   node tools/rankings-fetch/fetch.mjs              what is due now (the timer runs this hourly)
 //   node tools/rankings-fetch/fetch.mjs --force      everything now
+//   node tools/rankings-fetch/fetch.mjs --only=dynasty   just that group (weekly | dynasty | all), due or not
 //   node tools/rankings-fetch/fetch.mjs --discover   log in, record each page's controls and a
 //                                                    screenshot into <folder>/_discover/
 //
@@ -13,38 +14,60 @@
 //   FFCC_DATA_REPO_DIR                        clone of the PRIVATE repo bobhoffman13/ffcc-rankings-data,
 //                                             default ~/.local/share/ffcc-rankings/data-repo; the app on the
 //                                             phone reads the newest files from there. Skipped if absent.
+//   ~/.config/ffcc-rankings/refresh.json      optional: { "dynastyCadence": "weekly" | "daily" } (FFCC_REFRESH_CONFIG)
+//   FFCC_PROVIDER_URL                         tests only: an invented provider on this computer (127.0.0.1)
+// One run at a time: every run holds a kernel lock (flock) that disappears with the process,
+// so a killed run never blocks the next one.
 // Heavy (starts Chromium): runs only when `ai-mode mode` says ai; otherwise it logs
 // "deferred" and the next hourly run tries again.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, appendFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, renameSync, statSync, appendFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { lookup } from 'node:dns/promises';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dueGroups, localDate, weeklyPaths, dynastyPaths, weeklyFoldersToPrune, checkCsv, syncFiles, buildManifest, missingParams, triesToday, MAX_TRIES_PER_DAY } from './schedule.mjs';
+import { dueGroups, localDate, weeklyPaths, dynastyPaths, weeklyFoldersToPrune, checkCsv, syncFiles, buildManifest, missingParams, columnProblem, recordCheck, seedChecks, checkedRecently, scopeGroups, triesToday, MAX_TRIES_PER_DAY } from './schedule.mjs';
 import { parseWeeklyRankingsCsv, parseRankingsCsv } from '../../js/lib/csv.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.FFCC_RANKINGS_DIR || join(homedir(), 'rankings');
-const CRED_FILE = join(homedir(), '.config', 'ffcc-rankings', 'credentials.env');
-const PROFILE = join(homedir(), '.local', 'share', 'ffcc-rankings', 'browser-profile'); // the site's login ends with the browser, so each run signs in
+const CRED_FILE = process.env.FFCC_CREDENTIALS_FILE || join(homedir(), '.config', 'ffcc-rankings', 'credentials.env');
+const PROFILE = process.env.FFCC_BROWSER_PROFILE || join(homedir(), '.local', 'share', 'ffcc-rankings', 'browser-profile'); // the site's login ends with the browser, so each run signs in
 const STATE_FILE = join(ROOT, 'state.json');
 const LOG_FILE = join(ROOT, 'fetch.log');
 const DATA_REPO = process.env.FFCC_DATA_REPO_DIR || join(homedir(), '.local', 'share', 'ffcc-rankings', 'data-repo'); // private repo the app reads
-const LOGIN_URL = 'https://www.playerprofiler.com/login/';
+const SITE = 'https://www.playerprofiler.com';
+const TEST_SITE = /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.FFCC_PROVIDER_URL || '') ? process.env.FFCC_PROVIDER_URL : null;
+const at = (url) => (TEST_SITE ? url.replace(SITE, TEST_SITE) : url);
+const LOGIN_URL = at(`${SITE}/login/`);
+const CONFIG = readJson(process.env.FFCC_REFRESH_CONFIG || join(homedir(), '.config', 'ffcc-rankings', 'refresh.json'), {});
+const LOCK_FILE = join(ROOT, 'run.lock');
+const LOCK_BUSY = 75;
+process.umask(0o077); // lists, state and log are for the owner only
 const PARSERS = { weekly: parseWeeklyRankingsCsv, season: parseRankingsCsv };
 
 const args = new Set(process.argv.slice(2));
 const FORCE = args.has('--force');
 const DISCOVER = args.has('--discover');
+const value = (name) => process.argv.slice(2).find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
+const JOB = value('job') || null; // started by the refresh service: progress lines on stdout
+const SCOPE = value('only') || null;
+const ONLY = SCOPE ? scopeGroups(SCOPE) : null;
+if (SCOPE && !ONLY) { console.error('--only must be weekly, dynasty or all'); process.exit(2); }
+
+// One line per step for the refresh service (service.mjs); silent in a normal run.
+function step(state, extra = {}) { if (JOB) console.log(`@@${JSON.stringify({ state, ...extra })}`); }
 
 function log(msg) {
-  const line = `${new Date().toISOString()} ${msg}`;
+  // First line only: the details of a browser error can contain what was typed, the password included.
+  const line = `${new Date().toISOString()} ${String(msg).split('\n')[0]}`;
   console.log(line);
   try { mkdirSync(ROOT, { recursive: true }); appendFileSync(LOG_FILE, line + '\n'); } catch { /* console is enough */ }
 }
+
+const sha = (text) => createHash('sha256').update(text).digest('hex');
 
 function readJson(path, fallback) {
   try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return fallback; }
@@ -52,7 +75,8 @@ function readJson(path, fallback) {
 
 function writeFile(path, text) {
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, text);
+  writeFileSync(`${path}.tmp`, text); // whole or not at all: a killed run never leaves half a file
+  renameSync(`${path}.tmp`, path);
 }
 
 function credentials() {
@@ -110,7 +134,7 @@ async function runSteps(page, steps) {
 }
 
 async function download(page, target) {
-  await page.goto(target.url, { waitUntil: 'load' });
+  await page.goto(at(target.url), { waitUntil: 'load' });
   await page.locator(LINK).first().waitFor({ timeout: 20_000 })
     .catch(() => { throw new Error('no Download button (logged out, or the page changed; run --discover)'); });
   await runSteps(page, target.steps);
@@ -126,7 +150,7 @@ async function discover(page) {
   mkdirSync(out, { recursive: true });
   const targets = readJson(join(HERE, 'targets.json'), {});
   for (const t of [...(targets.weekly || []), ...(targets.dynasty || [])]) {
-    await page.goto(t.url, { waitUntil: 'domcontentloaded' });
+    await page.goto(at(t.url), { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(3000);
     const controls = await page.evaluate(() => {
       const pick = (sel) => [...document.querySelectorAll(sel)].map((e) => ({
@@ -152,50 +176,89 @@ async function discover(page) {
 async function main() {
   const now = new Date();
   const state = readJson(STATE_FILE, {});
-  const due = DISCOVER ? [] : dueGroups(now, state, { force: FORCE });
+  const targets = readJson(join(HERE, 'targets.json'), {});
+  const pathOf = (group, t) => `${group}/${t.name}.csv`;
+  // Runs from before these records existed: the time of the last successful check is still known per group.
+  state.checks = seedChecks(state, targets);
+  let due = DISCOVER ? [] : dueGroups(now, state, { force: FORCE, only: ONLY, cadence: CONFIG.dynastyCadence });
+  // A refresh asked for by hand waited for the lock, or came right after another run: what was just checked is not asked for again.
+  const outcome = []; // per file: { path, changed, sha256, checkedAt } or { path, error }
+  if (JOB) {
+    for (const g of due.filter((x) => checkedRecently(state, x, now))) {
+      for (const f of syncFiles(ROOT, targets).filter((x) => x.kind === g && existsSync(x.from))) {
+        outcome.push({ path: f.to, changed: false, sha256: sha(readFileSync(f.from, 'utf8')), checkedAt: state.checks[f.to]?.checkedAt });
+      }
+    }
+    due = due.filter((g) => !checkedRecently(state, g, now));
+  }
+  // Files that were checked but could not be published are sent without asking the provider for them again,
+  // and whatever stops the download below (gaming mode, too many failures) does not stop them.
+  if (!DISCOVER && !JOB && due.length && state.unpublished) publish(state);
+  if (!DISCOVER && !due.length && (JOB || state.unpublished)) {
+    step('publishing');
+    if (!publish(state)) step('done', { files: outcome, changed: false });
+    else { step('failed', { code: 'publish_failed', message: PUBLISH_FAILED }); process.exitCode = 1; }
+    return;
+  }
   if (!DISCOVER && !due.length) return; // nothing due: quiet exit, no browser
-  const tries = triesToday(state, localDate(now));
-  if (!DISCOVER && !FORCE && tries >= MAX_TRIES_PER_DAY) return; // failed enough today; tomorrow again
-  if (!aiMode()) { log(`deferred (${due.join('+') || 'discover'}): computer not in AI mode`); return; }
+  // Failures asked for by hand are counted apart: they must not use up the schedule's tries on a Sunday morning.
+  const TRIES = JOB ? 'jobTries' : 'tries';
+  const tries = triesToday({ tries: state[TRIES] }, localDate(now));
+  if (!DISCOVER && !FORCE && tries >= MAX_TRIES_PER_DAY) { step('failed', { code: 'too_many_failures', message: `It failed ${tries} times today. The PC tries again tomorrow.` }); return; } // failed enough today
+  if (!aiMode()) { step('unavailable', { code: 'pc_busy', message: 'The PC is on, but in gaming mode. Try again later.' }); log(`deferred (${due.join('+') || 'discover'}): computer not in AI mode`); return; }
   // Right after the PC starts the network may not be up yet: that is not a failed try (2026-12-25 lost a day to it).
-  if (!(await networkUp())) { log(`deferred (${due.join('+') || 'discover'}): no network yet`); return; }
+  if (!(await networkUp())) { step('unavailable', { code: 'no_network', message: 'The PC cannot reach the internet.' }); log(`deferred (${due.join('+') || 'discover'}): no network yet`); return; }
 
   if (!DISCOVER) { // counted before the sign-in, so a crash counts too
-    state.tries = { date: localDate(now), n: tries + 1 };
+    state[TRIES] = { date: localDate(now), n: tries + 1 };
+    state.unpublished = true; // until publish() has worked: a run that is stopped in between is made good by the next one
     writeFile(STATE_FILE, JSON.stringify(state, null, 2));
   }
+  step('checking');
+  const note = (group, t, result) => {
+    const path = pathOf(group, t);
+    state.checks[path] = { provider: 'PlayerProfiler', scoring: t.scoring || null, ...recordCheck(state.checks[path], result, new Date()) };
+  };
   const { chromium } = await import('playwright');
-  const ctx = await chromium.launchPersistentContext(PROFILE, { headless: true, acceptDownloads: true });
+  const ctx = await chromium.launchPersistentContext(PROFILE, { headless: true, acceptDownloads: true, handleSIGTERM: false });
   let failed = 0;
   try {
     const page = ctx.pages()[0] || await ctx.newPage();
     await ensureLoggedIn(page);
     if (DISCOVER) { await discover(page); return; }
 
-    const targets = readJson(join(HERE, 'targets.json'), {});
     const date = localDate(now);
     for (const group of due) {
       let groupOk = true;
       for (const t of targets[group] || []) {
         try {
+          step('downloading', { file: pathOf(group, t) });
           const text = await download(page, t);
+          step('validating', { file: pathOf(group, t) });
           const check = checkCsv(text, PARSERS[t.parser], t.minRows);
-          if (!check.ok) throw new Error(`rejected: ${check.why}`);
+          const wrong = check.ok ? columnProblem(text, t.expectColumn) : check.why;
+          if (wrong) throw Object.assign(new Error(`rejected: ${wrong}`), { rejected: true });
+          const newest = (group === 'weekly' ? weeklyPaths : dynastyPaths)(ROOT, date, t.name)[1];
+          const changed = !existsSync(newest) || sha(readFileSync(newest, 'utf8')) !== sha(text);
           if (group === 'weekly') {
             for (const p of weeklyPaths(ROOT, date, t.name)) writeFile(p, text);
             log(`weekly ${t.name}: ${check.rows} rows saved`);
           } else {
             const [dated, latest] = dynastyPaths(ROOT, date, t.name);
-            const hash = (s) => createHash('sha256').update(s).digest('hex');
-            if (existsSync(latest) && hash(readFileSync(latest, 'utf8')) === hash(text)) {
+            if (!changed) {
               log(`dynasty ${t.name}: unchanged`);
             } else {
               writeFile(dated, text); writeFile(latest, text);
               log(`dynasty ${t.name}: NEW rankings, ${check.rows} rows saved`);
             }
           }
+          note(group, t, { ok: true });
+          outcome.push({ path: pathOf(group, t), changed, sha256: sha(text), checkedAt: state.checks[pathOf(group, t)].checkedAt });
         } catch (e) {
           groupOk = false; failed++;
+          const said = e.message.split('\n')[0];
+          note(group, t, { ok: false, error: said, rejected: !!e.rejected });
+          outcome.push({ path: pathOf(group, t), error: said, rejected: !!e.rejected });
           log(`${group} ${t.name}: FAILED ${e.message}`);
         }
       }
@@ -203,25 +266,59 @@ async function main() {
       if (groupOk && group === 'weekly') state.weeklyDoneAt = now.getTime();
       if (groupOk && group === 'dynasty') state.dynastyCheckedAt = now.getTime();
     }
-    if (!failed) state.tries = { date, n: 0 };
+    if (!failed) state[TRIES] = { date, n: 0 };
     writeFile(STATE_FILE, JSON.stringify(state, null, 2));
 
     const weeklyDir = join(ROOT, 'weekly');
     if (existsSync(weeklyDir)) {
       for (const n of weeklyFoldersToPrune(readdirSync(weeklyDir), now)) rmSync(join(weeklyDir, n), { recursive: true });
     }
+  } catch (e) { // sign-in or browser trouble: no file of these groups could be looked at
+    if (DISCOVER) throw e;
+    failed++;
+    const said = e.message.split('\n')[0];
+    for (const group of due) for (const t of targets[group] || []) {
+      if (outcome.some((o) => o.path === pathOf(group, t))) continue;
+      note(group, t, { ok: false, error: said });
+      outcome.push({ path: pathOf(group, t), error: said });
+    }
+    writeFile(STATE_FILE, JSON.stringify(state, null, 2));
+    log(`FAILED ${e.message}`);
   } finally {
     await ctx.close();
   }
-  try { syncToDataRepo(); } catch (e) { failed++; log(`sync FAILED ${e.message}`); }
+  if (DISCOVER) return;
+  step('publishing');
+  const syncError = publish(state);
+  if (syncError) failed++;
   if (failed) process.exitCode = 1;
+  const errors = outcome.filter((o) => o.error);
+  // The phone gets a word per file, never the text of an error (paths and links of this PC).
+  const said = { files: outcome.map((o) => (o.error ? { path: o.path, error: o.rejected ? 'rejected' : 'failed' } : o)), changed: outcome.some((o) => o.changed) };
+  if (syncError) step('failed', { ...said, code: 'publish_failed', message: PUBLISH_FAILED });
+  else if (errors.length) step('failed', { ...said, code: errors.some((o) => o.rejected) ? 'rejected' : 'source_failed', message: errors.some((o) => o.rejected) ? `The new file was not accepted (${errors.find((o) => o.rejected).error.replace(/^rejected: /, '')}). Your last good rankings stay.` : 'The PC could not get the file from PlayerProfiler. Your last good rankings stay.' });
+  else step('done', said);
+}
+
+const PUBLISH_FAILED = 'The PC has the rankings but could not publish them. It tries again within the hour.';
+
+// Send to the data repo and remember when that failed, so the next hourly run sends it even when nothing is due.
+// Returns the error text, or null.
+function publish(state) {
+  let error = null;
+  try { syncToDataRepo(state.checks); } catch (e) { error = e.message.split('\n')[0]; log(`sync FAILED ${e.message}`); }
+  if (!!state.unpublished !== !!error) { state.unpublished = !!error; writeFile(STATE_FILE, JSON.stringify(state, null, 2)); }
+  return error;
 }
 
 // Copy the newest files into the private data repo with a manifest, and push if anything
 // changed. Only files that passed checkCsv ever reach latest/, so only those are synced.
-function syncToDataRepo() {
+function syncToDataRepo(checks) {
   if (!existsSync(join(DATA_REPO, '.git'))) return;
   const git = (...a) => execFileSync('git', ['-C', DATA_REPO, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  // Only this job (which holds the lock) uses the clone: a git lock older than 2 minutes is a killed run's.
+  const gitLock = join(DATA_REPO, '.git', 'index.lock');
+  if (existsSync(gitLock) && Date.now() - statSync(gitLock).mtimeMs > 120000) rmSync(gitLock);
   git('pull', '-q', '--ff-only');
   const targets = readJson(join(HERE, 'targets.json'), {});
   const entries = [];
@@ -230,11 +327,13 @@ function syncToDataRepo() {
     const text = readFileSync(f.from, 'utf8');
     const parse = f.kind === 'weekly' ? PARSERS.weekly : PARSERS.season;
     writeFile(join(DATA_REPO, f.to), text);
-    entries.push({ path: f.to, kind: f.kind, sha256: createHash('sha256').update(text).digest('hex'), rows: parse(text).rows.length });
+    entries.push({ path: f.to, kind: f.kind, sha256: sha(text), rows: parse(text).rows.length });
   }
   if (!entries.length) return;
-  const prev = readJson(join(DATA_REPO, 'manifest.json'), null);
-  const { changed, manifest } = buildManifest(entries, prev, new Date());
+  // Compared with the last commit, not the folder: a run stopped before its commit has already written the new files there.
+  let prev = null;
+  try { prev = JSON.parse(git('show', 'HEAD:manifest.json')); } catch { /* the first one */ }
+  const { changed, manifest } = buildManifest(entries, prev, new Date(), checks);
   if (changed) {
     writeFile(join(DATA_REPO, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
     git('add', '-A');
@@ -246,4 +345,17 @@ function syncToDataRepo() {
   log(changed ? `synced to data repo: ${entries.map((e) => e.path).join(', ')}` : 'synced to data repo: sent an earlier change that had not been sent');
 }
 
-main().catch((e) => { log(`FAILED ${e.message}`); process.exitCode = 1; });
+// Run again under the lock. Both kinds wait a few minutes: a scheduled run that gave way to one asked for by hand
+// would miss the last Sunday download before kick-off. What is due is worked out after the wait.
+if (!process.env.FFCC_LOCKED) {
+  mkdirSync(ROOT, { recursive: true });
+  const r = spawnSync('flock', ['-E', String(LOCK_BUSY), '-w', JOB ? '180' : '300', LOCK_FILE, process.execPath, ...process.argv.slice(1)],
+    { stdio: 'inherit', env: { ...process.env, FFCC_LOCKED: '1' } });
+  if (r.error) { log(`FAILED no lock: ${r.error.message}`); process.exitCode = 1; }
+  else if (r.status === LOCK_BUSY) { step('failed', { code: 'busy', message: 'Another download is still running. Try again in a few minutes.' }); if (!JOB) log('skipped: another run is busy'); }
+  else process.exitCode = r.status ?? 1;
+} else {
+  // Stopped (time limit, shutdown): say that, instead of going on without a browser and blaming the provider.
+  process.on('SIGTERM', () => { log('stopped before the end'); step('failed', { code: 'interrupted', message: 'The refresh was stopped before it was finished. Your last good rankings stay.' }); process.exit(1); });
+  main().catch((e) => { log(`FAILED ${e.message}`); step('failed', { code: 'error', message: 'The download on the PC failed. Your last good rankings stay.' }); process.exitCode = 1; });
+}

@@ -12,10 +12,12 @@ import { parseRankingsCsv, parseWeeklyRankingsCsv } from '../lib/csv.js';
 import { mergeWeeklySet, weeklySetUpdatedAt } from '../lib/weekly.js';
 import { clearLookupCache } from '../lib/players.js';
 import { ensureActivityPolling } from '../activity.js';
-import { RISK_MODES, STALE_DAYS, SEASON_FALLBACK } from '../data/constants.js';
+import { RISK_MODES, SEASON_FALLBACK } from '../data/constants.js';
 import { daysSince, relativeTime } from '../lib/format.js';
 import { getToken, setToken, syncRankings } from '../rankingsync.js';
-import { sectionTitle, notifCredsCard } from './components.js';
+import { sectionTitle, notifCredsCard, healthLine, healthOf } from './components.js';
+import { sourceHealthSection } from './sourcehealth.js';
+import { refreshCard } from './refreshui.js';
 
 // Local UI state for the new-profile form (persists across re-renders).
 const newProfile = { name: '', type: 'redraft' };
@@ -36,6 +38,8 @@ export function render(container) {
   root.appendChild(profilesSection(rerender));
   root.appendChild(weeklySection(rerender));
   root.appendChild(autoRankingsSection(rerender));
+  root.appendChild(refreshCard(rerender));
+  root.appendChild(sourceHealthSection());
   root.appendChild(legacySection(rerender));
   root.appendChild(riskSection(settings, rerender));
   root.appendChild(notifCredsCard());
@@ -158,11 +162,10 @@ function profilesSection(rerender) {
   if (profiles.length) {
     const list = div({ class: 'list' });
     for (const p of profiles) {
-      const stale = daysSince(p.uploadedAt) > STALE_DAYS;
       list.appendChild(div({ class: 'list-row profile-row' },
         div({}, span({ class: 'profile-name' }, p.name), ' ', span({ class: 'pill' }, p.type),
-          stale ? span({ class: 'badge bye', title: `${daysSince(p.uploadedAt)} days old` }, 'stale') : null,
-          div({ class: 'muted small' }, `${p.rows.length} players · uploaded ${daysSince(p.uploadedAt)}d ago`)),
+          div({ class: 'muted small' }, `${p.rows.length} players`),
+          healthLine({ ...healthOf(p), problems: [] })),
         div({ class: 'row-actions' },
           fileButton('Re-upload', async (text) => {
             const parsed = parseRankingsCsv(text);
@@ -366,16 +369,17 @@ function autoRankingsSection(rerender) {
 
   const status = div({ class: 'muted small' });
   const r = cfg.lastResult;
-  if (r) mount(status, span({ class: r.error ? 'err-text' : '' }, `${r.error ? '⚠ ' : ''}${r.message} · checked ${relativeTime(r.at)}`));
+  // This is the phone looking at GitHub, not the PC looking at PlayerProfiler: the words must keep the two apart.
+  if (r) mount(status, span({ class: r.error ? 'err-text' : '' }, `${r.error ? '⚠ ' : ''}${r.message} · ${r.error ? 'tried' : 'phone synced'} ${relativeTime(r.at)}`));
   else mount(status, span({}, hasToken ? 'Not checked yet.' : 'Not set up.'));
 
   const checkBtn = btn({ class: 'btn btn-sm', onclick: async () => {
     checkBtn.disabled = true;
-    mount(status, span({}, 'Checking…'));
+    mount(status, span({}, 'Syncing…'));
     const res = await syncRankings({ force: true });
     toast(res.message, res.error ? 'error' : 'success');
     rerender();
-  } }, 'Check now');
+  } }, 'Sync phone');
 
   card.append(
     div({ class: 'muted small' },

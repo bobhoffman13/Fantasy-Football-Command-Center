@@ -6,6 +6,8 @@ import { loadPersisted, getState, setSession, setSettings, subscribe, NOT_SAVED 
 import { getNflState, getLeagues, getPlayers } from './api/sleeper.js';
 import { newerSeason, mapRenewedLeagues, inheritPatch } from './lib/rollover.js';
 import { syncRankings, syncConfigured } from './rankingsync.js';
+import { resumeRefresh, isRefreshing, onRefresh } from './refresh.js';
+import { FINAL } from './lib/refreshflow.js';
 import { ensureActivityPolling } from './activity.js';
 import { seasonTypeLabel } from './lib/format.js';
 import { requestPersistentStorage } from './store.js';
@@ -40,6 +42,9 @@ async function boot() {
   try { await loadAccount(); } catch (e) { loadError = e?.message || 'Your leagues could not be loaded.'; }
   if (getState().settings.userId) checkNewSeason(); // fire and forget: Home offers the switch when it's ready
 
+  // A finished refresh: every number on the screen may have changed. Not while something is being typed, and not
+  // Setup, where a typed token would be lost (its own cards follow the refresh).
+  onRefresh((job) => { if (FINAL.has(job.phase) && parseHash().area !== 'setup' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) renderRoute(KEEP_SCROLL); });
   // Automatic rankings from the owner's private repo: on launch and when returning to the app.
   autoSync();
   // iOS keeps the app alive for days: after a while away, ask for the week and the leagues again.
@@ -207,10 +212,13 @@ async function checkNewSeason() {
 }
 
 async function autoSync() {
+  if (isRefreshing()) { resumeRefresh(); return; } // it syncs by itself when the PC is finished
   if (!syncConfigured()) return;
   const r = await syncRankings();
   if (r.applied?.length) {
     toast(r.message, 'success');
     if (parseHash().area === 'leagues') renderRoute(KEEP_SCROLL); // Home listens for new rankings itself
+  } else if (r.newChecks) { // nothing new in the lists, but how current they are has changed
+    if (['home', 'leagues'].includes(parseHash().area)) renderRoute(KEEP_SCROLL);
   } else if (r.error && !r.repeated) toast(r.message, 'error');
 }

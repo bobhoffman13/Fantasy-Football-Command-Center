@@ -1,0 +1,155 @@
+// Refresh service (PC only): lets the app on the owner's phone ask this PC to run one of three
+// fixed ranking downloads, and says how it is going. Nothing else: no commands, no file names,
+// no addresses and no credentials are accepted or returned. Rankings never pass through here;
+// the phone reads them from the private data repo with its read-only token, as always.
+//
+// Reached only through Tailscale: it listens on a socket file only this user can open, and `tailscale serve`
+// on the owner's private network puts https in front and adds who is calling. Never on a network port: other
+// programs could reach that, and write the caller's name themselves. See docs/REFRESH.md.
+//
+//   GET  /v1/status        is the PC there, is refreshing switched on, the running or last job
+//   POST /v1/refresh       { "scope": "dynasty" | "weekly" | "all", "id": "<uuid from the phone>" }
+//   GET  /v1/jobs/<id>     one job
+//
+// Settings, ~/.config/ffcc-rankings/refresh.json (no secrets):
+//   allowedUser   the owner's Tailscale login; without it every request is refused
+//   host          the service's tailnet name, e.g. "ffcc-refresh.<tailnet>.ts.net"
+//   origin        the app's address (default: the published app)
+//   manualLive    true only once on-demand downloads are allowed; default false = refused
+
+import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
+import { readFileSync, writeFileSync, renameSync, mkdirSync, rmSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { scopeGroups, localDate, COOLDOWN_MS } from './schedule.mjs';
+
+export const LIMITS = { cooldownMs: COOLDOWN_MS, perDay: 6, jobMs: 10 * 60 * 1000, keep: 20 };
+const KILL_MS = 10000; // a download that does not stop when asked is ended after this
+const FINAL = new Set(['done', 'failed', 'unavailable', 'recent']);
+const ID = /^[0-9a-f-]{16,40}$/i;
+
+export function createRefreshService({ config, root, run, now = () => Date.now(), limits = LIMITS }) {
+  const FILE = join(root, 'refresh-jobs.json');
+  const read = (f, d) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return d; } };
+  let jobs = read(FILE, []);
+  if (!Array.isArray(jobs)) jobs = [];
+  const save = () => {
+    jobs = jobs.slice(-limits.keep);
+    mkdirSync(root, { recursive: true });
+    writeFileSync(`${FILE}.tmp`, JSON.stringify(jobs)); renameSync(`${FILE}.tmp`, FILE);
+  };
+  // While a job runs, a full disk must not take the service down: the state in memory still answers the phone.
+  const trySave = () => { try { save(); } catch (e) { console.error(`could not save the jobs: ${e.message}`); } };
+  // A job that was running when the service stopped did not finish: say so instead of waiting for ever.
+  for (const j of jobs) if (!FINAL.has(j.state)) Object.assign(j, { state: 'failed', code: 'interrupted', message: 'The refresh was interrupted on the PC. Your last good rankings stay.', endedAt: now() });
+  const active = () => jobs.find((j) => !FINAL.has(j.state));
+  const lastCheck = (groups) => { // the oldest successful check among the groups asked for; 0 = never
+    const s = read(join(root, 'state.json'), {});
+    if (s.unpublished) return 0; // checked, but the phone cannot have it yet: let the run publish it
+    return Math.min(...groups.map((g) => (g === 'dynasty' ? s.dynastyCheckedAt : s.weeklyDoneAt) || 0));
+  };
+
+  function request({ scope, id }) {
+    const groups = typeof scope === 'string' ? scopeGroups(scope) : null;
+    if (!groups || typeof id !== 'string' || !ID.test(id)) return [400, { error: 'bad_request' }];
+    const same = jobs.find((j) => j.id === id);
+    if (same) return [200, { job: same }]; // the same tap sent twice
+    if (config.manualLive !== true) return [403, { error: 'not_enabled', message: 'Refreshing on demand is not switched on yet on the PC.' }];
+    const busy = active();
+    if (busy) {
+      if (groups.every((g) => scopeGroups(busy.scope).includes(g))) return [200, { job: busy, joined: true }];
+      return [409, { error: 'busy', message: 'Another refresh is running. Try again when it is finished.' }];
+    }
+    const t = now(), checked = lastCheck(groups);
+    if (t >= checked && t - checked < limits.cooldownMs) {
+      const job = { id, scope, state: 'recent', createdAt: t, endedAt: t, checkedAt: checked, message: `The PC checked ${Math.max(1, Math.round((t - checked) / 60000))} min ago.` };
+      return [200, { job }]; // no download, nothing to keep
+    }
+    const today = localDate(new Date(t));
+    if (jobs.filter((j) => localDate(new Date(j.createdAt)) === today).length >= limits.perDay) {
+      return [429, { error: 'daily_limit', message: `That is ${limits.perDay} refreshes today, the most allowed. The normal schedule goes on.` }];
+    }
+    const job = { id, scope, state: 'waiting', createdAt: t };
+    jobs.push(job);
+    let timer = null;
+    const finish = (patch) => { if (FINAL.has(job.state)) return; clearTimeout(timer); Object.assign(job, patch, { endedAt: now() }); trySave(); };
+    let child;
+    const begin = () => run(scope, id, (line) => {
+      if (FINAL.has(job.state)) return;
+      if (FINAL.has(line.state)) return finish(line);
+      if (['checking', 'downloading', 'validating', 'publishing'].includes(line.state)) { Object.assign(job, { state: line.state, file: line.file }); trySave(); }
+    }, () => finish({ state: 'failed', code: 'interrupted', message: 'The refresh stopped before it was finished. Your last good rankings stay.' }));
+    // Not started: leave no job behind that would block every later one.
+    try { save(); child = begin(); } catch (e) { jobs = jobs.filter((j) => j !== job); trySave(); throw e; }
+    timer = setTimeout(() => { finish({ state: 'failed', code: 'expired', message: 'The refresh took too long and was stopped. Your last good rankings stay.' }); child.stop(); }, limits.jobMs);
+    timer.unref?.();
+    return [202, { job }];
+  }
+
+  const origin = config.origin || 'https://bobhoffman13.github.io';
+  const server = createServer((req, res) => {
+    const send = (code, body) => {
+      res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', Vary: 'Origin',
+        ...(req.headers.origin === origin ? { 'Access-Control-Allow-Origin': origin } : {}) });
+      res.end(JSON.stringify(body));
+    };
+    // Only the app's own page, on the service's own name, by the owner. `tailscale serve` writes the login
+    // itself and drops one sent by the caller; the name is what the caller asked for (to a socket file it sends
+    // "Host: localhost"), which a web page cannot choose. The login is what counts.
+    if (!config.host || req.headers['x-forwarded-host'] !== config.host || req.headers.origin !== origin) return send(403, { error: 'forbidden' });
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'content-type',
+        'Access-Control-Allow-Private-Network': 'true', 'Access-Control-Max-Age': '600', Vary: 'Origin' });
+      return res.end();
+    }
+    if (!config.allowedUser || req.headers['tailscale-user-login'] !== config.allowedUser) return send(403, { error: 'forbidden' });
+    const path = req.url.split('?')[0];
+    if (req.method === 'GET' && path === '/v1/status') return send(200, { ok: true, enabled: config.manualLive === true, job: active() || jobs.at(-1) || null });
+    if (req.method === 'GET' && path.startsWith('/v1/jobs/')) {
+      const job = jobs.find((j) => j.id === path.slice(9));
+      return job ? send(200, { job }) : send(404, { error: 'unknown_job' });
+    }
+    if (req.method !== 'POST' || path !== '/v1/refresh') return send(404, { error: 'not_found' });
+    if (!/^application\/json\b/.test(req.headers['content-type'] || '')) return send(415, { error: 'json_only' });
+    let body = '', tooBig = false;
+    req.on('data', (c) => { if (body.length + c.length > 1000) tooBig = true; else body += c; });
+    req.on('end', () => {
+      let data = null;
+      try { data = tooBig ? null : JSON.parse(body); } catch { /* answered below */ }
+      if (!data || typeof data !== 'object') return send(400, { error: 'bad_request' });
+      try { send(...request(data)); } catch (e) { console.error(e); send(500, { error: 'error', message: 'The PC could not start the refresh.' }); }
+    });
+  });
+  server.requestTimeout = 10000;
+  return server;
+}
+
+// The one program it can start: fetch.mjs with a scope from the fixed list. Its own process group, so stopping it reaches everything it runs; the hidden browser is closed by fetch.mjs itself.
+export function runFetch(env = process.env) {
+  const script = join(dirname(fileURLToPath(import.meta.url)), 'fetch.mjs');
+  return (scope, id, onStep, onExit) => {
+    const child = spawn(process.execPath, [script, `--only=${scope}`, `--job=${id}`], { env, stdio: ['ignore', 'pipe', 'ignore'], detached: true });
+    let rest = '';
+    child.stdout.on('data', (d) => {
+      const lines = (rest + d).split('\n'); rest = lines.pop();
+      for (const l of lines) if (l.startsWith('@@')) { try { onStep(JSON.parse(l.slice(2))); } catch { /* not a step */ } }
+    });
+    child.on('error', onExit);
+    child.on('close', onExit);
+    const signal = (s) => { try { process.kill(-child.pid, s); } catch { /* gone */ } };
+    return { stop: () => { if (!child.pid) return; signal('SIGTERM'); setTimeout(() => signal('SIGKILL'), KILL_MS).unref(); } };
+  };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const file = process.env.FFCC_REFRESH_CONFIG || join(homedir(), '.config', 'ffcc-rankings', 'refresh.json');
+  const config = JSON.parse(readFileSync(file, 'utf8'));
+  const root = process.env.FFCC_RANKINGS_DIR || join(homedir(), 'rankings');
+  const socket = process.env.FFCC_REFRESH_SOCKET || join(process.env.XDG_RUNTIME_DIR || `/run/user/${process.getuid()}`, 'ffcc-refresh', 'service.sock');
+  process.umask(0o077);
+  mkdirSync(dirname(socket), { recursive: true });
+  rmSync(socket, { force: true }); // left behind by a run that was killed
+  createRefreshService({ config, root, run: runFetch() }).listen(socket, () => console.log(`refresh service on ${socket}, on-demand downloads ${config.manualLive === true ? 'on' : 'off'}`));
+}

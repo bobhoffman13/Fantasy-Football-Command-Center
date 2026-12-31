@@ -9,7 +9,7 @@ import { loadLeagueContext, rosteredPlayerIds, rookiesLocked } from '../lib/leag
 import { enrichPlayer, enrichRoster } from '../lib/players.js';
 import { buildCutBoard, sideBySide, primaryPos, rankKey } from '../lib/rosterrank.js';
 import { getState, getActiveLeagueId, leagueTypeOf } from '../store.js';
-import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, emptyBlock, sectionTitle } from './components.js';
+import { asyncRegion, matchDiagnostic, isTooOld, withheld, rankBadge, injuryBadge, emptyBlock, sectionTitle } from './components.js';
 
 const local = { mode: 'roster', pos: 'ALL' };
 const POSITIONS = ['ALL', 'QB', 'RB', 'WR', 'TE', 'K', 'DEF'];
@@ -30,7 +30,7 @@ async function load(leagueId) {
   if (!ctx.myRoster) return emptyBlock('No roster found for your account in this league.');
 
   const out = div({});
-  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }));
   if (!ctx.ranking) return out;
   out.appendChild(sourceNote(ctx, leagueId));
 
@@ -61,12 +61,13 @@ async function load(leagueId) {
 
   const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds, startIds });
 
-  out.appendChild(sideBySideCard(board));
-  out.appendChild(movesCard(board));
+  const old = isTooOld(ctx.ranking); // then the lists stay to look at, but no player is called an upgrade or a cut
+  out.appendChild(sideBySideCard(board, old));
+  out.appendChild(old ? withheld('Add / drop moves', ctx.ranking, 'Add and drop advice') : movesCard(board));
 
   const listHost = div({});
   out.appendChild(listHost);
-  const paint = () => mount(listHost, boardCard(board, paint));
+  const paint = () => mount(listHost, boardCard(old ? { ...board, cutIds: new Set(), bubbleIds: new Set() } : board, paint));
   paint();
   return out;
 }
@@ -84,11 +85,11 @@ function sourceNote(ctx, leagueId) {
 
 const SIDE_BY_SIDE = 10;
 
-function sideBySideCard(board) {
-  const rows = sideBySide(board, SIDE_BY_SIDE);
+function sideBySideCard(board, old) {
+  const rows = sideBySide(board, SIDE_BY_SIDE).map((r) => (old ? { ...r, upgrade: false } : r));
   const upgrades = rows.filter((r) => r.upgrade).length;
   const card = div({ class: 'card' },
-    sectionTitle('Weakest vs best available', upgrades ? `${upgrades} upgrade${upgrades === 1 ? '' : 's'}` : 'no upgrades'));
+    sectionTitle('Weakest vs best available', old ? 'not judged, list too old' : upgrades ? `${upgrades} upgrade${upgrades === 1 ? '' : 's'}` : 'no upgrades'));
   if (!rows.length) { card.appendChild(emptyBlock('Nothing to compare yet.')); return card; }
   card.appendChild(div({ class: 'sbs' },
     div({ class: 'sbs-head' }, 'Your roster', span({ class: 'muted small' }, 'lowest first')),

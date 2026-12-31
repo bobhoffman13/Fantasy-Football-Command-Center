@@ -12,7 +12,7 @@ const P = (id, pos, rank, extra = {}) => ({
 const MINE = { qb1: ['QB', 10, 20], rb1: ['RB', 5, 16], rb2: ['RB', 40, 11], wr1: ['WR', 8, 15], wr2: ['WR', 30, 12], wr3: ['WR', 60, 8], te1: ['TE', 90, 6], rb3: ['RB', 150, 4] };
 
 // free: { id: [position, season rank, points this week] }
-function plan(free, { mine = MINE, isDynasty = false, week = 8, slots = SLOTS, roster = {}, extra = {} } = {}) {
+function plan(free, { mine = MINE, isDynasty = false, week = 8, slots = SLOTS, roster = {}, extra = {}, oldRankings = false } = {}) {
   const rows = new Map([...Object.entries(mine), ...Object.entries(free)].filter(([, r]) => r[2] != null).map(([id, r]) => [id, { proj: r[2] }]));
   const list = (o, withWeek) => Object.entries(o).map(([id, [pos, rank]]) => P(id, pos, rank, { ...(withWeek ? { weekly: rows.get(id) ?? null } : {}), ...(extra[id] || {}) }));
   const res = recommendActions({
@@ -20,7 +20,7 @@ function plan(free, { mine = MINE, isDynasty = false, week = 8, slots = SLOTS, r
     myRoster: { starters: ['qb1', 'rb1', 'rb2', 'wr1', 'wr2', 'wr3'], ...roster },
     myPlayers: list(mine, true), freeAgents: list(free, false),
     nflState: { season_type: 'regular', week: 8, display_week: 8 },
-    weekly: { week, byPlayerId: rows },
+    weekly: { week, byPlayerId: rows }, oldRankings,
   });
   return res.actions.filter((a) => a.category === 'freeagent');
 }
@@ -59,4 +59,10 @@ test('dynasty and an old weekly file keep the rule by season rank', () => {
   const free = { fa1: ['RB', 20, 14] };
   assert.match(plan(free, { isDynasty: true })[0].detail, /spots better than your weakest starting RB/);
   assert.match(plan(free, { week: 7 })[0].detail, /spots better than your weakest starting RB/);
+});
+
+test('a season list that is too old names nobody to drop; the pickup itself rests on the weekly file', () => {
+  const [a] = plan({ fa1: ['RB', 200, 14] }, { oldRankings: true });
+  assert.equal(a.title, 'Add fa1 (RB)');
+  assert.match(a.detail, /decide yourself whom to drop/); assert.doesNotMatch(a.detail, /rb3/);
 });

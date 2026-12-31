@@ -1,0 +1,16 @@
+# A separate, unprivileged Tailscale node for the refresh service only: own state, socket and name.
+# Started through confine.py: without it, a node like this passes tailnet connections on to any program listening on 127.0.0.1.
+[Unit]
+Description=Tailscale (userspace) for the FFCC refresh service
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I %h/.local/share/ffcc-rankings/app/tools/rankings-fetch/confine.py 443 -- %h/.local/bin/tailscaled --no-logs-no-support --tun=userspace-networking --statedir=%h/.local/state/tailscale-ffcc-refresh --socket=%t/tailscaled-ffcc-refresh.sock --port=0
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

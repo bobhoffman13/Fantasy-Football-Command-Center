@@ -17,7 +17,7 @@ import { playerName, playerPositions } from '../lib/players.js';
 import { getState, getActiveLeagueId, getTargets, addTarget, removeTarget, isForSale, leagueTypeOf } from '../store.js';
 import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
-import { asyncRegion, matchDiagnostic, rankBadge, emptyBlock, sectionTitle } from './components.js';
+import { asyncRegion, matchDiagnostic, isTooOld, withheld, rankBadge, emptyBlock, sectionTitle } from './components.js';
 
 const TE_BUMP_PER_POINT = 0.4; // keep in step with the Trade Finder
 const CORE = new Set(['QB', 'RB', 'WR', 'TE', 'K', 'DEF']);
@@ -89,7 +89,7 @@ async function load(leagueId) {
   }
 
   const out = div({});
-  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }));
 
   // --- Recommended targets (value edges) ---
   const recHost = div({});
@@ -113,6 +113,7 @@ async function load(leagueId) {
   out.appendChild(targetsHost);
 
   function paintRecommended() {
+    if (isTooOld(ctx.ranking)) { mount(recHost, withheld('Recommended targets', ctx.ranking, 'Target advice')); return; }
     const filtered = (local.recPos === 'ALL'
       ? recommended
       : recommended.filter((p) => p.positions.includes(local.recPos))).slice(0, REC_LIMIT);
@@ -264,7 +265,7 @@ async function load(leagueId) {
     const isBundle = valued.length >= 2;
 
     const getRows = targets.map((t) => {
-      const buyLow = threshold !== Infinity && t.arbDelta != null && t.arbDelta >= threshold;
+      const buyLow = !isTooOld(ctx.ranking) && threshold !== Infinity && t.arbDelta != null && t.arbDelta >= threshold;
       return div({ class: 'player-row target-row' },
         div({ class: 'pr-main' },
           span({ class: 'pr-name' }, t.name),
@@ -279,7 +280,9 @@ async function load(leagueId) {
     });
 
     let rec;
-    if (!valued.length) {
+    if (isTooOld(ctx.ranking)) {
+      rec = div({ class: 'int-offer muted small' }, '⛔ No offer is suggested: the rankings are too old to act on.');
+    } else if (!valued.length) {
       rec = div({ class: 'int-offer muted small' }, 'No Lifetime Value for these players — can’t size an offer.');
     } else {
       const offer = suggestPackageForValue(combinedLV, myValued, isBundle ? 4 : 2);

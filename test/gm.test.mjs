@@ -27,6 +27,7 @@ test('every trade shown is one the owner\'s own desk takes when it is offered ba
   const order = new Map([...consensus.keys()].reverse().map((id, i) => [id, { rank: i + 1 }]));
   for (const [b, direction] of [[built(), null], [built(), 'rebuilding'], [built(), 'strong contender'], [built({ rankingLookup: order }), null]]) {
     const gm = gmFor(b, { direction }), m = await gm.moves();
+    assert.match(gm.team().roster, /^\d+ active \+ \d+ taxi \+ \d+ IR \(active limit \d+\)$/);
     assert.ok(m.items.length <= 3);
     if (!m.items.length) assert.ok(m.none?.reasons.length, 'no trade is explained');
     for (const x of m.items) {

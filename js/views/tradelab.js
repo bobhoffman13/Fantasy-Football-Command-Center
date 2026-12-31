@@ -152,7 +152,7 @@ function teamPanel(t, leagueId, again) {
 
 // ---- Moves
 const assetLine = (tag, cls, list) => div({ class: 'tl-line' }, span({ class: `tl-tag ${cls}` }, tag), span({}, list.join(' + ')));
-const cutLine = (who, list) => div({ class: list.length ? 'tl-forced small' : 'muted small' }, list.length ? `⚠ ${who} would have to cut ${list.join(', ')}.` : `${who === 'You' ? 'No forced cut for you' : `No forced cut for ${who}`}.`);
+const cutLine = (who, list) => div({ class: list.length ? 'tl-forced small' : 'muted small' }, list.length ? `⚠ ${who} would have to cut ${list.join(', ')}.` : `No forced cut for ${who === 'You' ? 'you' : who}.`);
 function sixAnswers(a) {
   const part = (title, list) => [el('h4', {}, title), lines(list)];
   return [el('h4', {}, 'What to do'), div({ class: 'small' }, a.do), ...part('Why', a.why), ...part('Why they might agree', a.theyAgree), ...part('What you give up', a.givingUp), ...part('What could change it', a.couldChange), el('h4', {}, 'How confident'), div({ class: 'small' }, a.confidence)];
@@ -222,7 +222,7 @@ function offerColumn(title, c) {
     div({ class: 'small' }, `Line-up ${signed1(c.points)} points a week · next-year value ${signed0(c.nextYear)}`),
     c.title ? div({ class: 'small' }, `Title chance: ${c.title}`) : null,
     div({ class: 'muted small' }, `Trade-engine price: you send ${n0(c.marketGive)}, you get ${n0(c.marketGet)}`),
-    cutLine('You', c.cuts), c.partnerCuts ? cutLine('They', c.partnerCuts) : null);
+    cutLine('You', c.cuts), c.partnerCuts ? cutLine('the other manager', c.partnerCuts) : null);
 }
 function verdict(j) {
   if (j.onHold) return [blockedCard(j.text)];

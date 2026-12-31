@@ -44,7 +44,7 @@ export function createGm({ built, params, pickRows = null, direction = null, sta
       direction: { label: d.label, auto: d.auto, overridden: d.overridden, mode: d.mode, text: d.text, why, effects: d.effects, border: [d.border?.label.text, d.border?.mode.text].filter(Boolean).join(' ') || null },
       window: v.window,
       title: chanceWords(v.lineup.title, d.border?.titleNoise), playoffs: chanceWords(v.lineup.playoffs, d.border?.playoffsNoise),
-      roster: `${v.lineup.active} active + ${v.lineup.taxi} taxi + ${v.lineup.ir} IR (active limit ${v.lineup.limit})`,
+      roster: `${v.lineup.active} active + ${v.lineup.taxi} taxi + ${v.lineup.ir} IR (active limit ${v.lineup.rosterLimit})`,
       positions: v.positions.map((x) => ({ pos: x.pos, rank: x.rank, of: x.of, tag: x.tag, points: x.points, leader: x.leader, notes: x.notes })),
       aging: v.aging.map((a) => ({ name: a.name, pos: a.pos, age: a.age, now: a.now, later: a.later / v.avgDrift })),
       lineup: { rank: v.lineup.rank, of: v.lineup.of, points: v.lineup.total, benchRank: v.lineup.benchRank, active: v.lineup.active, limit: v.lineup.rosterLimit, taxi: v.lineup.taxi, ir: v.lineup.ir },

@@ -201,14 +201,16 @@ async function main() {
     return;
   }
   if (!DISCOVER && !due.length) return; // nothing due: quiet exit, no browser
-  const tries = triesToday(state, localDate(now));
+  // Failures asked for by hand are counted apart: they must not use up the schedule's tries on a Sunday morning.
+  const TRIES = JOB ? 'jobTries' : 'tries';
+  const tries = triesToday({ tries: state[TRIES] }, localDate(now));
   if (!DISCOVER && !FORCE && tries >= MAX_TRIES_PER_DAY) { step('failed', { code: 'too_many_failures', message: `It failed ${tries} times today. The PC tries again tomorrow.` }); return; } // failed enough today
   if (!aiMode()) { step('unavailable', { code: 'pc_busy', message: 'The PC is on, but in gaming mode. Try again later.' }); log(`deferred (${due.join('+') || 'discover'}): computer not in AI mode`); return; }
   // Right after the PC starts the network may not be up yet: that is not a failed try (2026-12-25 lost a day to it).
   if (!(await networkUp())) { step('unavailable', { code: 'no_network', message: 'The PC cannot reach the internet.' }); log(`deferred (${due.join('+') || 'discover'}): no network yet`); return; }
 
   if (!DISCOVER) { // counted before the sign-in, so a crash counts too
-    state.tries = { date: localDate(now), n: tries + 1 };
+    state[TRIES] = { date: localDate(now), n: tries + 1 };
     state.unpublished = true; // until publish() has worked: a run that is stopped in between is made good by the next one
     writeFile(STATE_FILE, JSON.stringify(state, null, 2));
   }
@@ -264,8 +266,7 @@ async function main() {
       if (groupOk && group === 'weekly') state.weeklyDoneAt = now.getTime();
       if (groupOk && group === 'dynasty') state.dynastyCheckedAt = now.getTime();
     }
-    if (!failed) state.tries = { date, n: 0 };
-    state.unpublished = true; // until publish() below has worked: a run stopped in between is made good by the next one
+    if (!failed) state[TRIES] = { date, n: 0 };
     writeFile(STATE_FILE, JSON.stringify(state, null, 2));
 
     const weeklyDir = join(ROOT, 'weekly');
@@ -292,7 +293,8 @@ async function main() {
   if (syncError) failed++;
   if (failed) process.exitCode = 1;
   const errors = outcome.filter((o) => o.error);
-  const said = { files: outcome, changed: outcome.some((o) => o.changed) };
+  // The phone gets a word per file, never the text of an error (paths and links of this PC).
+  const said = { files: outcome.map((o) => (o.error ? { path: o.path, error: o.rejected ? 'rejected' : 'failed' } : o)), changed: outcome.some((o) => o.changed) };
   if (syncError) step('failed', { ...said, code: 'publish_failed', message: PUBLISH_FAILED });
   else if (errors.length) step('failed', { ...said, code: errors.some((o) => o.rejected) ? 'rejected' : 'source_failed', message: errors.some((o) => o.rejected) ? `The new file was not accepted (${errors.find((o) => o.rejected).error.replace(/^rejected: /, '')}). Your last good rankings stay.` : 'The PC could not get the file from PlayerProfiler. Your last good rankings stay.' });
   else step('done', said);
@@ -346,7 +348,7 @@ function syncToDataRepo(checks) {
 // Run again under the lock. A scheduled run gives way at once (the next hour comes); one asked for by hand waits.
 if (!process.env.FFCC_LOCKED) {
   mkdirSync(ROOT, { recursive: true });
-  const r = spawnSync('flock', ['-o', '-E', String(LOCK_BUSY), ...(JOB ? ['-w', '180'] : ['-n']), LOCK_FILE, process.execPath, ...process.argv.slice(1)],
+  const r = spawnSync('flock', ['-E', String(LOCK_BUSY), ...(JOB ? ['-w', '180'] : ['-n']), LOCK_FILE, process.execPath, ...process.argv.slice(1)],
     { stdio: 'inherit', env: { ...process.env, FFCC_LOCKED: '1' } });
   if (r.error) { log(`FAILED no lock: ${r.error.message}`); process.exitCode = 1; }
   else if (r.status === LOCK_BUSY) { step('failed', { code: 'busy', message: 'Another download is still running. Try again in a few minutes.' }); if (!JOB) log('skipped: another run is busy'); }

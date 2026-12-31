@@ -12,8 +12,11 @@ phone (app)  --Tailscale https-->  refresh service on the PC  -->  fetch.mjs --o
 - **The phone sends** a word (`dynasty`, `weekly` or `all`) and a random request number. No token, password or file. It never writes to GitHub.
 - **The service** (`tools/rankings-fetch/service.mjs`) can start one program with one of those three words. No commands, paths or
   addresses are accepted. It returns job states and short messages, never rankings.
-- **Who may ask:** it listens on 127.0.0.1 only; `tailscale serve` puts https in front and adds the caller's login. The service checks
-  the login, its own name (against DNS rebinding) and the app's address (against other websites open on the phone).
+- **Who may ask:** it listens on a socket file only the PC's user can open, never on a network port; `tailscale serve` puts https in
+  front and writes the caller's login and the name that was called. The service checks both (the name against DNS rebinding) and the
+  app's address (against other websites open on the phone). On a port, another program could write the login itself.
+- **Its Tailscale node** starts through `confine.py`: the kernel refuses it every TCP connection except port 443. Without that, a node
+  of this kind passes connections from the private network on to any program listening on this PC.
 - **The PC** does the rest exactly as on schedule: sign-in, scoring check, parser, row count, publish.
 
 | Situation | What happens |
@@ -21,23 +24,24 @@ phone (app)  --Tailscale https-->  refresh service on the PC  -->  fetch.mjs --o
 | Tapped twice, or the app reloaded | Same request number: one job |
 | A scheduled run is busy | The refresh waits for it (one lock) and does not download again what was just checked |
 | Checked less than 15 minutes ago | No download; "checked N min ago" |
-| More than 6 on-demand refreshes in a day, or 3 failed runs | Refused until tomorrow; the schedule is separate |
+| More than 6 on-demand refreshes in a day, or 3 failed ones | Refused until tomorrow; the schedule goes on and counts its own failures |
 | Longer than 10 minutes on the PC, 15 on the phone | Stopped, shown as failed |
 | Bad, short or wrongly scored file | Refused; the last good list stays on the PC, in the repo and on the phone |
-| Upload fails | Kept as "not published"; the next run sends it without another download |
+| Upload fails, or the run is stopped before it | Kept as "not published"; the next hourly run sends it, in gaming mode too |
 | PC off, asleep, gaming mode or no internet | "PC unavailable", with the reason when the PC can give one |
-| App closed in the middle | The PC goes on; the app picks the job up again when opened |
+| App closed in the middle | The PC goes on; the app asks for the result when opened, however late |
 | PC finished, phone cannot sync | Said as exactly that; "Sync phone" or the next opening brings the list |
 
 "Complete" appears only when the phone holds the files the PC reported, compared by checksum.
 
 ## Setting it up (after the owner's yes)
 1. Update the job's clone (README, "Setup" 4) to the released version.
-2. Copy both `systemd/ffcc-refresh*` files to `~/.config/systemd/user/`, `systemctl --user daemon-reload`, enable and start them.
-3. Owner, once: sign the new node in. `tailscale --socket=$XDG_RUNTIME_DIR/tailscaled-ffcc-refresh.sock up --hostname=ffcc-refresh` prints the link.
-4. `tailscale --socket=… serve --bg --https=443 http://127.0.0.1:8902`. **Never `funnel`**: that would make it public.
-5. `~/.config/ffcc-rankings/refresh.json`: `{ "allowedUser": "<Tailscale login>", "host": "ffcc-refresh.<tailnet>.ts.net", "manualLive": true }`.
-   The file is not a secret, but it names the owner: it stays out of this repository. Restart the service.
+2. `~/.config/ffcc-rankings/refresh.json`: `{ "allowedUser": "<Tailscale login>", "host": "ffcc-refresh.<tailnet>.ts.net", "manualLive": false }`.
+   The file is not a secret, but it names the owner: it stays out of this repository. The service does not start without it.
+3. Copy both `systemd/ffcc-refresh*` files to `~/.config/systemd/user/`, `systemctl --user daemon-reload`, enable and start them.
+4. Owner, once: sign the new node in. `tailscale --socket=$XDG_RUNTIME_DIR/tailscaled-ffcc-refresh.sock up --hostname=ffcc-refresh` prints the link.
+5. `tailscale --socket=… serve --bg --https=443 unix:$XDG_RUNTIME_DIR/ffcc-refresh/service.sock`. **Never `funnel`**: that would make it public.
+   Then, once PlayerProfiler's permission is settled: `"manualLive": true` and `systemctl --user restart ffcc-refresh` (read at the start only).
 6. Phone: Setup, "Refresh now", "PC connection": enter `https://ffcc-refresh.<tailnet>.ts.net`.
 
 Off again: `systemctl --user disable --now ffcc-refresh ffcc-refresh-tailscaled`, or `"manualLive": false`. Nothing else depends on it.
@@ -58,4 +62,5 @@ service (now exactly one login and one web address are allowed); nothing is prep
 - **PlayerProfiler's terms** (read 2026-12-30) forbid "scraping or similar techniques" and do not mention the CSV export or personal
   automation. Whether more automatic downloads are allowed is not settled. Daily checks and this feature stay off until then.
 - The new Tailscale node (one sign-in) and installing the service.
+- The app has no Content-Security-Policy: script injected into its page could press these buttons too (at most 6 downloads a day). Known, not a blocker.
 - Not tested: a real iPhone (Safari and home-screen app) against a real Tailscale address.

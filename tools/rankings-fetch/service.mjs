@@ -3,8 +3,9 @@
 // no addresses and no credentials are accepted or returned. Rankings never pass through here;
 // the phone reads them from the private data repo with its read-only token, as always.
 //
-// Reached only through Tailscale: it listens on 127.0.0.1, and `tailscale serve` on the owner's
-// private network puts https in front and adds who is calling. See docs/REFRESH.md.
+// Reached only through Tailscale: it listens on a socket file only this user can open, and `tailscale serve`
+// on the owner's private network puts https in front and adds who is calling. Never on a network port: other
+// programs could reach that, and write the caller's name themselves. See docs/REFRESH.md.
 //
 //   GET  /v1/status        is the PC there, is refreshing switched on, the running or last job
 //   POST /v1/refresh       { "scope": "dynasty" | "weekly" | "all", "id": "<uuid from the phone>" }
@@ -18,13 +19,14 @@
 
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
-import { readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync, mkdirSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scopeGroups, localDate, COOLDOWN_MS } from './schedule.mjs';
 
 export const LIMITS = { cooldownMs: COOLDOWN_MS, perDay: 6, jobMs: 10 * 60 * 1000, keep: 20 };
+const KILL_MS = 10000; // a download that does not stop when asked is ended after this
 const FINAL = new Set(['done', 'failed', 'unavailable', 'recent']);
 const ID = /^[0-9a-f-]{16,40}$/i;
 
@@ -38,6 +40,8 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
     mkdirSync(root, { recursive: true });
     writeFileSync(`${FILE}.tmp`, JSON.stringify(jobs)); renameSync(`${FILE}.tmp`, FILE);
   };
+  // While a job runs, a full disk must not take the service down: the state in memory still answers the phone.
+  const trySave = () => { try { save(); } catch (e) { console.error(`could not save the jobs: ${e.message}`); } };
   // A job that was running when the service stopped did not finish: say so instead of waiting for ever.
   for (const j of jobs) if (!FINAL.has(j.state)) Object.assign(j, { state: 'failed', code: 'interrupted', message: 'The refresh was interrupted on the PC. Your last good rankings stay.', endedAt: now() });
   const active = () => jobs.find((j) => !FINAL.has(j.state));
@@ -68,14 +72,18 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
       return [429, { error: 'daily_limit', message: `That is ${limits.perDay} refreshes today, the most allowed. The normal schedule goes on.` }];
     }
     const job = { id, scope, state: 'waiting', createdAt: t };
-    jobs.push(job); save();
-    const finish = (patch) => { if (FINAL.has(job.state)) return; clearTimeout(timer); Object.assign(job, patch, { endedAt: now() }); save(); };
-    const child = run(scope, id, (line) => {
+    jobs.push(job);
+    let timer = null;
+    const finish = (patch) => { if (FINAL.has(job.state)) return; clearTimeout(timer); Object.assign(job, patch, { endedAt: now() }); trySave(); };
+    let child;
+    const begin = () => run(scope, id, (line) => {
       if (FINAL.has(job.state)) return;
       if (FINAL.has(line.state)) return finish(line);
-      if (['checking', 'downloading', 'validating', 'publishing'].includes(line.state)) { Object.assign(job, { state: line.state, file: line.file }); save(); }
+      if (['checking', 'downloading', 'validating', 'publishing'].includes(line.state)) { Object.assign(job, { state: line.state, file: line.file }); trySave(); }
     }, () => finish({ state: 'failed', code: 'interrupted', message: 'The refresh stopped before it was finished. Your last good rankings stay.' }));
-    const timer = setTimeout(() => { finish({ state: 'failed', code: 'expired', message: 'The refresh took too long and was stopped. Your last good rankings stay.' }); child.stop(); }, limits.jobMs);
+    // Not started: leave no job behind that would block every later one.
+    try { save(); child = begin(); } catch (e) { jobs = jobs.filter((j) => j !== job); trySave(); throw e; }
+    timer = setTimeout(() => { finish({ state: 'failed', code: 'expired', message: 'The refresh took too long and was stopped. Your last good rankings stay.' }); child.stop(); }, limits.jobMs);
     timer.unref?.();
     return [202, { job }];
   }
@@ -87,9 +95,9 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
         ...(req.headers.origin === origin ? { 'Access-Control-Allow-Origin': origin } : {}) });
       res.end(JSON.stringify(body));
     };
-    // Only the app's own page, on the service's own name, by the owner. The login header is written by
-    // `tailscale serve`, which removes one sent by the caller.
-    if (!config.host || req.headers.host !== config.host || req.headers.origin !== origin) return send(403, { error: 'forbidden' });
+    // Only the app's own page, on the service's own name, by the owner. The name and login headers are written by
+    // `tailscale serve`, which replaces ones sent by the caller (to a socket file it sends "Host: localhost").
+    if (!config.host || req.headers['x-forwarded-host'] !== config.host || req.headers.origin !== origin) return send(403, { error: 'forbidden' });
     if (req.method === 'OPTIONS') {
       res.writeHead(204, { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'content-type',
         'Access-Control-Allow-Private-Network': 'true', 'Access-Control-Max-Age': '600', Vary: 'Origin' });
@@ -129,7 +137,8 @@ export function runFetch(env = process.env) {
     });
     child.on('error', onExit);
     child.on('close', onExit);
-    return { stop: () => { try { process.kill(-child.pid, 'SIGTERM'); } catch { /* gone */ } } };
+    const signal = (s) => { try { process.kill(-child.pid, s); } catch { /* gone */ } };
+    return { stop: () => { if (!child.pid) return; signal('SIGTERM'); setTimeout(() => signal('SIGKILL'), KILL_MS).unref(); } };
   };
 }
 
@@ -137,6 +146,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const file = process.env.FFCC_REFRESH_CONFIG || join(homedir(), '.config', 'ffcc-rankings', 'refresh.json');
   const config = JSON.parse(readFileSync(file, 'utf8'));
   const root = process.env.FFCC_RANKINGS_DIR || join(homedir(), 'rankings');
-  const port = Number(process.env.FFCC_REFRESH_PORT) || 8902;
-  createRefreshService({ config, root, run: runFetch() }).listen(port, '127.0.0.1', () => console.log(`refresh service on 127.0.0.1:${port}, on-demand downloads ${config.manualLive === true ? 'on' : 'off'}`));
+  const socket = process.env.FFCC_REFRESH_SOCKET || join(process.env.XDG_RUNTIME_DIR || `/run/user/${process.getuid()}`, 'ffcc-refresh', 'service.sock');
+  process.umask(0o077);
+  mkdirSync(dirname(socket), { recursive: true });
+  rmSync(socket, { force: true }); // left behind by a run that was killed
+  createRefreshService({ config, root, run: runFetch() }).listen(socket, () => console.log(`refresh service on ${socket}, on-demand downloads ${config.manualLive === true ? 'on' : 'off'}`));
 }

@@ -9,7 +9,7 @@ import { syncRankings, syncConfigured, changesOf } from './rankingsync.js';
 import { getPlayers, getRosters } from './api/sleeper.js';
 import { buildRankingLookup } from './lib/match.js';
 import { mergeWeeklySet } from './lib/weekly.js';
-import { FINAL, EXPIRES_MS, KEPT, NOT_REACHED, LOST, cleanUrl, phaseOf, missingOnPhone, changedPaths, summary } from './lib/refreshflow.js';
+import { SCOPES, FINAL, EXPIRES_MS, KEPT, NOT_REACHED, LOST, cleanUrl, phaseOf, missingOnPhone, changedPaths, summary } from './lib/refreshflow.js';
 
 const URL_KEY = 'ffcc:refreshUrl', JOB_KEY = 'ffcc:refreshJob';
 export const TIMING = { ask: 10000, poll: 2000, lost: 6, syncTries: 8, syncWait: 5000 }; // ms and counts; tests shorten them
@@ -63,34 +63,41 @@ export function resumeRefresh() {
   return go();
 }
 function go() {
-  running = follow().catch((e) => set({ phase: 'failed', message: e instanceof Refused ? e.message : `The refresh failed on this phone. ${KEPT}` })).finally(() => { running = null; });
+  running = follow().catch((e) => giveUp({ phase: 'failed', message: e instanceof Refused ? e.message : `The refresh failed on this phone. ${KEPT}` })).finally(() => { running = null; });
   return running;
+}
+
+// The end without a result. The PC may have published all the same, and the normal sync was left out for this refresh.
+async function giveUp(end) {
+  try { await syncRankings(); } catch { /* the message below says what matters */ }
+  set(end);
 }
 
 async function follow() {
   const expired = () => Date.now() - current.startedAt > EXPIRES_MS;
   if (!refreshReady()) return set({ phase: 'failed', message: 'Refreshing is not set up on this phone.' });
-  if (expired()) return set({ phase: 'failed', message: `The request is too old and was given up. ${KEPT}` });
+  if (!current.jobId && expired()) return giveUp({ phase: 'failed', message: `The request is too old and was given up. ${KEPT}` });
 
   let job = null;
   if (!current.jobId) {
     set({ phase: 'requesting', message: '' });
     const ask = { scope: current.scope, id: current.id };
     job = await call('/v1/refresh', ask) || await call('/v1/refresh', ask); // same id: asking twice starts one
-    if (!job) return set({ phase: 'unavailable', message: NOT_REACHED });
-    if (phaseOf(job)) set({ jobId: job.id }); // another one may have been running already: follow that
+    if (!job) return giveUp({ phase: 'unavailable', message: NOT_REACHED });
+    if (phaseOf(job)) set({ jobId: job.id, scope: SCOPES[job.scope] ? job.scope : current.scope }); // another one may have been running already: follow that, with what it covers
   }
   let silent = 0;
   while (!job || phaseOf(job)) {
-    if (job) set({ phase: phaseOf(job) });
-    if (expired()) return set({ phase: 'failed', message: `The refresh took too long and was given up. ${KEPT}` });
-    if (job) await wait(TIMING.poll);
+    if (job) { set({ phase: phaseOf(job) }); await wait(TIMING.poll); }
     job = await call(`/v1/jobs/${current.jobId}`);
-    if (job) silent = 0;
-    else if (++silent >= TIMING.lost) return set({ phase: 'unavailable', message: LOST });
+    // Too old is decided only after asking: the app may have been closed for an hour while the PC finished long ago.
+    if (job) {
+      silent = 0;
+      if (phaseOf(job) && expired()) return giveUp({ phase: 'failed', message: `The refresh took too long and was given up. ${KEPT}` });
+    } else if (++silent >= TIMING.lost || expired()) return giveUp({ phase: 'unavailable', message: LOST });
     else await wait(TIMING.poll);
   }
-  if (job.state === 'unavailable') return set({ phase: 'unavailable', message: `${job.message || 'The PC cannot refresh now.'} ${KEPT}` });
+  if (job.state === 'unavailable') return giveUp({ phase: 'unavailable', message: `${job.message || 'The PC cannot refresh now.'} ${KEPT}` });
 
   // The PC is finished, also when only some files worked: fetch what it published.
   set({ phase: 'syncing' });
@@ -102,7 +109,10 @@ async function follow() {
     why = missingOnPhone(job, getState().settings.autoRankings) || (r.error ? r.message : null);
     if (!why || job.state === 'failed' || r.onlyHeld) break;
   }
-  if (job.state === 'failed') return set({ phase: 'failed', message: job.message || `The download on the PC failed. ${KEPT}` });
+  if (job.state === 'failed') {
+    const some = changedPaths(current.scope, current.before, getState().settings.autoRankings?.applied || {}).length;
+    return set({ phase: 'failed', message: `${job.message || `The download on the PC failed. ${KEPT}`}${some ? ' The other new files are on this phone.' : ''}` });
+  }
   if (why) return set({ phase: 'failed', message: `The PC is finished, but this phone could not sync: ${why} “Sync phone” in Setup tries again.` });
 
   const paths = changedPaths(current.scope, current.before, getState().settings.autoRankings.applied);

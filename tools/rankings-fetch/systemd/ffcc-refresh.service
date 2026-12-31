@@ -1,5 +1,5 @@
 [Unit]
-Description=FFCC: refresh service for the owner's phone (127.0.0.1:8902, reached through Tailscale only)
+Description=FFCC: refresh service for the owner's phone (a socket file, reached through Tailscale only)
 After=default.target
 
 [Service]
@@ -12,6 +12,12 @@ Restart=on-failure
 RestartSec=10
 Nice=10
 NoNewPrivileges=yes
+RuntimeDirectory=ffcc-refresh
+RuntimeDirectoryMode=0700
+UMask=0077
+# Room for the hidden browser of one download, not more
+MemoryMax=3G
+TasksMax=512
 
 [Install]
 WantedBy=default.target

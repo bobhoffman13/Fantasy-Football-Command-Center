@@ -2,14 +2,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
-import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { spawn, execFile } from 'node:child_process';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRefreshService, LIMITS } from '../tools/rankings-fetch/service.mjs';
 import { cleanUrl, phaseOf, missingOnPhone, changedPaths, summary, PHASES } from '../js/lib/refreshflow.js';
 
 const CONFIG = { allowedUser: 'owner@example.invalid', host: 'ffcc-refresh.example.ts.net', origin: 'https://app.example', manualLive: true };
-const HEADERS = { host: CONFIG.host, origin: CONFIG.origin, 'tailscale-user-login': CONFIG.allowedUser, 'content-type': 'application/json' };
+// What `tailscale serve` sends to a socket file.
+const HEADERS = { host: 'localhost', 'x-forwarded-host': CONFIG.host, origin: CONFIG.origin, 'tailscale-user-login': CONFIG.allowedUser, 'content-type': 'application/json' };
 const uuid = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 
 async function service(t, { config = CONFIG, limits = {}, state = {}, jobs = null } = {}) {
@@ -17,23 +20,25 @@ async function service(t, { config = CONFIG, limits = {}, state = {}, jobs = nul
   writeFileSync(join(root, 'state.json'), JSON.stringify(state));
   if (jobs) writeFileSync(join(root, 'refresh-jobs.json'), jobs);
   const clock = { now: Date.parse('2026-12-30T12:00:00') }, runs = [];
-  const run = (scope, id, step, exit) => { const r = { scope, id, step, exit, stopped: false }; runs.push(r); return { stop: () => { r.stopped = true; } }; };
+  const broken = { run: false };
+  const run = (scope, id, step, exit) => { if (broken.run) throw new Error('cannot start'); const r = { scope, id, step, exit, stopped: false }; runs.push(r); return { stop: () => { r.stopped = true; } }; };
   const server = createRefreshService({ config, root, run, now: () => clock.now, limits: { ...LIMITS, ...limits } });
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const socketPath = join(root, 'service.sock');
+  await new Promise((r) => server.listen(socketPath, r));
   t.after(() => { server.close(); server.closeAllConnections(); rmSync(root, { recursive: true, force: true }); });
   const send = (method, path, body, headers = {}) => new Promise((resolve, reject) => {
     const h = Object.fromEntries(Object.entries({ ...HEADERS, ...headers }).filter(([, v]) => v != null));
-    const req = request({ port: server.address().port, host: '127.0.0.1', method, path, headers: h }, (res) => {
+    const req = request({ socketPath, method, path, headers: h }, (res) => {
       let text = ''; res.on('data', (d) => { text += d; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: text ? JSON.parse(text) : null }));
     });
     req.on('error', reject); req.end(body == null ? undefined : typeof body === 'string' ? body : JSON.stringify(body));
   });
-  return { root, clock, runs, send, ask: (scope, id, h) => send('POST', '/v1/refresh', { scope, id: uuid(id) }, h), setState: (s) => writeFileSync(join(root, 'state.json'), JSON.stringify(s)) };
+  return { root, clock, runs, send, broken, ask: (scope, id, h) => send('POST', '/v1/refresh', { scope, id: uuid(id) }, h), setState: (s) => writeFileSync(join(root, 'state.json'), JSON.stringify(s)) };
 }
 
 test('only the app, on the right name, by the owner', async (t) => {
   const s = await service(t);
-  for (const h of [{ origin: 'https://evil.example' }, { origin: null }, { host: '127.0.0.1' }, { 'tailscale-user-login': 'someone@example.invalid' }, { 'tailscale-user-login': null }]) {
+  for (const h of [{ origin: 'https://evil.example' }, { origin: null }, { 'x-forwarded-host': 'other.example.ts.net' }, { 'x-forwarded-host': null, host: CONFIG.host }, { 'tailscale-user-login': 'someone@example.invalid' }, { 'tailscale-user-login': null }]) {
     const r = await s.ask('dynasty', 1, h);
     assert.equal(r.status, 403, JSON.stringify(h));
   }
@@ -121,6 +126,54 @@ test('a download that dies, hangs or was cut by a restart ends as failed', async
   const broken = await service(t, { jobs: '{oops' });
   assert.equal((await broken.ask('dynasty', 6)).status, 202);
   assert.ok(existsSync(join(broken.root, 'refresh-jobs.json')) && !readFileSync(join(broken.root, 'refresh-jobs.json'), 'utf8').includes('owner@'));
+});
+
+test('a refresh that cannot be started or saved blocks nothing', async (t) => {
+  const s = await service(t);
+  t.mock.method(console, 'error', () => {});
+  s.broken.run = true;
+  assert.equal((await s.ask('dynasty', 1)).status, 500);
+  s.broken.run = false;
+  assert.equal((await s.ask('weekly', 2)).status, 202, 'the failed start left no job behind');
+  mkdirSync(join(s.root, 'refresh-jobs.json.tmp')); // from now on saving fails
+  s.runs[0].step({ state: 'downloading' });
+  assert.equal((await s.send('GET', `/v1/jobs/${uuid(2)}`)).body.job.state, 'downloading');
+  s.runs[0].step({ state: 'done' });
+  assert.equal((await s.ask('dynasty', 3)).status, 500, 'not started without a record');
+  assert.equal(s.runs.length, 1);
+});
+
+test('the program listens on a private socket file only, also after a crash', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'ffcc-refresh-')), socket = join(root, 'run', 'service.sock');
+  writeFileSync(join(root, 'refresh.json'), JSON.stringify({ ...CONFIG, manualLive: false }));
+  const env = { ...process.env, FFCC_REFRESH_CONFIG: join(root, 'refresh.json'), FFCC_RANKINGS_DIR: root, FFCC_REFRESH_SOCKET: socket };
+  let child;
+  const start = async () => {
+    child = spawn(process.execPath, ['tools/rankings-fetch/service.mjs'], { env, stdio: ['ignore', 'pipe', 'inherit'] });
+    await new Promise((resolve, reject) => { child.stdout.once('data', resolve); child.once('exit', () => reject(new Error('did not start'))); });
+  };
+  t.after(() => { child.kill('SIGKILL'); rmSync(root, { recursive: true, force: true }); });
+  await start();
+  assert.equal(statSync(socket).mode & 0o077, 0); assert.equal(statSync(join(root, 'run')).mode & 0o077, 0);
+  const gone = new Promise((r) => child.once('exit', r)); child.kill('SIGKILL'); await gone;
+  assert.ok(existsSync(socket)); await start();
+  const status = await new Promise((resolve, reject) => request({ socketPath: socket, path: '/v1/status', headers: HEADERS }, (r) => { r.resume(); resolve(r.statusCode); }).on('error', reject).end());
+  assert.equal(status, 200);
+});
+
+// Linux 6.7 or newer; elsewhere the script refuses to start anything, which is what it should do.
+test('the confined Tailscale node cannot reach programs on this computer', async (t) => {
+  const open = createServer((c) => c.end()), allowed = createServer((c) => c.end());
+  for (const s of [open, allowed]) await new Promise((r) => s.listen(0, '127.0.0.1', r));
+  t.after(() => { open.close(); allowed.close(); });
+  const [no, yes] = [open.address().port, allowed.address().port];
+  // The attempt is made by a child of the confined program.
+  const probe = `for p in ${yes} ${no}; do (exec 3<>/dev/tcp/127.0.0.1/$p) 2>/dev/null && echo open || echo refused; done`;
+  const confine = (...a) => new Promise((resolve) => execFile('python3', ['-I', 'tools/rankings-fetch/confine.py', ...a], (e, out, err) => resolve({ code: e?.code ?? 0, out, err })));
+  const r = await confine(String(yes), '--', '/bin/bash', '-c', probe);
+  if (/not started/.test(r.err)) { assert.equal(r.out, ''); return t.skip(r.err.trim()); }
+  assert.equal(r.out, 'open\nrefused\n');
+  for (const bad of ['0', '70000', 'x', '443,', '']) { const b = await confine(bad, '--', '/bin/echo', 'started'); assert.ok(b.code !== 0 && !b.out, bad); }
 });
 
 test('phone: only a private Tailscale address over https is accepted', () => {

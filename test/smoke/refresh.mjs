@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer, request } from 'node:http';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, chmodSync, rmSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, execFile } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -60,7 +60,7 @@ function provider() {
   return p;
 }
 
-test('refresh from the phone: phone -> PC -> phone, and everything that can go wrong', { timeout: 280_000 }, async (t) => {
+test('refresh from the phone: phone -> PC -> phone, and everything that can go wrong', { timeout: 400_000 }, async (t) => {
   const home = mkdtempSync(join(tmpdir(), 'ffcc-e2e-')), at = (...p) => join(home, ...p);
   const site = provider(), sitePort = await listen(site.server);
   // --- the pretend PC ---
@@ -81,7 +81,7 @@ test('refresh from the phone: phone -> PC -> phone, and everything that can go w
   const hook = at('remote.git', 'hooks', 'pre-receive');
   const uploads = (ok) => { if (ok) rmSync(hook, { force: true }); else { mkdirSync(dirname(hook), { recursive: true }); writeFileSync(hook, '#!/bin/sh\nexit 1\n'); chmodSync(hook, 0o755); } };
   const STATE = at('rankings', 'state.json');
-  const hoursPass = () => { const s = JSON.parse(readFileSync(STATE, 'utf8')); for (const k of ['dynastyCheckedAt', 'weeklyDoneAt']) if (s[k]) s[k] -= 3600e3; s.tries = null; writeFileSync(STATE, JSON.stringify(s)); };
+  const hoursPass = () => { const s = JSON.parse(readFileSync(STATE, 'utf8')); for (const k of ['dynastyCheckedAt', 'weeklyDoneAt']) if (s[k]) s[k] -= 3600e3; s.tries = null; s.jobTries = null; writeFileSync(STATE, JSON.stringify(s)); };
 
   // --- the app's web server; the service needs to know its address ---
   const web = createServer((req, res) => {
@@ -93,10 +93,10 @@ test('refresh from the phone: phone -> PC -> phone, and everything that can go w
   let child = null; const start = runFetch(env);
   const service = createRefreshService({ root: at('rankings'), limits: { ...LIMITS, perDay: 100 }, run: (...a) => (child = start(...a)),
     config: { allowedUser: OWNER, host: new URL(PC).host, origin, manualLive: true } });
-  const servicePort = await listen(service);
-  // What `tailscale serve` does: keeps the name, adds who is calling.
+  const socketPath = at('service.sock'); await new Promise((r) => service.listen(socketPath, r));
+  // What `tailscale serve` does with a socket file: Host becomes localhost, the name and the caller come in their own headers.
   const viaTailscale = (method, path, body) => new Promise((resolve, reject) => {
-    const req = request({ host: '127.0.0.1', port: servicePort, method, path, headers: { host: new URL(PC).host, origin, 'content-type': 'application/json', 'tailscale-user-login': OWNER } },
+    const req = request({ socketPath, method, path, headers: { host: 'localhost', 'x-forwarded-host': new URL(PC).host, origin, 'content-type': 'application/json', 'tailscale-user-login': OWNER } },
       (res) => { let text = ''; res.on('data', (d) => { text += d; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: text })); });
     req.on('error', reject); req.end(body || undefined);
   });
@@ -239,11 +239,60 @@ test('refresh from the phone: phone -> PC -> phone, and everything that can go w
     await sleep(300); await press('Refresh Dynasty Rankings'); r = await ended(); assert.equal(r.phase, 'nochange', r.message);
   });
 
+  // The hourly job as the timer starts it. Returns when it has ended.
+  const scheduled = (...a) => new Promise((resolve) => execFile(process.execPath, [join(ROOT, 'tools/rankings-fetch/fetch.mjs'), ...a], { env }, (e) => resolve(e?.code ?? 0)));
+  const swap = (a, b) => dynastyCsv((r) => { if (r[0] === a) r[5] = b; return r; });
+
+  await t.test('opened again long after the PC finished: the result is shown, not "too old"', async () => {
+    hoursPass(); site.dynasty = swap('7', '2'); site.delay = 800; await press('Refresh Dynasty Rankings'); await page.getByText('Downloading rankings').first().waitFor();
+    const { jobId, id } = await page.evaluate(() => window.last); await page.goto('about:blank');
+    for (let i = 0; i < 100; i++) { if (JSON.parse((await viaTailscale('GET', `/v1/jobs/${jobId || id}`)).body).job.state === 'done') break; await sleep(100); }
+    site.delay = 0; await page.goto(`${origin}/manifest.webmanifest`);
+    await page.evaluate(() => { const j = JSON.parse(localStorage.getItem('ffcc:refreshJob')); j.startedAt -= 60 * 60000; localStorage.setItem('ffcc:refreshJob', JSON.stringify(j)); });
+    await page.goto(`${origin}/#/setup`); await watch(); const r = await ended(); assert.equal(r.phase, 'complete', r.message);
+  });
+
+  await t.test('three failed refreshes: no fourth, but the schedule still downloads', async () => {
+    const good = site.dynasty; hoursPass(); site.dynasty = 'broken';
+    for (let i = 0; i < 3; i++) { await press('Refresh Dynasty Rankings'); assert.equal((await ended()).phase, 'failed'); }
+    site.dynasty = good; site.downloads.length = 0; await press('Refresh Dynasty Rankings');
+    assert.match((await ended()).message, /failed 3 times today/); assert.equal(site.downloads.length, 0);
+    assert.equal(await scheduled('--only=dynasty'), 0); assert.deepEqual(site.downloads, ['dynasty/All']);
+  });
+
+  await t.test('stopped while publishing: not called done, and the next hourly run publishes, in gaming mode too', async () => {
+    hoursPass(); site.dynasty = swap('8', '3'); const was = published('dynasty/superflex-tep.csv');
+    const slow = at('clone', '.git', 'hooks', 'pre-commit'), mark = at('committing');
+    mkdirSync(dirname(slow), { recursive: true }); writeFileSync(slow, `#!/bin/sh\ntouch '${mark}'\nsleep 20\n`); chmodSync(slow, 0o755);
+    await press('Refresh Dynasty Rankings'); for (let i = 0; i < 200 && !existsSync(mark); i++) await sleep(50);
+    assert.ok(existsSync(mark)); child.stop(); const r = await ended(); rmSync(slow);
+    assert.equal(r.phase, 'failed', r.message); assert.equal(published('dynasty/superflex-tep.csv'), was);
+    assert.equal(JSON.parse(readFileSync(STATE, 'utf8')).unpublished, true);
+    aiMode(false); await sleep(500); await scheduled(); aiMode(true);
+    assert.equal(published('dynasty/superflex-tep.csv'), site.dynasty); assert.notEqual(site.dynasty, was);
+  });
+
   await t.test('weekly only leaves dynasty alone', async () => {
-    hoursPass(); site.downloads.length = 0; const before = await phone(); await press('Refresh Weekly Projections');
+    hoursPass(); site.downloads.length = 0;
+    await page.evaluate(async () => (await import('/js/rankingsync.js')).syncRankings({ force: true })); // what the hourly run above published
+    const before = await phone(); await press('Refresh Weekly Projections');
     const r = await ended(); assert.equal(r.phase, 'complete', r.message);
     assert.deepEqual(site.downloads, ['weekly/QB', 'weekly/Flex', 'weekly/DST', 'weekly/K']);
     const p = await phone(); assert.deepEqual([p.first, p.checkedAt, p.weekly], [before.first, before.checkedAt, 1]);
+  });
+
+  await t.test('joining a refresh of everything: followed as that, with both kinds of lists', async () => {
+    hoursPass(); site.dynasty = swap('9', '4'); site.delay = 400; const before = await phone();
+    await viaTailscale('POST', '/v1/refresh', JSON.stringify({ scope: 'all', id: '00000000-0000-4000-8000-0000000000aa' }));
+    await press('Refresh Dynasty Rankings'); const r = await ended(); site.delay = 0;
+    assert.deepEqual([r.phase, r.scope], ['complete', 'all'], r.message); assert.notEqual((await phone()).checkedAt, before.checkedAt);
+  });
+
+  await t.test('looking around does not pile up followers of the refresh', async () => {
+    for (let i = 0; i < 12; i++) { await page.evaluate((h) => { location.hash = h; }, i % 2 ? '#/setup' : '#/leagues/rosterrank'); await sleep(60); }
+    // A piece that was never seen on the screen is forgotten after half a minute: look a minute later.
+    const [soon, later] = await page.evaluate(async () => { const { followed } = await import('/js/views/refreshui.js'), a = followed(), real = Date.now; Date.now = () => real() + 60000; try { return [a, followed()]; } finally { Date.now = real; } });
+    assert.ok(later <= 2, `${soon} followers, ${later} a minute later`);
   });
 
   assert.deepEqual([...net.tokens], ['Bearer read-only-token']);

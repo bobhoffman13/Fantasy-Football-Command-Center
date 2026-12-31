@@ -16,12 +16,21 @@ function progress(job) {
 }
 
 // Keeps a piece of the screen in step with the refresh for as long as it is on the screen.
+// Pieces that have left the screen are forgotten at the next change or the next new piece.
+const shown = new Set(); // { node, paint, seen, at }
+let listening = false;
+const NOT_MOUNTED_MS = 30000; // a new piece is put on the screen a moment after it is made
+function tidy() {
+  for (const s of shown) {
+    if (s.node.isConnected) s.seen = true;
+    else if (s.seen || Date.now() - s.at > NOT_MOUNTED_MS) shown.delete(s);
+  }
+}
+export const followed = () => { tidy(); return shown.size; };
 function follow(node, paint) {
-  let seen = false;
-  const off = onRefresh(() => {
-    if (node.isConnected) seen = true; else if (seen) { off(); return; }
-    paint();
-  });
+  if (!listening) { listening = true; onRefresh(() => { tidy(); for (const s of [...shown]) s.paint(); }); }
+  tidy();
+  shown.add({ node, paint, seen: false, at: Date.now() });
   paint();
   return node;
 }

@@ -42,8 +42,9 @@ async function boot() {
   try { await loadAccount(); } catch (e) { loadError = e?.message || 'Your leagues could not be loaded.'; }
   if (getState().settings.userId) checkNewSeason(); // fire and forget: Home offers the switch when it's ready
 
-  // A finished refresh: every number on the screen may have changed. Not while something is being typed.
-  onRefresh((job) => { if (FINAL.has(job.phase) && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) renderRoute(KEEP_SCROLL); });
+  // A finished refresh: every number on the screen may have changed. Not while something is being typed, and not
+  // Setup, where a typed token would be lost (its own cards follow the refresh).
+  onRefresh((job) => { if (FINAL.has(job.phase) && parseHash().area !== 'setup' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) renderRoute(KEEP_SCROLL); });
   // Automatic rankings from the owner's private repo: on launch and when returning to the app.
   autoSync();
   // iOS keeps the app alive for days: after a while away, ask for the week and the leagues again.

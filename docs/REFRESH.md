@@ -1,7 +1,7 @@
 # Refresh from the phone
 
 One tap on the phone: the PC looks at PlayerProfiler, checks the file, publishes it, and the phone syncs. Built and tested with
-invented data. **Not installed and off** (`manualLive` false) until the owner has decided the open points below.
+invented data. Installed 2026-12-31 but **off** (`manualLive` false) until the node is signed in and checked and the owner has confirmed on-demand downloads.
 
 ## How it works
 ```

@@ -3,7 +3,7 @@
 Updated 2026-12-31. Newest facts only; history is in git. **The newest status is on branch `lead/next`** (from main).
 
 ## Now
-- Live: `main` = `daede13` (RC1, RC2, RC4, RC3 and RC5, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
+- Live: `main` = `87cb966` (RC1 to RC5 of 2026-12-26, plus freshness and refresh from the phone, 2026-12-31). Published by GitHub Pages; **every push to main goes live**.
 - Owner's product decisions (21 points) and the standing authorization of 2026-12-26 are kept PRIVATE in the project's Claude memory
   (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.
 - Released 2026-12-26 (owner's yes, exact commits): RC1 `9777719` (merge of `lead/invented-tests` `2b3e1dc`: invented test fixtures instead of
@@ -46,7 +46,9 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
-- **J. Rankings freshness, and refresh from the phone** (owner, 2026-12-30; two messages). Built on `lead/next`, nothing released or installed.
+- **J. Rankings freshness, and refresh from the phone** (owner, 2026-12-30; two messages). **Both candidates released 2026-12-31** (owner's yes), see Delivered.
+  The refresh service and its Tailscale node are installed and running, on-demand downloads still OFF (`manualLive` false).
+  Next: owner signs the node in; lead runs `serve` and the check in docs/REFRESH.md, then switches on; owner enters the address on the phone.
   Why: the app showed the dynasty list saved on 2026-12-26 correctly, but PlayerProfiler had changed since, the PC looked only every 6.5 days,
   and no screen said how old the list was.
   - **Candidate 1, freshness: `7031ce2`** (3 commits on `daede13`). Each list shows when the PC last checked the provider, when its contents
@@ -265,6 +267,11 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Next: then one release of `lead/roadmap` to main (needs the owner's yes). Dynasty/rookie-draft part of C waits for the owner's input.
 
 ## Delivered
+- 2026-12-31 release `87cb966` (owner's yes): every list shows how old it is, advice waits on a list that is too old, Source health in Setup,
+  and the refresh buttons (they appear once the PC is connected). No-ff merge of `7008446`, trees equal. On that commit: 606 unit tests pass, 0 fail;
+  phone-PC-phone 16 of 16; screens and kick-off 2 of 2. CI on main and Pages green; all 19 changed app files live equal the repo; live site opened
+  in a fresh browser. PC job's clone moved to `87cb966`, `ffcc-rankings.service` updated (UMask). Not tried: real iPhone, real Tailscale address.
+  Rollback: app `git revert -m 1 87cb966`; PC job `git -C ~/.local/share/ffcc-rankings/app checkout --detach daede13`. Owner needed: once.
 - 2026-12-26 release `daede13` (RC5, owner's conditional yes): in redraft leagues Home names the free player who would start for you this
   week, whom he replaces, about how many points he adds and whom to drop. The deadline is the first kick-off among everybody the move
   touches (the add, the starter who goes out, the drop); unknown, provisional or postponed kick-offs warn instead; a drop that locks while
@@ -295,7 +302,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Up to 2026-12-12, before the import: everything listed in `docs/PROJECT.md` under "What it does today".
 
 ## Next
-1. J: the owner's answers below; after a yes, release candidate 1, then candidate 2. Then Sprint 5 with the owner's 37 decisions.
+1. J: finish switching on the refresh. Then Sprint 5 with the owner's 37 decisions.
 
 ## Roadmap detail
 - **A. Housekeeping (small, now):** merge PR #3 (TE premium; merges cleanly into main, 99/99 tests pass on the merge, checked 2026-12-17); delete the five fully merged `claude/` branches; decide the Waiver Alerts workflow.
@@ -303,9 +310,9 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
-- **J, 2026-12-31:** (1) release candidate 1 and move the PC job's clone to it (recommended); (2) PlayerProfiler: may the PC check daily and
-  on demand? Their terms forbid "scraping or similar techniques" and do not mention the CSV export or personal automation. Draft inquiry
-  ready, private, not sent; (3) candidate 2: release it hidden, and set up its own Tailscale node (one sign-in) after (2).
+- **J, 2026-12-31:** sign in the node `ffcc-refresh` (a fresh link: docs/REFRESH.md, set-up 4) and confirm that the PC may download on demand
+  (and daily?) although PlayerProfiler has not been asked: the owner answered "It's ok" on 2026-12-31, not clear whether that means go ahead
+  or ask first. Draft inquiry ready, not sent. The other projects' unconfined Tailscale nodes: passed to Development HQ on the owner's request.
 - **Sprint 5, consolidated (2026-12-28): 37 decisions with recommendations in the private file
   `~/.local/share/ffcc-private/reviews/OWNER-DECISIONS-2026-12-28.md`** (not in this repo: it names leagues). Groups: preview sign-in; the
   design choice; nine draft-order rules per league; seven trade valuation rules; pick forecasting; history archive; FantasyCalc; release of

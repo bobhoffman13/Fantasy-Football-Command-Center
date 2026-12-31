@@ -50,6 +50,20 @@ export function dueGroups(now, state = {}, { force = false, only = null, cadence
   return due;
 }
 
+// When the timer (systemd/ffcc-rankings.timer) next finds this group due; it starts up to 5 minutes later. Asked of the
+// same rule the run itself uses, so what the phone shows cannot drift from what happens. null = not within ten days.
+export const TIMER = { minute: 13, from: 7, to: 22 };
+export function nextCheck(group, now, state = {}, cadence = 'weekly') {
+  const givenUp = triesToday(state, localDate(now)) >= MAX_TRIES_PER_DAY ? localDate(now) : null;
+  for (let day = 0; day < 10; day++) {
+    for (let h = TIMER.from; h <= TIMER.to; h++) {
+      const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + day, h, TIMER.minute);
+      if (t > now && localDate(t) !== givenUp && dueGroups(t, state, { cadence }).includes(group)) return t.getTime();
+    }
+  }
+  return null;
+}
+
 // What is known about each source, apart from its contents. A failed attempt never touches
 // checkedAt (the last SUCCESSFUL look at the provider), and a success clears the failure.
 // result: { ok, error?, rejected? }; rejected = a file came but was not accepted (held back).

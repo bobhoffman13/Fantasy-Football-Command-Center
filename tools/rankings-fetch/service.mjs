@@ -9,7 +9,8 @@
 // that only this user's settings file and this node's `serve` target contain. (A socket file would do without a key,
 // but Tailscale only serves one with administrator rights.) See docs/REFRESH.md.
 //
-//   GET  /v1/status        is the PC there, is refreshing switched on, the running or last job
+//   GET  /v1/status        is the PC there and ready, is refreshing switched on, the running or last job, refreshes left
+//                          today, when each kind may be asked for again and is next checked. Starts nothing, counts nothing
 //   POST /v1/refresh       { "scope": "dynasty" | "weekly" | "all", "id": "<uuid from the phone>" }
 //   GET  /v1/jobs/<id>     one job
 //
@@ -21,26 +22,30 @@
 //   manualLive    true only once on-demand downloads are allowed; default false = refused
 
 import { createServer } from 'node:http';
-import { spawn } from 'node:child_process';
+import { spawn, execFile } from 'node:child_process';
 import { readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { scopeGroups, localDate, COOLDOWN_MS } from './schedule.mjs';
+import { scopeGroups, localDate, nextCheck, triesToday, GROUPS, COOLDOWN_MS, MAX_TRIES_PER_DAY } from './schedule.mjs';
 
-export const LIMITS = { cooldownMs: COOLDOWN_MS, perDay: 6, jobMs: 10 * 60 * 1000, keep: 20 };
+export const LIMITS = { cooldownMs: COOLDOWN_MS, perDay: 6, jobMs: 10 * 60 * 1000, keep: 40 }; // keep: jobs remembered, and the most started in a day whether they count or not
 const KILL_MS = 10000; // a download that does not stop when asked is ended after this
 const FINAL = new Set(['done', 'failed', 'unavailable', 'recent']);
 const ID = /^[0-9a-f-]{16,40}$/i;
 
-export function createRefreshService({ config, root, run, now = () => Date.now(), limits = LIMITS }) {
+export function createRefreshService({ config, root, run, mode = pcMode, now = () => Date.now(), limits = LIMITS }) {
   const FILE = join(root, 'refresh-jobs.json');
   const read = (f, d) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return d; } };
   let jobs = read(FILE, []);
-  if (!Array.isArray(jobs)) jobs = [];
+  jobs = Array.isArray(jobs) ? jobs.filter((j) => j && typeof j === 'object') : [];
+  // One of the day's refreshes is used up only when PlayerProfiler was really asked: not by a refresh that found the PC in gaming
+  // mode or without internet, that got the answer of a scheduled run, or that never arrived. (No mark: from before the mark existed.)
+  const isToday = (j) => localDate(new Date(j.createdAt)) === localDate(new Date(now())), counts = (j) => j.asked !== false && isToday(j);
+  const refreshesLeft = () => (jobs.filter(isToday).length >= limits.keep ? 0 : Math.max(0, limits.perDay - jobs.filter(counts).length));
   const save = () => {
-    jobs = jobs.slice(-limits.keep);
+    jobs = jobs.slice(-limits.keep); // all of today's are among them
     mkdirSync(root, { recursive: true });
     writeFileSync(`${FILE}.tmp`, JSON.stringify(jobs)); renameSync(`${FILE}.tmp`, FILE);
   };
@@ -49,11 +54,26 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
   // A job that was running when the service stopped did not finish: say so instead of waiting for ever.
   for (const j of jobs) if (!FINAL.has(j.state)) Object.assign(j, { state: 'failed', code: 'interrupted', message: 'The refresh was interrupted on the PC. Your last good rankings stay.', endedAt: now() });
   const active = () => jobs.find((j) => !FINAL.has(j.state));
-  const lastCheck = (groups) => { // the oldest successful check among the groups asked for; 0 = never
-    const s = read(join(root, 'state.json'), {});
+  const pcState = () => read(join(root, 'state.json'), {}) || {};
+  const lastCheck = (groups, s = pcState()) => { // the oldest successful check among the groups asked for; 0 = never
     if (s.unpublished) return 0; // checked, but the phone cannot have it yet: let the run publish it
     return Math.min(...groups.map((g) => (g === 'dynasty' ? s.dynastyCheckedAt : s.weeklyDoneAt) || 0));
   };
+
+  // Everything the phone shows before a refresh. Only reads.
+  async function status() {
+    const s = pcState(), t = now(), today = new Date(t), left = refreshesLeft();
+    const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1).getTime();
+    const blocked = !left ? 'limit' : triesToday({ tries: s.jobTries }, localDate(today)) >= MAX_TRIES_PER_DAY ? 'failures' : null;
+    const source = (g) => {
+      const at = (g === 'dynasty' ? s.dynastyCheckedAt : s.weeklyDoneAt) || null, checked = lastCheck([g], s);
+      const free = t >= checked && t - checked < limits.cooldownMs ? checked + limits.cooldownMs : null;
+      return { checkedAt: at, nextAt: nextCheck(g, today, s, config.dynastyCadence), allowedAt: blocked ? tomorrow : free };
+    };
+    const good = jobs.findLast((j) => j.state === 'done');
+    return { ok: true, enabled: config.manualLive === true, job: active() || jobs.at(-1) || null, lastDone: good ? { scope: good.scope, endedAt: good.endedAt } : null, pc: await mode(),
+      allowance: { perDay: limits.perDay, left, resetsAt: tomorrow, blocked }, sources: Object.fromEntries(GROUPS.map((g) => [g, source(g)])), unpublished: !!s.unpublished };
+  }
 
   function request({ scope, id }) {
     const groups = typeof scope === 'string' ? scopeGroups(scope) : null;
@@ -71,11 +91,10 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
       const job = { id, scope, state: 'recent', createdAt: t, endedAt: t, checkedAt: checked, message: `The PC checked ${Math.max(1, Math.round((t - checked) / 60000))} min ago.` };
       return [200, { job }]; // no download, nothing to keep
     }
-    const today = localDate(new Date(t));
-    if (jobs.filter((j) => localDate(new Date(j.createdAt)) === today).length >= limits.perDay) {
-      return [429, { error: 'daily_limit', message: `That is ${limits.perDay} refreshes today, the most allowed. The normal schedule goes on.` }];
+    if (!refreshesLeft()) {
+      return [429, { error: 'daily_limit', message: 'No refreshes are left today. The normal schedule goes on.' }];
     }
-    const job = { id, scope, state: 'waiting', createdAt: t };
+    const job = { id, scope, state: 'waiting', createdAt: t, asked: false };
     jobs.push(job);
     let timer = null;
     const finish = (patch) => { if (FINAL.has(job.state)) return; clearTimeout(timer); Object.assign(job, patch, { endedAt: now() }); trySave(); };
@@ -83,7 +102,7 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
     const begin = () => run(scope, id, (line) => {
       if (FINAL.has(job.state)) return;
       if (FINAL.has(line.state)) return finish(line);
-      if (['checking', 'downloading', 'validating', 'publishing'].includes(line.state)) { Object.assign(job, { state: line.state, file: line.file }); trySave(); }
+      if (['checking', 'downloading', 'validating', 'publishing'].includes(line.state)) { Object.assign(job, { state: line.state, file: line.file, asked: job.asked || line.state === 'checking' }); trySave(); } // 'checking' = signing in to the provider now
     }, () => finish({ state: 'failed', code: 'interrupted', message: 'The refresh stopped before it was finished. Your last good rankings stay.' }));
     // Not started: leave no job behind that would block every later one.
     try { save(); child = begin(); } catch (e) { jobs = jobs.filter((j) => j !== job); trySave(); throw e; }
@@ -114,7 +133,7 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
       return res.end();
     }
     if (!config.allowedUser || req.headers['tailscale-user-login'] !== config.allowedUser) return send(403, { error: 'forbidden' });
-    if (req.method === 'GET' && path === '/v1/status') return send(200, { ok: true, enabled: config.manualLive === true, job: active() || jobs.at(-1) || null });
+    if (req.method === 'GET' && path === '/v1/status') return status().then((s) => send(200, s)).catch((e) => { console.error(e); send(500, { error: 'error', message: 'The PC could not read its state.' }); });
     if (req.method === 'GET' && path.startsWith('/v1/jobs/')) {
       const job = jobs.find((j) => j.id === path.slice(9));
       return job ? send(200, { job }) : send(404, { error: 'unknown_job' });
@@ -132,6 +151,15 @@ export function createRefreshService({ config, root, run, now = () => Date.now()
   });
   server.requestTimeout = 10000;
   return server;
+}
+
+// Whether a download could start now: the same question fetch.mjs asks. The word is one of ai-mode's own, for the phone to explain.
+let asking = null;
+export function pcMode() {
+  asking ??= new Promise((resolve) => {
+    execFile('ai-mode', ['mode'], { timeout: 9000 }, (e, out) => { const word = String(out || '').trim(); resolve({ ready: !e, mode: ['ai', 'testing', 'gaming', 'unsettled'].includes(word) ? word : 'unknown' }); });
+  }).finally(() => setTimeout(() => { asking = null; }, 3000).unref()); // many questions at once start one program
+  return asking;
 }
 
 // The one program it can start: fetch.mjs with a scope from the fixed list. Its own process group, so stopping it reaches everything it runs; the hidden browser is closed by fetch.mjs itself.

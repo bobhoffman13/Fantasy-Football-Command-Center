@@ -8,7 +8,7 @@ Type=simple
 WorkingDirectory=%h/.local/share/ffcc-rankings/app
 Environment=PATH=%h/.nvm/versions/node/v24.22.2/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=%h/.nvm/versions/node/v24.22.2/bin/node tools/rankings-fetch/service.mjs
-Restart=on-failure
+Restart=always
 RestartSec=10
 Nice=10
 NoNewPrivileges=yes

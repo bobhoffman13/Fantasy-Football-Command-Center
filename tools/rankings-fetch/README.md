@@ -40,4 +40,4 @@ without downloading them again.
 After 3 failed runs in a day it stops until the next day. Look in `~/rankings/fetch.log`.
 
 ## Refresh from the phone
-`service.mjs` starts this same tool with `--only=<dynasty|weekly|all>`. Not installed yet; design, setup and limits: `docs/REFRESH.md`.
+`service.mjs` starts this same tool with `--only=<dynasty|weekly|all>`. Installed on the PC; design, setup and limits: `docs/REFRESH.md`.

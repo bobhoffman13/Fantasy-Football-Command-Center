@@ -1,5 +1,5 @@
 // The Dynasty General Manager layer: what a team should do, from the engine's own acceptance logic, never from a list that has to be filled.
-// Pure functions, browser and Node, no network. Invented leagues only; every transaction stays review-only.
+// Pure functions, browser and Node, no network. Used by the invented-league page and by the app's Trade lab; every transaction stays review-only.
 //
 // Rules this file keeps (tested in test/dynasty-proto.test.mjs):
 //  1. A trade is SURFACED only if BOTH desks accept it: YOUR side is always judged by one rule, `ownVerdict` (answer.mjs, next-year gains at 60%), the same rule the
@@ -11,7 +11,7 @@
 import { findTrades, sidesOf, keyOf, isPick, internals } from '../trade/d-trades/trades.mjs';
 import { answer } from '../trade/d-trades/answer.mjs';
 import { buySell } from '../trade/d-trades/targets.mjs';
-import { openLeague, evaluateOffer, partnerView, pickValuer, playerName, nameOf, positionStats, surplusOf, teamView, modeWords, typeSignals, senderCheck, titleOf } from './analysis.mjs';
+import { evaluateOffer, partnerView, pickValuer, playerName, nameOf, positionStats, surplusOf, teamView, modeWords, typeSignals, senderCheck, titleOf } from './analysis.mjs';
 import { funnel } from './funnel.mjs';
 
 const sum = (l, f = (x) => x) => l.reduce((s, x) => s + f(x), 0), whole = (x) => Math.round(x).toLocaleString('en-US'), signed = (x, d = 1) => `${x >= 0 ? '+' : '-'}${Math.abs(x).toFixed(d)}`, pct = (x) => `${Math.round(100 * x)}%`;
@@ -19,12 +19,12 @@ const ACCEPT_THEIRS = ['take', 'ask']; // the answers that count as "this desk w
 export const VALUE_WORDS = {
   market: 'Market price', future: 'Projected future value', utility: 'Value for you', ceiling: 'Acquisition ceiling', floor: 'Selling floor',
 };
-// The two price scales, with fixed labels. Trade-engine price: the invented price list put on the engine's paid-price curve; every verdict, total and headline of a trade
-// is on it. List price: the invented price list's own numbers, the scale of the pick valuation (A, B, C, D). The two are never added or shown side by side without a label.
+// The two price scales, with fixed labels. Trade-engine price: the league's price list put on the engine's paid-price curve; every verdict, total and headline of a trade
+// is on it. List price: that list's own numbers, the scale of the pick valuation (A, B, C, D). The two are never added or shown side by side without a label.
 export const SCALES = { engine: 'trade-engine price', list: 'list price' };
 
 /** The same league opened with another team as the owner: that team's own desk, its own direction, its own limits. */
-export const deskOf = (ctx, rosterId) => (rosterId === ctx.me ? ctx : openLeague(ctx.key, { me: rosterId, params: ctx.params, sims: ctx.sims }));
+export const deskOf = (ctx, rosterId) => (rosterId === ctx.me ? ctx : ctx.reopen({ me: rosterId }));
 
 // ---------------------------------------------------------------- acceptance by both sides
 /**
@@ -66,7 +66,7 @@ export function fiveValues(ctx, key, role = 'acquire') {
   const need = Math.max(P('minLater') * w.price, P('leastLater')), spend = mode === 'build' ? -need : Math.min(P('spend')[mode] * prof.later, rate * gain);
   const ceiling = role === 'acquire' ? Math.max(0, (w.gapMine + spend) / Math.max(1e-9, ratio)) : null, floor = role === 'sell' ? Math.max(0, (w.gapMine + Math.max(need, rate * loss)) / Math.max(1e-9, ratio)) : null;
   return { key: k, kind: 'player', scale: SCALES.engine, label: `${p.name} (${p.pos}, ${p.age ? Math.floor(p.age) : '?'})`, status: 'open', market: w.price, future: w.later, utility: role === 'acquire' ? gain : -loss, utilityUnit: 'line-up points a week', ceiling, floor,
-    notes: ['Market price: the trade-engine price (the invented price list on the engine\'s paid-price curve). Projected future value: what he is expected to be worth in a year (age curve included), not today\'s price.', role === 'acquire' ? `Value for you: the weekly points he would add to your best line-up (${signed(gain)}).` : `Value for you: the weekly points your best line-up would lose without him (${signed(-loss)}).`, 'Ceiling and floor restate the desk\'s own limits (win-now spend, price of a weekly point, smallest worthwhile next-year gain) as a trade-engine price: a rough guide.', 'The ceiling is a per-trade allowance: the most you could spend in ONE trade for him alone. It does not add up across players; two players in one trade share one allowance.'] };
+    notes: [`Market price: the trade-engine price (${ctx.words.priceList} on the engine's paid-price curve). Projected future value: what he is expected to be worth in a year (age curve included), not today's price.`, role === 'acquire' ? `Value for you: the weekly points he would add to your best line-up (${signed(gain)}).` : `Value for you: the weekly points your best line-up would lose without him (${signed(-loss)}).`, 'Ceiling and floor restate the desk\'s own limits (win-now spend, price of a weekly point, smallest worthwhile next-year gain) as a trade-engine price: a rough guide.', 'The ceiling is a per-trade allowance: the most you could spend in ONE trade for him alone. It does not add up across players; two players in one trade share one allowance.'] };
 }
 
 // ---------------------------------------------------------------- one concrete trade, presented
@@ -137,14 +137,16 @@ export async function present(ctx, p, acc) {
  * The best realistic things this team can do. At most `top` (3), fewer when fewer pass; each a concrete trade, or a hold with its reason.
  * Returns { items, none, searched: { found, bothSides, ... }, acquire, sell }. `none` is set exactly when items is empty and says why.
  */
-export async function opportunitiesFor(ctx, { top = 3, look = 40 } = {}) {
+export async function opportunitiesFor(ctx, { top = 3, look = 40, onStep = () => {} } = {}) {
+  onStep('Searching your trades');
   const { D, me } = ctx, stats = {}, mineFound = findTrades(D, { show: look, repeat: 2, stats }), refused = { yours: 0, neither: 0, receiver: 0, illegal: 0, qb: 0 }, seen = new Set(), cands = [];
   // Two sources of candidates, one acceptance test. 1) your own search (best for you; the partner's reasons are only the engine's ordinal "plausible" there).
   // 2) every other manager's own search for what it would send to you (best for them). A trade is asked about once however it was found.
   const add = (trade, partner, source, goal = null) => { const key = tradeKeyOf(trade); if (seen.has(key)) return; seen.add(key); cands.push({ trade, partner, source, goal, key }); };
   for (const p of mineFound) add(p.trade, p.partner, 'yours', p.goal);
-  const theirs = await incomingFor(ctx, { perSender: 6 }); for (const x of theirs) add(x.from.trade, x.partner, 'theirs', x.from.goal);
+  const theirs = await incomingFor(ctx, { perSender: 6, onStep }); for (const x of theirs) add(x.from.trade, x.partner, 'theirs', x.from.goal);
   const pool = [];
+  onStep('Asking both sides about each trade');
   for (const c of cands) {
     const acc = acceptance(ctx, c.trade, c.partner);
     c.acc = acc; if (acc.ok) pool.push({ ...c, acc, head: heavyKey(D, c.trade), mineKey: lightKey(D, c.trade, me) }); else if (!acc.legal) refused.illegal++; else if (!acc.keepsQb) refused.qb++; else if (!acc.yours) refused.yours++; else if (!acc.youWouldSend && !acc.theyWouldSend) refused.neither++; else refused.receiver++;
@@ -155,7 +157,7 @@ export async function opportunitiesFor(ctx, { top = 3, look = 40 } = {}) {
   const ordered = []; if (ctx.mode === 'middle') { for (let i = 0; i < Math.max(...byGoal.map((l) => l.length), 0); i++) for (const l of byGoal) if (l[i]) ordered.push(l[i]); } else ordered.push(...byGoal.flat());
   const chosen = [], partners = new Set(), heads = new Set(), byMove = [...ordered.filter((x) => x.acc.via === 'you propose'), ...ordered.filter((x) => x.acc.via !== 'you propose')]; // what you can propose yourself first
   for (const x of byMove) { if (chosen.length >= top) break; if (partners.has(x.partner) || heads.has(x.head) || heads.has(x.mineKey)) continue; chosen.push(x); partners.add(x.partner); heads.add(x.head); heads.add(x.mineKey); }
-  const items = []; for (const x of chosen) items.push({ type: 'trade', source: x.source, ...(await present(ctx, { trade: x.trade, partner: x.partner, goal: x.goalNow, others: null }, x.acc)) });
+  const items = []; for (const x of chosen) onStep(`Checking trade ${items.length + 1} of ${chosen.length}`), items.push({ type: 'trade', source: x.source, ...(await present(ctx, { trade: x.trade, partner: x.partner, goal: x.goalNow, others: null }, x.acc)) });
   // worth acquiring / selling: the pieces that appear in the most trades that both sides accept (never a piece that appears in none)
   const count = (sideOf) => { const m = new Map(); for (const x of pool) for (const a of sidesOf(x.trade).get(me)[sideOf]) m.set(keyOf(a), (m.get(keyOf(a)) ?? 0) + 1); return [...m].sort((a, b) => b[1] - a[1]).slice(0, 4); };
   const acquire = count('gets').map(([key, n]) => ({ n, ...fiveValues(ctx, key, 'acquire') })), sell = count('gives').map(([key, n]) => ({ n, ...fiveValues(ctx, key, 'sell') }));
@@ -171,7 +173,7 @@ export async function opportunitiesFor(ctx, { top = 3, look = 40 } = {}) {
       break;
     } }
   const searched = { engine: stats, yours: mineFound.length, theirs: theirs.length, candidates: cands.length, acceptedByBoth: pool.length, refused, shown: items.filter((i) => i.type === 'trade').length, counters: items.filter((i) => i.counter).length, found: cands.length };
-  return { items, hold, searched, acquire, sell, pool, none: items.some((i) => i.type === 'trade') ? null : await whyNone(ctx, searched) };
+  return { items, hold, searched, acquire, sell, pool, none: items.some((i) => i.type === 'trade') ? null : (onStep('Working out why there is no trade'), await whyNone(ctx, searched)) };
 }
 const tradeKeyOf = (trade) => trade.legs.map((l) => `${l.from}>${l.to}:${l.assets.map(keyOf).sort().join('+')}`).sort().join('|');
 const priceOf = (D, a) => D.worth(a).price, heavyOf = (D, l) => l.reduce((a, b) => (priceOf(D, b) > priceOf(D, a) ? b : a));
@@ -197,10 +199,10 @@ export async function whyNone(ctx, searched = null) {
 /** Each other team searches (with its own desk) for what it would send to this team; this team's desk answers each. A census of what could arrive, not a forecast. */
 /** Let the browser paint and answer taps between slow steps (one macrotask turn; harmless in Node). */
 const breathe = () => new Promise((r) => setTimeout(r, 0));
-export async function incomingFor(ctx, { perSender = 3 } = {}) {
+export async function incomingFor(ctx, { perSender = 3, onStep = () => {} } = {}) {
   const { me, D } = ctx, out = [];
   for (const t of D.L.teams) {
-    if (t.rosterId === me) continue; await breathe(); const sx = deskOf(ctx, t.rosterId);
+    if (t.rosterId === me) continue; onStep(`Looking at what ${t.name} would offer`); await breathe(); const sx = deskOf(ctx, t.rosterId);
     for (const p of findTrades(sx.D, { partners: [me], show: perSender })) {
       const sd = sidesOf(p.trade), give = sd.get(me).gives.map(keyOf), get = sd.get(me).gets.map(keyOf), key = `${t.rosterId}:${give.sort().join('+')}>${get.sort().join('+')}`;
       if (out.some((x) => x.key === key)) continue;
@@ -237,35 +239,8 @@ export function glance(ctx) {
 }
 const ord = (k) => (k % 10 === 1 && k % 100 !== 11 ? 'st' : k % 10 === 2 && k % 100 !== 12 ? 'nd' : k % 10 === 3 && k % 100 !== 13 ? 'rd' : 'th');
 
-// ---------------------------------------------------------------- scenarios: realistic offers of each of the four decisions
-const WANT = { accept: 'Accept', counter: 'Counter', hold: 'Hold', reject: 'Reject' };
-const KEEP = { accept: 'The offer helps you as it stands.', counter: 'Close, but not good enough as it stands: a changed offer would work for both sides.', hold: 'A no today that the engine itself says depends on something you have not decided (your direction, or how much of a price gap lasts).', reject: 'The offer hurts you, and no change of one or two pieces the engine tried works for both sides.' };
-/**
- * A deterministic search through the invented leagues for `per` realistic examples of each decision. Offers come from the other managers' own searches (incomingFor); every
- * answer is the engine's (evaluateOffer). The decision for a "no" is hold when the engine says it flips under your other direction or across the measured range of what lasts; otherwise reject.
- * `onProgress` is optional. Returns { list: [{ decision, league, me, partner, evaluation, ctx }], missing: [decision] }.
- */
-export async function findScenarios(params, { per = 2, leagues = [['sf-tep', 12], ['oneqb', 10]], sims, onProgress = null } = {}) {
-  const got = { accept: [], counter: [], hold: [], reject: [] }, full = () => Object.values(got).every((l) => l.length >= per);
-  outer: for (const [key, n] of leagues) for (let me = 1; me <= n; me++) {
-    await breathe(); const ctx = openLeague(key, { me, params, ...(sims ? { sims } : {}) }); onProgress?.(`${key} team ${me}`);
-    for (const x of await incomingFor(ctx, { perSender: 3 })) {
-      // the README's sender check first (cheap): an offer its sender would hardly send is not a realistic example, so it is not even answered
-      if (!senderCheck(ctx, { partner: x.partner, give: x.give, get: x.get, plaus: ctx.D.plausibility(ctx.D.evaluate(x.from.trade, { method: 'linear' })[x.partner]) }).ok) continue;
-      const shallow = await evaluateOffer(ctx, { partner: x.partner, give: x.give, get: x.get }, { deep: false }), first = shallow.say === 'take' ? 'accept' : shallow.say === 'ask' || shallow.say === 'change' ? 'counter' : shallow.say === 'no' ? 'no' : null;
-      if (!first || !shallow.sender?.ok) continue;
-      const want = first === 'no' ? null : first; if (want && got[want].length >= per) continue;
-      if (got[want ?? 'hold'].length >= per && got.reject.length >= per && first === 'no') continue;
-      if ([...Object.values(got).flat()].some((s) => s.league === key && s.me === me && s.partner === x.partner)) continue; // one example per pair of teams
-      if (first === 'no' && got.counter.length >= per && got.reject.length >= per) { // only a hold can still be used: look for a flip first, without the one-change search
-        const pre = await evaluateOffer(ctx, { partner: x.partner, give: x.give, get: x.get }, { search: false }); if (verdictOf(pre) !== 'hold') continue; }
-      const ev = await evaluateOffer(ctx, { partner: x.partner, give: x.give, get: x.get }), d = verdictOf(ev);
-      if (got[d] && got[d].length < per) got[d].push({ decision: d, league: key, me, partner: x.partner, evaluation: ev, ctx });
-      if (full()) break outer;
-    }
-  }
-  return { list: ['accept', 'reject', 'hold', 'counter'].flatMap((d) => got[d]), missing: Object.entries(got).filter(([, l]) => l.length < per).map(([d]) => d), WANT, KEEP, headingOf };
-}
+// ---------------------------------------------------------------- the words for each decision
+export const KEEP = { accept: 'The offer helps you as it stands.', counter: 'Close, but not good enough as it stands: a changed offer would work for both sides.', hold: 'A no today that the engine itself says depends on something you have not decided (your direction, or how much of a price gap lasts).', reject: 'The offer hurts you, and no change of one or two pieces the engine tried works for both sides.' };
 /** For a counter: what the owner's rules were short by, and what the changed offer brings (the engine's own figures). null when the offer has no counter. */
 export function shortfallOf(ev) {
   const c = ev.columns?.counter, g = ev.answers?.gap; if (!c || !g) return null;

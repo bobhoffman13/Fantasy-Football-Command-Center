@@ -3,7 +3,8 @@
 // here: it comes from the engine (analysis.evaluateOffer -> prototypes/trade answer.mjs). If the engine disagrees with the lesson we intended, the screen shows what it
 // said and says so (`agrees: false`); nothing is bent to fit.
 import * as desk from '../trade/d-trades/desk.mjs';
-import { openLeague, evaluateOffer, lineupOf, nameOf, playerName, teamView } from './analysis.mjs';
+import { evaluateOffer, lineupOf, nameOf, playerName, teamView } from './analysis.mjs';
+import { openLeague } from './invented.mjs';
 
 const sum = (l, f = (x) => x) => l.reduce((s, x) => s + f(x), 0);
 const price = (ctx, a) => ctx.D.worth(a).price;

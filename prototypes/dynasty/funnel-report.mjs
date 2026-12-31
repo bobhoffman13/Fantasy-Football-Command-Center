@@ -1,7 +1,7 @@
 // Prints the measured numbers behind OPPORTUNITIES.md (node prototypes/dynasty/funnel-report.mjs > numbers.json). Invented leagues, no network.
 import { readFileSync } from 'node:fs';
 import { loadParams } from './params.mjs';
-import { openLeague } from './analysis.mjs';
+import { openLeague } from './invented.mjs';
 import { runInbox } from './scenarios.mjs';
 import { funnel, GATES, SHAPES } from './funnel.mjs';
 import { opportunitiesFor, incomingFor, verdictOf } from './opportunities.mjs';

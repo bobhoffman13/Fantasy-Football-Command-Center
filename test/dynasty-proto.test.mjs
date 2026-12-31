@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadParams } from '../prototypes/dynasty/params.mjs';
-import { openLeague, typeSignals, teamView, targetsView, evaluateOffer, picksView, clearCaches, confidenceOf, startersNeeded, counterSearch, gapsOf, borderOf } from '../prototypes/dynasty/analysis.mjs';
+import { openLeague, clearCaches } from '../prototypes/dynasty/invented.mjs';
+import { typeSignals, teamView, targetsView, evaluateOffer, picksView, confidenceOf, startersNeeded, counterSearch, gapsOf, borderOf } from '../prototypes/dynasty/analysis.mjs';
 import { SCENARIOS, runScenario, runInbox } from '../prototypes/dynasty/scenarios.mjs';
 import { LEAGUE_SPECS, buildLeague } from '../prototypes/dynasty/leagues.mjs';
 
@@ -252,7 +253,8 @@ test('invented data only: no real names leak into the league files', () => {
 });
 
 // ---- 9. Dynasty General Manager layer: opportunities, scenarios, five values, no-opportunity reasons (prototypes/dynasty/opportunities.mjs, funnel.mjs, OPPORTUNITIES.md)
-import { opportunitiesFor, acceptance, findScenarios, shortfallOf, fiveValues, glance, deskOf, verdictOf } from '../prototypes/dynasty/opportunities.mjs';
+import { findScenarios } from '../prototypes/dynasty/invented.mjs';
+import { opportunitiesFor, acceptance, shortfallOf, fiveValues, glance, deskOf, verdictOf } from '../prototypes/dynasty/opportunities.mjs';
 import { funnel, GATES } from '../prototypes/dynasty/funnel.mjs';
 import { setPickFactors, pickFactors, DEFAULT_FACTORS, evaluateOffer as evalOffer } from '../prototypes/dynasty/analysis.mjs';
 import { answer } from '../prototypes/trade/d-trades/answer.mjs';

@@ -1,9 +1,10 @@
 // The page: draws what analysis.mjs computes. No network access except reading this repository's own static files (the engine parameters).
 import { loadParams } from './params.mjs';
-import { chanceWords, pointsGap, openLeague, setPickFactors, pickFactors, DEFAULT_FACTORS, teamView, targetsView, compareModes, evaluateOffer, rosterRows, picksOf, teamList, typeSignals, LABELS, TEAM_TYPES, modeWords, nameOf, playerName } from './analysis.mjs';
+import { chanceWords, pointsGap, setPickFactors, pickFactors, DEFAULT_FACTORS, teamView, targetsView, evaluateOffer, rosterRows, picksOf, teamList, typeSignals, LABELS, modeWords, nameOf, playerName } from './analysis.mjs';
+import { openLeague, compareModes, findScenarios, TEAM_TYPES } from './invented.mjs';
 import { SCENARIOS, runScenario, runInbox } from './scenarios.mjs';
 import { LEAGUE_SPECS, LEAGUE_KEYS, INVENTED } from './leagues.mjs';
-import { opportunitiesFor, findScenarios, glance, shortfallOf, VERDICTS, VALUE_WORDS, SCALES, headingOf } from './opportunities.mjs';
+import { opportunitiesFor, glance, shortfallOf, VERDICTS, VALUE_WORDS, SCALES, headingOf } from './opportunities.mjs';
 import * as desk from '../trade/d-trades/desk.mjs';
 
 const $ = (s) => document.querySelector(s), main = $('#main'), nav = $('#nav');

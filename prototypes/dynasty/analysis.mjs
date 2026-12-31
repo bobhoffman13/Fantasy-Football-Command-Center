@@ -1,7 +1,7 @@
-// The prototype's brain: opens a synthetic league with the REAL trade engine (prototypes/trade) and turns its numbers into what a manager reads.
+// The GM brain, shared by the invented-league page (invented.mjs opens its leagues) and the app's Trade lab (js/lib/gm.js opens the real one): opens a league with the REAL trade engine (prototypes/trade) and turns its numbers into what a manager reads.
 // Pure functions, browser and Node, no network. Nothing here invents a valuation: every number comes from the engine (adapter, desk, answer, targets, pick valuation);
 // this file only arranges it, ranks teams against each other, and writes it down in words. Anything that is a choice of this prototype is marked JUDGEMENT.
-import { buildTradeLab, comparePicks, marketPickValue, weeksPlayedOf, judgeOffer } from '../../js/lib/tradelab.js';
+import { comparePicks, marketPickValue, weeksPlayedOf, judgeOffer } from '../../js/lib/tradelab.js';
 import * as desk from '../trade/d-trades/desk.mjs';
 import * as picksMod from '../trade/c-picks/picks.mjs';
 import * as valuation from '../trade/c-picks/valuation.mjs';
@@ -11,34 +11,29 @@ import { teamDirection, effectsOf, LABELS, CUTS } from '../trade/d-trades/direct
 import { buySell } from '../trade/d-trades/targets.mjs';
 import { findTrades, label as assetLabel } from '../trade/d-trades/trades.mjs';
 import { rosterNotes } from '../trade/d-trades/context.mjs';
-import { buildLeague, pickRows, TEAM_TYPES } from './leagues.mjs';
 
-export { LABELS, TEAM_TYPES };
+export { LABELS };
 export const SIMS = 300; // season simulations behind every title chance (the research lab uses 1,500)
 const MODE_WORDS = { contend: 'win now', middle: 'in between', build: 'build for later' };
 export const modeWords = (m) => MODE_WORDS[m] ?? m;
 const round = (x) => Math.round(x), whole = (x) => Math.round(x).toLocaleString('en-US'), signed = (x, d = 1) => `${x >= 0 ? '+' : '-'}${Math.abs(x).toFixed(d)}`, sum = (l, f = (x) => x) => l.reduce((s, x) => s + f(x), 0);
-// The engine's texts name the real price list; in this prototype every price is invented, so the name is never used for them.
-export const invented = (t) => String(t).replace(/FantasyCalc's own/g, "the real list's own").replace(/FantasyCalc values/g, 'Invented price-list values').replace(/FantasyCalc/g, 'the invented price list');
 const pct = (x) => `${Math.round(100 * x)}%`;
 const ord = (k) => `${k}${k % 10 === 1 && k % 100 !== 11 ? 'st' : k % 10 === 2 && k % 100 !== 12 ? 'nd' : k % 10 === 3 && k % 100 !== 13 ? 'rd' : 'th'}`;
 
 // ---------------------------------------------------------------- opening a league
-const builtCache = new Map(), deskCache = new Map();
-export function clearCaches() { builtCache.clear(); deskCache.clear(); }
-
-// key: 'sf-tep' | 'oneqb'. me: roster id. direction: a LABELS key chosen by the owner, or null. scenario: 'contend' | 'build' | null (a what-if for the mode, label untouched).
-export function openLeague(key, { me = 1, params, direction = null, scenario = null, sims = SIMS } = {}) {
-  const bk = `${key}|${me}`; let lg = builtCache.get(bk);
-  if (!lg) { const made = buildLeague(key, { me, curves: params.ppg }), built = buildTradeLab(made.input); if (!built.ok) throw new Error(built.reason); lg = { made, built }; builtCache.set(bk, lg); }
-  const { made, built } = lg, rows = pickRows(key), market = marketPickValue(built, rows, params.picks, { desk, picksMod, leagueMod });
-  const make = (modes) => { const k = `${bk}|${JSON.stringify(modes)}|${sims}`; let D = deskCache.get(k); if (!D) { D = desk.createTradeDesk(built.L, { me: built.me, week: built.week, inSeason: built.inSeason, aging: params.aging, picks: params.picks, sims, list: built.list, views: built.views, modes, ...(market ? { pickValue: market.pickValue } : {}) }); deskCache.set(k, D); } return D; };
+// source: where a league comes from. { key, params, rows (pick rows of the price list), forTeam(rosterId) -> the built league with that team as owner, desks: Map,
+// words: { priceList }, scrub(text) -> the engine's text in this source's words, teamTypes, spec }. The invented page and the app each make their own.
+// me: roster id. direction: a LABELS key chosen by the owner, or null. scenario: 'contend' | 'build' | null (a what-if for the mode, label untouched).
+export function openContext(source, { me, direction = null, scenario = null, sims = SIMS } = {}) {
+  const { params, rows } = source, built = source.forTeam(me), market = marketPickValue(built, rows, params.picks, { desk, picksMod, leagueMod });
+  const make = (modes) => { const k = `${me}|${JSON.stringify(modes)}|${sims}`; let D = source.desks.get(k); if (!D) { D = desk.createTradeDesk(built.L, { me: built.me, week: built.week, inSeason: built.inSeason, aging: params.aging, picks: params.picks, sims, list: built.list, views: built.views, modes, ...(market ? { pickValue: market.pickValue } : {}) }); source.desks.set(k, D); } return D; };
   let D = make({}); const read = teamDirection(D, built.me, { override: direction });
   const mode = scenario ?? read.mode;
   if (mode !== D.profile(built.me).mode) D = make({ [built.me]: mode });
   if (market) for (const t of built.L.teams) for (const p of D.team.get(t.rosterId)?.picks ?? []) D.worth(p); // every pick priced once, so the pick counts are complete
   const dir = { ...read, mode, effects: effectsOf(D, mode), scenario, border: borderOf(D, built.me, { chosen: !!scenario || read.overridden }) };
-  return { key, me: built.me, built, D, dir, mode, market, rows, params, teamTypes: made.teamTypes, spec: made.spec, names: new Map(built.L.teams.map((t) => [t.rosterId, t.name])), mods: { picksMod, leagueMod, valuation }, direction, sims };
+  const reopen = (o = {}) => openContext(source, { me, direction: null, scenario: null, sims, ...o });
+  return { key: source.key, me: built.me, built, D, dir, mode, market, rows, params, teamTypes: source.teamTypes ?? {}, spec: source.spec ?? null, names: new Map(built.L.teams.map((t) => [t.rosterId, t.name])), mods: { picksMod, leagueMod, valuation }, direction, sims, words: source.words, scrub: source.scrub, reopen };
 }
 export const nameOf = (ctx, id) => ctx.names.get(id) ?? `Team ${id}`;
 export const playerName = (ctx, id) => ctx.D.who(String(id))?.name ?? String(id);
@@ -136,7 +131,7 @@ export function picksView(ctx, factors = active) {
     return { key: r.key, label: r.label, from: r.from, fromName: nameOf(ctx, r.from), status: 'open', season: +r.key.split('.')[0], round: +r.key.split('.')[1], market: v.methods.A, price: v.methods.D, expected: v.methods.B, experimental: v.methods.C, utility: v.utility.value, factor: v.utility.factor, ceiling: v.ceiling.value, floor: v.floor.value, confidence: v.confidence, sure, expectedSlot: v.expectedSlot, notes: v.reasons, text: r.text };
   });
   const state = mine.count >= avg * 1.4 || mine.rank <= 2 ? 'substantial' : mine.count <= avg * 0.5 ? 'lacking' : 'typical';
-  return { rows: rows.map((r) => ({ ...r, notes: (r.notes ?? []).map(invented) })), notes: (cmp?.notes ?? []).map(invented), mine, capital: cap, average: avg, state, own: (team.picks ?? []).filter((p) => p.origRosterId === ctx.me).length, held: (team.picks ?? []).length, ranked: cap.length };
+  return { rows: rows.map((r) => ({ ...r, notes: (r.notes ?? []).map(ctx.scrub) })), notes: (cmp?.notes ?? []).map(ctx.scrub), mine, capital: cap, average: avg, state, own: (team.picks ?? []).filter((p) => p.origRosterId === ctx.me).length, held: (team.picks ?? []).length, ranked: cap.length };
 }
 
 // ---------------------------------------------------------------- the team view
@@ -171,13 +166,6 @@ export function teamView(ctx) {
   return { me, name: mine.name, record: mine.record, type: ctx.teamTypes[me], sig, direction, window: windowOf(sig), positions, aging, avgDrift: avg, mode: ctx.mode,
     lineup: { ...lineup, rank: lineupRank, of: n, points: mineP.lineup, benchRank, benchPoints: benchSum(lineup), bench: lineup.bench.slice(0, 5), playoffs: mineP.playoffs, title: mineP.title, rosterLimit: D.limit, active: D.active(mine).length, taxi: mine.taxi.length, ir: mine.reserve.length },
     picks, leagueTitle: allP.map((p) => ({ id: p.rosterId, title: p.title })), ranks: { now: sig.nowRank, later: sig.laterRank, n }, notes: built.notes };
-}
-
-// How the label changes the recommendations: the same buy and sell search under win-now and under build mode, side by side.
-export function compareModes(key, me, params, opts = {}) {
-  const out = {};
-  for (const mode of ['contend', 'build']) { const ctx = openLeague(key, { me, params, direction: opts.direction ?? null, scenario: mode }), bs = buySell(ctx.D, { top: 3 }); out[mode] = { mode, effects: ctx.dir.effects, sell: bs.sell.map((r) => ({ name: r.name, pos: r.pos, age: r.age })), buy: bs.buy.map((r) => ({ name: r.name, pos: r.pos, age: r.age, team: r.team })), note: bs.note }; }
-  return out;
 }
 
 // ---------------------------------------------------------------- confidence, from the engine's own uncertainty (never manufactured)
@@ -260,7 +248,7 @@ export async function evaluateOffer(ctx, { partner, give, get, alt = null }, { d
     columns.counter = { ...sideSummary(ctx, cs, { later: cs.longTerm.price12 }, deep ? D.evaluate(counter.ask.trade)[me] : null), trade: counter.ask.trade, give: what(cside.gives), get: what(cside.gets), settle: counter.settle?.key !== counter.ask.key ? counter.settle : null, level: counter.ask.level, change: rosterChange(ctx, counter.ask.trade, cs.utility) }; }
   const pv = pickValuer(ctx), pickConf = [...desk.sidesOf(offer).get(me).gives, ...desk.sidesOf(offer).get(me).gets].filter(desk.isPick).map((p) => pv(p)).filter((v) => v.status === 'open').map((v) => v.confidence);
   const sender = senderCheck(ctx, { partner, give, get, plaus });
-  j.values.market.text = `A. Market today: you send ${whole(j.values.market.give)}, you get ${whole(j.values.market.get)} at trade-engine prices (this prototype's invented price list put on the engine's paid-price curve).`; j.lines = j.lines.map(invented); j.notes = j.notes.map(invented);
+  j.values.market.text = `A. Market today: you send ${whole(j.values.market.give)}, you get ${whole(j.values.market.get)} at trade-engine prices (${ctx.words.priceList} put on the engine's paid-price curve).`; j.lines = j.lines.map(ctx.scrub); j.notes = j.notes.map(ctx.scrub);
   const adv = await advise(ctx, { j, r, e, change, plaus, partner, counter, pickConf, offerKeys: { partner, give, get }, deep, search, title });
   // a no for which the one-piece search found a change that works for both sides: that change is the counter column (the engine's own two-step search did not reach it)
   const w = adv.counterSearch?.works?.[0];
@@ -322,7 +310,7 @@ export function senderCheck(ctx, { partner, give, get, plaus }) {
 
 // The same offer asked again under the other mode (win now against build), with the engine's own answer and what separates the two.
 async function flipOf(ctx, { partner, give, get }, now) {
-  const alt = ctx.mode === 'contend' ? 'build' : 'contend', ctx2 = openLeague(ctx.key, { me: ctx.me, params: ctx.params, direction: ctx.direction, scenario: alt, sims: ctx.sims }), ev = await evaluateOffer(ctx2, { partner, give, get }, { deep: false });
+  const alt = ctx.mode === 'contend' ? 'build' : 'contend', ctx2 = ctx.reopen({ direction: ctx.direction, scenario: alt }), ev = await evaluateOffer(ctx2, { partner, give, get }, { deep: false });
   const altName = alt === 'contend' ? 'win now' : 'build for later', mineName = ctx.mode === 'contend' ? 'win now' : ctx.mode === 'build' ? 'build for later' : 'in between';
   if (ev.say === 'impossible') return { mode: alt, say: 'impossible', text: `As a ${altName} team the offer would still be impossible.` };
   const P = ctx2.D.params, a = ev.raw.sides[ctx2.me], m = a.mode;
@@ -358,7 +346,7 @@ async function advise(ctx, { j, r, e, change, plaus, partner, counter, pickConf,
   if (change.reserve.length) giving.push(`Goes on injured reserve: ${change.reserve.join(', ')}.`);
   if (s.gives.some(desk.isPick)) giving.push('Draft picks leave with their original owner stated: whose pick it is decides what it is worth.');
   if (title && (title.clear || Math.abs(title.change) >= 0.005)) giving.push(`Title chance (season simulation): ${title.text}.`);
-  if (ctx.dir.border?.mode.borderline && r.say !== 'impossible' && deep) { const other = ctx.dir.border.mode.other, c2 = openLeague(ctx.key, { me, params: ctx.params, direction: ctx.direction, scenario: other, sims: ctx.sims }), alt = await evaluateOffer(c2, offerKeys, { deep: false }); modeBorder = { other, say: alt.say, same: alt.say === r.say }; }
+  if (ctx.dir.border?.mode.borderline && r.say !== 'impossible' && deep) { const other = ctx.dir.border.mode.other, c2 = ctx.reopen({ direction: ctx.direction, scenario: other }), alt = await evaluateOffer(c2, offerKeys, { deep: false }); modeBorder = { other, say: alt.say, same: alt.say === r.say }; }
   // 4. what could change it: the engine re-run under the other mode, the break-even numbers, and the sources that bear on THIS answer
   const gap = gapsOf(D, e, later), goalGap = gap.best, flips = [], change5 = [];
   let counterSearchResult = null;

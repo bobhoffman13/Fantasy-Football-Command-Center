@@ -102,8 +102,8 @@ export function beyondYear(ctx, trade) {
   const { D, me } = ctx, sd = sidesOf(trade).get(me), keep = (l) => { const y1 = sum(l, (a) => D.worth(a).engine.longTerm.price12); return y1 > 0 ? sum(l, (a) => D.worth(a).engine.longTerm.price24) / y1 : null; };
   const men = (l) => l.filter((a) => !isPick(a)), pk = (l) => l.filter(isPick);
   const say = (picks, players, picksOut) => { const a = keep(picks), b = keep(players); if (a === null || b === null) return null;
-    const who = picksOut ? ['the picks you send', 'the players you get'] : ['the picks you get', 'the players you send'], worse = picksOut ? b < a : a < b;
-    return { picks: a, players: b, picksOut, text: `Beyond next year: in the second year (the engine's 24-month figures against its 12-month ones) ${who[0]} go to about ${pct(a)} of their next-year value and ${who[1]} to about ${pct(b)}, so ${worse ? (picksOut ? 'the cost of this trade keeps growing after the first year' : 'the gain from this trade keeps growing after the first year') : 'the difference does not grow after the first year'}.` }; };
+    const who = picksOut ? ['the picks you send', 'the players you get'] : ['the picks you get', 'the players you send'], grows = a > b; // picks that hold more than the players: a growing cost for who sends them, a growing gain for who gets them
+    return { picks: a, players: b, picksOut, text: `Beyond next year: in the second year (the engine's 24-month figures against its 12-month ones) ${who[0]} go to about ${pct(a)} of their next-year value and ${who[1]} to about ${pct(b)}, so ${grows ? (picksOut ? 'the cost of this trade keeps growing after the first year' : 'the gain from this trade keeps growing after the first year') : 'the difference does not grow after the first year'}.` }; };
   if (pk(sd.gives).length && men(sd.gets).length) return say(pk(sd.gives), men(sd.gets), true);
   if (pk(sd.gets).length && men(sd.gives).length) return say(pk(sd.gets), men(sd.gives), false);
   const out = keep(sd.gives), inn = keep(sd.gets); if (out === null || inn === null) return null;
@@ -116,9 +116,10 @@ export async function present(ctx, p, acc) {
   const ev = await evaluateOffer(ctx, { partner, give: give.map(keyOf), get: get.map(keyOf) }), k = kindOf(ctx, give, get);
   const a = ev.answers, partnerName = nameOf(ctx, partner), t = titleOf(D, e), tp = titleOf(D, e, partner), counter = acc?.counter && ev.columns.counter ? { give: ev.columns.counter.give, get: ev.columns.counter.get } : null;
   const send = `send ${names(ctx, give).join(' + ')}, get ${names(ctx, get).join(' + ')}`;
-  const answers = { ...a, do: counter ? `Counter: propose to ${partnerName} the better version first (send ${counter.give.join(' + ')}, get ${counter.get.join(' + ')}). The trade as it stands (${send}) is still worth doing if they refuse.`
-    // "they propose": their own reckoning would send it, but as an offer from you their desk does not say yes. Never worded as a proposal that will be accepted.
-    : acc?.via === 'they propose' ? `Do not count on a yes if you send this yourself: ${partnerName} would propose it by their own reckoning, but answering it as an offer from you their desk says "${acc.theirs}". If they offer it, take it (${send}). You can mention your interest; sending it as it stands will likely bring a request for a change.`
+  const better = counter ? `send ${counter.give.join(' + ')}, get ${counter.get.join(' + ')}` : null;
+  // "they propose" comes first: their own reckoning would send it, but as an offer from you their desk does not say yes. Never worded as a proposal that will be accepted.
+  const answers = { ...a, do: acc?.via === 'they propose' ? `Do not count on a yes if you send this yourself: ${partnerName} would propose it by their own reckoning, but answering it as an offer from you their desk says "${acc.theirs}". If they offer it, ${better ? `ask for the better version first (${better}); if they refuse, take it as it stands (${send})` : `take it (${send})`}. You can mention your interest; sending it as it stands will likely bring a request for a change.`
+    : counter ? `Counter: propose to ${partnerName} the better version first (${better}). The trade as it stands (${send}) is still worth doing if they refuse.`
     : `Propose to ${partnerName}: ${send}.` };
   if (acc?.via === 'they propose') answers.theyAgree = [`Only if the offer comes from them: their desk would send this trade, but asked to answer it as an offer it says "${acc.theirs}" (an offer from someone else is counted more carefully than one's own idea).`, ...answers.theyAgree];
   const beyond = beyondYear(ctx, p.trade); if (beyond) answers.givingUp = [...answers.givingUp, beyond.text];

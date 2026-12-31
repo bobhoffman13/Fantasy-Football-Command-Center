@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { buildTradeLab } from '../prototypes/trade/adapter.mjs';
 import { createGm } from '../js/lib/gm.js';
 import { createGmClient, Cancelled } from '../js/lib/gmclient.js';
+import { LABELS } from '../prototypes/trade/d-trades/direction.mjs';
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const F = (p) => read(`./smoke/fixtures/${p}`);
@@ -90,4 +91,54 @@ test('the client: without a worker it runs here, a worker that fails to start fa
   class Silent { postMessage() {} terminate() { terminated += 100; } }
   const gone = createGmClient(init, { WorkerClass: Silent }), pending = gone.call('team');
   gone.dispose(); await assert.rejects(pending, Cancelled); assert.ok(terminated >= 100);
+});
+
+test('from the league\'s play-offs on, and in the NFL\'s own, everything is about next season and says so', { timeout: 120_000 }, async () => {
+  const settings = F('leagues-2026.json')[0].settings, start = Number(settings.playoff_week_start) || 15;
+  for (const state of [{ season_type: 'regular', week: start + 1 }, { season_type: 'regular', week: 18 }, { season_type: 'post', week: 1 }, { season_type: 'post', week: 4 }]) {
+    const b = built({ state }), name = JSON.stringify(state);
+    assert.deepEqual([b.playoffs, b.offseason, b.inSeason], [true, true, false], name);
+    const team = gmFor(b).team();
+    assert.match(team.plan, /play-offs are under way, so everything here is about next season/, name); assert.equal(team.blocked, null);
+  }
+  const first = built({ state: { season_type: 'regular', week: start } });
+  assert.deepEqual([first.playoffs, first.inSeason], [false, true], 'the engine still knows the first play-off week');
+  assert.ok(gmFor(first).team().title);
+  const b = built({ state: { season_type: 'post', week: 1 } }), all = await everything(gmFor(b));
+  assert.doesNotMatch(JSON.stringify(all), /this season/); assert.match(all.team.playoffs, /%/, 'the playoff chance is a chance'); assert.equal(all.team.planning, true);
+  assert.match(all.team.plan, new RegExp(`trade deadline was week ${settings.trade_deadline}`));
+  const open = built({ state: { season_type: 'post', week: 1 }, league: { settings: { ...settings, trade_deadline: 99 } } });
+  assert.match(gmFor(open).team().plan, /check whether your league still allows trades/);
+  assert.equal(gmFor(built()).team().plan, null);
+});
+
+test('one answer per offer: the verdict and "what to do" never disagree', { timeout: 120_000 }, async () => {
+  const gm = gmFor(built()), o = gm.offerOptions(), mine = o.teams.find((t) => t.id === o.me).assets, seen = new Map();
+  for (const t of o.teams.filter((x) => x.id !== o.me).slice(0, 5)) for (const [a, c] of [[0, 0], [2, 1], [1, 3], [4, 5], [6, 4], [3, 8]]) {
+    const r = await gm.offer({ partner: t.id, give: [mine[a].key], get: [t.assets[c].key] }), d = r.answers?.do ?? '';
+    seen.set(r.decision, (seen.get(r.decision) ?? 0) + 1);
+    if (r.decision === 'counter') { assert.ok(r.counter, 'a counter verdict names the counter'); assert.doesNotMatch(d, /^Say no/); }
+    if (r.decision === 'accept') assert.match(d, /^Accept/);
+    if (r.decision === 'reject' || r.decision === 'hold') assert.match(d, /^Say no/);
+    assert.doesNotMatch(JSON.stringify(r), /\([^()]*\([^()]*\)\)\)|short by -/);
+  }
+  assert.ok(seen.get('counter') && (seen.get('reject') || seen.get('hold')), JSON.stringify([...seen]));
+});
+
+test('the roster is counted once, the last team in picks is not "typical", and closed trading heads the targets', async () => {
+  const gm = gmFor(built()), b = built();
+  for (const t of b.L.teams) { const v = createGm({ built: { ...b, me: t.rosterId, views: null }, params, pickRows, sims: 60 }).team();
+    assert.equal(v.lineup.active + v.lineup.taxi + v.lineup.ir, t.players.length);
+    if (v.picks.rank === v.picks.of) assert.notEqual(v.picks.state, 'typical'); }
+  assert.equal(gm.targets().blocked, null);
+  const closed = gmFor(built({ state: { season_type: 'regular', week: 14 } })).targets(); assert.match(closed.blocked, /deadline/); assert.ok(closed.buy);
+  const off = gmFor(built({ league: { settings: { ...F('leagues-2026.json')[0].settings, disable_trades: 1 } } })).targets(); assert.equal(off.onHold, true); assert.match(off.text, /switched off/);
+});
+
+test('choosing the lab\'s own label holds the desk to that label', () => {
+  const b = built();
+  for (const t of b.L.teams) { const own = { ...b, me: t.rosterId, views: null }, auto = createGm({ built: own, params, pickRows, sims: 60 }).team().direction;
+    if (auto.label === 'uncertain') continue;
+    const chosen = createGm({ built: own, params, pickRows, sims: 60, direction: auto.label }).team().direction;
+    assert.equal(chosen.mode, LABELS[auto.label].mode); if (chosen.mode !== auto.mode) { assert.equal(chosen.overridden, true); } }
 });

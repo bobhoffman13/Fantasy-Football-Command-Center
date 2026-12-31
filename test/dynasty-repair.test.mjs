@@ -185,6 +185,7 @@ test('every shown trade says what happens beyond next year, also player for play
     const { ctx, o } = await movesOf(key, me);
     for (const x of o.items) {
       const b = beyondYear(ctx, x.trade); assert.ok(b && /^Beyond next year: in the second year/.test(b.text), `${key} ${me} -> ${x.partner}: no beyond-a-year sentence`);
+      if (b.picks !== undefined) assert.equal(/keeps growing/.test(b.text), b.picks > b.players, `${key} ${me}: ${b.text}`);
       assert.ok(x.answers.givingUp.includes(b.text));
       if (!('picksOut' in b)) {
         plain++; const sd = sidesOf(x.trade).get(me), D = ctx.D, r = (l) => l.reduce((s, a) => s + D.worth(a).engine.longTerm.price24, 0) / l.reduce((s, a) => s + D.worth(a).engine.longTerm.price12, 0);

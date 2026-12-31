@@ -116,7 +116,10 @@ export function buildTradeLab(input) {
   const L = { league: leagueIn, universe, teams, freeAgents: free, season: num(league.season) };
 
   // ---- season state
-  const type = nflState?.season_type, offseason = type === 'off', inSeason = type === 'regular' || type === 'post', week = inSeason ? Math.max(1, num(nflState?.week, 1)) : 1;
+  // Past the league's first play-off week (or in the NFL's own play-offs) this season can no longer be traded for and the engine cannot replay it, so everything is
+  // read as the off-season before the next one. `playoffs` tells the screen to say so.
+  const type = nflState?.season_type, now = Math.max(1, num(nflState?.week, 1)), playoffs = type === 'post' || (type === 'regular' && now > (num(league.settings?.playoff_week_start, 0) || 15));
+  const offseason = type === 'off' || playoffs, inSeason = type === 'regular' && !playoffs, week = inSeason ? now : 1;
   if (!nflState) notes.push('The NFL season state is unknown; the lab assumes the season has not started.');
 
   // ---- the owner's own order (rankings profile), turned into prices on the same scale as the market list: his i-th ranked player of this league is priced
@@ -128,5 +131,5 @@ export function buildTradeLab(input) {
   } else notes.push('Your rankings profile covers too few of these players to count; the lab uses the market order only.');
   const settings = leagueIn.settings, reserveSlots = num(settings.reserve_slots, 0), taxiSlots = num(settings.taxi_slots, 0);
   const summary = { teams: teams.length, format: sf ? 'Superflex' : '1QB', slots: slots.length, taxiSlots, reserveSlots, ownRanked: Object.keys(views).length, universe: universePlayers.length, freeAgents: free.length };
-  return { ok: true, picksKnown, L, me: me.roster_id, inSeason, offseason, week, list, raw, views: Object.keys(views).length ? { value: views } : null, summary, notes };
+  return { ok: true, picksKnown, L, me: me.roster_id, inSeason, offseason, playoffs, week, list, raw, views: Object.keys(views).length ? { value: views } : null, summary, notes };
 }

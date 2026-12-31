@@ -87,11 +87,11 @@ async function start(body, leagueId, screen) {
     mount(panels.targets, loadingBlock('Looking for targets…'));
     mount(panels.offers, loadingBlock('Reading the rosters…'));
     if (team.blocked) mount(panels.offers, blockedCard(team.blocked));
-    else client.call('offerOptions').then((o) => { if (current()) mount(panels.offers, offerPanel(client, o, current)); }, failed(panels.offers));
-    client.call('targets').then((t) => { if (current()) mount(panels.targets, targetsPanel(t)); }, failed(panels.targets));
+    else client.call('offerOptions').then((o) => { if (current()) mount(panels.offers, ...cautions(team), offerPanel(client, o, current)); }, failed(panels.offers));
+    client.call('targets').then((t) => { if (current()) mount(panels.targets, ...cautions(team), targetsPanel(t)); }, failed(panels.targets));
     client.call('moves', null, (step) => { label.textContent = `${step}…`; }).then((m) => {
       if (!current()) return;
-      mount(panels.moves, ...movesPanel(m));
+      mount(panels.moves, ...cautions(team), ...movesPanel(m));
       body.setAttribute('data-moves-ms', String(Date.now() - began));
     }, failed(panels.moves));
   } catch (e) {
@@ -109,21 +109,24 @@ const more = (cls, title, ...children) => el('details', { class: `tl-more ${cls}
 const proto = () => div({ class: 'tl-proto small muted' }, NOTHING_SENT);
 const blockedCard = (text) => div({ class: 'diag diag-warn' }, text);
 
+// What holds for every tab: the season it is about, and data too weak to lean on.
+const cautions = (t) => [t.plan, ...t.missing.filter((m) => m.warn).map((m) => m.text)].filter(Boolean).map((text) => div({ class: 'diag diag-warn tl-caution' }, text));
+
 // ---- My team
 function teamPanel(t, leagueId, again) {
   const d = t.direction, p = t.picks;
   const choose = el('select', { class: 'select tl-dir-select', 'aria-label': 'Your team direction', onchange: (e) => { saveDirection(leagueId, e.target.value || null); again(); } },
     el('option', { value: '', selected: !d.overridden }, `Lab's reading: ${d.auto}`), ...Object.keys(LABELS).filter((k) => k !== 'uncertain').map((k) => el('option', { value: k, selected: d.overridden && d.label === k }, k)));
-  const warnings = t.missing.filter((m) => m.warn);
   return [
     card('tl-head', t.name,
-      div({ class: 'tl-chips' }, ...[t.offseason ? 'Offseason' : t.inSeason ? `Week ${t.week}` : 'Preseason', t.format, `${t.teams} teams`, `${t.taxiSlots} taxi · ${t.reserveSlots} IR spots`].map((x) => span({ class: 'badge' }, x))),
+      div({ class: 'tl-chips' }, ...[t.planning ? 'Play-offs' : t.offseason ? 'Offseason' : t.inSeason ? `Week ${t.week}` : 'Preseason', t.format, `${t.teams} teams`, `${t.taxiSlots} taxi · ${t.reserveSlots} IR spots`].map((x) => span({ class: 'badge' }, x))),
       div({ class: 'small' }, `${t.record.wins}-${t.record.losses}${t.record.ties ? `-${t.record.ties}` : ''} · ${t.roster}`),
-      div({ class: 'small' }, `Title chance ${t.title} · playoffs ${t.playoffs}`),
+      t.rosterNote ? div({ class: 'muted small' }, t.rosterNote) : null,
+      div({ class: 'small' }, `Title chance${t.offseason ? ' next season' : ''} ${t.title} · playoffs ${t.playoffs}`),
       div({ class: 'muted small' }, `Ranges: two standard errors of the season simulation (${t.sims} runs).`),
       t.blocked ? blockedCard(t.blocked) : null,
       t.stale ? div({ class: 'diag diag-warn' }, 'Your own rankings list is too old: it is left out here, and Moves, Offers and Targets wait.') : null,
-      ...warnings.map((m) => div({ class: 'diag diag-warn' }, m.text))),
+      ...cautions(t)),
     card('tl-direction', 'Your direction',
       div({ class: 'tl-dir-label' }, `${d.label}${d.overridden ? ' (your choice)' : ''}: ${d.text}`),
       lines(d.why, 'muted small'),
@@ -164,10 +167,10 @@ function priceTable(table, scale) {
     el('tbody', {}, ...table.rows.map((r) => el('tr', {}, el('td', {}, `${r.label} (${side[r.side]}${r.note ? `, ${r.note}` : ''})`), el('td', {}, r.price === null ? '-' : n0(r.price)), el('td', {}, signed0(r.effect)))),
       el('tr', {}, el('th', {}, 'Total'), el('th', {}, `${n0(table.total.give)} out, ${n0(table.total.get)} in`), el('th', {}, signed0(table.total.effect)))));
 }
-function moveCard(x, i, scale) {
+function moveCard(x, i, scale, next) {
   return div({ class: 'card tl-block tl-card' },
     el('h3', {}, `${i + 1}. ${x.title}`),
-    div({ class: 'tl-chips' }, span({ class: 'badge' }, x.goal === 'now' ? 'helps this season' : 'builds next year'), x.counter ? span({ class: 'badge tl-weakness' }, 'counter first') : null),
+    div({ class: 'tl-chips' }, span({ class: 'badge' }, x.goal === 'now' ? `helps ${next ? 'next' : 'this'} season` : 'builds next year'), x.counter ? span({ class: 'badge tl-weakness' }, 'counter first') : null),
     div({ class: 'muted small' }, `With ${x.partnerName}`),
     assetLine('Give', 'give', x.give), assetLine('Get', 'get', x.get),
     div({ class: 'small' }, `Line-up ${signed1(x.points)} points a week · next-year value ${signed0(x.nextYear)} in full${Math.abs(x.nextYear - x.nextYearCounted) > 0.5 ? ` (your desk counts ${signed0(x.nextYearCounted)})` : ''}`),
@@ -185,7 +188,7 @@ function movesPanel(m) {
   if (m.onHold) return [blockedCard(m.text)];
   if (m.blocked) return [blockedCard(m.blocked)];
   return [
-    ...m.items.map((x, i) => moveCard(x, i, m.scale)),
+    ...m.items.map((x, i) => moveCard(x, i, m.scale, m.offseason)),
     m.none ? card('tl-none', 'No trade found', div({ class: 'small' }, `None found, because: ${m.none.reasons[0]}`), lines(m.none.reasons.slice(1))) : null,
     m.hold ? card('tl-hold', m.hold.title, lines(m.hold.why)) : null,
     div({ class: 'muted small' }, `${m.checked} possible trades checked. A trade is shown only when your own desk would accept it as an offer and the other manager would send or take it. Up to three; never filled in.`),
@@ -248,6 +251,6 @@ function targetsPanel(T) {
     div({ class: 'small' }, `A ${n0(r.A)} · B ${n0(r.B)} (keeps ${Math.round(100 * r.keeps)}% as much as an average player) · C ${r.C >= 0 ? '+' : ''}${r.C.toFixed(1)} pts/wk`),
     ...r.why.map((t) => div({ class: 'muted small' }, t)));
   const list = (title, rows, side) => card('tl-targets', `${title} (${rows.length})`, rows.length ? rows.map((r) => row(r, side)) : div({ class: 'muted small' }, 'Nobody stands out today.'));
-  return div({}, div({ class: 'muted small' }, T.note), list('Think about selling', T.sell, 'sell'), list('Ask about', T.buy, 'buy'),
+  return div({}, T.blocked ? blockedCard(`${T.blocked} These lists are for planning only.`) : null, div({ class: 'muted small' }, T.note), list('Think about selling', T.sell, 'sell'), list('Ask about', T.buy, 'buy'),
     div({ class: 'tl-proto small muted' }, 'Prototype — ideas to look at, not advice to act on; nothing is sent.'));
 }

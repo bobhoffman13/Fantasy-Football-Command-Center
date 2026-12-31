@@ -89,8 +89,8 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
     review, findings corrected, then a security re-check: no blocker, its four small points corrected. Not run: a real iPhone, a real Tailscale address, a live on-demand download.
   - **Experiment, not in a candidate:** ranking movement (`prototypes/movement/`, invented data): real change against moved by others, tiers,
     gaps. Its tiers and gaps are tuned to invented 0 to 100 values and do not fit real ones yet.
-  - Corrected dynasty list (saved on the PC 2026-12-30 23:44): publication expected with the run of 2026-12-31 07:13, **not confirmed**;
-    the phone's sync can only be confirmed by the owner.
+  - Corrected dynasty list: downloaded on the PC 2026-12-30 23:44; **published to the private data repository 2026-12-31 07:13:46 PST** (scheduled run succeeded; sha256 of
+    the PC file and the committed file equal, upstream at the same commit; checked 07:32). **Phone sync not confirmed**: only the owner can see it.
   - Not included: releases, live on-demand or daily downloads before the provider question is settled, new public endpoints, credentials, costs.
 - **I. Sprint 5** (owner, 2026-12-27; full conditions in the private memory `ffcc-standing-authorization`, "Seventh message").
   Decisions: Actions capacity is Development HQ's job (no purchases, no new credentials); history archive on a PC timer, tested with synthetic

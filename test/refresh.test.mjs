@@ -4,15 +4,16 @@ import assert from 'node:assert/strict';
 import { request } from 'node:http';
 import { createServer } from 'node:net';
 import { spawn, execFile } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync, mkdirSync, statSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRefreshService, LIMITS } from '../tools/rankings-fetch/service.mjs';
 import { cleanUrl, phaseOf, missingOnPhone, changedPaths, summary, PHASES } from '../js/lib/refreshflow.js';
 
-const CONFIG = { allowedUser: 'owner@example.invalid', host: 'ffcc-refresh.example.ts.net', origin: 'https://app.example', manualLive: true };
-// What `tailscale serve` sends to a socket file.
-const HEADERS = { host: 'localhost', 'x-forwarded-host': CONFIG.host, origin: CONFIG.origin, 'tailscale-user-login': CONFIG.allowedUser, 'content-type': 'application/json' };
+const KEY = 'invented-key-0123456789-0123456789';
+const CONFIG = { key: KEY, allowedUser: 'owner@example.invalid', host: 'ffcc-refresh.example.ts.net', origin: 'https://app.example', manualLive: true };
+// What `tailscale serve` sends; it puts the key in front of the path.
+const HEADERS = { host: CONFIG.host, 'x-forwarded-host': CONFIG.host, origin: CONFIG.origin, 'tailscale-user-login': CONFIG.allowedUser, 'content-type': 'application/json' };
 const uuid = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 
 async function service(t, { config = CONFIG, limits = {}, state = {}, jobs = null } = {}) {
@@ -23,12 +24,11 @@ async function service(t, { config = CONFIG, limits = {}, state = {}, jobs = nul
   const broken = { run: false };
   const run = (scope, id, step, exit) => { if (broken.run) throw new Error('cannot start'); const r = { scope, id, step, exit, stopped: false }; runs.push(r); return { stop: () => { r.stopped = true; } }; };
   const server = createRefreshService({ config, root, run, now: () => clock.now, limits: { ...LIMITS, ...limits } });
-  const socketPath = join(root, 'service.sock');
-  await new Promise((r) => server.listen(socketPath, r));
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
   t.after(() => { server.close(); server.closeAllConnections(); rmSync(root, { recursive: true, force: true }); });
-  const send = (method, path, body, headers = {}) => new Promise((resolve, reject) => {
+  const send = (method, path, body, headers = {}, key = `/${KEY}`) => new Promise((resolve, reject) => {
     const h = Object.fromEntries(Object.entries({ ...HEADERS, ...headers }).filter(([, v]) => v != null));
-    const req = request({ socketPath, method, path, headers: h }, (res) => {
+    const req = request({ port: server.address().port, host: '127.0.0.1', method, path: key + path, headers: h }, (res) => {
       let text = ''; res.on('data', (d) => { text += d; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: text ? JSON.parse(text) : null }));
     });
     req.on('error', reject); req.end(body == null ? undefined : typeof body === 'string' ? body : JSON.stringify(body));
@@ -38,12 +38,24 @@ async function service(t, { config = CONFIG, limits = {}, state = {}, jobs = nul
 
 test('only the app, on the right name, by the owner', async (t) => {
   const s = await service(t);
-  for (const h of [{ origin: 'https://evil.example' }, { origin: null }, { 'x-forwarded-host': 'other.example.ts.net' }, { 'x-forwarded-host': null, host: CONFIG.host }, { 'tailscale-user-login': 'someone@example.invalid' }, { 'tailscale-user-login': null }]) {
+  for (const h of [{ origin: 'https://evil.example' }, { origin: null }, { 'x-forwarded-host': 'other.example.ts.net' }, { 'x-forwarded-host': null }, { 'tailscale-user-login': 'someone@example.invalid' }, { 'tailscale-user-login': null }]) {
     const r = await s.ask('dynasty', 1, h);
     assert.equal(r.status, 403, JSON.stringify(h));
   }
   assert.equal((await s.ask('dynasty', 1, { origin: 'https://evil.example' })).headers['access-control-allow-origin'], undefined);
   assert.equal(s.runs.length, 0);
+});
+
+test('without the key everything is refused, also with a made-up login', async (t) => {
+  const s = await service(t);
+  for (const key of ['', '/wrong', `/${KEY}x`, `/${KEY.slice(1)}`, `//${KEY}`, `/x/../${KEY}`]) {
+    for (const [m, p] of [['GET', '/v1/status'], ['OPTIONS', '/v1/refresh'], ['POST', '/v1/refresh']]) {
+      const r = await s.send(m, p, null, {}, key);
+      assert.deepEqual([r.status, r.body, r.headers['access-control-allow-origin']], [403, null, undefined], key);
+    }
+  }
+  assert.equal((await s.send('GET', '/v1/status')).status, 200);
+  for (const key of [undefined, '', 'short']) assert.throws(() => createRefreshService({ config: { ...CONFIG, key }, root: s.root, run() {} }), /key/);
 });
 
 test('a service without an owner, a name or permission for live downloads refuses', async (t) => {
@@ -143,21 +155,16 @@ test('a refresh that cannot be started or saved blocks nothing', async (t) => {
   assert.equal(s.runs.length, 1);
 });
 
-test('the program listens on a private socket file only, also after a crash', async (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'ffcc-refresh-')), socket = join(root, 'run', 'service.sock');
+test('the program listens on this computer only and never prints the key', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'ffcc-refresh-'));
   writeFileSync(join(root, 'refresh.json'), JSON.stringify({ ...CONFIG, manualLive: false }));
-  const env = { ...process.env, FFCC_REFRESH_CONFIG: join(root, 'refresh.json'), FFCC_RANKINGS_DIR: root, FFCC_REFRESH_SOCKET: socket };
-  let child;
-  const start = async () => {
-    child = spawn(process.execPath, ['tools/rankings-fetch/service.mjs'], { env, stdio: ['ignore', 'pipe', 'inherit'] });
-    await new Promise((resolve, reject) => { child.stdout.once('data', resolve); child.once('exit', () => reject(new Error('did not start'))); });
-  };
+  const env = { ...process.env, FFCC_REFRESH_CONFIG: join(root, 'refresh.json'), FFCC_RANKINGS_DIR: root, FFCC_REFRESH_PORT: '0' };
+  const child = spawn(process.execPath, ['tools/rankings-fetch/service.mjs'], { env, stdio: ['ignore', 'pipe', 'inherit'] });
   t.after(() => { child.kill('SIGKILL'); rmSync(root, { recursive: true, force: true }); });
-  await start();
-  assert.equal(statSync(socket).mode & 0o077, 0); assert.equal(statSync(join(root, 'run')).mode & 0o077, 0);
-  const gone = new Promise((r) => child.once('exit', r)); child.kill('SIGKILL'); await gone;
-  assert.ok(existsSync(socket)); await start();
-  const status = await new Promise((resolve, reject) => request({ socketPath: socket, path: '/v1/status', headers: HEADERS }, (r) => { r.resume(); resolve(r.statusCode); }).on('error', reject).end());
+  const said = await new Promise((resolve, reject) => { child.stdout.once('data', (d) => resolve(String(d))); child.once('exit', () => reject(new Error('did not start'))); });
+  assert.ok(!said.includes(KEY));
+  const port = said.match(/on 127\.0\.0\.1:(\d+)/)[1];
+  const status = await new Promise((resolve, reject) => request({ host: '127.0.0.1', port, path: `/${KEY}/v1/status`, headers: HEADERS }, (r) => { r.resume(); resolve(r.statusCode); }).on('error', reject).end());
   assert.equal(status, 200);
 });
 

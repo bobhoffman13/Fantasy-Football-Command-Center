@@ -12,10 +12,12 @@ phone (app)  --Tailscale https-->  refresh service on the PC  -->  fetch.mjs --o
 - **The phone sends** a word (`dynasty`, `weekly` or `all`) and a random request number. No token, password or file. It never writes to GitHub.
 - **The service** (`tools/rankings-fetch/service.mjs`) can start one program with one of those three words. No commands, paths or
   addresses are accepted. It returns job states and short messages, never rankings.
-- **Who may ask:** it listens on a socket file only the PC's user can open, never on a network port; `tailscale serve` puts https in
-  front and writes the caller's login and the name that was called. The service checks both (the name against DNS rebinding) and the
-  app's address (against other websites open on the phone). On a port, another program could write the login itself.
-- **Its Tailscale node** starts through `confine.py`: the kernel refuses it every TCP connection except port 443. Without that, a node
+- **Who may ask:** it listens on 127.0.0.1 only and answers only paths that start with a random key, which `tailscale serve` adds and
+  nobody else knows; it never reaches the phone. `serve` also puts https in front and writes the caller's login and the name that was
+  called. The service checks both (the name against DNS rebinding) and the
+  app's address (against other websites open on the phone). Without the key, something else that reaches the port
+  could write the login itself. (A socket file needs no key, but Tailscale serves one only with administrator rights; tried 2026-12-31.)
+- **Its Tailscale node** starts through `confine.py`: the kernel refuses it every TCP connection except ports 443 and 8902. Without that, a node
   of this kind passes connections from the private network on to any program listening on this PC. UDP is not covered; a rule in the
   Tailscale console that allows only tcp:443 to this node closes that too (owner, optional).
 - **The PC** does the rest exactly as on schedule: sign-in, scoring check, parser, row count, publish.
@@ -37,11 +39,11 @@ phone (app)  --Tailscale https-->  refresh service on the PC  -->  fetch.mjs --o
 
 ## Setting it up (after the owner's yes)
 1. Update the job's clone (README, "Setup" 4) to the released version.
-2. `~/.config/ffcc-rankings/refresh.json`: `{ "allowedUser": "<Tailscale login>", "host": "ffcc-refresh.<tailnet>.ts.net", "manualLive": false }`.
-   The file is not a secret, but it names the owner: it stays out of this repository. The service does not start without it.
+2. `~/.config/ffcc-rankings/refresh.json`: `{ "allowedUser": "<Tailscale login>", "host": "ffcc-refresh.<tailnet>.ts.net", "key": "<random>", "manualLive": false }`,
+   readable by the user only; the key from `openssl rand -hex 32`. It is a secret and stays out of this repository. The service does not start without it.
 3. Copy both `systemd/ffcc-refresh*` files to `~/.config/systemd/user/`, `systemctl --user daemon-reload`, enable and start them.
 4. Owner, once: sign the new node in. `tailscale --socket=$XDG_RUNTIME_DIR/tailscaled-ffcc-refresh.sock up --hostname=ffcc-refresh` prints the link.
-5. `tailscale --socket=… serve --bg --https=443 unix:$XDG_RUNTIME_DIR/ffcc-refresh/service.sock`. **Never `funnel`**: that would make it public.
+5. `tailscale --socket=… serve --bg --https=443 http://127.0.0.1:8902/<key>`. (`serve status` shows the key: do not copy its output.) **Never `funnel`**: that would make it public.
    Check that `serve status` shows exactly the name in `host` (if the name was taken it becomes `ffcc-refresh-1`, and every request is refused),
    and decide in the Tailscale console whether the node's key expires. While still off: `/v1/status` answers 200 from the phone's app,
    and 403 to another login that sends a made-up `Tailscale-User-Login`.

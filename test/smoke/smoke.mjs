@@ -179,7 +179,7 @@ test('every screen renders at phone size against fixture data', { timeout: 240_0
     assert.deepEqual(synced.labels, ['K', 'QB', 'RB/TE/WR'], 'K added, QB replaced in place, flex kept');
     assert.ok(synced.dynastyRows > 300, 'dynasty profile created');
     assert.equal(synced.tokenInSettings, false, 'token never stored in settings (backups)');
-    await page.getByRole('button', { name: 'Check now' }).click();
+    await page.getByRole('button', { name: 'Sync phone' }).click();
     await page.getByText('Rankings already up to date').first().waitFor({ timeout: 15_000 });
 
     // --- Visit every screen ---

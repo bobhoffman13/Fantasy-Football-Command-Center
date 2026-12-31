@@ -129,13 +129,13 @@ function pc() {
   const at = (...p) => join(home, ...p);
   // A copy of the real file whose last line runs the upload step instead of main().
   const source = readFileSync(new URL('tools/rankings-fetch/fetch.mjs', ROOT), 'utf8');
-  const copy = source.replace(/^main\(\)\.catch.*$/m, 'syncToDataRepo();')
+  const copy = source.replace(/^ *main\(\)\.catch.*$/m, 'syncToDataRepo();')
     .replace("'./schedule.mjs'", JSON.stringify(new URL('tools/rankings-fetch/schedule.mjs', ROOT).href))
     .replace("'../../js/lib/csv.js'", JSON.stringify(new URL('js/lib/csv.js', ROOT).href));
-  assert.ok(copy.includes('\nsyncToDataRepo();') && !/^main\(\)/m.test(copy));
+  assert.ok(copy.includes('\nsyncToDataRepo();') && !/^ *main\(\)/m.test(copy));
   writeFileSync(at('sync.mjs'), copy);
   writeFileSync(at('targets.json'), JSON.stringify({ weekly: [{ name: 'qb' }], dynasty: [] }));
-  const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null', FFCC_RANKINGS_DIR: at('rankings'), FFCC_DATA_REPO_DIR: at('clone') };
+  const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null', FFCC_RANKINGS_DIR: at('rankings'), FFCC_DATA_REPO_DIR: at('clone'), FFCC_LOCKED: '1' }; // no second process: this copy is the locked run
   for (const who of ['AUTHOR', 'COMMITTER']) { env[`GIT_${who}_NAME`] = 'Synthetic'; env[`GIT_${who}_EMAIL`] = 'synthetic@example.invalid'; }
   const git = (...a) => execFileSync('git', a, { cwd: home, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   git('init', '-q', '--bare', '-b', 'main', 'remote.git');

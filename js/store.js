@@ -41,7 +41,7 @@ function defaultSettings() {
     weeklyAssignments: {}, // leagueId -> setId, or WEEKLY_NONE to opt one league out
     tiebreakers: {},      // leagueId -> 'h2h' | 'pa' (absent = points-for default)
     divisionModes: {},    // leagueId -> 'in' | 'none' (absent = division winners take top seeds)
-    autoRankings: { repo: '', applied: {}, held: {}, weeklySetId: '', dynastyProfileId: '', lastCheck: 0, lastResult: null }, // see js/rankingsync.js (token stored separately)
+    autoRankings: { repo: '', applied: {}, held: {}, weeklySetId: '', dynastyProfileId: '', lastCheck: 0, lastResult: null, manifest: null, info: {} }, // see js/rankingsync.js (token stored separately)
   };
 }
 
@@ -610,7 +610,7 @@ export async function importBackup(data) {
   if (!good.notifCreds?.pushoverToken && !good.notifCreds?.pushoverUser && keys) state.settings.notifCreds = keys;
   unread.clear();                     // a restore replaces the lists on purpose
   // What this phone has downloaded is not in the file: ask again.
-  state.settings.autoRankings = { ...state.settings.autoRankings, applied: {}, held: {}, lastCheck: 0, lastResult: null };
+  state.settings.autoRankings = { ...state.settings.autoRankings, applied: {}, held: {}, lastCheck: 0, lastResult: null, manifest: null, info: {} };
   persistSettings();
   state.profiles = Array.isArray(data.profiles) ? data.profiles : [];
   await persistProfiles();
@@ -638,7 +638,7 @@ export function resolveRankingForLeague(leagueId) {
   const profileId = s.assignments[leagueId];
   if (profileId) {
     const p = getProfileById(profileId);
-    if (p) return { source: 'profile', name: p.name, type: p.type, rows: p.rows, uploadedAt: p.uploadedAt };
+    if (p) return { source: 'profile', id: p.id, name: p.name, type: p.type, rows: p.rows, uploadedAt: p.uploadedAt };
   }
   const type = leagueTypeOf(leagueId);
   const legacy = s.legacyRankings[type];

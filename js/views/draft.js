@@ -14,7 +14,7 @@ import { enrichPlayer, playerPositions } from '../lib/players.js';
 import { getState, getActiveLeagueId } from '../store.js';
 import { getLeagueDrafts, getDraft, getDraftPicks, getDraftTradedPicks, getLeagueTradedPicks } from '../api/sleeper.js';
 import { recommendDraftPicks, starterTargets } from '../lib/draftstrategy.js';
-import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, byeBadge, emptyBlock, sectionTitle } from './components.js';
+import { asyncRegion, matchDiagnostic, isTooOld, withheld, rankBadge, injuryBadge, byeBadge, emptyBlock, sectionTitle } from './components.js';
 
 const POSITIONS = ['ALL', 'QB', 'RB', 'WR', 'TE', 'K', 'DEF'];
 const POS_ORDER = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF'];
@@ -68,7 +68,7 @@ async function load(leagueId, myToken) {
     }
   } catch { /* fall through to league.draft_id */ }
   if (!draftId) {
-    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true }),
+    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }),
       emptyBlock('No draft found for this league. Sleeper exposes the board once a draft is created.'));
   }
   // Always fetch the FULL draft object — the league-drafts list omits slot_to_roster_id /
@@ -76,7 +76,7 @@ async function load(leagueId, myToken) {
   let draft = null;
   try { draft = await getDraft(draftId); } catch { /* ignore */ }
   if (!draft) {
-    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true }),
+    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }),
       emptyBlock('No draft found for this league. Sleeper exposes the board once a draft is created.'));
   }
 
@@ -210,7 +210,7 @@ async function load(leagueId, myToken) {
   let recommendations = []; // top-3 strategy picks
 
   const out = div({});
-  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }));
   const statusHost = div({ class: 'draft-status' });
   const recHost = div({});
   const summaryHost = div({});
@@ -311,7 +311,7 @@ async function load(leagueId, myToken) {
 
   function paintAll() {
     mount(statusHost, statusBanner(draft, totalPicks));
-    mount(recHost, recommendationsCard(recommendations));
+    mount(recHost, recommendations.length && isTooOld(ctx.ranking) ? withheld('Draft assistant', ctx.ranking, 'Pick advice') : recommendationsCard(recommendations));
     mount(summaryHost, rosterSummary(myRosterPlayers.length, posStats));
     paintList();
   }

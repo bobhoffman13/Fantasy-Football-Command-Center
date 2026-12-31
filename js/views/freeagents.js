@@ -56,7 +56,7 @@ async function load(leagueId) {
     : span({ class: 'pill' }, 'Rolling waivers');
 
   const out = div({});
-  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }));
 
   // Controls
   const listHost = div({ class: 'fa-list' });

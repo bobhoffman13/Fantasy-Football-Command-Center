@@ -1,14 +1,9 @@
 # Status
 
-Updated 2026-12-26. Newest facts only; history is in git. **The newest status is on branch `lead/sprint2`** (from main).
+Updated 2026-12-31. Newest facts only; history is in git. **The newest status is on branch `lead/next`** (from main).
 
 ## Now
-- `lead/trade-lab` (local, not for release; a release needs the owner's yes): the trade prototype as a hidden in-app screen `#/tradelab` (link "Trade lab (prototype)" at the bottom of
-  the Trade Finder for dynasty leagues). Runs the prototype desk on data the app already loads (rosters with taxi/IR, league settings, FantasyCalc values, the owner's rankings order,
-  Sleeper traded picks): ideas with give/get, both sides' engine values, forced cuts/taxi/IR by name, the FantasyCalc line, roster summary, "Prototype — check before offering; nothing
-  is sent". Adapter `prototypes/trade/adapter.mjs`, runner `js/lib/tradelab.js`; engine loaded lazily, searched partner by partner with yields. Tests `test/tradelab.test.mjs`, smoke extended.
-  Limits: points per game come from rank through a public curve (no projections); injury length and byes unknown; picks have no FantasyCalc value so the market line says "incomplete" for them.
-- Live: `main` = `6ddc55d` (RC1 and RC2, released 2026-12-26). Published by GitHub Pages; **every push to main goes live**.
+- Live: `main` = `87cb966` (RC1 to RC5 of 2026-12-26, plus freshness and refresh from the phone, 2026-12-31). Published by GitHub Pages; **every push to main goes live**.
 - Owner's product decisions (21 points) and the standing authorization of 2026-12-26 are kept PRIVATE in the project's Claude memory
   (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.
 - Released 2026-12-26 (owner's yes, exact commits): RC1 `9777719` (merge of `lead/invented-tests` `2b3e1dc`: invented test fixtures instead of
@@ -23,49 +18,230 @@ Updated 2026-12-26. Newest facts only; history is in git. **The newest status is
   recovered read; no unit tests for start-up error handling and the 10-minute player-list retry; real PP team abbreviations unverified;
   `loadError` after a Setup connect; Home's new-leagues count after a failed load; `importBackup` toast after a failed write.
 - **Sprint 2 progress (2026-12-26), all on branches, nothing released:**
-  - `lead/kickoff` `5114c09` (priority 1, RC3 candidate): kick-off times from Sleeper's scores list; no swap or pickup involving a player whose
-    game started; Home "Next lock", Lineup "Locked" tags; unknown or stale times give a warning. 486 tests / 460 pass / 0 fail; smoke pass.
-    Independent review running. Open: the Lineup tab's free-agent card does not check locks.
-  - `lead/rc-reliability` (priority 2, candidate combining `lead/reliability` `17f8a86` and `lead/sync-retry`): old K/DST files no longer age the
-    weekly set (rows left out and flagged; disagreeing main files count as the oldest week); recovery merges the sync's own automatic lists only
-    (exact names or remembered ids, newest files per position); tests for start-up errors, the 10-minute player-list retry and the 32 team codes;
-    a worked connect clears the load error; no false "new leagues" after a failed load; no "restored" toast after a failed write. Reviewed, findings fixed.
-  - `lead/sync-retry`: A3-23 a downloader commit whose push failed is sent next run; A3-15 calendar week guess in January;
-    A3-16 Playoff Race names a finished week that did not load. 444 / 421 pass / 0 fail / 21 todo. The downloader fix reaches the PC job only after a release.
+  - RC3 released (owner's conditional yes, conditions met): `ab590c8` = no-ff merge of `lead/kickoff` `4aa9c60`, tree equal to it. See Delivered.
+  - RC5 released (owner's conditional yes, conditions met): `daede13` = no-ff merge of `lead/redraft-pickups` `7dcbc73`. See Delivered.
+  - `lead/pickup-intel` `e3ebb0a` (experiment, owner's item 3, not for release): `docs/PICKUP-INTELLIGENCE.md`, model + 8 invented scenarios.
+  - Logged for later reconciliation (owner 2026-12-26, not blocking): Home skips K/DEF free players without a projection; Lineup lists
+    them by season rank.
+  - RC4 released (owner's yes): `df61b6c` = no-ff merge of `lead/rc-reliability` `784c122`, tree equal to it. See Delivered.
   - `lead/history` `5b37bf5` (priority 6): archive design, measured size of a synthetic year (2.4 MB history), recommendation for live activation
     in `docs/HISTORY.md`. Not scheduled; turning it on needs the owner.
-  - `lead/trade-proto` (priority 5): dynasty trade prototype with the IR and roster-eligibility fixes, in progress.
+  - `lead/trade-proto` `206c1a1` (priority 5, prototype, not for release): lab trade engine copied to `prototypes/trade/` (public-data parameters
+    only), injured reserve fair for both sides, taxi/IR eligibility from league settings, answers name forced cuts, FantasyCalc context. Private check on
+    3 leagues: proposals touching IR players 31 of 47 → 9 of 46. CI green.
+  - `lead/trade-lab` `22a0da9`, earlier `e737096` (priority 3, prototype, not for release): hidden `#/tradelab` screen (link at the bottom of the dynasty Trade
+    Finder) running the trade prototype on data the app already loads (rosters with taxi/IR, league settings, FantasyCalc, own rankings, traded
+    picks); forced moves by name, market line, roster summary, "nothing is sent". 476 tests / 453 pass / 0 fail on Node 22 and 24; smoke pass.
+    Limits: points per game from FantasyCalc rank, prototype modules import `test/shared/js` at runtime.
+    `22a0da9` (2026-12-26, owner's item 4, dynasty pick valuations): picks priced from FantasyCalc's own pick rows (same request the app
+    already makes; rows kept beside the player map as `map.picks`), each on the lab's scale as the player rank of the same value; a round the
+    list does not price keeps the pick table. On FantasyCalc's public curve the market's 2027 firsts sit 15-30% above the pick table, 2029
+    firsts about 30% below. 602 tests / 581 pass / 0 fail; smoke pass 2/0 (lab note asserted); CI on push. Not reviewed independently yet
+    (needed before any release, because `js/api/fantasycalc.js` is shared with the Trade Finder).
+  - Design (priority 6): private tap-through page with the three directions on the app's own Home/Lineup/Trade screens, same sample content.
   - Private: history-rewrite recommendation (B), alerts replacement recommendation (E), 2027 seasonal roadmap, design-directions page for the iPhone (F).
 - Reviews done (private, `reviews/`): B numbers (most headline claims unsupported or smaller), A trade script (not fit to show yet: injured-reserve
   players count as zero for the giver and healthy for the taker in the offseason view; 19 of 26 proposals involve one), C earlier research branch
   (nothing to merge).
-- Candidate, not released: `lead/kickoff` (from main): kick-off awareness and lineup legality. New `js/lib/gameclock.js` (pure: upcoming, started, over,
-  bye, postponed, unknown, plus locked/unlocked/unknown and "tentative" for provisional times) fed by `getWeekGames` in `js/api/sleeper.js`
-  (`api.sleeper.com/scores/nfl/{type}/{season}/{week}`, 2-minute cache, 3-second timeout, asked in parallel with the other loads, null on any failure).
-  Start/sit advice, the Lineup tab's suggested starters and its pickup card never involve a locked player: a locked starter stays in his slot, a
-  locked bench player stays out and cannot be dropped, a free agent whose game has started is not offered (Home or Lineup tab), and the best unlocked
-  alternative is offered instead. Upcoming moves carry a "before Sun 1:00 PM" deadline; a provisional (flex-schedule or created) time gets no firm
-  deadline, only "not final yet". Moving a player to IR whose game has started says Sleeper may refuse. Home: "Next lock" line.
-  **That endpoint is undocumented**: a missing field, wrong shape, a list for another week/season/type, a team listed twice, an estimated week, a failed
-  or old (6 h) fetch is UNKNOWN, never "not started"; the idea then stays with `must: false` and "Kick-off times unavailable: check Sleeper before
-  changing". A game still "pre game" 4 h after kick-off is shown as postponed.
-  Tests: `gameclock`, `actionplan-clock`, `weekgames`, `lineup-pickups` (locks), `lineupview-clock` (real view), smoke route with an invented games
-  fixture. Known gaps: no real-phone check; multi-week IR rules are not modelled.
-  **Edge-case round (on top of rc-reliability, before RC3):** (A) CONFIRMED and fixed: status was computed at render, so Home/Lineup left open across
-  kick-off kept offering expired moves (a return within the 10-minute reload threshold re-rendered nothing). New `js/lib/clockwatch.js`: ONE timer for the
-  next boundary (`nextBoundary`: next kick-off, or the list turning 6 h old) plus a check on visibilitychange/focus/pageshow against Date.now() (a timer iOS
-  delayed or suspended does not matter); it re-asks the scores list (2-minute cache) and repaints only when the shown text changes, no loading screen, no
-  polling; it removes itself when the screen is left. (B) CONFIRMED and fixed: `MIN_GAMES_FOR_BYE = 8` let 8 or 12 of 16 games, or a window missing, claim byes, and a completeness check cannot be proven from the list
-  (a list cut short looks like a bye week). The scores list now NEVER asserts a bye: a team not in it is unknown ("No game found for X this week (bye?): check
-  Sleeper", locked null, `noGame`). A bye starter that Sleeper's bye week or the user's own weekly file shows (no row for his team) is advised exactly as before the
-  clock (named, must kept, no warning about him); proven by `actionplan-clock` against the no-clock baseline. Retry: a failed first fetch or an old list with games
-  to settle is asked again after 60 s, doubling to 15 min, shared per week, paused while hidden, reset by a good list (`nextCheck`/`noteFetch`). Bye evidence from a
-  weekly file counts only when the file covers 26+ teams (`hasByeEvidence`, shared by Home and the Lineup tab). A started game stays locked even if its metadata says delayed/suspended. (C) CONFIRMED and fixed: an estimated week
-  (`_fallback`) in season gave silence; it now shows the unknown warning (`gamesExpected`). Metadata status postponed/suspended/delayed is now treated as
-  postponed. Tests: `clockwatch`, `kickoff-open` (render first, advance the clock, fire timer/visibility), `gameclock`, browser `test/smoke/kickoff.mjs`.
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
+- **J. Rankings freshness, and refresh from the phone** (owner, 2026-12-30; two messages). **Both candidates released 2026-12-31** (owner's yes), see Delivered.
+  **Owner's decision 2026-12-31:** dynasty stays on its weekly check, plus a refresh the owner triggers by hand ("It's ok for me to download"). Daily stays off.
+  Refresh service connected on its own Tailscale node (signed in by the owner; key expires 2027-06-29) and on-demand downloads ON. The PC's clone
+  runs `f6a25ba` from `lead/next`, not main: Tailscale serves a socket file only with administrator rights, so the service now uses a local port
+  behind a random key (tests: 625 unit, 0 fail; phone-PC-phone 16 of 16). It touches no app file; it goes to main with the next release.
+  Not run yet: a request over the real Tailscale address, a real iPhone, a live on-demand download, a made-up login from another device.
+  Why: the app showed the dynasty list saved on 2026-12-26 correctly, but PlayerProfiler had changed since, the PC looked only every 6.5 days,
+  and no screen said how old the list was.
+  - **Candidate 1, freshness: `7031ce2`** (3 commits on `daede13`). Each list shows when the PC last checked the provider, when its contents
+    changed and when the phone synced; Setup has "Source health"; "names matched" replaces "matched". On a list that is too old (dynasty 7.5
+    days) Home, free agents, add/drop, Trade Finder, Targets, draft assistant and season-list start/sit wait and name the source. Downloader:
+    check times per file, wrong scoring refused, one run at a time, unpublished files sent by the next run. Daily dynasty check built, OFF.
+    Evidence: 613 tests, 592 pass, 0 fail, 21 todo (known-defect assertions); screens and kick-off browser tests 2 of 2; two independent
+    reviews, findings corrected. Trade lab is not on this branch: when it is merged it needs the same check.
+    Needs with the release: the PC job's clone moved to the released commit (README), or the per-file check times do not appear.
+  - **Candidate 2, refresh from the phone: `7008446`** (on top of candidate 1). Three buttons in Setup, the dynasty one also on ranking and
+    roster screens; 11 states. Design, limits and set-up: `docs/REFRESH.md`. OFF until set up. Evidence: 645 tests with the movement prototype,
+    624 pass, 0 fail, 21 todo; whole way phone, PC, phone with an invented provider 16 of 16 (`test/smoke/refresh.mjs`); code and security
+    review, findings corrected, then a security re-check: no blocker, its four small points corrected. Not run: a real iPhone, a real Tailscale address, a live on-demand download.
+  - **Experiment, not in a candidate:** ranking movement (`prototypes/movement/`, invented data): real change against moved by others, tiers,
+    gaps. Its tiers and gaps are tuned to invented 0 to 100 values and do not fit real ones yet.
+  - Corrected dynasty list (saved on the PC 2026-12-30 23:44): publication expected with the run of 2026-12-31 07:13, **not confirmed**;
+    the phone's sync can only be confirmed by the owner.
+  - Not included: releases, live on-demand or daily downloads before the provider question is settled, new public endpoints, credentials, costs.
+- **I. Sprint 5** (owner, 2026-12-27; full conditions in the private memory `ffcc-standing-authorization`, "Seventh message").
+  Decisions: Actions capacity is Development HQ's job (no purchases, no new credentials); history archive on a PC timer, tested with synthetic
+  data (concurrent runs, interrupted writes, recovery), NOT activated until Sleeper answers; pick valuation shows B as primary projected worth,
+  A beside it as market reference, D as negotiation support, C kept for experiments, personal factors 0.85/1.15 as configurable experimental
+  assumptions; FantasyCalc methodology research + a draft inquiry for the owner (not sent); confirmed draft positions from the existing read-only
+  Sleeper draft integration (confirmed / configured / projected / unknown; traded picks, original owners, Max PF, standings, playoffs,
+  commissioner overrides); pickups unchanged; notifications and new schedules off.
+  Priorities: A (first) private iPhone preview over the existing Tailscale as Japan 2027 did, coordinated with Development HQ, isolated
+  (hostname, cookies, storage, ports, access), synthetic data only, no public exposure: 8 designs, dynasty prototype, trade and pick demos,
+  finalists, mobile gallery; durable connection and restart notes. B design finalist round: Exchange 2.0, Sunday Night 2.0, Front Office 2.0,
+  Playbook 2.0, Flagship (new, independent); corrected and frozen shared dataset with reproducible calculations; ten demonstrations each; at
+  least two refinement passes where evidence supports; owner chooses. C dynasty GM experience (dynasty + trade prototypes integrated; three best
+  realistic opportunities per team; accept/reject/hold/counter; why strong teams get few offers and counters are rare; no manufactured trades).
+  D independent validation (pick forecasting under different assumptions, synthetic vs historical out-of-sample, title-chance changes verified,
+  the 21 TODO tests are known-defect assertions in test/audit/defect.mjs: reconcile and prepare verified repairs).
+  Not included: production releases, automatic fantasy transactions, live archive activation, real notifications, external communications,
+  spending. Progress (checkpoint 2026-12-28 evening; everything on branches or in private folders, nothing released):
+  - A preview: lead/preview aade9d1 (docs/PREVIEW.md; local commit, not pushed: since 2026-12-31 the node may open connections to ports 443 and 8901 only). Own Tailscale node `ffcc-preview` (unit ffcc-preview-tailscaled) and a read-only loopback
+    file server on 127.0.0.1:8901 (unit ffcc-preview); both enabled and running. Site built from a private manifest, 9 items: the comparison
+    gallery, the five finalists, dynasty prototype 6202b49 (repaired), the draft-position demo 7f8aab1, the eight earlier designs; every page answers 200
+    locally. **Waiting: the owner opens the node's sign-in link** (`preview.sh login` prints a fresh one), then `preview.sh serve`. Exact address
+    and notes: `~/.local/share/ffcc-private/preview/README.md`. Interim phone link: the private dynasty artifact (updated to 6202b49).
+  - B finalists: five first builds in `~/.local/share/ffcc-private/design-round3/<slug>/` (exchange-2, sunday-night-2, front-office-2,
+    playbook-2, flagship), each kept unchanged as `<slug>/pass0/index.html`. Common measurement by the lead (`review/MEASURE.md`, Chromium at
+    390 and 320 px, 90 route visits each, both clocks; not an iPhone): **corrected 2026-12-28:** the first report said no sideways scroll; the
+    check missed pages that make a phone browser widen itself (found by reviewer 2). Corrected rule, same stored measurements: Front Office 2.0
+    too wide on 2 route visits at 390 px and 10 at 320 px, Flagship on 53 and 55; the other three none. Otherwise: smallest text 12 px, no control under 44 px, no
+    contrast failure on solid backgrounds (worst 5.09 to 6.24), every control named, focus marked, no animation under reduced motion, 0 console
+    errors, 0 outside requests, 222 to 284 KB. Not measured: text over gradients, graphics contrast, screen readers.
+    Review: reviewer 1 (busy-manager lens, six timed tasks) done, `review/r1/REVIEW.md`, no winner or ranking; three of its findings checked by
+    the lead in the page sources. Reviewer 2 (design critic lens) done on the pass-0 copies, `review/r2/REVIEW.md`: scores, five problems each,
+    "second pass: yes" for all five, no winner; its six shared data faults are already corrected in v2.2 (checked by the lead). Lead's scan of every route for
+    empty fields and leaked field names: `review/measure/strays.cjs` and `<slug>-strays.json` (real hits: a field name in Exchange 2.0 and
+    Flagship; the rest are headings before a graphic).
+    Dataset v2.2 on lead/design-world 56262a7 (pushed): two named price scales ("list price", "trade-engine price"), renamed fields, triage of
+    all five designers' findings (9 fixed now, 19 already in v2.1, 16 documented on purpose, 6 not defects, 1 open). Regenerated by the lead:
+    v2 and v2.1 byte-identical, v2.2 sha256 f09571aa…ec99; 47 of 47 dataset tests; whole suite 804 tests, 783 pass, 0 fail, 21 todo.
+    Its eight commits carry the agents' own co-author line, not the lead's (not rewritten).
+    Refinement (briefs `review/REFINE-1.md`, `review/REFINE-2.md`; state and the lead's measured numbers per finalist in
+    `review/PASS2-MESSAGES.md`; builds kept as `<slug>/pass0|pass1|pass2/index.html`; measurements in `review/measure/` (pass 0), `p1/`, `p2/`,
+    compare with `node cmp.cjs <slug> p1 p2`). **Pass 1 done for all five and measured by the lead at 390 and 320 px:** every bar holds for
+    Sunday Night 2.0, Exchange 2.0, Front Office 2.0 (its overflow is gone, longest page 8.1 to 5.5 screens) and Playbook 2.0; Flagship held
+    all but page width. **Pass 2 done for all five and measured by the lead (2026-12-28 afternoon; Chromium emulation, 390 and 320 px, 90
+    route visits each, both clocks):** all five never wider than the screen, smallest text 12 px, no control under 44 px, 0 unnamed controls,
+    0 errors, 0 outside requests, 0 stray text, no route reads the same under both clocks. Per finalist (worst contrast; longest page in
+    screens at 390, pass 1 to pass 2; bytes): Flagship 5.11, 4.6, 336,071 (too wide on 51 route visits to 0); Exchange 2.0 5.72, 7.6 to 4.3,
+    287,304 (same-under-both-clocks 12 to 0; one 46 s ticker pass on the Sunday Home is the only motion left); Sunday Night 2.0 6.24, 7 to
+    5.8, 262,719 (endless pulse gone, same-under-both-clocks 13 to 0; its own checks rerun by the lead: pass); Front Office 2.0 5.14, 5.5
+    to 3.9, 289,684; Playbook 2.0 5.56, 4.1 to 3.4, 310,078. Left open by the designers: Sunday Night 2.0 by-hand line only partly on the
+    first screen at 320x568 and no light theme; Playbook 2.0 counter message runs past the first screen at 320; 1280 px is two columns in
+    Flagship, Exchange 2.0 and Playbook 2.0 only. Screenshots looked at by the lead: seven. Not run: any real iPhone, Safari or VoiceOver.
+    **Dataset v2.3** (lead/design-world 632db6e, pushed; sha256 64a15790…c24602): words and three kinds of fields only (Mills sentence,
+    `unknownBecause` on picks, `kind` and `removedTradePrice` on counter changes, a removal's price null instead of 0). Lead's own
+    comparison with v2.2: 8 values changed, 0 removed, no figure altered; rebuild identical; v2 to v2.2 byte-identical; 73 of 73 dataset
+    tests; whole suite 830 tests, 809 pass, 0 fail, 21 todo. Its four commits carry the agent's own co-author line (not rewritten).
+    **Final builds on v2.3: all five synced (brief `review/SYNC-V2.3.md`) and measured by the lead** (`cmp.cjs <slug> p2 p3`, results in
+    `review/measure/p3/`; same method and limits as pass 2): every bar unchanged for all five (wider than the screen 0, smallest text 12 px,
+    small targets 0, unnamed controls 0, console errors 0, outside requests 0, keyboard 20 of 20, 0 stray text). Bytes: Flagship 339,647,
+    Exchange 2.0 290,757 (still one 46 s ticker pass), Sunday Night 2.0 266,597, Front Office 2.0 293,092, Playbook 2.0 314,243 (longest
+    page 3.4 to 3.5 screens; 3.8 to 4 at 320). No build still says "Leave Rashad Mills out". Byte copies: `<slug>/pass1/`, `pass2/`, `final/`.
+    Not run after the sync: 195 px checks, the designers' own screenshots and videos; a real iPhone, Safari or VoiceOver never.
+    Seen, not followed up: on Sunday Night 2.0's Mills card the "He is out" option looks selected before any tap.
+    Gallery retaken from the final builds (50 pictures, none missing). Preview rebuilt (`preview.sh build`: 9 items, 202M; finalist blurbs
+    now say "After two rounds of review and refinement"; screens, videos, data files and the `final/` duplicates left out of the served site;
+    the earlier passes stay for comparison); local check on 127.0.0.1:8901: index, gallery, five finalists, dynasty all answer. Phone access to the
+    preview still waits for the owner's Tailscale sign-in (`preview.sh login`, then `preview.sh serve`).
+    **Interim phone link (2026-12-28): private artifact "Sprint 5 design finalists" (2gvRiZZ26NscU8atexah9d, owner only)**: one page that
+    opens each final build full screen, the gallery, a link to the dynasty artifact and the 37 decisions. Source and rebuild notes:
+    `~/.local/share/ffcc-private/design-round3/review-page/`. Tested by the lead only in a locked-down frame in desktop Chromium at 390 px
+    (five finalists render and navigate, both clocks switch, gallery opens the screens, 0 errors; 0 denylist terms); not opened on the
+    artifact host and not on an iPhone.
+    Gallery: `design-round3/gallery/` (`build.cjs`, `demos.json`): ten moments, five designs side by side as phone-size pictures linked to
+    the real screens, order rotated so none is always first, marks kept on the device only. Lead's walk at 320, 390 and 1280 px: no sideways
+    scroll, no text under 12 px, no control under 44 px, 50 pictures load, marks survive a reload, 0 errors, 0 outside requests.
+  - C dynasty GM experience: lead/dynasty-proto 6202b49 (pushed; whole suite 781 tests, 760 pass, 0 fail, 21 todo, run by the lead). The
+    independent trade review of 2026-12-28 (private: `~/.local/share/ffcc-private/reviews/TRADE-REVIEW-2026-12-28.md`) found four blockers; all
+    four are repaired (engineer, 4 commits) and recounted by the lead with its own script: 38 trades shown across the two invented leagues, the
+    owner's own desk takes 34 and counters 4 (shown as counters), none contradicts; all legal; every table names its price scale and its rows add
+    up to the headline (38 of 38); one title chance per card, never negative, change equals after minus before. Two leftovers found and fixed by
+    the lead (6202b49, two tests that fail when either fix is undone): a card for a trade the other manager would only send themselves no longer
+    says "Propose to ..." (chip "only if they offer it", 4 of 38, listed after the ones the owner can propose); every trade states the second
+    year, also player for player. Lead's browser walk at 390 and 320 px, all views: page never wider than the screen, no text under 12 px,
+    0 errors, 0 outside requests; Scenarios first open 6.4 s; Offers has 22 px checkboxes inside 44 px rows. Known gap: Scenarios finds no
+    realistic "hold" example and says so. Teams with no trade: 7 of 10 in the 1QB league, each with reasons. Five owner questions from this
+    are in the decision list (items 28 to 32).
+  - D defects: lead/defects dbb0398 (pushed, not released), 13 of 21 repaired, independently reviewed, the 4 review findings corrected with tests
+    (591 tests, 583 pass, 0 fail, 8 todo; checked by the lead). Table and known limits: docs/DEFECTS-RECONCILIATION.md on that branch.
+    7 left need owner decisions (trade valuation rules, part of C), 1 has a wrong assertion (A3-17). Not run: a live Actions run, real Pushover or Sleeper.
+  - D pick-forecast stress test: lead/pick-value bfb480a (pushed; `prototypes/trade/c-picks/STRESS.md`, `test/pick-stress.test.mjs` 2 of 2 pass, run by
+    the lead; agent's full suite 724 tests, 0 fail, not rerun). All SYNTHETIC, 1,000 seeded leagues per scenario: B beats A in at least 90% of seasons
+    from week 4 on in every world; B is no better than A when preseason strength predicts little, when rating bias is tied to strength, and two seasons
+    ahead with fast turnover; B's 80% ranges are 5 to 9 points too narrow under an unknown order rule in season. Proposal S1 (range with r x 0.85 while
+    the rule is unconfirmed): not applied, owner's call. Historical out-of-sample evidence: none exists; a real test needs about 190 league-seasons from
+    Sleeper's public endpoints (needs the owner's approval).
+  - FantasyCalc: published method and terms read; note and a draft inquiry (not sent) in `~/.local/share/ffcc-private/reviews/FANTASYCALC-2026-12-27.md`.
+    Finding: the published app probably does not meet their attribution terms (no link in the initial HTML; not on every page). Proposal only.
+  - Confirmed draft positions (owner decision 4): lead/pick-value 7f8aab1 (pushed). `prototypes/trade/c-picks/positions.mjs` tells confirmed,
+    configured, projected and unknown positions apart and accounts for traded picks, original owners, Max PF, standings, playoffs and
+    commissioner overrides; phone demo in the preview. Lead: 30 of 30 position tests; demo walked at 390 px (no overflow, small text, small
+    controls or errors); no production file changed. Agent-reported, not rerun: suite 754, 733 pass, 0 fail, 21 todo. Nine per-league rules to
+    ask the owner and the unverified Sleeper assumptions are in POSITIONS.md on that branch.
+  - Archive, PC timer (owner decision 2): lead/history ef915c2 (pushed; NOT installed, NOT collecting). `tools/history/pc-run.mjs` wraps the
+    unchanged job: lock, take-over of dead holders, repair after a killed run, archive check before writing, local commits only, flushed
+    writes. `test/history-pc.test.mjs` 12 of 12 with real processes (four runs at once, SIGKILL at four points, cut-off files, a damaged
+    archive); eight deliberate faults in the runner each fail a test; concurrency test repeated 6 times. Suite on the branch: 620 tests, 599
+    pass, 0 fail, 21 todo (lead). Unit files are templates with placeholders. Not proven: a real power cut, a full disk, the real Sleeper.
+    Owner question: where the second copy of a PC-only archive lives (docs/HISTORY.md, "PC timer").
+  - Milestone reported to the owner 2026-12-28 (phone link, five finalists, dynasty demonstration, 37 decisions). Next: the owner's
+    decisions, first the design choice and the preview sign-in. Work that does not wait for them: none started; candidates are in the
+    decisions file. Optional checks not run: 195 px on the final builds; the Mills card default.
+- **H. Sprint 4** (owner, 2026-12-26; full conditions in the private memory `ffcc-standing-authorization`, "Sixth message").
+  Decisions: archive stays OFF (owner asks Sleeper), no snapshot-on-launch, keep the code; pickups keep production behaviour (neither threshold),
+  keep the study, write a 2027 evaluation method; alerts prototype only, R2D2 event interface study, no cross-project dependency.
+  Build: 1 pick valuation research (generic vs slot vs confidence blend vs better; original-team projection; market / future / personal /
+  buy ceiling / sell floor; time discount by round; experiments, tests, independent review); 2 design round two (>=5 new independent
+  directions, critiques, a revision each, comparison of all 8, gallery, ZIP, phone package, owner chooses); 3 interactive dynasty prototype
+  (nine synthetic team types, every recommendation answers what/why/why they agree/what I give up/what changes it/how sure);
+  4 archive readiness and Actions allowance check (no purchase); 5 accountability (the Week 8 claim); 6 alert architecture.
+  Not included: merges or deploys of new functionality, archive activation, notifications, purchases, new live data collection.
+  Progress 2026-12-26: shared invented world + brief for design round two (private); designers franchise and sunday-night and the pick
+  valuation research (`lead/pick-value`) running. Alerts event feed for a future assistant (`lead/alerts-proto` 32faa14, 14 alert tests pass,
+  nothing sent). Pickup 2027 evaluation method (`lead/pickup-intel` 1f53263, docs only). Week-8 claim evidence written (private review H).
+  Actions allowance MEASURED: the account's private minutes for December are used up (private jobs stop since about 11:00 UTC today with
+  GitHub's spending-limit message; about 2,500 wall-clock minutes this month; details in the private review G). FFCC's own workflows are in
+  the public repo and unaffected. Plan and billed figures still unreadable with the current token.
+  Pick valuation (`lead/pick-value` f8d5085): methods A generic / B projected slot / C blend / D market-consistent, five outputs per pick,
+  original-team projection, off-season weeks-played fix, plain-word card in the hidden lab; independently reviewed (circularity, RMSE and
+  ceiling/floor findings fixed). Suite 722: 701 pass, 0 fail, 21 todo; smoke 2/2. Open: wiring Sleeper's draft object into the lab for confirmed slots.
+  Designs: all 5 built, critiqued and revised once; all 8 compared by 2 independent reviewers (no choosing). Lead's shortlist (owner
+  chooses): Exchange, Sunday Night, Front Office; alternate Playbook. Private gallery + ZIPs in design-round2 (full 192 MB, light 6.9 MB).
+  Sprint 4 milestone report sent to the owner 2026-12-26.
+  Dynasty prototype `lead/dynasty-proto` 3206805 (review fixes: legal fixtures, engine cuts, sender-checked offers, counter search, relative
+  direction rules in the shared direction.mjs): suite 757, 736 pass, 0 fail, 21 todo (verified by lead). Private artifact created to try it
+  (invented data). Still weak: few plausible offers for strong teams, counters rare.
+  Archive (`lead/history` ed3eef4, pushed, not active): synthetic year, 356 runs with injected faults, fake fetch, no network. Restore
+  byte-identical; asOfDay 8,784 answers, 0 wrong (stale/gap reported honestly; old asOf still borrows a neighbour day); check --audit
+  flagged 35/35 faults; 4.3 MB git per year. Five defects fixed (killed-run .part committed, partial-failure status overwrite, malformed
+  rosters accepted, damaged status read as never-ran, price formats unrecorded). Suite 608: 587 pass, 0 fail, 21 todo (lead verified).
+  Unproven: real Sleeper/GitHub, real process kill, concurrent runs, real-data size.
+- **G. Sprint 3** (owner, 2026-12-26, after the consolidated checkpoint; full conditions in the private memory `ffcc-standing-authorization`).
+  Priorities: 1 history archive readiness, then activation of the daily private Sleeper archive (owner's five leagues and their renewals, no
+  FantasyCalc prices, runs without the PC, $0) once every listed condition holds, else return the specific decision; 2 dynasty trade intelligence
+  (incoming trades, counteroffers, buy/sell, team direction with override, market vs future vs personal value, pick intelligence, consumer
+  safety of the pick rows); 3 portable design review package (ZIP + private view, synthetic, no direction chosen); 4 pick valuation validation;
+  5 pickup intelligence as a separate candidate (wider experiments, production unchanged until review + owner yes); 6 research accountability
+  table; 7 alert architecture prototype (no notifications, no schedules); cleanup of the five released lead branches after verification.
+  Not included: production releases, paid services, real notifications, history rewrite, automatic transactions.
+  Progress 2026-12-26: branch cleanup done (lead/kickoff 4aa9c60, redraft-pickups 7dcbc73, rc-reliability 784c122, invented-tests 2b3e1dc,
+  repairs b4ef5a1; each verified 0 ahead of origin/main, no open PR or schedule using it; deleted remote and local, still reachable from main).
+  History archive ready but NOT activated (`lead/history` 0a6608b, 16/16 history tests, full suite 0 fail): prices off by default, chosen leagues
+  and renewals only, history-only writes, workflow template, staleness check, restore tested; two blockers returned to the owner (below).
+  Trade lab (`lead/trade-lab` f086e85, not released): FantasyCalc pick prices; answer an offer (take / ask more / counter / no) with A market,
+  B next year and C your team kept apart; team direction with the seven proposed labels and owner override (only the owner's choice changes the
+  desk); pick-row consumer safety tested (missing, malformed, duplicate, unsupported rows, conflicting ownership, actual vs projected slot).
+  Independent code review of cc07001 found 8 issues; all fixed in f086e85 (unknown picks were ordered by roster id, now by team strength;
+  the lab's own label silently changed the desk; two different next-year figures; false package-discount text; pick note not from what was used;
+  stale cached copy; offer-card accessibility). Full suite 614 / 593 pass / 0 fail / 21 todo; smoke 2/2 (AI mode), offer card screenshot checked.
+  Buy and sell targets (eeb7fdf): sell on fading next-year value or the owner's lower rating, buy only with next-year value or the owner's
+  view behind it (never price alone), contenders keep starters; A/B/C shown apart. Time value of picks (f4c5d17,
+  `prototypes/trade/c-picks/TIME-VALUE.md`): the market's one-year discount on a 1st is 0.82, the engine's measured 0.8; an unknown-slot 1st is
+  priced ~24% under the average of its slots. Second independent review of cc07001..f4c5d17 done; findings fixed in 19230fc (slot projection uses weeks played, honest B text, no fading buys for rebuilders), one pricing decision returned to the owner. Counteroffers: shown through the answer lines.
+  Alerts prototype (`lead/alerts-proto` 216444d): decision core (priority, quiet hours, daily caps, repeats, missed-run check), dry-run-only
+  delivery, PC/cloud takeover; 9 tests; `docs/ALERTS-ARCHITECTURE.md`. Nothing sends, no schedule.
+  Research accountability table (private, `~/.local/share/ffcc-private/reviews/F-research-accountability.md`): every claim in the owner's categories.
+  Design package (private): ZIP `~/.local/share/ffcc-private/design-package.zip` (28.8 MB: 3 prototypes, 60 phone screenshots dark/light,
+  recordings, review); private view artifact NssS1F3JtszHGUNrpvYRMV (screens, comparison, review; prototypes in tap-through 3vJDbZuJemKLaiUjHwaa5P).
+  All 60 screenshots checked as invented data. The ZIP could not be sent to the phone from this session (no project thread).
+  Pickup intelligence (`lead/pickup-intel` 0e10bbf, production untouched, synthetic only, independently reviewed and corrected):
+  46 scenarios, four rules plus always-add and a hindsight ceiling, sweeps with paired se. Result: ship neither threshold (half point: +0.10
+  only with precise projections, 0 on waivers; protect-under-3: +0.13±0.09 noise, only keeper value +0.89±0.10). The only candidate is eager
+  adding on free-agent claims in redraft (+2.6±0.1 per decision, about 0.3 a week), and always-add scores the same, so it rests on the
+  free-agent vs bench gap (about 0 if free agents are 4 points worse). Needs real 2027 weekly data first. Full suite 599: 576 pass, 0 fail.
 - **F. Sprint 2** (owner, 2026-12-26, after the RC1/RC2 release; details and wording in the private memory). Priorities: 1 kick-off awareness and
   lineup legality (source research, games started, locked slots, deadlines, postponed games, late swaps, FLEX; never recommend an impossible change;
   warn when unknown) as a release candidate for separate approval; 2 the low reliability items above plus alias checks on sanitized examples;
@@ -94,7 +270,34 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Next: then one release of `lead/roadmap` to main (needs the owner's yes). Dynasty/rookie-draft part of C waits for the owner's input.
 
 ## Delivered
-- 2026-12-26 PC job (owner's decision A): the job clone `~/.local/share/ffcc-rankings/app` now runs `main` `6ddc55d`; only change from `14422bf`: a DNS check of the same site before signing in, so a run without network waits instead of using up a try. Timer, sign-in, limits unchanged; 10/10 downloader tests pass in the clone. Its `origin` is the local main checkout, whose `main` branch must be fast-forwarded from GitHub first (`git fetch origin main:main`). Rollback: `git -C ~/.local/share/ffcc-rankings/app checkout lead/next`.
+- 2026-12-31 release `87cb966` (owner's yes): every list shows how old it is, advice waits on a list that is too old, Source health in Setup,
+  and the refresh buttons (they appear once the PC is connected). No-ff merge of `7008446`, trees equal. On that commit: 606 unit tests pass, 0 fail;
+  phone-PC-phone 16 of 16; screens and kick-off 2 of 2. CI on main and Pages green; all 19 changed app files live equal the repo; live site opened
+  in a fresh browser. PC job's clone moved to `87cb966`, `ffcc-rankings.service` updated (UMask). Not tried: real iPhone, real Tailscale address.
+  Rollback: app `git revert -m 1 87cb966`; PC job `git -C ~/.local/share/ffcc-rankings/app checkout --detach daede13`. Owner needed: once.
+- 2026-12-26 release `daede13` (RC5, owner's conditional yes): in redraft leagues Home names the free player who would start for you this
+  week, whom he replaces, about how many points he adds and whom to drop. The deadline is the first kick-off among everybody the move
+  touches (the add, the starter who goes out, the drop); unknown, provisional or postponed kick-offs warn instead; a drop that locks while
+  Home is open is replaced. Owner's reviewer question (the drop's kick-off was not in the deadline) confirmed and fixed with tests that fail
+  on the earlier candidate. 585 tests / 564 pass / 0 fail on Node 22 and 24; two fresh review rounds, no blocker; CI green on the candidate
+  and on main; Pages built `daede13`; both changed app files live equal the repo; both smoke tests passed against the LIVE site at phone
+  size. Rollback: `git revert -m 1 daede13` (keeps RC1-RC4). PC job unaffected (no downloader change). Real iPhone: not tried. Owner needed: twice.
+- 2026-12-26 release `ab590c8` (RC3, owner's conditional yes): kick-off awareness. No swap, pickup, bump or drop involves a player whose game
+  started; a move shown before kick-off is withdrawn when the lock passes, also after the app was in the background (one timer to the next boundary
+  plus re-checks on focus/visibility, retry with backoff after a failed fetch, no polling while hidden); a team missing from the scores list is
+  "unknown, check Sleeper", never a bye (byes only from Sleeper or a weekly file covering 26+ teams); fallback week and postponed/canceled games warn.
+  Owner's extra edge cases: A (left open across kick-off) and B (false byes) confirmed and fixed; C fallback-week silence confirmed and fixed,
+  the rest not defects. Three further independent reviews: no blocker. 561 tests / 538 pass / 0 fail on Node 22 and 24; Playwright clock test
+  across kick-off. Verified: candidate CI green on the RC4 baseline, main CI green, Pages built `ab590c8`, all 9 changed app files live equal
+  the repo, both smoke tests (screens, kick-off crossing) passed against the LIVE site. Rollback: `git revert -m 1 ab590c8` (keeps RC1/RC2/RC4).
+  Real iPhone: not tried. Owner needed: once (conditional yes).
+- 2026-12-26 release `df61b6c` (RC4, owner's yes): old K/DST files no longer age the weekly rankings; duplicate automatic lists merged; connect and
+  restore messages fixed; the downloader resends a change whose upload failed; January week guess; Playoff Race names a week that did not load.
+  Verified: candidate CI green, main CI green, Pages built `df61b6c`, all 9 changed app files live equal the repo, smoke test against the LIVE site
+  passed (fresh browser, invented data, every screen at phone size, no console or HTTP errors). Rollback: `git revert -m 1 df61b6c` (keeps RC1/RC2).
+  PC job switched to `df61b6c` (decision A: the only downloader change is the resend); 10/10 downloader tests and the A3-23 test pass in the clone.
+  Rollback of the job: `git -C ~/.local/share/ffcc-rankings/app checkout 6ddc55d`. Owner needed: once.
+- 2026-12-26 PC job (owner's decision A): the job clone `~/.local/share/ffcc-rankings/app` ran `main` `6ddc55d` (now `df61b6c`, above); only change from `14422bf`: a DNS check of the same site before signing in, so a run without network waits instead of using up a try. Timer, sign-in, limits unchanged; 10/10 downloader tests pass in the clone. Its `origin` is the local main checkout, whose `main` branch must be fast-forwarded from GitHub first (`git fetch origin main:main`). Rollback: `git -C ~/.local/share/ffcc-rankings/app checkout lead/next`.
 - 2026-12-26 releases `9777719` (RC1) and `6ddc55d` (RC2): Home names starters who cannot play and suggests the bench swap; renewed leagues keep their settings; stored lists, backups and rankings sync no longer lose or block data; backups leave the Pushover keys out; no paid files in the current tree. Owner needed: once for both (one approval message).
 - 2026-12-20 (PC job only, owner's yes): weekly download on Sundays three times (about 7:15, 8:15, 9:15), other days once; only failed runs count towards the 3-a-day limit. (Switched to `main` on 2026-12-26.) Reason: on 2026-12-20 QB/Flex changed between 7:14 and 8:35.
 - 2026-12-18 release `7356383`: Setup → Automatic rankings; the app picks up the PC's daily PlayerProfiler files. Verified: CI green, Pages built, live files identical to the release, card opens on the live site in a fresh browser without errors. Owner confirmed on 2026-12-18 that the sync works on their phone with the real token (the token expires; GitHub then refuses it and Setup shows the error).
@@ -102,7 +305,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Up to 2026-12-12, before the import: everything listed in `docs/PROJECT.md` under "What it does today".
 
 ## Next
-1. See Approved scope "Next".
+1. J: finish switching on the refresh. Then Sprint 5 with the owner's 37 decisions.
 
 ## Roadmap detail
 - **A. Housekeeping (small, now):** merge PR #3 (TE premium; merges cleanly into main, 99/99 tests pass on the merge, checked 2026-12-17); delete the five fully merged `claude/` branches; decide the Waiver Alerts workflow.
@@ -110,6 +313,26 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
+- **J, 2026-12-31:** enter the PC's address in Setup on the phone and try "Refresh Dynasty Rankings". The other projects' unconfined Tailscale
+  nodes: passed to Development HQ on the owner's request.
+- **Sprint 5, consolidated (2026-12-28): 37 decisions with recommendations in the private file
+  `~/.local/share/ffcc-private/reviews/OWNER-DECISIONS-2026-12-28.md`** (not in this repo: it names leagues). Groups: preview sign-in; the
+  design choice; nine draft-order rules per league; seven trade valuation rules; pick forecasting; history archive; FantasyCalc; release of
+  the defect repairs; five dynasty trade questions; five design details. The entries below are older and partly superseded by it.
+- **History host (sprint 4):** the private-repo job would stop at month ends (minutes used up today). Options: trim other private CI, run in the public repo's free Actions with a one-repo write token (new credential), or the PC timer. Owner checks github.com/settings/billing: plan, minutes used, Actions spending limit $0, reset date.
+- **History activation (sprint 3), two blockers:** (1) Sleeper's Terms of Use (22 Dec 2026, §12) forbid automated access and copying other
+  users' information without written consent; the API docs allow non-commercial use. Recommendation: ask Sleeper for written consent; meanwhile
+  save a snapshot when the app is opened (no schedule). The same question applies to any alert poller. (2) Actions minutes cannot be verified
+  with the current token; please check github.com/settings/billing (estimate near the 2,000 free minutes). Alternative: the PC timer. Details in docs/HISTORY.md on lead/history.
+- **Trade lab, pick pricing (sprint 3, second review):** 2027 picks are priced from FantasyCalc's Early/Mid/Late rows by projected slot,
+  which puts a middle team's 1st about 32% above FantasyCalc's own plain "2027 1st" row (the market discounts an unknown slot). Keep the
+  slot-based price (recommended while the slot projection is shown to the owner) or follow the plain row? Details: prototypes/trade/c-picks/TIME-VALUE.md.
+- **Pickup intelligence (sprint 3):** keep production as is (recommended), and measure the free-agent vs bench gap on 2027 data
+  before any release candidate for eager free-agent adding in redraft? Details: docs/PICKUP-INTELLIGENCE.md on lead/pickup-intel.
+- Consolidated checkpoint 2026-12-26 (private status page sent to the owner). Asked together, most urgent first: (1) history on before the January
+  renewals (where, which leagues, prices or not); (2) design direction F; (3) pickup-rule follow-up (half point in the final week, never drop a
+  likely future starter for under 3 points) as its own candidate; (4) delete the five released lead branches; (5) alerts rebuild in the private
+  data repo (not urgent before March). Next PC download Sunday morning: check `~/rankings/fetch.log`.
 - Research lab roadmap (see below): which parts, if any? Recommended first: the lead reviews the repairs patch against main, so it can ship before the January renewals.
 - Phone, once: set each dynasty league's Ranking profile to "PlayerProfiler Dynasty (automatic)" if it still says "Default (legacy dynasty)" (owner's dynasty rankings were in the legacy slot, 64 days old).
 - Fix the Lineup START/SIT pairing quirk (see Findings)? Offered 2026-12-17.

@@ -1,8 +1,10 @@
 // Shared UI building blocks used across views.
 
 import { el, div, span, btn, mount } from '../lib/dom.js';
-import { tierForRank, LOW_MATCH_THRESHOLD } from '../data/constants.js';
+import { tierForRank, LOW_MATCH_THRESHOLD, STALE_DAYS } from '../data/constants.js';
 import { getState, setSettings, updateMap } from '../store.js';
+import { refreshButton } from './refreshui.js';
+import { rankingHealth, tooOldToAct, levelLabel, ICONS } from '../lib/freshness.js';
 
 export function rankBadge(rank) {
   if (rank == null) return span({ class: 'badge badge-unranked' }, 'NR');
@@ -41,17 +43,36 @@ export function byeBadge(onBye, byeWeek) {
   return span({ class: 'badge bye' }, `BYE ${byeWeek ?? ''}`.trim());
 }
 
-// Match diagnostic banner. Shows prominent warning when below threshold.
-export function matchDiagnostic(diagnostic, { compact = false } = {}) {
+// How current the season list of a league is, and whether it is too old for advice that is hard to undo.
+export const healthOf = (ranking) => rankingHealth(ranking, getState().settings.autoRankings, Date.now(), STALE_DAYS);
+export const isTooOld = (ranking) => tooOldToAct(healthOf(ranking));
+
+// "✓ Current · PC checked PlayerProfiler 4 h ago", with what is wrong below it.
+export function healthLine(h) {
+  if (!h) return null;
+  return div({ class: `health health-${h.level}` },
+    div({ class: 'health-main' }, span({ class: 'health-icon', 'aria-hidden': 'true' }, ICONS[h.level]), span({}, el('strong', {}, levelLabel(h)), ` · ${h.text}`)),
+    ...h.problems.slice(0, 2).map((p) => div({ class: 'health-problem' }, p)));
+}
+
+// In place of advice that is held back because the list is too old.
+export function withheld(title, ranking, what) {
+  return div({ class: 'card' }, sectionTitle(title, 'on hold'),
+    div({ class: 'diag diag-warn' }, `⛔ ${what} is not shown: “${ranking.name}” is too old to act on (${healthOf(ranking).text}). It comes back when your PC has checked again and this phone has synced.`));
+}
+
+// Match diagnostic banner. Shows prominent warning when below threshold. The percentage is about names only;
+// with `ranking` it also says how current the list is.
+export function matchDiagnostic(diagnostic, { compact = false, ranking = null } = {}) {
   if (!diagnostic) {
     return div({ class: 'diag diag-none' }, 'No rankings loaded for this league. Assign a profile in Setup.');
   }
   const pct = Math.round(diagnostic.rate * 100);
-  const low = diagnostic.rate < LOW_MATCH_THRESHOLD;
+  const low = diagnostic.rate < LOW_MATCH_THRESHOLD, health = healthOf(ranking);
   const sample = diagnostic.unmatched.slice(0, 8);
   const children = [
     div({ class: 'diag-head' },
-      span({}, `${pct}% matched (${diagnostic.matched} of ${diagnostic.total})`),
+      span({ title: 'How many names in the list were recognised as Sleeper players. It says nothing about how current the list is.' }, `Names matched: ${pct}% (${diagnostic.matched} of ${diagnostic.total})`),
       low ? span({ class: 'diag-warn-tag' }, '⚠ Low match rate') : null,
     ),
   ];
@@ -60,7 +81,9 @@ export function matchDiagnostic(diagnostic, { compact = false } = {}) {
       'Unmatched names: ' + sample.join(', ') + (diagnostic.unmatched.length > sample.length ? `, +${diagnostic.unmatched.length - sample.length} more` : '')));
     children.push(div({ class: 'diag-hint' }, 'Your CSV names may be out of sync with Sleeper. Check spelling/suffixes.'));
   }
-  return div({ class: `diag ${low ? 'diag-warn' : 'diag-ok'}` }, ...children);
+  if (health) children.push(healthLine(health));
+  if (health && !health.manual) children.push(refreshButton('dynasty')); // the list that the PC can fetch
+  return div({ class: `diag ${low || (health && health.level !== 'ok') ? 'diag-warn' : 'diag-ok'}` }, ...children);
 }
 
 export function loadingBlock(text = 'Loading…') {

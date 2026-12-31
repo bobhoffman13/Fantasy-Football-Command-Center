@@ -82,13 +82,14 @@ function ordinal(n) {
 //   nflState, consensus, isSnoozed(key) -> bool,
 //   scores, scoresAt, now  // this week's games (api.sleeper.com scores list) and when they were fetched. scores: undefined = the
 //                          // kick-off clock is off (old behaviour); null = the fetch failed: every game is unknown.
+//   oldRankings,      // the season list is too old to act on: nothing that rests on its ranks or values (a starter who cannot play is named anyway)
 // }
 export function recommendActions(input) {
   const {
     league, isDynasty = false, standings = [], myOwnerId = null, myRoster = null,
     myPlayers = [], opponentPlayers = [], freeAgents = [], nflState = null,
     consensus = null, isSnoozed = () => false, planSize = PLAN_SIZE, weekly = null,
-    scores, scoresAt = null, now = Date.now(),
+    scores, scoresAt = null, now = Date.now(), oldRankings = false,
   } = input || {};
 
   const seasonType = nflState?.season_type || '';
@@ -110,13 +111,14 @@ export function recommendActions(input) {
     league, isDynasty, posture, myRoster, myPlayers, opponentPlayers, freeAgents,
     standings, myOwnerId, consensus, arbThreshold, inSeason, week, nflState, weekly,
     lineupWeek: lineupWeek(nflState), // a day ahead of `week` on Tuesdays
-    scores, scoresAt, now, lockedOut: new Map(), // playerId -> name of who is locked and was left out of a suggestion
+    scores, scoresAt, now, oldRankings, lockedOut: new Map(), // playerId -> name of who is locked and was left out of a suggestion
   };
 
   // Sleeper sends 99 (or 0) when a league has no trade deadline.
   const deadline = Number(league?.settings?.trade_deadline) || 0;
   const tradesOpen = !inSeason || !(deadline > 0 && deadline < 99 && week != null && week > deadline);
-  const needs = tradesOpen ? genPositionalWeakness(ctx) : [];
+  // Buying and selling compare your list's values with the market's: an old list invents the difference.
+  const needs = tradesOpen && !oldRankings ? genPositionalWeakness(ctx) : [];
   const weak = new Set(needs.map((c) => c.key));
   const candidates = [
     ...genUnfilledSlots(ctx),
@@ -124,8 +126,8 @@ export function recommendActions(input) {
     ...genFreeAgents(ctx),
     ...needs,
     // Never sell at a position the same plan calls too thin.
-    ...(tradesOpen ? [...genSellHigh(ctx), ...genAgingAssets(ctx)].filter((c) => !weak.has(`need:${c.pos}`)) : []),
-    ...(tradesOpen ? genBuyLow(ctx) : []),
+    ...(tradesOpen && !oldRankings ? [...genSellHigh(ctx), ...genAgingAssets(ctx)].filter((c) => !weak.has(`need:${c.pos}`)) : []),
+    ...(tradesOpen && !oldRankings ? genBuyLow(ctx) : []),
     ...genRosterHygiene(ctx),
     ...genLockNotice(ctx), // after the generators above: they fill ctx.lockedOut
   ].filter(Boolean);
@@ -495,7 +497,7 @@ function genLineupSwaps(ctx) {
       if (inP.weekly?.opponent) why.push(`${inP.name} draws ${inP.weekly.opponent}.`);
     } else {
       gap = (outP.rank ?? 300) - (inP.rank ?? 300);
-      if (gap <= 0 && !idle) continue;
+      if (!idle && (gap <= 0 || ctx.oldRankings)) continue;
       detail = idle ? `${outP.name} ${whyIdle(outP)}. ${inP.name} can play, and is on your bench.`
         : `${inP.name} is ${gap} spots higher in the rankings assigned to this league and is currently on your bench.`;
       why = [`Your rankings have ${inP.name} at #${inP.rank ?? '—'} and ${outP.name} at #${outP.rank ?? '—'}.`];
@@ -557,7 +559,7 @@ function genWeeklyPickup(ctx) {
     && (before.has(p.playerId) || after.has(p.playerId)) && before.get(p.playerId) !== after.get(p.playerId));
   const parked = new Set([...(ctx.myRoster.taxi || []), ...(ctx.myRoster.reserve || [])]); // they use no bench spot
   const full = ctx.myPlayers.filter((p) => !parked.has(p.playerId)).length >= slots.length;
-  const drop = full ? dropCandidate(lineup, new Set([...parked, ...lockedIds])) : null;
+  const drop = full && !ctx.oldRankings ? dropCandidate(lineup, new Set([...parked, ...lockedIds])) : null;
   const droppable = lineup.bench.filter((p) => !parked.has(p.playerId)); // a locked one among them cannot go
   const points = Math.max(1, Math.round(gain));
   // A healthy starter without a projection most likely plays (a name the file did not match, a short file): the gain is
@@ -567,6 +569,7 @@ function genWeeklyPickup(ctx) {
     : `about ${points} point${points === 1 ? '' : 's'} more.`;
   const dropText = drop ? ` Drop: ${drop.name}.`
     : full && droppable.length && droppable.every((p) => lockedIds.has(p.playerId)) ? ' Your roster is full and nobody on your bench can be dropped before their game: pick someone whose game has not started.'
+    : full && ctx.oldRankings ? ' Your roster is full: decide yourself whom to drop, the season list is too old to name one.'
     : full ? ' Your roster is full: pick someone to drop.' : ' You have a free spot.';
   const why = ['Free in this league. Sleeper may ask for a waiver claim instead of an instant add.'];
   const rw = realWorldNote(player);
@@ -591,6 +594,7 @@ function genWeeklyPickup(ctx) {
 function genFreeAgents(ctx) {
   if (!ctx.freeAgents.length) return [];
   if (ctx.inSeason && !ctx.isDynasty && ctx.weekly && weeklyIsCurrent(ctx)) return genWeeklyPickup(ctx);
+  if (ctx.oldRankings) return []; // an add means a drop: not on a list too old to act on (Home says so)
   const starters = new Set(ctx.myRoster?.starters || []);
   const startingPlayers = ctx.myPlayers.filter((p) => starters.has(p.playerId));
   // A locked starter cannot be replaced this week: he is no incumbent for an add that is meant to help now.

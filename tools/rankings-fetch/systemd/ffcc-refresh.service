@@ -1,0 +1,21 @@
+[Unit]
+Description=FFCC: refresh service for the owner's phone (127.0.0.1:8902 behind a key, reached through Tailscale only)
+After=default.target
+
+[Service]
+Type=simple
+# The same clone as the scheduled job (update: README)
+WorkingDirectory=%h/.local/share/ffcc-rankings/app
+Environment=PATH=%h/.nvm/versions/node/v24.22.2/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.nvm/versions/node/v24.22.2/bin/node tools/rankings-fetch/service.mjs
+Restart=on-failure
+RestartSec=10
+Nice=10
+NoNewPrivileges=yes
+UMask=0077
+# Room for the hidden browser of one download, not more
+MemoryMax=3G
+TasksMax=512
+
+[Install]
+WantedBy=default.target

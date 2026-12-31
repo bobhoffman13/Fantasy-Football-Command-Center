@@ -15,10 +15,12 @@ import { getWeekGames } from '../api/sleeper.js';
 import { gamesRequest, gamesExpected, gameStatus, gameLabel, formatKickoff, nextCheck, noteFetch, requestKey } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
 import { hasByeEvidence } from '../lib/actionplan.js';
+import { weeklyHealth } from '../lib/freshness.js';
 import {
-  asyncRegion, matchDiagnostic, rankBadge, weeklyBadge, projBadge,
+  asyncRegion, matchDiagnostic, healthLine, isTooOld, withheld, rankBadge, weeklyBadge, projBadge,
   injuryBadge, byeBadge, emptyBlock, sectionTitle,
 } from './components.js';
+import { refreshButton } from './refreshui.js';
 
 const local = { leagueId: null, body: null, stopWatch: null, loadSeq: 0 };
 
@@ -116,7 +118,7 @@ async function load(leagueId) {
       const defHelp = defenseHelp(weekly, players);
       if (defHelp) out.appendChild(defHelp);
     } else {
-      out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+      out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }));
     }
     // Starters the rankings say nothing about sort last and would be benched: name them.
     const blind = players.filter((p) => (weekly || ctx.ranking) && starting.has(p.playerId) && p.startable && (weekly ? !p.weekly : p.rank == null)
@@ -134,22 +136,26 @@ async function load(leagueId) {
         `⚠ ${unfilled.length} slot(s) could not be filled with a healthy, available player: ${unfilled.join(', ')}.`));
     }
 
-    const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly, clock, heldBack) : null;
+    const tooOld = isTooOld(ctx.ranking), onHold = !weekly && tooOld; // no weekly file: this whole page would rest on the old list
+    const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly, clock, heldBack, onHold ? ctx.ranking : null) : null;
     if (changes) out.appendChild(changes);
 
     if (weekly || ctx.ranking) {
-      out.appendChild(pickupCard(ctx, players, rosterPositions, weekly, new Set([...reserve, ...taxi]), clock, lockedIds));
+      out.appendChild(onHold ? withheld('Pickups', ctx.ranking, 'Pickup advice')
+        : pickupCard(ctx, players, rosterPositions, weekly, new Set([...reserve, ...taxi]), clock, lockedIds, tooOld));
     }
 
+    // On hold, the page shows the lineup as it is set in Sleeper instead of one ordered by the old ranks.
+    const inOrder = onHold ? asSet(rosterPositions, ctx.myRoster.starters, players) : { starters, bench };
     out.appendChild(div({ class: 'card' },
-      sectionTitle('Suggested starters'),
-      div({ class: 'list' }, ...starters.map((s) => slotRow(s, !!weekly))),
+      onHold ? sectionTitle('Your lineup', 'as set in Sleeper') : sectionTitle('Suggested starters'),
+      div({ class: 'list' }, ...inOrder.starters.map((s) => slotRow(s, !!weekly))),
     ));
 
     out.appendChild(div({ class: 'card' },
-      sectionTitle('Bench', `${bench.length}`),
-      bench.length
-        ? div({ class: 'list' }, ...bench.map((p) => playerLine(p, !!weekly)))
+      sectionTitle('Bench', `${inOrder.bench.length}`),
+      inOrder.bench.length
+        ? div({ class: 'list' }, ...inOrder.bench.map((p) => playerLine(p, !!weekly)))
         : emptyBlock('Bench is empty.'),
     ));
 
@@ -161,10 +167,18 @@ async function load(leagueId) {
   return page;
 }
 
+// The lineup exactly as Sleeper has it: one player (or nobody) per starting slot, everybody else on the bench.
+function asSet(rosterPositions, current, players) {
+  const byId = new Map(players.map((p) => [p.playerId, p])), ids = current || [];
+  const slots = rosterPositions.filter((s) => !['BN', 'IR', 'TAXI'].includes(s));
+  return { starters: slots.map((slot, i) => ({ slot, player: byId.get(ids[i]) || null })), bench: players.filter((p) => !ids.includes(p.playerId)) };
+}
+
 // --- which rankings are driving this page ---
 
 function sourceBanner(weekly, ctx) {
   if (weekly) {
+    const health = weeklyHealth(weekly, getState().settings.autoRankings);
     const scope = weekly.source === 'league' ? 'this league only' : 'default for all leagues';
     return div({ class: 'card weekly-source' },
       div({ class: 'ws-head' },
@@ -173,7 +187,9 @@ function sourceBanner(weekly, ctx) {
       ),
       div({ class: 'muted small' },
         `Ranked by projected points · ${weekly.rows.length} players · ${scope} · `
-        + `uploaded ${daysSince(weekly.uploadedAt)}d ago`),
+        + `newest file ${daysSince(weekly.uploadedAt)}d old`),
+      healthLine(health),
+      health?.parts?.some((p) => !p.manual) ? refreshButton('weekly') : null, // files that the PC can fetch
       weekly.tePremium
         ? div({ class: 'muted small' },
           `TE premium: +${weekly.tePremium} per TE reception added to TE projections (marked *). `
@@ -274,7 +290,7 @@ function coverageBlock(weekly, ctx) {
 
 // --- changes versus the lineup currently set in Sleeper ---
 
-function lineupChanges(starters, players, currentStarters, isWeekly, clock = null, heldBack = []) {
+function lineupChanges(starters, players, currentStarters, isWeekly, clock = null, heldBack = [], oldList = null) {
   const current = new Set((currentStarters || []).filter((id) => id && id !== '0'));
   if (!current.size) return null;
 
@@ -297,11 +313,12 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
   sitDown.sort((a, b) => key(b) - key(a) || 0);
 
   const rows = [];
-  let warned = false;
+  let warned = false, waiting = 0;
   for (const { inP, outP } of pairLineupChanges(bringIn, sitDown, { starters, current: currentStarters })) {
     // A started game cannot be undone: never offer a move Sleeper would refuse.
     const locked = [inP, outP].filter((p) => p?.game?.locked === true);
     if (locked.length) continue; // cannot happen with locked players held in place; kept as a guard
+    if (oldList && outP?.startable) { waiting++; continue; } // both can play: only an old list says who is better
     const unsure = clock && [inP, outP].some((p) => p && p.game && p.game.locked === null);
     if (unsure) warned = true;
     const upcoming = [inP, outP].filter((p) => p?.game?.state === 'upcoming').sort((a, b) => a.game.kickoff - b.game.kickoff);
@@ -323,14 +340,15 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
   return div({ class: 'card' },
     sectionTitle('Changes to make', `${rows.length}`),
     lockedNote,
-    rows.length ? div({ class: 'list' }, ...rows) : emptyBlock('Nothing left that can still be changed.'));
+    waiting ? div({ class: 'diag diag-warn' }, `⛔ Start and sit advice by rank is on hold: “${oldList.name}” is too old to act on. Only starters who cannot play are named.`) : null,
+    rows.length ? div({ class: 'list' }, ...rows) : waiting ? null : emptyBlock('Nothing left that can still be changed.'));
 }
 
 // --- available players who would start for you ---
 
 const PICKUP_LIMIT = 8;
 
-function pickupCard(ctx, roster, rosterPositions, weekly, keepIds, clock = null, lockedIds = new Set()) {
+function pickupCard(ctx, roster, rosterPositions, weekly, keepIds, clock = null, lockedIds = new Set(), tooOld = false) {
   const isWeekly = !!weekly;
   // Candidates: anyone unrostered that the active rankings know about.
   const rostered = rosteredPlayerIds(ctx.rosters);
@@ -392,7 +410,7 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds, clock = null,
     const why = !displaced
       ? `Starts at ${slot} — fills an empty slot`
       : `Starts at ${slot}, bumping ${displaced.name} from your lineup${pickupGain(player, displaced, isWeekly)}`;
-    const drop = openSpots > 0 ? null : dropCandidate(lineup, new Set([...keepIds, ...lockedIds])); // a locked player cannot be dropped
+    const drop = openSpots > 0 || tooOld ? null : dropCandidate(lineup, new Set([...keepIds, ...lockedIds])); // a locked player cannot be dropped, and an old list names nobody
     return div({ class: 'swap-row pickup-row' },
       div({ class: 'swap-in' },
         span({ class: 'swap-tag add' }, 'ADD'),
@@ -408,11 +426,11 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds, clock = null,
         : drop
           ? div({ class: 'muted small pickup-drop' }, 'Drop candidate: ', span({ class: 'pr-name' }, drop.name), ' ', rankBadge(drop.rank),
               drop.positions?.length ? ` (${drop.positions.join('/')})` : '')
-          : null,
+          : tooOld ? div({ class: 'muted small pickup-drop' }, '⛔ No drop is named: the season list is too old. Decide that yourself.') : null,
     );
   })));
   card.appendChild(div({ class: 'muted small pickup-note' },
-    'Includes players on waivers (a claim may be needed). The drop candidate is your lowest-ranked bench player by season rankings — double-check before cutting anyone in dynasty.'));
+    tooOld ? 'Includes players on waivers (a claim may be needed).' : 'Includes players on waivers (a claim may be needed). The drop candidate is your lowest-ranked bench player by season rankings — double-check before cutting anyone in dynasty.'));
   return card;
 }
 
@@ -439,7 +457,7 @@ function reasonLine(inP, outP, isWeekly) {
     return div({ class: 'muted small swap-why' },
       `${gap} more projected points this week${opp ? ` · ${inP.name} faces ${opp}` : ''}`);
   }
-  if (inP.rank == null || outP.rank == null) return null;
+  if (inP.rank == null || outP.rank == null || inP.rank >= outP.rank) return null; // an injured starter is often ranked higher
   return div({ class: 'muted small swap-why' },
     `Ranked ${outP.rank - inP.rank} spots higher in this league’s rankings.`);
 }

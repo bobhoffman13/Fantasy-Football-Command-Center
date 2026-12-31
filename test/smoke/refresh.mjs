@@ -21,7 +21,7 @@ const FIX = join(ROOT, 'test', 'smoke', 'fixtures');
 const SHOTS = process.env.REFRESH_SHOTS || '';
 const KEY = 'invented-key-0123456789-0123456789';
 const PC = 'https://ffcc-refresh.example.ts.net', OWNER = 'owner@example.invalid', LEAGUE = '1100000000000000001';
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json' };
 const listen = (server) => new Promise((r) => server.listen(0, '127.0.0.1', () => r(server.address().port)));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

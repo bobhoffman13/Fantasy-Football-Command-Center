@@ -3,7 +3,9 @@
 Updated 2026-12-31. Newest facts only; history is in git. **The newest status is on branch `lead/next`** (from main).
 
 ## Now
-- `lead/gm-lab` (local, not released): the hidden `#/tradelab` screen gives the dynasty GM views (My team, Moves, Offers, Targets) on the loaded league, from the same code as `prototypes/dynasty`. Checked with unit and smoke tests on invented fixtures at 320 and 390 px; not checked on a real phone.
+- **Waiting for the owner: release candidate `78b50c6`** (`lead/rc-refresh-2`, 3 commits on `main` `87cb966`): connection test and status facts for the refresh
+  from the phone, and the service exactly as it runs on the PC, with the review's corrections. Evidence and limits: scope K below.
+- `lead/next` also holds the hidden `#/tradelab` dynasty GM (My team, Moves, Offers, Targets; same code as `prototypes/dynasty`). Experiment, not in the candidate.
 - Live: `main` = `87cb966` (RC1 to RC5 of 2026-12-26, plus freshness and refresh from the phone, 2026-12-31). Published by GitHub Pages; **every push to main goes live**.
 - Owner's product decisions (21 points) and the standing authorization of 2026-12-26 are kept PRIVATE in the project's Claude memory
   (`ffcc-product-decisions`, `ffcc-standing-authorization`); never copy them into this public repo.
@@ -47,6 +49,22 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
+- **K. Refresh reliability and usability; go on with Sprint 5** (owner, 2026-12-31). Cadence confirmed: dynasty automatically once a week plus refreshes by
+  hand. Asked: reconcile the PC with the repository and document the change of the connection; check it independently; recovery; a Test Connection button that never downloads;
+  status facts; counting rule; confirm the 07:13 run; dynasty intelligence, trade lab, design finalists and the private iPhone gallery stay the main work.
+  Not included: any production release before the owner approves the next candidate. The owner tests the iPhone.
+  - **Candidate `78b50c6`.** 635 tests, 614 pass, 0 fail, 21 todo; screens and kick-off 2 of 2; phone, PC, phone 20 of 20. Installed files equalled the
+    committed ones (`f6a25ba`); what changed and why is in `docs/REFRESH.md`. Independent security review: every protection holds, nothing high or medium; its
+    corrections are in (daily ceiling for all starts, wider log filter, longer mode check, damaged job file). The corrections themselves were tested, not reviewed again.
+    The refresh key had been written to a log on this PC during a check; it was replaced the same night and the old one opens nothing.
+    Recovery on the installed service: service killed 9 s, node killed 11 s, cold start 3 s, Tailscale off and on 2 s. **Not run:** PC reboot, WSL restart with these units, a real
+    network cut, a real iPhone, a live on-demand download, a made-up login from another device.
+    After a yes: push to main, then move the PC clone and both units to it, repeat the recovery table.
+  - **Trade lab on the owner's three real dynasty leagues** (public read-only APIs, output private). The first run found that the lab failed altogether from the
+    week after the first play-off week on. Fixed with nine more findings of that run and an independent review: next season's plan during play-offs, one answer per offer, roster counted
+    once, last in picks no longer "typical", cautions on every tab, picks beyond a year read the right way round. All three leagues now run in today's state (week 17), 0 errors, never too
+    wide, team 1 to 3 s, moves 4 s. Merged suite: 758 tests, 737 pass, 0 fail, 21 todo; browser tests 2 of 2 and 20 of 20. The fixes were not reviewed again.
+  - Open for the owner: on an old list hold all advice or show market-only advice; the direction cut-offs; Moves when few players have a price.
 - **J. Rankings freshness, and refresh from the phone** (owner, 2026-12-30; two messages). **Both candidates released 2026-12-31** (owner's yes), see Delivered.
   **Owner's decision 2026-12-31:** dynasty stays on its weekly check, plus a refresh the owner triggers by hand ("It's ok for me to download"). Daily stays off.
   Refresh service connected on its own Tailscale node (signed in by the owner; key expires 2027-06-29) and on-demand downloads ON. The PC's clone

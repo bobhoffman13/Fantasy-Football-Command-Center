@@ -27,4 +27,13 @@ a half-empty download never overwrites good rankings.
    Remove: `systemctl --user disable --now ffcc-rankings.timer` and delete the two files.
    The service pins Node's path (nvm); after a Node upgrade, update it.
 
+## How often dynasty is checked
+Once a week unless `~/.config/ffcc-rankings/refresh.json` says `{ "dynastyCadence": "daily" }` (then once per local calendar day, from
+7:00). Daily is off: PlayerProfiler's terms are to be cleared up first, and that is the owner's decision.
+
+`state.json` and the published `manifest.json` keep, per file, `checkedAt` (last successful look at PlayerProfiler, also when nothing had
+changed), `attemptAt` and `error` (last try). `savedAt` is when the contents last changed. A failed try never moves `checkedAt`.
+Only one run works at a time (kernel lock on `~/rankings/run.lock`). Files whose upload failed are sent by the next hourly run
+without downloading them again.
+
 After 3 failed runs in a day it stops until the next day. Look in `~/rankings/fetch.log`.

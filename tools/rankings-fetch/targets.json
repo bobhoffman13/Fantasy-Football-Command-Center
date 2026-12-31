@@ -13,7 +13,8 @@
         "ranking": "weekly",
         "position": "QB",
         "scoringType": "half"
-      }
+      },
+      "scoring": "Half PPR"
     },
     {
       "name": "flex",
@@ -27,7 +28,8 @@
         "ranking": "weekly",
         "position": "Flex",
         "scoringType": "half"
-      }
+      },
+      "scoring": "Half PPR"
     },
     {
       "name": "dst",
@@ -41,7 +43,8 @@
         "ranking": "weekly",
         "position": "DST",
         "scoringType": "half"
-      }
+      },
+      "scoring": "Half PPR"
     },
     {
       "name": "k",
@@ -55,7 +58,8 @@
         "ranking": "weekly",
         "position": "K",
         "scoringType": "half"
-      }
+      },
+      "scoring": "Half PPR"
     }
   ],
   "dynasty": [
@@ -72,7 +76,11 @@
         "ranking": "dynasty",
         "position": "All",
         "scoringOption": "superflex,tep"
-      }
+      },
+      "expectColumn": {
+        "Type": "2qbtep"
+      },
+      "scoring": "Superflex, TE premium"
     }
   ]
 }

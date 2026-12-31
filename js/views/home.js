@@ -2,8 +2,8 @@
 import { div, span, btn, mount, toast } from '../lib/dom.js';
 import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount, leagueTypeOf } from '../store.js';
 import { navigate } from '../router.js';
-import { seasonTypeLabel, daysSince, relativeTime } from '../lib/format.js';
-import { STALE_DAYS, SNOOZE_LIMIT } from '../data/constants.js';
+import { seasonTypeLabel, relativeTime } from '../lib/format.js';
+import { SNOOZE_LIMIT } from '../data/constants.js';
 import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, rostersFetchedAt, askSleeperAgain, getWeekGames } from '../api/sleeper.js';
 import { gamesRequest, gamesExpected, nextLock, nextCheck, noteFetch, requestKey, formatKickoff } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
@@ -13,7 +13,8 @@ import { describeWithValue } from '../lib/tradevalue.js';
 import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { recommendActions } from '../lib/actionplan.js';
 import { inheritPatch } from '../lib/rollover.js';
-import { sectionTitle, loadingBlock, emptyBlock, errorBlock } from './components.js';
+import { sectionTitle, loadingBlock, emptyBlock, errorBlock, healthLine, healthOf, isTooOld } from './components.js';
+import { weeklyHealth } from '../lib/freshness.js';
 
 // Same TE-premium approximation the Trade Finder uses, so both value TEs identically.
 const TE_BUMP_PER_POINT = 0.4;
@@ -107,11 +108,11 @@ export function render(container) {
   } else {
     if (profiles.length) {
       rankCard.appendChild(div({ class: 'list' }, ...profiles.map((p) => {
-        const stale = daysSince(p.uploadedAt) > STALE_DAYS;
-        return div({ class: 'list-row' },
-          span({}, `${p.name} `, span({ class: 'pill' }, p.type)),
-          span({ class: 'muted' }, `${p.rows.length} players`),
-          stale ? span({ class: 'badge bye', title: `${daysSince(p.uploadedAt)} days old` }, 'stale') : null,
+        return div({ class: 'rank-item' },
+          div({ class: 'list-row' },
+            span({}, `${p.name} `, span({ class: 'pill' }, p.type)),
+            span({ class: 'muted' }, `${p.rows.length} players`)),
+          healthLine(healthOf(p)),
         );
       })));
     }
@@ -291,6 +292,7 @@ async function buildPlanInput(league, isDynasty) {
     consensus,
     hasRankings: !!ctx.ranking,
     rankingName: ctx.ranking?.name || null,
+    ranking: ctx.ranking ? { id: ctx.ranking.id, name: ctx.ranking.name, uploadedAt: ctx.ranking.uploadedAt } : null,
     weekly: ctx.weekly || null,
     diagnostic: ctx.diagnostic,
     builtAt: Date.now(),
@@ -343,8 +345,8 @@ async function recheckClock(host, league) {
   if (planSignature(id, input) !== shownSig.get(id)) paintPlan(host, league);
 }
 function planSignature(id, input) {
-  const { posture, actions } = recommendActions({ ...input, isSnoozed: (key) => isActionSnoozed(id, key) });
-  return JSON.stringify([posture.key, actions.map((a) => [a.key, a.title, a.detail, a.must]), lockLine(input)?.textContent || '']);
+  const { posture, actions } = recommendActions({ ...input, oldRankings: isTooOld(input.ranking), isSnoozed: (key) => isActionSnoozed(id, key) });
+  return JSON.stringify([posture.key, planHealth(input).map((x) => [x.name, x.h.level]), actions.map((a) => [a.key, a.title, a.detail, a.must]), lockLine(input)?.textContent || '']);
 }
 
 function paintPlan(host, league) {
@@ -356,6 +358,7 @@ function paintPlan(host, league) {
 
   const { posture, actions } = recommendActions({
     ...input,
+    oldRankings: isTooOld(input.ranking),
     isSnoozed: (key) => isActionSnoozed(id, key),
   });
 
@@ -370,6 +373,12 @@ function paintPlan(host, league) {
 
   const lock = lockLine(input);
   if (lock) nodes.push(lock);
+  // Which list is old, before the advice that rests on it.
+  for (const { name, h } of planHealth(input)) {
+    if (h.level === 'ok') continue;
+    nodes.push(div({ class: 'diag diag-warn plan-health' }, div({}, `“${name}”`), healthLine(h),
+      h.level === 'stale' && !h.parts ? div({ class: 'health-problem' }, 'Add, buy and sell ideas from this list are on hold until it is refreshed.') : null));
+  }
 
   if (!input.myRoster) {
     nodes.push(emptyBlock('No team found here for your account.'));
@@ -385,6 +394,15 @@ function paintPlan(host, league) {
 
   nodes.push(planFooter(input, league, host, repaint));
   mount(host, ...nodes);
+}
+
+// The lists this plan rests on and how current each is.
+function planHealth(input) {
+  const out = [];
+  if (input.ranking) out.push({ name: input.ranking.name, h: healthOf(input.ranking) });
+  const w = input.weekly && getState().session.nflState?.season_type === 'regular' ? weeklyHealth(input.weekly, getState().settings.autoRankings) : null;
+  if (w) out.push({ name: input.weekly.name, h: w });
+  return out;
 }
 
 // "Next lock: Sun 1:00 PM (2 starters)": when the first of your starters kicks off, after which he cannot be moved.

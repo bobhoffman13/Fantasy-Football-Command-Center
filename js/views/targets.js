@@ -17,7 +17,7 @@ import { playerName, playerPositions } from '../lib/players.js';
 import { getState, getActiveLeagueId, getTargets, addTarget, removeTarget, isForSale, leagueTypeOf } from '../store.js';
 import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
-import { asyncRegion, matchDiagnostic, rankBadge, emptyBlock, sectionTitle } from './components.js';
+import { asyncRegion, matchDiagnostic, isTooOld, withheld, rankBadge, emptyBlock, sectionTitle } from './components.js';
 
 const TE_BUMP_PER_POINT = 0.4; // keep in step with the Trade Finder
 const CORE = new Set(['QB', 'RB', 'WR', 'TE', 'K', 'DEF']);
@@ -89,7 +89,7 @@ async function load(leagueId) {
   }
 
   const out = div({});
-  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }));
 
   // --- Recommended targets (value edges) ---
   const recHost = div({});
@@ -113,6 +113,7 @@ async function load(leagueId) {
   out.appendChild(targetsHost);
 
   function paintRecommended() {
+    if (isTooOld(ctx.ranking)) { mount(recHost, withheld('Recommended targets', ctx.ranking, 'Target advice')); return; }
     const filtered = (local.recPos === 'ALL'
       ? recommended
       : recommended.filter((p) => p.positions.includes(local.recPos))).slice(0, REC_LIMIT);

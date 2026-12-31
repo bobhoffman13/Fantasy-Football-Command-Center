@@ -8,12 +8,17 @@
 import { getState, NOT_SAVED, setSettings, getWeeklySets, addWeeklySet, addWeeklyFile, removeWeeklyFile, getProfiles, addProfile, updateProfile } from './store.js';
 import { parseWeeklyRankingsCsv, parseRankingsCsv } from './lib/csv.js';
 import { clearLookupCache } from './lib/players.js';
+import { manifestFacts, listChanges } from './lib/freshness.js';
 import { SYNC_EVERY_MS, changedFiles, rowsProblem, syncDue, weeklyTarget, dynastyTarget, validRepo, describeApplied, supersededFiles } from './lib/autosync.js';
 
 const SAY_AGAIN_MS = 20 * 60 * 60 * 1000; // an error that stays is shown once a day
 
 const TOKEN_KEY = 'ffcc:rankingsToken';
 let running = null;
+
+// What the newest version of each file changed, for "how many of my players moved" (memory only; the counts are stored).
+const lastChanges = new Map(); // path -> { at, sha256, changed, added, removed, has(row) }
+export const changesOf = (path) => lastChanges.get(path) || null;
 
 export function getToken() {
   try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
@@ -39,8 +44,9 @@ async function fetchRepoFile(repo, path, token) {
   return res.text();
 }
 
-// Returns { applied: [...], message } or throws. force: ignore the 30-minute spacing.
-export function syncRankings({ force = false } = {}) {
+// Returns { applied: [...], message }. force: ignore the 30-minute spacing. only: 'dynasty' | 'weekly' = leave the
+// other kind alone (a refresh of one kind); such a sync does not count as the regular one.
+export function syncRankings({ force = false, only = null } = {}) {
   if (running) return running;
   running = (async () => {
     const { settings } = getState();
@@ -52,14 +58,17 @@ export function syncRankings({ force = false } = {}) {
 
     const token = getToken();
     let result;
+    let facts = cfg.manifest || null; // what the PC says about each file; a failed read keeps the last answer
+    const info = { ...(cfg.info || {}) }; // path -> { at, uploadedAt, label }: which list on this phone came from which file
     const held = { ...(cfg.held || {}) }; // kept even when the run fails later (saved at the end)
     try {
       const manifest = JSON.parse(await fetchRepoFile(cfg.repo, 'manifest.json', token));
+      facts = manifestFacts(manifest, now);
       // A file counts as applied only while the list it went into is still on this phone.
       const set = weeklyTarget(cfg, getWeeklySets(), settings.weeklyDefaultId);
       const there = { weekly: !!getWeeklySets().find((x) => x.id === set)?.files?.length, dynasty: !!dynastyTarget(cfg, getProfiles()) };
       const known = Object.fromEntries(Object.entries(cfg.applied || {}).filter(([path]) => there[path.split('/')[0]]));
-      const todo = changedFiles(manifest, known);
+      const todo = changedFiles(manifest, known).filter((f) => !only || f.kind === only);
       const applied = [], problems = [];
       const appliedHashes = { ...known };
       // A much shorter file is held back once. The same file at a later check is used: a list can really get shorter,
@@ -72,11 +81,11 @@ export function syncRankings({ force = false } = {}) {
       };
       for (const f of todo) {
         const text = await fetchRepoFile(cfg.repo, f.path, token);
-        const uploadedAt = Date.parse(f.savedAt) || Date.now(); // the age of the rankings, not of the download
+        const uploadedAt = Date.parse(f.savedAt) || Date.now(); let label = null, before = []; // the age of the rankings, not of the download
         if (f.kind === 'weekly') {
           const parsed = parseWeeklyRankingsCsv(text);
           if (parsed.error || !parsed.rows.length) throw new Error(`${f.path}: ${parsed.error || 'no rows'}`);
-          const label = parsed.positions?.length ? parsed.positions.join('/') : f.path.split('/').pop().replace(/\.csv$/, '').toUpperCase();
+          label = parsed.positions?.length ? parsed.positions.join('/') : f.path.split('/').pop().replace(/\.csv$/, '').toUpperCase();
           let setId = weeklyTarget(getState().settings.autoRankings, getWeeklySets(), getState().settings.weeklyDefaultId);
           if (!setId) {
             const set = await addWeeklySet({ name: 'PlayerProfiler (automatic)', file: null });
@@ -86,8 +95,10 @@ export function syncRankings({ force = false } = {}) {
           const current = getWeeklySets().find((x) => x.id === setId), going = supersededFiles(current?.files, parsed.rows, label);
           const odd = rowsProblem(parsed.rows.length, f.rows, Math.max(0, ...(current?.files || []).filter((x) => x.label === label || going.includes(x.id)).map((x) => x.rows.length)));
           if (odd && hold(f, odd, Number.isInteger(f.rows) && parsed.rows.length < f.rows)) continue;
+          before = (current?.files || []).filter((x) => x.label === label || going.includes(x.id)).flatMap((x) => x.rows);
           for (const id of going) await removeWeeklyFile(setId, id);
           await addWeeklyFile(setId, { label, rows: parsed.rows, week: parsed.week ?? null, uploadedAt });
+          lastChanges.set(f.path, { at: now, sha256: f.sha256, first: !before.length, ...listChanges(before, parsed.rows) });
           applied.push({ kind: 'weekly', label });
         } else {
           const parsed = parseRankingsCsv(text);
@@ -95,26 +106,29 @@ export function syncRankings({ force = false } = {}) {
           const profileId = dynastyTarget(getState().settings.autoRankings, getProfiles());
           const odd = rowsProblem(parsed.rows.length, f.rows, getProfiles().find((x) => x.id === profileId)?.rows?.length || 0);
           if (odd && hold(f, odd, Number.isInteger(f.rows) && parsed.rows.length < f.rows)) continue;
+          before = getProfiles().find((x) => x.id === profileId)?.rows || [];
           if (profileId) {
             await updateProfile(profileId, { rows: parsed.rows, uploadedAt });
           } else {
             const p = await addProfile({ name: 'PlayerProfiler Dynasty (automatic)', type: 'dynasty', rows: parsed.rows, uploadedAt });
             setSettings({ autoRankings: { ...getState().settings.autoRankings, dynastyProfileId: p.id } });
           }
+          lastChanges.set(f.path, { at: now, sha256: f.sha256, first: !before.length, ...listChanges(before, parsed.rows) });
           applied.push({ kind: 'dynasty', label: 'dynasty' });
         }
         if (getState().session.notSaved) throw new Error(NOT_SAVED);
         appliedHashes[f.path] = f.sha256; // per file: a later failure doesn't redo this one
         delete held[f.path];
-        setSettings({ autoRankings: { ...getState().settings.autoRankings, applied: appliedHashes, held } });
+        info[f.path] = { at: now, uploadedAt, ...(label ? { label } : {}) };
+        setSettings({ autoRankings: { ...getState().settings.autoRankings, applied: appliedHashes, held, info } });
       }
       setSettings({ autoRankings: { ...getState().settings.autoRankings, held } });
       if (applied.length) clearLookupCache();
       const days = Math.floor((now - Date.parse(manifest.updatedAt)) / 86400000); // NaN without a date
-      const old = days >= 2 ? `. Nothing new from the PC for ${days} days` : '';
+      const old = days >= 2 && !manifest.checks ? `. Nothing new from the PC for ${days} days` : '';
       result = problems.length
         ? { applied, error: true, onlyHeld: true, message: [applied.length ? `${describeApplied(applied)}.` : '', ...problems].filter(Boolean).join(' ') }
-        : { applied, message: describeApplied(applied) + old, manifestUpdatedAt: manifest.updatedAt || null };
+        : { applied, message: describeApplied(applied) + old, newChecks: JSON.stringify(facts.checks) !== JSON.stringify(cfg.manifest?.checks || {}), manifestUpdatedAt: manifest.updatedAt || null };
     } catch (e) {
       result = { applied: [], error: true, message: e?.message || 'Rankings sync failed.' };
     }
@@ -124,7 +138,7 @@ export function syncRankings({ force = false } = {}) {
       result.saidAt = result.repeated ? said : now;
     }
     // Held files are an answer, not a failure of the check: the 30-minute spacing applies.
-    setSettings({ autoRankings: { ...getState().settings.autoRankings, held, lastCheck: result.error && !result.onlyHeld ? cfg.lastCheck || 0 : now, lastResult: { at: now, ...result } } });
+    setSettings({ autoRankings: { ...getState().settings.autoRankings, held, manifest: facts, lastCheck: only || (result.error && !result.onlyHeld) ? cfg.lastCheck || 0 : now, lastResult: { at: now, ...result } } });
     return result;
   })();
   return running.finally(() => { running = null; });

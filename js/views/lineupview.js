@@ -15,8 +15,9 @@ import { getWeekGames } from '../api/sleeper.js';
 import { gamesRequest, gamesExpected, gameStatus, gameLabel, formatKickoff, nextCheck, noteFetch, requestKey } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
 import { hasByeEvidence } from '../lib/actionplan.js';
+import { weeklyHealth } from '../lib/freshness.js';
 import {
-  asyncRegion, matchDiagnostic, rankBadge, weeklyBadge, projBadge,
+  asyncRegion, matchDiagnostic, healthLine, isTooOld, withheld, rankBadge, weeklyBadge, projBadge,
   injuryBadge, byeBadge, emptyBlock, sectionTitle,
 } from './components.js';
 
@@ -116,7 +117,7 @@ async function load(leagueId) {
       const defHelp = defenseHelp(weekly, players);
       if (defHelp) out.appendChild(defHelp);
     } else {
-      out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+      out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }));
     }
     // Starters the rankings say nothing about sort last and would be benched: name them.
     const blind = players.filter((p) => (weekly || ctx.ranking) && starting.has(p.playerId) && p.startable && (weekly ? !p.weekly : p.rank == null)
@@ -138,7 +139,8 @@ async function load(leagueId) {
     if (changes) out.appendChild(changes);
 
     if (weekly || ctx.ranking) {
-      out.appendChild(pickupCard(ctx, players, rosterPositions, weekly, new Set([...reserve, ...taxi]), clock, lockedIds));
+      out.appendChild(!weekly && isTooOld(ctx.ranking) ? withheld('Pickups', ctx.ranking, 'Pickup advice')
+        : pickupCard(ctx, players, rosterPositions, weekly, new Set([...reserve, ...taxi]), clock, lockedIds));
     }
 
     out.appendChild(div({ class: 'card' },
@@ -173,7 +175,8 @@ function sourceBanner(weekly, ctx) {
       ),
       div({ class: 'muted small' },
         `Ranked by projected points · ${weekly.rows.length} players · ${scope} · `
-        + `uploaded ${daysSince(weekly.uploadedAt)}d ago`),
+        + `newest file ${daysSince(weekly.uploadedAt)}d old`),
+      healthLine(weeklyHealth(weekly, getState().settings.autoRankings)),
       weekly.tePremium
         ? div({ class: 'muted small' },
           `TE premium: +${weekly.tePremium} per TE reception added to TE projections (marked *). `

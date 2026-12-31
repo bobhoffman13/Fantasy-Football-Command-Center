@@ -20,17 +20,77 @@ function latestSlot(now) {
   if (!started.length) return null;
   return new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.max(...started)).getTime();
 }
-// Dynasty rankings: checked once a week.
+// Dynasty rankings: checked once a week, or once a day when the owner has switched that on
+// (settings file, `dynastyCadence: "daily"`; needs PlayerProfiler's permission question settled first).
 export const DYNASTY_EVERY_MS = 6.5 * 24 * 60 * 60 * 1000;
+export const DYNASTY_DAILY_HOUR = 7;
+
+// Daily = once per LOCAL calendar day, so a 23- or 25-hour day neither skips nor doubles a check.
+export function dynastyDue(now, checkedAt, cadence = 'weekly') {
+  if (!checkedAt || checkedAt > now.getTime() + 60 * 60 * 1000) return true; // never, or a time from the future (clock was wrong)
+  if (cadence === 'daily') return localDate(new Date(checkedAt)) !== localDate(now) && now.getHours() >= DYNASTY_DAILY_HOUR;
+  return now.getTime() - checkedAt >= DYNASTY_EVERY_MS;
+}
+
+export const GROUPS = ['weekly', 'dynasty'];
+// Which groups a refresh scope means, or null for anything that is not a known scope.
+export function scopeGroups(scope) {
+  return { dynasty: ['dynasty'], weekly: ['weekly'], all: GROUPS }[Object.hasOwn({ dynasty: 1, weekly: 1, all: 1 }, scope) ? scope : ''] || null;
+}
 
 // state: { weeklyDoneAt: ms | null, dynastyCheckedAt: ms | null }. A missed slot is caught
 // up by the next hourly run; several missed slots need only one download.
-export function dueGroups(now, state = {}, { force = false } = {}) {
+// only: a list of groups that were asked for by hand; those are due, and nothing else.
+export function dueGroups(now, state = {}, { force = false, only = null, cadence = 'weekly' } = {}) {
+  if (only) return GROUPS.filter((g) => only.includes(g));
   const due = [];
   const slot = latestSlot(now);
   if (force || (slot != null && (state.weeklyDoneAt || 0) < slot)) due.push('weekly');
-  if (force || !state.dynastyCheckedAt || now.getTime() - state.dynastyCheckedAt >= DYNASTY_EVERY_MS) due.push('dynasty');
+  if (force || dynastyDue(now, state.dynastyCheckedAt, cadence)) due.push('dynasty');
   return due;
+}
+
+// What is known about each source, apart from its contents. A failed attempt never touches
+// checkedAt (the last SUCCESSFUL look at the provider), and a success clears the failure.
+// result: { ok, error?, rejected? }; rejected = a file came but was not accepted (held back).
+export function recordCheck(prev, result, now) {
+  const at = now.toISOString();
+  if (result.ok) return { checkedAt: at, attemptAt: at };
+  return { ...(prev?.checkedAt ? { checkedAt: prev.checkedAt } : {}), attemptAt: at, error: String(result.error || 'failed').slice(0, 160), ...(result.rejected ? { rejected: true } : {}) };
+}
+
+// Check records for a state file from before they existed: only the known time of the last successful check.
+export function seedChecks(state, targets) {
+  const checks = { ...(state.checks || {}) };
+  for (const [group, at] of [['weekly', state.weeklyDoneAt], ['dynasty', state.dynastyCheckedAt]]) {
+    for (const t of targets[group] || []) {
+      const path = `${group}/${t.name}.csv`;
+      if (!checks[path] && at) checks[path] = { provider: 'PlayerProfiler', scoring: t.scoring || null, checkedAt: new Date(at).toISOString() };
+    }
+  }
+  return checks;
+}
+
+// Asked again within 15 minutes of a successful check: the provider is not asked again.
+export const COOLDOWN_MS = 15 * 60 * 1000;
+export function checkedRecently(state, group, now) {
+  const at = (group === 'dynasty' ? state.dynastyCheckedAt : state.weeklyDoneAt) || 0;
+  return now.getTime() >= at && now.getTime() - at < COOLDOWN_MS;
+}
+
+// The values a column must have in every row, e.g. { Type: '2qbtep' }: the provider's own
+// mark for the scoring, checked in the file itself and not only in the download address.
+export function columnProblem(text, expect = {}) {
+  const lines = text.replace(/\r\n?/g, '\n').split('\n').filter((l) => l.trim());
+  const cells = (l) => (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map((c) => c.replace(/,$/, '').replace(/^"|"$/g, '').trim());
+  const head = cells(lines[0] || '');
+  for (const [name, want] of Object.entries(expect || {})) {
+    const i = head.indexOf(name);
+    if (i < 0) return `no ${name} column`;
+    const bad = lines.slice(1).find((l) => cells(l)[i] !== want);
+    if (bad) return `wrong scoring: ${name} is "${cells(bad)[i]}", expected "${want}"`;
+  }
+  return null;
 }
 
 // Where a weekly file goes: a dated copy (history) and latest/ (what you upload or sync).
@@ -71,9 +131,11 @@ export function syncFiles(root, targets) {
 }
 
 // manifest.json: one entry per file with its content hash, so the app fetches only what
-// changed. An entry keeps its savedAt while its hash is unchanged.
+// changed. An entry keeps its savedAt while its hash is unchanged (= when the contents last changed).
+// `checks` (added later; older apps ignore it) says per file when the provider was last looked at,
+// also when nothing had changed. updatedAt still means "a file changed", never "all is current".
 // entries: [{ path, kind, sha256, rows }]
-export function buildManifest(entries, prev, now) {
+export function buildManifest(entries, prev, now, checks = null) {
   const files = {};
   for (const e of entries) {
     const old = prev?.files?.[e.path];
@@ -82,8 +144,10 @@ export function buildManifest(entries, prev, now) {
       savedAt: old && old.sha256 === e.sha256 ? old.savedAt : now.toISOString(),
     };
   }
-  const changed = !prev || JSON.stringify(prev.files) !== JSON.stringify(files);
-  return { changed, manifest: { version: 1, updatedAt: changed ? now.toISOString() : prev.updatedAt, files } };
+  const filesChanged = !prev || JSON.stringify(prev.files) !== JSON.stringify(files);
+  const known = checks && Object.keys(checks).length ? checks : prev?.checks;
+  const changed = filesChanged || JSON.stringify(prev.checks) !== JSON.stringify(known);
+  return { changed, filesChanged, manifest: { version: 1, updatedAt: filesChanged ? now.toISOString() : prev.updatedAt, files, ...(known ? { checks: known } : {}) } };
 }
 
 // Which expected query parameters ({ name: value }) the download link does not have.

@@ -68,7 +68,7 @@ async function load(leagueId, myToken) {
     }
   } catch { /* fall through to league.draft_id */ }
   if (!draftId) {
-    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true }),
+    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }),
       emptyBlock('No draft found for this league. Sleeper exposes the board once a draft is created.'));
   }
   // Always fetch the FULL draft object — the league-drafts list omits slot_to_roster_id /
@@ -76,7 +76,7 @@ async function load(leagueId, myToken) {
   let draft = null;
   try { draft = await getDraft(draftId); } catch { /* ignore */ }
   if (!draft) {
-    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true }),
+    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }),
       emptyBlock('No draft found for this league. Sleeper exposes the board once a draft is created.'));
   }
 
@@ -210,7 +210,7 @@ async function load(leagueId, myToken) {
   let recommendations = []; // top-3 strategy picks
 
   const out = div({});
-  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }));
   const statusHost = div({ class: 'draft-status' });
   const recHost = div({});
   const summaryHost = div({});

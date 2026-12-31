@@ -555,3 +555,23 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 /* A phone on its side: keep clear of the notch. */
 body, .app-nav { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* How current a ranking list is: icon and words carry it, colour only helps */
+.health { font-size: 12.5px; font-weight: 400; margin-top: 6px; }
+.health-main { display: flex; gap: 6px; align-items: baseline; }
+.health-icon { flex: none; }
+.health-ok .health-icon { color: #7fe0a8; }
+.health-warn .health-icon, .health-unknown .health-icon { color: var(--warn); font-weight: 800; }
+.health-problem { font-size: 12.5px; margin-top: 4px; color: #ffe1b0; overflow-wrap: anywhere; }
+.rank-item { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.rank-item:last-child { border-bottom: none; }
+.rank-item .list-row { border-bottom: none; padding-bottom: 0; }
+.plan-health { margin: 8px 0; }
+.sh-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
+.sh-item summary { cursor: pointer; min-height: 44px; }
+.sh-name { display: inline; font-weight: 600; }
+.sh-body { padding: 8px 0 4px; }
+.sh-part { font-weight: 600; margin-top: 10px; }
+.sh-fact { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 13px; }
+.sh-fact > :first-child { flex: none; }
+.sh-fact > :last-child { text-align: right; overflow-wrap: anywhere; min-width: 0; }

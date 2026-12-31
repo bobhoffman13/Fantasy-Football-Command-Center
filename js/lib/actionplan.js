@@ -82,13 +82,14 @@ function ordinal(n) {
 //   nflState, consensus, isSnoozed(key) -> bool,
 //   scores, scoresAt, now  // this week's games (api.sleeper.com scores list) and when they were fetched. scores: undefined = the
 //                          // kick-off clock is off (old behaviour); null = the fetch failed: every game is unknown.
+//   oldRankings,      // the season list is too old to act on: no add, buy or sell ideas from it (lineup advice stays)
 // }
 export function recommendActions(input) {
   const {
     league, isDynasty = false, standings = [], myOwnerId = null, myRoster = null,
     myPlayers = [], opponentPlayers = [], freeAgents = [], nflState = null,
     consensus = null, isSnoozed = () => false, planSize = PLAN_SIZE, weekly = null,
-    scores, scoresAt = null, now = Date.now(),
+    scores, scoresAt = null, now = Date.now(), oldRankings = false,
   } = input || {};
 
   const seasonType = nflState?.season_type || '';
@@ -110,12 +111,13 @@ export function recommendActions(input) {
     league, isDynasty, posture, myRoster, myPlayers, opponentPlayers, freeAgents,
     standings, myOwnerId, consensus, arbThreshold, inSeason, week, nflState, weekly,
     lineupWeek: lineupWeek(nflState), // a day ahead of `week` on Tuesdays
-    scores, scoresAt, now, lockedOut: new Map(), // playerId -> name of who is locked and was left out of a suggestion
+    scores, scoresAt, now, oldRankings, lockedOut: new Map(), // playerId -> name of who is locked and was left out of a suggestion
   };
 
   // Sleeper sends 99 (or 0) when a league has no trade deadline.
   const deadline = Number(league?.settings?.trade_deadline) || 0;
   const tradesOpen = !inSeason || !(deadline > 0 && deadline < 99 && week != null && week > deadline);
+  // Buying and selling compare your list's values with the market's: an old list invents the difference.
   const needs = tradesOpen ? genPositionalWeakness(ctx) : [];
   const weak = new Set(needs.map((c) => c.key));
   const candidates = [
@@ -124,8 +126,8 @@ export function recommendActions(input) {
     ...genFreeAgents(ctx),
     ...needs,
     // Never sell at a position the same plan calls too thin.
-    ...(tradesOpen ? [...genSellHigh(ctx), ...genAgingAssets(ctx)].filter((c) => !weak.has(`need:${c.pos}`)) : []),
-    ...(tradesOpen ? genBuyLow(ctx) : []),
+    ...(tradesOpen && !oldRankings ? [...genSellHigh(ctx), ...genAgingAssets(ctx)].filter((c) => !weak.has(`need:${c.pos}`)) : []),
+    ...(tradesOpen && !oldRankings ? genBuyLow(ctx) : []),
     ...genRosterHygiene(ctx),
     ...genLockNotice(ctx), // after the generators above: they fill ctx.lockedOut
   ].filter(Boolean);
@@ -591,6 +593,7 @@ function genWeeklyPickup(ctx) {
 function genFreeAgents(ctx) {
   if (!ctx.freeAgents.length) return [];
   if (ctx.inSeason && !ctx.isDynasty && ctx.weekly && weeklyIsCurrent(ctx)) return genWeeklyPickup(ctx);
+  if (ctx.oldRankings) return []; // an add means a drop: not on a list too old to act on (Home says so)
   const starters = new Set(ctx.myRoster?.starters || []);
   const startingPlayers = ctx.myPlayers.filter((p) => starters.has(p.playerId));
   // A locked starter cannot be replaced this week: he is no incumbent for an add that is meant to help now.

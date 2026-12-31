@@ -14,7 +14,7 @@ import { loadLeagueContext, ownerDisplayName } from '../lib/league.js';
 import { getState, getActiveLeagueId, isForSale, toggleForSale, leagueTypeOf } from '../store.js';
 import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
-import { asyncRegion, matchDiagnostic, rankBadge, emptyBlock, sectionTitle } from './components.js';
+import { asyncRegion, matchDiagnostic, isTooOld, withheld, rankBadge, emptyBlock, sectionTitle } from './components.js';
 
 // Cap on how much more valuable a target may be than the player you'd give up.
 // Beyond this, acquiring it would require a significant overpay — the unrealistic
@@ -76,7 +76,7 @@ async function load(leagueId) {
   const teFactor = 1 + tePremium * TE_BUMP_PER_POINT; // 1 when not TE premium
 
   if (!ctx.myRoster) {
-    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true }),
+    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }),
       emptyBlock('No roster found for your account in this league.'));
   }
 
@@ -87,7 +87,7 @@ async function load(leagueId) {
   const myValued = myPlayers.filter((p) => p.lifetimeValue != null);
 
   if (!myValued.length) {
-    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true }), noValueHelp());
+    return div({}, matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }), noValueHelp());
   }
 
   // Opponent pool: every player on another roster that has a Lifetime Value.
@@ -112,10 +112,10 @@ async function load(leagueId) {
   const arbThreshold = computeArbitrage([...myValued, ...targets]);
 
   const out = div({});
-  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true }));
+  out.appendChild(matchDiagnostic(ctx.diagnostic, { compact: true, ranking: ctx.ranking }));
   out.appendChild(consensusBanner(consensus, params, tePremium, teFactor));
   out.appendChild(teamSummary(myValued));
-  out.appendChild(sellHighBoard(myValued, arbThreshold));
+  out.appendChild(isTooOld(ctx.ranking) ? withheld('Sell-high candidates', ctx.ranking, 'Sell-high advice') : sellHighBoard(myValued, arbThreshold));
 
   // --- Trade-away picker (multi-select) + results ---
   // Show players you've flagged willing-to-sell first, and seed the default selection

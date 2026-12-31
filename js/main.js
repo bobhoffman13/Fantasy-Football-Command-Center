@@ -212,5 +212,7 @@ async function autoSync() {
   if (r.applied?.length) {
     toast(r.message, 'success');
     if (parseHash().area === 'leagues') renderRoute(KEEP_SCROLL); // Home listens for new rankings itself
+  } else if (r.newChecks) { // nothing new in the lists, but how current they are has changed
+    if (['home', 'leagues'].includes(parseHash().area)) renderRoute(KEEP_SCROLL);
   } else if (r.error && !r.repeated) toast(r.message, 'error');
 }

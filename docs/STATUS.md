@@ -54,12 +54,13 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
   and everything about taste are private: `~/.local/share/ffcc-private/design-round4/` (local git without remote).
   Not included: production redesign, merging experiments into main, public previews, new data collection, notifications, external transactions, paid services, new credentials. The owner chooses the design.
   - Engine and world: branch `lead/sprint6` (local), `prototypes/sprint6/`. Art, prototypes, reviews and packages: the private folder.
-  - Progress (2026-12-31, late evening): engine and world finished, `lead/sprint6` = `bbe106e` (local): 84 own tests, whole suite 842 tests, 821 pass, 0 fail, 21 todo; every calculation in words in
-    `prototypes/sprint6/CALCS.md`. First concept: all stages built, 208 pages in eight scenes measured at 390 px (no sideways scroll, no contrast failure), the lead's eleven points in work.
-    Second concept: stage 2 done and criticised, stage 3 (draft capital, drafts, Sunday plan) in work. Delivery tools (comparison pictures, PDF, gallery) tried out with the current pictures. Engineering
-    assessment drafted. Pictures still render in a queue.
-    **Not run yet:** 320 and 430 px and large text by the lead, journey tests, independent reviews, final packages and their check after unpacking, real iPhone.
-    **Waiting for the owner:** whether changes and one measurement that the private-data guard refused may be done another way (list in each concept's `REQUESTS.md`).
+  - Progress (2026-12-31, 21:35): engine version 4.2 with a season review, `lead/sprint6` = `f00c349` (local): 89 of 89 own tests. The whole suite was last run before 4.2 (842 tests, 821 pass, 0 fail,
+    21 todo) and has to run again at the end. Both concepts complete in their first version, each tested by an independent tester on the nine journeys, both judged by an independent design critic.
+    First concept: first round of repairs done, second round (design) running. Second concept: first round running, second prepared. The critic's largest point, athletes that look computer-made, is
+    answered with a new light, closer crops and 24 purpose-made shots; rendering now.
+    **Not run yet:** final measurements (320, 390, 430 px, 200 % text, all controls in all scenes) on the final versions, packages and their check after unpacking, recordings, PDF, real iPhone.
+    **Waiting for the owner:** whether seven small changes and one contrast measurement that the private-data guard refused may be made with normal file edits inside the prototype folders
+    (lists in each concept's `REQUESTS.md`). Until then they stay undone.
 - **K. Refresh reliability and usability; go on with Sprint 5** (owner, 2026-12-31). Cadence confirmed: dynasty automatically once a week plus refreshes by
   hand. Asked: reconcile the PC with the repository and document the change of the connection; check it independently; recovery; a Test Connection button that never downloads;
   status facts; counting rule; confirm the 07:13 run; dynasty intelligence, trade lab, design finalists and the private iPhone gallery stay the main work.

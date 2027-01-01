@@ -3,6 +3,7 @@
 Updated 2026-12-31. Newest facts only; history is in git. **The newest status is on branch `lead/next`** (from main).
 
 ## Now
+- **In work: Sprint 6, two design prototypes (Approved scope L).** Nothing of it is in the app.
 - Nothing waits for release. The PC clone and both refresh units run `78b50c6`, the same as `main`.
 - `lead/next` also holds the hidden `#/tradelab` dynasty GM (My team, Moves, Offers, Targets; same code as `prototypes/dynasty`). Experiment, not in the candidate.
 - Live: `main` = `78b50c6` (RC1 to RC5 of 2026-12-26; freshness, refresh from the phone, connection test, 2026-12-31). Published by GitHub Pages; **every push to main goes live**.
@@ -48,6 +49,12 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
+- **L. Sprint 6: two competing interactive design prototypes** (owner, 2026-12-31). The whole sprint is approved: shared synthetic world and engine, two independently designed prototypes of the full
+  experience, independent reviews, at least two refinement passes, private iPhone gallery, portable and light packages, visual PDF, comparisons, recordings, engineering assessment. The brief, the design rules
+  and everything about taste are private: `~/.local/share/ffcc-private/design-round4/` (local git without remote).
+  Not included: production redesign, merging experiments into main, public previews, new data collection, notifications, external transactions, paid services, new credentials. The owner chooses the design.
+  - Engine and world: branch `lead/sprint6` (local), `prototypes/sprint6/`. Art, prototypes, reviews and packages: the private folder.
+  - Progress: specs, art pipeline (original 3D renders) and world data done; core engine in work; concepts next.
 - **K. Refresh reliability and usability; go on with Sprint 5** (owner, 2026-12-31). Cadence confirmed: dynasty automatically once a week plus refreshes by
   hand. Asked: reconcile the PC with the repository and document the change of the connection; check it independently; recovery; a Test Connection button that never downloads;
   status facts; counting rule; confirm the 07:13 run; dynasty intelligence, trade lab, design finalists and the private iPhone gallery stay the main work.
@@ -329,7 +336,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Up to 2026-12-12, before the import: everything listed in `docs/PROJECT.md` under "What it does today".
 
 ## Next
-1. J: finish switching on the refresh. Then Sprint 5 with the owner's 37 decisions.
+1. L: core engine, both concepts, reviews, packages. Then the owner chooses, and Sprint 5's 37 decisions.
 
 ## Roadmap detail
 - **A. Housekeeping (small, now):** merge PR #3 (TE premium; merges cleanly into main, 99/99 tests pass on the merge, checked 2026-12-17); delete the five fully merged `claude/` branches; decide the Waiver Alerts workflow.

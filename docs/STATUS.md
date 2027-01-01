@@ -54,14 +54,13 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
   and everything about taste are private: `~/.local/share/ffcc-private/design-round4/` (local git without remote).
   Not included: production redesign, merging experiments into main, public previews, new data collection, notifications, external transactions, paid services, new credentials. The owner chooses the design.
   - Engine and world: branch `lead/sprint6` (local), `prototypes/sprint6/`. Art, prototypes, reviews and packages: the private folder.
-  - Progress (2027-01-01, 02:40): engine version 4.3, `lead/sprint6` = `1f2dacf` (local): whole suite 850 tests, 829 pass, 0 fail, 21 todo.
-    Both concepts have finished round 2 and are in their third and last round: a closed list for each (`ROUND3.md` in its private folder) from the independent critic's second report
-    and the lead's measurements. After that: final measurements, packages, delivery.
-    Measured after round 2 at 390, 320, 430 px and 200 % text, 704 page visits each: first concept no failure; second concept two contrast defects on plain colour and five places of 40 px
-    at 320 px (both on its list). Free tap area of 2,042 controls at 390 px (three seasons): every one can be pressed, smallest 36 px. Contrast over pictures in the second concept: not run (see below).
+  - Progress (2027-01-01, 03:55): engine version 4.3, `lead/sprint6` = `1f2dacf` (local): whole suite 850 tests, 829 pass, 0 fail, 21 todo.
+    Both concepts have finished their third and last round and are frozen (private commits `b31e91e` and `e23bc75`). First concept measured by the lead at 390, 320, 430 px and 200 % text: 704 page
+    visits, no failure, slowest 325 ms; second concept: the same measurement is running. Final stills (42 each) and comparison pictures are made; the independent critic takes a third, short look.
+    Next: recordings of the second concept, PDF, gallery, packages, their check after unpacking, hand-over.
     All ordered pictures are drawn, the last ones a simulated blank jersey and a banner. Delivery rehearsed on a copy: stills, 12 recordings, comparison pictures, PDF (43 pages), gallery, portable ZIP (83 MB),
     light ZIP (20 MB), and a check that opens the unpacked packages without network. The rehearsal found and fixed: one concept did not start as a single file; the light ZIP was too large for mail.
-    **Not run yet:** final measurements (320, 390, 430 px, 200 % text, all controls in all scenes) on the final versions, packages and their check after unpacking, recordings, PDF, real iPhone.
+    **Not run yet:** final packages and their check after unpacking, PDF, real iPhone.
     **Waiting for the owner:** whether seven small changes and one contrast measurement that the private-data guard refused may be made with normal file edits inside the prototype folders
     (lists in each concept's `REQUESTS.md`). Until then they stay undone.
 - **K. Refresh reliability and usability; go on with Sprint 5** (owner, 2026-12-31). Cadence confirmed: dynasty automatically once a week plus refreshes by

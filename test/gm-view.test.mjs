@@ -11,8 +11,8 @@ const market = Object.fromEntries(ids.map((id, i) => [id, 6000 - ((i * 37) % ids
 const rankings = ids.map((id, i) => ({ rank: i + 1, name: players[id].full_name, pos: players[id].position, team: 'BUF', lifetimeValue: 5000 - 40 * i }));
 const rosters = Array.from({ length: 6 }, (_, r) => ({ players: ids.filter((_, i) => i % 6 === r) }));
 
-async function lab({ ageDays }) {
-  const { store } = await setWorld({ players, rankings, market, rosters, nfl: { season_type: 'off', week: 0, display_week: 0 } });
+async function lab({ ageDays, ...world }) {
+  const { store } = await setWorld({ players, rankings, market, rosters, nfl: { season_type: 'off', week: 0, display_week: 0 }, ...world });
   const at = Date.now() - ageDays * DAY, iso = new Date(at).toISOString(), path = 'dynasty/superflex-tep.csv', id = store.getState().profiles.at(-1).id;
   await store.updateProfile(id, { uploadedAt: at });
   store.setSettings({ autoRankings: {
@@ -39,5 +39,12 @@ test('a stale list drives no advice: moves, offers and targets wait and name the
   assert.match(text, /Your direction/);
   assert.match(text, /Trade advice is not shown: “Ranks \d+” is too old/); assert.match(text, /A verdict on an offer is not shown/); assert.match(text, /Target advice is not shown/);
   assert.doesNotMatch(text, /Who moves first|Judge this offer|Think about selling|None found, because:/);
+  v.cleanup();
+});
+
+test('trading blocked: the Offers tab still carries the cautions about the data', { timeout: 60_000 }, async () => {
+  const v = await lab({ ageDays: 1, league: { settings: { disable_trades: 1 } } });
+  const offers = v.host.querySelector('.tl-panel-offers').textContent;
+  assert.match(offers, /Trading is switched off/); assert.match(offers, /no draft pick prices/);
   v.cleanup();
 });

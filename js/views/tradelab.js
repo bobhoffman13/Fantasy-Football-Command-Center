@@ -86,7 +86,7 @@ async function start(body, leagueId, screen) {
     mount(panels.moves, div({ class: 'tl-progress', 'aria-live': 'polite' }, label, bar));
     mount(panels.targets, loadingBlock('Looking for targets…'));
     mount(panels.offers, loadingBlock('Reading the rosters…'));
-    if (team.blocked) mount(panels.offers, blockedCard(team.blocked));
+    if (team.blocked) mount(panels.offers, ...cautions(team), blockedCard(team.blocked));
     else client.call('offerOptions').then((o) => { if (current()) mount(panels.offers, ...cautions(team), offerPanel(client, o, current)); }, failed(panels.offers));
     client.call('targets').then((t) => { if (current()) mount(panels.targets, ...cautions(team), targetsPanel(t)); }, failed(panels.targets));
     client.call('moves', null, (step) => { label.textContent = `${step}…`; }).then((m) => {

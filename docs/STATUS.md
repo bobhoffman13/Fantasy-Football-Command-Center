@@ -3,7 +3,7 @@
 Updated 2027-01-01. Newest facts only; history is in git. **The newest status is on branch `lead/next`** (from main).
 
 ## Now
-- **Finished, waiting for the owner's choice: Sprint 6, two design prototypes (scope L), and the NFL identity investigation with a combined concept (scope M).** Nothing of either is in the app.
+- **In progress: Sprint 8, final refinement of the chosen "combined" design (scope N).** The owner chose that concept on 2027-01-01. Prototype only; nothing of it is in the app and nothing of it may go there yet.
 - Nothing waits for release. The PC clone and both refresh units run `78b50c6`, the same as `main`.
 - `lead/next` also holds the hidden `#/tradelab` dynasty GM (My team, Moves, Offers, Targets; same code as `prototypes/dynasty`). Experiment, not in the candidate.
 - Live: `main` = `78b50c6` (RC1 to RC5 of 2026-12-26; freshness, refresh from the phone, connection test, 2026-12-31). Published by GitHub Pages; **every push to main goes live**.
@@ -49,6 +49,16 @@ Updated 2027-01-01. Newest facts only; history is in git. **The newest status is
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
+- **N. Sprint 8: final design refinement and product cohesion** (owner, 2027-01-01). The **combined** concept is chosen as the design foundation. Approved: another prototype sprint to its end: photography
+  standard with measured usable coverage, typography and polish, Home for eleven situations, lineup, trade and dynasty pages, a classification of every analytical statement, a navigation map that keeps every
+  function of the present app, motion, performance and accessibility tests, six independent reviews, and the documents (visual PDF with before and after, films, design system, maps, phased production plan
+  with risks and rollback). Also approved: packaging sprint 7 (prototypes, private gallery, ZIPs), the seven held corrections and the readability check.
+  Not included: building any of it in the app, releases, changes to `main`, purchases, subscriptions, recurring costs, external communication, alerts or history collection, automatic transactions,
+  private rankings, credentials or league information in public files.
+  - Workspace: private, `~/.local/share/ffcc-private/design-round6/` (the brief is there word for word). Sprints 6 and 7 stay unchanged there for comparison, apart from the seven corrections in the sprint 7 copies.
+  - Done: packaging (751 files, two ZIPs, gallery section), the seven corrections (looked at before and after), readability over pictures measured from pixels for all three prototypes: combined no weak
+    text, the second concept has small league names at 3.4:1.
+  - Next: inventory of the present app, classification of every statement, photography standard, design system, the refined prototype, tests, six reviews, documents.
 - **M. Authentic NFL identity: sources, rights, coverage and prototypes** (owner, 2027-01-01). Research and isolated prototypes: which pictures, logos and colours may be used, on which terms; ID mapping
   and measured coverage; fallbacks; the same twelve scenarios in both sprint 6 concepts with and without real identity, a combined concept if the evidence supports it; independent review; provider
   ranking, integration architecture, comparison PDF, recommendation. Preferred cost $0. Also allowed: the seven held corrections and the readability check of sprint 6, as far as the safeguards permit.
@@ -63,7 +73,7 @@ Updated 2027-01-01. Newest facts only; history is in git. **The newest status is
   - Architecture proposal: joined once on the PC into a reviewed map `sleeper_id -> file, licence, author, title, date, kit`; the phone never matches by name; photo, else jersey, else plain shirt. Engines untouched.
   - Checked in Chromium at phone sizes: 130 % text in all three, 160 % and 320 px in the combined one, photos blocked, connection lost, slow line, contrast on all 32 jerseys. Two independent reviews, findings corrected.
   - **Not run:** real iPhone, Safari, screen reader; automatic contrast over pictures is not reliable for the second concept; college colours are from memory.
-  - **Blocked by the safeguards, not done another way:** the seven held corrections (private-data guard), and assembling the prototypes into the private gallery and a ZIP (auto mode). The owner is asked.
+  - The seven held corrections and the packaging were approved by the owner with scope N and done there.
 - **L. Sprint 6: two competing interactive design prototypes** (owner, 2026-12-31). The whole sprint is approved: shared synthetic world and engine, two independently designed prototypes of the full
   experience, independent reviews, at least two refinement passes, private iPhone gallery, portable and light packages, visual PDF, comparisons, recordings, engineering assessment. The brief, the design rules
   and everything about taste are private: `~/.local/share/ffcc-private/design-round4/` (local git without remote).
@@ -361,7 +371,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Up to 2026-12-12, before the import: everything listed in `docs/PROJECT.md` under "What it does today".
 
 ## Next
-1. L and M: the owner chooses a design direction (recommended: the combined concept) and the picture level (jerseys plus checked free photos, or jerseys only). Then a plan for bringing it into the app in small releases; the engineering assessment holds the first draft. Nothing of it starts without a yes.
+1. N: finish sprint 8 (see Approved scope), then the owner decides about a phased production build.
 2. Sprint 5's 37 decisions.
 
 ## Roadmap detail
@@ -370,11 +380,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
-- **NFL identity, 2027-01-01:** (1) design: combined (recommended), Prime Time or Franchise; (2) pictures: jerseys plus checked free photos (recommended), or jerseys only; (3) a yes to assembling the
-  three prototypes into `design-round5/delivery/site`, the private gallery and a ZIP, which auto mode blocked.
-- **Sprint 6, 2027-01-01:** (1) which direction, see above; (2) Tailscale sign-in for the private gallery (`preview.sh login`, then `serve`), or adding the private sprint folder to the session for a private claude.ai
-  page; (3) whether seven small changes and one contrast measurement that the private-data guard refused may be made with normal file edits inside the prototype folders (`REQUESTS.md` of each concept).
-  Until then they stay undone.
+- **Private gallery, 2027-01-01:** Tailscale sign-in on the PC (`preview.sh login`, then `serve`), so that the prototypes open on the phone.
 - **J, 2026-12-31:** enter the PC's address in Setup on the phone and try "Refresh Dynasty Rankings". The other projects' unconfined Tailscale
   nodes: passed to Development HQ on the owner's request.
 - **Sprint 5, consolidated (2026-12-28): 37 decisions with recommendations in the private file

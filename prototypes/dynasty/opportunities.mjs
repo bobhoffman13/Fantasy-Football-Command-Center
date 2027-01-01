@@ -11,7 +11,7 @@
 import { findTrades, sidesOf, keyOf, isPick, internals } from '../trade/d-trades/trades.mjs';
 import { answer } from '../trade/d-trades/answer.mjs';
 import { buySell } from '../trade/d-trades/targets.mjs';
-import { evaluateOffer, partnerView, pickValuer, playerName, nameOf, positionStats, surplusOf, teamView, modeWords, typeSignals, senderCheck, titleOf } from './analysis.mjs';
+import { evaluateOffer, partnerView, pickValuer, playerName, nameOf, positionStats, surplusOf, teamView, modeWords, typeSignals, senderCheck, titleOf, ownVerdict } from './analysis.mjs';
 import { funnel } from './funnel.mjs';
 
 const sum = (l, f = (x) => x) => l.reduce((s, x) => s + f(x), 0), whole = (x) => Math.round(x).toLocaleString('en-US'), signed = (x, d = 1) => `${x >= 0 ? '+' : '-'}${Math.abs(x).toFixed(d)}`, pct = (x) => `${Math.round(100 * x)}%`;
@@ -32,7 +32,7 @@ export const deskOf = (ctx, rosterId) => (rosterId === ctx.me ? ctx : ctx.reopen
  * 60%). Why the stricter rule for your own proposals too: the 60% is measured (of 100 points of next-year value promised by accepted offers, 63 arrived), a recommendation must
  * not change with who sends first, and the screen must not endorse a trade that the Offers view would turn down. Your own proposals promised more than arrived in no measurement.
  */
-export const ownVerdict = (ctx, trade) => answer(ctx.D, trade);
+export { ownVerdict };
 /**
  * Both desks look at the same trade. Your side: `ownVerdict` (take, or ask: acceptable, but a better version is worth asking for first, shown as a counter). The partner: it would
  * send it (desk `judge`: its goal reached, you have a reason, quarterback rule) or it would take it (its `answer` says take or ask). `via` says which. Legal rosters and the
@@ -215,14 +215,15 @@ export async function incomingFor(ctx, { perSender = 3, onStep = () => {} } = {}
 /** The decision type of an evaluated offer: accept, counter, hold or reject. hold: a no that the engine itself says depends on something undecided (your direction, or how much of a price gap lasts). */
 // A no for which the one-piece search (analysis.mjs counterSearch) found a change that works for both sides is a counter: the panel names that change.
 export function verdictOf(ev) {
-  if (ev.say === 'take') return 'accept'; if (ev.say === 'ask' || ev.say === 'change') return 'counter'; if (ev.say === 'impossible') return 'impossible';
+  const say = ev.shown ?? ev.say; // shown: what can be told, when the engine's own counter is one your desk would not take (analysis.mjs)
+  if (say === 'take') return 'accept'; if (say === 'ask' || say === 'change') return 'counter'; if (say === 'impossible') return 'impossible';
   const a = ev.answers; if (a?.counterSearch?.works?.length) return 'counter';
   return (a?.flips?.length && !a.flips[0].same) || a?.rangeFlips ? 'hold' : 'reject';
 }
 /** The heading of an evaluated offer, from the facts of its own panel: "ask" is acceptable as it stands, "change" is not, a no with a working change is a counter. */
 export function headingOf(ev) {
   const d = verdictOf(ev);
-  if (d === 'counter') return ev.say === 'ask' ? 'Acceptable as it stands, but a better version is worth asking for first.' : ev.say === 'change' ? 'Not good enough as it stands: a changed offer works for both sides.' : 'Not good enough as it stands: one change to it works for both sides (see the counter column).';
+  if (d === 'counter') return (ev.shown ?? ev.say) === 'ask' ? 'Acceptable as it stands, but a better version is worth asking for first.' : (ev.shown ?? ev.say) === 'change' ? 'Not good enough as it stands: a changed offer works for both sides.' : 'Not good enough as it stands: one change to it works for both sides (see the counter column).';
   return KEEP[d] ?? '';
 }
 export const VERDICTS = { accept: 'Accept', reject: 'Reject', hold: 'Hold', counter: 'Counter' };

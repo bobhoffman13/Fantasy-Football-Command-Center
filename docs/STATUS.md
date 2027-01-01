@@ -54,10 +54,10 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
   and everything about taste are private: `~/.local/share/ffcc-private/design-round4/` (local git without remote).
   Not included: production redesign, merging experiments into main, public previews, new data collection, notifications, external transactions, paid services, new credentials. The owner chooses the design.
   - Engine and world: branch `lead/sprint6` (local), `prototypes/sprint6/`. Art, prototypes, reviews and packages: the private folder.
-  - Progress (2026-12-31, 21:35): engine version 4.2 with a season review, `lead/sprint6` = `f00c349` (local): 89 of 89 own tests. The whole suite was last run before 4.2 (842 tests, 821 pass, 0 fail,
-    21 todo) and has to run again at the end. Both concepts complete in their first version, each tested by an independent tester on the nine journeys, both judged by an independent design critic.
-    First concept: first round of repairs done, second round (design) running. Second concept: first round running, second prepared. The critic's largest point, athletes that look computer-made, is
-    answered with a new light, closer crops and 24 purpose-made shots; rendering now.
+  - Progress (2026-12-31, 23:00): engine version 4.2 with a season review, `lead/sprint6` = `f00c349` (local): whole suite run again, 847 tests, 826 pass, 0 fail, 21 todo.
+    Both concepts tested by an independent tester on the nine journeys and judged by an independent design critic. Both have finished their first round of repairs; the second round (design) is running
+    in both. Second concept measured after round 1 at 390, 320, 430 px and 200 % text: 704 pages, none too wide, no failing contrast on plain colour; three small leftovers are in its list. Contrast over
+    pictures there: not run (see below). All ordered pictures are drawn: 24 purpose-made shots, and 71 athletes in a new light, front and back.
     **Not run yet:** final measurements (320, 390, 430 px, 200 % text, all controls in all scenes) on the final versions, packages and their check after unpacking, recordings, PDF, real iPhone.
     **Waiting for the owner:** whether seven small changes and one contrast measurement that the private-data guard refused may be made with normal file edits inside the prototype folders
     (lists in each concept's `REQUESTS.md`). Until then they stay undone.

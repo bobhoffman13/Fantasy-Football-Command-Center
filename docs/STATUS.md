@@ -54,15 +54,14 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
   and everything about taste are private: `~/.local/share/ffcc-private/design-round4/` (local git without remote).
   Not included: production redesign, merging experiments into main, public previews, new data collection, notifications, external transactions, paid services, new credentials. The owner chooses the design.
   - Engine and world: branch `lead/sprint6` (local), `prototypes/sprint6/`. Art, prototypes, reviews and packages: the private folder.
-  - Progress (2027-01-01, 03:55): engine version 4.3, `lead/sprint6` = `1f2dacf` (local): whole suite 850 tests, 829 pass, 0 fail, 21 todo.
-    Both concepts have finished their third and last round and are frozen (private commits `b31e91e` and `e23bc75`). First concept measured by the lead at 390, 320, 430 px and 200 % text: 704 page
-    visits, no failure, slowest 325 ms; second concept: the same measurement is running. Final stills (42 each) and comparison pictures are made; the independent critic takes a third, short look.
-    Next: recordings of the second concept, PDF, gallery, packages, their check after unpacking, hand-over.
-    All ordered pictures are drawn, the last ones a simulated blank jersey and a banner. Delivery rehearsed on a copy: stills, 12 recordings, comparison pictures, PDF (43 pages), gallery, portable ZIP (83 MB),
-    light ZIP (20 MB), and a check that opens the unpacked packages without network. The rehearsal found and fixed: one concept did not start as a single file; the light ZIP was too large for mail.
-    **Not run yet:** final packages and their check after unpacking, PDF, real iPhone.
-    **Waiting for the owner:** whether seven small changes and one contrast measurement that the private-data guard refused may be made with normal file edits inside the prototype folders
-    (lists in each concept's `REQUESTS.md`). Until then they stay undone.
+  - **Ready for the owner's choice (2027-01-01).** Engine 4.3, `lead/sprint6` = `1f2dacf` (local): 850 tests, 829 pass, 0 fail, 21 todo. Both concepts had three rounds, each after an
+    independent review; the third review found both to be real consumer apps and named what is still weaker (in the PDF). Measured by the lead at 390, 320, 430 px and 200 % text: 704 page
+    visits per concept, no real failure, slowest 336 ms.
+    Made, all in the private folder under `delivery/` (see `README-DELIVERY.md` there): portable ZIP (101 MB), light ZIP (22 MB), PDF (59 pages, 84 screenshots), 42 comparison pairs, 12 recordings,
+    independent comparison and engineering assessment (both also in the PDF). Checked after unpacking both ZIPs
+    into a fresh folder, without network: 48 pages per concept and package, 86 pictures, 12 films, 86 links: no problem.
+    The private gallery is filled (sprint 6 first, sprint 5 kept) and tested on this PC through its own server: 86 links, 0 errors, no outside request. The phone reaches it after the Tailscale sign-in.
+    **Not run:** real iPhone, Safari, VoiceOver; text contrast over the second concept's photographs (held, see below). **Not published:** a private claude.ai page; the tool refuses files outside the session's folders.
 - **K. Refresh reliability and usability; go on with Sprint 5** (owner, 2026-12-31). Cadence confirmed: dynasty automatically once a week plus refreshes by
   hand. Asked: reconcile the PC with the repository and document the change of the connection; check it independently; recovery; a Test Connection button that never downloads;
   status facts; counting rule; confirm the 07:13 run; dynasty intelligence, trade lab, design finalists and the private iPhone gallery stay the main work.
@@ -347,7 +346,8 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Up to 2026-12-12, before the import: everything listed in `docs/PROJECT.md` under "What it does today".
 
 ## Next
-1. L: core engine, both concepts, reviews, packages. Then the owner chooses, and Sprint 5's 37 decisions.
+1. L: the owner chooses a design direction (or parts of both). Then a plan for bringing it into the app in small releases; the engineering assessment holds the first draft. Nothing of it starts without a yes.
+2. Sprint 5's 37 decisions.
 
 ## Roadmap detail
 - **A. Housekeeping (small, now):** merge PR #3 (TE premium; merges cleanly into main, 99/99 tests pass on the merge, checked 2026-12-17); delete the five fully merged `claude/` branches; decide the Waiver Alerts workflow.
@@ -355,6 +355,9 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
+- **Sprint 6, 2027-01-01:** (1) which direction; (2) Tailscale sign-in for the private gallery (`preview.sh login`, then `serve`), or adding the private sprint folder to the session for a private claude.ai
+  page; (3) whether seven small changes and one contrast measurement that the private-data guard refused may be made with normal file edits inside the prototype folders (`REQUESTS.md` of each concept).
+  Until then they stay undone.
 - **J, 2026-12-31:** enter the PC's address in Setup on the phone and try "Refresh Dynasty Rankings". The other projects' unconfined Tailscale
   nodes: passed to Development HQ on the owner's request.
 - **Sprint 5, consolidated (2026-12-28): 37 decisions with recommendations in the private file

@@ -54,7 +54,10 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
   and everything about taste are private: `~/.local/share/ffcc-private/design-round4/` (local git without remote).
   Not included: production redesign, merging experiments into main, public previews, new data collection, notifications, external transactions, paid services, new credentials. The owner chooses the design.
   - Engine and world: branch `lead/sprint6` (local), `prototypes/sprint6/`. Art, prototypes, reviews and packages: the private folder.
-  - Progress: specs, art pipeline (original 3D renders) and world data done; core engine in work; concepts next.
+  - Progress (2026-12-31 evening): specs, art pipeline and world data done. Engine milestone 2 on `lead/sprint6` = `d387dc7` (scenes, teams, players, offers with verdicts from the real
+    trade code); picks and draft in work. Both concepts: stage 1 (key screens) done and criticised by the lead, stage 2 (trade, franchise, player, start screens) in work.
+    Pictures render in a queue (`art/queue.sh <light>`, continues where it stopped). Instructions per concept: `STAGE2.md` in each folder.
+    **Not run yet:** own measurements, journey tests, independent reviews, packages, real iPhone. Next: stage 3 (draft capital, drafts, Sunday plan), then measuring, reviews, two refinement rounds, delivery.
 - **K. Refresh reliability and usability; go on with Sprint 5** (owner, 2026-12-31). Cadence confirmed: dynasty automatically once a week plus refreshes by
   hand. Asked: reconcile the PC with the repository and document the change of the connection; check it independently; recovery; a Test Connection button that never downloads;
   status facts; counting rule; confirm the 07:13 run; dynasty intelligence, trade lab, design finalists and the private iPhone gallery stay the main work.

@@ -49,6 +49,12 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
+- **M. Authentic NFL identity: sources, rights, coverage and prototypes** (owner, 2027-01-01). Research and isolated prototypes: which pictures, logos and colours may be used, on which terms; ID mapping
+  and measured coverage; fallbacks; the same twelve scenarios in both sprint 6 concepts with and without real identity, a combined concept if the evidence supports it; independent review; provider
+  ranking, integration architecture, comparison PDF, recommendation. Preferred cost $0. Also allowed: the seven held corrections and the readability check of sprint 6, as far as the safeguards permit.
+  Not included: production changes, releases, purchases, subscriptions, external communication, real-device claims, private or premium data in public files. The owner decides the direction afterwards.
+  - Workspace: private, `~/.local/share/ffcc-private/design-round5/` (local git without remote; the brief is there word for word). Sprint 6's prototypes stay as they are for comparison.
+  - Progress: started 2027-01-01 09:05.
 - **L. Sprint 6: two competing interactive design prototypes** (owner, 2026-12-31). The whole sprint is approved: shared synthetic world and engine, two independently designed prototypes of the full
   experience, independent reviews, at least two refinement passes, private iPhone gallery, portable and light packages, visual PDF, comparisons, recordings, engineering assessment. The brief, the design rules
   and everything about taste are private: `~/.local/share/ffcc-private/design-round4/` (local git without remote).

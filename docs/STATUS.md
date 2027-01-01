@@ -77,7 +77,10 @@ Updated 2026-12-31. Newest facts only; history is in git. **The newest status is
   - **Trade lab on the owner's three real dynasty leagues** (public read-only APIs, output private). The first run found that the lab failed altogether from the
     week after the first play-off week on. Fixed with nine more findings of that run and an independent review: next season's plan during play-offs, one answer per offer, roster counted
     once, last in picks no longer "typical", cautions on every tab, picks beyond a year read the right way round. All three leagues now run in today's state (week 17), 0 errors, never too
-    wide, team 1 to 3 s, moves 4 s. Merged suite: 758 tests, 737 pass, 0 fail, 21 todo; browser tests 2 of 2 and 20 of 20. The fixes were not reviewed again.
+    wide, team 1 to 3 s, moves 4 s. Merged suite: 758 tests, 737 pass, 0 fail, 21 todo; browser tests 2 of 2 and 20 of 20.
+    Second independent review (2026-12-31): nothing wrong in the live Trade Finder; eight findings in the hidden lab, all fixed. Main one: a counter found by the search is now shown only if your
+    own desk would take exactly that trade (1,728 invented offers: before 22 of 95 shown counters answered "no" and 30 "change", after 0 of 53). Suite 766 tests, 745 pass, 0 fail, 21 todo; browser
+    smoke test passed. Not run: the separate invented-league page in a browser, the owner's real leagues with the new rule. Not in any release.
   - **Design finalists, iPhone pass (pass 3), done for all five:** safe areas, zoom on input, sheets, copy fallback, landscape; the Mills card no longer preselects an answer.
     Measured again by the lead at 390 and 320 px: every earlier bar holds. `final/` replaced (old copies in `final-before-pass3/`), gallery, preview site and the private
     artifact updated. Real iPhone, Safari and VoiceOver not run. The private gallery still waits for the owner's Tailscale sign-in (`preview.sh login`, then `serve`).

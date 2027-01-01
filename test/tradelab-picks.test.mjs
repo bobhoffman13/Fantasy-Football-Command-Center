@@ -29,6 +29,20 @@ test('FantasyCalc pick rows are kept beside the players, not mixed in, and survi
   assert.equal(again.size, 30); assert.equal(again.picks.length, 3, 'the phone copy keeps the pick rows');
 });
 
+test('a copy saved before pick rows existed ({ts, entries}) is stale: asked again, and still served without signal', async () => {
+  const players = Array.from({ length: 30 }, (_, i) => row(String(9100 + i), 9000 - i * 250));
+  phone.routes = [[/fantasycalc/, () => json(players)]];
+  await (await launch()('api/fantasycalc.js')).getConsensusValues(P);
+  await settle();
+  const idb = await launch()('lib/idb.js'), key = 'consensus:dyn:2:12:0.5', { ts, entries } = await idb.idbGet(key);
+  await idb.idbSet(key, { ts, entries });
+  let asked = 0;
+  phone.routes = [[/fantasycalc/, () => { asked++; throw new Error('offline'); }]];
+  const map = await (await launch()('api/fantasycalc.js')).getConsensusValues(P);
+  assert.equal(asked, 1, 'the old copy is not fresh, however new it is');
+  assert.equal(map.size, 30); assert.deepEqual(map.picks, []);
+});
+
 test('an answer without pick rows gives an empty pick list', async () => {
   const players = Array.from({ length: 30 }, (_, i) => row(String(9100 + i), 9000 - i * 250));
   phone.routes = [[/fantasycalc/, () => json(players)]];

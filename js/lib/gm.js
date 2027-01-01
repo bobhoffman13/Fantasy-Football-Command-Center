@@ -13,7 +13,8 @@ export const PRICED_ENOUGH = 0.8; // JUDGEMENT: below this share of rostered pla
 export function planText(built) {
   if (!built.playoffs) return null;
   const last = Number(built.L.league.settings?.trade_deadline) || 99;
-  return `The play-offs are under way, so everything here is about next season. ${last < 99 ? `The trade deadline was week ${last}: trades open again in the off-season, so treat the ideas as a plan.` : 'Treat the ideas as a plan for the off-season, and check whether your league still allows trades now.'}`;
+  const none = Number(built.L.league.settings?.playoff_week_start ?? 15) === 0; // no play-offs: only the weeks the engine can replay run out
+  return `${none ? 'This season is past the last week the lab can read' : 'The play-offs are under way'}, so everything here is about next season. ${last < 99 ? `The trade deadline was week ${last}: trades open again in the off-season, so treat the ideas as a plan.` : 'Treat the ideas as a plan for the off-season, and check whether your league still allows trades now.'}`;
 }
 // The engine speaks of "this season"; outside the season its figures are about the next one.
 const nextSeason = (x) => (typeof x === 'string' ? x.replace(/\bthis season\b/g, 'next season') : Array.isArray(x) ? x.map(nextSeason) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, nextSeason(v)])) : x);
@@ -56,7 +57,7 @@ export function createGm({ built, params, pickRows = null, direction = null, sta
       window: v.window,
       title: chanceWords(v.lineup.title, d.border?.titleNoise), playoffs: chanceWords(v.lineup.playoffs, d.border?.playoffsNoise),
       roster: `${v.lineup.active} active + ${v.lineup.taxi} taxi + ${v.lineup.ir} IR (active limit ${v.lineup.rosterLimit})`,
-      rosterNote: back ? `When your ${v.lineup.ir === 1 ? 'player on injured reserve comes' : `${v.lineup.ir} players on injured reserve come`} back, ${back} ${back === 1 ? 'player has' : 'players have'} to go. That is not charged to any trade here; only extra cuts are.` : null, plan,
+      rosterNote: back ? `${v.lineup.ir ? `When your ${v.lineup.ir === 1 ? 'player on injured reserve comes' : `${v.lineup.ir} players on injured reserve come`} back, ${back} ${back === 1 ? 'player has' : 'players have'} to go` : `Your roster is ${back} ${back === 1 ? 'player' : 'players'} over the limit`}. That is not charged to any trade here; only extra cuts are.` : null, plan,
       positions: v.positions.map((x) => ({ pos: x.pos, rank: x.rank, of: x.of, tag: x.tag, points: x.points, leader: x.leader, notes: x.notes })),
       aging: v.aging.map((a) => ({ name: a.name, pos: a.pos, age: a.age, now: a.now, later: a.later / v.avgDrift })),
       lineup: { rank: v.lineup.rank, of: v.lineup.of, points: v.lineup.total, benchRank: v.lineup.benchRank, active: v.lineup.active, limit: v.lineup.rosterLimit, taxi: v.lineup.taxi, ir: v.lineup.ir },
@@ -110,7 +111,7 @@ export function createGm({ built, params, pickRows = null, direction = null, sta
     return say({
       say: ev.say, decision, verdict: VERDICTS[decision], heading: headingOf(ev), partnerName: ev.partnerName, give: ev.give, get: ev.get, titleText: ev.title?.text ?? null,
       accept: column(ev.columns.accept, { partnerCuts: theirCuts(ev.offer) }),
-      counter: counter ? column(counter, { give: counter.give, get: counter.get, partnerCuts: theirCuts(counter.trade), fromSearch: !!counter.fromSearch }) : null,
+      counter: counter ? column(counter, { give: counter.give, get: counter.get, giveKeys: counter.giveKeys, getKeys: counter.getKeys, partnerCuts: theirCuts(counter.trade), fromSearch: !!counter.fromSearch }) : null,
       answers: plainAnswers(ev.answers), lines: ev.lines,
     });
   }

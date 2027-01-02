@@ -3,7 +3,7 @@
 Updated 2027-01-01. Newest facts only; history is in git. **The newest status is on branch `lead/next`** (from main).
 
 ## Now
-- **Sprint 8 (scope N) is delivered and waits for the owner's decision:** is the refined "combined" design the one to build, and may phases 0 and 1 of the production plan begin. Prototype only; nothing of it is in the app and nothing of it may go there without that yes.
+- **In progress: Sprint 9 (scope O).** The owner approved the "combined" design as the foundation and the development of production **phases 0 and 1 on separate branches**. No release is approved, nothing goes to `main`.
 - Nothing waits for release. The PC clone and both refresh units run `78b50c6`, the same as `main`.
 - `lead/next` also holds the hidden `#/tradelab` dynasty GM (My team, Moves, Offers, Targets; same code as `prototypes/dynasty`). Experiment, not in the candidate.
 - Live: `main` = `78b50c6` (RC1 to RC5 of 2026-12-26; freshness, refresh from the phone, connection test, 2026-12-31). Published by GitHub Pages; **every push to main goes live**.
@@ -49,6 +49,15 @@ Updated 2027-01-01. Newest facts only; history is in git. **The newest status is
 - Private working files (outside every repo): `~/.local/share/ffcc-private/` (`lab/` read-only research worktree, `reviews/`, `evidence/`).
 
 ## Approved scope
+- **O. Sprint 9: controlled start of the production build** (owner, 2027-01-01, late evening). Approved: (1) independent check of the last sprint 8 corrections against the packaged version, with stateful
+  scenarios; (2) four outside findings investigated one by one (deadline that has passed, advice while offline, two projections for one man, one man in two leagues) and turned into permanent tests;
+  (3) **phase 0, startup and reliability**, branch `lead/phase0-startup`; (4) **phase 1, one source of football advice**, branch `lead/phase1-advice`; (5) photography in tiers, including the download of 21 further
+  free candidates by authorized methods; (6) four targeted refinements in the prototype (trade figures, player page, compact team head, photo tiers); (7) planning only: the order of the later phases and the
+  calendar for 2027; (8) the private gallery and a guided check on the iPhone.
+  Each phase needs: acceptance criteria, regression tests, independent review of the final code, before and after measurements, compatibility check, way back, its own release recommendation.
+  Not included: merging into `main`, any release, building phases 2 to 8, alerts or history collection, purchases, recurring costs, private league or provider data in public files, automatic transactions.
+  - Private working plan and the brief word for word: `~/.local/share/ffcc-private/sprint9/`.
+  - State: started.
 - **N. Sprint 8: final design refinement and product cohesion** (owner, 2027-01-01). The **combined** concept is chosen as the design foundation. Approved: another prototype sprint to its end: photography
   standard with measured usable coverage, typography and polish, Home for eleven situations, lineup, trade and dynasty pages, a classification of every analytical statement, a navigation map that keeps every
   function of the present app, motion, performance and accessibility tests, six independent reviews, and the documents (visual PDF with before and after, films, design system, maps, phased production plan
@@ -380,7 +389,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Up to 2026-12-12, before the import: everything listed in `docs/PROJECT.md` under "What it does today".
 
 ## Next
-1. The owner decides about sprint 8 and a phased production build (phases 0 and 1 first). Until then nothing of N is built in the app.
+1. O: sprint 9 (see Approved scope). Then the owner decides about releasing phase 0, then phase 1.
 2. Sprint 5's 37 decisions.
 
 ## Roadmap detail
@@ -389,7 +398,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
-- **Sprint 8, 2027-01-01:** the decision above, and a look at the prototype on the iPhone (list of ten things only the phone can show: `docs/TESTS.md` in the private workspace).
+- **Sprint 8 on the iPhone:** a look at the prototype after the Tailscale sign-in below.
 - **Private gallery, 2027-01-01:** Tailscale sign-in on the PC (`preview.sh login`, then `serve`), so that the prototypes open on the phone.
 - **J, 2026-12-31:** enter the PC's address in Setup on the phone and try "Refresh Dynasty Rankings". The other projects' unconfined Tailscale
   nodes: passed to Development HQ on the owner's request.

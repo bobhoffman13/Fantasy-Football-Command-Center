@@ -8,20 +8,18 @@ import { getRosters, getLeagueUsers, playersFetchedAt, rostersFetchedAt, gamesFe
 import { gamesRequest, gamesExpected, nextLock, kickoffsKnown, nextCheck, noteFetch, requestKey, formatKickoff } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
 import { adviceNotes, asksAgainAt, readAt, injuriesMissInactives } from '../lib/asof.js';
-import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
-import { enrichPlayer } from '../lib/players.js';
+import { computeStandings, loadLeagueContext, ownerDisplayName } from '../lib/league.js';
+import { adviceFacts, clockFacts } from '../lib/advicefacts.js';
 import { describeWithValue } from '../lib/tradevalue.js';
 import { getConsensusValues, pricesReadAt, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { recommendActions } from '../lib/actionplan.js';
 import { inheritPatch } from '../lib/rollover.js';
-import { sectionTitle, loadingBlock, emptyBlock, errorBlock, healthLine, healthOf, isTooOld, ageNotes, unsureLine } from './components.js';
+import { sectionTitle, loadingBlock, emptyBlock, errorBlock, healthLine, healthOf, isTooOld, ageNotes, unsureLine, markButtons } from './components.js';
+import { weekCard } from './acrossweek.js';
 import { weeklyHealth } from '../lib/freshness.js';
 
 // Same TE-premium approximation the Trade Finder uses, so both value TEs identically.
 const TE_BUMP_PER_POINT = 0.4;
-// Free agents worth considering at all: ranked this high or better in your rankings.
-const FA_RANK_CAP = 250;
-const FA_POOL_MAX = 150;
 
 // Which league cards are open, and the assembled plan inputs per league. Both are
 // module-level so a re-render (or a snooze) doesn't collapse cards or refetch the API.
@@ -37,7 +35,7 @@ let storeSubscribed = false;
 // include 'snoozes' or 'forSale', which fire on every tap inside the plan itself and are
 // already handled by a direct repaint, not a rebuild.
 const INVALIDATING_CHANNELS = ['profiles', 'assignments', 'leagueTypes', 'legacyRankings', 'riskMode',
-  'weekly', 'weeklyAssignments', 'weeklyDefaultId'];
+  'weekly', 'weeklyAssignments', 'weeklyDefaultId', 'marks'];
 
 function invalidatePlans() {
   planInputs.clear();
@@ -83,6 +81,9 @@ export function render(container) {
       session.nflState?._fallback ? span({ class: 'muted-tag' }, ' (estimated)') : null),
     div({ class: 'season-week' }, seasonTypeLabel(session.nflState)),
   ));
+
+  const week = weekCard(leagues);
+  if (week) root.appendChild(week);
 
   // Counts
   root.appendChild(div({ class: 'stat-grid' },
@@ -237,13 +238,8 @@ async function buildPlanInput(league, isDynasty) {
   const teFactor = 1 + getTePremium(ctx.league) * TE_BUMP_PER_POINT;
 
   const myRosterId = ctx.myRoster?.roster_id ?? null;
-  // Weekly projections are overlaid on your own players only, so the action plan's
-  // start/sit advice matches what the Lineup tab shows instead of contradicting it.
-  // Sleeper won't start anyone from a taxi or IR slot.
-  const parked = new Set([...(ctx.myRoster?.taxi || []), ...(ctx.myRoster?.reserve || [])]);
-  const myPlayers = (ctx.myRoster?.players || [])
-    .map((pid) => describeWithValue(pid, ctx, consensus, teFactor, ctx.weekly?.byPlayerId || null))
-    .map((p) => (parked.has(p.playerId) ? { ...p, startable: false } : p));
+  // This week's projections for your own players, as on the Lineup tab; the trade ideas need the market's value as well.
+  const myPlayers = (ctx.myRoster?.players || []).map((pid) => describeWithValue(pid, ctx, consensus, teFactor, ctx.weekly?.byPlayerId || null));
 
   const opponentPlayers = [];
   for (const r of ctx.rosters) {
@@ -257,53 +253,24 @@ async function buildPlanInput(league, isDynasty) {
     }
   }
 
-  // Free-agent pool, same rule the Free Agents page uses: unrostered and ranked inside
-  // your top FA_RANK_CAP; in redraft leagues also everyone with a line in this week's file. Without an assigned rankings profile this comes back empty
-  // and the plan simply leans on the generators that don't need rankings.
-  const rostered = rosteredPlayerIds(ctx.rosters);
-  const freeAgents = [];
-  const noRookies = rookiesLocked(ctx.league, isDynasty);
-  // Redraft: whoever is in this week's file counts too, wherever the season list ranks him.
-  const thisWeek = (pid) => !isDynasty && ctx.weekly?.byPlayerId?.get(pid)?.proj != null;
-  for (const pid of Object.keys(ctx.players)) {
-    if (rostered.has(pid)) continue;
-    const raw = ctx.players[pid];
-    if (!raw || raw.active === false) continue;
-    if (noRookies && raw.years_exp === 0) continue;
-    const row = ctx.rankingLookup.get(pid);
-    if (!thisWeek(pid) && (!row || row.rank == null || row.rank > FA_RANK_CAP)) continue;
-    freeAgents.push(enrichPlayer(pid, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
-  }
-  freeAgents.sort((a, b) => (a.rank ?? 1e5) - (b.rank ?? 1e5));
-
   // This week's kick-offs. null when they cannot be had: the plan then says so only where a suggestion depends on it.
   const games = gamesAsked ? await gamesAsked : null;
 
   return {
-    league: ctx.league,
-    isDynasty,
-    // undefined: out of season, no clock. null: games are due but cannot be had (also an estimated week): the plan says so.
-    scores: req ? (games?.games ?? null) : gamesExpected(getState().session.nflState) ? null : undefined,
-    scoresAt: games?.fetchedAt ?? null,
+    ...adviceFacts(ctx, { isDynasty, oldRankings: isTooOld(ctx.ranking), myPlayers }), // the same facts as on the Lineup tab
+    ...clockFacts(getState().session.nflState, req, games),
     standings: computeStandings(ctx.rosters, ctx.usersById),
     myOwnerId: ctx.myRoster?.owner_id ?? getState().settings.userId,
-    myRoster: ctx.myRoster,
     rosters: ctx.rosters,
     usersById: ctx.usersById,
-    myPlayers,
     opponentPlayers,
-    freeAgents: freeAgents.filter((p, i) => i < FA_POOL_MAX || thisWeek(p.playerId)),
-    nflState: ctx.nflState,
     consensus,
     consensusAt: pricesReadAt(consensus),
     hasRankings: !!ctx.ranking,
     rankingName: ctx.ranking?.name || null,
     ranking: ctx.ranking ? { id: ctx.ranking.id, name: ctx.ranking.name, uploadedAt: ctx.ranking.uploadedAt } : null,
-    weekly: ctx.weekly || null,
     diagnostic: ctx.diagnostic,
-    builtAt: Date.now(),
-    rostersAt: ctx.rostersAt, // without a connection: older than builtAt
-    injuriesAt: ctx.injuriesAt,
+    builtAt: Date.now(), // rostersAt is older than this without a connection
   };
 }
 
@@ -354,9 +321,11 @@ async function recheckClock(host, league) {
   if (!expanded.has(id) || planInputs.get(id) !== input) return;
   if (planSignature(id, input) !== shownSig.get(id)) paintPlan(host, league);
 }
+// The list can turn too old, and a snooze can end, while the plan stays open: asked each time.
+const planFor = (id, input) => recommendActions({ ...input, oldRankings: isTooOld(input.ranking), isSnoozed: (key) => isActionSnoozed(id, key) });
 function planSignature(id, input) {
-  const { posture, actions } = recommendActions({ ...input, oldRankings: isTooOld(input.ranking), isSnoozed: (key) => isActionSnoozed(id, key) });
-  return JSON.stringify([posture.key, planHealth(input).map((x) => [x.name, x.h.level]), actions.map((a) => [a.key, a.title, a.detail, a.must]), lockLine(input)?.textContent || '', ageOf(input)]);
+  const { posture, actions, moreLineup } = planFor(id, input);
+  return JSON.stringify([posture.key, moreLineup, planHealth(input).map((x) => [x.name, x.h.level]), actions.map((a) => [a.key, a.title, a.detail, a.must]), lockLine(input)?.textContent || '', ageOf(input)]);
 }
 // How old the facts are that the lineup and pickup advice rests on. Between the seasons there is no lineup to set: nothing to say.
 function ageOf(input) {
@@ -376,11 +345,7 @@ function paintPlan(host, league) {
   shownSig.set(id, planSignature(id, input));
   watchPlan(host, league);
 
-  const { posture, actions } = recommendActions({
-    ...input,
-    oldRankings: isTooOld(input.ranking),
-    isSnoozed: (key) => isActionSnoozed(id, key),
-  });
+  const { posture, actions, moreLineup } = planFor(id, input);
 
   const repaint = () => paintPlan(host, league);
 
@@ -413,6 +378,8 @@ function paintPlan(host, league) {
       : 'No clear moves right now. That usually means your lineup is optimal and no obvious value gaps exist.'));
   } else {
     nodes.push(div({ class: 'plan-list' }, ...actions.map((a) => actionRow(a, id, repaint, age.unsure))));
+    if (moreLineup) nodes.push(btn({ class: 'btn btn-sm plan-more', onclick: () => { setGlobalLeague(id); navigate('leagues', 'lineup'); } },
+      `${moreLineup} more lineup change${moreLineup === 1 ? '' : 's'}: open Lineup`));
   }
 
   nodes.push(planFooter(input, league, host, repaint));
@@ -450,7 +417,7 @@ function actionRow(a, leagueId, repaint, unsure = null) {
     div({ class: 'plan-main' },
       div({ class: 'plan-title' }, a.title),
       div({ class: 'plan-detail muted small' }, a.detail),
-      ['lineup', 'freeagent'].includes(a.category) ? unsureLine(unsure) : null,
+      ['lineup', 'freeagent', 'ifout'].includes(a.category) ? unsureLine(unsure) : null,
       a.why?.length ? div({ class: 'plan-why' }, ...a.why.slice(0, 3).map((w) => div({ class: 'plan-why-row' }, w))) : null,
       a.guardrail ? div({ class: 'plan-guardrail' }, `⚠ ${a.guardrail}`) : null,
       div({ class: 'plan-cta-row' },
@@ -461,6 +428,7 @@ function actionRow(a, leagueId, repaint, unsure = null) {
           onclick: () => { setGlobalLeague(leagueId); navigate('leagues', a.cta.view); },
         }, a.cta.label) : null,
       ),
+      a.ask ? markButtons(a.ask) : null,
     ),
     btn({
       class: 'plan-x', title: xTitle, 'aria-label': xTitle,

@@ -16,6 +16,10 @@ async function sunday({ points = 21, listed = false, isDynasty = false, out = nu
 test('a free player who is in the file of the week, but not in the season list, is named on Home', { skip }, async () => {
   const [line, ...more] = await sunday(); assert.equal(more.length, 0); assert.match(line, /Add Syn Freeone \(RB\)/); assert.match(line, /Would start for you this week instead of Syn \w+: about \d+ points more/);
 });
-test('not in a dynasty league, not when he is out, not for less than a point', { skip }, async () => {
-  assert.deepEqual(await sunday({ isDynasty: true }), []); assert.deepEqual(await sunday({ out: 'Out' }), []); assert.deepEqual(await sunday({ points: 12.4 }), []);
+// Until phase 1 Home left a dynasty league's weekly pickups to the Lineup tab, so the two screens disagreed. Now: worth a claim, or not named.
+test('in a dynasty league only when he is worth a claim: three points or more', { skip }, async () => {
+  assert.equal((await sunday({ isDynasty: true })).length, 1); assert.deepEqual(await sunday({ isDynasty: true, points: 14 }), []);
+});
+test('not when he is out, not for less than a point', { skip }, async () => {
+  assert.deepEqual(await sunday({ out: 'Out' }), []); assert.deepEqual(await sunday({ points: 12.4 }), []);
 });

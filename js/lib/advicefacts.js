@@ -39,6 +39,6 @@ export function adviceFacts(ctx, { isDynasty, oldRankings, myPlayers = null }) {
     myPlayers: myPlayers || enrichRoster(ctx.myRoster?.players, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode, ctx.weekly?.byPlayerId || null),
     freeAgents: ctx.ranking || ctx.weekly ? freeAgentPool(ctx, isDynasty) : [],
     weekly: ctx.weekly || null, nflState: ctx.nflState,
-    rostersAt: ctx.rostersAt, injuriesAt: ctx.injuriesAt,
+    rostersAt: ctx.rostersAt, injuriesAt: ctx.injuriesAt, marks: ctx.marks ?? null,
   };
 }

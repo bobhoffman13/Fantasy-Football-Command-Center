@@ -2,8 +2,9 @@
 
 import { el, div, span, btn, mount } from '../lib/dom.js';
 import { tierForRank, LOW_MATCH_THRESHOLD, STALE_DAYS } from '../data/constants.js';
-import { getState, setSettings, updateMap } from '../store.js';
+import { getState, setSettings, updateMap, markPlayer, unmarkPlayer } from '../store.js';
 import { refreshButton } from './refreshui.js';
+import { readAt } from '../lib/asof.js';
 import { rankingHealth, tooOldToAct, levelLabel, ICONS } from '../lib/freshness.js';
 
 export function rankBadge(rank) {
@@ -64,6 +65,16 @@ export function ageNotes(notes, onRefresh) {
 export const unsureLine = (unsure) => (unsure ? div({ class: 'not-confirmed' }, `⚠ Not confirmed: ${unsure}.`) : null);
 
 // In place of advice that is held back because the list is too old.
+// The owner may know before Sleeper's list does. One answer for all leagues and this week only; an Out from Sleeper always wins.
+export const markButtons = ({ playerId, name }) => div({ class: 'btn-row mark-row' },
+  span({ class: 'muted small' }, 'Do you know more?'),
+  btn({ class: 'btn btn-sm', onclick: () => markPlayer(playerId, true) }, `${name} is out`),
+  btn({ class: 'btn btn-sm', onclick: () => markPlayer(playerId, false) }, `${name} plays`));
+// marks: [{ id, name, out, at }]
+export const marksLine = (marks) => (marks.length ? div({ class: 'marks' }, ...marks.map((m) => div({ class: 'mark small' },
+  span({}, `You said ${readAt(m.at)}: ${m.name} ${m.out ? 'is out' : 'plays'}. Counts in every league this week.`),
+  btn({ class: 'btn btn-sm', onclick: () => unmarkPlayer(m.id) }, 'Undo')))) : null);
+
 export function withheld(title, ranking, what) {
   return div({ class: 'card' }, sectionTitle(title, 'on hold'),
     div({ class: 'diag diag-warn' }, `⛔ ${what} is not shown: “${ranking.name}” is too old to act on (${healthOf(ranking).text}). It comes back when your PC has checked again and this phone has synced.`));

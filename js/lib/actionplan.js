@@ -16,7 +16,7 @@
 // Pure + deterministic so it can be unit-tested. home.js gathers the live inputs.
 
 import { adviceContext, leagueAdvice, rosterRoom, clockCheck, weeklyIsCurrent, primaryPos } from './advice.js';
-import { swapTitle, swapSteps, whyIdle, holeText, clockWarning, roomText, costText, ifOutTitle, ifOutLines } from './advicetext.js';
+import { swapTitle, swapSteps, whyIdle, holeText, pickupText, clockWarning, roomText, costText, ifOutTitle, ifOutLines } from './advicetext.js';
 import { formatKickoff } from './gameclock.js';
 import { MIN_GAP } from './rosterrank.js';
 import { starterTargets } from './draftstrategy.js';
@@ -353,7 +353,7 @@ function genIfOut(ctx) {
     const covered = !!a && !(job.alsoFor && !job.both);
     const size = ctx.advice.byPoints ? (q.weekly?.proj ?? 0) : 8;
     return {
-      key: job.key, category: 'ifout', horizon: 'now', must: false, playerId: `ifout:${q.playerId}`,
+      key: job.key, category: 'ifout', horizon: 'now', must: false, playerId: `ifout:${q.playerId}`, ask: { playerId: q.playerId, name: q.name }, // the owner may know before Sleeper does
       title: ifOutTitle(job),
       detail: [t.news, t.now && `Now: ${t.now}`, `If ${q.name} plays: ${t.active}`, `If not: ${t.out}`, clock.unknown.length || clock.postponed.length ? clockWarning(clock) : null].filter(Boolean).join(' '),
       why: [t.wait, acquire ? 'Free in this league. Sleeper may ask for a waiver claim instead of an instant add, and a claim is not decided at once.' : null].filter(Boolean),
@@ -369,9 +369,7 @@ function genIfOut(ctx) {
 function genWeeklyPickup(ctx) {
   const best = ctx.advice.byPoints ? ctx.advice.pickups[0] : null;
   if (!best || (ctx.isDynasty && !best.insist)) return [];
-  const { player, out: displaced, gain, gainKnown, clock } = best, whole = Math.max(1, Math.round(gain));
-  const gainText = !gainKnown ? `${displaced.name} has no projection in your file, so the gain is unknown: check him first.`
-    : `about ${whole} point${whole === 1 ? '' : 's'} more.`;
+  const { player, out: displaced, gain, clock } = best;
   const why = ['Free in this league. Sleeper may ask for a waiver claim instead of an instant add.'];
   const rw = realWorldNote(player);
   if (rw) why.push(`${player.name} is ${rw}.`);
@@ -383,7 +381,7 @@ function genWeeklyPickup(ctx) {
   return [applyClock({
     key: best.key, category: 'freeagent', horizon: keeps ? 'both' : 'now',
     title: `Add ${player.name} (${primaryPos(player)})`,
-    detail: `Would start for you this week${displaced ? ` instead of ${displaced.name}` : ''}: ${gainText} ${roomText(best)}${cost && ctx.isDynasty ? ` ${cost}` : ''}`,
+    detail: `${pickupText(best)}${cost && ctx.isDynasty ? ` ${cost}` : ''}`,
     why, must: best.insist, nowImpact: clamp(0.55 + gain / 12), futureImpact: !keeps ? 0 : player.age != null && player.age <= 25 ? 0.55 : 0.1,
     cta: { label: 'Open lineup', view: 'lineup' },
   }, clock, player, displaced)];

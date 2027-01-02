@@ -12,6 +12,7 @@
 import { idbGet, idbSet, idbClearAll } from './lib/idb.js';
 import { mergeWeeklySet, weeklySetUpdatedAt } from './lib/weekly.js';
 import { inferDefense } from './lib/csv.js';
+import { lineupWeek } from './lib/lineup.js';
 import { SEASON_FALLBACK, SNOOZE_DAYS, SNOOZE_LIMIT, SNOOZE_FORGET_DAYS } from './data/constants.js';
 
 const SETTINGS_KEY = 'ffcc:settings';
@@ -37,6 +38,7 @@ function defaultSettings() {
     interestPlayers: [],  // Sleeper player IDs to watch (availability + trade targets)
     forSale: [],          // your player IDs flagged willing-to-sell (prioritized in trade recs)
     snoozes: {},          // leagueId -> { actionKey: { n, until } } for the Home action plan
+    marks: {},            // playerId -> { out, at, week }: "out" or "plays", said by the owner before Sleeper's list does
     weeklyDefaultId: '',  // weekly ranking set applied to every league by default
     weeklyAssignments: {}, // leagueId -> setId, or WEEKLY_NONE to opt one league out
     tiebreakers: {},      // leagueId -> 'h2h' | 'pa' (absent = points-for default)
@@ -247,6 +249,33 @@ function pruneSnoozes(now = Date.now()) {
     state.settings = { ...state.settings, snoozes: next };
     persistSettings();
   }
+}
+
+// --- what the owner knows before Sleeper's list does ---
+// "He is out", "he plays": said once, it counts in every league, for this week's lineup only. An Out from Sleeper always wins
+// (lib/advice.js). `week` comes from weekOf(), so that a mark never reaches into the next week or season.
+
+const MARK_DAYS = 8;
+const markCounts = (m, week, now) => !!m && typeof m === 'object' && typeof m.out === 'boolean' && m.at <= now && now - m.at < MARK_DAYS * DAY_MS && (week == null || m.week === week);
+export const weekOf = (nflState) => (nflState?.season_type === 'regular' ? `${nflState.season}-${lineupWeek(nflState)}` : null);
+
+export function markPlayer(playerId, out, now = Date.now()) {
+  updateMap('marks', playerId, { out, at: now, week: weekOf(state.session.nflState) });
+}
+export const unmarkPlayer = (playerId) => updateMap('marks', playerId, undefined);
+
+// Map playerId -> { out, at }, or null when nothing was said for this week.
+export function currentMarks(now = Date.now()) {
+  const week = weekOf(state.session.nflState);
+  if (!week) return null;
+  const list = Object.entries(state.settings.marks || {}).filter(([, m]) => markCounts(m, week, now));
+  return list.length ? new Map(list) : null;
+}
+function pruneMarks(now = Date.now()) {
+  const all = Object.entries(state.settings.marks || {}), kept = all.filter(([, m]) => markCounts(m, null, now));
+  if (kept.length === all.length) return;
+  state.settings = { ...state.settings, marks: Object.fromEntries(kept) };
+  persistSettings();
 }
 
 // --- profiles (IndexedDB-backed) ---
@@ -559,6 +588,7 @@ export async function loadPersisted() {
     } catch { unread.add(key); }   // not "nothing saved": see persist()
   }
   pruneSnoozes();
+  pruneMarks();
 }
 
 // --- full wipe (Setup -> Clear all data) ---

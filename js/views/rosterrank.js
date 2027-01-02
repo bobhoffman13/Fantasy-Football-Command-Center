@@ -4,11 +4,11 @@
 // dynasty league), with the top free agents alongside so the cut list writes itself:
 // who's on the bubble, and which available players outrank the people you'd drop.
 import { div, span, el, btn, mount } from '../lib/dom.js';
-import { optimizeLineup, weeklyOrder } from '../lib/lineup.js';
 import { loadLeagueContext, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer, enrichRoster } from '../lib/players.js';
 import { buildCutBoard, sideBySide, primaryPos, rankKey } from '../lib/rosterrank.js';
 import { getState, getActiveLeagueId, leagueTypeOf } from '../store.js';
+import { useAdvice } from './useadvice.js';
 import { asyncRegion, matchDiagnostic, isTooOld, withheld, rankBadge, injuryBadge, emptyBlock, sectionTitle } from './components.js';
 
 const local = { mode: 'roster', pos: 'ALL' };
@@ -51,24 +51,22 @@ async function load(leagueId) {
     freeAgents.push(enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
   }
 
-  // Nobody who starts for you this week is a cut.
-  const startIds = new Set();
-  if (ctx.weekly && ctx.nflState?.season_type === 'regular') {
-    const week = enrichRoster(ctx.myRoster.players, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode, ctx.weekly.byPlayerId)
-      .map((p) => (keepIds.has(p.playerId) ? { ...p, startable: false } : p));
-    for (const s of optimizeLineup(week, ctx.league?.roster_positions || [], { rankOf: weeklyOrder(ctx.weekly, week, ctx.myRoster.starters) }).starters) if (s.player) startIds.add(s.player.playerId);
-  }
-
-  const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds, startIds });
-
   const old = isTooOld(ctx.ranking); // then the lists stay to look at, but no player is called an upgrade or a cut
-  out.appendChild(sideBySideCard(board, old));
-  out.appendChild(old ? withheld('Add / drop moves', ctx.ranking, 'Add and drop advice') : movesCard(board));
-
-  const listHost = div({});
-  out.appendChild(listHost);
-  const paint = () => mount(listHost, boardCard(old ? { ...board, cutIds: new Set(), bubbleIds: new Set() } : board, paint));
-  paint();
+  const host = div({});
+  out.appendChild(host);
+  // Nobody who starts for you this week is a cut, and nobody whose game has started can be dropped (lib/advice.js, as on the Lineup tab).
+  let shown = null;
+  const show = (advice) => {
+    const startIds = advice?.startIds || new Set(), lockedIds = advice?.lockedIds || new Set(), sign = [...startIds, '|', ...lockedIds].join();
+    if (sign === shown) return;
+    shown = sign;
+    const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds, startIds, lockedIds });
+    const listHost = div({});
+    const paint = () => mount(listHost, boardCard(old ? { ...board, cutIds: new Set(), bubbleIds: new Set() } : board, paint));
+    paint();
+    mount(host, sideBySideCard(board, old), old ? withheld('Add / drop moves', ctx.ranking, 'Add and drop advice') : movesCard(board), listHost);
+  };
+  await useAdvice(ctx, leagueId, host, show);
   return out;
 }
 

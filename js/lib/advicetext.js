@@ -76,6 +76,14 @@ export function roomText({ room, drop, standsFor }) {
 export const costText = ({ drop, dropCost }, add) => (drop && dropCost >= MIN_GAP
   ? `Your season list has ${drop.name} ${dropCost} spots above ${add.name}: only worth it for this week.` : null);
 
+// "Would start for you this week instead of X: about 4 points more. Drop: Y."
+export function pickupText(u) {
+  const { out, gain, gainKnown, compare } = u, whole = Math.max(1, Math.round(gain)), add = u.player;
+  const gains = compare === 'rank' ? `ranked ${gain} spot${gain === 1 ? '' : 's'} higher.`
+    : !gainKnown ? `${out.name} has no projection in your file, so the gain is unknown: check him first.` : `about ${whole} point${whole === 1 ? '' : 's'} more.`;
+  return `Would start for you this week${out ? ` instead of ${out.name}: ${gains}` : `${projected(add)}, in a slot nobody else can fill.`} ${roomText(u)}`;
+}
+
 // --- if a questionable starter is ruled out ---
 export function ifOutTitle(job) {
   const { player: q, in: a, acquire, both } = job;
@@ -103,4 +111,30 @@ export function ifOutLines(job, now) {
     : now >= newsDue ? `Inactive players were due at ${clockTime(newsDue, now)}. Refresh, or check Sleeper.`
     : `Inactive players are due ${time(newsDue)}, ${q.name} kicks off ${time(kickoff)}.`;
   return { now: nowBits.length ? nowBits.join(' ') : null, active: `${q.name} stays in.`, out, wait, news };
+}
+
+// --- this week in all leagues (lib/acrossleagues.js) ---
+export function groupTitle({ kind, player: p }) {
+  if (kind === 'out') return `${p.name} ${whyIdle(p)}`;
+  if (kind === 'unknown') return `No projection for ${p.name} this week`;
+  if (kind === 'ifOut') return `${p.name} is Questionable`;
+  if (kind === 'add') return `${p.name} is free and would start for you`;
+  return kind === 'empty' ? 'Empty starting slots' : 'Better players on your bench';
+}
+// What to do in one league, in the order of doing it: [sentences]. `when` is the deadline, already in the sentences of an ifOut.
+export function groupRowLines({ type, job, fill }, now) {
+  if (type === 'change') return [`${swapTitle(job)}.`, job.reason === 'better' ? swapReason(job) : null, swapSteps(job), byWhen(job.clock, 'Do this')].filter(Boolean);
+  if (type === 'add') return [`Add ${job.player.name}. ${pickupText(job)}`, byWhen(job.clock, 'Do this')].filter(Boolean);
+  if (type === 'hole') {
+    const none = job.player ? `Nobody on your roster can take the ${job.slot} slot.` : `Nobody on your roster can start at ${job.slot}.`;
+    return fill ? [none, `Add ${fill.player.name}${projected(fill.player)}. ${roomText(fill)}`, costText(fill, fill.player), byWhen(fill.clock, 'Do this')].filter(Boolean) : [`${none} Look for a free agent.`];
+  }
+  const t = ifOutLines(job, now);
+  return [t.now && `Now: ${t.now}`, `If ${job.player.name} is out: ${t.out}`, t.wait].filter(Boolean);
+}
+// "Next on Sleeper's depth chart: X. Yours in A, free in B." A fact beside the advice, not a projection.
+export function nextInLineText({ player, spots }) {
+  const at = (has) => spots.filter((s) => s.has === has).map((s) => s.name);
+  const bits = [at('you').length && `yours in ${at('you').join(', ')}`, at('free').length && `free in ${at('free').join(', ')}`].filter(Boolean);
+  return `Next on ${player.team}'s depth chart at Sleeper: ${player.name}${bits.length ? ` (${bits.join('; ')})` : ', on another roster everywhere'}. Your projections do not count on this.`;
 }

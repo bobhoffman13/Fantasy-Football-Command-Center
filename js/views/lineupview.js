@@ -9,7 +9,7 @@ import { lineupWeek } from '../lib/lineup.js';
 import { adviceContext, leagueAdvice, parkedIds, clockUnsure } from '../lib/advice.js';
 import { adviceFacts, clockFacts } from '../lib/advicefacts.js';
 import { swapReason, swapSteps, clockWarning, byWhen, roomText, holeText, gapsText, costText, ifOutTitle, ifOutLines } from '../lib/advicetext.js';
-import { getState, getActiveLeagueId, getWeeklySets, addWeeklyFile, leagueTypeOf } from '../store.js';
+import { getState, subscribe, getActiveLeagueId, getWeeklySets, addWeeklyFile, leagueTypeOf } from '../store.js';
 import { inferDefense } from '../lib/csv.js';
 import { RISK_MODES } from '../data/constants.js';
 import { daysSince } from '../lib/format.js';
@@ -20,7 +20,7 @@ import { adviceNotes, asksAgainAt, injuriesMissInactives } from '../lib/asof.js'
 import { weeklyHealth } from '../lib/freshness.js';
 import {
   asyncRegion, matchDiagnostic, healthLine, isTooOld, withheld, rankBadge, weeklyBadge, projBadge,
-  injuryBadge, byeBadge, emptyBlock, sectionTitle, ageNotes, unsureLine,
+  injuryBadge, byeBadge, emptyBlock, sectionTitle, ageNotes, unsureLine, markButtons, marksLine,
 } from './components.js';
 import { refreshButton } from './refreshui.js';
 
@@ -70,7 +70,9 @@ export function render(container) {
   root.append(body);
   mount(container, root);
   local.reload();
-  return () => { local.loadSeq++; local.stopWatch?.(); local.stopWatch = null; }; // a load still running must not install a watcher after this
+  // "He is out", "he plays": said here or on Home. The page changes in place.
+  const stop = subscribe('marks', async () => { const page = await load(local.leagueId).catch(() => null); if (page && local.body === body) mount(body, page); });
+  return () => { stop(); local.loadSeq++; local.stopWatch?.(); local.stopWatch = null; }; // a load still running must not install a watcher after this
 }
 
 async function load(leagueId) {
@@ -136,6 +138,8 @@ async function load(leagueId) {
     const age = clockRuns ? adviceNotes(read) : { notes: [], unsure: null };
     const note = ageNotes(age.notes, async () => { await refreshFacts({ injuries: injuriesMissInactives({ ...read, now: Date.now() }) }); if (leagueId === local.leagueId) local.reload(); });
     if (note) out.appendChild(note);
+    const said = view.inSeason && facts.marks ? marksLine(players.filter((p) => facts.marks.has(p.playerId)).map((p) => ({ id: p.playerId, name: p.name, ...facts.marks.get(p.playerId) }))) : null;
+    if (said) out.appendChild(said);
 
     const isSet = (ctx.myRoster.starters || []).some((id) => id && id !== '0');
     if (judged && isSet) out.appendChild(changesCard(advice, ctx, age.unsure));
@@ -334,7 +338,7 @@ function ifOutCard(jobs, now, notSure) {
         div({ class: 'swap-in' }, span({ class: 'pr-name' }, ifOutTitle(job))),
         line('Now:', t.now), line(`If ${job.player.name} plays:`, t.active), line('If not:', t.out),
         why(t.wait), why(t.news), unsureLine(notSure),
-        warn ? div({ class: 'diag diag-warn small' }, `⚠ ${warn}`) : null);
+        warn ? div({ class: 'diag diag-warn small' }, `⚠ ${warn}`) : null, markButtons(job.player));
     })));
 }
 

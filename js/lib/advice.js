@@ -11,7 +11,7 @@
 
 import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, pairLineupChanges, slotEligible, findPickupUpgrades } from './lineup.js';
 import { gameStatus } from './gameclock.js';
-import { INACTIVES_BEFORE_MS } from './asof.js';
+import { INACTIVES_BEFORE_MS, readAt } from './asof.js';
 import { NON_STARTING_SLOTS } from '../data/constants.js';
 import { normalizeTeam } from './teams.js';
 import { dropPool, pickDrop, depthOf, requiredByPosition, MIN_GAP } from './rosterrank.js';
@@ -30,14 +30,15 @@ const filled = (starters) => starters.filter((s) => s.player).map((s) => s.playe
 // input: { league, isDynasty, myRoster, myPlayers, opponentPlayers, freeAgents, weekly, nflState, now, oldRankings,
 //   scores, scoresAt   this week's games and when they were fetched. undefined: no clock (between the seasons). null: they could not
 //                      be had, so every kick-off is unknown.
-//   injuriesAt }       when Sleeper's list of players was read
+//   injuriesAt,        when Sleeper's list of players was read
+//   marks }            Map id -> { out, at }: what the owner knows and the list does not say yet
 export function adviceContext(input) {
   const { league, isDynasty = false, myRoster = null, myPlayers = [], opponentPlayers = [], freeAgents = [], weekly = null, nflState = null,
-    scores, scoresAt = null, now = Date.now(), oldRankings = false, injuriesAt = 0 } = input;
+    scores, scoresAt = null, now = Date.now(), oldRankings = false, injuriesAt = 0, marks = null } = input;
   return {
     league, isDynasty, myRoster, opponentPlayers, weekly, nflState, scores, scoresAt, now, oldRankings, injuriesAt,
-    myPlayers: parkedOut(myPlayers, myRoster),
-    freeAgents: freeAgents.map((p) => (weekly && !p.weekly ? { ...p, weekly: weekly.byPlayerId?.get(p.playerId) ?? null } : p)),
+    myPlayers: parkedOut(asMarked(myPlayers, marks, now), myRoster),
+    freeAgents: asMarked(freeAgents, marks, now).map((p) => (weekly && !p.weekly ? { ...p, weekly: weekly.byPlayerId?.get(p.playerId) ?? null } : p)),
     inSeason: nflState?.season_type === 'regular', // 'post' is the NFL's playoffs: fantasy seasons are over
     week: nflState?.display_week != null ? Number(nflState.display_week) : null,
     lineupWeek: lineupWeek(nflState), // a day ahead of `week` on Tuesdays
@@ -50,6 +51,15 @@ function parkedOut(players, roster) {
   const taxi = new Set(roster?.taxi || []), parked = parkedIds(roster);
   return !parked.size ? players : players.map((p) => (!parked.has(p.playerId) ? p
     : { ...p, startable: false, questionable: false, reason: taxi.has(p.playerId) ? 'Taxi squad' : 'IR slot' }));
+}
+
+// "Ruled out" or "playing", said by the owner: it counts until the week is over or the owner takes it back. A bye or an injury stays.
+function asMarked(players, marks, now) {
+  return !marks?.size ? players : players.map((p) => {
+    const m = marks.get(p.playerId);
+    if (!m || (!p.startable && !p.questionable)) return p;
+    return m.out ? { ...p, startable: false, questionable: false, reason: `Out, you said so ${readAt(m.at, now)}` } : { ...p, startable: true, questionable: false, reason: '' };
+  });
 }
 
 // --- the kick-off clock --------------------------------------------------------------------

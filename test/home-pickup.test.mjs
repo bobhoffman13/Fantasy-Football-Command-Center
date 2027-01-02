@@ -46,7 +46,7 @@ test('less than a point is not worth a move', () => {
 test('an empty slot, a free roster spot, a player who is out', () => {
   const { qb1, ...rest } = MINE; void qb1;
   const [a] = plan({ fa1: ['QB', 120, 15] }, { mine: rest, roster: { starters: ['0', 'rb1', 'rb2', 'wr1', 'wr2', 'wr3'] } });
-  assert.equal(a.detail, 'Would start for you this week: about 15 points more. You have a free spot.');
+  assert.equal(a.detail, 'Would start for you this week (15.0 projected), in a slot nobody else can fill. You have a free spot.');
   assert.deepEqual(plan({ fa1: ['RB', 20, 14] }, { extra: { fa1: { startable: false, injuryStatus: 'Out' } } }), []);
 });
 

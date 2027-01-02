@@ -4,12 +4,13 @@ import { navigate } from '../router.js';
 import { loadLeagueContext, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer } from '../lib/players.js';
 import { getState, getActiveLeagueId, leagueTypeOf } from '../store.js';
-import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, byeBadge, emptyBlock, sectionTitle } from './components.js';
+import { asyncRegion, matchDiagnostic, rankBadge, injuryBadge, byeBadge, emptyBlock } from './components.js';
+import { useAdvice } from './useadvice.js';
+import { FA_RANK_CAP as RANK_CAP } from '../lib/advicefacts.js';
 
 const local = { leagueId: null, pos: 'ALL', q: '', onlyAlerts: false };
 const POSITIONS = ['ALL', 'QB', 'RB', 'WR', 'TE', 'K', 'DEF'];
 const MAX_LIST = 300;
-const RANK_CAP = 250; // only show free agents ranked this high or better in your rankings
 
 export function render(container) {
   const root = div({ class: 'view' });
@@ -32,6 +33,7 @@ async function load(leagueId) {
   // Anyone ranked below that (or absent from your rankings) probably doesn't belong on
   // your roster, so we leave them off the list.
   const pool = [];
+  let helps = new Map(); // playerId -> his pickup in lib/advice.js: he would start for you this week
   const noRookies = rookiesLocked(ctx.league, leagueTypeOf(leagueId) === 'dynasty');
   const slots = ctx.league?.roster_positions || [];
   for (const id of Object.keys(ctx.players)) {
@@ -86,7 +88,8 @@ async function load(leagueId) {
   out.appendChild(listHost);
 
   function paint() {
-    let rows = pool;
+    const listed = new Set(pool.map((p) => p.playerId)); // a starter for this week is shown wherever the season list has him
+    let rows = [...pool, ...[...helps.values()].map((u) => u.player).filter((p) => !listed.has(p.playerId))];
     if (local.pos !== 'ALL') rows = rows.filter((p) => p.positions.includes(local.pos));
     if (local.q) rows = rows.filter((p) => p.name.toLowerCase().includes(local.q));
     if (local.onlyAlerts && threshold) rows = rows.filter((p) => p.rank != null && p.rank <= threshold);
@@ -94,19 +97,30 @@ async function load(leagueId) {
     mount(listHost,
       div({ class: 'muted small fa-count' }, `${rows.length} available${rows.length > MAX_LIST ? ` (showing top ${MAX_LIST})` : ''}`),
       capped.length
-        ? div({ class: 'card' }, div({ class: 'list' }, ...capped.map((p) => faRow(p))))
+        ? div({ class: 'card' }, div({ class: 'list' }, ...capped.map((p) => faRow(p, helps.get(p.playerId)))))
         : emptyBlock('No matching free agents.'),
     );
   }
   paint();
+  useAdvice(ctx, leagueId, listHost, (advice) => {
+    const now = new Map((advice?.pickups || []).map((u) => [u.player.playerId, u]));
+    const same = now.size === helps.size && [...now].every(([id, u]) => startsText(helps.get(id)) === startsText(u));
+    helps = now;
+    if (!same) paint();
+  });
   return out;
 }
 
-function faRow(p) {
+// "Would start: +4.2 points": the same as on the Lineup tab, where the drop and the deadline are.
+const startsText = (u) => (!u ? '' : !u.out ? 'Would fill an empty slot' : u.compare === 'rank' ? `Would start: ranked ${u.gain} higher than ${u.out.name}`
+  : !u.gainKnown ? `Would start: ${u.out.name} has no projection` : `Would start: +${u.gain.toFixed(1)} points over ${u.out.name}`);
+
+function faRow(p, pickup) {
   return div({ class: 'player-row' },
     div({ class: 'pr-main' },
       span({ class: 'pr-name' }, p.name),
       span({ class: 'pr-meta muted small' }, [p.team, p.positions.join('/')].filter(Boolean).join(' · ')),
+      pickup ? btn({ class: 'fa-starts', onclick: () => navigate('leagues', 'lineup') }, startsText(pickup), span({ 'aria-hidden': 'true' }, ' ›')) : null,
     ),
     div({ class: 'row-badges' }, byeBadge(p.onBye, p.byeWeek), injuryBadge(p.injuryStatus), rankBadge(p.rank)),
   );

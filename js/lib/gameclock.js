@@ -7,6 +7,7 @@
 // wrong shape means UNKNOWN: never "not started". Pure and deterministic: callers pass `now`.
 
 import { normalizeTeam } from './teams.js';
+import { INACTIVES_BEFORE_MS } from './asof.js';
 
 const HOUR = 3600 * 1000;
 // A game still marked "pre game" this long after its kick-off did not start on time: postponed, or the data is wrong.
@@ -133,8 +134,9 @@ export function gamesRequest(nflState) {
   return week > 0 && /^\d{4}$/.test(season) ? { type, season, week } : null;
 }
 
-// The next moment the picture can change on its own: the earliest kick-off still ahead, or the moment the list turns old
-// (after which upcoming games become unknown). null when nothing is ahead. Callers schedule ONE timer for it.
+// The next moment the picture can change on its own: the earliest kick-off still ahead, the moment its inactive players are due
+// (injuries read before that are no longer enough, lib/asof.js), or the moment the list turns old (after which upcoming games
+// become unknown). null when nothing is ahead. Callers schedule ONE timer for it.
 export function nextBoundary(scores, now = Date.now(), fetchedAt = null) {
   if (!Array.isArray(scores)) return null;
   let best = null;
@@ -144,6 +146,7 @@ export function nextBoundary(scores, now = Date.now(), fetchedAt = null) {
     const ko = kickoffMs(g);
     if (ko == null) continue;
     consider(ko);
+    consider(ko - INACTIVES_BEFORE_MS);
     if (g.status === 'pre_game') consider(ko + POSTPONED_AFTER_MS + 1); // the clock-locked game turns "postponed?" after 4 h
   }
   if (best != null && fetchedAt != null) consider(fetchedAt + STALE_AFTER_MS + 1); // only matters while a game is still ahead

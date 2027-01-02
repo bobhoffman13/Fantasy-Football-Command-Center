@@ -18,10 +18,12 @@ async function sunday(more = {}) {
 }
 const names = (host, who) => host.querySelectorAll('.plan-title').some((t) => t.textContent.includes(who));
 
-test('back after three days: a starter ruled out meanwhile is named without pressing Refresh', { skip }, async () => {
+test('back after three days: the old injuries are marked as old, and a starter ruled out meanwhile is named without pressing Refresh', { skip }, async () => {
   const { players } = await sunday(), first = await homePlan(); assert.ok(!names(first.host, 'Runone'));
   players[3].injury_status = 'Out'; advance(3 * 86400e3);
-  const again = await renderView('home'); await pause(); assert.ok(names(again.host, 'Runone'), again.host.textContent.slice(0, 400));
+  const old = await renderView('home'); assert.match(old.host.textContent, /Injuries were last read .*Refresh before you set your lineup/); // the new list, 2.6 MB, is on its way
+  await pause(); const again = await renderView('home'); // what js/main.js does when it has come (test/stale-start.test.mjs)
+  await pause(); assert.ok(names(again.host, 'Runone'), again.host.textContent.slice(0, 400)); assert.doesNotMatch(again.host.textContent, /Injuries were last read/);
 });
 test('the plan is older than the player list: it is calculated again when Home opens', { skip }, async () => {
   const { players } = await sunday(); await homePlan(); players[6].injury_status = 'Out'; advance(1000);
@@ -33,7 +35,7 @@ test('Refresh without a connection keeps the plan, its true age and the Lineup p
   const real = globalThis.fetch; advance(3 * 3600e3); globalThis.fetch = async () => { throw new TypeError('Load failed'); };
   try {
     await host.querySelector('.plan-refresh').click(); await settle(host); await pause();
-    assert.equal(host.querySelectorAll('.plan-action').length, before); assert.match(host.querySelector('.plan-freshness').textContent, /Rosters from 3h ago/);
+    assert.equal(host.querySelectorAll('.plan-action').length, before); const time = new Date(Date.now() - 3 * 3600e3).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); assert.ok(host.querySelector('.plan-freshness').textContent.includes(time), `${time}: ${host.querySelector('.plan-freshness').textContent}`);
     assert.equal(host.querySelector('.plan-refresh').disabled, false); assert.match((await renderView('lineupview')).text(), /Quarterone/);
   } finally { globalThis.fetch = real; }
 });

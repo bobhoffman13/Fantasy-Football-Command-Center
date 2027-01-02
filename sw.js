@@ -1,52 +1,117 @@
-// Service worker for Fantasy Football Command Center.
+// Service worker: one complete copy of one release on the phone, and the app always opens from that copy.
 //
-// Strategy: NETWORK-FIRST for same-origin app files. When online, every file is
-// fetched fresh from the network in the same load, so you can never get a stale
-// mix of old + new ES modules (the cause of post-deploy white screens). A copy
-// is cached so the app still launches OFFLINE, falling back to the last good
-// version. Cross-origin requests (the Sleeper API) are left untouched — the app
-// manages its own API caching/offline handling.
+// - A release is the list below. Every file is loaded and compared with its fingerprint BEFORE the release can be used. One file that
+//   is missing, old or cut off, and the whole new copy is thrown away; the release before it stays in use. So old and new files never
+//   mix, and a release that was loaded halfway is never opened.
+// - The app opens without asking the network for its own files: a slow or silent connection cannot hold it back.
+// - A newer release is found in the background and waits until the page asks for it (js/update.js), or until no page is open.
+// - Way back: put the earlier files on the site, including the earlier sw.js. Phones load it like any newer release. The worker used
+//   until the end of 2026 (cache "ffcc-v1", network first) takes over by itself and removes these copies.
+// - Calls to Sleeper and the other services are not touched here; js/api/ keeps and dates those answers.
+//
+// The list is written by tools/release-files.mjs. Do not edit it by hand.
+// <release>
+const RELEASE = '47fce50fb0';
+const FILES = {
+  './app.webmanifest': 'sha256-ct55+/eNXEr0fr/xK8gokAxNxsqoC9g4RVkQxUPjTkk=',
+  './css/styles.css': 'sha256-95jh8vRazI2xqnx7dSD13r2UKbuXZyu6Xq32bKg/mQ4=',
+  './icons/icon-180.png': 'sha256-/8NqtAgG539Fl6tvF+o5ny3lrAA9osrs85Sf/NqoJ/w=',
+  './icons/icon-512.png': 'sha256-km+SQiOfV/yphBeyXofI3WmoRuvrJJKy70G1wOe5Wy8=',
+  './icons/icon.svg': 'sha256-vlhdxGwcXvaJvx1ZuWEhCYFlqgVZy4GT/KtyNIW6V+Q=',
+  './index.html': 'sha256-iqNCH3dfiYQ1BDdyDtZp8ULPWh41iXefbWDUiHfLiDY=',
+  './js/activity.js': 'sha256-6DbTAZURVbtr07m0PlayA0vDhDt9ocyAR9kq40arECA=',
+  './js/api/fantasycalc.js': 'sha256-h6d9Ty/v2wWRDIIGEU2tLR4tqOfP9l55uga9CLabzEU=',
+  './js/api/kept.js': 'sha256-iB+BVMQD4vnII0kLKXLgtMbtX5QTw3Qes+N9ydYG0O8=',
+  './js/api/sleeper.js': 'sha256-ojTYaA3vDzPqSud4qf1xkO+uwD/CtI0AzZOt98P39C4=',
+  './js/data/constants.js': 'sha256-c/U7NylHTp2G7ARkhoWTE+uk+Hhlf9/knpQEDkemeLg=',
+  './js/data/templates.js': 'sha256-PXfFL8T/nGFDCiXuhRbozj/rEuao1btrR33irmn8nmM=',
+  './js/lib/actionplan.js': 'sha256-eQv51j/hlw59ADPbNtMDtTup/dmwykAXj+1cxVOHtfo=',
+  './js/lib/alertconfig.js': 'sha256-Bm1zBNgQ7vMMTiCFQu+j14F6xk5yaqvXf/h3VsNqH5g=',
+  './js/lib/asof.js': 'sha256-znAxFahsE3F8NRlMx7ucjCas3jasgiYnXFJg2ZExRq8=',
+  './js/lib/autosync.js': 'sha256-yEsVQFEy5RyQVkC5O5N1ZRaRMsYhq787i5/bZ9Sgt6A=',
+  './js/lib/clockwatch.js': 'sha256-Puy+cH0i4wJ8VB8towtfz75KmSvATTIPYX1WYdqm/GI=',
+  './js/lib/csv.js': 'sha256-xFUP9DmfDXV5DcTmOg0r2u9K9Yoh2JN3XCD49e8B8h8=',
+  './js/lib/dom.js': 'sha256-ZgIvfSC6rfy+x78TAPMk/tsE3du52pieWvWKHvN/ElU=',
+  './js/lib/draftstrategy.js': 'sha256-NPlOCHIZwdJtutKkGzG6jtGU0fw3JBEXxpgT4DXBisQ=',
+  './js/lib/format.js': 'sha256-0NGuDXNRsFBx81YjDgN9wtFJLXEdI2fRr0oI6ugtSdI=',
+  './js/lib/freshness.js': 'sha256-ic7LdMlGftNCxd1QFzZmMvL+Asj0UY9xhcmhCGgzJAI=',
+  './js/lib/gameclock.js': 'sha256-8K+q33At+Mz5CBXFg3mRMixhpVc1D0mgfklczfhJKJ8=',
+  './js/lib/idb.js': 'sha256-+3TZp2e8XVbzpxAXD/xClo94ump2I9pz5Dx5ggoh2hM=',
+  './js/lib/league.js': 'sha256-sk4f8jNo2x1rSAkAJYS+hAmbBPggitBWcSfbmOihVig=',
+  './js/lib/lineup.js': 'sha256-Rd4hZmXDFuRHGRCGOImioPLHurKKf5rxkHMY0fPI2bQ=',
+  './js/lib/match.js': 'sha256-hKPiUn3rADIb42b1LbWN+Yrbb/DLicxpKvAyG9a18Dk=',
+  './js/lib/maxflow.js': 'sha256-i/bAcOGn60RfnHsDD0eKERpgFOiEiDkJafU8m3BIl90=',
+  './js/lib/players.js': 'sha256-egUxhvgHWB7Dg3fC3b7GivqELGhuNJWIWF5eUwQN85A=',
+  './js/lib/playoffinsights.js': 'sha256-1D183LPzJgpGiU/S3+3H3eIduorxl4BNQFfpQVBtcaY=',
+  './js/lib/playoffmsg.js': 'sha256-y4XH/udkGSOyOjFw0wO8EPjGM5TTXg+CkgGF0Wl6pnQ=',
+  './js/lib/playoffs.js': 'sha256-Dule7td2tWbiYgnsirgQWeHIevK8rdYFNiKZTf/13co=',
+  './js/lib/playoffsim.js': 'sha256-alIz2tRLfiZMlx+j+EjvLSr/GpBWTpsf02pZ8cBUw5E=',
+  './js/lib/refreshflow.js': 'sha256-sNuCuNOnSeYnwTI7ygcpqYKCgPc82+QIRvPGwQlvmHU=',
+  './js/lib/rollover.js': 'sha256-TOgugNSdCaX1XdIsLtBjKItUQw/vT8EY2DiXhiIH7Uc=',
+  './js/lib/rosterrank.js': 'sha256-ozAFsolZCMhbxWjfw5yssCG5dLeOSA2VNBE3ZvEqWuA=',
+  './js/lib/teams.js': 'sha256-uM4W+bn6U0dIa7s48KdN1xC9U4jidy57sUQyDUUIZSU=',
+  './js/lib/tradevalue.js': 'sha256-mRPRc4XC/PiShlbHFUqsk10mOvDKuYac7LJYHEFjTCw=',
+  './js/lib/weekly.js': 'sha256-4SYTuFYOkJBrrOjqO/9W/EsQVebw9MVHpHgmaq3k/cg=',
+  './js/main.js': 'sha256-Ymewv4ceP1DraRgybRmWJoL+xmNLJREdMBkTlV/S9Lo=',
+  './js/rankingsync.js': 'sha256-0AlAIFjt9Wh01BzLEAjAH0T1u5yTtryng0/5/h1+pMU=',
+  './js/refresh.js': 'sha256-fbFHzT00USscBruFJmNZzCZags8TlNuynotRJN0j/KI=',
+  './js/release.js': 'sha256-JpwxT1mkb+O7JudI/0z2Ep/2Pjxp3t7XX2zhGQCTcSo=',
+  './js/rescue.js': 'sha256-E6lclyIB3cF3yVdnRwaEe5KJmpH4Wpzx1moznE41snM=',
+  './js/router.js': 'sha256-a1E/H3fhojzpGBwsU/Vqx1BveTd6ljfHT1TsOxpGdbg=',
+  './js/store.js': 'sha256-AG3PBTJclLvuOrj74sy4mSXe5kolclcAri1RrwN4eY8=',
+  './js/update.js': 'sha256-+RbsxY4nbWbXYU6IEfsqNG7lx6g42/iW6tv3NNloWh8=',
+  './js/views/commish.js': 'sha256-qYuPfHuUJAgkX88m5KFUvJICO2tB74MTnlinWvsSWMY=',
+  './js/views/components.js': 'sha256-teAtn/TNml47eK6LGnd9KceZ7ZNu5GDIg1HZf/DS1g8=',
+  './js/views/draft.js': 'sha256-eicTDwcQT1iqJXNotVnUdfFY7LUQrFq63S8h8EJ8erc=',
+  './js/views/freeagents.js': 'sha256-pCHXdxYir1uE3aVVhpsLm/sUu+UXci5FELHOghIck04=',
+  './js/views/home.js': 'sha256-1OONPmCTVIaaJIHU9a8jsloD9ef4GfMIILd89Zc/2Lk=',
+  './js/views/leagues.js': 'sha256-rrV/QoFuATuS6rMVggQPh6CDcRGKjV70R3g1GYhM46Y=',
+  './js/views/lineupview.js': 'sha256-h/+Gfi44zWFSjUKqJytozSvoAWD9Wry8qNcMfJDto/k=',
+  './js/views/matchup.js': 'sha256-XFmc7JzvasmNJONSCaN+PGcRAdK/7oWGrI1jA9MaAaM=',
+  './js/views/overview.js': 'sha256-XqLrV2rFTWAcNkOFBwryGlfcCmOdnzaecMyxQuGR6oY=',
+  './js/views/playoffrace.js': 'sha256-/QPjLAsKW812D7L93uMS+m9RcGd8h8SczJTBD17gmGQ=',
+  './js/views/refreshui.js': 'sha256-nRZVJubTaE7kjGkxbxrRY28aHBGIMBbhY8jMbm8FOW4=',
+  './js/views/rosterrank.js': 'sha256-J2LwjStNTJt+0Q42NEw397l8ZhoJFMbgYNEW1rEw1t4=',
+  './js/views/setup.js': 'sha256-OzCThC4yU7hastEI4yI0s9a5Ccs0/K8DWaKNJGtV1lE=',
+  './js/views/sourcehealth.js': 'sha256-Xa3TTHpfH7hLgAZB48is8vdTlFP/XMYcEtVdMJivg40=',
+  './js/views/targets.js': 'sha256-9yO1o6IkgIFgamfsZzJZqHGv/5BFXmJkPw0efhV5dS4=',
+  './js/views/tools.js': 'sha256-K2PQ1qjY7TW2fd/xuQSxD22TzQZlnUAbBRsRlyyaz3k=',
+  './js/views/tradefinder.js': 'sha256-mJA2MmjS1YdH+9ly2d/wGSd7xc3JqmXx4/bhfYYE4pM=',
+  './js/views/waivers.js': 'sha256-uIBXOHUHXm5BwryQ4sIqRTkqt2U5Ke8wBP3yotyXo+g=',
+};
+// </release>
 
-const CACHE = 'ffcc-v1';
-const CORE = ['./', './index.html', './app.webmanifest', './css/styles.css', './js/main.js'];
+const CACHE = `ffcc-${RELEASE}`;
+const SCOPE = new URL('./', self.location.href).pathname;
 
-self.addEventListener('install', (event) => {
-  self.skipWaiting(); // activate the new worker immediately
-  event.waitUntil(
-    caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))),
-  );
-});
+self.addEventListener('install', (event) => event.waitUntil((async () => {
+  const cache = await caches.open(CACHE);
+  try {
+    await Promise.all(Object.entries(FILES).map(async ([path, integrity]) => {
+      const res = await fetch(path, { integrity, cache: 'no-cache' }); // ask the site, not the browser's 10-minute copy
+      if (!res.ok) throw new Error(`${path}: ${res.status}`);
+      await cache.put(path, res);
+    }));
+  } catch (e) {
+    await caches.delete(CACHE);
+    throw e;
+  }
+})()));
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
-    await self.clients.claim(); // take control of open pages right away
-  })());
+self.addEventListener('activate', (event) => event.waitUntil((async () => {
+  for (const key of await caches.keys()) if (key.startsWith('ffcc-') && key !== CACHE) await caches.delete(key);
+  await self.clients.claim(); // a page of this same release that came from the network
+})()));
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'release') event.ports[0]?.postMessage(RELEASE);
+  if (event.data === 'activate') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; // let Sleeper API calls pass through
-
-  event.respondWith((async () => {
-    try {
-      const fresh = await fetch(req);
-      if (fresh && fresh.ok) {
-        const cache = await caches.open(CACHE);
-        cache.put(req, fresh.clone());
-      }
-      return fresh;
-    } catch {
-      const cached = await caches.match(req);
-      if (cached) return cached;
-      if (req.mode === 'navigate') {
-        const shell = await caches.match('./index.html');
-        if (shell) return shell;
-      }
-      throw new Error('offline and not cached');
-    }
-  })());
+  const req = event.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE)) return;
+  const path = `./${url.pathname.slice(SCOPE.length) || 'index.html'}`;
+  if (!Object.hasOwn(FILES, path)) return; // not part of the app
+  event.respondWith((async () => (await (await caches.open(CACHE)).match(path)) || fetch(req))());
 });

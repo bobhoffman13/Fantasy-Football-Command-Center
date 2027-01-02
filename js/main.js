@@ -3,7 +3,10 @@ import { div, span, btn, mount, el, toast } from './lib/dom.js';
 import { NAV_AREAS } from './data/constants.js';
 import { parseHash, navigate, onRoute } from './router.js';
 import { loadPersisted, getState, setSession, setSettings, subscribe, NOT_SAVED } from './store.js';
-import { getNflState, getLeagues, getPlayers } from './api/sleeper.js';
+import { getNflState, getLeagues, getPlayers, sleeperStatus, renewOldAnswers, leaguesAreKept } from './api/sleeper.js';
+import { onSleeper, pruneKept } from './api/kept.js';
+import { stripFor } from './lib/asof.js';
+import { startUpdates, updateReady, takeUpdate } from './update.js';
 import { newerSeason, mapRenewedLeagues, inheritPatch } from './lib/rollover.js';
 import { syncRankings, syncConfigured } from './rankingsync.js';
 import { resumeRefresh, isRefreshing, onRefresh } from './refresh.js';
@@ -20,7 +23,7 @@ import * as setup from './views/setup.js';
 
 const AREA_VIEWS = { home, leagues, commish, tools, setup };
 
-let contentEl, navEl, bannerEl, headerStatusEl;
+let contentEl, navEl, stripEl, headerStatusEl;
 let currentCleanup = null;
 let loadedAt = 0;     // when the week and the leagues were last asked for
 let loadError = null; // why the last try failed
@@ -32,26 +35,30 @@ async function boot() {
   mount(contentEl, loadingScreen());
   await loadPersisted();
   requestPersistentStorage(); // best-effort: keep storage durable (fire and forget)
+  window.__ffccStarted = true; // the app runs: js/rescue.js has nothing to do
 
-  // Online/offline awareness.
-  window.addEventListener('online', () => { setSession({ online: true }); paintBanner(); });
-  window.addEventListener('offline', () => { setSession({ online: false }); paintBanner(); });
-  paintBanner();
+  // Online/offline awareness. Back on the net: ask at once for everything that is an old copy.
+  window.addEventListener('online', () => { setSession({ online: true }); paintStrip(); askAgain(); });
+  window.addEventListener('offline', () => { setSession({ online: false }); paintStrip(); });
+  paintStrip();
+  // Copies from the phone stood in for Sleeper: say so until it has answered, and then show its answer.
+  onSleeper(({ type }) => { paintStrip(); if (type === 'fresh') freshSoon(); else retryLater(); });
 
   // Whatever goes wrong while loading, the app must leave the loading screen: the error screen offers Try again.
   try { await loadAccount(); } catch (e) { loadError = e?.message || 'Your leagues could not be loaded.'; }
   if (getState().settings.userId) checkNewSeason(); // fire and forget: Home offers the switch when it's ready
+  pruneKept().catch(() => {});
 
   // A finished refresh: every number on the screen may have changed. Not while something is being typed, and not
   // Setup, where a typed token would be lost (its own cards follow the refresh).
-  onRefresh((job) => { if (FINAL.has(job.phase) && parseHash().area !== 'setup' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) renderRoute(KEEP_SCROLL); });
+  onRefresh((job) => { if (FINAL.has(job.phase) && !inUse()) renderRoute(KEEP_SCROLL); });
   // Automatic rankings from the owner's private repo: on launch and when returning to the app.
   autoSync();
   // iOS keeps the app alive for days: after a while away, ask for the week and the leagues again.
   document.addEventListener('visibilitychange', async () => {
     if (document.visibilityState !== 'visible') return;
     autoSync();
-    if (Date.now() - loadedAt < RELOAD_AFTER_MS) return;
+    if (Date.now() - loadedAt < RELOAD_AFTER_MS) { askAgain(); return; }
     try { await loadAccount(); } catch (e) { loadError = e?.message || 'Your leagues could not be loaded.'; }
     if (parseHash().area !== 'setup') renderRoute(KEEP_SCROLL);
   });
@@ -65,7 +72,7 @@ async function boot() {
   // Keep activity badge + header live, scoped to their channels only.
   subscribe('activity', paintNav);
   subscribe(['nflState'], paintHeaderStatus);
-  subscribe('notSaved', paintBanner);
+  subscribe('notSaved', paintStrip);
   // Re-render nav highlight + current view when the league set changes (e.g. connect).
   // A connect that worked also ends an earlier failed load: the error screen must not outlive it.
   subscribe(['leagues'], () => { loadError = null; paintNav(); });
@@ -84,13 +91,42 @@ async function loadAccount() {
   loadError = ls.status === 'rejected' ? (ls.reason?.message || 'Sleeper did not answer.')
     : none && now.hadLeagues === season ? 'Sleeper sent an empty list of leagues.' : null; // there were some before: no answer, not "0 leagues"
   if (loadError) return;
+  const fromPhone = leaguesAreKept(userId, season); // a copy: good enough to show, not to conclude anything new from
   if (!none && now.hadLeagues !== season) setSettings({ hadLeagues: season });
-  const carried = inheritPatch(getState().settings, ls.value); // a renewed league takes its settings along
+  const carried = fromPhone ? {} : inheritPatch(getState().settings, ls.value); // a renewed league takes its settings along
   if (Object.keys(carried).length) setSettings(carried);
   setSession({ leagues: ls.value || [] });
   getPlayers().catch(() => {});
   ensureActivityPolling();
 }
+
+// Something is being typed, or the owner is on Setup, where a typed token would be lost: leave the screen alone.
+const inUse = () => parseHash().area === 'setup' || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+
+// Sleeper's newer answer has replaced a copy: show it. Several answers come close together, and a finger that is on its way to a
+// button must not meet another button there, so it waits for a moment without a touch.
+let freshTimer = null, touchedAt = 0;
+function freshSoon() {
+  clearTimeout(freshTimer);
+  freshTimer = setTimeout(async () => {
+    if (Date.now() - touchedAt < 700) { freshSoon(); return; }
+    try { await loadAccount(); } catch { /* the screen keeps what it shows, the strip says how old it is */ }
+    if (getState().settings.userId) checkNewSeason();
+    if (!inUse()) renderRoute(KEEP_SCROLL);
+  }, 150);
+}
+for (const type of ['pointerdown', 'pointerup', 'pointercancel']) document.addEventListener(type, () => { touchedAt = Date.now(); }, { capture: true, passive: true });
+
+// While old copies are on the screen and Sleeper does not answer: ask again after 15 seconds, then twice as long each time up to 2 minutes.
+let retryTimer = null, retries = 0;
+const oldOnScreen = () => { const s = sleeperStatus(); return s.since != null || s.injuriesSince != null; };
+function retryLater() {
+  const s = sleeperStatus();
+  if (!oldOnScreen()) { clearTimeout(retryTimer); retryTimer = null; retries = 0; return; }
+  if (retryTimer || s.asking || s.injuriesAsking) return;
+  retryTimer = setTimeout(() => { retryTimer = null; retries++; if (document.visibilityState === 'visible') askAgain(); }, Math.min(120, 15 * 2 ** retries) * 1000);
+}
+function askAgain() { if (oldOnScreen() && getState().session.online) renewOldAnswers().catch(() => {}); }
 
 const loadingScreen = () => div({ class: 'loading' }, div({ class: 'spinner' }), span({}, 'Loading your leagues…'));
 
@@ -108,7 +144,7 @@ function loadErrorScreen() {
 
 function buildShell() {
   const app = document.getElementById('app');
-  bannerEl = div({ class: 'offline-banner', style: { display: 'none' } });
+  stripEl = div({ class: 'strip', role: 'status', 'aria-live': 'polite', hidden: true });
   headerStatusEl = div({ class: 'header-status' });
   // Opens the Sleeper mobile app via its custom URL scheme.
   const sleeperBtn = el('a', { class: 'btn btn-sm header-sleeper', href: 'sleeper://',
@@ -119,14 +155,23 @@ function buildShell() {
   );
   contentEl = el('main', { class: 'app-content' });
   navEl = el('nav', { class: 'app-nav' });
-  mount(app, bannerEl, header, contentEl, navEl);
+  mount(app, header, contentEl, stripEl, navEl);
   paintNav();
 }
 
-function paintBanner() {
+// One line above the tab bar, on every screen and in sight while scrolling: how old the screen is when it is not current, and
+// whether a newer version of the app is ready. It floats, so nothing moves under a finger when it comes or goes.
+function paintStrip() {
   const { online, notSaved } = getState().session;
-  bannerEl.style.display = online && !notSaved ? 'none' : 'block';
-  bannerEl.textContent = !online ? '⚠ Offline — showing cached data where available.' : notSaved ? `⚠ ${NOT_SAVED}` : '';
+  const line = stripFor({ online, notSaved: notSaved ? NOT_SAVED : '', ...sleeperStatus() });
+  const update = !line && updateReady();
+  stripEl.hidden = !line && !update;
+  document.body.classList.toggle('has-strip', !stripEl.hidden);
+  if (stripEl.hidden) { mount(stripEl); return; }
+  stripEl.className = `strip strip-${line?.tone || 'info'}`;
+  mount(stripEl, span({ class: 'strip-text' }, update ? 'A new version of the app is ready.' : line.text),
+    update ? btn({ class: 'btn btn-sm', onclick: () => takeUpdate() }, 'Update')
+      : line.retry ? btn({ class: 'btn btn-sm', onclick: () => { retries = 0; askAgain(); } }, 'Try again') : null);
 }
 
 function paintHeaderStatus() {
@@ -185,13 +230,8 @@ window.addEventListener('error', (e) => {
   if (contentEl && !contentEl.hasChildNodes()) mount(contentEl, recoveryScreen(e.error || e.message));
 });
 
-// Register the service worker (network-first; prevents post-deploy cache skew,
-// enables offline launch). Harmless if unsupported.
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
+// The copy of the app on the phone, and new versions of it. Harmless if unsupported.
+startUpdates({ onChange: () => { if (stripEl) paintStrip(); }, isBusy: () => inUse() || isRefreshing() });
 
 boot();
 

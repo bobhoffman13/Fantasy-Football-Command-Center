@@ -82,6 +82,19 @@ export async function idbDelete(key) {
   }
 }
 
+// The keys that begin with this text; none when the database cannot be read.
+export async function idbKeys(prefix) {
+  try {
+    return await withDb((db) => new Promise((resolve, reject) => {
+      const req = db.transaction(STORE, 'readonly').objectStore(STORE).getAllKeys(IDBKeyRange.bound(prefix, `${prefix}\uffff`));
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    }));
+  } catch {
+    return [];
+  }
+}
+
 // Wipe the entire IndexedDB database — used by "Clear all data".
 export async function idbClearAll() {
   try {

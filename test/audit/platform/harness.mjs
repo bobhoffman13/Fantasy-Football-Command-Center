@@ -25,6 +25,7 @@ export function launch() {
 const copy = (v) => (v === undefined ? undefined : structuredClone(v));
 const oops = (name, message) => new DOMException(message, name);
 
+globalThis.IDBKeyRange ||= { bound: (from, to) => ({ from, to }) };
 // --- IndexedDB, only what js/lib/idb.js uses, with the failures the specification allows ----------------
 class Request {
   fire(type) { this[`on${type}`]?.({ target: this, type }); }
@@ -41,6 +42,7 @@ class Transaction {
       get: (k) => op(() => copy(this.data.get(k))),
       put: (v, k) => { const c = copy(v); return op(() => { this.data.set(k, c); }); },
       delete: (k) => op(() => { this.data.delete(k); }),
+      getAllKeys: (range) => op(() => [...this.data.keys()].filter((k) => k >= range.from && k <= range.to)),
     };
   }
   run() {

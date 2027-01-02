@@ -11,14 +11,15 @@ import { getState, getActiveLeagueId, getWeeklySets, addWeeklyFile, leagueTypeOf
 import { inferDefense } from '../lib/csv.js';
 import { RISK_MODES } from '../data/constants.js';
 import { daysSince } from '../lib/format.js';
-import { getWeekGames } from '../api/sleeper.js';
-import { gamesRequest, gamesExpected, gameStatus, gameLabel, formatKickoff, nextCheck, noteFetch, requestKey } from '../lib/gameclock.js';
+import { getWeekGames, refreshFacts } from '../api/sleeper.js';
+import { gamesRequest, gamesExpected, gameStatus, gameLabel, formatKickoff, nextCheck, nextLock, noteFetch, requestKey } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
+import { adviceNotes, asksAgainAt } from '../lib/asof.js';
 import { hasByeEvidence } from '../lib/actionplan.js';
 import { weeklyHealth } from '../lib/freshness.js';
 import {
   asyncRegion, matchDiagnostic, healthLine, isTooOld, withheld, rankBadge, weeklyBadge, projBadge,
-  injuryBadge, byeBadge, emptyBlock, sectionTitle,
+  injuryBadge, byeBadge, emptyBlock, sectionTitle, ageNotes, unsureLine,
 } from './components.js';
 import { refreshButton } from './refreshui.js';
 
@@ -26,21 +27,30 @@ const local = { leagueId: null, body: null, stopWatch: null, loadSeq: 0 };
 
 // Left open across a kick-off, the page must not keep offering a move Sleeper now refuses. One timer for the next boundary plus a
 // check on returning to the foreground (see lib/clockwatch.js); the scores list is asked for again (2 minute cache) and the
-// page is rebuilt in place, without a loading screen, only when the text would change.
-function watchKickoffs(req, first, build, host) {
+// page is rebuilt in place, without a loading screen, only when the text would change. After 20 minutes the rosters are asked for
+// again as well: the change may have been made in Sleeper meanwhile.
+function watchKickoffs(req, first, build, host, leagueId, rostersAt) {
   local.stopWatch?.();
   local.stopWatch = null;
   if (!req || !host) return;
   let current = first;
+  const builtAt = Date.now(), again = asksAgainAt(rostersAt, builtAt);
+  const show = (page) => { if (page.textContent !== host.textContent) mount(host, page); };
   local.stopWatch = watchClock({
     host,
-    next: () => nextCheck(current?.games ?? null, Date.now(), current?.fetchedAt, requestKey(req)),
+    next: () => { const clock = nextCheck(current?.games ?? null, Date.now(), current?.fetchedAt, requestKey(req)); return clock == null ? null : Math.min(clock, again); },
     onDue: async () => {
+      if (Date.now() >= again) { // a complete new load, which starts its own watcher; without an answer this page stays
+        try {
+          const page = await load(leagueId);
+          if (host === local.body && leagueId === local.leagueId) show(page);
+        } catch { watchKickoffs(req, current, build, host, leagueId, rostersAt); }
+        return;
+      }
       const g = await getWeekGames(req).catch(() => null);
       noteFetch(requestKey(req), g);
       if (g && Array.isArray(g.games)) current = g;
-      const page = build(current);
-      if (page.textContent !== host.textContent) mount(host, page);
+      show(build(current));
     },
   });
 }
@@ -136,13 +146,19 @@ async function load(leagueId) {
         `⚠ ${unfilled.length} slot(s) could not be filled with a healthy, available player: ${unfilled.join(', ')}.`));
     }
 
+    // How old the facts are. Only players who can still be moved count for "the next kick-off".
+    const lock = clock ? nextLock(players.filter((p) => !reserve.has(p.playerId) && !taxi.has(p.playerId)), clock.scores, clock.now, clock.at) : null;
+    const age = clock ? adviceNotes({ rostersAt: ctx.rostersAt, injuriesAt: ctx.injuriesAt, nextKickoff: lock?.at.getTime() ?? null, now: clock.now }) : { notes: [], unsure: null };
+    const note = ageNotes(age.notes, async () => { await refreshFacts(); if (leagueId === local.leagueId) local.reload(); });
+    if (note) out.appendChild(note);
+
     const tooOld = isTooOld(ctx.ranking), onHold = !weekly && tooOld; // no weekly file: this whole page would rest on the old list
-    const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly, clock, heldBack, onHold ? ctx.ranking : null) : null;
+    const changes = weekly || ctx.ranking ? lineupChanges(starters, players, ctx.myRoster.starters, !!weekly, clock, heldBack, onHold ? ctx.ranking : null, age.unsure) : null;
     if (changes) out.appendChild(changes);
 
     if (weekly || ctx.ranking) {
       out.appendChild(onHold ? withheld('Pickups', ctx.ranking, 'Pickup advice')
-        : pickupCard(ctx, players, rosterPositions, weekly, new Set([...reserve, ...taxi]), clock, lockedIds, tooOld));
+        : pickupCard(ctx, players, rosterPositions, weekly, new Set([...reserve, ...taxi]), clock, lockedIds, tooOld, age.unsure));
     }
 
     // On hold, the page shows the lineup as it is set in Sleeper instead of one ordered by the old ranks.
@@ -163,7 +179,7 @@ async function load(leagueId) {
   };
 
   const page = build(first);
-  if (mine === local.loadSeq && host === local.body && leagueId === local.leagueId) watchKickoffs(req, first, build, host);
+  if (mine === local.loadSeq && host === local.body && leagueId === local.leagueId) watchKickoffs(req, first, build, host, leagueId, ctx.rostersAt);
   return page;
 }
 
@@ -290,7 +306,7 @@ function coverageBlock(weekly, ctx) {
 
 // --- changes versus the lineup currently set in Sleeper ---
 
-function lineupChanges(starters, players, currentStarters, isWeekly, clock = null, heldBack = [], oldList = null) {
+function lineupChanges(starters, players, currentStarters, isWeekly, clock = null, heldBack = [], oldList = null, notSure = null) {
   const current = new Set((currentStarters || []).filter((id) => id && id !== '0'));
   if (!current.size) return null;
 
@@ -333,6 +349,7 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
         : div({ class: 'swap-out muted small' }, 'fills an empty slot'),
       reasonLine(inP, outP, isWeekly),
       unsure ? div({ class: 'diag diag-warn small' }, '⚠ Kick-off times unavailable: check Sleeper before changing.') : null,
+      unsureLine(notSure),
       deadline && !unsure ? div({ class: 'muted small swap-why' }, tbc ? `Kick-off time is not final yet (around ${formatKickoff(deadline)}): check Sleeper for the real time.` : `Make this change before ${formatKickoff(deadline)}.`) : null,
     ));
   }
@@ -348,7 +365,7 @@ function lineupChanges(starters, players, currentStarters, isWeekly, clock = nul
 
 const PICKUP_LIMIT = 8;
 
-function pickupCard(ctx, roster, rosterPositions, weekly, keepIds, clock = null, lockedIds = new Set(), tooOld = false) {
+function pickupCard(ctx, roster, rosterPositions, weekly, keepIds, clock = null, lockedIds = new Set(), tooOld = false, notSure = null) {
   const isWeekly = !!weekly;
   // Candidates: anyone unrostered that the active rankings know about.
   const rostered = rosteredPlayerIds(ctx.rosters);
@@ -421,6 +438,7 @@ function pickupCard(ctx, roster, rosterPositions, weekly, keepIds, clock = null,
         isWeekly ? projBadge(proj(player)) : null,
         isWeekly ? weeklyBadge(player.weekly) : rankBadge(player.rank)),
       div({ class: 'muted small swap-why' }, why),
+      unsureLine(notSure),
       openSpots > 0
         ? div({ class: 'muted small pickup-drop' }, 'Room on your roster — no drop needed.')
         : drop

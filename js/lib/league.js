@@ -1,6 +1,6 @@
 // Shared league-data loading used by multiple league-scoped views.
 
-import { getRosters, getLeagueUsers, getPlayers } from '../api/sleeper.js';
+import { getRosters, getLeagueUsers, getPlayers, whenRead } from '../api/sleeper.js';
 import { getState } from '../store.js';
 import { getRankingLookup, getWeeklyLookup } from './players.js';
 import { getTePremium } from '../api/fantasycalc.js';
@@ -40,6 +40,8 @@ export async function loadLeagueContext(leagueId, { onProgress } = {}) {
     weekly,
     riskMode: settings.riskMode,
     nflState: getState().session.nflState,
+    rostersAt: whenRead(rosters),   // when Sleeper gave exactly these
+    injuriesAt: whenRead(players),
   };
 }
 

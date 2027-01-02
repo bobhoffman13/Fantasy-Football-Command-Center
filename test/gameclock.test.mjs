@@ -236,15 +236,18 @@ test('a started game stays locked whatever its metadata status says; a called-of
 test('nextBoundary: the earliest kick-off still ahead, or when the list turns old, never the past', () => {
   const w = week([game('DAL', 'PHI', { at: T0 + 3 * HOUR }), game('SEA', 'SF', { at: T0 + 8 * HOUR })]);
   assert.equal(nextBoundary(w, T0 - HOUR, T0 - HOUR), T0, 'the early games');
-  assert.equal(nextBoundary(w, T0 + HOUR, T0 + HOUR), T0 + 3 * HOUR, 'the next one after the early games');
+  assert.equal(nextBoundary(w, T0 - 2 * HOUR, T0 - 2 * HOUR), T0 - 1.5 * HOUR, 'first the moment their inactive players are due, 90 minutes before');
+  assert.equal(nextBoundary(w, T0 + HOUR, T0 + HOUR), T0 + 1.5 * HOUR, 'after the early games: the inactive players of the next ones');
+  assert.equal(nextBoundary(w, T0 + 2 * HOUR, T0 + 2 * HOUR), T0 + 3 * HOUR, 'and then their kick-off');
   assert.equal(nextBoundary(w, T0 + 4 * HOUR, T0 + 4 * HOUR), T0 + 4 * HOUR + 1, 'the 4 h mark of the early games, when "started by the clock" turns postponed');
-  assert.equal(nextBoundary(w, T0 + 5 * HOUR, T0 + 5 * HOUR), T0 + 7 * HOUR + 1, 'then the DAL game');
+  assert.equal(nextBoundary(w, T0 + 5 * HOUR, T0 + 5 * HOUR), T0 + 6.5 * HOUR, 'the inactive players of the late game');
+  assert.equal(nextBoundary(w, T0 + 6.6 * HOUR, T0 + 6.6 * HOUR), T0 + 7 * HOUR + 1, 'then the 4 h mark of the DAL game');
   assert.equal(nextBoundary(w, T0 + 13 * HOUR, T0 + 13 * HOUR), null, 'everything has kicked off and been judged');
   assert.equal(nextBoundary(w, T0 - HOUR, T0 - 6.5 * HOUR), T0 - HOUR / 2 + 1, 'the list turns old (6 hours) before the kick-off')
   assert.equal(nextBoundary(null, T0), null);
   assert.equal(nextBoundary([], T0), null);
   const c = week([game('DAL', 'PHI', { canceled: true, at: T0 - 5 * HOUR }), game('SEA', 'SF', { status: 'complete', at: T0 - 6 * HOUR })]);
-  assert.equal(nextBoundary(c, T0 - 10 * HOUR), T0, 'a canceled or finished game is not a boundary');
+  assert.equal(nextBoundary(c, T0 - 10 * HOUR), T0 - 1.5 * HOUR, 'a canceled or finished game is not a boundary');
 });
 
 test('gamesExpected: games are due in the regular season and play-offs, also when the week is only estimated', () => {

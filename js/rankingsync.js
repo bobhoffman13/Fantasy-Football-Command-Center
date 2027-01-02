@@ -35,13 +35,13 @@ export function syncConfigured() {
 async function fetchRepoFile(repo, path, token) {
   const res = await fetch(`https://api.github.com/repos/${repo.trim()}/contents/${path}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.raw+json' },
-    cache: 'no-store',
+    cache: 'no-store', signal: AbortSignal.timeout?.(30_000), // a silent connection must not keep every later sync waiting
   }).catch(() => { throw new Error('No connection to GitHub. Your rankings stay as they are.'); });
   if (res.status === 429 || (res.status === 403 && /rate limit/i.test(await res.text()))) throw new Error('GitHub’s hourly limit is reached. Try again later.');
   if (res.status === 401 || res.status === 403) throw new Error('GitHub refused the token (expired, or no read access to the repo).');
   if (res.status === 404) throw new Error(`Not found in ${repo}: ${path} (wrong repo name, or no access).`);
   if (!res.ok) throw new Error(`GitHub error ${res.status}.`);
-  return res.text();
+  return res.text().catch(() => { throw new Error('The connection to GitHub broke off. Your rankings stay as they are.'); });
 }
 
 // Returns { applied: [...], message }. force: ignore the 30-minute spacing. only: 'dynasty' | 'weekly' = leave the

@@ -17,36 +17,52 @@ function modules(file = 'js/main.js', seen = new Set()) {
   for (const m of read(file).matchAll(/^\s*(?:import|export)\b[^'"]*?from\s+['"](\.[^'"]+)['"]/gm)) modules(join(dirname(file), m[1]), seen);
   return seen;
 }
-// The real sw.js. Its timers fire at once, so a future time limit does not slow the test down.
-function worker({ fetch, saved = new Map() }) {
-  const on = {}, added = [], asked = [];
-  const cache = { add: async (u) => { added.push(u); }, addAll: async (l) => { added.push(...l); }, put: async (r) => { added.push(String(r.url ?? r)); }, match: async (r) => saved.get(r.url ?? r) };
+// The real sw.js, with a cache as a browser has it. `saved`: what the copy of this release already holds.
+function worker({ fetch, saved = {} }) {
+  const on = {}, asked = [], caches = new Map(), at = (r) => new URL(r.url ?? r, 'https://app.test/').href;
+  const name = `ffcc-${read('sw.js').match(/^const RELEASE = '(\w+)'/m)[1]}`;
+  const open = (n) => { if (!caches.has(n)) caches.set(n, new Map()); const m = caches.get(n); return { put: async (r, res) => { m.set(at(r), res); }, match: async (r) => m.get(at(r)) }; };
+  for (const [path, data] of Object.entries(saved)) open(name).put(path, data);
   const self = { addEventListener: (t, fn) => { on[t] = fn; }, skipWaiting() {}, clients: { claim() {} }, location: { origin: 'https://app.test', href: 'https://app.test/sw.js' } };
-  vm.runInNewContext(read('sw.js'), { self, URL, Request, Response, AbortController, console, crypto, Uint8Array, setTimeout: (fn) => setImmediate(fn), clearTimeout: clearImmediate,
-    caches: { open: async () => cache, keys: async () => [], delete: async () => true, match: cache.match }, fetch: (req, init) => { asked.push(init || (req instanceof Request ? { cache: req.cache } : undefined)); return fetch(req); } });
+  vm.runInNewContext(read('sw.js'), { self, URL, Request, Response, console, setTimeout: (fn) => setImmediate(fn), clearTimeout: clearImmediate,
+    caches: { open: async (n) => open(n), keys: async () => [...caches.keys()], delete: async (n) => caches.delete(n) }, fetch: (req, init) => { asked.push({ url: at(req), ...init }); return fetch(req, init); } });
   const run = async (type, extra = {}) => { let p; on[type]({ waitUntil: (x) => { p = x; }, respondWith: (x) => { p = x; }, ...extra }); return p; };
-  return { added, asked, install: () => run('install'), get: (path) => run('fetch', { request: { method: 'GET', mode: 'cors', url: `https://app.test/${path}` } }) };
+  return { asked, name, caches, saved: () => [...(caches.get(name)?.keys() || [])], install: () => run('install'), activate: () => run('activate'),
+    get: (path, method = 'GET') => run('fetch', { request: { method, mode: 'cors', url: new URL(path, 'https://app.test/').href } }) };
 }
+const site = (change = {}) => async (f) => { const path = String(f?.url ?? f); return change[path] ? change[path]() : new Response(readFileSync(join(ROOT, path))); };
 
 defect('A3-34b', 'connected but nothing answers: the app waits for ever although a complete copy is on the phone', {
   run: () => {
-    const sw = worker({ fetch: () => new Promise(() => {}), saved: new Map([['https://app.test/js/main.js', 'saved copy']]) });
+    const sw = worker({ fetch: () => new Promise(() => {}), saved: { './js/main.js': 'saved copy' } });
     return Promise.race([sw.get('js/main.js'), new Promise((r) => setTimeout(() => r('still waiting'), 200))]);
   },
-  now: (r) => assert.equal(r, 'still waiting'),
   want: (r) => assert.equal(r, 'saved copy'),
 });
 
 defect('A3-36', 'after the first visit only 1 of the app\'s modules is saved, so the first offline start is a blank screen', {
-  run: async () => { const sw = worker({ fetch: async (f) => new Response(readFileSync(join(ROOT, String(f?.url ?? f).replace(/^\.\/$/, 'index.html')))) }); await sw.install(); const all = [...modules()]; return { needed: all.length, saved: all.filter((m) => sw.added.includes(`./${m}`)).length }; },
-  now: (r) => { assert.ok(r.needed > 40); assert.equal(r.saved, 1); },
-  want: (r) => assert.equal(r.saved, r.needed),
+  run: async () => { const sw = worker({ fetch: site() }); await sw.install(); const all = [...modules()]; return { needed: all.length, saved: all.filter((m) => sw.saved().includes(`https://app.test/${m}`)).length }; },
+  want: (r) => { assert.ok(r.needed > 40); assert.equal(r.saved, r.needed); },
 });
 
 defect('A3-37', 'the service worker says "always fresh", but lets the browser answer from its 10-minute copy', {
-  run: async () => { const sw = worker({ fetch: async () => new Response('new') }); await sw.get('js/main.js'); return sw.asked[0]?.cache; },
-  now: (mode) => assert.ok(mode === undefined || mode === 'default'),
-  want: (mode) => assert.match(mode, /no-cache|reload|no-store/),
+  run: async () => { const sw = worker({ fetch: site() }); await sw.install(); return sw.asked; },
+  want: (asked) => { assert.ok(asked.length > 40); for (const a of asked) { assert.match(a.cache, /no-cache|reload|no-store/, a.url); assert.match(a.integrity, /^sha256-/, a.url); } },
+});
+
+test('[release] one file missing, refused by its fingerprint or cut off: nothing of that release is kept', async () => {
+  for (const bad of [() => new Response('no', { status: 404 }), () => { throw new TypeError('integrity mismatch'); }]) {
+    const sw = worker({ fetch: site({ './js/store.js': bad }) });
+    await assert.rejects(sw.install());
+    assert.equal(sw.caches.has(sw.name), false);
+  }
+});
+
+test('[release] taking over removes the copies of other releases and nothing of other apps on the same address', async () => {
+  const sw = worker({ fetch: site() });
+  for (const n of ['ffcc-v1', 'ffcc-0123456789', 'another-app']) sw.caches.set(n, new Map());
+  await sw.install(); await sw.activate();
+  assert.deepEqual([...sw.caches.keys()].sort(), ['another-app', sw.name]);
 });
 
 // --- styles ------------------------------------------------------------------------------------------------
@@ -74,9 +90,9 @@ defect('A3-43', 'the dim grey used for low-ranked players is below the readable 
 });
 
 defect('A3-44', 'on an iPhone with a notch the offline warning sits behind the clock, and nothing leaves room for the notch sideways', {
-  run: () => ({ banner: /safe-area-inset-top|safe-top/.test(rule('.offline-banner')), sides: /safe-area-inset-(left|right)/.test(css) }),
-  now: (r) => assert.deepEqual(r, { banner: false, sides: false }),
-  want: (r) => assert.deepEqual(r, { banner: true, sides: true }),
+  // The warning is now the strip above the tab bar: clear of the clock, and as far up as the tab bar reaches on a phone with a home bar.
+  run: () => ({ strip: /bottom:[^;]*safe-bottom/.test(rule('.strip')), sides: /safe-area-inset-(left|right)/.test(css) }),
+  want: (r) => assert.deepEqual(r, { strip: true, sides: true }),
 });
 
 defect('A3-46', 'movement is not reduced for people who asked their phone for less motion', {
@@ -120,11 +136,15 @@ test('[right] names from files and from Sleeper cannot become code: text is alwa
   assert.deepEqual(files.filter(([f, t]) => f !== 'js/lib/dom.js' && /[{,]\s*html:/.test(t)).map(([f]) => f), [], 'nobody uses the one door that exists');
 });
 
-test('[right] offline, a saved copy is served; an unsaved page falls back to the shell; API calls are left alone', async () => {
-  const saved = new Map([['https://app.test/js/main.js', 'saved']]);
-  assert.equal(await worker({ fetch: async () => { throw new TypeError('offline'); }, saved }).get('js/main.js'), 'saved');
-  const sw = worker({ fetch: async () => { throw new TypeError('offline'); } });
-  await assert.rejects(sw.get('js/other.js'));
+test('[right] offline, a saved copy is served, also for the address without a file name; a file that is missing in it comes from the network; other calls are left alone', async () => {
+  const offline = async () => { throw new TypeError('offline'); };
+  const sw = worker({ fetch: offline, saved: { './js/main.js': 'saved', './index.html': 'page' } });
+  assert.equal(await sw.get('js/main.js'), 'saved');
+  assert.equal(await sw.get(''), 'page');
+  await assert.rejects(sw.get('js/store.js'));
+  assert.equal(await worker({ fetch: async () => 'from the site' }).get('js/store.js'), 'from the site');
+  for (const other of ['https://api.sleeper.app/v1/state/nfl', 'js/unknown.js', 'sw.js', 'companion/readme.md']) assert.equal(await sw.get(other), undefined, other);
+  assert.equal(await sw.get('js/main.js', 'POST'), undefined);
 });
 
 test('[right] main text colours are well above the readable contrast', () => {

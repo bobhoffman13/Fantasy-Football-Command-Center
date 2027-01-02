@@ -55,6 +55,14 @@ export function healthLine(h) {
     ...h.problems.slice(0, 2).map((p) => div({ class: 'health-problem' }, p)));
 }
 
+// How old the facts under the advice are, when that matters (lib/asof.js), with the way to change it.
+export function ageNotes(notes, onRefresh) {
+  if (!notes.length) return null;
+  const again = btn({ class: 'btn btn-sm', onclick: () => { again.disabled = true; again.textContent = 'Asking Sleeper…'; onRefresh(); } }, '↻ Refresh');
+  return div({ class: 'diag diag-warn age-notes' }, ...notes.map((n) => div({}, `⚠ ${n}`)), div({ class: 'btn-row' }, again));
+}
+export const unsureLine = (unsure) => (unsure ? div({ class: 'not-confirmed' }, `⚠ Not confirmed: ${unsure}.`) : null);
+
 // In place of advice that is held back because the list is too old.
 export function withheld(title, ranking, what) {
   return div({ class: 'card' }, sectionTitle(title, 'on hold'),

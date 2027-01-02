@@ -2,18 +2,19 @@
 import { div, span, btn, mount, toast } from '../lib/dom.js';
 import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscribe, snoozeAction, unsnoozeAction, clearSnoozes, isActionSnoozed, getSnoozeState, snoozedCount, leagueTypeOf } from '../store.js';
 import { navigate } from '../router.js';
-import { seasonTypeLabel, relativeTime } from '../lib/format.js';
+import { seasonTypeLabel } from '../lib/format.js';
 import { SNOOZE_LIMIT } from '../data/constants.js';
-import { getRosters, getLeagueUsers, getPlayers, playersFetchedAt, rostersFetchedAt, askSleeperAgain, getWeekGames } from '../api/sleeper.js';
+import { getRosters, getLeagueUsers, playersFetchedAt, rostersFetchedAt, gamesFetchedAt, refreshFacts, getWeekGames } from '../api/sleeper.js';
 import { gamesRequest, gamesExpected, nextLock, nextCheck, noteFetch, requestKey, formatKickoff } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
+import { adviceNotes, asksAgainAt, readAt } from '../lib/asof.js';
 import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer } from '../lib/players.js';
 import { describeWithValue } from '../lib/tradevalue.js';
-import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+import { getConsensusValues, consensusFetchedAt, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { recommendActions } from '../lib/actionplan.js';
 import { inheritPatch } from '../lib/rollover.js';
-import { sectionTitle, loadingBlock, emptyBlock, errorBlock, healthLine, healthOf, isTooOld } from './components.js';
+import { sectionTitle, loadingBlock, emptyBlock, errorBlock, healthLine, healthOf, isTooOld, ageNotes, unsureLine } from './components.js';
 import { weeklyHealth } from '../lib/freshness.js';
 
 // Same TE-premium approximation the Trade Finder uses, so both value TEs identically.
@@ -196,25 +197,29 @@ function leagueCard(league, settings) {
   return card;
 }
 
-// A plan is calculated again when it is older than ten minutes or than the player list (injuries).
+// A plan is calculated again when it is older than ten minutes, than the player list (injuries) or than the rosters.
 const PLAN_MAX_AGE = 10 * 60 * 1000;
-const isCurrent = (input) => input.builtAt >= playersFetchedAt() && Date.now() - input.builtAt < PLAN_MAX_AGE;
+const isCurrent = (input, id) => input.injuriesAt >= playersFetchedAt() && input.rostersAt >= rostersFetchedAt(id) && Date.now() - input.builtAt < PLAN_MAX_AGE;
 
 // Open (and if needed, build) the action plan for a league. The assembled inputs are
 // cached per league so collapsing and reopening — or snoozing an action — recomputes the
-// plan locally. An old plan stays on the screen until the new one is there.
-async function openPlan(host, league, { again = false } = {}) {
+// plan locally. An old plan stays on the screen until the new one is there. quiet: repaint only if the advice changed.
+async function openPlan(host, league, { again = false, quiet = false } = {}) {
   const id = league.league_id;
   const old = planInputs.get(id);
-  if (old) paintPlan(host, league);
-  if (old && !again && isCurrent(old)) return;
+  if (old && !quiet) paintPlan(host, league);
+  if (old && !again && isCurrent(old, id)) {
+    if (gamesFetchedAt(gamesRequest(getState().session.nflState)) > (old.scoresAt || 0)) recheckClock(host, league); // newer kick-offs came in
+    return;
+  }
 
   if (!old) mount(host, loadingBlock('Building your action plan…'));
   try {
     const input = await buildPlanInput(league, leagueTypeOf(id) === 'dynasty');
     planInputs.set(id, input);
     if (!expanded.has(id)) return; // user collapsed it while we were loading
-    paintPlan(host, league);
+    if (quiet && planSignature(id, input) === shownSig.get(id)) repaintRead(host, input); // the same advice, confirmed: leave it alone
+    else paintPlan(host, league);
   } catch (e) {
     if (old) paintPlan(host, league); // the old plan stays, its button works again
     else mount(host, errorBlock(e?.message || 'Could not build an action plan.', () => openPlan(host, league)));
@@ -290,23 +295,22 @@ async function buildPlanInput(league, isDynasty) {
     freeAgents: freeAgents.filter((p, i) => i < FA_POOL_MAX || thisWeek(p.playerId)),
     nflState: ctx.nflState,
     consensus,
+    consensusAt: consensus ? consensusFetchedAt(params) : 0,
     hasRankings: !!ctx.ranking,
     rankingName: ctx.ranking?.name || null,
     ranking: ctx.ranking ? { id: ctx.ranking.id, name: ctx.ranking.name, uploadedAt: ctx.ranking.uploadedAt } : null,
     weekly: ctx.weekly || null,
     diagnostic: ctx.diagnostic,
     builtAt: Date.now(),
-    rostersAt: rostersFetchedAt(id) || Date.now(), // without a connection: older than builtAt
+    rostersAt: ctx.rostersAt, // without a connection: older than builtAt
+    injuriesAt: ctx.injuriesAt,
   };
 }
 
-// Force a rebuild of one league's plan, bypassing the cache — powers the manual
-// Refresh control (live scores/injuries/rosters otherwise only update on reload).
-// Rosters every time; the player list (5 MB, injuries) when it is older than 10 minutes.
+// Force a rebuild of one league's plan, bypassing the cache — powers the manual Refresh control.
 async function forceRefresh(host, league) {
   const asked = Date.now();
-  askSleeperAgain();
-  if (asked - playersFetchedAt() > 10 * 60 * 1000) await getPlayers({ force: true }).catch(() => {});
+  await refreshFacts();
   await openPlan(host, league, { again: true });
   if ((planInputs.get(league.league_id)?.rostersAt || 0) < asked) toast('Sleeper cannot be reached. This is still the old plan.', 'error');
 }
@@ -315,7 +319,8 @@ async function forceRefresh(host, league) {
 // The plan is worked out when it is painted, so an app left open past a kick-off would keep offering a move that Sleeper now
 // refuses. One timer per open plan waits for the next boundary (a kick-off, or the scores list turning old) and the same check
 // runs when the app returns to the foreground. It asks for the scores list again (cached for 2 minutes inside getWeekGames)
-// and repaints only when what is shown would actually change.
+// and repaints only when what is shown would actually change. Rosters older than 20 minutes are asked for again too: the move may
+// have been made in Sleeper meanwhile.
 const watchers = new Map(); // leagueId -> { host, stop }
 const shownSig = new Map(); // leagueId -> signature of what is on screen
 function stopWatch(id) { watchers.get(id)?.stop(); watchers.delete(id); shownSig.delete(id); }
@@ -327,7 +332,10 @@ function watchPlan(host, league) {
     host,
     next: () => {
       const input = planInputs.get(id);
-      return expanded.has(id) && input && gamesRequest(getState().session.nflState) ? nextCheck(input.scores, Date.now(), input.scoresAt, requestKey(gamesRequest(getState().session.nflState))) : null;
+      const req = gamesRequest(getState().session.nflState);
+      if (!expanded.has(id) || !input || !req) return null;
+      const clock = nextCheck(input.scores, Date.now(), input.scoresAt, requestKey(req)), again = asksAgainAt(input.rostersAt, input.builtAt);
+      return clock == null ? null : Math.min(clock, again);
     },
     onDue: () => recheckClock(host, league),
   });
@@ -337,6 +345,7 @@ async function recheckClock(host, league) {
   const id = league.league_id;
   const input = planInputs.get(id);
   if (!input || !expanded.has(id)) return;
+  if (Date.now() >= asksAgainAt(input.rostersAt, input.builtAt)) { await openPlan(host, league, { again: true, quiet: true }); return; }
   const req = gamesRequest(getState().session.nflState);
   const games = req ? await getWeekGames(req).catch(() => null) : null;
   noteFetch(requestKey(req), games);
@@ -346,7 +355,14 @@ async function recheckClock(host, league) {
 }
 function planSignature(id, input) {
   const { posture, actions } = recommendActions({ ...input, oldRankings: isTooOld(input.ranking), isSnoozed: (key) => isActionSnoozed(id, key) });
-  return JSON.stringify([posture.key, planHealth(input).map((x) => [x.name, x.h.level]), actions.map((a) => [a.key, a.title, a.detail, a.must]), lockLine(input)?.textContent || '']);
+  return JSON.stringify([posture.key, planHealth(input).map((x) => [x.name, x.h.level]), actions.map((a) => [a.key, a.title, a.detail, a.must]), lockLine(input)?.textContent || '', ageOf(input)]);
+}
+// How old the facts are that the lineup and pickup advice rests on. Between the seasons there is no lineup to set: nothing to say.
+function ageOf(input) {
+  if (!input.myRoster || !gamesExpected(getState().session.nflState)) return { notes: [], unsure: null };
+  const parked = new Set([...(input.myRoster.taxi || []), ...(input.myRoster.reserve || [])]);
+  const lock = nextLock(input.myPlayers.filter((p) => !parked.has(p.playerId)), input.scores, Date.now(), input.scoresAt);
+  return adviceNotes({ rostersAt: input.rostersAt, injuriesAt: input.injuriesAt, nextKickoff: lock?.at.getTime() ?? null });
 }
 
 function paintPlan(host, league) {
@@ -373,6 +389,8 @@ function paintPlan(host, league) {
 
   const lock = lockLine(input);
   if (lock) nodes.push(lock);
+  const age = ageOf(input);
+  if (actions.length) nodes.push(ageNotes(age.notes, () => forceRefresh(host, league)));
   // Which list is old, before the advice that rests on it.
   for (const { name, h } of planHealth(input)) {
     if (h.level === 'ok') continue;
@@ -389,7 +407,7 @@ function paintPlan(host, league) {
       ? 'Nothing left to suggest — everything current is snoozed.'
       : 'No clear moves right now. That usually means your lineup is optimal and no obvious value gaps exist.'));
   } else {
-    nodes.push(div({ class: 'plan-list' }, ...actions.map((a) => actionRow(a, id, repaint))));
+    nodes.push(div({ class: 'plan-list' }, ...actions.map((a) => actionRow(a, id, repaint, age.unsure))));
   }
 
   nodes.push(planFooter(input, league, host, repaint));
@@ -415,7 +433,7 @@ function lockLine(input) {
   return div({ class: 'plan-lock muted small' }, `Next lock: ${formatKickoff(lock.at)}${lock.tentative ? ' (time not final)' : ''} (${n === 1 ? lock.players[0] : `${n} starters`}). Change your lineup before then.`);
 }
 
-function actionRow(a, leagueId, repaint) {
+function actionRow(a, leagueId, repaint, unsure = null) {
   const state = getSnoozeState(leagueId, a.key);
   const remaining = SNOOZE_LIMIT - state.n;
   const xTitle = remaining <= 1
@@ -427,6 +445,7 @@ function actionRow(a, leagueId, repaint) {
     div({ class: 'plan-main' },
       div({ class: 'plan-title' }, a.title),
       div({ class: 'plan-detail muted small' }, a.detail),
+      ['lineup', 'freeagent'].includes(a.category) ? unsureLine(unsure) : null,
       a.why?.length ? div({ class: 'plan-why' }, ...a.why.slice(0, 3).map((w) => div({ class: 'plan-why-row' }, w))) : null,
       a.guardrail ? div({ class: 'plan-guardrail' }, `⚠ ${a.guardrail}`) : null,
       div({ class: 'plan-cta-row' },
@@ -459,20 +478,24 @@ function horizonLabel(h) {
   return 'Win now';
 }
 
+// A time, not "5 minutes ago": the app stays open for hours, and the words would stay the same.
+const readLine = (input) => `Rosters read ${readAt(input.rostersAt)}. Rebuilds automatically when your rankings change.`;
+const repaintRead = (host, input) => { const line = host.querySelector('.plan-read'); if (line) line.textContent = readLine(input); };
+
 // Data-provenance line, a "how fresh is this" readout with a manual refresh, and a
 // way back from over-eager snoozing.
 function planFooter(input, league, host, repaint) {
   const leagueId = league.league_id;
   const sources = [
     input.hasRankings ? `your “${input.rankingName}” rankings` : null,
-    input.consensus ? 'public market values (FantasyCalc)' : null,
-    `NFL data loaded ${relativeTime(playersFetchedAt())} (injuries, depth chart, age, byes)`,
+    input.consensus ? `public market values (FantasyCalc, read ${readAt(input.consensusAt)})` : null,
+    `NFL data read ${readAt(input.injuriesAt)} (injuries, depth chart, age, byes)`,
   ].filter(Boolean);
 
   const hidden = snoozedCount(leagueId);
   return div({ class: 'plan-footer' },
     div({ class: 'plan-freshness muted small' },
-      span({}, `Rosters from ${relativeTime(input.rostersAt)}. Rebuilds automatically when your rankings change.`),
+      span({ class: 'plan-read' }, readLine(input)),
       btn({ class: 'btn btn-sm plan-refresh', onclick: (e) => {
         e.target.disabled = true;
         e.target.textContent = 'Asking Sleeper…';

@@ -45,6 +45,7 @@ afterEach(() => restore());
 const pending = () => timers.filter((x) => !x.cleared && !x.done);
 let mark = 0;
 const scoreFetches = () => calls.slice(mark).filter((u) => /api\.sleeper\.com\/scores/.test(u)).length;
+const waitsFor = (ms) => pending().length === 1 && Math.abs(pending()[0].ms - (ms + 250)) < 5000;
 async function fireTimer() { const x = pending()[0]; x.done = true; await x.fn(); await settle(document.body, 3); }
 async function foreground() { document.visibilityState = 'visible'; for (const l of docListeners.filter((d) => d.type === 'visibilitychange')) await l.fn(); await settle(document.body, 3); }
 const slots = (v) => v.host.querySelectorAll('.slot-row').map((r) => r.textContent.replace(/\s+/g, ' '));
@@ -66,7 +67,7 @@ test('Lineup left open: a pickup that bumps a starter is withdrawn when that sta
   const v = await openLineup({ early: ['BUF', 'DEN', 'LV', 'MIA'], routes: () => games({ early: ['DEN', 'LV'], over: { MIA: 9 * HOUR } }) });
   assert.match(pickup(v), new RegExp(`bumping ${n('rEarly')}|bumping ${n('rLate')}`), 'before kick-off a pickup is offered');
   assert.equal(pending().length >= 1, true, 'one timer waits for the first kick-off');
-  assert.ok(pending().some((x) => Math.abs(x.ms - (5 * HOUR + 250)) < 5000), `a timer is set to the kick-off, not polling (${pending().map((x) => x.ms)})`);
+  assert.ok(waitsFor(20 * MIN), `a timer is set to the next moment that matters: the rosters turning 20 minutes old (${pending().map((x) => x.ms)})`);
   const fetchesBefore = scoreFetches();
 
   advance(5 * HOUR + MIN); // DEN and LV have kicked off
@@ -182,7 +183,7 @@ test('Home left open: a start/sit move that needs a starter who then kicks off i
   assert.ok(swapTitle(plan().titles), `the move is offered first: ${plan().titles}`);
   assert.match(plan().text, /Make the change before/);
   assert.match(plan().lock, /Next lock/);
-  assert.ok(pending().some((x) => Math.abs(x.ms - (5 * HOUR + 250)) < 5000), 'one timer at the kick-off');
+  assert.ok(waitsFor(20 * MIN), 'one timer, long before the kick-off');
   const fetches = scoreFetches();
   advance(5 * HOUR + MIN);
   await fireTimer();
@@ -364,7 +365,7 @@ test('Home left open, redraft pickup: the drop kicks off first, so his kick-off 
   const deadline = (t) => t.match(/Make the change before ([^.]+)\./)?.[1];
   const soon = deadline(before);
   assert.ok(soon, 'a deadline is shown');
-  assert.ok(pending().some((x) => Math.abs(x.ms - (5 * HOUR + 250)) < 5000), 'one timer at the drop\'s kick-off');
+  assert.ok(waitsFor(20 * MIN), 'one timer, long before the drop\'s kick-off');
 
   advance(5 * HOUR + MIN);
   await fireTimer();

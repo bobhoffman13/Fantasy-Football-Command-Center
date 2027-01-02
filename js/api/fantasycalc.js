@@ -14,6 +14,9 @@ import { idbGet, idbSet } from '../lib/idb.js';
 const BASE = 'https://api.fantasycalc.com/values/current';
 const CACHE_MS = 6 * 60 * 60 * 1000; // 6h — consensus moves slowly; their terms ask for at most one request in 3h per setting
 
+const OLD_BUT_USEFUL_MS = 3 * 24 * 60 * 60 * 1000; // up to this age the last prices are used at once while new ones are fetched for the next time
+const TIMEOUT_MS = 8000; // a silent connection must not hold back a plan that needs no prices
+
 const memCache = new Map(); // paramKey -> { ts, map }
 const inFlight = new Map(); // paramKey -> Promise
 
@@ -59,11 +62,12 @@ export function pricesLookRight(map) {
 export async function getConsensusValues(params) {
   const key = paramKey(params);
 
-  if (inFlight.has(key)) return inFlight.get(key);
+  const useful = () => { const c = memCache.get(key); return c && Date.now() - c.ts < OLD_BUT_USEFUL_MS ? c.map : null; };
+  if (inFlight.has(key)) return useful() || inFlight.get(key);
   if (!memCache.has(key)) { // the last answer stays on the phone, so opening the app again asks nobody
     const kept = await idbGet(`consensus:${key}`);
     if (kept?.ts <= Date.now() && kept.entries?.length && !memCache.has(key)) memCache.set(key, { ts: kept.ts, map: new Map(kept.entries) });
-    if (inFlight.has(key)) return inFlight.get(key);
+    if (inFlight.has(key)) return useful() || inFlight.get(key);
   }
   const cached = memCache.get(key);
   if (cached && Date.now() - cached.ts < CACHE_MS) return cached.map;
@@ -77,7 +81,7 @@ export async function getConsensusValues(params) {
 
   const promise = (async () => {
     try {
-      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      const res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(TIMEOUT_MS) });
       if (!res.ok) return cached ? cached.map : null;
       const data = await res.json();
       if (!Array.isArray(data)) return cached ? cached.map : null;
@@ -103,9 +107,9 @@ export async function getConsensusValues(params) {
   })();
 
   inFlight.set(key, promise);
-  try {
-    return await promise;
-  } finally {
-    inFlight.delete(key);
-  }
+  promise.finally(() => inFlight.delete(key)); // it never rejects
+  return useful() || promise;
 }
+
+// When the prices in use were fetched (0 = none).
+export const consensusFetchedAt = (params) => memCache.get(paramKey(params))?.ts || 0;

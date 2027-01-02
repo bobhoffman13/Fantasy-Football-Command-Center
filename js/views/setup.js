@@ -64,7 +64,7 @@ function connectSection(settings, session, rerender) {
     mount(status, span({ class: 'muted' }, 'Connecting…'));
     try {
       const user = await getUser(username);
-      const leagues = await getLeagues(user.user_id, season);
+      const leagues = await getLeagues(user.user_id, season, { mustAsk: true });
       setSettings({ username: username.trim(), userId: user.user_id, season });
       setSettings(inheritPatch(getState().settings, leagues));
       setSession({ leagues: leagues || [] });

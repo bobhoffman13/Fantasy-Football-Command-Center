@@ -5,7 +5,7 @@
 import { div, span, el, mount, toast } from '../lib/dom.js';
 import { loadLeagueContext } from '../lib/league.js';
 import { weeklyRosterCoverage, clearLookupCache } from '../lib/players.js';
-import { lineupWeek } from '../lib/lineup.js';
+import { lineupWeek, seasonOver } from '../lib/lineup.js';
 import { adviceContext, leagueAdvice, parkedIds, clockUnsure } from '../lib/advice.js';
 import { adviceFacts, clockFacts } from '../lib/advicefacts.js';
 import { swapReason, swapSteps, clockWarning, byWhen, roomText, holeText, gapsText, costText, ifOutTitle, ifOutLines } from '../lib/advicetext.js';
@@ -141,10 +141,11 @@ async function load(leagueId) {
     const said = view.inSeason && facts.marks ? marksLine(players.filter((p) => facts.marks.has(p.playerId)).map((p) => ({ id: p.playerId, name: p.name, ...facts.marks.get(p.playerId) }))) : null;
     if (said) out.appendChild(said);
 
-    const isSet = (ctx.myRoster.starters || []).some((id) => id && id !== '0');
-    if (judged && isSet) out.appendChild(changesCard(advice, ctx, age.unsure));
+    const isSet = (ctx.myRoster.starters || []).some((id) => id && id !== '0'), over = clockRuns && seasonOver(ctx.league, ctx.nflState);
+    if (over) out.appendChild(div({ class: 'note' }, 'This league has played its final: no lineup has to be set any more.'));
+    if (judged && isSet && !over) out.appendChild(changesCard(advice, ctx, age.unsure));
     if (judged && view.inSeason && advice.ifOut.length) out.appendChild(ifOutCard(advice.ifOut, now, age.unsure));
-    if (judged) {
+    if (judged && !over) {
       out.appendChild(onHold ? withheld('Pickups', ctx.ranking, 'Pickup advice')
         : advice.stale ? pickupsWait(weekly, ctx.nflState) : pickupCard(advice, ctx, view, age.unsure));
     }

@@ -23,7 +23,7 @@ What to do now · what if he plays · what if he is out · whom to add first · 
 ## Rules
 - Legal first. Never advised: a player whose game has started, who is out, on bye, on IR or taxi, who does not fit the slot, or a drop that leaves a starting position short.
 - The inactive players are due 90 minutes before kick-off. Whoever plays before that is no replacement; the answer says so and until when to decide without the news.
-- A starter who is still Questionable in injuries read after that moment stays a question on every screen until he is listed as out, the owner answers, or he kicks off: Sleeper may not have the news yet. Nobody is asked to add anyone for him any more; what to do if he is out stays readable.
+- A starter who is still Questionable in injuries read after that moment stays a question on Home's card and in the Lineup tab until he is listed as out, the owner answers, or he kicks off: Sleeper may not have the news yet. Nobody is asked to add anyone for him any more; what to do if he is out stays readable. The plan names him, before and after, only where somebody can come in.
 - The order in which the season list has them decides who goes; an unranked kicker or defense that does not start goes first for another one of his kind; whoever stands by for a questionable starter goes last. One free place is promised once, and nobody goes for two players (`adds`: what is asked for together; the other `pickups` are choices).
 - **Until when, for a slot:** whoever still stands in it locks it with his own kick-off, also when the one who would come in plays at night.
 - Insisted on: a starter who cannot play, an empty slot, or 3 points a week and more. In a dynasty league not when a player of value would have to go for this one week; the price is said instead. A pickup worth less than 1 point is not shown.
@@ -48,6 +48,7 @@ Compared on 6,000 invented leagues, old plan against new plan; every kind of dif
 14. Somebody the season list does not know (most kickers and defenses): the price of the one who goes cannot be compared, and the plan says exactly that.
 15. A starter who cannot play goes out for a bench player without a projection when nobody else can; no number is given.
 16. In the NFL's own playoffs there is no weekly card: fantasy lineups are finished.
+17. A league that has played its own final (Sleeper says "complete", or by the usual settings: one week a round) asks for no lineup any more, while the other leagues go on. Before, every league got lineup advice in the NFL's last week. With unusual playoff settings the advice goes on until Sleeper says "complete".
 
 ## Tests
 - `test/advice-worlds.test.mjs`: random leagues (superflex, TE premium, one QB, deep benches, several injuries, started games, old files) against rules written down in the test itself. `WORLDS=3000 node --test test/advice-worlds.test.mjs` before a release.

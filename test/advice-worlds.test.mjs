@@ -14,7 +14,8 @@ import { world, fits } from './helpers/worlds.mjs';
 import { HOUR } from './helpers/games.mjs';
 
 const N = Number(process.env.WORLDS) || 800; // WORLDS=20000 before a release
-const each = (opts, check) => { for (let seed = 1; seed <= N; seed++) { const w = world(seed, opts); check(w, leagueAdvice(w), `league ${seed}`); } };
+const RARE = [4004, 7365, 16788]; // broke a rule once, and only in a long run
+const each = (opts, check) => { for (const seed of [...Array.from({ length: N }, (_, i) => i + 1), ...RARE.filter((x) => x > N)]) { const w = world(seed, opts); check(w, leagueAdvice(w), `league ${seed}`); } };
 const starting = (w) => w.league.roster_positions.filter((s) => s !== 'BN');
 const startsAt = (w, p) => { const g = (w.scores || []).find((x) => [x.metadata.home_team, x.metadata.away_team].includes(p.team)); return g ? g.start_time : null; };
 const locked = (w, p) => !!w.scores && startsAt(w, p) != null && startsAt(w, p) <= w.now;

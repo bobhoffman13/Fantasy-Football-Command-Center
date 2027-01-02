@@ -25,8 +25,8 @@ export const LEAGUES = [
 const SLOTS = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'BN', 'BN', 'BN'];
 
 // Sunday: BUF, DAL and PHI at `early`, SEA at `mid`, DEN at `late`, in hours from t0. -> () => the scores list at that moment
-export const sunday = ({ early = 2, mid = 5, late = 9 } = {}) => (t0, clock = Date.now) => {
-  const g = (h, a, at) => { const gone = clock() >= t0 + at * HOUR; return game(h, a, { at: t0 + at * HOUR, wk: 10, season: '2027', started: gone, live: gone, status: gone ? 'in_game' : 'pre_game' }); };
+export const sunday = ({ early = 2, mid = 5, late = 9, week = 10 } = {}) => (t0, clock = Date.now) => {
+  const g = (h, a, at) => { const gone = clock() >= t0 + at * HOUR; return game(h, a, { at: t0 + at * HOUR, wk: week, season: '2027', started: gone, live: gone, status: gone ? 'in_game' : 'pre_game' }); };
   return () => [g('PHI', 'DAL', early), g('BUF', 'NE', early), g('GB', 'CHI', early), g('SEA', 'SF', mid), g('LAR', 'ARI', mid), g('DEN', 'KC', late)];
 };
 

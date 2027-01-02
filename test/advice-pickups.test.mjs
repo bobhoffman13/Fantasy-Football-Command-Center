@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { leagueAdvice, adviceContext } from '../js/lib/advice.js';
 import { recommendActions } from '../js/lib/actionplan.js';
 import { acrossLeagues } from '../js/lib/acrossleagues.js';
-import { pickupText, costText, holeText, groupRowLines, groupTitle, swapReason } from '../js/lib/advicetext.js';
+import { pickupText, costText, holeText, groupRowLines, groupTitle, ifOutTitle, swapReason } from '../js/lib/advicetext.js';
 import { game, T0, HOUR } from './helpers/games.mjs';
 
 const TEAMS = [['ATL', 'TB'], ['BUF', 'NE'], ['DAL', 'PHI'], ['DEN', 'KC'], ['GB', 'CHI']];
@@ -101,4 +101,57 @@ test('the only one on the bench has no projection: better he than somebody who i
   const x = plan(w).find((y) => y.title === 'Start unlisted over outRB');
   assert.match(x.detail, /^outRB cannot play this week \(Out\)\. unlisted can play, and is on your bench, but has no projection in your file\./);
   assert.ok(x.must);
+});
+
+// A back who is Questionable and plays first, nobody on the bench for him, a free one who plays at night.
+const Q = { questionable: true, injuryStatus: 'Questionable', team: 'PHI' };
+const uncovered = (now, o = {}) => league(['QB', 'RB', 'WR', 'BN'], [P('qb', 'QB', 40, 18), P('star', 'RB', 5, 19, Q), P('wr', 'WR', 30, 12)], ['qb', 'star', 'wr'], [P('nightRB', 'RB', 80, 9, { team: 'DEN' })], { now, ...o });
+
+test('cover for a questionable starter is a job until the inactive players were due, and after that only an answer to "if he is out"', () => {
+  const before = uncovered(T0 - HOUR), after = uncovered(T0); // the news is due 90 minutes before kick-off, half an hour before T0
+  const [was] = leagueAdvice(before).ifOut, [is] = leagueAdvice(after).ifOut;
+  assert.deepEqual([was.newsRead, is.newsRead], [false, true]);
+  let c = card(before), row = c.groups[0].rows[0];
+  assert.equal(c.todo, 1); assert.equal(c.next, KICKOFF.PHI); assert.equal(row.now, true);
+  assert.equal(ifOutTitle(was), 'Cover for star: add nightRB now');
+  assert.match(groupRowLines(row, T0 - HOUR).join(' '), /^Now: Add nightRB \(9\.0 projected\)/);
+  c = card(after); row = c.groups[0].rows[0];
+  assert.equal(c.todo, 0, 'nothing to do'); assert.equal(c.next, null);
+  assert.equal(c.groups.length, 1, 'but the question is still there'); assert.equal(groupTitle(c.groups[0]), 'star is Questionable');
+  assert.equal(ifOutTitle(is), 'If star is out: add nightRB');
+  const lines = groupRowLines(row, T0).join(' ');
+  assert.doesNotMatch(lines, /Now: /); assert.match(lines, /Add nightRB \(9\.0 projected\) before .* Start nightRB/);
+  const [a] = plan(before).filter((x) => x.category === 'ifout'), [b] = plan(after).filter((x) => x.category === 'ifout');
+  assert.match(a.detail, /Now: Add nightRB/); assert.doesNotMatch(b.detail, /Now: /); assert.match(b.detail, /If not: Add nightRB/);
+  assert.ok(b.score < a.score, 'less urgent than before the news');
+  // Not read again since then: the old state of things, still a job.
+  const unread = card(uncovered(T0, { injuriesAt: T0 - HOUR }));
+  assert.equal(unread.todo, 1);
+});
+
+test('after the news the add for its own sake is not hidden behind "if he is out"', () => {
+  const rows = (now) => plan(uncovered(now, { isDynasty: true, myPlayers: [P('qb', 'QB', 40, 18), P('star', 'RB', 170, 19, Q), P('wr', 'WR', 30, 12)], freeAgents: [P('nightRB', 'RB', 50, 4, { team: 'DEN' })] }));
+  assert.deepEqual(rows(T0 - HOUR).filter((x) => /nightRB/.test(x.title)).map((x) => x.category), ['ifout'], 'before: one line says everything');
+  assert.deepEqual(rows(T0).filter((x) => /nightRB/.test(x.title)).map((x) => x.category).sort(), ['freeagent', 'ifout']);
+});
+
+test('a dynasty league after its final is judged as between two seasons, and its trade deadline still counts', () => {
+  const me = { wins: 11, losses: 3, ties: 0, ownerId: 'me' }, standings = [me, ...Array.from({ length: 9 }, (_, i) => ({ wins: 7 - (i % 3), losses: 7, ties: 0, ownerId: `o${i}` }))];
+  const at = (week, type = 'regular') => recommendActions({ ...uncovered(T0, { isDynasty: true, standings, myOwnerId: 'me', nflState: { season_type: type, week, display_week: week },
+    myPlayers: [P('qb', 'QB', 40, 18), P('star', 'RB', 5, 19, { ...Q, age: 29, lifetimeValue: 60, lifetimeValueChange: 2 }), P('wr', 'WR', 30, 12)] }),
+    league: { roster_positions: ['QB', 'RB', 'WR', 'BN'], settings: { playoff_teams: 6, playoff_week_start: 15, playoff_round_type: 0, trade_deadline: 11 } }, planSize: 100 });
+  assert.equal(at(17).posture.label, 'Contending');
+  assert.match(at(18).posture.detail, /between two seasons/);
+  const trades = (r) => r.actions.filter((a) => ['need', 'sell', 'buy', 'age'].includes(a.category)).length;
+  assert.equal(trades(at(18)), 0); assert.ok(trades(at(1, 'off')) > 0, 'an idea there is, once trades are open');
+});
+
+test('a small change the "if he is out" answer builds on is named before and after the news', () => {
+  const mine = [P('qb', 'QB', 40, 18), P('star', 'RB', 5, 19, Q), P('r2', 'RB', 60, 10), P('b1', 'RB', 62, 10.6), P('wr', 'WR', 30, 12)];
+  for (const now of [T0 - HOUR, T0]) {
+    const w = league(['QB', 'RB', 'RB', 'WR', 'BN'], mine, ['qb', 'star', 'r2', 'wr'], [], { now }), c = card(w);
+    assert.equal(leagueAdvice(w).ifOut[0].in.playerId, 'r2');
+    assert.ok(c.groups.some((g) => g.kind === 'better' && g.rows[0].job.in.playerId === 'b1'), `b1 over r2 at ${now === T0 ? 'T0' : 'an hour before'}`);
+    assert.equal(c.small.length, 0);
+  }
 });

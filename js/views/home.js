@@ -10,6 +10,7 @@ import { watchClock } from '../lib/clockwatch.js';
 import { adviceNotes, asksAgainAt, readAt, injuriesMissInactives } from '../lib/asof.js';
 import { computeStandings, loadLeagueContext, ownerDisplayName } from '../lib/league.js';
 import { adviceFacts, clockFacts } from '../lib/advicefacts.js';
+import { lineupsOn, seasonOver } from '../lib/lineup.js';
 import { describeWithValue } from '../lib/tradevalue.js';
 import { getConsensusValues, pricesReadAt, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { recommendActions } from '../lib/actionplan.js';
@@ -392,14 +393,14 @@ function paintPlan(host, league) {
 function planHealth(input) {
   const out = [];
   if (input.ranking) out.push({ name: input.ranking.name, h: healthOf(input.ranking) });
-  const w = input.weekly && getState().session.nflState?.season_type === 'regular' ? weeklyHealth(input.weekly, getState().settings.autoRankings) : null;
+  const w = input.weekly && lineupsOn(input.league, getState().session.nflState) ? weeklyHealth(input.weekly, getState().settings.autoRankings) : null;
   if (w) out.push({ name: input.weekly.name, h: w });
   return out;
 }
 
 // "Next lock: Sun 1:00 PM (2 starters)": when the first of your starters kicks off, after which he cannot be moved.
 function lockLine(input) {
-  if (!Array.isArray(input.scores) || !input.myRoster) return null;
+  if (!Array.isArray(input.scores) || !input.myRoster || seasonOver(input.league, input.nflState)) return null;
   const ids = new Set((input.myRoster.starters || []).filter((x) => x && x !== '0'));
   const lock = nextLock(input.myPlayers.filter((p) => ids.has(p.playerId)), input.scores, Date.now(), input.scoresAt);
   if (!lock) return null;

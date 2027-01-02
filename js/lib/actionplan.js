@@ -18,6 +18,7 @@
 import { adviceContext, leagueAdvice, rosterRoom, clockCheck, weeklyIsCurrent, primaryPos, lateKey } from './advice.js';
 import { swapTitle, swapSteps, whyIdle, holeText, pickupText, clockWarning, roomText, costText, ifOutTitle, ifOutLines } from './advicetext.js';
 import { formatKickoff } from './gameclock.js';
+import { lineupsOn } from './lineup.js';
 import { MIN_GAP } from './rosterrank.js';
 import { starterTargets } from './draftstrategy.js';
 import { computeArbitrage } from './tradevalue.js';
@@ -95,8 +96,7 @@ export function recommendActions(input) {
     isSnoozed = () => false, planSize = PLAN_SIZE, oldRankings = false,
   } = input || {};
 
-  const seasonType = nflState?.season_type || '';
-  const inSeason = seasonType === 'regular'; // 'post' is the NFL's playoffs: fantasy seasons are over
+  const inSeason = lineupsOn(league, nflState);
   const week = nflState?.display_week != null ? Number(nflState.display_week) : null;
   const playoffSpots = Number(league?.settings?.playoff_teams) || 6;
 
@@ -115,7 +115,7 @@ export function recommendActions(input) {
 
   // Sleeper sends 99 (or 0) when a league has no trade deadline.
   const deadline = Number(league?.settings?.trade_deadline) || 0;
-  const tradesOpen = !inSeason || !(deadline > 0 && deadline < 99 && week != null && week > deadline);
+  const tradesOpen = nflState?.season_type !== 'regular' || !(deadline > 0 && deadline < 99 && week != null && week > deadline);
   // Buying and selling compare your list's values with the market's: an old list invents the difference.
   const needs = tradesOpen && !oldRankings ? genPositionalWeakness(ctx) : [];
   const weak = new Set(needs.map((c) => c.key));
@@ -158,6 +158,7 @@ export function recommendActions(input) {
   };
   let pool = live, picked = pick(pool);
   // A free player who is cover for a questionable starter as well: that line says everything, a second one would only repeat it.
+  // Not once the news is in: then the cover is worth it only if he is out, the add for its own sake in any case.
   const isTwice = (c) => c.category === 'freeagent' && picked.some((x) => x.category === 'ifout' && x.adds && x.adds === c.adds);
   while (picked.some(isTwice)) { const twice = picked.filter(isTwice); pool = pool.filter((c) => !twice.includes(c)); picked = pick(pool); }
 
@@ -358,7 +359,7 @@ function genIfOut(ctx) {
     const covered = !!a && !(job.alsoFor && !job.both && !job.helped);
     const size = ctx.advice.byPoints ? (q.weekly?.proj ?? 0) : 8;
     return {
-      key: job.key, category: 'ifout', horizon: 'now', must: false, playerId: `ifout:${q.playerId}`, adds: acquire?.player.playerId, ask: { playerId: q.playerId, name: q.name }, // the owner may know before Sleeper does
+      key: job.key, category: 'ifout', horizon: 'now', must: false, playerId: `ifout:${q.playerId}`, adds: job.newsRead ? undefined : acquire?.player.playerId, ask: { playerId: q.playerId, name: q.name }, // the owner may know before Sleeper does
       title: ifOutTitle(job),
       detail: [t.news, t.now && `Now: ${t.now}`, `If ${q.name} plays: ${t.active}`, `If not: ${t.out}`, clock.unknown.length || clock.postponed.length ? clockWarning(clock) : null].filter(Boolean).join(' '),
       why: [t.wait, acquire ? 'Free in this league. Sleeper may ask for a waiver claim instead of an instant add, and a claim is not decided at once.' : null].filter(Boolean),

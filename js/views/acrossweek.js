@@ -7,6 +7,7 @@ import { getWeekGames, askLeagueNow, refreshFacts, rostersFetchedAt, playersFetc
 import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
 import { adviceContext, leagueAdvice, clockOn, parkedIds } from '../lib/advice.js';
 import { adviceFacts, clockFacts } from '../lib/advicefacts.js';
+import { lineupsOn } from '../lib/lineup.js';
 import { acrossLeagues, nextInLine, moveOf, doneMoves } from '../lib/acrossleagues.js';
 import { groupTitle, groupRowLines, ifOutLines, nextInLineText } from '../lib/advicetext.js';
 import { gamesRequest, nextCheck, nextLock, kickoffsKnown, noteFetch, requestKey, formatKickoff } from '../lib/gameclock.js';
@@ -19,11 +20,12 @@ const local = { host: null, stop: null, seq: 0, all: false, subscribed: false };
 // Anything that changes what is advised. Snoozes too: what was put away in a league's plan is put away here.
 const CHANNELS = ['profiles', 'assignments', 'leagueTypes', 'legacyRankings', 'riskMode', 'weekly', 'weeklyAssignments', 'weeklyDefaultId', 'snoozes', 'marks'];
 
-// null between the seasons and with a single league, whose own plan says it all.
-export function weekCard(leagues) {
+// null when fewer than two leagues have a lineup to set: a single league's own plan says it all.
+export function weekCard(all) {
+  const leagues = all.filter((l) => lineupsOn(l, getState().session.nflState));
   local.stop?.(); local.stop = null;
   local.host = null;
-  if (leagues.length < 2 || getState().session.nflState?.season_type !== 'regular') return null; // 'post' is the NFL's playoffs: no fantasy lineups
+  if (leagues.length < 2) return null;
   const host = div({ class: 'card week-card' }, sectionTitle('This week, all leagues'), div({ class: 'muted small' }, `Going through your ${leagues.length} leagues…`));
   local.host = host;
   if (!local.subscribed) {

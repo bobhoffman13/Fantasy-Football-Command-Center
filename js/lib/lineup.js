@@ -49,6 +49,16 @@ export function weeklyRankOf(p) {
 // The week the next lineup is for. Sleeper's `week` moves on Tuesday, `display_week` a day later.
 export const lineupWeek = (nfl) => Math.max(Number(nfl?.week) || 0, Number(nfl?.display_week) || 0) || null;
 
+// Has this league played its own final? Most leagues do so a week before the NFL's regular season ends. Sleeper says "complete" at some point;
+// before that only the usual settings prove it (playoff_round_type 0: one week a round). With any other settings the season goes on.
+export function seasonOver(league, nfl) {
+  if (league?.status === 'complete') return true;
+  const { playoff_week_start: start, playoff_teams: teams, playoff_round_type: type } = league?.settings || {};
+  return start > 0 && teams > 1 && type === 0 && lineupWeek(nfl) > start - 1 + Math.ceil(Math.log2(teams));
+}
+// Is there still a lineup to set in this league? Not in the NFL's own playoffs ('post'), and not after the league's final.
+export const lineupsOn = (league, nfl) => nfl?.season_type === 'regular' && !seasonOver(league, nfl);
+
 // Positions this week's files cover at all. At any other position a missing projection says nothing about the player.
 export function coveredPositions(weekly, players = []) {
   const covered = new Set();

@@ -11,7 +11,7 @@
 //
 // The list is written by tools/release-files.mjs. Do not edit it by hand.
 // <release>
-const RELEASE = 'c3e02f0f6e';
+const RELEASE = '6a8c406d80';
 const FILES = {
   './app.webmanifest': 'sha256-ct55+/eNXEr0fr/xK8gokAxNxsqoC9g4RVkQxUPjTkk=',
   './css/styles.css': 'sha256-aGdoNeqE2cAuIWJXIrcPZs5QD+SPIqYk0fC6m3k1CFI=',
@@ -26,8 +26,8 @@ const FILES = {
   './js/data/constants.js': 'sha256-c/U7NylHTp2G7ARkhoWTE+uk+Hhlf9/knpQEDkemeLg=',
   './js/data/templates.js': 'sha256-PXfFL8T/nGFDCiXuhRbozj/rEuao1btrR33irmn8nmM=',
   './js/lib/acrossleagues.js': 'sha256-Y88OjQmq9ps0XRM3XMOaj23+1iwjIkGKyYN075dzGUw=',
-  './js/lib/actionplan.js': 'sha256-4hSFuZoNWtTZ+FoPno8EIAU8GrkmGiVg2Mi9kXwHJDg=',
-  './js/lib/advice.js': 'sha256-BN0ROtgJGvQoHOr9RqQ/rqtJNqFJnNvt7VPaGDalDNE=',
+  './js/lib/actionplan.js': 'sha256-Ro5nOmqOJtyu3vvxGKAgtEcchvoOFYC67+KYHNxlMNM=',
+  './js/lib/advice.js': 'sha256-B/POp1t+QAsCfIdvca6HxNY1mCzuoKokmxP/Cn4zEto=',
   './js/lib/advicefacts.js': 'sha256-Oi5JKJdgkF3MlvmMEg05fcUoopXQh73w7EbBhY8Laqk=',
   './js/lib/advicetext.js': 'sha256-RsBbtyfPkF43HdRp8pShsq50J19DK+iNIT20rU/7hpc=',
   './js/lib/alertconfig.js': 'sha256-Bm1zBNgQ7vMMTiCFQu+j14F6xk5yaqvXf/h3VsNqH5g=',
@@ -42,7 +42,7 @@ const FILES = {
   './js/lib/gameclock.js': 'sha256-i08nxvjfiqYJPZDC7cYqHaUiRZ91Q7uyoHn072QUcsw=',
   './js/lib/idb.js': 'sha256-+3TZp2e8XVbzpxAXD/xClo94ump2I9pz5Dx5ggoh2hM=',
   './js/lib/league.js': 'sha256-pZKCDT9a5bjzwlTtk+0q8jZtVkxLLDpHa1LmEc6uKgM=',
-  './js/lib/lineup.js': 'sha256-V1Nv38z62/gKAyjDNhzsmWeyLMKo3XSGMFDnnAwoiVY=',
+  './js/lib/lineup.js': 'sha256-tL4LCppjWExCF7pvx+tpLGnV13nuWxrGMU508yfpN9k=',
   './js/lib/match.js': 'sha256-hKPiUn3rADIb42b1LbWN+Yrbb/DLicxpKvAyG9a18Dk=',
   './js/lib/maxflow.js': 'sha256-i/bAcOGn60RfnHsDD0eKERpgFOiEiDkJafU8m3BIl90=',
   './js/lib/players.js': 'sha256-egUxhvgHWB7Dg3fC3b7GivqELGhuNJWIWF5eUwQN85A=',
@@ -60,19 +60,19 @@ const FILES = {
   './js/main.js': 'sha256-W1Qn9Hp2eEI2cSKF/JfO0gpDjIBiRYrCIxQks+j888Y=',
   './js/rankingsync.js': 'sha256-ZtdE1vgsddB/xKEJRA2K/tFZZhIg/XBClvZHbqDzVdY=',
   './js/refresh.js': 'sha256-fbFHzT00USscBruFJmNZzCZags8TlNuynotRJN0j/KI=',
-  './js/release.js': 'sha256-L5MkKHv1LMmG+OBmOwzoM4ZdX/lSCy7BvZUm1scPhf0=',
+  './js/release.js': 'sha256-/PBc5h+/ePTe9Y8zh+v6Bu0u7PAKo6+gBR41R35vjBk=',
   './js/rescue.js': 'sha256-h7o3Gzle6Xxl5K8jmRB5II+kvE2Tcz6pILLwMvUo2hU=',
   './js/router.js': 'sha256-a1E/H3fhojzpGBwsU/Vqx1BveTd6ljfHT1TsOxpGdbg=',
   './js/store.js': 'sha256-Kud1iFJ1eevu3rLu+6/55t9zR37PeOs1uDfE3/saGbU=',
   './js/update.js': 'sha256-zjIjZZQbc9jVxpk9JkUu0tQiz+g33uIRTg8zSHiMtkQ=',
-  './js/views/acrossweek.js': 'sha256-lUMFSC9QlifEG7pkJUaJ+8B2qCsuGZLQG3RxedOLIsA=',
+  './js/views/acrossweek.js': 'sha256-H9bqHqCbXNrp9VRb6vsjIj0R4Osmx9xNNxfakDpzqTw=',
   './js/views/commish.js': 'sha256-AVLYKjUzUqAd/DP7gRu8YVNsZMClFJzEqNdgdUp611I=',
   './js/views/components.js': 'sha256-NH1g8/WuhTh0M6Ztl2yxDKOeRAF5d9po8XUsBrynucY=',
   './js/views/draft.js': 'sha256-eicTDwcQT1iqJXNotVnUdfFY7LUQrFq63S8h8EJ8erc=',
   './js/views/freeagents.js': 'sha256-yh4tapr1XbUPl5QHjclzi7zt8fUwtPRUBoJgFMplFdY=',
-  './js/views/home.js': 'sha256-jZbpUfWLzadbh6Kex24ddl9Hmlm58p/oHnM3Dgj76S8=',
+  './js/views/home.js': 'sha256-EyzZ6nw5tfDdEDjoyauzVA6hGd/lmKttVZa27BRl8rc=',
   './js/views/leagues.js': 'sha256-rrV/QoFuATuS6rMVggQPh6CDcRGKjV70R3g1GYhM46Y=',
-  './js/views/lineupview.js': 'sha256-dIYV7bisfOAtQj03irc/vP0PKytndR1x3pK0d9Gv3Vg=',
+  './js/views/lineupview.js': 'sha256-syZvhEPpINcaf9ztx2I1G3Kah1I101C35bWcCURgH5c=',
   './js/views/matchup.js': 'sha256-kYdUu+MtuIRG92quKLQVAvXTzvfJUUjxnd0pouC77CY=',
   './js/views/overview.js': 'sha256-XqLrV2rFTWAcNkOFBwryGlfcCmOdnzaecMyxQuGR6oY=',
   './js/views/playoffrace.js': 'sha256-/QPjLAsKW812D7L93uMS+m9RcGd8h8SczJTBD17gmGQ=',
@@ -83,7 +83,7 @@ const FILES = {
   './js/views/targets.js': 'sha256-bsSW5HY9YLyMVaZQzilKSTNynwMSziVejoX0fAnXETE=',
   './js/views/tools.js': 'sha256-K2PQ1qjY7TW2fd/xuQSxD22TzQZlnUAbBRsRlyyaz3k=',
   './js/views/tradefinder.js': 'sha256-ZMOrqgvo5jMVEGsgnetp3EwW6hgbVysk0G2/tqLZuA0=',
-  './js/views/useadvice.js': 'sha256-Ftly3Hm/BCzxj/f2c+M288d6Cfk/qh2RXA5oE/V6Mu8=',
+  './js/views/useadvice.js': 'sha256-NvmJLwtbEV5FLk1o/gFmkrqsu5a9ScCXgC47EO2e/aU=',
   './js/views/waivers.js': 'sha256-uIBXOHUHXm5BwryQ4sIqRTkqt2U5Ke8wBP3yotyXo+g=',
 };
 // </release>

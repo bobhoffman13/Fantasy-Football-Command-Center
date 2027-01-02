@@ -9,7 +9,7 @@
 // position does not fit the slot) and a drop that leaves a starting position without a player.
 // What is never invented: odds that somebody plays, points a player would get in another role, a bid.
 
-import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, pairLineupChanges, slotEligible, findPickupUpgrades } from './lineup.js';
+import { optimizeLineup, weeklyOrder, coveredPositions, lineupWeek, lineupsOn, pairLineupChanges, slotEligible, findPickupUpgrades } from './lineup.js';
 import { gameStatus } from './gameclock.js';
 import { INACTIVES_BEFORE_MS, readAt } from './asof.js';
 import { NON_STARTING_SLOTS } from '../data/constants.js';
@@ -39,7 +39,7 @@ export function adviceContext(input) {
     league, isDynasty, myRoster, opponentPlayers, weekly, nflState, scores, scoresAt, now, oldRankings, injuriesAt,
     myPlayers: parkedOut(asMarked(myPlayers, marks, now), myRoster),
     freeAgents: asMarked(freeAgents, marks, now).map((p) => (weekly && !p.weekly ? { ...p, weekly: weekly.byPlayerId?.get(p.playerId) ?? null } : p)),
-    inSeason: nflState?.season_type === 'regular', // 'post' is the NFL's playoffs: fantasy seasons are over
+    inSeason: lineupsOn(league, nflState),
     week: nflState?.display_week != null ? Number(nflState.display_week) : null,
     lineupWeek: lineupWeek(nflState), // a day ahead of `week` on Tuesdays
   };

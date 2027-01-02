@@ -233,6 +233,40 @@ test('in the NFL\'s playoffs there is no card: nobody sets a fantasy lineup any 
   assert.equal((await home()).card(), null);
 });
 
+test('a league that has played its final: nobody is asked to set a lineup there, the other leagues go on', async () => {
+  const week18 = { season_type: 'regular', week: 18, display_week: 18 }, usual = { playoff_week_start: 15, playoff_teams: 6, playoff_round_type: 0 }; // final in week 17
+  const start = async (change, nfl = week18) => {
+    const w = await several({ leagues: LEAGUES, people: OUT, games: sunday({ week: nfl.week }), weeklyWeek: nfl.week, nfl });
+    change(w.leagues);
+    return [w, await home()];
+  };
+  const named = (h) => Object.keys(h.group(/Dario Quill cannot play/).rows).sort();
+  let [w, h] = await start((l) => { Object.assign(l[0].settings, usual); });
+  assert.deepEqual(named(h), ['Bravo'], 'Alpha ended in week 17; of Bravo the settings prove nothing');
+  const plan = (await planOf(h, 'Alpha'))().map((a) => a.title);
+  assert.ok(plan.every((t) => !/^(Start|Replace|Fill|If|Load|Check) /.test(t)), `no lineup job in its plan either: ${plan}`);
+  assert.doesNotMatch(clean(h.host.querySelectorAll('.league-card').find((c) => c.textContent.includes('Alpha'))), /Next lock/);
+  const tab = await lineupTab(w.store, w.id('Alpha'));
+  assert.match(clean(tab.host), /has played its final: no lineup has to be set any more/);
+  assert.equal(tab.card(/^Changes to make/), undefined);
+  assert.ok(tab.slots().length, 'the lineup itself can still be read');
+  // An old weekly file is nobody's problem there, and a free player no longer "would start".
+  const fa = async (l) => { w.store.setGlobalLeague(w.id(l)); const v = await view('freeagents'); await until(() => v.host.querySelector('.player-row')); await new Promise((r) => { setTimeout(r, 40); }); return clean(v.host); };
+  assert.doesNotMatch(await fa('Alpha'), /Would start/);
+  [w, h] = await start((l) => { Object.assign(l[0].settings, usual); });
+  w.store.getWeeklySets()[0].files[0].uploadedAt -= 30 * 24 * HOUR;
+  h = await home();
+  const about = async (l) => { await planOf(h, l); return clean(h.host.querySelectorAll('.league-card').find((c) => c.textContent.includes(l))); };
+  assert.match(await about('Bravo'), /“Half PPR”/); assert.doesNotMatch(await about('Alpha'), /“Half PPR”/);
+  [w, h] = await start((l) => { l[1].status = 'complete'; });
+  assert.match(await fa('Alpha'), /Would start/, 'and there it still does');
+  assert.deepEqual(named(h), ['Alpha'], 'Sleeper says it is complete');
+  [w, h] = await start((l) => { for (const x of l) Object.assign(x.settings, usual); }, { season_type: 'regular', week: 17, display_week: 17 });
+  assert.deepEqual(named(h), ['Alpha', 'Bravo'], 'the final itself is still to be played');
+  [w, h] = await start((l) => { for (const x of l) Object.assign(x.settings, usual); });
+  assert.equal(h.card(), null, 'all of them are over');
+});
+
 test('snoozed in the league\'s plan: gone from the card as well', async () => {
   await several({ leagues: LEAGUES, people: OUT, games: sunday() });
   const h = await home(), plan = await planOf(h, 'Bravo');

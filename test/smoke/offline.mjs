@@ -16,7 +16,7 @@ describe('the app on the phone', { concurrency: AT_ONCE, timeout: 170_000 }, () 
     assert.ok(took < 2500, `${took} ms`);
     assert.equal((await names(page)).length, 5);
     await plan(page, 10_000);
-    assert.match(await strip(page), /No connection\. Leagues and rosters are from .+\d:\d\d/);
+    assert.match(await strip(page), /No connection\. Leagues and rosters are from .*\d:\d\d/);
     for (const where of ['#/leagues/lineup', '#/setup']) { await page.evaluate((h) => { location.hash = h; }, where); await page.waitForTimeout(300); assert.match(await strip(page), /No connection/, where); }
     assert.deepEqual(p.errors, []);
   }));

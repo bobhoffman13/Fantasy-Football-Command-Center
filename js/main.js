@@ -31,12 +31,13 @@ const RELOAD_AFTER_MS = 10 * 60 * 1000;
 const KEEP_SCROLL = Symbol('keep scroll');
 
 async function boot() {
+  window.__ffccBooting = true; // for js/rescue.js: the header alone does not mean that the app runs
   buildShell();
   mount(contentEl, loadingScreen());
   await loadPersisted();
   requestPersistentStorage(); // best-effort: keep storage durable (fire and forget)
   window.__ffccStarted = true; // the app runs: js/rescue.js and the script in index.html have nothing to do
-  try { sessionStorage.removeItem('ffcc:tries'); } catch { /* no storage */ }
+  if (!window.__ffccLost) try { sessionStorage.removeItem('ffcc:tries'); } catch { /* no storage */ } // a file was lost (index.html): keep counting
 
   // Online/offline awareness. Back on the net: ask at once for everything that is an old copy.
   window.addEventListener('online', () => { setSession({ online: true }); paintStrip(); askAgain(); });
@@ -173,15 +174,17 @@ function buildShell() {
 function paintStrip() {
   const { online, notSaved } = getState().session;
   const line = stripFor({ online, notSaved: notSaved ? NOT_SAVED : '', ...sleeperStatus() });
-  const older = !line && screenIsOlder, update = !line && !older && updateReady();
+  const older = !line && screenIsOlder;
+  const update = updateReady() && !notSaved; // never hidden behind another message: the new version may be what makes that one go away. Opening again would lose what could not be saved.
   stripEl.hidden = !line && !older && !update;
   document.body.classList.toggle('has-strip', !stripEl.hidden);
   if (stripEl.hidden) { mount(stripEl); return; }
   stripEl.className = `strip strip-${line?.tone || 'info'}`;
-  mount(stripEl, span({ class: 'strip-text' }, older ? 'Sleeper has answered. This screen still shows what was there before.' : update ? 'A new version of the app is ready.' : line.text),
-    older ? btn({ class: 'btn btn-sm', onclick: () => renderRoute(KEEP_SCROLL) }, 'Show')
-      : update ? btn({ class: 'btn btn-sm', onclick: () => takeUpdate() }, 'Update')
-      : line.retry ? btn({ class: 'btn btn-sm', onclick: () => { retries = 0; askAgain(true); } }, 'Try again') : null);
+  const text = [line?.text, older && 'Sleeper has answered. This screen still shows what was there before.', update && 'A new version of the app is ready.'].filter(Boolean).join(' ');
+  mount(stripEl, span({ class: 'strip-text' }, text), div({ class: 'strip-btns' },
+    older ? btn({ class: 'btn btn-sm', onclick: () => renderRoute(KEEP_SCROLL) }, 'Show') : null,
+    line?.retry ? btn({ class: 'btn btn-sm', onclick: () => { retries = 0; askAgain(true); } }, 'Try again') : null,
+    update ? btn({ class: 'btn btn-sm strip-update', onclick: () => takeUpdate() }, line || older ? 'Update app' : 'Update') : null));
 }
 
 function paintHeaderStatus() {
@@ -242,7 +245,7 @@ window.addEventListener('error', (e) => {
 });
 
 // The copy of the app on the phone, and new versions of it. Harmless if unsupported.
-startUpdates({ onChange: () => { if (stripEl) paintStrip(); }, isBusy: () => inUse() || isRefreshing() || isSyncing() });
+startUpdates({ onChange: () => { if (stripEl) paintStrip(); }, isBusy: () => inUse() || isRefreshing() || isSyncing() || !!getState().session.notSaved });
 
 boot();
 

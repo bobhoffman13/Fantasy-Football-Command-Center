@@ -22,7 +22,9 @@
       var again = false;
       addEventListener('error', function (e) {
         var t = e.target;
-        if (again || window.__ffccStarted || !t || !(t.tagName === 'SCRIPT' || t.rel === 'stylesheet')) return;
+        if (window.__ffccStarted || !t || !(t.tagName === 'SCRIPT' || t.rel === 'stylesheet')) return;
+        window.__ffccLost = true; // the app may start without it: the count below goes on all the same
+        if (again) return;
         try {
           var n = Number(sessionStorage.getItem('ffcc:tries')) || 0;
           if (n >= 3) return;

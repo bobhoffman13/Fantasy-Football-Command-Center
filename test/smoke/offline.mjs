@@ -36,17 +36,17 @@ describe('the app on the phone', { concurrency: AT_ONCE, timeout: 170_000 }, () 
   }));
 
   test('first visit on a weak line, one file gets lost: the app opens again by itself; lost every time: it stops trying', () => phone(ROOT, async (p) => {
-    for (const [lost, visits] of [[1, 2], [99, 4]]) {
+    for (const [file, lost, visits] of [['js/router.js', 1, 2], ['js/router.js', 99, 4], ['css/styles.css', 99, 4], ['js/rescue.js', 99, 4]]) { // the last two: the app runs without them
       let left = lost, seen = 0;
       await p.context.unrouteAll(); await p.context.clearCookies();
-      await p.context.route('**/js/router.js', (r) => (left-- > 0 ? r.abort() : r.continue()));
+      await p.context.route(`**/${file}`, (r) => (left-- > 0 ? r.abort() : r.continue()));
       const page = await p.context.newPage();
       page.on('response', (r) => { if (r.request().isNavigationRequest()) seen++; });
       await page.addInitScript(() => { if (navigator.serviceWorker) navigator.serviceWorker.register = () => Promise.reject(new Error('not now')); });
       await page.goto(`${p.net.base}#/home`);
       for (const end = Date.now() + 30_000; seen < visits && Date.now() < end;) await page.waitForTimeout(100);
       if (lost === 1) await page.waitForSelector('.app-header'); else await page.waitForTimeout(3000); // the longest pause before a try is 1.2 s
-      assert.equal(seen, visits);
+      assert.equal(seen, visits, `${file} lost ${lost}x`);
       await page.close();
     }
   }));
@@ -66,7 +66,7 @@ describe('the app on the phone', { concurrency: AT_ONCE, timeout: 170_000 }, () 
     return phone(ROOT, async (p) => {
       await p.fill(); await p.settled(await p.open());
       p.net.use(broken.dir);
-      const page = await p.open(); await until(page, /new version/); await page.click('.strip button');
+      const page = await p.open(); await until(page, /new version/); await page.click('.strip-update');
       await page.waitForFunction(() => !document.querySelector('.app-header'), null, { timeout: 10_000 });
       p.net.set('all', 'silent');
       await page.waitForSelector('.recovery', { timeout: 30_000 });
@@ -74,14 +74,14 @@ describe('the app on the phone', { concurrency: AT_ONCE, timeout: 170_000 }, () 
     });
   });
 
-  test('a release that cannot start is replaced by what is on the site, once, and nothing saved is lost', () => {
-    const broken = makeRelease('broken', (to) => writeFileSync(join(to, 'js', 'main.js'), 'throw new Error("cannot start");\n'));
+  for (const [name, title, change] of [['broken', 'cannot start', () => 'throw new Error("cannot start");\n'], ['stuck', 'draws its header and gets no further', (code) => code.replace('await loadPersisted();', 'await new Promise(() => {});')]]) test(`a release that ${title} is replaced by what is on the site, once, and nothing saved is lost`, () => {
+    const broken = makeRelease(name, (to) => { const f = join(to, 'js', 'main.js'), code = change(readFileSync(f, 'utf8')); writeFileSync(f, code); });
     return phone(ROOT, async (p) => {
       await p.fill(); await p.settled(await p.open());
       let page = await p.open(); const saved = await p.saved(page);
       p.net.use(broken.dir);
-      page = await p.open(); await until(page, /new version/); await page.click('.strip button');
-      await page.waitForFunction(() => !document.querySelector('.app-header'), null, { timeout: 10_000 }); // the broken release, from its copy
+      page = await p.open(); await until(page, /new version/); await page.click('.strip-update');
+      await page.waitForFunction(() => !document.querySelector('.league-card'), null, { timeout: 10_000 }); // the broken release, from its copy
       p.net.use(ROOT); // repaired
       await page.waitForSelector('.league-card .lc-name', { timeout: 40_000 });
       assert.equal(await p.running(page), THIS); assert.equal(await p.saved(page), saved);

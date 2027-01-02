@@ -310,10 +310,12 @@ async function buildPlanInput(league, isDynasty) {
 // Force a rebuild of one league's plan, bypassing the cache — powers the manual Refresh control.
 async function forceRefresh(host, league) {
   const asked = Date.now();
-  const old = planInputs.get(league.league_id);
+  const old = planInputs.get(league.league_id), readAt = () => planInputs.get(league.league_id)?.rostersAt || 0;
   await refreshFacts({ injuries: !!old && injuriesMissInactives(lockFacts(old)) });
   await openPlan(host, league, { again: true });
-  if ((planInputs.get(league.league_id)?.rostersAt || 0) < asked) toast('Sleeper cannot be reached. This is still the old plan.', 'error');
+  // The answer to a question that was on its way already when Refresh was tapped: newer than the old plan, but the move made in Sleeper just before may not be in it.
+  if (readAt() < asked && old && readAt() > old.rostersAt) await openPlan(host, league, { again: true });
+  if (readAt() < asked && !(old && readAt() > old.rostersAt)) toast('Sleeper cannot be reached. This is still the old plan.', 'error');
 }
 
 // --- the plan across a kick-off ---

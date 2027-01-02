@@ -36,7 +36,7 @@ describe('a new version', { concurrency: AT_ONCE, timeout: 170_000 }, () => {
     const page = await p.open();
     await until(page, /A new version of the app is ready/);
     assert.equal(await p.running(page), THIS, 'nothing changes before the tap');
-    await page.click('.strip button');
+    await page.click('.strip-update');
     await runs(page, second.id);
     await page.waitForSelector('.league-card .lc-name');
     assert.deepEqual(await p.copies(page), [`ffcc-${second.id}`]);
@@ -55,6 +55,13 @@ describe('a new version', { concurrency: AT_ONCE, timeout: 170_000 }, () => {
     await page.waitForSelector('.subview-host textarea');
     assert.equal(await page.inputValue('.subview-host textarea'), 'Half a message');
     assert.deepEqual(await p.copies(page), [`ffcc-${third.id}`]);
+    const ticked = () => page.$$eval('.tf-check-main input', (l) => l.filter((x) => x.checked).map((x) => x.closest('.tf-check-row').textContent));
+    await page.evaluate(() => { location.hash = '#/leagues/tradefinder'; }); await page.waitForSelector('.tf-ms-summary'); await page.click('.tf-ms-summary');
+    await page.click('.tf-check-row:nth-child(3) input'); const trade = await ticked(); assert.equal(trade.length, 2, 'the one chosen beforehand, and this one'); await page.evaluate(() => document.activeElement.blur());
+    const fourth = makeRelease('fourth'); p.net.use(fourth.dir);
+    await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r.update())); await until(page, /A new version of the app is ready/);
+    await hide('hidden'); await runs(page, fourth.id);
+    await page.waitForSelector('.tf-ms-summary'); assert.deepEqual(await ticked(), trade);
     assert.deepEqual(p.errors, []);
   }));
 
@@ -81,7 +88,7 @@ describe('a new version', { concurrency: AT_ONCE, timeout: 170_000 }, () => {
     p.net.use(earlier);
     page = await p.open(); // still the copy on the phone; the earlier worker is found behind it
     await becomes(page, 'the earlier worker is in charge', async () => (await caches.keys()).join() === 'ffcc-v1');
-    await until(page, /A new version of the app is ready/); await page.click('.strip button'); // no need to close the app first
+    await until(page, /A new version of the app is ready/); await page.click('.strip-update'); // no need to close the app first
     await runs(page, 'earlier'); await plan(page);
     assert.equal(await p.running(page), 'earlier');
     assert.equal(await p.saved(page), saved);
@@ -99,9 +106,9 @@ describe('a new version', { concurrency: AT_ONCE, timeout: 170_000 }, () => {
     const one = await p.open(), two = await p.context.newPage();
     await two.goto(`${p.net.base}#/home`); await two.waitForSelector('.league-card .lc-name');
     await until(one, /A new version/); await until(two, /A new version/);
-    await one.click('.strip button'); await runs(one, next.id);
+    await one.click('.strip-update'); await runs(one, next.id);
     assert.equal(await p.running(two), THIS, 'it is not opened again under your hands');
-    await two.click('.strip button'); await runs(two, next.id);
+    await two.click('.strip-update'); await runs(two, next.id);
   }));
 
   test('the site goes back to the release in use and one file is wrong: the copy in use stays', () => phone(ROOT, async (p) => {

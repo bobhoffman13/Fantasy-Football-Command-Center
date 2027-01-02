@@ -6,7 +6,8 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { setWorld, renderView, settle, person, personName, extraRoutes, calls, advance } from './audit/core/harness.mjs';
 import { game } from './helpers/games.mjs';
-import { clearMemCache } from '../js/api/sleeper.js';
+import { clearMemCache, askLeagueNow } from '../js/api/sleeper.js';
+import { getState } from '../js/store.js';
 import { resetRetries } from '../js/lib/gameclock.js';
 
 const P = {}; const mk = (id, i, pos, team) => { P[id] = person(id, personName(i), pos, { team }); };
@@ -473,3 +474,26 @@ for (const [name, open, row] of [['Home', async () => (await openHome({ early: [
     } finally { globalThis.fetch = net; }
   });
 }
+
+// Two ways in which Refresh can end: an answer, also when it belongs to a question that was on its way already, or none.
+const toasts = () => document.body.querySelectorAll('.toast').map((t) => t.textContent).join(' | ');
+const noToasts = () => document.body.querySelectorAll('.toast').forEach((t) => t.remove());
+const refresh = async (v) => { v.host.querySelector('.plan-refresh').click(); await settle(document.body, 6); };
+test('Home: Refresh while the rosters are being asked for already: the move just made in Sleeper is in it, and nobody claims that Sleeper cannot be reached', async () => {
+  const { v, plan } = await openHome({ early: ['MIA', 'SEA'] }); noToasts();
+  const net = globalThis.fetch, held = []; let holding = true;
+  globalThis.fetch = async (u, init) => { const now = await net(u, init); return holding && /rosters|users/.test(u) ? new Promise((ok) => held.push(() => ok(now))) : now; }; // it answers with what Sleeper knew when it was asked
+  try {
+    advance(6 * MIN); askLeagueNow(getState().session.leagues[0].league_id); await settle(document.body, 3); assert.equal(held.length, 2);
+    advance(3000); sleeperNow(['q1', 'rEarly', 'rLate', 'rBench'], ['q1', 'rEarly', 'rBench']); // made in Sleeper, then back here and Refresh
+    await refresh(v); advance(500); holding = false; held.forEach((f) => f()); await settle(document.body, 8);
+    assert.equal(swapTitle(plan().titles), undefined, plan().titles.join(' | '));
+    assert.doesNotMatch(toasts(), /cannot be reached/);
+  } finally { globalThis.fetch = net; }
+});
+
+test('Home: Refresh without an answer says so, and the plan stays', async () => {
+  const { v, plan } = await openHome({ early: ['MIA', 'SEA'] }), net = globalThis.fetch; noToasts();
+  globalThis.fetch = async () => { throw new TypeError('Load failed'); };
+  try { advance(6 * MIN); await refresh(v); assert.ok(swapTitle(plan().titles)); assert.match(toasts(), /Sleeper cannot be reached\. This is still the old plan/); } finally { globalThis.fetch = net; }
+});

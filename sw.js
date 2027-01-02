@@ -11,10 +11,10 @@
 //
 // The list is written by tools/release-files.mjs. Do not edit it by hand.
 // <release>
-const RELEASE = 'a2f14260e2';
+const RELEASE = '18a0b4a4c4';
 const FILES = {
   './app.webmanifest': 'sha256-ct55+/eNXEr0fr/xK8gokAxNxsqoC9g4RVkQxUPjTkk=',
-  './css/styles.css': 'sha256-95jh8vRazI2xqnx7dSD13r2UKbuXZyu6Xq32bKg/mQ4=',
+  './css/styles.css': 'sha256-SFtEEV/ga0l+Tq+t4oI9roayNxHHcXMN9QKT/mw2wbQ=',
   './icons/icon-180.png': 'sha256-/8NqtAgG539Fl6tvF+o5ny3lrAA9osrs85Sf/NqoJ/w=',
   './icons/icon-512.png': 'sha256-km+SQiOfV/yphBeyXofI3WmoRuvrJJKy70G1wOe5Wy8=',
   './icons/icon.svg': 'sha256-vlhdxGwcXvaJvx1ZuWEhCYFlqgVZy4GT/KtyNIW6V+Q=',
@@ -55,11 +55,11 @@ const FILES = {
   './js/main.js': 'sha256-tbnIJgCHyx3d8fQzJpNFTgOVgJJTPguMQht+Ehc/GRo=',
   './js/rankingsync.js': 'sha256-0AlAIFjt9Wh01BzLEAjAH0T1u5yTtryng0/5/h1+pMU=',
   './js/refresh.js': 'sha256-fbFHzT00USscBruFJmNZzCZags8TlNuynotRJN0j/KI=',
-  './js/release.js': 'sha256-ivnSmkYE4w+ia1TDnm5dEx4B7PlkirbXpC7ljeziHFQ=',
+  './js/release.js': 'sha256-c2aU3gFp0A/PYW6BkTzH6WT5imMKkDwcYjQ6QslSSMc=',
   './js/rescue.js': 'sha256-E6lclyIB3cF3yVdnRwaEe5KJmpH4Wpzx1moznE41snM=',
   './js/router.js': 'sha256-a1E/H3fhojzpGBwsU/Vqx1BveTd6ljfHT1TsOxpGdbg=',
   './js/store.js': 'sha256-AG3PBTJclLvuOrj74sy4mSXe5kolclcAri1RrwN4eY8=',
-  './js/update.js': 'sha256-+RbsxY4nbWbXYU6IEfsqNG7lx6g42/iW6tv3NNloWh8=',
+  './js/update.js': 'sha256-fl5bYPH9Wmw25TcexshVtf+AH/cyMIJJFlC31bgignQ=',
   './js/views/commish.js': 'sha256-qYuPfHuUJAgkX88m5KFUvJICO2tB74MTnlinWvsSWMY=',
   './js/views/components.js': 'sha256-teAtn/TNml47eK6LGnd9KceZ7ZNu5GDIg1HZf/DS1g8=',
   './js/views/draft.js': 'sha256-eicTDwcQT1iqJXNotVnUdfFY7LUQrFq63S8h8EJ8erc=',
@@ -72,7 +72,7 @@ const FILES = {
   './js/views/playoffrace.js': 'sha256-/QPjLAsKW812D7L93uMS+m9RcGd8h8SczJTBD17gmGQ=',
   './js/views/refreshui.js': 'sha256-nRZVJubTaE7kjGkxbxrRY28aHBGIMBbhY8jMbm8FOW4=',
   './js/views/rosterrank.js': 'sha256-J2LwjStNTJt+0Q42NEw397l8ZhoJFMbgYNEW1rEw1t4=',
-  './js/views/setup.js': 'sha256-OzCThC4yU7hastEI4yI0s9a5Ccs0/K8DWaKNJGtV1lE=',
+  './js/views/setup.js': 'sha256-IkiB05gfQ4bJmlWnqQ3hCneHp223RF6QzuZJxkZ+3NY=',
   './js/views/sourcehealth.js': 'sha256-Xa3TTHpfH7hLgAZB48is8vdTlFP/XMYcEtVdMJivg40=',
   './js/views/targets.js': 'sha256-9yO1o6IkgIFgamfsZzJZqHGv/5BFXmJkPw0efhV5dS4=',
   './js/views/tools.js': 'sha256-K2PQ1qjY7TW2fd/xuQSxD22TzQZlnUAbBRsRlyyaz3k=',

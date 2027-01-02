@@ -33,6 +33,17 @@ export function takeUpdate() {
   waiting.postMessage('activate');
 }
 
+// Setup, "Check for a new version": 'ready' | 'current' | 'failed' (the site was not reached, or the new copy did not arrive whole) | 'none'.
+export async function checkForUpdate() {
+  const reg = await navigator.serviceWorker?.getRegistration().catch(() => null);
+  if (!reg) return 'none';
+  try { await reg.update(); } catch { return 'failed'; }
+  const w = reg.installing;
+  if (w) await new Promise((done) => { const look = () => { if (w.state !== 'installing') done(); }; w.addEventListener('statechange', look); look(); });
+  if (w?.state === 'redundant') return 'failed';
+  return reg.waiting ? 'ready' : 'current';
+}
+
 export function startUpdates({ onChange, isBusy }) {
   tell = onChange; busy = isBusy;
   const sw = navigator.serviceWorker;

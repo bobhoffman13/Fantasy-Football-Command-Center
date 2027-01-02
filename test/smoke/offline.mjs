@@ -160,9 +160,13 @@ describe('the app on the phone', { concurrency: 4, timeout: 170_000 }, () => {
     await runs(page, second.id);
     await page.waitForSelector('.league-card .lc-name');
     assert.deepEqual(await p.copies(page), [`ffcc-${second.id}`]);
+    const check = async (wanted) => { await page.click('.app-version .btn'); await page.waitForFunction((w) => document.querySelector('.app-version [role=status]').textContent.includes(w), wanted, { timeout: 15_000 }); };
+    await page.evaluate(() => { location.hash = '#/setup'; });
+    await check('This is the newest version');
     p.net.use(third.dir);
-    await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r.update()));
+    await check('A new version is ready');
     await until(page, /A new version of the app is ready/);
+    await page.evaluate(() => { location.hash = '#/home'; });
     const hide = (to) => page.evaluate((state) => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state }); document.dispatchEvent(new Event('visibilitychange')); }, to);
     await page.focus('.app-header a'); await hide('hidden');
     await runs(page, third.id);

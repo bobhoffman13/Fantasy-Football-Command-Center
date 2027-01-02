@@ -7,7 +7,7 @@ import {
   setWeeklyDefault, WEEKLY_NONE, leagueTypeOf, NOT_SAVED,
 } from '../store.js';
 import { inheritPatch } from '../lib/rollover.js';
-import { getUser, getLeagues, getPlayers } from '../api/sleeper.js';
+import { getUser, getLeagues, getPlayers, clearMemCache } from '../api/sleeper.js';
 import { parseRankingsCsv, parseWeeklyRankingsCsv } from '../lib/csv.js';
 import { mergeWeeklySet, weeklySetUpdatedAt } from '../lib/weekly.js';
 import { clearLookupCache } from '../lib/players.js';
@@ -18,6 +18,7 @@ import { getToken, setToken, syncRankings } from '../rankingsync.js';
 import { sectionTitle, notifCredsCard, healthLine, healthOf } from './components.js';
 import { sourceHealthSection } from './sourcehealth.js';
 import { refreshCard } from './refreshui.js';
+import { checkForUpdate, release } from '../update.js';
 
 // Local UI state for the new-profile form (persists across re-renders).
 const newProfile = { name: '', type: 'redraft' };
@@ -45,6 +46,7 @@ export function render(container) {
   root.appendChild(notifCredsCard());
   root.appendChild(backupSection());
   root.appendChild(dangerSection(rerender));
+  root.appendChild(versionSection());
 
   mount(container, root);
 }
@@ -500,11 +502,27 @@ function dangerSection(rerender) {
     if (!confirm('Clear ALL data? This removes your account connection, every ranking profile, dues records, and cached data. This cannot be undone.')) return;
     await clearAllData();
     clearLookupCache();
+    clearMemCache();
     toast('All data cleared', 'success');
     location.hash = '#/home';
     rerender();
   } }, 'Clear all data'));
   return card;
+}
+
+// --- which version of the app this is ---
+
+const UPDATE_SAYS = {
+  ready: 'A new version is ready: tap Update below.', current: 'This is the newest version.',
+  failed: 'Could not check. Try again with a better connection; this version keeps working.', none: 'This browser does not keep a copy of the app: reload the page for the newest version.',
+};
+function versionSection() {
+  const says = span({ class: 'muted small', role: 'status' }, `Version ${release}`);
+  const check = btn({ class: 'btn btn-sm', onclick: async () => {
+    check.disabled = true; says.textContent = 'Looking for a new version…';
+    says.textContent = UPDATE_SAYS[await checkForUpdate()]; check.disabled = false;
+  } }, 'Check for a new version');
+  return div({ class: 'app-version' }, says, check);
 }
 
 // --- helper: a styled file picker button ---

@@ -50,9 +50,9 @@ body {
 
 /* How old the screen is, or a new version: one line above the tab bar, always in sight, moving nothing */
 .strip {
-  position: fixed; left: 0; right: 0; bottom: calc(62px + var(--safe-bottom)); z-index: 29;
+  position: fixed; left: 0; right: 0; bottom: calc(46px + var(--safe-bottom)); z-index: 29; /* its lower edge lies behind the tab bar: no gap */
   display: flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 7px 14px; font-size: 13px; line-height: 1.35; font-weight: 600;
+  padding: 7px 14px 17px; font-size: 13px; line-height: 1.35; font-weight: 600;
   background: var(--surface-2); color: var(--text); border-top: 1px solid var(--border);
 }
 .strip[hidden] { display: none; }
@@ -296,6 +296,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .plan-lock { margin: 8px 0; }
 .age-notes { display: flex; flex-direction: column; gap: 6px; }
 .age-notes .btn-row { margin: 2px 0 0; }
+.app-version { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 4px 4px 20px; }
 .not-confirmed { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--warn); }
 .plan-guardrail { margin-top: 7px; font-size: 12px; color: #ffe1b0; background: rgba(255,182,72,.1); border: 1px solid rgba(255,182,72,.3); border-radius: 8px; padding: 6px 8px; }
 .plan-cta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 9px; }

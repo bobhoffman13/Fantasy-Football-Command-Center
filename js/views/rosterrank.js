@@ -6,6 +6,7 @@
 import { div, span, el, btn, mount } from '../lib/dom.js';
 import { loadLeagueContext, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer, enrichRoster } from '../lib/players.js';
+import { seasonOver } from '../lib/lineup.js';
 import { buildCutBoard, sideBySide, primaryPos, rankKey } from '../lib/rosterrank.js';
 import { getState, getActiveLeagueId, leagueTypeOf } from '../store.js';
 import { useAdvice } from './useadvice.js';
@@ -51,6 +52,7 @@ async function load(leagueId) {
     freeAgents.push(enrichPlayer(id, ctx.players, ctx.rankingLookup, ctx.nflState, ctx.riskMode));
   }
 
+  const over = leagueTypeOf(leagueId) !== 'dynasty' && seasonOver(ctx.league, ctx.nflState); // a redraft league after its final: nobody to add or drop, as on Home
   const old = isTooOld(ctx.ranking); // then the lists stay to look at, but no player is called an upgrade or a cut
   const host = div({});
   out.appendChild(host);
@@ -62,8 +64,9 @@ async function load(leagueId) {
     shown = sign;
     const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds, startIds, lockedIds, standBy });
     const listHost = div({});
-    const paint = () => mount(listHost, boardCard(old ? { ...board, cutIds: new Set(), bubbleIds: new Set() } : board, paint));
+    const paint = () => mount(listHost, boardCard(old || over ? { ...board, cutIds: new Set(), bubbleIds: new Set() } : board, paint));
     paint();
+    if (over) { mount(host, div({ class: 'note' }, 'The season is over in this league: nothing to add or drop before the next draft.'), listHost); return; }
     mount(host, sideBySideCard(board, old), old ? withheld('Add / drop moves', ctx.ranking, 'Add and drop advice') : movesCard(board), listHost);
   };
   await useAdvice(ctx, leagueId, host, show);

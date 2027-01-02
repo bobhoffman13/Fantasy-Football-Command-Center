@@ -5,7 +5,7 @@
 import { div, span, el, mount, toast } from '../lib/dom.js';
 import { loadLeagueContext } from '../lib/league.js';
 import { weeklyRosterCoverage, clearLookupCache } from '../lib/players.js';
-import { lineupWeek, lineupsOn } from '../lib/lineup.js';
+import { lineupWeek, lineupsOn, seasonOver } from '../lib/lineup.js';
 import { adviceContext, leagueAdvice, parkedIds, clockUnsure, startingSlotsOf } from '../lib/advice.js';
 import { adviceFacts, clockFacts } from '../lib/advicefacts.js';
 import { swapReason, swapSteps, clockWarning, byWhen, roomText, holeText, gapsText, costText, ifOutTitle, ifOutLines } from '../lib/advicetext.js';
@@ -98,8 +98,8 @@ async function load(leagueId) {
     if (clockRuns) for (const p of players) p.game = gameStatus(clock.scores, p.team, now, clock.scoresAt);
     const starting = new Set(ctx.myRoster.starters || []);
     const riskMode = getState().settings.riskMode;
-    // After the league's final, or the NFL's regular season: what Sleeper has, and no advice or warning about it.
-    const over = clockRuns && !lineupsOn(ctx.league, ctx.nflState);
+    // After the league's final (all winter too), or the NFL's regular season: what Sleeper has, and no advice or warning about it.
+    const over = seasonOver(ctx.league, ctx.nflState) || (clockRuns && !lineupsOn(ctx.league, ctx.nflState));
     const out = div({});
     if (over) return finished(out, ctx, view, weekly);
 

@@ -292,6 +292,28 @@ test('a league that has played its final: nobody is asked to set a lineup there,
   await finished('Alpha');
 });
 
+test('all winter: Lineup and Roster Rank of a finished redraft league ask for nothing, as Home; a dynasty league keeps its roster moves', async () => {
+  const winter = async (change, nfl = { season_type: 'off', week: 0, display_week: 0 }) => {
+    const w = await several({ leagues: LEAGUES, people: OUT, games: undefined, nfl });
+    change(w.leagues[0], w);
+    w.store.setGlobalLeague(w.id('Alpha'));
+    const rr = await view('rosterrank');
+    await until(() => rr.host.querySelector('.rr-row'));
+    return { rank: clean(rr.host), swaps: rr.host.querySelectorAll('.swap-row').length, marks: rr.host.querySelectorAll('.rr-cut, .rr-bubble, .sbs-in').length, rows: rr.host.querySelectorAll('.rr-row').length,
+      lineup: clean((await lineupTab(w.store, w.id('Alpha'))).host) };
+  };
+  const over = (l) => { l.status = 'complete'; }, quiet = /^The season is over in this league: no lineup has to be set any more\./;
+  const redraft = await winter(over);
+  assert.match(redraft.lineup, quiet); assert.doesNotMatch(redraft.lineup, /⚠|Changes to make|Suggested|Pickups/);
+  assert.match(redraft.rank, /The season is over in this league: nothing to add or drop before the next draft\./);
+  assert.deepEqual([redraft.swaps, redraft.marks], [0, 0]); assert.ok(redraft.rows >= 7, 'the ranked roster itself stays');
+  const dynasty = await winter((l, w) => { over(l); w.store.updateMap('leagueTypes', w.id('Alpha'), 'dynasty'); });
+  assert.match(dynasty.lineup, quiet);
+  assert.ok(dynasty.swaps > 0); assert.doesNotMatch(dynasty.rank, /season is over/);
+  const before = await winter((l) => { l.status = 'pre_draft'; }); // next year's league: everything as it was
+  assert.doesNotMatch(before.lineup, quiet); assert.ok(before.swaps > 0); assert.doesNotMatch(before.rank, /season is over/);
+});
+
 test('only what is proved counts as over: with any other playoff settings, or an estimated week, the advice goes on', () => {
   const at = (week, display_week = week, more = {}) => ({ season_type: 'regular', week, display_week, ...more });
   const over = (settings, nfl = at(18), league = {}) => seasonOver({ status: 'in_season', total_rosters: 12, settings: { playoff_week_start: 15, playoff_teams: 6, playoff_round_type: 0, ...settings }, ...league }, nfl);

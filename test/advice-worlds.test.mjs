@@ -73,10 +73,13 @@ test('pickups: free, fit, still to play and worth a point; who goes does not sta
   each({}, (w, a, note) => {
     const active = w.myPlayers.filter((p) => !parked(w).has(p.playerId)), starts = new Set(a.lineup.filter((x) => x.player?.startable).map((x) => x.player.playerId));
     const acquires = a.ifOut.map((j) => j.acquire && { ...j.acquire, out: null }).filter(Boolean);
+    let places = w.league.roster_positions.length - active.length - (a.pickups[0]?.room === 'open' ? 1 : 0);
+    const goes = [a.pickups[0], ...acquires].map((u) => u?.drop?.playerId).filter(Boolean);
+    assert.equal(new Set(goes).size, goes.length, `${note}: nobody is dropped twice`);
     for (const u of [...a.pickups, ...acquires]) {
       assert.ok(w.freeAgents.some((p) => p.playerId === u.player.playerId) && u.player.startable && !locked(w, u.player), `${note}: ${u.player.name} can be had and still plays`);
       if (u.compare === 'points') assert.ok(u.gain >= 1, `${note}: worth a point`);
-      assert.equal(u.room === 'open', active.length < w.league.roster_positions.length, `${note}: room`);
+      if (acquires.includes(u)) { if (u.room === 'open') assert.ok(places-- > 0, `${note}: a free place is promised once`); } else assert.equal(u.room === 'open', active.length < w.league.roster_positions.length, `${note}: room`);
       if (!u.drop) continue;
       assert.ok(!parked(w).has(u.drop.playerId) && !locked(w, u.drop), `${note}: ${u.drop.name} can be dropped`);
       assert.ok(u.drop === u.out || u.drop.playerId === u.out?.playerId || !starts.has(u.drop.playerId), `${note}: ${u.drop.name} does not start`);
@@ -92,7 +95,7 @@ test('pickups: free, fit, still to play and worth a point; who goes does not sta
 });
 
 test('if out: the stand-by still waits when the news comes, fits by the moves given, and one man never covers two', () => {
-  let covered = 0, needed = 0;
+  let covered = 0, needed = 0, helped = 0;
   each({ clock: 'on' }, (w, a, note) => {
     const line = a.lineup.map((x) => x.player?.playerId ?? '0'), used = new Map();
     for (const j of a.ifOut) {
@@ -108,11 +111,12 @@ test('if out: the stand-by still waits when the news comes, fits by the moves gi
         assert.ok(!used.has(j.in.playerId), `${note}: ${j.in.name} already covers ${used.get(j.in.playerId)}`); used.set(j.in.playerId, j.player.name);
       }
       if (j.alsoFor) { assert.equal(used.get(j.in.playerId), j.alsoFor.name); assert.notEqual(j.both?.playerId, j.in.playerId); }
+      if (j.helped) { const o = a.ifOut.find((x) => x.player === j.alsoFor); helped++; assert.equal(o.acquire.player, j.helped); assert.notEqual(j.in.playerId, j.helped.playerId); assert.ok(!j.acquire && !j.both, note); }
       if (j.both) for (const s of j.bothSteps) assert.ok(late(s.player) && s.player.playerId !== j.player.playerId && s.player.playerId !== j.alsoFor.playerId, note);
-      if (j.acquire) { needed++; assert.ok(late(j.acquire.player), `${note}: the free player waits too`); carryOut(w, line, j.acquire.steps, j.player, note, w.freeAgents); }
+      if (j.acquire) { needed++; const k = startsAt(w, j.player); if (k != null) assert.ok(j.acquire.clock.deadline.getTime() <= k, `${note}: added before the slot locks`); assert.ok(late(j.acquire.player), `${note}: the free player waits too`); carryOut(w, line, j.acquire.steps, j.player, note, w.freeAgents); }
     }
   });
-  assert.ok(covered > N / 5 && needed > N / 15, `the leagues really test this (${covered}, ${needed})`);
+  assert.ok(covered > N / 5 && needed > N / 15 && helped > 0, `the leagues really test this (${covered}, ${needed}, ${helped})`);
 });
 
 test('a lineup that follows the advice gets no further advice: done is done', () => {

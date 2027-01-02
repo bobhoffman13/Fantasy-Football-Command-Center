@@ -93,7 +93,7 @@ function keepMoves(week, moves) { try { localStorage.setItem(MOVES_KEY, JSON.str
 function page(read, missing, clock, reload) {
   const now = Date.now(), nfl = getState().session.nflState, week = weekOf(nfl);
   const leagues = read.map((l) => { const view = adviceContext({ ...l.facts, ...clock, now }); return { ...l, view, advice: leagueAdvice(view) }; });
-  const { groups, todo, next, small } = acrossLeagues(leagues, { hidden: (id, key) => isActionSnoozed(id, key) });
+  const { groups, todo, next, small, late } = acrossLeagues(leagues, { hidden: (id, key) => isActionSnoozed(id, key) });
   const asked = groups.flatMap((g) => g.rows).filter((r) => r.now).map(moveOf).filter(Boolean);
   const { moves, done } = doneMoves(earlierMoves(week), asked, leagues);
   keepMoves(week, moves);
@@ -121,9 +121,10 @@ function page(read, missing, clock, reload) {
     ageNotes(age.notes, refresh),
     marks ? marksLine([...marks].filter(([id]) => known.has(id)).map(([id, m]) => ({ id, name: known.get(id), ...m }))) : null,
     groups.length ? div({ class: 'week-groups' }, ...shown.map((g) => groupBlock(g, leagues, now, age.unsure)))
-      : div({ class: age.unsure ? 'muted small' : 'diag diag-ok' }, age.unsure ? `Nothing to change on what is known here. Not confirmed: ${age.unsure}.` : `✓ Nothing to change in ${leagues.length === 1 ? 'your league' : `your ${leagues.length} leagues`}.`),
+      : div({ class: age.unsure || late.length ? 'muted small' : 'diag diag-ok' }, age.unsure ? `Nothing to change on what is known here. Not confirmed: ${age.unsure}.` : late.length ? 'Nothing left to change.' : `✓ Nothing to change in ${leagues.length === 1 ? 'your league' : `your ${leagues.length} leagues`}.`),
     groups.length > shown.length ? btn({ class: 'btn btn-sm week-more', onclick: () => { local.all = true; reload(); } }, `Show ${groups.length - shown.length} more`) : null,
     small.length ? div({ class: 'muted small week-note' }, `Smaller improvements are on the Lineup tab: ${small.map((s) => `${s.name} ${s.count}`).join(', ')}.`) : null,
+    late.length ? div({ class: 'muted small week-note' }, `Too late to change, the game has started: ${late.map((l) => `${l.players.join(', ')} (${l.name})`).join('; ')}.`) : null,
     ...held.map((t) => div({ class: 'muted small week-note' }, t)),
     missing.length ? div({ class: 'diag diag-warn' }, `⚠ Could not be read, so not in here: ${missing.join(', ')}.`) : null,
     done.length ? div({ class: 'week-done small' }, div({ class: 'week-done-head' }, `Done, seen in Sleeper ${readAt(facts.rostersAt, now)}`),

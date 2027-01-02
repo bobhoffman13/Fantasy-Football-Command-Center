@@ -3,17 +3,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { advance, extraRoutes } from './audit/core/harness.mjs';
-import { several, view, home, lineupTab, planOf, until, comeBack, clean, sunday, name, HOUR, PEOPLE } from './helpers/leagues.mjs';
+import { several, view, home, lineupTab, planOf, until, comeBack, clean } from './helpers/leagues.mjs';
+import { nextInLine } from '../js/lib/acrossleagues.js';
+import { LEAGUES, PEOPLE, starIs, sunday, name, HOUR } from './helpers/invented.mjs';
 
-const OUT = { star: [...PEOPLE.star.slice(0, 5), { depth_chart_order: 1, injury_status: 'Out' }] };
-const QUESTIONABLE = { star: [...PEOPLE.star.slice(0, 5), { depth_chart_order: 1, injury_status: 'Questionable' }] };
-const START = ['q1', 'star', 'r2', 'w1', 'w2', 't1', 'w3'];
-const LEAGUES = [
-  { name: 'Alpha', mine: [...START, 'r4', 'w4', 't2'], starters: START, theirs: ['x1', 'x2', 'r3', 'q2'] },                       // the backup is free here
-  { name: 'Bravo', mine: [...START, 'next', 'w4'], starters: START, theirs: ['x1', 'x2', 'r3', 'q2', 'r4', 't2'] },                // ... on the bench here
-  { name: 'Carol', dynasty: true, mine: ['q1', 'r2', 'r3', 'w1', 'w2', 't1', 'x1', 'star'], starters: ['q1', 'r2', 'r3', 'w1', 'w2', 't1', 'x1'], theirs: ['next', 'w3', 'x2', 'q2'] },
-  { name: 'Delta', mine: ['q2', 'r2', 'r3', 'w1', 'w2', 't1', 'x1'], starters: ['q2', 'r2', 'r3', 'w1', 'w2', 't1', 'x1'], theirs: ['star', 'next', 'w3', 'x2', 'q1', 'r4', 'w4', 't2'] },
-];
+const OUT = starIs('Out'), QUESTIONABLE = starIs('Questionable');
 
 test('a player ruled out: one entry, one row per league with its own answer, and the leagues where nothing has to happen', async () => {
   const w = await several({ leagues: LEAGUES, people: OUT, games: sunday() });
@@ -75,6 +69,8 @@ test('left open across the kick-off: what Sleeper would refuse disappears by its
   comeBack();
   await until(() => !h.group(/Dario Quill cannot/));
   assert.doesNotMatch(h.text(), /over Dario Quill/);
+  assert.match(h.text(), /Too late to change, the game has started: .*Dario Quill.*\(Alpha\)/, 'and is not taken for done');
+  assert.doesNotMatch(h.text(), /✓ Nothing to change/);
   assert.doesNotMatch(h.text(), /Add Evan Stroud/, 'his game has started as well');
 });
 
@@ -148,16 +144,58 @@ test('superflex, tight end premium and a deep bench each get their own answer fo
   const qb = { star: ['Dario Quill', 'QB', 'PHI', 3, 23, { depth_chart_order: 1, injury_status: 'Out' }], next: ['Evan Stroud', 'QB', 'PHI', 180, 12, { depth_chart_order: 2 }] };
   const sf = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'SUPER_FLEX', 'BN', 'BN', 'BN'];
   const base = ['q1', 'r2', 'r3', 'w1', 'w2', 't1'];
-  const w = await several({ people: qb, games: sunday(), leagues: [
+  const two = { slots: sf, mine: [...base, 'star', 't2', 'w3'], starters: [...base, 'star'], theirs: ['next', 'q2', 'x1', 'x2', 'r4', 'w4'] };
+  await several({ people: qb, games: sunday(), leagues: [
     { name: 'Superflex', slots: sf, mine: [...base, 'star', 'q2', 't2'], starters: [...base, 'star'], theirs: ['next', 'x1', 'x2', 'w3', 'r4', 'w4'] },
-    { name: 'Premium', slots: sf, scoring: { bonus_rec_te: 1 }, mine: [...base, 'star', 't2', 'w3'], starters: [...base, 'star'], theirs: ['next', 'q2', 'x1', 'x2', 'r4', 'w4'] },
+    { name: 'Normal', ...two }, { name: 'Premium', scoring: { bonus_rec_te: 1 }, ...two },
     { name: 'One quarterback', dynasty: true, mine: ['star', 'q2', 'r2', 'r3', 'w1', 'w2', 't1', 'x1'], starters: ['star', 'r2', 'r3', 'w1', 'w2', 't1', 'x1'], theirs: ['q1', 'next', 'x2', 'w3', 'r4', 'w4', 't2'] },
   ] });
   const g = (await home()).group(/Dario Quill/);
   assert.match(g.rows.Superflex, /Start Corin Vale over Dario Quill/);
-  assert.match(g.rows.Premium, /Start (Nolan Birch|Kellan Frost) over Dario Quill/);
+  assert.match(g.rows.Normal, /Start Kellan Frost over Dario Quill/, '7.0 against 6.0');
+  assert.match(g.rows.Premium, /Start Nolan Birch over Dario Quill/, 'the same two players, a point more per catch for a tight end');
   assert.match(g.rows['One quarterback'], /Start Corin Vale over Dario Quill/);
-  assert.equal(w.leagues.length, 3);
+});
+
+test('two questionable starters, one on the bench who can come in: promised once, and the free player who would cover both is named', async () => {
+  const people = { ...QUESTIONABLE, r2: [...PEOPLE.r2.slice(0, 5), { injury_status: 'Questionable' }] };
+  const mine = ['q1', 'star', 'r2', 'w1', 'w2', 't1', 'x1', 'r4'];
+  const w = await several({ people, games: sunday({ early: 3 }), leagues: [{ name: 'Short', mine, starters: mine.slice(0, 7), theirs: ['x2', 'w3', 'w4'] }, { name: 'Delta', ...LEAGUES[3], mine: LEAGUES[3].mine.filter((id) => id !== 'r2') }] });
+  const h = await home(), texts = [h.group(/Dario Quill/), h.group(/Felix Harrow/)].map((g) => g.rows.Short);
+  assert.match(texts[0], /Now: Add Gideon Marsh \(8\.0 projected\) before .*You have a free spot\.If Dario Quill is out: Start Gideon Marsh \(8\.0 projected\) at RB before .*Without Gideon Marsh: start Hollis Crane/);
+  assert.match(texts[1], /If Felix Harrow is out: Start Hollis Crane \(5\.0 projected\) at RB before .*If both are out, you also need Gideon Marsh \(see Dario Quill\)\./);
+  const [add, start] = [...texts[0].matchAll(/before (\w+ \d+:\d+ [AP]M)/g)].map((m) => m[1]);
+  assert.equal(add, start, 'he is of no use once the questionable man has locked the slot, however late his own game is');
+  const tab = await lineupTab(w.store, w.id('Short'));
+  assert.equal(tab.ifOut().length, 2);
+  for (const t of texts) assert.ok(tab.ifOut().some((x) => x.includes(t.replace(/^Short›/, '').match(/is out: ([^.]+)\./)[1])), `${t}\n${tab.ifOut().join('\n')}`);
+});
+
+test('two free players for the same slot are a choice, and one free place is promised once', async () => {
+  const mine = ['q1', 'star', 'r4', 'w1', 'w2', 't1', 'w4', 'x2', 't2'], short = { name: 'Short', mine, starters: mine.slice(0, 7) };
+  await several({ games: sunday({ early: 3 }), leagues: [{ ...short, theirs: ['x1', 'w3', 'q2', 'next'] }, { ...short, name: 'Other', theirs: ['r2', 'x1', 'w3', 'q2'] }] });
+  const h = await home(), adds = h.groups().filter((g) => /is free/.test(g.title));
+  assert.match(h.group(/Felix Harrow is free/).rows.Short, /Add Felix Harrow/);
+  assert.equal(adds.filter((g) => g.rows.Short && /instead of Hollis Crane/.test(g.rows.Short)).length, 1, adds.map((g) => g.text).join(' | '));
+});
+
+test('the team\'s next man gets no points from us: every number on the card is in the owner\'s file', async () => {
+  await several({ leagues: LEAGUES, people: QUESTIONABLE, games: sunday({ early: 3 }) });
+  const before = (await home()).text();
+  await several({ leagues: LEAGUES, people: OUT, games: sunday({ early: 3 }) });
+  const after = (await home()).text(), file = new Set(Object.values(PEOPLE).map((p) => p[4].toFixed(1)));
+  const shown = [...`${before} ${after}`.matchAll(/\((\d+\.\d) projected\)/g)].map((m) => m[1]);
+  assert.ok(shown.length);
+  for (const n of shown) assert.ok(file.has(n), `${n} is nobody's projection`);
+});
+
+test('who is next by Sleeper\'s depth chart: only where there is an order, never a man who is no longer on the team\'s list', () => {
+  const raw = (pos, order, extra) => ({ full_name: `${pos}${order}`, team: 'PHI', depth_chart_position: pos, depth_chart_order: order, active: true, ...extra });
+  const league = (id, mine, rostered) => ({ id, name: id, view: { myPlayers: mine.map((playerId) => ({ playerId })) }, rostered: new Set(rostered) });
+  const all = { a: raw('RB', 1), b: raw('RB', 2, { active: false }), c: raw('RB', 3), d: raw('RB', 4), e: raw('RB', 2, { team: 'DAL' }), w: raw('WR', 1), v: raw('WR', 2), k: raw('K', 1), n: raw('RB', null) };
+  const ls = [league('A', ['c'], ['a', 'c']), league('B', [], []), league('C', [], ['c'])];
+  assert.deepEqual(nextInLine({ playerId: 'a' }, all, ls), { player: { playerId: 'c', name: 'RB3', team: 'PHI' }, spots: [{ id: 'A', name: 'A', has: 'you' }, { id: 'B', name: 'B', has: 'free' }, { id: 'C', name: 'C', has: 'other' }] });
+  for (const id of ['w', 'k', 'n', 'd', 'nobody']) assert.equal(nextInLine({ playerId: id }, all, ls), null, id);
 });
 
 test('between the seasons and with a single league there is no card', async () => {

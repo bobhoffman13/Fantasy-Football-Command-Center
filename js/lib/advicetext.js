@@ -86,23 +86,25 @@ export function pickupText(u) {
 
 // --- if a questionable starter is ruled out ---
 export function ifOutTitle(job) {
-  const { player: q, in: a, acquire, both } = job;
-  if (job.alsoFor && !both && !acquire) return `If ${job.alsoFor.name} and ${q.name} are both out, a slot stays empty`;
-  if (a && !(job.alsoFor && !both)) return `If ${q.name} is out: start ${(job.alsoFor && both) ? both.name : a.name}`;
+  const { player: q, in: a, acquire, both } = job, short = job.alsoFor && !both && !job.helped;
+  if (acquire && a) return short ? `Cover for ${q.name}: add ${acquire.player.name} now` : `Better cover for ${q.name}: add ${acquire.player.name}`;
+  if (short && !acquire) return `If ${job.alsoFor.name} and ${q.name} are both out, a slot stays empty`;
+  if (a && !short) return `If ${q.name} is out: start ${(job.alsoFor && both) ? both.name : a.name}`;
   return acquire ? `Cover for ${q.name}: add ${acquire.player.name} now` : `If ${q.name} is out, nobody can replace him`;
 }
 
 // The branches as short lines: { now, active, out, news }. Each is a sentence or null.
 export function ifOutLines(job, now) {
-  const { player: q, slot, in: a, steps, better, prepare, alsoFor, both, bothSteps, acquire, kickoff, newsDue, newsRead, actBy } = job;
-  const who = alsoFor && both ? both : a, short = alsoFor && !both;
-  const by = actBy ? ` before ${time(actBy)}` : '';
+  const { player: q, slot, in: a, steps, better, prepare, alsoFor, both, bothSteps, helped, acquire, kickoff, newsDue, newsRead, actBy } = job;
+  const who = alsoFor && both ? both : a, short = alsoFor && !both && !helped;
+  const by = actBy ? ` before ${time(actBy)}` : '', addBy = acquire?.startBy ? ` before ${time(acquire.startBy)}` : '';
   const nowBits = [];
   if (acquire) nowBits.push(`Add ${acquire.player.name}${projected(acquire.player)}${acquire.clock.deadline ? ` before ${formatKickoff(acquire.clock.deadline)}` : ''}. ${[roomText(acquire), costText(acquire, acquire.player)].filter(Boolean).join(' ')}`);
   if (prepare) nowBits.push(`Put ${q.name} into ${prepare.to} and ${prepare.with.name} into ${prepare.other}${prepare.by ? ` before ${time(prepare.by)}` : ''}: then ${prepare.in.name} can replace ${q.name}.`);
+  const own = !who || short ? null : alsoFor && both ? `${a.name} covers ${alsoFor.name}. If both are out, ${startText(bothSteps)}${by}.` : `${upper(startText(steps))}${by}.`;
   let out;
-  if (who && !short) out = alsoFor ? `${a.name} covers ${alsoFor.name}. If both are out, ${startText(bothSteps)}${by}.` : `${upper(startText(steps))}${by}.`;
-  else if (acquire) out = `${upper(startText(acquire.steps))}.`;
+  if (acquire) out = `${upper(startText(acquire.steps))}${addBy}.${own ? ` Without ${acquire.player.name}: ${alsoFor ? own : `${startText(steps)}.`}` : ''}`;
+  else if (own) out = helped ? `${own} If both are out, you also need ${helped.name} (see ${alsoFor.name}).` : own;
   else out = short ? `${a.name} can replace only one of ${alsoFor.name} and ${q.name}: if both are out, a slot stays empty.`
     : better ? `Nobody who plays later can take the ${slot} slot.` : `Nobody on your roster can take the ${slot} slot: it scores zero.`;
   const wait = better ? `${better.player.name}${projected(better.player)} plays ${who ? 'better, but ' : ''}before the news${better.kickoff ? `: for ${better.player.name} decide before ${time(better.kickoff)}` : ''}.` : null;
@@ -123,7 +125,7 @@ export function groupTitle({ kind, player: p }) {
 }
 // What to do in one league, in the order of doing it: [sentences]. `when` is the deadline, already in the sentences of an ifOut.
 export function groupRowLines({ type, job, fill }, now) {
-  if (type === 'change') return [`${swapTitle(job)}.`, job.reason === 'better' ? swapReason(job) : null, swapSteps(job), byWhen(job.clock, 'Do this')].filter(Boolean);
+  if (type === 'change') return [`${swapTitle(job)}.`, job.reason === 'better' ? swapReason(job).replace(/\.?$/, '.') : null, swapSteps(job), byWhen(job.clock, 'Do this')].filter(Boolean);
   if (type === 'add') return [`Add ${job.player.name}. ${pickupText(job)}`, byWhen(job.clock, 'Do this')].filter(Boolean);
   if (type === 'hole') {
     const none = job.player ? `Nobody on your roster can take the ${job.slot} slot.` : `Nobody on your roster can start at ${job.slot}.`;

@@ -5,19 +5,20 @@
 // (doneMoves): a tick in this app could be wrong, Sleeper's lineup cannot.
 
 import { MIN_GAP } from './rosterrank.js';
-import { parkedIds } from './advice.js';
+import { parkedIds, lateKey } from './advice.js';
 
 const first = (...times) => { const known = times.filter((t) => t != null); return known.length ? Math.min(...known) : null; };
 const ms = (date) => date?.getTime() ?? null;
 
 // leagues: [{ id, name, view, advice }] with view = adviceContext(facts) and advice = leagueAdvice(view)
 // hidden(leagueId, key): snoozed on that league's plan
-// -> { groups: [{ key, kind, player, must, deadline, gain, rows, fine }], todo, next, small }
+// -> { groups: [{ key, kind, player, must, deadline, gain, rows, fine }], todo, next, small, late }
 //   kind   'out' cannot play · 'unknown' no projection · 'ifOut' questionable · 'empty' slots · 'add' a free player · 'better' on the bench
 //   rows   [{ id, name, type: 'change'|'hole'|'ifOut'|'add', job, fill, now, must, deadline }]   now: something to do already
 //   fine   [{ id, name, where: 'bench'|'starts'|'parked' }]   also on that roster, nothing to do there
 //   todo   how many rows ask for something now, next: the first deadline among them; small: changes worth less than a claim, by league;
 //          one that an "if he is out" answer builds on is named, or that answer would speak of a lineup nobody has
+//   late   [{ id, name, players: [names] }]   would have moved, but their games have started: said, so that it is not taken for done
 export function acrossLeagues(leagues, { hidden = () => false } = {}) {
   const groups = new Map(), small = [];
   const add = (key, kind, player, row) => {
@@ -57,7 +58,9 @@ export function acrossLeagues(leagues, { hidden = () => false } = {}) {
   }
   // A free player worth a claim somewhere: then in every league where he is.
   const used = new Set([...groups.values()].flatMap((g) => g.rows.map((r) => r.fill && `${r.id}:${r.fill.key}`)).filter(Boolean));
-  const worth = ({ id, advice }) => advice.pickups.filter((u) => u.insist && u.out && !hidden(id, u.key) && !used.has(`${id}:${u.key}`));
+  // Two free players for the same slot are a choice, not two things to do: the better one.
+  const worth = ({ id, advice }) => advice.pickups.filter((u) => u.insist && u.out && !hidden(id, u.key) && !used.has(`${id}:${u.key}`))
+    .filter((u, i, all) => all.findIndex((x) => x.out.playerId === u.out.playerId) === i);
   const wanted = new Set(leagues.map((l) => worth(l)[0]?.player.playerId).filter(Boolean));
   for (const l of leagues) for (const u of worth(l)) {
     if (wanted.has(u.player.playerId)) add(`add:${u.player.playerId}`, 'add', u.player, { id: l.id, name: l.name, fill: null, type: 'add', job: u, now: true, must: true, deadline: ms(u.clock.deadline), gain: u.gain });
@@ -67,7 +70,8 @@ export function acrossLeagues(leagues, { hidden = () => false } = {}) {
     must: g.rows.some((r) => r.must), deadline: first(...g.rows.filter((r) => r.now).map((r) => r.deadline)), gain: Math.max(...g.rows.map((r) => r.gain)) }));
   list.sort((a, b) => b.must - a.must || (a.deadline ?? Infinity) - (b.deadline ?? Infinity) || RANK[a.kind] - RANK[b.kind] || b.gain - a.gain);
   const doing = list.flatMap((g) => g.rows).filter((r) => r.now);
-  return { groups: list, todo: doing.length, next: first(...doing.map((r) => r.deadline)), small };
+  const late = leagues.filter(({ id, view, advice }) => advice.late.size && !hidden(id, lateKey(view.lineupWeek, advice.late))).map(({ id, name, advice }) => ({ id, name, players: [...advice.late.values()] }));
+  return { groups: list, todo: doing.length, next: first(...doing.map((r) => r.deadline)), small, late };
 }
 const RANK = { out: 0, empty: 1, unknown: 2, ifOut: 3, add: 4, better: 5 };
 

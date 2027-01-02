@@ -11,7 +11,7 @@
 //
 // The list is written by tools/release-files.mjs. Do not edit it by hand.
 // <release>
-const RELEASE = 'a11da89072';
+const RELEASE = '53ef5579c5';
 const FILES = {
   './app.webmanifest': 'sha256-ct55+/eNXEr0fr/xK8gokAxNxsqoC9g4RVkQxUPjTkk=',
   './css/styles.css': 'sha256-Q4/pslT/qcxSTeryZvHPx3Pl3Nz1JatBCO8FzR1nMZs=',
@@ -25,11 +25,11 @@ const FILES = {
   './js/api/sleeper.js': 'sha256-WYlqj7XmeWVk1asPah0i6WdMhnxDzTh8Z4GUZ+oIHOM=',
   './js/data/constants.js': 'sha256-c/U7NylHTp2G7ARkhoWTE+uk+Hhlf9/knpQEDkemeLg=',
   './js/data/templates.js': 'sha256-PXfFL8T/nGFDCiXuhRbozj/rEuao1btrR33irmn8nmM=',
-  './js/lib/acrossleagues.js': 'sha256-b8yiYdkb4yt5WO/QU14KzM3jQEex4OInlHGVryyhrF8=',
-  './js/lib/actionplan.js': 'sha256-vqkiWxn1Jcor9EMI1f0Dmd0OTuawJ5qdJTY7wlU1CLU=',
-  './js/lib/advice.js': 'sha256-Szor9CtREIrTNuBs61hwjEshB7L07K5hkSFd1HisrIw=',
+  './js/lib/acrossleagues.js': 'sha256-d8she69gbJM9MqWV4vkgWsLdl3m2/2Jg675uXfcvrrY=',
+  './js/lib/actionplan.js': 'sha256-bJESZpX86244mPVlg2WY/Or2NdxJJB0lr/af6IZj4LY=',
+  './js/lib/advice.js': 'sha256-e7RKPILkQtHdST+Z6H8otfVGClBMSxNI2tSGzWKIo/I=',
   './js/lib/advicefacts.js': 'sha256-Oi5JKJdgkF3MlvmMEg05fcUoopXQh73w7EbBhY8Laqk=',
-  './js/lib/advicetext.js': 'sha256-O/MqtdzSW5BrbFrIerGatyhDmlTZcTilx903m7MHOUo=',
+  './js/lib/advicetext.js': 'sha256-2Fvyzr3+343p06Ylex6Z8sCpppL7eFycBgP1F/YuYl0=',
   './js/lib/alertconfig.js': 'sha256-Bm1zBNgQ7vMMTiCFQu+j14F6xk5yaqvXf/h3VsNqH5g=',
   './js/lib/asof.js': 'sha256-1O/T7K2IqTsNntOcsfaDSginkubxm9wgRuTKYjAOhjE=',
   './js/lib/autosync.js': 'sha256-yEsVQFEy5RyQVkC5O5N1ZRaRMsYhq787i5/bZ9Sgt6A=',
@@ -60,12 +60,12 @@ const FILES = {
   './js/main.js': 'sha256-vnsJy1bupVZ7kM/PtbZ1XRioZLx218AljbVY5xe9MFw=',
   './js/rankingsync.js': 'sha256-ZtdE1vgsddB/xKEJRA2K/tFZZhIg/XBClvZHbqDzVdY=',
   './js/refresh.js': 'sha256-fbFHzT00USscBruFJmNZzCZags8TlNuynotRJN0j/KI=',
-  './js/release.js': 'sha256-WqpvrY1fn3PV7yh2d0jZkAwGa4MLmiPOSF6t25g1zQI=',
+  './js/release.js': 'sha256-quStdE1qUD2FQ6ebkdJdY/SqR4b4ofl7lhIu6RdfWJM=',
   './js/rescue.js': 'sha256-/ficjbNoMim7XKD8KkPucp9EJMoASsPpPRRugXe5+vs=',
   './js/router.js': 'sha256-a1E/H3fhojzpGBwsU/Vqx1BveTd6ljfHT1TsOxpGdbg=',
   './js/store.js': 'sha256-Kud1iFJ1eevu3rLu+6/55t9zR37PeOs1uDfE3/saGbU=',
   './js/update.js': 'sha256-zjIjZZQbc9jVxpk9JkUu0tQiz+g33uIRTg8zSHiMtkQ=',
-  './js/views/acrossweek.js': 'sha256-6BhcrlIggRyHt1MHTd4bkqaV3Wo7+hpgOuxgKUPvXXI=',
+  './js/views/acrossweek.js': 'sha256-PUspv9RV54KMtTfSpuE9fWYjhRaIq2zlHbFEeMA9Rtc=',
   './js/views/commish.js': 'sha256-AVLYKjUzUqAd/DP7gRu8YVNsZMClFJzEqNdgdUp611I=',
   './js/views/components.js': 'sha256-NH1g8/WuhTh0M6Ztl2yxDKOeRAF5d9po8XUsBrynucY=',
   './js/views/draft.js': 'sha256-eicTDwcQT1iqJXNotVnUdfFY7LUQrFq63S8h8EJ8erc=',

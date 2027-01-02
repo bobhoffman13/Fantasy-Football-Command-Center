@@ -212,13 +212,16 @@ const openSlots = (line) => line.flatMap((id, i) => (!id || id === '0' ? [i] : [
 //       compare 'points' | 'rank', gain in that unit
 //   holes: [{ key, slot, player, reason: 'empty'|'idle'|'byChoice'|'unknown', clock }]   slots nobody on the roster can fill
 //   pickups: [{ key, player, slot, out, gain, gainKnown, compare, insist, room, drop, dropCost, standsFor, steps, moved, clock }]   best first, each on its own
-//   ifOut: [{ key, player, slot, kickoff, newsDue, newsRead, in, steps, gain, actBy, better, prepare, alsoFor, both, bothSteps, acquire, clock }]
+//   ifOut: [{ key, player, slot, kickoff, newsDue, newsRead, in, steps, gain, actBy, better, prepare, alsoFor, both, bothSteps, helped, acquire, clock }]
 //   lineup, startIds    Sleeper's lineup with the changes made, and who scores in it (the best lineup when none is set)
 //   late: Map id -> name   players whose game has started and who would otherwise have moved
 //   held: { oldWeek, oldList, noComparison }   how many pairs nobody can judge, and why
 //   gaps: [positions]   core positions the weekly file has no row for
 //   stale, byPoints, lockedIds
 // }
+// The same words for the same locked players in the plan and on the card with all leagues: put away once, put away in both.
+export const lateKey = (week, late) => `locked:${week ?? ''}:${[...late.keys()].sort().join(',')}`;
+
 export function leagueAdvice(input) {
   const ctx = input.inSeason === undefined ? adviceContext(input) : input;
   const judge = judgeOf(ctx), lockedIds = lockedIdsOf(ctx), opt = lineupOf(ctx), late = new Map();
@@ -323,12 +326,12 @@ function candidates(ctx, rankOf, fits = () => true) {
   });
 }
 
-// Is there a place for him, and if not, who goes? One order everywhere (lib/rosterrank.js).
+// Is there a place for him, and if not, who goes? One order everywhere (lib/rosterrank.js). adds: free places already promised to others
 //   room: 'open' | 'drop' | 'locked' everybody who could go is locked until the week is over | 'oldList' nobody is named from an old list | 'nobody'
-export function rosterRoom(ctx, add, { starts = [], out = null, standBy = new Map(), lockedIds = lockedIdsOf(ctx), minGap = undefined } = {}) {
+export function rosterRoom(ctx, add, { starts = [], out = null, standBy = new Map(), lockedIds = lockedIdsOf(ctx), minGap = undefined, adds = 0 } = {}) {
   const slots = ctx.league?.roster_positions || [], parked = parkedIds(ctx.myRoster);
   const active = ctx.myPlayers.filter((p) => !parked.has(p.playerId));
-  if (active.length < slots.length) return { room: 'open', drop: null, dropCost: null };
+  if (active.length + adds < slots.length) return { room: 'open', drop: null, dropCost: null };
   const startIds = new Set(starts);
   if (out) startIds.delete(out.playerId);
   const free = active.filter((p) => !startIds.has(p.playerId));
@@ -419,7 +422,7 @@ function ifOutOf(ctx, judge, line, lockedIds) {
     const job = { key: `ifout:${q.playerId}:${ctx.lineupWeek ?? ''}`, player: q, slot: starting[at], kickoff, newsDue,
       newsRead: newsDue != null && ctx.now >= newsDue && ctx.injuriesAt >= newsDue, // read after the lists were due, and he is still not listed as out
       in: wait?.in || null, steps: wait?.steps || [], gain: wait && judge.byPoints ? projOf(wait.in) : null,
-      actBy: clock.deadline?.getTime() ?? null, better, prepare, alsoFor: null, both: null, bothSteps: [], acquire: null, clock, then };
+      actBy: clock.deadline?.getTime() ?? null, better, prepare, alsoFor: null, both: null, bothSteps: [], helped: null, acquire: null, clock, then };
     const first = wait && spoken.get(wait.in.playerId);
     if (first) { // one man cannot replace two
       const rest = without(q, [first.player], first.line, then);
@@ -439,7 +442,11 @@ function acquireFor(ctx, judge, line, startIds, ifOut, pickups) {
   // Slots that stay empty anyway are somebody else's problem (holes, pickups): only his own slot counts here.
   const at = starting.map((_, i) => i).filter((i) => startIds.has(line[i]));
   const slots = at.map((i) => starting[i]), current = at.map((i) => line[i]), idle = new Set(line.filter((id) => !current.includes(id)));
+  let adds = pickups[0]?.room === 'open' ? 1 : 0; // one free place is not promised twice
   for (const job of ifOut) {
+    const helper = ifOut.find((j) => j.acquire && j.player === job.alsoFor);
+    // Somebody is added for the other one already: then the man on the bench is free for this one.
+    if (helper && !job.both && job.steps.length === 1 && helper.acquire.steps.length === 1) { job.helped = helper.acquire.player; continue; }
     const needed = !job.in || (job.alsoFor && !job.both);
     const waits = (p) => { const k = kickoffOf(ctx, p); return job.newsDue == null || k == null || k > Math.max(job.newsDue, ctx.now); };
     const free = candidates(ctx, rankOf, (p) => !p.questionable && !named.has(p.playerId) && waits(p) && !(clockOn(ctx) && byeEvidence(ctx, p))
@@ -450,11 +457,13 @@ function acquireFor(ctx, judge, line, startIds, ifOut, pickups) {
       .find((u) => (needed ? !u.displaced : judge.byPoints && u.displaced?.playerId === job.in.playerId && u.gain >= CLAIM_GAIN));
     if (!best) continue;
     const steps = movesInto(starting, line, [line.indexOf(job.player.playerId)], best.player, byId, job.then);
-    const room = rosterRoom(ctx, best.player, { starts: [...startIds, ...gone], standBy });
+    const room = rosterRoom(ctx, best.player, { starts: [...startIds, ...gone], standBy, adds });
     // Nobody can go for him in time: no advice. And for a mere "better than your own man" nobody of value goes.
     if (!steps || room.room === 'locked' || (!needed && !(room.room === 'open' || (room.room === 'drop' && !(room.dropCost >= MIN_GAP) && !room.standsFor)))) continue;
-    if (room.drop) gone.add(room.drop.playerId);
+    if (room.drop) gone.add(room.drop.playerId); else if (room.room === 'open') adds++;
     named.add(best.player.playerId);
-    job.acquire = { player: best.player, steps, gain: judge.byPoints ? projOf(best.player) : null, ...room, clock: clockCheck(ctx, [best.player, room.drop].filter(Boolean)) };
+    job.acquire = { player: best.player, steps, gain: judge.byPoints ? projOf(best.player) : null, ...room, // He is of use only until the questionable man's own kick-off: then the slot is locked.
+      clock: clockCheck(ctx, [best.player, room.drop, job.player, ...steps.map((s) => s.player)].filter((p, i, all) => p && all.indexOf(p) === i)),
+      startBy: clockCheck(ctx, [job.player, ...steps.map((s) => s.player)]).deadline?.getTime() ?? null };
   }
 }

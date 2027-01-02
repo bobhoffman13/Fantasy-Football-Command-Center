@@ -15,7 +15,7 @@
 //
 // Pure + deterministic so it can be unit-tested. home.js gathers the live inputs.
 
-import { adviceContext, leagueAdvice, rosterRoom, clockCheck, weeklyIsCurrent, primaryPos } from './advice.js';
+import { adviceContext, leagueAdvice, rosterRoom, clockCheck, weeklyIsCurrent, primaryPos, lateKey } from './advice.js';
 import { swapTitle, swapSteps, whyIdle, holeText, pickupText, clockWarning, roomText, costText, ifOutTitle, ifOutLines } from './advicetext.js';
 import { formatKickoff } from './gameclock.js';
 import { MIN_GAP } from './rosterrank.js';
@@ -241,9 +241,8 @@ function genLockNotice(ctx) {
   const { late } = ctx.advice;
   if (!ctx.inSeason || !late.size) return [];
   const names = [...late.values()];
-  const ids = [...late.keys()].sort().join(',');
   return [{
-    key: `locked:${ctx.lineupWeek ?? ''}:${ids}`, category: 'lineup', horizon: 'now', must: false,
+    key: lateKey(ctx.lineupWeek, late), category: 'lineup', horizon: 'now', must: false,
     title: `Too late to change: ${names.join(', ')}`,
     detail: `${names.length > 1 ? `The games of ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]} have` : `${names[0]}'s game has`} started: locked in Sleeper, so no move involving ${names.length > 1 ? 'them' : 'him'} can be made this week.`,
     why: ['A locked player cannot leave a starting slot, and cannot be moved into one.'],
@@ -350,7 +349,7 @@ function genIfOut(ctx) {
   // Only where there is something to do: now, or when the news comes.
   return ctx.advice.ifOut.filter((job) => !job.newsRead && (job.in || job.acquire || job.better)).map((job) => {
     const t = ifOutLines(job, ctx.now), { player: q, in: a, acquire, clock } = job;
-    const covered = !!a && !(job.alsoFor && !job.both);
+    const covered = !!a && !(job.alsoFor && !job.both && !job.helped);
     const size = ctx.advice.byPoints ? (q.weekly?.proj ?? 0) : 8;
     return {
       key: job.key, category: 'ifout', horizon: 'now', must: false, playerId: `ifout:${q.playerId}`, ask: { playerId: q.playerId, name: q.name }, // the owner may know before Sleeper does

@@ -33,6 +33,26 @@ database unused (well under 1 MB) until this version returns and prunes them aft
 loads the app from the site, once.
 Tested in both directions with data written by the earlier version: `test/smoke/offline.mjs`.
 
+## Measured, before and after
+Five invented leagues, a player list of real size, Chromium in phone size with the processor 6 times slower, median of 3, seconds after opening. Before is `78b50c6`, after is `01c22ad`.
+"Advice" is the plan of an opened league card. Made on a PC: the differences count, not the exact figures. Not measured on an iPhone.
+
+| Situation | Leagues visible, before | after | Advice, before | after | Requests, before | after |
+|---|---|---|---|---|---|---|
+| First visit ever | 0.6 | 0.6 | 2.8 | 2.3 | 83 | 148 |
+| Again the same day | 0.6 | 0.3 | 1.5 | 1.4 | 75 | 19 |
+| First time that day (new player list) | 0.6 | 0.3 | 3.2 | 2.1 | 77 | 20 |
+| Slow line (1 Mbit/s, 400 ms) | 4.1 | 0.7 | 5.1 | 1.8 | 75 | 19 |
+| Slow line, new player list | 4.1 | 0.7 | 17.7 | 1.9 | 77 | 20 |
+| No connection | never, error after 0.3 | 0.3 | never | 1.2 | 2 | 0 |
+| Connection that never answers | never, blank | 1.1 | never | 2.1 | 2 | 19 |
+| The same, back after 20 s | 20.6 | 1.1 | 21.5 | 2.0 | 75 | 19 |
+| Sleeper down | never, error after 0.6 | 0.4 | never | 1.3 | 59 | 19 |
+| Sleeper never answers | never, error after 10.5 | 1.1 | never | 2.1 | 59 | 20 |
+| FantasyCalc never answers, its values old | 0.6 | 0.3 | never within 30 s | 1.3 | 78 | 20 |
+
+Early screens rest on the copy on the phone and say so until Sleeper has answered. The first visit asks for more files because the complete copy is loaded in the background.
+
 ## Checks
 | What | Where |
 |---|---|

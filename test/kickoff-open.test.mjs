@@ -15,7 +15,8 @@ mk('fOpen', 202, 'RB', 'NYJ'); mk('fEarly', 203, 'RB', 'LV'); mk('qBench', 5, 'Q
 for (let i = 0; i < 6; i++) mk(`o${i}`, 100 + i, 'WR', 'KC');
 const n = (id) => P[id].full_name;
 const opp = { players: Object.keys(P).filter((k) => k[0] === 'o') };
-const rank = (ids) => ids.map((id, i) => ({ rank: i + 1, name: n(id), pos: P[id].position, team: P[id].team, lifetimeValue: 5000 - 100 * i }));
+// Ten spots between two players: a gap under 5 is no reason for a pickup.
+const rank = (ids) => ids.map((id, i) => ({ rank: 10 * i + 1, name: n(id), pos: P[id].position, team: P[id].team, lifetimeValue: 5000 - 100 * i }));
 const HOUR = 3600e3, MIN = 60e3;
 
 // Fourteen games (4 byes) of the harness week (2027 week 10). `early` teams kick off `kick` from the real clock, all others a day later.
@@ -319,7 +320,7 @@ test('Lineup: a player on bye per a file covering the league has no game and no 
   assert.match(pickup(wide), new RegExp(`${n('fEarly')}`), 'the pickup is offered');
   assert.doesNotMatch(pickup(wide), /Kick-off times unavailable/, 'his bye is known from the file, as on Home');
   const small = await byeLineup(['DEN', 'BUF', 'LV']);
-  assert.match(pickup(small), /Kick-off times unavailable/, 'a small file cannot say who is on bye');
+  assert.match(pickup(small), /No game found for .* this week \(bye\?\): check Sleeper/, 'a small file cannot say who is on bye');
 });
 
 test('Lineup: leaving the screen while a load is still running installs no watcher afterwards', async () => {

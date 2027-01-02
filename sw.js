@@ -11,7 +11,7 @@
 //
 // The list is written by tools/release-files.mjs. Do not edit it by hand.
 // <release>
-const RELEASE = '9aeb3bd9c8';
+const RELEASE = '3a1b8edc67';
 const FILES = {
   './app.webmanifest': 'sha256-ct55+/eNXEr0fr/xK8gokAxNxsqoC9g4RVkQxUPjTkk=',
   './css/styles.css': 'sha256-SFtEEV/ga0l+Tq+t4oI9roayNxHHcXMN9QKT/mw2wbQ=',
@@ -25,9 +25,10 @@ const FILES = {
   './js/api/sleeper.js': 'sha256-WYlqj7XmeWVk1asPah0i6WdMhnxDzTh8Z4GUZ+oIHOM=',
   './js/data/constants.js': 'sha256-c/U7NylHTp2G7ARkhoWTE+uk+Hhlf9/knpQEDkemeLg=',
   './js/data/templates.js': 'sha256-PXfFL8T/nGFDCiXuhRbozj/rEuao1btrR33irmn8nmM=',
-  './js/lib/actionplan.js': 'sha256-YwgQ0GAJf3wK9oKabzcbve8Nex+sWd1KLJhgW4mqpPQ=',
+  './js/lib/actionplan.js': 'sha256-BAf5O91fpL6JNXmgpSxU/h3SXPouMPlbvZNVObu6RdM=',
   './js/lib/advice.js': 'sha256-PzFzOW3wxj+uhkjzInqzMy7jo1zvacPn7hGMgDdEP9k=',
-  './js/lib/advicetext.js': 'sha256-rL1+o8rDHD23ZDVS18Oi34/Bmv/fqSfGiPU+YjiyjT0=',
+  './js/lib/advicefacts.js': 'sha256-cqGHTqqkH3dZJiM1FvqAMMTLHgzp8P71ovWGwoSOzVU=',
+  './js/lib/advicetext.js': 'sha256-KWAfIMvfgeqfxfW65+mSAvZ89PHSLAMnuKe0JTU6Dyw=',
   './js/lib/alertconfig.js': 'sha256-Bm1zBNgQ7vMMTiCFQu+j14F6xk5yaqvXf/h3VsNqH5g=',
   './js/lib/asof.js': 'sha256-1O/T7K2IqTsNntOcsfaDSginkubxm9wgRuTKYjAOhjE=',
   './js/lib/autosync.js': 'sha256-yEsVQFEy5RyQVkC5O5N1ZRaRMsYhq787i5/bZ9Sgt6A=',
@@ -58,7 +59,7 @@ const FILES = {
   './js/main.js': 'sha256-vnsJy1bupVZ7kM/PtbZ1XRioZLx218AljbVY5xe9MFw=',
   './js/rankingsync.js': 'sha256-ZtdE1vgsddB/xKEJRA2K/tFZZhIg/XBClvZHbqDzVdY=',
   './js/refresh.js': 'sha256-fbFHzT00USscBruFJmNZzCZags8TlNuynotRJN0j/KI=',
-  './js/release.js': 'sha256-zMWIUJdBnbGPleVk3dAdslTGv0A06twF9iLC7V7/LDs=',
+  './js/release.js': 'sha256-/5e2IV7d6I5/u8f0cg7TNXzni8jl3vurlDONqzXEJZM=',
   './js/rescue.js': 'sha256-/ficjbNoMim7XKD8KkPucp9EJMoASsPpPRRugXe5+vs=',
   './js/router.js': 'sha256-a1E/H3fhojzpGBwsU/Vqx1BveTd6ljfHT1TsOxpGdbg=',
   './js/store.js': 'sha256-XRMi22NhTvF80ulzc36OH2WAyaNoDFBnlP53qy+GsOo=',
@@ -69,7 +70,7 @@ const FILES = {
   './js/views/freeagents.js': 'sha256-pCHXdxYir1uE3aVVhpsLm/sUu+UXci5FELHOghIck04=',
   './js/views/home.js': 'sha256-b1MOfQfYHtrMdDBfEwcECyxP2M8MfK5ouKRCTZSbO50=',
   './js/views/leagues.js': 'sha256-rrV/QoFuATuS6rMVggQPh6CDcRGKjV70R3g1GYhM46Y=',
-  './js/views/lineupview.js': 'sha256-FgushW91MpzD3q5cxZKEk3AJH3vXsmwCK6CwTv+fVyY=',
+  './js/views/lineupview.js': 'sha256-gsfpxpZbOaPitE2Tt8Sjn3TzEdBxPN4j7XVPtQxzFb8=',
   './js/views/matchup.js': 'sha256-kYdUu+MtuIRG92quKLQVAvXTzvfJUUjxnd0pouC77CY=',
   './js/views/overview.js': 'sha256-XqLrV2rFTWAcNkOFBwryGlfcCmOdnzaecMyxQuGR6oY=',
   './js/views/playoffrace.js': 'sha256-/QPjLAsKW812D7L93uMS+m9RcGd8h8SczJTBD17gmGQ=',

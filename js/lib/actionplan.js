@@ -16,7 +16,7 @@
 // Pure + deterministic so it can be unit-tested. home.js gathers the live inputs.
 
 import { adviceContext, leagueAdvice, rosterRoom, clockCheck, weeklyIsCurrent, primaryPos } from './advice.js';
-import { swapTitle, swapSteps, whyIdle, clockWarning, roomText, costText, ifOutTitle, ifOutLines } from './advicetext.js';
+import { swapTitle, swapSteps, whyIdle, holeText, clockWarning, roomText, costText, ifOutTitle, ifOutLines } from './advicetext.js';
 import { formatKickoff } from './gameclock.js';
 import { MIN_GAP } from './rosterrank.js';
 import { starterTargets } from './draftstrategy.js';
@@ -261,7 +261,7 @@ function genUnfilledSlots(ctx) {
       return {
         key, must: false, category: 'lineup', horizon: 'now',
         title: `Check ${p.name}: no projection this week`,
-        detail: `${p.name} is not in your weekly file (ranked past its end, or the name did not match), so nobody can compare him. Nobody else on your roster can start at ${slot}.`,
+        detail: holeText({ slot, player: p, reason }),
         why: ['He may well play; the file just does not say how much.'],
         nowImpact: 0.6, futureImpact: 0, cta: { label: 'Open lineup', view: 'lineup' },
       };
@@ -269,9 +269,7 @@ function genUnfilledSlots(ctx) {
     const fill = {
       key, must: reason !== 'byChoice', category: 'lineup', horizon: 'now',
       title: `Fill your empty ${slot} slot`,
-      detail: p
-        ? `${p.name} ${whyIdle(p)}, and nobody else on your roster can start at ${slot}.`
-        : `Nobody on your roster can start at ${slot} this week — that slot scores zero unless you add someone.`,
+      detail: holeText({ slot, player: p, reason }),
       why: ['An unfilled starting slot is the single most expensive thing on a roster.'],
       nowImpact: 1, futureImpact: 0, cta: { label: 'Find a free agent', view: 'freeagents' },
     };

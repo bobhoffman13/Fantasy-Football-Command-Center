@@ -55,6 +55,14 @@ export const startText = (steps) => [...steps.slice(0, -1).map((s) => `put ${s.p
 const projected = (p) => (p?.weekly?.proj != null ? ` (${p.weekly.proj.toFixed(1)} projected)` : '');
 const upper = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
+// --- what nobody on the roster can solve ---
+export function holeText({ slot, player: p, reason }) {
+  if (!p) return `Nobody on your roster can start at ${slot} this week — that slot scores zero unless you add someone.`;
+  return reason === 'unknown' ? `${p.name} is not in your weekly file (ranked past its end, or the name did not match), so nobody can compare him. Nobody else on your roster can start at ${slot}.`
+    : `${p.name} ${whyIdle(p)}, and nobody else on your roster can start at ${slot}.`;
+}
+export const gapsText = (gaps) => `Your weekly rankings have no ${gaps.join(', ')}: a file is missing. Your starters at ${gaps.join(', ')} who can play are left alone until you add it.`;
+
 // --- pickups ---
 // What has to go to make room, as a sentence without a leading space.
 export function roomText({ room, drop, standsFor }) {

@@ -11,7 +11,8 @@ mk('fLocked', 201, 'RB', 'LV'); mk('fOpen', 202, 'RB', 'MIA'); mk('fWr', 203, 'W
 for (let i = 0; i < 6; i++) mk(`o${i}`, 100 + i, 'WR', 'KC');
 const n = (id) => P[id].full_name;
 const opp = { players: Object.keys(P).filter((k) => k[0] === 'o') };
-const rank = (ids) => ids.map((id, i) => ({ rank: i + 1, name: n(id), pos: P[id].position, team: P[id].team, lifetimeValue: 5000 - 100 * i }));
+// Ten spots between two players: a gap under 5 is no reason for a pickup.
+const rank = (ids) => ids.map((id, i) => ({ rank: 10 * i + 1, name: n(id), pos: P[id].position, team: P[id].team, lifetimeValue: 5000 - 100 * i }));
 
 // Invented games for the harness week (2027 week 10). `started`: teams whose game kicked off an hour ago.
 function games(started, finished = []) {
@@ -25,7 +26,7 @@ function games(started, finished = []) {
 async function tab({ starters, players, ids, locked, finished, scores }) {
   await setWorld({ players: P, rankings: rank(ids), rosters: [{ players, starters }, opp], league: { roster_positions: ['QB', 'RB', 'FLEX', 'BN', 'BN'] } });
   extraRoutes.length = 0;
-  extraRoutes.push([/api\.sleeper\.com\/scores\/nfl\/regular\/2027\/10$/, scores === undefined ? games(locked, finished) : scores]);
+  extraRoutes.push([/api\.sleeper\.com\/scores\/nfl\/regular\/2027\/10$/, scores === undefined ? games(locked, finished) : scores?.()]);
   const v = await renderView('lineupview');
   return {
     text: v.text().replace(/\s+/g, ' '),
@@ -38,7 +39,8 @@ test('a locked starter in FLEX stays there: the unlocked bench RB goes into the 
   const ids = ['q1', 'rL', 'rB', 'rX', 'w1'];
   const common = { starters: ['q1', 'rX', 'rL'], players: ['q1', 'rL', 'rX', 'rB'], ids };
   const free = await tab({ ...common, locked: [] });
-  assert.match(free.slots[1], new RegExp(n('rL')), 'without locks the best back takes the RB slot');
+  assert.match(free.slots[2], new RegExp(n('rL')), 'without locks too: nobody moves who does not have to');
+  assert.match(free.slots[1], new RegExp(n('rB')));
   const t = await tab({ ...common, locked: ['DEN'] });
   assert.match(t.slots[2], new RegExp(n('rL')), 'rL stays in FLEX');
   assert.match(t.slots[1], new RegExp(n('rB')), 'rB takes the RB slot');
@@ -63,8 +65,9 @@ test('without kick-off data the pickup card warns once, and nothing else changes
 
 test('a free agent whose kick-off is unknown (his game is not in the list) is offered with the warning', async () => {
   const ids = ['q1', 'fOpen', 'rL', 'rX', 'w1'];
-  const scores = games([]).filter((g) => g.metadata.home_team !== 'MIA'); // 7 games: too few to call a missing team a bye
+  const scores = () => games([]).filter( // made after setWorld, which moves the clock
+    (g) => g.metadata.home_team !== 'MIA'); // 7 games: too few to call a missing team a bye
   const t = await tab({ starters: ['q1', 'rL', 'rX'], players: ['q1', 'rL', 'rX', 'w1'], ids, scores });
   assert.match(t.pickup, new RegExp(n('fOpen')));
-  assert.match(t.pickup, /Kick-off times unavailable: check Sleeper before changing/);
+  assert.match(t.pickup, new RegExp(`No game found for ${n('fOpen')} this week \\(bye\\?\\): check Sleeper before changing`));
 });

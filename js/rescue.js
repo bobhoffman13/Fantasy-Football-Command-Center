@@ -4,8 +4,9 @@
 (function () {
   var WAIT = 12000, KEY = 'ffcc:rescued';
   var PATIENCE = 8000;
-  // The header: an app from before this file existed never says that it has started, but it does draw its screen.
-  function started() { return window.__ffccStarted === true || !!document.querySelector('.app-header'); }
+  // The header: an app from before this file existed never says that it has started, but it does draw its screen. One that says
+  // that it is starting (js/main.js) has to say that it has started too.
+  function started() { return window.__ffccStarted === true || (!window.__ffccBooting && !!document.querySelector('.app-header')); }
   function reset(byItself) {
     var late = new Promise(function (_, no) { setTimeout(function () { no(new Error('no answer')); }, PATIENCE); });
     return Promise.race([fetch('./sw.js', { cache: 'no-store' }), late]).then(function (r) {

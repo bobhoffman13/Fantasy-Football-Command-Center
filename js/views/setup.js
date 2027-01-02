@@ -513,7 +513,7 @@ function dangerSection(rerender) {
 // --- which version of the app this is ---
 
 const UPDATE_SAYS = {
-  ready: 'A new version is ready: tap Update below.', current: 'This is the newest version.',
+  ready: 'A new version is ready: tap Update below, or close the app and open it again.', current: 'This is the newest version.',
   failed: 'Could not check. Try again with a better connection; this version keeps working.', none: 'This browser does not keep a copy of the app: reload the page for the newest version.',
 };
 function versionSection() {

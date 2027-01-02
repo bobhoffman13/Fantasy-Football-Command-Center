@@ -57,9 +57,10 @@ body {
 }
 .strip[hidden] { display: none; }
 .strip-warn { background: var(--warn); color: #1a1206; }
-.strip .btn { flex: none; }
+.strip-btns { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.strip-btns:empty { display: none; }
 .strip-warn .btn { background: #1a1206; border-color: #1a1206; color: #ffe1b0; }
-.has-strip .app-content { padding-bottom: 150px; }
+.has-strip .app-content { padding-bottom: 180px; }
 .has-strip .toast-host { bottom: calc(140px + var(--safe-bottom)); }
 
 /* Content */

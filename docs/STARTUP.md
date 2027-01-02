@@ -16,7 +16,7 @@ Branch `lead/phase0-startup`, built on release `78b50c6`. Not released: a push t
    inactive lists are out: it knows when they are due, and when it last read the injuries. Nothing else.
 5. **A screen left open** asks for the rosters again after 20 minutes, without a copy standing in meanwhile, and looks again at every kick-off and 90 minutes before it. It is painted again only when the
    advice has changed.
-6. **New versions** load in the background. "A new version of the app is ready. Update" appears; without a tap it takes over when the app goes to the
+6. **New versions** load in the background. "A new version of the app is ready. Update" appears, also beside another message (the new version may be the cure for it); without a tap it takes over when the app goes to the
    background and nothing is being typed, refreshed or replaced. A message to a league and the players picked for a trade are there again afterwards. Setup shows the version and has "Check for a new version".
 
 Limits. Sleeper asks for the player list (injuries) at most once a day, so the app does not load it more often by itself; Refresh loads it when it is older than 10

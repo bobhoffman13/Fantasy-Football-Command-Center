@@ -11,7 +11,9 @@ do not ask the owner to repeat them, and keep both up to date. Approved scope is
 python3 -m http.server 8080            # then open port 8080 on localhost; calls the live public Sleeper API (read-only)
 node --test "test/**/*.test.mjs"       # all checks; must pass before pushing
 node --test test/rosterrank.test.mjs   # one file
+node tools/release-files.mjs           # after ANY change to a file of the app (index.html, css, icons, js): phones refuse a release whose list in sw.js is wrong
 ```
+Service worker, offline copies, how old advice may be, way back: `docs/STARTUP.md`.
 
 ## Branches and release
 Work on branches; **a push to `main` publishes the site** (GitHub Pages). Merging to main is a release and needs the owner's yes.

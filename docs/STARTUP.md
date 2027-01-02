@@ -1,0 +1,44 @@
+# How the app starts, and how old what it shows may be
+
+Branch `lead/phase0-startup`, built on release `78b50c6`. Not released: a push to `main` publishes, and that needs the owner's yes.
+
+## What it does
+1. **The app's own files** come from one complete copy on the phone (`sw.js`). Every file of a release has a fingerprint; a release counts only
+   when all of them have arrived and match. A release that arrives halfway is thrown away and the one before stays in use.
+2. **Sleeper's last answers** (week, leagues, rosters, managers, matchups, kick-offs) are kept on the phone with the time Sleeper gave them
+   (`js/api/kept.js`). Sleeper gets 0.8 seconds. Then the copy stands in, and Sleeper's answer replaces it when it comes.
+3. **A line above the tab bar**, on every screen, says so for as long as an old copy is in use: "Asking Sleeper… Leagues and rosters are from 8:10 AM",
+   "Sleeper does not answer", "No connection". It asks again by itself after 15, 30, 60 and then every 120 seconds, and at once when the connection is back.
+4. **Plan and lineup** say what their advice rests on (`js/lib/asof.js`): rosters older than 20 minutes, injuries read before the inactive players of the next
+   kick-off were due (90 minutes before), or on game day injuries older than 6 hours. Each such move carries "Not confirmed: …". The app never says that the
+   inactive lists are out: it knows when they are due, and when it last read the injuries. Nothing else.
+5. **A screen left open** asks for the rosters again after 20 minutes and looks again at every kick-off and 90 minutes before it. It is painted again only when the
+   advice has changed.
+6. **New versions** load in the background. "A new version of the app is ready. Update" appears; without a tap it takes over when the app goes to the
+   background and nothing is being typed or refreshed. Setup shows the version and has "Check for a new version".
+
+Limits. Sleeper asks for the player list (injuries) at most once a day, so the app does not load it more often by itself; Refresh loads it when it is older than 10
+minutes. Trade values (FantasyCalc) keep their own 6 hours and are dated in the plan. Advice screens other than plan and lineup have the line above the tab bar only.
+
+## Rules for changes
+- After any change to a file of the app: `node tools/release-files.mjs` (writes the list in `sw.js` and `js/release.js`). `test/release.test.mjs` fails otherwise, and a phone would
+  refuse the release.
+- A new kind of answer that a main screen needs without a connection: add its address to `KEPT` in `js/api/sleeper.js`.
+- Anything that shows an old answer must use the time Sleeper gave it (`whenRead`), never the time of the newest list.
+
+## Way back
+Revert the merge on `main` and push. The earlier `sw.js` (network first, cache `ffcc-v1`) comes back with it; phones find it in the background at their next visit, it takes over by itself and
+removes the copies of this version. Rankings, settings, tokens and choices are stored as before and are not touched in either direction. The kept answers stay in the
+database unused (well under 1 MB) until this version returns and prunes them after 30 days. Should a release not start at all, `js/rescue.js` removes the copy of the app's files after 12 seconds and
+loads the app from the site, once.
+Tested in both directions with data written by the earlier version: `test/smoke/offline.mjs`.
+
+## Checks
+| What | Where |
+|---|---|
+| Copies, patience, ages, pruning | `test/kept-answers.test.mjs`, `test/asof.test.mjs` |
+| The real start on a silent or dead line, touch and typing, asking again | `test/stale-start.test.mjs` |
+| Screens left open: 20 minutes, 90 minutes before kick-off, kick-off | `test/kickoff-open.test.mjs` |
+| Worker: whole or not at all, which files, which copies go | `test/audit/platform/static.test.mjs`, `test/release.test.mjs` |
+| Real browser and worker: no connection, silent line, half a release, update, step up, way back, a release that cannot start | `test/smoke/offline.mjs` |
+| Times | `node test/perf/startup.mjs [folder]` (the same tool measured the release before) |

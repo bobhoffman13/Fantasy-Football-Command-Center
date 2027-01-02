@@ -196,6 +196,8 @@ js/
   router.js           Hash router
   activity.js         Cross-league transaction polling (stable-deps, race-guarded)
   api/sleeper.js      Sleeper client (in-flight dedup, 5-min cache, 24h player cache)
+  api/kept.js         Sleeper's last answers on the phone, with their age (docs/STARTUP.md)
+  update.js           New versions of the app (the service worker is sw.js)
   lib/                csv, fuzzy match, lineup optimizer, weekly sets, playoff math/sim/message, idb, players, league, format, dom
   data/               constants, message templates
   views/              home, leagues(+roster/matchup/freeagents/lineup/waivers/overview), commish, tools, setup

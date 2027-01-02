@@ -3,7 +3,7 @@
 Updated 2027-01-01. Newest facts only; history is in git. **The newest status is on branch `lead/next`** (from main).
 
 ## Now
-- **In progress: Sprint 8, final refinement of the chosen "combined" design (scope N).** The owner chose that concept on 2027-01-01. Prototype only; nothing of it is in the app and nothing of it may go there yet.
+- **Sprint 8 (scope N) is delivered and waits for the owner's decision:** is the refined "combined" design the one to build, and may phases 0 and 1 of the production plan begin. Prototype only; nothing of it is in the app and nothing of it may go there without that yes.
 - Nothing waits for release. The PC clone and both refresh units run `78b50c6`, the same as `main`.
 - `lead/next` also holds the hidden `#/tradelab` dynasty GM (My team, Moves, Offers, Targets; same code as `prototypes/dynasty`). Experiment, not in the candidate.
 - Live: `main` = `78b50c6` (RC1 to RC5 of 2026-12-26; freshness, refresh from the phone, connection test, 2026-12-31). Published by GitHub Pages; **every push to main goes live**.
@@ -58,7 +58,16 @@ Updated 2027-01-01. Newest facts only; history is in git. **The newest status is
   - Workspace: private, `~/.local/share/ffcc-private/design-round6/` (the brief is there word for word). Sprints 6 and 7 stay unchanged there for comparison, apart from the seven corrections in the sprint 7 copies.
   - Done: packaging (751 files, two ZIPs, gallery section), the seven corrections (looked at before and after), readability over pictures measured from pixels for all three prototypes: combined no weak
     text, the second concept has small league names at 3.4:1.
-  - Next: inventory of the present app, classification of every statement, photography standard, design system, the refined prototype, tests, six reviews, documents.
+  - **Delivered 2027-01-01**, all in the private workspace under `delivery/`: the interactive prototype (every screen, sixteen days of the year, any number of leagues), a 53-page visual PDF, before and after with
+    sprint 7, ten short films, the working design system, a map of all 212 functions of the present app (0 missing), the photography standard, a classification of 66 kinds of statement, the review summary, the
+    production plan with sizes, risks and the way back, a ZIP, and a section in the private gallery (built and checked on this computer).
+  - Checked in Chromium: 33,353 pages in seven runs at 320 to 430 points and 100 to 200 % text; 1,262 button presses; the same advice compared on 3,443 pages in 51 states, no contradiction; speed with a slow line
+    and a slow processor; all pictures blocked. A slow first screen was found by the speed test and corrected (3,301 pages identical before and after).
+  - Reviews: six in the first round (none approved the first version), two new ones after the corrections. No blocker left; the last four large findings were corrected and checked by the lead, not reviewed a third time.
+  - **Not run:** Safari, a real iPhone, a screen reader. They count as open, not as passed.
+  - Blocked and left: a download of further free photo candidates (refused by the private-data guard); the written report file of the last reviewer (same guard; its findings are in the summary).
+  - Plan in one line: 0 safe ground (starts on a bad line, switch between old and new design), 1 the advice rules once, 2 Today and lineups, 3 players and rankings, 4 season and league, 5 trades, 6 drafts,
+    7 new design as the normal one, 8 old one removed, R research pieces each with their own yes. $0 a month.
 - **M. Authentic NFL identity: sources, rights, coverage and prototypes** (owner, 2027-01-01). Research and isolated prototypes: which pictures, logos and colours may be used, on which terms; ID mapping
   and measured coverage; fallbacks; the same twelve scenarios in both sprint 6 concepts with and without real identity, a combined concept if the evidence supports it; independent review; provider
   ranking, integration architecture, comparison PDF, recommendation. Preferred cost $0. Also allowed: the seven held corrections and the readability check of sprint 6, as far as the safeguards permit.
@@ -371,7 +380,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Up to 2026-12-12, before the import: everything listed in `docs/PROJECT.md` under "What it does today".
 
 ## Next
-1. N: finish sprint 8 (see Approved scope), then the owner decides about a phased production build.
+1. The owner decides about sprint 8 and a phased production build (phases 0 and 1 first). Until then nothing of N is built in the app.
 2. Sprint 5's 37 decisions.
 
 ## Roadmap detail
@@ -380,6 +389,7 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
+- **Sprint 8, 2027-01-01:** the decision above, and a look at the prototype on the iPhone (list of ten things only the phone can show: `docs/TESTS.md` in the private workspace).
 - **Private gallery, 2027-01-01:** Tailscale sign-in on the PC (`preview.sh login`, then `serve`), so that the prototypes open on the phone.
 - **J, 2026-12-31:** enter the PC's address in Setup on the phone and try "Refresh Dynasty Rankings". The other projects' unconfined Tailscale
   nodes: passed to Development HQ on the owner's request.

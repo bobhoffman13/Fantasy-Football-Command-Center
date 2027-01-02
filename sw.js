@@ -11,18 +11,18 @@
 //
 // The list is written by tools/release-files.mjs. Do not edit it by hand.
 // <release>
-const RELEASE = '7efe533db0';
+const RELEASE = '8d65015a07';
 const FILES = {
   './app.webmanifest': 'sha256-ct55+/eNXEr0fr/xK8gokAxNxsqoC9g4RVkQxUPjTkk=',
   './css/styles.css': 'sha256-SFtEEV/ga0l+Tq+t4oI9roayNxHHcXMN9QKT/mw2wbQ=',
   './icons/icon-180.png': 'sha256-/8NqtAgG539Fl6tvF+o5ny3lrAA9osrs85Sf/NqoJ/w=',
   './icons/icon-512.png': 'sha256-km+SQiOfV/yphBeyXofI3WmoRuvrJJKy70G1wOe5Wy8=',
   './icons/icon.svg': 'sha256-vlhdxGwcXvaJvx1ZuWEhCYFlqgVZy4GT/KtyNIW6V+Q=',
-  './index.html': 'sha256-iqNCH3dfiYQ1BDdyDtZp8ULPWh41iXefbWDUiHfLiDY=',
+  './index.html': 'sha256-6rZDydCTq1P8XEbw91ARInrOIf6QFkBs2i2oL2AgF+Q=',
   './js/activity.js': 'sha256-6DbTAZURVbtr07m0PlayA0vDhDt9ocyAR9kq40arECA=',
-  './js/api/fantasycalc.js': 'sha256-yIVuLuVCpCn9pl8af05FY1LOmkmqAa9c7Pldn2jgDQk=',
+  './js/api/fantasycalc.js': 'sha256-5S2iYIfckFTAycPu95a6cuRuwaGcaoacqvT4k3lTsW4=',
   './js/api/kept.js': 'sha256-fMyZZPjMqoP5fyzSznNVbX2JBX/i/HfUHu2K13MQwK8=',
-  './js/api/sleeper.js': 'sha256-Qi96Y12xOytRrviR4to+rIDSBPsSPzouwfjbeINI73o=',
+  './js/api/sleeper.js': 'sha256-WYlqj7XmeWVk1asPah0i6WdMhnxDzTh8Z4GUZ+oIHOM=',
   './js/data/constants.js': 'sha256-c/U7NylHTp2G7ARkhoWTE+uk+Hhlf9/knpQEDkemeLg=',
   './js/data/templates.js': 'sha256-PXfFL8T/nGFDCiXuhRbozj/rEuao1btrR33irmn8nmM=',
   './js/lib/actionplan.js': 'sha256-eQv51j/hlw59ADPbNtMDtTup/dmwykAXj+1cxVOHtfo=',
@@ -49,18 +49,19 @@ const FILES = {
   './js/lib/refreshflow.js': 'sha256-sNuCuNOnSeYnwTI7ygcpqYKCgPc82+QIRvPGwQlvmHU=',
   './js/lib/rollover.js': 'sha256-TOgugNSdCaX1XdIsLtBjKItUQw/vT8EY2DiXhiIH7Uc=',
   './js/lib/rosterrank.js': 'sha256-ozAFsolZCMhbxWjfw5yssCG5dLeOSA2VNBE3ZvEqWuA=',
+  './js/lib/session.js': 'sha256-WWzc9l4JUl3F1n1RKIjvN17n0tG4XoMNZ1Gvr6q7YWI=',
   './js/lib/teams.js': 'sha256-uM4W+bn6U0dIa7s48KdN1xC9U4jidy57sUQyDUUIZSU=',
   './js/lib/tradevalue.js': 'sha256-mRPRc4XC/PiShlbHFUqsk10mOvDKuYac7LJYHEFjTCw=',
   './js/lib/weekly.js': 'sha256-4SYTuFYOkJBrrOjqO/9W/EsQVebw9MVHpHgmaq3k/cg=',
-  './js/main.js': 'sha256-HCQruoDm+DE+drOv1zGpD8H6yyz8Emqo00CMLzoVgvw=',
-  './js/rankingsync.js': 'sha256-0AlAIFjt9Wh01BzLEAjAH0T1u5yTtryng0/5/h1+pMU=',
+  './js/main.js': 'sha256-vnsJy1bupVZ7kM/PtbZ1XRioZLx218AljbVY5xe9MFw=',
+  './js/rankingsync.js': 'sha256-ZtdE1vgsddB/xKEJRA2K/tFZZhIg/XBClvZHbqDzVdY=',
   './js/refresh.js': 'sha256-fbFHzT00USscBruFJmNZzCZags8TlNuynotRJN0j/KI=',
-  './js/release.js': 'sha256-F8Jsr28h1/3qX2hwXgk1ZVSs97URcd9eJETFlEtI7mI=',
-  './js/rescue.js': 'sha256-E6lclyIB3cF3yVdnRwaEe5KJmpH4Wpzx1moznE41snM=',
+  './js/release.js': 'sha256-U8PaLxLlzr28g4fqokKrEW6kQ1LXMOVKQ/5y+iDjLOU=',
+  './js/rescue.js': 'sha256-/ficjbNoMim7XKD8KkPucp9EJMoASsPpPRRugXe5+vs=',
   './js/router.js': 'sha256-a1E/H3fhojzpGBwsU/Vqx1BveTd6ljfHT1TsOxpGdbg=',
-  './js/store.js': 'sha256-AG3PBTJclLvuOrj74sy4mSXe5kolclcAri1RrwN4eY8=',
-  './js/update.js': 'sha256-fl5bYPH9Wmw25TcexshVtf+AH/cyMIJJFlC31bgignQ=',
-  './js/views/commish.js': 'sha256-qYuPfHuUJAgkX88m5KFUvJICO2tB74MTnlinWvsSWMY=',
+  './js/store.js': 'sha256-XRMi22NhTvF80ulzc36OH2WAyaNoDFBnlP53qy+GsOo=',
+  './js/update.js': 'sha256-zjIjZZQbc9jVxpk9JkUu0tQiz+g33uIRTg8zSHiMtkQ=',
+  './js/views/commish.js': 'sha256-AVLYKjUzUqAd/DP7gRu8YVNsZMClFJzEqNdgdUp611I=',
   './js/views/components.js': 'sha256-teAtn/TNml47eK6LGnd9KceZ7ZNu5GDIg1HZf/DS1g8=',
   './js/views/draft.js': 'sha256-eicTDwcQT1iqJXNotVnUdfFY7LUQrFq63S8h8EJ8erc=',
   './js/views/freeagents.js': 'sha256-pCHXdxYir1uE3aVVhpsLm/sUu+UXci5FELHOghIck04=',
@@ -76,7 +77,7 @@ const FILES = {
   './js/views/sourcehealth.js': 'sha256-Xa3TTHpfH7hLgAZB48is8vdTlFP/XMYcEtVdMJivg40=',
   './js/views/targets.js': 'sha256-bsSW5HY9YLyMVaZQzilKSTNynwMSziVejoX0fAnXETE=',
   './js/views/tools.js': 'sha256-K2PQ1qjY7TW2fd/xuQSxD22TzQZlnUAbBRsRlyyaz3k=',
-  './js/views/tradefinder.js': 'sha256-UEBrEt2iaRzu2B/LWzSefPx3+0egaclDHUW883ty6U0=',
+  './js/views/tradefinder.js': 'sha256-ZMOrqgvo5jMVEGsgnetp3EwW6hgbVysk0G2/tqLZuA0=',
   './js/views/waivers.js': 'sha256-uIBXOHUHXm5BwryQ4sIqRTkqt2U5Ke8wBP3yotyXo+g=',
 };
 // </release>
@@ -85,6 +86,7 @@ const CACHE = `ffcc-${RELEASE}`;
 const SCOPE = new URL('./', self.location.href).pathname;
 
 self.addEventListener('install', (event) => event.waitUntil((async () => {
+  const inUse = await caches.has(CACHE); // the site went back to the release on the screen: that copy is not ours to remove
   const cache = await caches.open(CACHE);
   try {
     await Promise.all(Object.entries(FILES).map(async ([path, integrity]) => {
@@ -93,7 +95,7 @@ self.addEventListener('install', (event) => event.waitUntil((async () => {
       await cache.put(path, res);
     }));
   } catch (e) {
-    await caches.delete(CACHE);
+    if (!inUse) await caches.delete(CACHE);
     throw e;
   }
 })()));
@@ -113,5 +115,6 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE)) return;
   const path = `./${url.pathname.slice(SCOPE.length) || 'index.html'}`;
   if (!Object.hasOwn(FILES, path)) return; // not part of the app
-  event.respondWith((async () => (await (await caches.open(CACHE)).match(path)) || fetch(req))());
+  // Not caches.open(): that would make the copy again, empty, when the next release has just removed it.
+  event.respondWith(caches.match(path, { cacheName: CACHE }).catch(() => null).then((kept) => kept || fetch(req)));
 });

@@ -567,6 +567,7 @@ export async function loadPersisted() {
 export async function clearAllData() {
   try { localStorage.removeItem(SETTINGS_KEY); } catch { /* ignore */ }
   try { localStorage.clear(); } catch { /* ignore */ }
+  try { sessionStorage.clear(); } catch { /* ignore */ }
   await idbClearAll();
   unread.clear();                     // a wipe is meant: nothing stored to keep
   state.settings = defaultSettings();

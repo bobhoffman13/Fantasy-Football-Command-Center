@@ -48,10 +48,11 @@ test('a silent line: after 0.8 seconds the copy stands in, with the time of Slee
   assert.deepEqual(api.sleeperStatus(), { ...NOTHING_OLD, since: START, asking: true, injuriesSince: null, injuriesAsking: false });
   const users = await api.getLeagueUsers(L); // the line is known to be slow: no second wait
   assert.equal(users[0].user_id, 'u');
+  mock.timers.tick(5000); // it takes its time
   answer(); await settle();
   assert.ok(told.includes('fresh'));
   assert.deepEqual(await api.getRosters(L), rosters(2));
-  assert.equal(api.rostersFetchedAt(L), START + HOUR + 800);
+  assert.equal(api.rostersFetchedAt(L), START + HOUR, 'as old as the question: what Sleeper knew then, not when the last byte arrived');
 });
 
 test('without a connection or with Sleeper down the copy is used; a clear "no" from Sleeper is believed', async () => {
@@ -202,10 +203,10 @@ test('an answer that says the same as the copy is told apart from one with news'
     phone.wipe(); await usedBefore();
     let answer; phone.routes = [route(/rosters/, () => new Promise((r) => { answer = () => r(json(rosters(n))); }))];
     const { api, told } = await open();
-    const asked = api.getRosters(L); await settle(); mock.timers.tick(800); await asked;
+    const now = Date.now(), asked = api.getRosters(L); await settle(); mock.timers.tick(800); await asked;
     answer(); await settle();
     assert.equal(told.at(-1), type);
-    assert.equal(api.rostersFetchedAt(L), Date.now(), 'the time is new either way');
+    assert.equal(api.rostersFetchedAt(L), now, 'the time is new either way');
   }
 });
 

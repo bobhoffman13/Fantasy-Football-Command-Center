@@ -63,6 +63,7 @@ function ask(url, { cacheMs, allow404Null, timeoutMs, usable, keep, store = null
   let same = false;
   const promise = (async () => {
     if (offlineNow()) throw new ApiError('You appear to be offline.', { offline: true });
+    const ts = Date.now(); // when it was asked: a slow answer must not look newer than what Sleeper knew then
     let res;
     try {
       res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(timeoutMs) });
@@ -82,7 +83,6 @@ function ask(url, { cacheMs, allow404Null, timeoutMs, usable, keep, store = null
       throw new ApiError('Sleeper returned an unexpected response.');
     }
     if (!usable(data)) throw new ApiError('Sleeper sent an empty answer. Try again shortly.');
-    const ts = Date.now();
     stamped(data, ts);
     same = saysTheSame(url, memCache.get(url)?.data, data);
     if (cacheMs > 0) memCache.set(url, { ts, data });
@@ -203,12 +203,12 @@ function askScores(url) {
   let same = false;
   const promise = (async () => {
     if (offlineNow()) return null;
+    const ts = Date.now();
     try {
       const res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(3000) });
       if (!res.ok) return null;
       const data = await res.json();
       if (!Array.isArray(data) || !data.length || !isThisWeek(data, { type, season, week })) return null;
-      const ts = Date.now();
       same = saysTheSame(url, scoresCache.get(url)?.data, data);
       scoresCache.set(url, { ts, data });
       writeKept(url, ts, data); // fire and forget

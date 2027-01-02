@@ -6,11 +6,13 @@ import { ownerDisplayName } from '../lib/league.js';
 import { MESSAGE_TEMPLATES, AUTO_TOKENS } from '../data/templates.js';
 import { leagueSelector, asyncRegion, sectionTitle, emptyBlock } from './components.js';
 import { navigate } from '../router.js';
+import { recall, remember } from '../lib/session.js';
 
 const COMMISH_TABS = [{ id: 'messages', label: 'Messages' }, { id: 'dues', label: 'Dues & Payouts' }];
 
 // Persistent local state (survives navigating away and back).
-const msgState = { leagueId: null, templateId: 'welcome', body: '' };
+const msgState = recall('message', { leagueId: null, templateId: 'welcome', body: '' });
+const keep = () => remember('message', msgState);
 const duesState = { leagueId: null };
 
 export function render(container, sub) {
@@ -63,6 +65,7 @@ function renderMessages(host) {
   const sel = leagueSelector('commish', (id) => { msgState.leagueId = id; regenerateBody(); renderMessages(host); }, { filterCommish: true });
   if (msgState.leagueId !== sel.selectedId) { msgState.leagueId = sel.selectedId; msgState.body = ''; }
   if (!msgState.body) regenerateBody();
+  keep();
   root.appendChild(sel.node);
 
   // Template chips
@@ -72,7 +75,7 @@ function renderMessages(host) {
 
   // Editable body
   const textarea = el('textarea', { class: 'textarea', rows: 12, value: msgState.body,
-    oninput: (e) => { msgState.body = e.target.value; refreshWarn(); } });
+    oninput: (e) => { msgState.body = e.target.value; keep(); refreshWarn(); } });
 
   const warnHost = div({ class: 'unfilled-warn' });
   function refreshWarn() {

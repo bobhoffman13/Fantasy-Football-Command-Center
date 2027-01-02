@@ -16,6 +16,23 @@
   <link rel="apple-touch-icon" href="./icons/icon-180.png" />
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
 
+  <script>
+    // A file of the app did not arrive (a weak line, or the browser was just changing to a new version): open again, three times at most.
+    (function () {
+      var again = false;
+      addEventListener('error', function (e) {
+        var t = e.target;
+        if (again || window.__ffccStarted || !t || !(t.tagName === 'SCRIPT' || t.rel === 'stylesheet')) return;
+        try {
+          var n = Number(sessionStorage.getItem('ffcc:tries')) || 0;
+          if (n >= 3) return;
+          sessionStorage.setItem('ffcc:tries', n + 1);
+        } catch (x) { return; }
+        again = true;
+        setTimeout(function () { location.reload(); }, 400 * (n + 1));
+      }, true);
+    })();
+  </script>
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>

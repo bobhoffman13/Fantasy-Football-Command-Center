@@ -82,6 +82,7 @@ export async function getConsensusValues(params) {
     + `&numTeams=${params.numTeams}&ppr=${params.ppr}`;
 
   const promise = (async () => {
+    const ts = Date.now(); // when it was asked
     try {
       const res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(TIMEOUT_MS) });
       if (!res.ok) return cached ? cached.map : null;
@@ -99,8 +100,8 @@ export async function getConsensusValues(params) {
         });
       }
       if (!map.size || !pricesLookRight(map)) return cached ? cached.map : null;
-      remember(key, Date.now(), map);
-      idbSet(`consensus:${key}`, { ts: Date.now(), entries: [...map] }); // fire and forget
+      remember(key, ts, map);
+      idbSet(`consensus:${key}`, { ts, entries: [...map] }); // fire and forget
       return map;
     } catch {
       // Network error / CORS / bad JSON — consensus is optional, so swallow it.

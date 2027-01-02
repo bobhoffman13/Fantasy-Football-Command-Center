@@ -17,7 +17,7 @@ Branch `lead/phase0-startup`, built on release `78b50c6`. Not released: a push t
 5. **A screen left open** asks for the rosters again after 20 minutes, without a copy standing in meanwhile, and looks again at every kick-off and 90 minutes before it. It is painted again only when the
    advice has changed.
 6. **New versions** load in the background. "A new version of the app is ready. Update" appears; without a tap it takes over when the app goes to the
-   background and nothing is being typed or refreshed. Setup shows the version and has "Check for a new version".
+   background and nothing is being typed, refreshed or replaced. A message to a league and the players picked for a trade are there again afterwards. Setup shows the version and has "Check for a new version".
 
 Limits. Sleeper asks for the player list (injuries) at most once a day, so the app does not load it more often by itself; Refresh loads it when it is older than 10
 minutes, or when the screen has just said that it misses the inactive players. After a failed download the app waits ten minutes before it fetches the list again by itself.
@@ -28,14 +28,17 @@ Targets). Injury badges and "add / drop" on the roster, free agent and trade scr
 - After any change to a file of the app: `node tools/release-files.mjs` (writes the list in `sw.js` and `js/release.js`). `test/release.test.mjs` fails otherwise, and a phone would
   refuse the release.
 - A new kind of answer that a main screen needs without a connection: add its address to `KEPT` in `js/api/sleeper.js`.
-- Anything that shows an old answer must use the time Sleeper gave it (`whenRead`), never the time of the newest list.
+- Anything that shows an old answer must use its own time (`whenRead`: when it was asked for), never the time of the newest list.
+- Before a merge to `main`: `node tools/release-files.mjs --check`. Nothing on GitHub stops a push with a stale list, and phones that have the app would then stay on the release before without a word.
 
 ## Way back
 Revert the merge on `main` and push. The earlier `sw.js` (network first, cache `ffcc-v1`) comes back with it; phones find it in the background at their next visit, it takes over by itself and
-removes the copies of this version. Rankings, settings, tokens and choices are stored as before and are not touched in either direction. The kept answers stay in the
+removes the copies of this version; the open app then offers "Update", or shows the earlier version at the next visit. Rankings, settings, tokens and choices are stored as before and are not touched in either direction. The kept answers stay in the
 database unused (well under 1 MB) until this version returns and prunes them after 30 days. Should a release not start at all, `js/rescue.js` removes the copy of the app's files after 12 seconds and
-loads the app from the site, once.
-Tested in both directions with data written by the earlier version: `test/smoke/offline.mjs`.
+loads the app from the site, once (a file that does not arrive at all: `index.html` opens the app again, three times at most); when the site does not answer it says so after another 8 seconds.
+Known limit: a browser tab that is *reloaded* without a connection while a new version is waiting can stay blank, because Chromium changes to the waiting copy in the middle of the reload.
+Closing and opening works. On the home screen there is no reload.
+Tested in both directions with data written by the earlier version: `test/smoke/newversion.mjs`.
 
 ## Measured, before and after
 Five invented leagues, a player list of real size, Chromium in phone size with the processor 6 times slower, median of 3, seconds after opening. Before is `78b50c6`, after is `01c22ad`.
@@ -64,5 +67,5 @@ Early screens rest on the copy on the phone and say so until Sleeper has answere
 | The real start on a silent or dead line, touch and typing, asking again | `test/stale-start.test.mjs` |
 | Screens left open: 20 minutes, 90 minutes before kick-off, kick-off | `test/kickoff-open.test.mjs` |
 | Worker: whole or not at all, which files, which copies go | `test/audit/platform/static.test.mjs`, `test/release.test.mjs` |
-| Real browser and worker: no connection, silent line, half a release, update, step up, way back, a release that cannot start | `test/smoke/offline.mjs` |
+| Real browser and worker: no connection, silent line, half a release, update, step up, way back, a release that cannot start | `test/smoke/offline.mjs`, `test/smoke/newversion.mjs` |
 | Times | `node test/perf/startup.mjs [folder]` (the same tool measured the release before) |

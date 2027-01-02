@@ -29,6 +29,8 @@ async function found(worker) {
 
 export function takeUpdate() {
   if (!waiting) return;
+  // It is in charge already: an earlier version put back on the site takes over by itself, and so does "Update" tapped in another window.
+  if (waiting.state !== 'installed') { location.reload(); return; }
   taking = true;
   waiting.postMessage('activate');
 }
@@ -41,7 +43,7 @@ export async function checkForUpdate() {
   const w = reg.installing;
   if (w) await new Promise((done) => { const look = () => { if (w.state !== 'installing') done(); }; w.addEventListener('statechange', look); look(); });
   if (w?.state === 'redundant') return 'failed';
-  return reg.waiting ? 'ready' : 'current';
+  return reg.waiting || updateReady() ? 'ready' : 'current';
 }
 
 export function startUpdates({ onChange, isBusy }) {

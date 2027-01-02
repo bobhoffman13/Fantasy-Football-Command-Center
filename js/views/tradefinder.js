@@ -14,6 +14,7 @@ import { loadLeagueContext, ownerDisplayName } from '../lib/league.js';
 import { getState, getActiveLeagueId, isForSale, toggleForSale, leagueTypeOf } from '../store.js';
 import { getConsensusValues, pricesReadAt, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { readAt } from '../lib/asof.js';
+import { recall, remember } from '../lib/session.js';
 import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
 import { asyncRegion, matchDiagnostic, isTooOld, withheld, rankBadge, emptyBlock, sectionTitle } from './components.js';
 
@@ -30,7 +31,7 @@ const PACKAGE_DISCOUNT = 0.25; // -25%
 // (e.g. 0.5/rec premium -> +20%). A heuristic, not real TE-premium data.
 const TE_BUMP_PER_POINT = 0.4;
 
-const local = { leagueId: null, selectedIds: [], pos: 'ALL', buyLowOnly: false };
+const local = recall('trade', { leagueId: null, selectedIds: [], pos: 'ALL', buyLowOnly: false });
 const POSITIONS = ['ALL', 'QB', 'RB', 'WR', 'TE'];
 
 export function render(container) {
@@ -151,6 +152,7 @@ async function load(leagueId) {
             onchange: (e) => {
               if (e.target.checked) { if (!local.selectedIds.includes(p.playerId)) local.selectedIds.push(p.playerId); }
               else local.selectedIds = local.selectedIds.filter((id) => id !== p.playerId);
+              remember('trade', local);
               updateSummary();
               paint();
             },

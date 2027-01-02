@@ -25,7 +25,8 @@ function worker({ fetch, saved = {} }) {
   for (const [path, data] of Object.entries(saved)) open(name).put(path, data);
   const self = { addEventListener: (t, fn) => { on[t] = fn; }, skipWaiting() {}, clients: { claim() {} }, location: { origin: 'https://app.test', href: 'https://app.test/sw.js' } };
   vm.runInNewContext(read('sw.js'), { self, URL, Request, Response, console, setTimeout: (fn) => setImmediate(fn), clearTimeout: clearImmediate,
-    caches: { open: async (n) => open(n), keys: async () => [...caches.keys()], delete: async (n) => caches.delete(n) }, fetch: (req, init) => { asked.push({ url: at(req), ...init }); return fetch(req, init); } });
+    caches: { open: async (n) => open(n), keys: async () => [...caches.keys()], delete: async (n) => caches.delete(n), has: async (n) => caches.has(n),
+      match: async (r, { cacheName } = {}) => caches.get(cacheName)?.get(at(r)) }, fetch: (req, init) => { asked.push({ url: at(req), ...init }); return fetch(req, init); } });
   const run = async (type, extra = {}) => { let p; on[type]({ waitUntil: (x) => { p = x; }, respondWith: (x) => { p = x; }, ...extra }); return p; };
   return { asked, name, caches, saved: () => [...(caches.get(name)?.keys() || [])], install: () => run('install'), activate: () => run('activate'),
     get: (path, method = 'GET') => run('fetch', { request: { method, mode: 'cors', url: new URL(path, 'https://app.test/').href } }) };
@@ -56,6 +57,18 @@ test('[release] one file missing, refused by its fingerprint or cut off: nothing
     await assert.rejects(sw.install());
     assert.equal(sw.caches.has(sw.name), false);
   }
+});
+
+test('[release] a failed load of the release that is in use leaves its copy alone', async () => {
+  const sw = worker({ fetch: site({ './js/store.js': () => new Response('no', { status: 404 }) }), saved: { './js/main.js': 'in use' } });
+  await assert.rejects(sw.install());
+  assert.equal(sw.caches.has(sw.name), true);
+});
+
+test('[release] a file asked for after the copy was removed comes from the site, and does not make the copy again', async () => {
+  const sw = worker({ fetch: async () => 'from the site' });
+  assert.equal(await sw.get('js/main.js'), 'from the site');
+  assert.deepEqual([...sw.caches.keys()], []);
 });
 
 test('[release] taking over removes the copies of other releases and nothing of other apps on the same address', async () => {

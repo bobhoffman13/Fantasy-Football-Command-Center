@@ -15,6 +15,7 @@ const SAY_AGAIN_MS = 20 * 60 * 60 * 1000; // an error that stays is shown once a
 
 const TOKEN_KEY = 'ffcc:rankingsToken';
 let running = null;
+export const isSyncing = () => !!running; // lists are being replaced, one file after another
 
 // What the newest version of each file changed, for "how many of my players moved" (memory only; the counts are stored).
 const lastChanges = new Map(); // path -> { at, sha256, changed, added, removed, has(row) }

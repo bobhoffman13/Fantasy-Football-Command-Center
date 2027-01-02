@@ -8,7 +8,7 @@ import { onSleeper, pruneKept } from './api/kept.js';
 import { stripFor } from './lib/asof.js';
 import { startUpdates, updateReady, takeUpdate } from './update.js';
 import { newerSeason, mapRenewedLeagues, inheritPatch } from './lib/rollover.js';
-import { syncRankings, syncConfigured } from './rankingsync.js';
+import { syncRankings, syncConfigured, isSyncing } from './rankingsync.js';
 import { resumeRefresh, isRefreshing, onRefresh } from './refresh.js';
 import { FINAL } from './lib/refreshflow.js';
 import { ensureActivityPolling } from './activity.js';
@@ -35,7 +35,8 @@ async function boot() {
   mount(contentEl, loadingScreen());
   await loadPersisted();
   requestPersistentStorage(); // best-effort: keep storage durable (fire and forget)
-  window.__ffccStarted = true; // the app runs: js/rescue.js has nothing to do
+  window.__ffccStarted = true; // the app runs: js/rescue.js and the script in index.html have nothing to do
+  try { sessionStorage.removeItem('ffcc:tries'); } catch { /* no storage */ }
 
   // Online/offline awareness. Back on the net: ask at once for everything that is an old copy.
   window.addEventListener('online', () => { setSession({ online: true }); paintStrip(); askAgain(); });
@@ -241,7 +242,7 @@ window.addEventListener('error', (e) => {
 });
 
 // The copy of the app on the phone, and new versions of it. Harmless if unsupported.
-startUpdates({ onChange: () => { if (stripEl) paintStrip(); }, isBusy: () => inUse() || isRefreshing() });
+startUpdates({ onChange: () => { if (stripEl) paintStrip(); }, isBusy: () => inUse() || isRefreshing() || isSyncing() });
 
 boot();
 

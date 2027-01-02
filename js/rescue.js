@@ -3,14 +3,16 @@
 // removes the copy of the app's files (never rankings, settings or anything else you saved) and opens the app from the network, once.
 (function () {
   var WAIT = 12000, KEY = 'ffcc:rescued';
-  function started() { return window.__ffccStarted === true; }
-  function reset() {
-    return fetch('./sw.js', { cache: 'no-store' }).then(function (r) {
+  var PATIENCE = 8000;
+  // The header: an app from before this file existed never says that it has started, but it does draw its screen.
+  function started() { return window.__ffccStarted === true || !!document.querySelector('.app-header'); }
+  function reset(byItself) {
+    var late = new Promise(function (_, no) { setTimeout(function () { no(new Error('no answer')); }, PATIENCE); });
+    return Promise.race([fetch('./sw.js', { cache: 'no-store' }), late]).then(function (r) {
       if (!r.ok) throw new Error('not reachable');
-      return navigator.serviceWorker ? navigator.serviceWorker.getRegistrations() : [];
-    }).then(function (list) {
-      return Promise.all(list.map(function (r) { return r.unregister(); }));
-    }).then(function () { return window.caches ? caches.keys() : []; }).then(function (keys) {
+      if (byItself && started()) throw new Error('it has started after all');
+      return navigator.serviceWorker ? navigator.serviceWorker.getRegistration() : null; // this app's own, not those of other apps on the same address
+    }).then(function (own) { return own && own.unregister(); }).then(function () { return window.caches ? caches.keys() : []; }).then(function (keys) {
       return Promise.all(keys.filter(function (k) { return k.indexOf('ffcc-') === 0; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { location.reload(); });
   }
@@ -20,7 +22,7 @@
     var box = document.createElement('div'), text = document.createElement('p'), again = document.createElement('button');
     box.className = 'recovery'; text.textContent = 'The app did not start. Your rankings and settings are still on this phone.';
     again.className = 'btn btn-primary'; again.textContent = 'Load the app again';
-    again.onclick = function () { again.disabled = true; reset().catch(function () { again.disabled = false; text.textContent = 'The site cannot be reached right now. Try again with a connection.'; }); };
+    again.onclick = function () { again.disabled = true; text.textContent = 'Trying again…'; reset().catch(function () { location.reload(); }); }; // no connection: the copy may start this time
     box.appendChild(text); box.appendChild(again);
     app.textContent = ''; app.appendChild(box);
   }
@@ -36,6 +38,6 @@
     var before = null;
     try { before = sessionStorage.getItem(KEY); sessionStorage.setItem(KEY, '1'); } catch (e) { before = '1'; }
     if (before) { say(); return; }
-    reset().catch(say);
+    reset(true).catch(say);
   }
 })();

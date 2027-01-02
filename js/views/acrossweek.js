@@ -9,7 +9,7 @@ import { adviceContext, leagueAdvice, clockOn, parkedIds } from '../lib/advice.j
 import { adviceFacts, clockFacts } from '../lib/advicefacts.js';
 import { acrossLeagues, nextInLine, moveOf, doneMoves } from '../lib/acrossleagues.js';
 import { groupTitle, groupRowLines, nextInLineText } from '../lib/advicetext.js';
-import { gamesRequest, gamesExpected, nextCheck, nextLock, kickoffsKnown, noteFetch, requestKey, formatKickoff } from '../lib/gameclock.js';
+import { gamesRequest, nextCheck, nextLock, kickoffsKnown, noteFetch, requestKey, formatKickoff } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
 import { adviceNotes, asksAgainAt, injuriesMissInactives, readAt } from '../lib/asof.js';
 import { sectionTitle, ageNotes, unsureLine, errorBlock, isTooOld, markButtons, marksLine } from './components.js';
@@ -23,7 +23,7 @@ const CHANNELS = ['profiles', 'assignments', 'leagueTypes', 'legacyRankings', 'r
 export function weekCard(leagues) {
   local.stop?.(); local.stop = null;
   local.host = null;
-  if (leagues.length < 2 || !gamesExpected(getState().session.nflState)) return null;
+  if (leagues.length < 2 || getState().session.nflState?.season_type !== 'regular') return null; // 'post' is the NFL's playoffs: no fantasy lineups
   const host = div({ class: 'card week-card' }, sectionTitle('This week, all leagues'), div({ class: 'muted small' }, `Going through your ${leagues.length} leagues…`));
   local.host = host;
   if (!local.subscribed) {
@@ -72,8 +72,9 @@ function watch(host, leagues, read, req, first, build) {
     onDue: async () => {
       if (Date.now() >= again) { await Promise.all(leagues.map((l) => askLeagueNow(l.league_id))); await load(host, leagues, { quiet: true }); return; }
       if (newer()) { await load(host, leagues, { quiet: true }); return; }
-      const g = await getWeekGames(req).catch(() => null);
+      const mine = local.seq, g = await getWeekGames(req).catch(() => null);
       noteFetch(requestKey(req), g);
+      if (mine !== local.seq || host !== local.host) return; // read again meanwhile: these facts are the older ones
       if (g && Array.isArray(g.games)) current = g;
       show(host, build(current), true);
     },

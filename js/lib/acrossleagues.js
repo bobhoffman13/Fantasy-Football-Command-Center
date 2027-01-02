@@ -43,7 +43,7 @@ export function acrossLeagues(leagues, { hidden = () => false } = {}) {
     for (const job of advice.holes) {
       if (!show(job.key)) continue;
       const fill = advice.adds.find((u) => u.hole === job.key && show(u.key)) || null;
-      const row = { ...base, type: 'hole', job, fill, now: true, must: job.reason === 'empty' || job.reason === 'idle', deadline: ms(fill?.clock.deadline), gain: fill?.gain ?? 0 };
+      const row = { ...base, type: 'hole', job, fill, now: true, must: job.reason === 'empty' || job.reason === 'idle', deadline: ms((fill || job).clock.deadline), gain: fill?.gain ?? 0 };
       if (job.player) add(`who:${job.player.playerId}`, job.reason === 'unknown' ? 'unknown' : 'out', job.player, row);
       else add('empty', 'empty', null, row);
     }

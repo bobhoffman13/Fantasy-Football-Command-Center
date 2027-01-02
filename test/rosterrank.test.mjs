@@ -61,6 +61,15 @@ test('bubble lists the weakest cuttable players not already on the cut list', ()
   assert.deepEqual([...bubbleIds], ['te1', 'wr3', 'wr4']);
 });
 
+test('whoever stands by for a questionable starter is cut last, never on the bubble, and when he has to go it is said', () => {
+  const star = P('rb2', 'RB', 60), standBy = new Map([['rb3', star]]);
+  const some = buildCutBoard({ roster, freeAgents: [P('fa1', 'WR', 100)], rosterPositions: SLOTS, standBy });
+  assert.deepEqual(some.swaps.map((s) => [s.drop.playerId, s.standsFor]), [['wr3', null]], 'without him rb3 (200) goes before wr3 (180)');
+  assert.ok(!some.bubbleIds.has('rb3'));
+  const all = buildCutBoard({ roster, freeAgents: [P('fa1', 'WR', 100), P('fa2', 'WR', 101), P('fa3', 'WR', 102)], rosterPositions: SLOTS, standBy });
+  assert.deepEqual(all.swaps.map((s) => [s.drop.playerId, s.standsFor?.playerId ?? null]), [['wr3', null], ['wr4', null], ['rb3', 'rb2']]);
+});
+
 test('requiredByPosition counts Superflex as a quarterback and ignores flex and bench slots', () => {
   assert.deepEqual(requiredByPosition(SLOTS), { QB: 2, RB: 2, WR: 2, TE: 1 });
 });

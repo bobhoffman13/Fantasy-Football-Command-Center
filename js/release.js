@@ -1,2 +1,2 @@
 // Written by tools/release-files.mjs: the name of this release, the same as in sw.js.
-export const RELEASE = '6c9c4dbf83';
+export const RELEASE = '9989a005fe';

@@ -380,7 +380,7 @@ function pickupCard(advice, ctx, view, notSure) {
 }
 
 function pickupRow(u, byPoints, notSure) {
-  const { player, slot, out, gain, gainKnown, room, drop, standsFor } = u;
+  const { player, slot, out, sits, gain, gainKnown, room, drop, standsFor } = u;
   const more = !out ? '' : !byPoints ? ` (ranked ${gain} spot${gain === 1 ? '' : 's'} higher)`
     : !gainKnown ? ` (${player.weekly.proj.toFixed(1)} projected pts; ${out.name} has no projection, so the gain is unknown)` : ` (+${gain.toFixed(1)} projected pts)`;
   const cost = costText(u, player);
@@ -393,7 +393,7 @@ function pickupRow(u, byPoints, notSure) {
       player.questionable ? span({ class: 'badge inj-q', title: 'Questionable' }, 'Q') : null,
       byPoints ? projBadge(player.weekly) : null,
       byPoints ? weeklyBadge(player.weekly) : rankBadge(player.rank)),
-    why(out ? `Starts at ${slot}, bumping ${out.name} from your lineup${more}` : `Starts at ${slot} — fills an empty slot`),
+    why(out ? `Starts at ${slot}, bumping ${out.name} from your lineup${more}` : sits ? `Starts at ${slot} in place of ${sits.name}, who cannot score this week` : `Starts at ${slot} — fills an empty slot`),
     u.steps.length > 1 ? why(swapSteps(u)) : null,
     unsureLine(notSure),
     room === 'open' ? div({ class: 'muted small pickup-drop' }, 'Room on your roster — no drop needed.')

@@ -112,7 +112,7 @@ async function load(leagueId) {
 }
 
 // "Would start: +4.2 points": the same as on the Lineup tab, where the drop and the deadline are.
-const startsText = (u) => (!u ? '' : !u.out ? 'Would fill an empty slot' : u.compare === 'rank' ? `Would start: ranked ${u.gain} higher than ${u.out.name}`
+const startsText = (u) => (!u ? '' : !u.out ? (u.sits ? `Would start in place of ${u.sits.name}` : 'Would fill an empty slot') : u.compare === 'rank' ? `Would start: ranked ${u.gain} higher than ${u.out.name}`
   : !u.gainKnown ? `Would start: ${u.out.name} has no projection` : `Would start: +${u.gain.toFixed(1)} points over ${u.out.name}`);
 
 function faRow(p, pickup) {

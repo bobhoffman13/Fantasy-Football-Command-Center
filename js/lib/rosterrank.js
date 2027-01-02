@@ -65,11 +65,12 @@ export function pickDrop(pool, add, { depth, required, minGap = -Infinity }) {
 // keepIds:      Set of taxi / IR player ids
 // Returns {
 //   ranked:  roster best-first, each { ...player, stackRank, posRank, protected }
-//   swaps:   [{ add, drop, gain }] best pickup first; drop null = open roster spot
+//   swaps:   [{ add, drop, gain, standsFor }] best pickup first; drop null = open roster spot
 //   cutIds:  ids suggested for a drop        bubbleIds: the next few weakest players
 //   openSpots, freeAgents (ranked, best-first, each with wouldBe = roster stack slot)
 // }
-export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = new Set(), startIds = new Set(), lockedIds = new Set(), bubbleSize = 3, maxSwaps = 10 }) {
+// standBy:      Map id -> the questionable starter he would replace this week (lib/advice.js): he goes only when nobody else can, and then it is said
+export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = new Set(), startIds = new Set(), lockedIds = new Set(), standBy = new Map(), bubbleSize = 3, maxSwaps = 10 }) {
   const ranked = [...roster]
     .sort((a, b) => rankKey(a) - rankKey(b) || a.name.localeCompare(b.name))
     .map((p, i) => ({ ...p, stackRank: i + 1, protected: protectedReason(p, keepIds, startIds, lockedIds) }));
@@ -111,7 +112,7 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
   for (; faIdx < fas.length && swaps.length < maxSwaps; faIdx++) {
     const add = fas[faIdx];
     const addPos = primaryPos(add);
-    const drop = pickDrop(pool, add, { depth, required, minGap: MIN_GAP });
+    const rule = { depth, required, minGap: MIN_GAP }, drop = pickDrop(pool.filter((p) => !standBy.has(p.playerId)), add, rule) || pickDrop(pool, add, rule);
     if (!drop) {
       // The pool is worst-first, so if nobody is ranked below this free agent,
       // nobody is ranked below any later (worse) one either.
@@ -122,12 +123,12 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
     depth[primaryPos(drop)]--;
     depth[addPos] = (depth[addPos] || 0) + 1;
     cutIds.add(drop.playerId);
-    swaps.push({ add, drop, gain: drop.rank != null ? drop.rank - add.rank : null });
+    swaps.push({ add, drop, gain: drop.rank != null ? drop.rank - add.rank : null, standsFor: standBy.get(drop.playerId) || null });
   }
 
   // The bubble: your weakest cuttable players that didn't make the cut list. With no
   // upgrades available these are still the first names to drop for a waiver claim.
-  const bubbleIds = new Set(pool.filter((p) => !cutIds.has(p.playerId)).slice(0, bubbleSize).map((p) => p.playerId));
+  const bubbleIds = new Set(pool.filter((p) => !cutIds.has(p.playerId) && !standBy.has(p.playerId)).slice(0, bubbleSize).map((p) => p.playerId));
 
   return { ranked, swaps, cutIds, bubbleIds, openSpots, freeAgents: fas };
 }

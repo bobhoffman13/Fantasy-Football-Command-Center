@@ -39,7 +39,7 @@ export function swapReason({ in: a, out: b, reason, compare, gain }) {
   const opp = a.weekly?.opponent ? ` · ${a.name} faces ${a.weekly.opponent}` : '';
   if (reason === 'empty') return 'The slot is empty in Sleeper.';
   if (reason === 'unknown') return `${b.name} has no projection in your file: compare them yourself before you change anything.`;
-  if (reason !== 'better') return `${b.name} ${whyIdle(b)}${opp}`;
+  if (reason !== 'better') return `${b.name} ${whyIdle(b)}${compare === null ? ` · ${a.name} has no projection in your file` : opp}`;
   return compare === 'points' ? `${gain.toFixed(1)} more projected points this week${opp}` : `Ranked ${gain} spot${gain === 1 ? '' : 's'} higher in this league’s rankings.`;
 }
 
@@ -59,7 +59,7 @@ const upper = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 export function holeText({ slot, player: p, reason }) {
   if (!p) return `Nobody on your roster can start at ${slot} this week — that slot scores zero unless you add someone.`;
   return reason === 'unknown' ? `${p.name} is not in your weekly file (ranked past its end, or the name did not match), so nobody can compare him. Nobody else on your roster can start at ${slot}.`
-    : `${p.name} ${whyIdle(p)}, and nobody else on your roster can start at ${slot}.`;
+    : `${p.name} ${whyIdle(p)}, and nobody on your bench can take the ${slot} slot.`;
 }
 export const gapsText = (gaps) => `Your weekly rankings have no ${gaps.join(', ')}: a file is missing. Your starters at ${gaps.join(', ')} who can play are left alone until you add it.`;
 
@@ -73,15 +73,16 @@ export function roomText({ room, drop, standsFor }) {
   return `Drop: ${drop.name}${standsFor ? `, though ${drop.name} would be the one to replace ${standsFor.name}` : ''}.`;
 }
 // What the drop costs by the owner's own season list. null when it costs nothing, or too little to mean anything.
-export const costText = ({ drop, dropCost }, add) => (drop && dropCost >= MIN_GAP
-  ? `Your season list has ${drop.name} ${dropCost} spots above ${add.name}: only worth it for this week.` : null);
+export const costText = ({ drop, dropCost, unpriced }, add) => (!drop ? null
+  : unpriced ? `Your season list has ${drop.name} at #${drop.rank} and does not know ${add.name}: only worth it for this week.`
+  : dropCost >= MIN_GAP ? `Your season list has ${drop.name} ${dropCost} spots above ${add.name}: only worth it for this week.` : null);
 
 // "Would start for you this week instead of X: about 4 points more. Drop: Y."
 export function pickupText(u) {
-  const { out, gain, gainKnown, compare } = u, whole = Math.max(1, Math.round(gain)), add = u.player;
+  const { out, sits, gain, gainKnown, compare } = u, whole = Math.max(1, Math.round(gain)), add = u.player;
   const gains = compare === 'rank' ? `ranked ${gain} spot${gain === 1 ? '' : 's'} higher.`
     : !gainKnown ? `${out.name} has no projection in your file, so the gain is unknown: check him first.` : `about ${whole} point${whole === 1 ? '' : 's'} more.`;
-  return `Would start for you this week${out ? ` instead of ${out.name}: ${gains}` : `${projected(add)}, in a slot nobody else can fill.`} ${roomText(u)}`;
+  return `Would start for you this week${out ? ` instead of ${out.name}: ${gains}` : `${projected(add)}${sits ? ` in place of ${sits.name}` : ''}, in a slot nobody else can fill.`} ${roomText(u)}`;
 }
 
 // --- if a questionable starter is ruled out ---
@@ -126,10 +127,12 @@ export function groupTitle({ kind, player: p }) {
 // What to do in one league, in the order of doing it: [sentences]. `when` is the deadline, already in the sentences of an ifOut.
 export function groupRowLines({ type, job, fill }, now) {
   if (type === 'change') return [`${swapTitle(job)}.`, job.reason === 'better' ? swapReason(job).replace(/\.?$/, '.') : null, swapSteps(job), byWhen(job.clock, 'Do this')].filter(Boolean);
-  if (type === 'add') return [`Add ${job.player.name}. ${pickupText(job)}`, byWhen(job.clock, 'Do this')].filter(Boolean);
+  if (type === 'add') return [`Add ${job.player.name}. ${pickupText(job)}`, job.steps.length > 1 ? swapSteps(job) : null, byWhen(job.clock, 'Do this')].filter(Boolean);
   if (type === 'hole') {
-    const none = job.player ? `Nobody on your roster can take the ${job.slot} slot.` : `Nobody on your roster can start at ${job.slot}.`;
-    return fill ? [none, `Add ${fill.player.name}${projected(fill.player)}. ${roomText(fill)}`, costText(fill, fill.player), byWhen(fill.clock, 'Do this')].filter(Boolean) : [`${none} Look for a free agent.`];
+    const none = job.player ? `Nobody on your bench can take the ${job.slot} slot.` : `Nobody on your roster can start at ${job.slot}.`;
+    if (job.reason === 'unknown') return [`Look at him yourself before you change anything. ${none}`];
+    return fill ? [none, `Add ${fill.player.name}${projected(fill.player)}. ${roomText(fill)}`, costText(fill, fill.player), fill.steps.length > 1 ? swapSteps(fill) : null, byWhen(fill.clock, 'Do this')].filter(Boolean)
+      : [`${none} Look for a free agent.`, byWhen(job.clock, 'Do this')].filter(Boolean);
   }
   const t = ifOutLines(job, now);
   return [t.now && `Now: ${t.now}`, `If ${job.player.name} is out: ${t.out}`, t.wait].filter(Boolean);

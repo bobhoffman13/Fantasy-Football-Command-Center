@@ -273,7 +273,7 @@ function genUnfilledSlots(ctx) {
     }
     const fill = {
       key, must: reason !== 'byChoice', category: 'lineup', horizon: 'now',
-      title: `Fill your empty ${slot} slot`,
+      title: p ? `Replace ${p.name} at ${slot}` : `Fill your empty ${slot} slot`,
       detail: holeText({ slot, player: p, reason }),
       why: ['An unfilled starting slot is the single most expensive thing on a roster.'],
       nowImpact: 1, futureImpact: 0, cta: { label: 'Find a free agent', view: 'freeagents' },
@@ -331,7 +331,7 @@ function genLineupSwaps(ctx) {
       if (inP.weekly?.opponent) why.push(`${inP.name} draws ${inP.weekly.opponent}.`);
     } else {
       detail = reason === 'better' ? `${inP.name} is ${gain} spots higher in the rankings assigned to this league and is currently on your bench.`
-        : `${outP.name} ${whyIdle(outP)}. ${inP.name} can play, and is on your bench.`;
+        : `${outP.name} ${whyIdle(outP)}. ${inP.name} can play, and is on your bench${compare === null ? ', but has no projection in your file' : ''}.`;
       why = [`Your rankings have ${inP.name} at #${inP.rank ?? '—'} and ${outP.name} at #${outP.rank ?? '—'}.`];
     }
     const steps = swapSteps(job);
@@ -372,8 +372,8 @@ function genIfOut(ctx) {
 // 3a. With this week's file: the free player who lifts this week's lineup most, one a week. In replayed redraft seasons it was the
 // most useful weekly job. In a dynasty league only when it is worth a claim: there the season list decides who belongs on the roster.
 function genWeeklyPickup(ctx) {
-  const best = ctx.advice.byPoints ? ctx.advice.pickups[0] : null;
-  if (!best || (ctx.isDynasty && !best.insist)) return [];
+  const { adds, byPoints } = ctx.advice, best = !byPoints ? null : ctx.isDynasty ? adds.find((u) => u.insist) || adds[0] : adds[0];
+  if (!best) return [];
   const { player, out: displaced, gain, clock } = best;
   const why = ['Free in this league. Sleeper may ask for a waiver claim instead of an instant add.'];
   const rw = realWorldNote(player);
@@ -386,7 +386,7 @@ function genWeeklyPickup(ctx) {
   return [applyClock({
     key: best.key, adds: player.playerId, category: 'freeagent', horizon: keeps ? 'both' : 'now',
     title: `Add ${player.name} (${primaryPos(player)})`,
-    detail: `${pickupText(best)}${cost && ctx.isDynasty ? ` ${cost}` : ''}`,
+    detail: [pickupText(best), cost && ctx.isDynasty ? cost : null, best.steps.length > 1 ? swapSteps(best) : null].filter(Boolean).join(' '),
     why, must: best.insist, nowImpact: clamp(0.55 + gain / 12), futureImpact: !keeps ? 0 : player.age != null && player.age <= 25 ? 0.55 : 0.1,
     cta: { label: 'Open lineup', view: 'lineup' },
   }, clock, player, displaced)];
@@ -418,7 +418,6 @@ function genFreeAgents(ctx) {
   const promised = new Map([...ctx.advice.adds, ...ctx.advice.ifOut.map((j) => j.acquire).filter(Boolean)].map((x) => [x.player.playerId, x]));
   const gone = new Set([...promised.values()].map((x) => x.drop?.playerId).filter(Boolean));
   let adds = [...promised.values()].filter((x) => x.room === 'open').length;
-  const standBy = new Map(ctx.advice.ifOut.filter((j) => j.in).map((j) => [j.in.playerId, j.player]));
   for (const fa of ctx.freeAgents) {
     const pos = primaryPos(fa);
     if (!CORE_POSITIONS.includes(pos) || seenPos.has(pos)) continue;
@@ -432,9 +431,10 @@ function genFreeAgents(ctx) {
     const proj = ctx.weekly?.byPlayerId?.get(fa.playerId)?.proj;
     const soon = !ctx.weekly || (proj != null && proj > (incumbent.weekly?.proj ?? 0));
     if (!soon && !ctx.isDynasty) continue;
-    // Somebody has to go for him: when nobody who can go is ranked below him, he is no gain.
+    // Somebody has to go for him: when nobody who can go is ranked below him, he is no gain. Nobody who starts this week goes, unless
+    // the free player starts in his place.
     const asked = promised.get(fa.playerId);
-    const room = asked || rosterRoom(ctx, fa, { starts: ctx.advice.startIds, out: incumbent, minGap: MIN_GAP, standBy, adds, gone });
+    const room = asked || rosterRoom(ctx, fa, { starts: ctx.advice.startIds, out: ctx.inSeason ? ctx.advice.pickups.find((u) => u.player.playerId === fa.playerId)?.out ?? null : incumbent, minGap: MIN_GAP, standBy: ctx.advice.standBy, adds, gone });
     if (room.room === 'nobody' || weeklyPick.some((a) => a.key === `fa:${fa.playerId}`)) continue;
     // Worth it beyond this week only when the one who goes is ranked below him.
     if (asked?.drop?.rank != null && asked.drop.rank - fa.rank < MIN_GAP) continue;

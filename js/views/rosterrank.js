@@ -57,10 +57,10 @@ async function load(leagueId) {
   // Nobody who starts for you this week is a cut, and nobody whose game has started can be dropped (lib/advice.js, as on the Lineup tab).
   let shown = null;
   const show = (advice) => {
-    const startIds = advice?.startIds || new Set(), lockedIds = advice?.lockedIds || new Set(), sign = [...startIds, '|', ...lockedIds].join();
+    const startIds = advice?.startIds || new Set(), lockedIds = advice?.lockedIds || new Set(), standBy = advice?.standBy || new Map(), sign = [...startIds, '|', ...lockedIds, '|', ...standBy.keys()].join();
     if (sign === shown) return;
     shown = sign;
-    const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds, startIds, lockedIds });
+    const board = buildCutBoard({ roster, freeAgents, rosterPositions: ctx.league?.roster_positions || [], keepIds, startIds, lockedIds, standBy });
     const listHost = div({});
     const paint = () => mount(listHost, boardCard(old ? { ...board, cutIds: new Set(), bubbleIds: new Set() } : board, paint));
     paint();
@@ -117,7 +117,7 @@ function movesCard({ swaps, openSpots }) {
     card.appendChild(div({ class: 'diag diag-ok' }, '✓ No available player is ranked above anyone you could cut.'));
     return card;
   }
-  card.appendChild(div({ class: 'list' }, ...swaps.map(({ add, drop, gain }) => div({ class: 'swap-row' },
+  card.appendChild(div({ class: 'list' }, ...swaps.map(({ add, drop, gain, standsFor }) => div({ class: 'swap-row' },
     div({ class: 'swap-in' },
       span({ class: 'swap-tag add' }, 'ADD'),
       span({ class: 'pr-name' }, add.name),
@@ -133,7 +133,8 @@ function movesCard({ swaps, openSpots }) {
     drop
       ? div({ class: 'muted small swap-why' }, gain != null
           ? `Ranked ${gain} spot${gain === 1 ? '' : 's'} higher.`
-          : `${drop.name} isn’t in your rankings — check the match if that’s a surprise.`)
+          : `${drop.name} isn’t in your rankings — check the match if that’s a surprise.`,
+          standsFor ? ` This week ${drop.name} would be the one to replace ${standsFor.name}, who is Questionable.` : null)
       : null,
   ))));
   card.appendChild(div({ class: 'muted small pickup-note' },

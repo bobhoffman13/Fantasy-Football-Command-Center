@@ -205,6 +205,11 @@ test('between the seasons and with a single league there is no card', async () =
   assert.equal((await home()).card(), null);
 });
 
+test('in the NFL\'s playoffs there is no card: nobody sets a fantasy lineup any more', async () => {
+  await several({ leagues: LEAGUES, people: OUT, games: sunday(), nfl: { season_type: 'post', week: 1, display_week: 1 } });
+  assert.equal((await home()).card(), null);
+});
+
 test('snoozed in the league\'s plan: gone from the card as well', async () => {
   await several({ leagues: LEAGUES, people: OUT, games: sunday() });
   const h = await home(), plan = await planOf(h, 'Bravo');

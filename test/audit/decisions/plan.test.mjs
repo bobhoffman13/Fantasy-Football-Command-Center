@@ -46,7 +46,7 @@ defect('A2-04', 'an unfillable starting slot is pushed off the five-item plan by
     return plan();
   },
   now: (p) => { assert.match(p.posture, /On the bubble/); assert.equal(p.rows.length, 5); assert.ok(!p.titles.some((x) => /empty TE slot/.test(x)), p.titles.join(' | ')); },
-  want: (p) => assert.match(p.titles[0], /empty TE slot/),
+  want: (p) => assert.match(p.titles[0], /empty TE slot|Replace .+ at TE/),
 });
 
 defect('A2-05', 'a team tied on wins with the last playoff seed, five games before the playoffs, is told "This year is gone"', {
@@ -166,7 +166,7 @@ defect('A2-33', 'three snoozes of a kicker hole, weeks apart, silence every late
     await setWorld(w);
     const seen = [];
     for (let k = 0; k < 4; k++) { // the same slot in four different weeks
-      const p = await homeCard(), row = p.host.querySelectorAll('.plan-action').find((r) => /empty K slot/.test(r.textContent));
+      const p = await homeCard(), row = p.host.querySelectorAll('.plan-action').find((r) => /empty K slot|Replace .+ at K/.test(r.textContent));
       seen.push(!!row);
       if (row && k < 3) await row.querySelector('.plan-x').click();
       await closeHome(p); advance(14 * 86400e3);
@@ -237,7 +237,7 @@ defect('A2-56', 'Home does not report a slot whose only players are on bye: no t
     await setWorld(world(t, { weekly })); return plan();
   },
   now: (p) => assert.ok(!p.titles.some((x) => /TE slot/.test(x)), p.titles.join(' | ')),
-  want: (p) => assert.match(p.titles.join(' | '), /empty TE slot/),
+  want: (p) => assert.match(p.titles.join(' | '), /empty TE slot|Replace .+ at TE/),
 });
 
 // Lead's addition after the code review of 2026-12-26: missing from the file is not the same as on bye.
@@ -247,7 +247,7 @@ test('[review] a healthy starter missing from the file while his team is in it: 
   const weekly = t.rows.filter((r) => !te.some((x) => x.id === r.id)).map((r) => ({ name: r.name, pos: r.pos, team: r.team, proj: Math.round((15 - r.rank * 0.08) * 10) / 10, rec: 3, opponent: 'BUF' }));
   await setWorld(world(t, { weekly }));
   const p = await plan(), titles = p.titles.join(' | ');
-  assert.doesNotMatch(titles, /empty TE slot/);
+  assert.doesNotMatch(titles, /empty TE slot|Replace .+ at TE/);
   if (te.every((x) => t.rows.some((r) => r.team === x.team && r.id !== x.id))) assert.match(titles, /Check .*: no projection this week/);
 });
 

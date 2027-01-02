@@ -98,5 +98,6 @@ export async function becomes(page, what, question, arg, timeout = 20_000) {
 }
 export const runs = (page, id) => becomes(page, `release ${id} on the screen`, (want) => import('/js/release.js').then((m) => m.RELEASE === want, () => want === 'earlier'), id); // the earlier version has no name
 export const strip = (page) => page.evaluate(() => { const s = document.querySelector('.strip'); return s && !s.hidden ? s.textContent : ''; });
-export const until = (page, pattern, timeout = 15_000) => page.waitForFunction((src) => new RegExp(src).test(document.querySelector('.strip:not([hidden])')?.textContent || ''), pattern.source, { timeout });
+export const until = (page, pattern, timeout = 15_000) => page.waitForFunction((src) => new RegExp(src).test(document.querySelector('.strip:not([hidden])')?.textContent || ''), pattern.source, { timeout })
+  .catch(async (e) => { throw new Error(`the line above the tab bar says "${await strip(page).catch(() => '?')}", not ${pattern}`, { cause: e }); });
 export const names = (page) => page.$$eval('.league-card .lc-name', (l) => l.map((x) => x.textContent));

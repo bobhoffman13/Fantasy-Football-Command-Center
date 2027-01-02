@@ -147,6 +147,19 @@ test('the list of players is a day old: it is shown at once with its age, and th
   assert.equal(phone.count(/players\/nfl/), 2, 'one request a day');
 });
 
+test('five leagues ask for the list of players at the same moment: it is read from the phone once', async () => {
+  phone.routes = [route(/players\/nfl/, () => json({ 1: { full_name: 'A One' } }))];
+  await (await open()).api.getPlayers(); await settle();
+  const { api } = await open();
+  let reads = 0;
+  phone.idb.data.get = function get(k) { if (k === 'playerCache') reads++; return Map.prototype.get.call(this, k); };
+  try {
+    const lists = await Promise.all([1, 2, 3, 4, 5].map(() => api.getPlayers()));
+    assert.equal(reads, 1);
+    assert.ok(lists.every((l) => l === lists[0]));
+  } finally { delete phone.idb.data.get; }
+});
+
 test('the list of players fails to come: the old one stays marked, and not every screen starts a new try of 2.6 MB', async () => {
   phone.routes = [route(/players\/nfl/, () => json({ 1: { full_name: 'A One' } }))];
   await (await open()).api.getPlayers(); await settle();

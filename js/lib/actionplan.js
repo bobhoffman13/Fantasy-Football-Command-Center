@@ -18,7 +18,7 @@
 import { adviceContext, leagueAdvice, rosterRoom, clockCheck, weeklyIsCurrent, primaryPos, lateKey } from './advice.js';
 import { swapTitle, swapSteps, whyIdle, holeText, pickupText, clockWarning, roomText, costText, ifOutTitle, ifOutLines } from './advicetext.js';
 import { formatKickoff } from './gameclock.js';
-import { lineupsOn } from './lineup.js';
+import { lineupsOn, seasonOver } from './lineup.js';
 import { MIN_GAP } from './rosterrank.js';
 import { starterTargets } from './draftstrategy.js';
 import { computeArbitrage } from './tradevalue.js';
@@ -104,6 +104,10 @@ export function recommendActions(input) {
     playoffWeekStart: Number(league?.settings?.playoff_week_start) || 15,
     gamesPerWeek: Number(league?.settings?.league_average_match) === 1 ? 2 : 1 });
 
+  // A redraft league that is over: nobody plays with these rosters again. In a dynasty league they are next year's.
+  if (!isDynasty && seasonOver(league, nflState)) {
+    return { posture: { ...posture, label: 'Season over', detail: 'This league has played its final. Nothing to do before the next draft.' }, actions: [], candidates: 0, moreLineup: 0, over: true };
+  }
   if (!myRoster || !myPlayers.length) return { posture, actions: [], candidates: 0, moreLineup: 0 };
 
   // Arbitrage is only meaningful across the whole league pool, and only when both a

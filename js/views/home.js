@@ -330,9 +330,9 @@ function planSignature(id, input) {
   const { posture, actions, moreLineup } = planFor(id, input);
   return JSON.stringify([posture.key, moreLineup, planHealth(input).map((x) => [x.name, x.h.level]), actions.map((a) => [a.key, a.title, a.detail, a.must]), lockLine(input)?.textContent || '', ageOf(input)]);
 }
-// How old the facts are that the lineup and pickup advice rests on. Between the seasons there is no lineup to set: nothing to say.
+// How old the facts are that the lineup and pickup advice rests on. Between the seasons and after the final there is no lineup to set: nothing to say.
 function ageOf(input) {
-  if (!input.myRoster || !gamesExpected(getState().session.nflState)) return { notes: [], unsure: null };
+  if (!input.myRoster || !gamesExpected(getState().session.nflState) || seasonOver(input.league, getState().session.nflState)) return { notes: [], unsure: null };
   return adviceNotes(lockFacts(input));
 }
 function lockFacts(input) {
@@ -348,7 +348,7 @@ function paintPlan(host, league) {
   shownSig.set(id, planSignature(id, input));
   watchPlan(host, league);
 
-  const { posture, actions, moreLineup } = planFor(id, input);
+  const { posture, actions, moreLineup, over } = planFor(id, input);
 
   const repaint = () => paintPlan(host, league);
 
@@ -365,7 +365,7 @@ function paintPlan(host, league) {
   if (input.myPlayers.length) nodes.push(ageNotes(age.notes, () => forceRefresh(host, league)));
   // Which list is old, before the advice that rests on it.
   for (const { name, h } of planHealth(input)) {
-    if (h.level === 'ok') continue;
+    if (h.level === 'ok' || over) continue;
     nodes.push(div({ class: 'diag diag-warn plan-health' }, div({}, `“${name}”`), healthLine(h),
       h.level === 'stale' && !h.parts ? div({ class: 'health-problem' }, 'Ideas from this list are on hold until your PC has checked again and this phone has synced. Starters who cannot play are still named.') : null));
   }
@@ -374,12 +374,12 @@ function paintPlan(host, league) {
     nodes.push(emptyBlock('No team found here for your account.'));
   } else if (!input.myPlayers.length) {
     nodes.push(emptyBlock('Your roster is still empty. Advice starts after the draft.'));
-  } else if (!actions.length) {
+  } else if (!actions.length && !over) {
     nodes.push(emptyBlock(snoozedCount(id)
       ? 'Nothing left to suggest — everything current is snoozed.'
       : age.unsure ? `No moves on what is known here. Not confirmed: ${age.unsure}.`
       : 'No clear moves right now. That usually means your lineup is optimal and no obvious value gaps exist.'));
-  } else {
+  } else if (actions.length) {
     nodes.push(div({ class: 'plan-list' }, ...actions.map((a) => actionRow(a, id, repaint, age.unsure))));
     if (moreLineup) nodes.push(btn({ class: 'btn btn-sm plan-more', onclick: () => { setGlobalLeague(id); navigate('leagues', 'lineup'); } },
       `${moreLineup} more lineup change${moreLineup === 1 ? '' : 's'}: open Lineup`));
@@ -400,7 +400,7 @@ function planHealth(input) {
 
 // "Next lock: Sun 1:00 PM (2 starters)": when the first of your starters kicks off, after which he cannot be moved.
 function lockLine(input) {
-  if (!Array.isArray(input.scores) || !input.myRoster || seasonOver(input.league, input.nflState)) return null;
+  if (!Array.isArray(input.scores) || !input.myRoster || !lineupsOn(input.league, input.nflState)) return null;
   const ids = new Set((input.myRoster.starters || []).filter((x) => x && x !== '0'));
   const lock = nextLock(input.myPlayers.filter((p) => ids.has(p.playerId)), input.scores, Date.now(), input.scoresAt);
   if (!lock) return null;
@@ -520,7 +520,7 @@ async function loadCard(body, league, userId) {
             ...(!begun ? [span({ class: 'muted' }, 'No games yet')] : [
               span({}, `${me.wins}-${me.losses}${me.ties ? '-' + me.ties : ''}`),
               span({ class: 'muted' }, `${ordinalRank(myIdx + 1)} of ${standings.length}`),
-              league.status === 'complete'
+              seasonOver(league, getState().session.nflState)
                 ? span({ class: 'muted' }, 'Season over')
                 : span({ class: inPlayoffs ? 'pill pill-good' : 'pill pill-bad' }, inPlayoffs ? 'In playoff spot' : 'Outside'),
             ]),

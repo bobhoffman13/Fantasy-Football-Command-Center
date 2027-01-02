@@ -50,11 +50,13 @@ export function weeklyRankOf(p) {
 export const lineupWeek = (nfl) => Math.max(Number(nfl?.week) || 0, Number(nfl?.display_week) || 0) || null;
 
 // Has this league played its own final? Most leagues do so a week before the NFL's regular season ends. Sleeper says "complete" at some point;
-// before that only the usual settings prove it (playoff_round_type 0: one week a round). With any other settings the season goes on.
+// before that only the usual settings prove it (playoff_round_type 0: one week a round), with a week that Sleeper gave. The games of the
+// teams outside the playoffs may take a round more than the final. Whatever is not proved, the season goes on.
 export function seasonOver(league, nfl) {
   if (league?.status === 'complete') return true;
   const { playoff_week_start: start, playoff_teams: teams, playoff_round_type: type } = league?.settings || {};
-  return start > 0 && teams > 1 && type === 0 && lineupWeek(nfl) > start - 1 + Math.ceil(Math.log2(teams));
+  const rounds = (n) => (n > 1 ? Math.ceil(Math.log2(n)) : 0);
+  return start > 0 && teams > 1 && type === 0 && !nfl?._fallback && lineupWeek(nfl) > start - 1 + Math.max(rounds(teams), rounds(league.total_rosters - teams));
 }
 // Is there still a lineup to set in this league? Not in the NFL's own playoffs ('post'), and not after the league's final.
 export const lineupsOn = (league, nfl) => nfl?.season_type === 'regular' && !seasonOver(league, nfl);

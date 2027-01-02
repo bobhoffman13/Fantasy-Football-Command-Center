@@ -11,7 +11,7 @@
 //
 // The list is written by tools/release-files.mjs. Do not edit it by hand.
 // <release>
-const RELEASE = '6a8c406d80';
+const RELEASE = 'aecc55b1eb';
 const FILES = {
   './app.webmanifest': 'sha256-ct55+/eNXEr0fr/xK8gokAxNxsqoC9g4RVkQxUPjTkk=',
   './css/styles.css': 'sha256-aGdoNeqE2cAuIWJXIrcPZs5QD+SPIqYk0fC6m3k1CFI=',
@@ -26,7 +26,7 @@ const FILES = {
   './js/data/constants.js': 'sha256-c/U7NylHTp2G7ARkhoWTE+uk+Hhlf9/knpQEDkemeLg=',
   './js/data/templates.js': 'sha256-PXfFL8T/nGFDCiXuhRbozj/rEuao1btrR33irmn8nmM=',
   './js/lib/acrossleagues.js': 'sha256-Y88OjQmq9ps0XRM3XMOaj23+1iwjIkGKyYN075dzGUw=',
-  './js/lib/actionplan.js': 'sha256-Ro5nOmqOJtyu3vvxGKAgtEcchvoOFYC67+KYHNxlMNM=',
+  './js/lib/actionplan.js': 'sha256-GT82VSvX/SU62i9HFxLAmkgFy+Mvct+3vnmjoFiy6Po=',
   './js/lib/advice.js': 'sha256-B/POp1t+QAsCfIdvca6HxNY1mCzuoKokmxP/Cn4zEto=',
   './js/lib/advicefacts.js': 'sha256-Oi5JKJdgkF3MlvmMEg05fcUoopXQh73w7EbBhY8Laqk=',
   './js/lib/advicetext.js': 'sha256-RsBbtyfPkF43HdRp8pShsq50J19DK+iNIT20rU/7hpc=',
@@ -42,7 +42,7 @@ const FILES = {
   './js/lib/gameclock.js': 'sha256-i08nxvjfiqYJPZDC7cYqHaUiRZ91Q7uyoHn072QUcsw=',
   './js/lib/idb.js': 'sha256-+3TZp2e8XVbzpxAXD/xClo94ump2I9pz5Dx5ggoh2hM=',
   './js/lib/league.js': 'sha256-pZKCDT9a5bjzwlTtk+0q8jZtVkxLLDpHa1LmEc6uKgM=',
-  './js/lib/lineup.js': 'sha256-tL4LCppjWExCF7pvx+tpLGnV13nuWxrGMU508yfpN9k=',
+  './js/lib/lineup.js': 'sha256-Wfqix25QlD4NCLaMIwMOZI7b4la2H7KUMZUTwzTPzDg=',
   './js/lib/match.js': 'sha256-hKPiUn3rADIb42b1LbWN+Yrbb/DLicxpKvAyG9a18Dk=',
   './js/lib/maxflow.js': 'sha256-i/bAcOGn60RfnHsDD0eKERpgFOiEiDkJafU8m3BIl90=',
   './js/lib/players.js': 'sha256-egUxhvgHWB7Dg3fC3b7GivqELGhuNJWIWF5eUwQN85A=',
@@ -60,7 +60,7 @@ const FILES = {
   './js/main.js': 'sha256-W1Qn9Hp2eEI2cSKF/JfO0gpDjIBiRYrCIxQks+j888Y=',
   './js/rankingsync.js': 'sha256-ZtdE1vgsddB/xKEJRA2K/tFZZhIg/XBClvZHbqDzVdY=',
   './js/refresh.js': 'sha256-fbFHzT00USscBruFJmNZzCZags8TlNuynotRJN0j/KI=',
-  './js/release.js': 'sha256-/PBc5h+/ePTe9Y8zh+v6Bu0u7PAKo6+gBR41R35vjBk=',
+  './js/release.js': 'sha256-RDKcWd6hm7cC9IQ3rKFdXryGSDZlh28yazQR18DGfnY=',
   './js/rescue.js': 'sha256-h7o3Gzle6Xxl5K8jmRB5II+kvE2Tcz6pILLwMvUo2hU=',
   './js/router.js': 'sha256-a1E/H3fhojzpGBwsU/Vqx1BveTd6ljfHT1TsOxpGdbg=',
   './js/store.js': 'sha256-Kud1iFJ1eevu3rLu+6/55t9zR37PeOs1uDfE3/saGbU=',
@@ -70,9 +70,9 @@ const FILES = {
   './js/views/components.js': 'sha256-NH1g8/WuhTh0M6Ztl2yxDKOeRAF5d9po8XUsBrynucY=',
   './js/views/draft.js': 'sha256-eicTDwcQT1iqJXNotVnUdfFY7LUQrFq63S8h8EJ8erc=',
   './js/views/freeagents.js': 'sha256-yh4tapr1XbUPl5QHjclzi7zt8fUwtPRUBoJgFMplFdY=',
-  './js/views/home.js': 'sha256-EyzZ6nw5tfDdEDjoyauzVA6hGd/lmKttVZa27BRl8rc=',
+  './js/views/home.js': 'sha256-2SCIW5l6kH3+2RqeAbancnb/TibEKuvXEWrXxzHJZuU=',
   './js/views/leagues.js': 'sha256-rrV/QoFuATuS6rMVggQPh6CDcRGKjV70R3g1GYhM46Y=',
-  './js/views/lineupview.js': 'sha256-syZvhEPpINcaf9ztx2I1G3Kah1I101C35bWcCURgH5c=',
+  './js/views/lineupview.js': 'sha256-FbT/KoO3/g0i23KrTxrJ+1y7G7SzZnw9IcIYLzbfr0s=',
   './js/views/matchup.js': 'sha256-kYdUu+MtuIRG92quKLQVAvXTzvfJUUjxnd0pouC77CY=',
   './js/views/overview.js': 'sha256-XqLrV2rFTWAcNkOFBwryGlfcCmOdnzaecMyxQuGR6oY=',
   './js/views/playoffrace.js': 'sha256-/QPjLAsKW812D7L93uMS+m9RcGd8h8SczJTBD17gmGQ=',

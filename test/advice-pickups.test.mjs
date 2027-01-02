@@ -146,6 +146,17 @@ test('a dynasty league after its final is judged as between two seasons, and its
   assert.equal(trades(at(18)), 0); assert.ok(trades(at(1, 'off')) > 0, 'an idea there is, once trades are open');
 });
 
+test('a redraft league that is over gets no moves at all; in a dynasty league the rosters are next year\'s', () => {
+  const at = (week, isDynasty) => recommendActions({ ...league(['QB', 'RB', 'WR', 'BN', 'BN'], [P('qb', 'QB', 40, 18), P('weakRB', 'RB', 150, 5), P('wr', 'WR', 30, 12), P('hurt', 'RB', 90, null, out)], ['qb', 'weakRB', 'wr'],
+    [P('freeRB', 'RB', 50, 9)], { isDynasty, nflState: { season_type: 'regular', week, display_week: week } }),
+  league: { roster_positions: ['QB', 'RB', 'WR', 'BN', 'BN'], settings: { playoff_teams: 6, playoff_week_start: 15, playoff_round_type: 0, reserve_slots: 1 } }, planSize: 100 });
+  const kinds = (r) => r.actions.map((a) => a.category);
+  assert.ok(kinds(at(17, false)).includes('freeagent') && kinds(at(17, false)).includes('hygiene'), `${kinds(at(17, false))}`);
+  assert.deepEqual([at(18, false).actions, at(18, false).over, at(18, false).posture.label], [[], true, 'Season over']);
+  assert.ok(kinds(at(18, true)).includes('freeagent') && kinds(at(18, true)).includes('hygiene'));
+  assert.ok(!at(18, true).over);
+});
+
 test('a small change the "if he is out" answer builds on is named before and after the news', () => {
   const mine = [P('qb', 'QB', 40, 18), P('star', 'RB', 5, 19, Q), P('r2', 'RB', 60, 10), P('b1', 'RB', 62, 10.6), P('wr', 'WR', 30, 12)];
   for (const now of [T0 - HOUR, T0]) {

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { advance, extraRoutes } from './audit/core/harness.mjs';
 import { several, view, home, lineupTab, planOf, until, comeBack, clean } from './helpers/leagues.mjs';
 import { nextInLine } from '../js/lib/acrossleagues.js';
+import { seasonOver } from '../js/lib/lineup.js';
 import { LEAGUES, PEOPLE, starIs, sunday, name, HOUR } from './helpers/invented.mjs';
 
 const OUT = starIs('Out'), QUESTIONABLE = starIs('Questionable');
@@ -243,13 +244,19 @@ test('a league that has played its final: nobody is asked to set a lineup there,
   const named = (h) => Object.keys(h.group(/Dario Quill cannot play/).rows).sort();
   let [w, h] = await start((l) => { Object.assign(l[0].settings, usual); });
   assert.deepEqual(named(h), ['Bravo'], 'Alpha ended in week 17; of Bravo the settings prove nothing');
-  const plan = (await planOf(h, 'Alpha'))().map((a) => a.title);
-  assert.ok(plan.every((t) => !/^(Start|Replace|Fill|If|Load|Check) /.test(t)), `no lineup job in its plan either: ${plan}`);
-  assert.doesNotMatch(clean(h.host.querySelectorAll('.league-card').find((c) => c.textContent.includes('Alpha'))), /Next lock/);
-  const tab = await lineupTab(w.store, w.id('Alpha'));
-  assert.match(clean(tab.host), /has played its final: no lineup has to be set any more/);
-  assert.equal(tab.card(/^Changes to make/), undefined);
-  assert.ok(tab.slots().length, 'the lineup itself can still be read');
+  const shown = (l) => clean(h.host.querySelectorAll('.league-card').find((c) => c.textContent.includes(l)));
+  assert.deepEqual((await planOf(h, 'Alpha'))(), [], 'nothing to set, add or trade in a redraft league that is over');
+  assert.match(shown('Alpha'), /Season over ?This league has played its final/); assert.doesNotMatch(shown('Alpha'), /Next lock|playoff spot|No clear moves|⚠/);
+  assert.ok((await planOf(h, 'Bravo'))().length); assert.match(shown('Bravo'), /Next lock/);
+  // Its Lineup tab shows what Sleeper has, with no change, pickup or warning.
+  const finished = async (l) => {
+    const tab = await lineupTab(w.store, w.id(l));
+    assert.match(clean(tab.host), /^The season is over in this league: no lineup has to be set any more\./);
+    assert.doesNotMatch(clean(tab.host), /⚠|Changes to make|with the changes above|Suggested|Pickups|cannot play this week|Setup/);
+    assert.match(tab.slots()[1], /^RB ?Dario Quill/, 'he stays where Sleeper has him');
+    assert.equal(tab.slots().length, 7);
+  };
+  await finished('Alpha');
   // An old weekly file is nobody's problem there, and a free player no longer "would start".
   const fa = async (l) => { w.store.setGlobalLeague(w.id(l)); const v = await view('freeagents'); await until(() => v.host.querySelector('.player-row')); await new Promise((r) => { setTimeout(r, 40); }); return clean(v.host); };
   assert.doesNotMatch(await fa('Alpha'), /Would start/);
@@ -258,6 +265,20 @@ test('a league that has played its final: nobody is asked to set a lineup there,
   h = await home();
   const about = async (l) => { await planOf(h, l); return clean(h.host.querySelectorAll('.league-card').find((c) => c.textContent.includes(l))); };
   assert.match(await about('Bravo'), /“Half PPR”/); assert.doesNotMatch(await about('Alpha'), /“Half PPR”/);
+  w.store.getProfiles()[0].uploadedAt -= 60 * 24 * HOUR; // the season list as well, and everything was read an hour ago
+  advance(HOUR);
+  const opened = async (l, re) => { h = await home(); await until(() => re.test(shown(l)) || !h.host.querySelector('.plan-posture')); if (!re.test(shown(l))) await planOf(h, l); assert.match(shown(l), re); };
+  await opened('Alpha', /Nothing to do before the next draft/);
+  assert.doesNotMatch(shown('Alpha'), /were due|were last read|Not confirmed|does not update by itself/);
+  // A dynasty league goes on with moves for next year, without a lineup job, the weekly file or the age of the injuries.
+  w.store.updateMap('leagueTypes', w.id('Alpha'), 'dynasty');
+  await opened('Alpha', /between two seasons/);
+  const titles = h.host.querySelectorAll('.league-card').find((c) => c.textContent.includes('Alpha')).querySelectorAll('.plan-title').map(clean);
+  assert.ok(titles.length); assert.ok(titles.every((t) => !/^(Start|Replace|Fill|If|Load|Check) /.test(t)), `${titles}`);
+  assert.doesNotMatch(shown('Alpha'), /“Half PPR”|Next lock|Not confirmed|inactive/);
+  w.store.updateMap('leagueTypes', w.id('Alpha'), 'redraft');
+  w.store.getWeeklySets()[0].files[0].week = 17;
+  await finished('Alpha');
   [w, h] = await start((l) => { l[1].status = 'complete'; });
   assert.match(await fa('Alpha'), /Would start/, 'and there it still does');
   assert.deepEqual(named(h), ['Alpha'], 'Sleeper says it is complete');
@@ -265,6 +286,25 @@ test('a league that has played its final: nobody is asked to set a lineup there,
   assert.deepEqual(named(h), ['Alpha', 'Bravo'], 'the final itself is still to be played');
   [w, h] = await start((l) => { for (const x of l) Object.assign(x.settings, usual); });
   assert.equal(h.card(), null, 'all of them are over');
+  // The NFL's own playoffs, and Sleeper has not said "complete" yet: no lineup either.
+  [w, h] = await start(() => {}, { season_type: 'post', week: 1, display_week: 1 });
+  await planOf(h, 'Alpha'); assert.doesNotMatch(shown('Alpha'), /Next lock/);
+  await finished('Alpha');
+});
+
+test('only what is proved counts as over: with any other playoff settings, or an estimated week, the advice goes on', () => {
+  const at = (week, display_week = week, more = {}) => ({ season_type: 'regular', week, display_week, ...more });
+  const over = (settings, nfl = at(18), league = {}) => seasonOver({ status: 'in_season', total_rosters: 12, settings: { playoff_week_start: 15, playoff_teams: 6, playoff_round_type: 0, ...settings }, ...league }, nfl);
+  for (const [what, is, want] of [
+    ['three rounds from week 15, in week 18', over({}), true], ['the final itself', over({}, at(17)), false],
+    ['Tuesday after it: Sleeper\'s week has moved, its display week not yet', over({}, at(18, 17)), true],
+    ['two weeks for the final', over({ playoff_round_type: 1 }), false], ['two weeks a round', over({ playoff_round_type: 2 }), false],
+    ['a type nobody knows', over({ playoff_round_type: 7 }), false], ['no type', over({ playoff_round_type: undefined }), false],
+    ['a start in week 16', over({ playoff_week_start: 16 }), false], ['no start', over({ playoff_week_start: 0 }), false], ['no playoffs', over({ playoff_teams: 0 }), false],
+    ['four of twelve: the other eight may play a round more', over({ playoff_week_start: 16, playoff_teams: 4 }), false], ['four of ten from week 15', over({ playoff_teams: 4 }, at(18), { total_rosters: 10 }), true],
+    ['a week estimated from the calendar', over({}, at(undefined, 18, { _fallback: true })), false], ['no week', over({}, null), false],
+    ['no settings', seasonOver({ status: 'in_season' }, at(18)), false], ['Sleeper says so', over({ playoff_round_type: 2 }, at(12), { status: 'complete' }), true],
+  ]) assert.equal(is, want, what);
 });
 
 test('snoozed in the league\'s plan: gone from the card as well', async () => {

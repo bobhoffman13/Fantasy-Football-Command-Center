@@ -5,8 +5,8 @@
 import { div, span, el, mount, toast } from '../lib/dom.js';
 import { loadLeagueContext } from '../lib/league.js';
 import { weeklyRosterCoverage, clearLookupCache } from '../lib/players.js';
-import { lineupWeek, seasonOver } from '../lib/lineup.js';
-import { adviceContext, leagueAdvice, parkedIds, clockUnsure } from '../lib/advice.js';
+import { lineupWeek, lineupsOn } from '../lib/lineup.js';
+import { adviceContext, leagueAdvice, parkedIds, clockUnsure, startingSlotsOf } from '../lib/advice.js';
 import { adviceFacts, clockFacts } from '../lib/advicefacts.js';
 import { swapReason, swapSteps, clockWarning, byWhen, roomText, holeText, gapsText, costText, ifOutTitle, ifOutLines } from '../lib/advicetext.js';
 import { getState, subscribe, getActiveLeagueId, getWeeklySets, addWeeklyFile, leagueTypeOf } from '../store.js';
@@ -98,8 +98,10 @@ async function load(leagueId) {
     if (clockRuns) for (const p of players) p.game = gameStatus(clock.scores, p.team, now, clock.scoresAt);
     const starting = new Set(ctx.myRoster.starters || []);
     const riskMode = getState().settings.riskMode;
-
+    // After the league's final, or the NFL's regular season: what Sleeper has, and no advice or warning about it.
+    const over = clockRuns && !lineupsOn(ctx.league, ctx.nflState);
     const out = div({});
+    if (over) return finished(out, ctx, view, weekly);
 
     out.appendChild(sourceBanner(weekly, ctx));
     if (weekly) {
@@ -141,11 +143,10 @@ async function load(leagueId) {
     const said = view.inSeason && facts.marks ? marksLine(players.filter((p) => facts.marks.has(p.playerId)).map((p) => ({ id: p.playerId, name: p.name, ...facts.marks.get(p.playerId) }))) : null;
     if (said) out.appendChild(said);
 
-    const isSet = (ctx.myRoster.starters || []).some((id) => id && id !== '0'), over = clockRuns && seasonOver(ctx.league, ctx.nflState);
-    if (over) out.appendChild(div({ class: 'note' }, 'This league has played its final: no lineup has to be set any more.'));
-    if (judged && isSet && !over) out.appendChild(changesCard(advice, ctx, age.unsure));
+    const isSet = (ctx.myRoster.starters || []).some((id) => id && id !== '0');
+    if (judged && isSet) out.appendChild(changesCard(advice, ctx, age.unsure));
     if (judged && view.inSeason && advice.ifOut.length) out.appendChild(ifOutCard(advice.ifOut, now, age.unsure));
-    if (judged && !over) {
+    if (judged) {
       out.appendChild(onHold ? withheld('Pickups', ctx.ranking, 'Pickup advice')
         : advice.stale ? pickupsWait(weekly, ctx.nflState) : pickupCard(advice, ctx, view, age.unsure));
     }
@@ -161,19 +162,25 @@ async function load(leagueId) {
       div({ class: 'list' }, ...lineup.map((s) => slotRow(s, !!weekly))),
     ));
 
-    out.appendChild(div({ class: 'card' },
-      sectionTitle('Bench', `${bench.length}`),
-      bench.length
-        ? div({ class: 'list' }, ...bench.map((p) => playerLine(p, !!weekly)))
-        : emptyBlock('Bench is empty.'),
-    ));
-
+    out.appendChild(benchCard(bench, weekly));
     return out;
   };
 
   const page = build(first);
   if (mine === local.loadSeq && host === local.body && leagueId === local.leagueId) watchKickoffs(req, first, build, host, leagueId, ctx.rostersAt);
   return page;
+}
+
+const benchCard = (bench, weekly) => div({ class: 'card' }, sectionTitle('Bench', `${bench.length}`),
+  bench.length ? div({ class: 'list' }, ...bench.map((p) => playerLine(p, !!weekly))) : emptyBlock('Bench is empty.'));
+
+function finished(out, ctx, view, weekly) {
+  const byId = new Map(view.myPlayers.map((p) => [p.playerId, p])), ids = ctx.myRoster.starters || [], current = new Set(ids);
+  out.append(div({ class: 'note' }, 'The season is over in this league: no lineup has to be set any more.'),
+    div({ class: 'card' }, sectionTitle('Your lineup', 'as set in Sleeper'),
+      div({ class: 'list' }, ...startingSlotsOf(view).map((slot, i) => slotRow({ slot, player: byId.get(ids[i]) || null }, !!weekly)))),
+    benchCard(view.myPlayers.filter((p) => !current.has(p.playerId)), weekly));
+  return out;
 }
 
 // --- which rankings are driving this page ---

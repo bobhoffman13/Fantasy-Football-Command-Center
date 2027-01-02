@@ -1,9 +1,10 @@
 # Status
 
-Updated 2027-01-01. Newest facts only; history is in git. **The newest status is on branch `lead/next`** (from main).
+Updated 2027-01-02. Newest facts only; history is in git. **The newest status is on branch `lead/next`** (from main).
 
 ## Now
 - **In progress: Sprint 9 (scope O).** The owner approved the "combined" design as the foundation and the development of production **phases 0 and 1 on separate branches**. No release is approved, nothing goes to `main`.
+  Both phases are finished on their branches and checked; each waits for its own release decision, phase 0 first.
 - Nothing waits for release. The PC clone and both refresh units run `78b50c6`, the same as `main`.
 - `lead/next` also holds the hidden `#/tradelab` dynasty GM (My team, Moves, Offers, Targets; same code as `prototypes/dynasty`). Experiment, not in the candidate.
 - Live: `main` = `78b50c6` (RC1 to RC5 of 2026-12-26; freshness, refresh from the phone, connection test, 2026-12-31). Published by GitHub Pages; **every push to main goes live**.
@@ -57,7 +58,15 @@ Updated 2027-01-01. Newest facts only; history is in git. **The newest status is
   Each phase needs: acceptance criteria, regression tests, independent review of the final code, before and after measurements, compatibility check, way back, its own release recommendation.
   Not included: merging into `main`, any release, building phases 2 to 8, alerts or history collection, purchases, recurring costs, private league or provider data in public files, automatic transactions.
   - Private working plan and the brief word for word: `~/.local/share/ffcc-private/sprint9/`.
-  - State: started.
+  - **Phase 0 finished** on `lead/phase0-startup` `5409d55` (from `main` `78b50c6`). One complete copy per release on the phone, leagues from the phone before the network answers, age and missing
+    information named where advice is read, kick-offs followed while the app stays open, a way back tested in both directions. Papers on the branch: `docs/STARTUP.md` (measured table, way back, known limit).
+    Evidence: 676 unit tests pass on Node 22 and 24; browser tests smoke, kickoff, refresh, offline, newversion all pass; CI green; three independent reviews, the last says fit for release.
+  - **Phase 1 finished** on `lead/phase1-advice` `e4d1dac` (**stacked on phase 0**, so phase 0 must go first). One module decides, every screen reads it; new card "This week, all leagues" on Home. Papers on the branch:
+    `docs/ADVICE.md` (rules, 16 differences from the old advice). Evidence: 714 unit tests pass on both Node versions; 20,000 random leagues without a rule broken; six browser tests pass; CI green; two independent
+    reviews, the last says fit for release (two small fixes after it were checked by the lead only).
+  - Not run for either phase: a real iPhone, Safari, VoiceOver.
+  - Prototype: the four refinements are done and committed in the private workspace (`design-round7/`), with before and after pictures. Photography in three tiers graded and counted.
+  - Open in this sprint: findings paper, release recommendations with before and after pictures, roadmap, iPhone walkthrough, report.
 - **N. Sprint 8: final design refinement and product cohesion** (owner, 2027-01-01). The **combined** concept is chosen as the design foundation. Approved: another prototype sprint to its end: photography
   standard with measured usable coverage, typography and polish, Home for eleven situations, lineup, trade and dynasty pages, a classification of every analytical statement, a navigation map that keeps every
   function of the present app, motion, performance and accessibility tests, six independent reviews, and the documents (visual PDF with before and after, films, design system, maps, phased production plan

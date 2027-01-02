@@ -62,9 +62,44 @@ export function coveredPositions(weekly, players = []) {
 // one missing file must not bench a star for the backup of another position.
 export function weeklyOrder(weekly, players, starters) {
   const covered = coveredPositions(weekly, players), now = new Set(starters || []);
-  const stays = (p) => now.has(p.playerId) && p.weekly?.proj == null
-    && ['QB', 'RB', 'WR', 'TE'].some((pos) => p.positions?.includes(pos)) && !p.positions.some((pos) => covered.has(pos));
+  const stays = (p) => now.has(p.playerId) && p.weekly?.proj == null && p.positions?.length && !p.positions.some((pos) => covered.has(pos));
   return (p) => (stays(p) ? seasonRankOf(p) - UNRANKED_WEEKLY : weeklyRankOf(p));
+}
+
+// Each spot in turn takes the best man left who may play there.
+function fillInOrder(spots, pool) {
+  const placed = new Map(), used = new Set();
+  for (const { slot, i } of spots) {
+    const pick = pool.find((p) => !used.has(p) && slotEligible(slot, p.positions));
+    if (pick) { placed.set(i, pick); used.add(pick); }
+  }
+  return placed;
+}
+
+// The best set of starters: from the best man down, everybody for whom a spot can still be made by moving the others.
+function bestStarters(spots, pool) {
+  const placed = new Map();
+  const place = (p, seen) => spots.some(({ slot, i }) => {
+    if (seen.has(i) || !slotEligible(slot, p.positions)) return false;
+    seen.add(i);
+    if (placed.has(i) && !place(placed.get(i), seen)) return false;
+    placed.set(i, p);
+    return true;
+  });
+  for (const p of pool) {
+    if (placed.size === spots.length) break;
+    place(p, new Set());
+  }
+  return placed;
+}
+
+// Of every two wide spots one allows all the other does, or they share nothing.
+function nested(spots) {
+  const wide = [...new Set(spots.map((s) => s.slot))].filter((s) => FLEX_SLOTS.has(s)).map((s) => FLEX_ELIGIBILITY[s]);
+  return wide.every((a) => wide.every((b) => {
+    const both = a.filter((pos) => b.includes(pos)).length;
+    return !both || both === Math.min(a.length, b.length);
+  }));
 }
 
 // players: [{ playerId, name, positions:[], rank, injuryStatus, byeWeek, onBye, startable, questionable }]
@@ -82,7 +117,6 @@ export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf
       if (p && !fixed.has(i)) fixed.set(i, p);
     });
   }
-  const pinned = new Set([...fixed.values()].map((p) => p.playerId));
   const pool = players.filter((p) => p.startable && !(locked?.ids?.has(p.playerId))).slice();
   // Best rank first.
   pool.sort((a, b) => rankOf(a) - rankOf(b));
@@ -94,20 +128,20 @@ export function optimizeLineup(players, rosterPositions, { rankOf = seasonRankOf
       .sort((a, b) => FLEX_ELIGIBILITY[a.slot].length - FLEX_ELIGIBILITY[b.slot].length), // narrowest first
   ];
 
-  const assigned = new Map(fixed); // slotIndex -> player
-  const used = new Set(pinned);
-  for (const { slot, i } of ordered) {
-    if (fixed.has(i)) continue;
-    let pick = null;
-    for (const p of pool) {
-      if (used.has(p.playerId)) continue;
-      if (slotEligible(slot, p.positions)) { pick = p; break; }
-    }
-    if (pick) {
-      assigned.set(i, pick);
-      used.add(pick.playerId);
+  const open = ordered.filter((s) => !fixed.has(s.i));
+  let placed = fillInOrder(open, pool);
+  // Slot by slot is the best there is as long as everybody plays one position and the wider spots contain the narrower
+  // ones. Otherwise it can use up the man another spot needed: then the best set of starters is worked out as well.
+  if (pool.some((p) => p.positions?.length > 1) || !nested(open)) {
+    const best = bestStarters(open, pool);
+    const ranks = (m) => [...m.values()].map(rankOf).sort((a, b) => a - b).join();
+    if (ranks(best) !== ranks(placed)) {
+      const inOrder = fillInOrder(open, pool.filter((p) => [...best.values()].includes(p)));
+      placed = inOrder.size === best.size ? inOrder : best;
     }
   }
+  const assigned = new Map([...fixed, ...placed]); // slotIndex -> player
+  const used = new Set([...assigned.values()].map((p) => p.playerId));
 
   // Rebuild in roster_positions order for display.
   const starters = startingSlots.map((slot, i) => ({ slot, player: assigned.get(i) || null }));

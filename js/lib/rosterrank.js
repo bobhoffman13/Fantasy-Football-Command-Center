@@ -28,16 +28,36 @@ export function requiredByPosition(rosterPositions) {
 // Why a player can't be cut for a pickup, or null if he can.
 // keepIds: IR / taxi players — they don't hold an active roster spot, so cutting
 // them doesn't make room for anyone.
-function protectedReason(p, keepIds, startIds) {
+function protectedReason(p, keepIds, startIds, lockedIds = new Set()) {
   if (keepIds.has(p.playerId)) return 'Not in an active roster spot';
   if (p.rank == null && p.positions?.some((pos) => UNRANKED_OK.has(pos))) return 'K/DEF are usually absent from dynasty rankings';
   if (p.rank == null) return 'Not in your rankings: check his name before you cut him';
   if (startIds.has(p.playerId)) return 'Starts for you this week';
+  if (lockedIds.has(p.playerId)) return 'His game has started: locked in Sleeper';
   return null;
 }
 
 // A smaller difference in rank is noise, not a reason to cut anyone.
-const MIN_GAP = 5;
+export const MIN_GAP = 5;
+
+// The one order for who has to go when somebody comes in, for every screen: the lowest on the owner's list first, never somebody who
+// starts, whose game has started (Sleeper refuses it), who takes no place on the bench, or whom the list does not know.
+export function dropPool(players, { keepIds = new Set(), startIds = new Set(), lockedIds = new Set() } = {}) {
+  return players.filter((p) => !protectedReason(p, keepIds, startIds, lockedIds)).sort((a, b) => rankKey(b) - rankKey(a) || b.name.localeCompare(a.name));
+}
+// How many players per position, and the first in the pool who can go for `add` without leaving a starting position short.
+export function depthOf(players) {
+  const depth = {};
+  for (const p of players) depth[primaryPos(p)] = (depth[primaryPos(p)] || 0) + 1;
+  return depth;
+}
+export function pickDrop(pool, add, { depth, required, minGap = -Infinity }) {
+  return pool.find((d) => {
+    if (rankKey(d) - rankKey(add) < minGap) return false;
+    const pos = primaryPos(d);
+    return (depth[pos] || 0) - 1 + (pos === primaryPos(add) ? 1 : 0) >= (required[pos] || 0);
+  }) || null;
+}
 
 // roster:       enriched players on your roster (taxi + IR included)
 // freeAgents:   enriched unrostered players (unranked ones are ignored)
@@ -49,10 +69,10 @@ const MIN_GAP = 5;
 //   cutIds:  ids suggested for a drop        bubbleIds: the next few weakest players
 //   openSpots, freeAgents (ranked, best-first, each with wouldBe = roster stack slot)
 // }
-export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = new Set(), startIds = new Set(), bubbleSize = 3, maxSwaps = 10 }) {
+export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = new Set(), startIds = new Set(), lockedIds = new Set(), bubbleSize = 3, maxSwaps = 10 }) {
   const ranked = [...roster]
     .sort((a, b) => rankKey(a) - rankKey(b) || a.name.localeCompare(b.name))
-    .map((p, i) => ({ ...p, stackRank: i + 1, protected: protectedReason(p, keepIds, startIds) }));
+    .map((p, i) => ({ ...p, stackRank: i + 1, protected: protectedReason(p, keepIds, startIds, lockedIds) }));
 
   // Position rank within your own roster ("your WR3").
   const posCount = {};
@@ -71,8 +91,7 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
   const openSpots = Math.max(0, (rosterPositions || []).length - active.length);
 
   // Active depth per position, kept current as swaps are planned.
-  const depth = {};
-  for (const p of active) depth[primaryPos(p)] = (depth[primaryPos(p)] || 0) + 1;
+  const depth = depthOf(active);
   const required = requiredByPosition(rosterPositions);
 
   const swaps = [];
@@ -88,23 +107,18 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
 
   // Then the best remaining free agent replaces your weakest cuttable player, as long
   // as he's actually ranked higher and the cut doesn't leave a starting slot unfillable.
-  const dropPool = active.filter((p) => !p.protected).reverse(); // worst first
+  const pool = dropPool(active, { keepIds, startIds, lockedIds }); // worst first
   for (; faIdx < fas.length && swaps.length < maxSwaps; faIdx++) {
     const add = fas[faIdx];
     const addPos = primaryPos(add);
-    const idx = dropPool.findIndex((d) => {
-      if (rankKey(d) - add.rank < MIN_GAP) return false;
-      const pos = primaryPos(d);
-      const after = (depth[pos] || 0) - 1 + (pos === addPos ? 1 : 0);
-      return after >= (required[pos] || 0);
-    });
-    if (idx === -1) {
+    const drop = pickDrop(pool, add, { depth, required, minGap: MIN_GAP });
+    if (!drop) {
       // The pool is worst-first, so if nobody is ranked below this free agent,
       // nobody is ranked below any later (worse) one either.
-      if (!dropPool.some((d) => rankKey(d) - add.rank >= MIN_GAP)) break;
+      if (!pool.some((d) => rankKey(d) - add.rank >= MIN_GAP)) break;
       continue;
     }
-    const [drop] = dropPool.splice(idx, 1);
+    pool.splice(pool.indexOf(drop), 1);
     depth[primaryPos(drop)]--;
     depth[addPos] = (depth[addPos] || 0) + 1;
     cutIds.add(drop.playerId);
@@ -113,7 +127,7 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
 
   // The bubble: your weakest cuttable players that didn't make the cut list. With no
   // upgrades available these are still the first names to drop for a waiver claim.
-  const bubbleIds = new Set(dropPool.filter((p) => !cutIds.has(p.playerId)).slice(0, bubbleSize).map((p) => p.playerId));
+  const bubbleIds = new Set(pool.filter((p) => !cutIds.has(p.playerId)).slice(0, bubbleSize).map((p) => p.playerId));
 
   return { ranked, swaps, cutIds, bubbleIds, openSpots, freeAgents: fas };
 }

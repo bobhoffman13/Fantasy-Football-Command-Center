@@ -55,9 +55,13 @@ test('injured reserve needs no bench spot and is never dropped', () => {
   assert.match(a.detail, /Drop: rb3\./);
 });
 
-test('dynasty and an old weekly file keep the rule by season rank', () => {
+test('dynasty: worth a claim this week, the week names him; otherwise, and with an old weekly file, the season list does', () => {
   const free = { fa1: ['RB', 20, 14] };
-  assert.match(plan(free, { isDynasty: true })[0].detail, /spots better than your weakest starting RB/);
+  const [a, ...more] = plan(free, { isDynasty: true });
+  assert.equal(more.length, 0, 'one card per player');
+  assert.equal(a.detail, 'Would start for you this week instead of wr3: about 6 points more. Drop: rb3.');
+  assert.ok(a.why.includes('Your season list has fa1 130 spots above rb3 as well.'), 'and the season list agrees');
+  assert.match(plan({ fa1: ['RB', 20, 10] }, { isDynasty: true })[0].detail, /20 spots better than your weakest starting RB\. Drop: rb3\./);
   assert.match(plan(free, { week: 7 })[0].detail, /spots better than your weakest starting RB/);
 });
 

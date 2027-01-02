@@ -51,8 +51,8 @@ describe('the app on the phone', { concurrency: AT_ONCE, timeout: 170_000 }, () 
     }
   }));
 
-  test('an app that runs but does not say so is left alone', () => {
-    const quiet = makeRelease('quiet', (to) => { const f = join(to, 'js', 'main.js'); writeFileSync(f, readFileSync(f, 'utf8').replace('window.__ffccStarted = true;', '')); });
+  test('an app that runs and says neither that it is starting nor that it has started, as earlier versions do, is left alone', () => {
+    const quiet = makeRelease('quiet', (to) => { const f = join(to, 'js', 'main.js'); writeFileSync(f, readFileSync(f, 'utf8').replace(/window\.__ffcc(Started|Booting) = true;/g, '')); });
     return phone(quiet.dir, async (p) => {
       await p.fill(); await p.settled(await p.open());
       const page = await p.open(); await page.evaluate(() => { window.__same = true; });

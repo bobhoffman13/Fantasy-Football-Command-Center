@@ -29,7 +29,7 @@ export function acrossLeagues(leagues, { hidden = () => false } = {}) {
   };
   for (const { id, name, view, advice } of leagues) {
     const base = { id, name, fill: null }, show = (key) => !hidden(id, key);
-    const minor = [], plans = advice.ifOut.filter((j) => !j.newsRead && show(j.key)).flatMap((j) => [...j.steps, ...j.bothSteps]).map((x) => x.player.playerId);
+    const minor = [], plans = advice.ifOut.filter((j) => show(j.key)).flatMap((j) => [...j.steps, ...j.bothSteps]).map((x) => x.player.playerId);
     for (const job of advice.changes) {
       if (!show(job.key)) continue;
       const row = { ...base, type: 'change', job, now: true, must: job.insist, deadline: ms(job.clock.deadline), gain: job.gain ?? 0 };
@@ -48,8 +48,8 @@ export function acrossLeagues(leagues, { hidden = () => false } = {}) {
       else add('empty', 'empty', null, row);
     }
     for (const job of advice.ifOut) {
-      if (job.newsRead || !show(job.key)) continue;
-      const acting = !!(job.acquire || job.prepare);
+      if (!show(job.key)) continue;
+      const acting = !job.newsRead && !!(job.acquire || job.prepare); // the news was due and he is not listed as out: still a question, no longer a job
       add(`who:${job.player.playerId}`, 'ifOut', job.player, { ...base, type: 'ifOut', job, now: acting, must: false,
         deadline: first(ms(job.acquire?.clock.deadline), job.prepare?.by), gain: job.player.weekly?.proj ?? 0 });
     }

@@ -88,6 +88,7 @@ export function pickupText(u) {
 // --- if a questionable starter is ruled out ---
 export function ifOutTitle(job) {
   const { player: q, in: a, acquire, both } = job, short = job.alsoFor && !both && !job.helped;
+  if (acquire && job.newsRead) return `If ${q.name} is out: add ${acquire.player.name}`;
   if (acquire && a) return short ? `Cover for ${q.name}: add ${acquire.player.name} now` : `Better cover for ${q.name}: add ${acquire.player.name}`;
   if (short && !acquire) return `If ${job.alsoFor.name} and ${q.name} are both out, a slot stays empty`;
   if (a && !short) return `If ${q.name} is out: start ${(job.alsoFor && both) ? both.name : a.name}`;
@@ -108,9 +109,10 @@ export function ifOutLines(job, now) {
   else if (own) out = helped ? `${own} If both are out, you also need ${helped.name} (see ${alsoFor.name}).` : own;
   else out = short ? `${a.name} can replace only one of ${alsoFor.name} and ${q.name}: if both are out, a slot stays empty.`
     : better ? `Nobody who plays later can take the ${slot} slot.` : `Nobody on your roster can take the ${slot} slot: it scores zero.`;
+  if (newsRead && nowBits.length) out = `${nowBits.splice(0).join(' ')} ${out}`; // only if he is out after all
   const wait = better ? `${better.player.name}${projected(better.player)} plays ${who ? 'better, but ' : ''}before the news${better.kickoff ? `: for ${better.player.name} decide before ${time(better.kickoff)}` : ''}.` : null;
   const news = newsDue == null ? 'Kick-off time unknown: check in Sleeper when the inactive players are named.'
-    : newsRead ? `Inactive players were due at ${clockTime(newsDue, now)}. The injuries here were read after that, and ${q.name} is still listed as Questionable, not out.`
+    : newsRead ? `Inactive players were due at ${clockTime(newsDue, now)}. The injuries here were read after that, and ${q.name} is still listed as Questionable, not out. That does not prove that he plays.`
     : now >= newsDue ? `Inactive players were due at ${clockTime(newsDue, now)}. Refresh, or check Sleeper.`
     : `Inactive players are due ${time(newsDue)}, ${q.name} kicks off ${time(kickoff)}.`;
   return { now: nowBits.length ? nowBits.join(' ') : null, active: `${q.name} stays in.`, out, wait, news };

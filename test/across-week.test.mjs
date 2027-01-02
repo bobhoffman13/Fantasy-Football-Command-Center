@@ -131,6 +131,29 @@ test('old facts are named on the card, and nothing is called confirmed', async (
   assert.doesNotMatch(h.text(), /✓ Nothing to change/);
 });
 
+test('read after the inactive players were due and still Questionable: the question stays, on every screen, until he is listed as out', async () => {
+  const w = await several({ leagues: LEAGUES, people: QUESTIONABLE, games: sunday({ early: 3 }) });
+  advance(2 * HOUR); // 30 minutes after the inactive players were due: Sleeper may simply not have the news yet
+  const h = await home();
+  await h.button(/Check Sleeper/).click();
+  await until(() => /read after that/.test(h.group(/Dario Quill/)?.text || ''));
+  const g = h.group(/Dario Quill is Questionable$/);
+  assert.match(g.text, /Inactive players were due at .*\. The injuries here were read after that, and Dario Quill is still listed as Questionable, not out\. That does not prove that he plays\./);
+  assert.deepEqual(Object.keys(g.rows).sort(), ['Alpha', 'Bravo', 'Carol']);
+  assert.doesNotMatch(g.text, /Now: /, 'a question, no longer a job');
+  assert.ok(h.button(/^Dario Quill plays$/), 'the owner can close it');
+  const plan = (await planOf(h, 'Alpha'))().map((a) => a.title).join(' | ');
+  assert.match(plan, /If Dario Quill is out/);
+  const tab = await lineupTab(w.store, w.id('Alpha'));
+  assert.ok(tab.ifOut().some((t) => /Dario Quill/.test(t) && /does not prove/.test(t)), tab.ifOut().join(' | '));
+  tab.cleanup();
+  w.players.star.injury_status = 'Out';
+  advance(11 * 60e3);
+  const back = await home();
+  await back.button(/Check Sleeper/).click();
+  await until(() => /cannot play this week \(Out\)$/.test(back.group(/Dario Quill/)?.title || ''));
+});
+
 test('a league that cannot be read is named, the others are shown', async () => {
   const w = await several({ leagues: LEAGUES, people: OUT, games: sunday() });
   extraRoutes.unshift([new RegExp(`/league/${w.id('Alpha')}/rosters$`), undefined]);

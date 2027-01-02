@@ -353,7 +353,7 @@ function genLineupSwaps(ctx) {
 // 2b. A questionable starter: what happens if he is ruled out, and whether somebody has to be added before the news.
 function genIfOut(ctx) {
   // Only where there is something to do: now, or when the news comes.
-  return ctx.advice.ifOut.filter((job) => !job.newsRead && (job.in || job.acquire || job.better)).map((job) => {
+  return ctx.advice.ifOut.filter((job) => job.in || job.acquire || job.better).map((job) => {
     const t = ifOutLines(job, ctx.now), { player: q, in: a, acquire, clock } = job;
     const covered = !!a && !(job.alsoFor && !job.both && !job.helped);
     const size = ctx.advice.byPoints ? (q.weekly?.proj ?? 0) : 8;
@@ -363,7 +363,7 @@ function genIfOut(ctx) {
       detail: [t.news, t.now && `Now: ${t.now}`, `If ${q.name} plays: ${t.active}`, `If not: ${t.out}`, clock.unknown.length || clock.postponed.length ? clockWarning(clock) : null].filter(Boolean).join(' '),
       why: [t.wait, acquire ? 'Free in this league. Sleeper may ask for a waiver claim instead of an instant add, and a claim is not decided at once.' : null].filter(Boolean),
       deadline: acquire?.clock.deadline?.getTime() ?? job.prepare?.by ?? job.actBy ?? undefined,
-      nowImpact: clamp((covered && !job.prepare ? 0.35 : 0.6) + size / 60), futureImpact: 0,
+      nowImpact: clamp((job.newsRead ? 0.2 : covered && !job.prepare ? 0.35 : 0.6) + size / 60), futureImpact: 0,
       cta: { label: 'Open lineup', view: 'lineup' },
     };
   });

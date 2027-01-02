@@ -23,6 +23,7 @@ What to do now · what if he plays · what if he is out · whom to add first · 
 ## Rules
 - Legal first. Never advised: a player whose game has started, who is out, on bye, on IR or taxi, who does not fit the slot, or a drop that leaves a starting position short.
 - The inactive players are due 90 minutes before kick-off. Whoever plays before that is no replacement; the answer says so and until when to decide without the news.
+- A starter who is still Questionable in injuries read after that moment stays a question on every screen until he is listed as out, the owner answers, or he kicks off: Sleeper may not have the news yet. Nobody is asked to add anyone for him any more; what to do if he is out stays readable.
 - The order in which the season list has them decides who goes; an unranked kicker or defense that does not start goes first for another one of his kind; whoever stands by for a questionable starter goes last. One free place is promised once, and nobody goes for two players (`adds`: what is asked for together; the other `pickups` are choices).
 - **Until when, for a slot:** whoever still stands in it locks it with his own kick-off, also when the one who would come in plays at night.
 - Insisted on: a starter who cannot play, an empty slot, or 3 points a week and more. In a dynasty league not when a player of value would have to go for this one week; the price is said instead. A pickup worth less than 1 point is not shown.

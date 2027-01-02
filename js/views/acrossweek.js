@@ -8,7 +8,7 @@ import { loadLeagueContext, rosteredPlayerIds } from '../lib/league.js';
 import { adviceContext, leagueAdvice, clockOn, parkedIds } from '../lib/advice.js';
 import { adviceFacts, clockFacts } from '../lib/advicefacts.js';
 import { acrossLeagues, nextInLine, moveOf, doneMoves } from '../lib/acrossleagues.js';
-import { groupTitle, groupRowLines, nextInLineText } from '../lib/advicetext.js';
+import { groupTitle, groupRowLines, ifOutLines, nextInLineText } from '../lib/advicetext.js';
 import { gamesRequest, nextCheck, nextLock, kickoffsKnown, noteFetch, requestKey, formatKickoff } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
 import { adviceNotes, asksAgainAt, injuriesMissInactives, readAt } from '../lib/asof.js';
@@ -141,10 +141,11 @@ const WHERE = { bench: 'on your bench', starts: 'starts', parked: 'on IR or taxi
 function groupBlock(g, leagues, now, unsure) {
   const open = (id) => { setGlobalLeague(id); navigate('leagues', 'lineup'); };
   const next = g.player && (g.kind === 'out' || g.kind === 'ifOut') ? nextInLine(g.player, leagues[0].ctx.players, leagues) : null;
-  const quiet = g.fine.filter((f) => f.where !== 'starts');
+  const quiet = g.fine.filter((f) => f.where !== 'starts'), late = g.rows.find((r) => r.type === 'ifOut' && r.job.newsRead);
   return div({ class: `week-group${g.must ? ' week-must' : ''}` },
     div({ class: 'week-title' }, groupTitle(g)),
     unsureLine(unsure),
+    late ? div({ class: 'muted small week-line' }, ifOutLines(late.job, now).news) : null,
     ...g.rows.map((r) => div({ class: 'week-row' },
       btn({ class: 'week-league', 'aria-label': `${r.name}: open lineup`, onclick: () => open(r.id) }, r.name, span({ class: 'week-go', 'aria-hidden': 'true' }, '›')),
       ...groupRowLines(r, now).map((t) => div({ class: 'small week-line' }, t)))),

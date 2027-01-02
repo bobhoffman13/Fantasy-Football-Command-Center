@@ -61,12 +61,16 @@ Updated 2027-01-02. Newest facts only; history is in git. **The newest status is
   - **Phase 0 finished** on `lead/phase0-startup` `5409d55` (from `main` `78b50c6`). One complete copy per release on the phone, leagues from the phone before the network answers, age and missing
     information named where advice is read, kick-offs followed while the app stays open, a way back tested in both directions. Papers on the branch: `docs/STARTUP.md` (measured table, way back, known limit).
     Evidence: 676 unit tests pass on Node 22 and 24; browser tests smoke, kickoff, refresh, offline, newversion all pass; CI green; three independent reviews, the last says fit for release.
-  - **Phase 1 finished** on `lead/phase1-advice` `e4d1dac` (**stacked on phase 0**, so phase 0 must go first). One module decides, every screen reads it; new card "This week, all leagues" on Home. Papers on the branch:
-    `docs/ADVICE.md` (rules, 16 differences from the old advice). Evidence: 714 unit tests pass on both Node versions; 20,000 random leagues without a rule broken; six browser tests pass; CI green; two independent
-    reviews, the last says fit for release (two small fixes after it were checked by the lead only).
+  - **Phase 1 finished** on `lead/phase1-advice` `c10699c` (**stacked on phase 0**, so phase 0 must go first). One module decides, every screen reads it; new card "This week, all leagues" on Home. Papers on the branch:
+    `docs/ADVICE.md` (rules, 17 differences from the old advice). Evidence: 723 unit tests pass on both Node versions; 20,000 random leagues without a rule broken; six browser tests pass; CI green; four independent
+    reviews, the last read the final commit and says fit for release. Start-up times measured one commit earlier: as fast as phase 0. A league that has played its final asks for no lineup any more
+    (the live app still does that in the NFL's last week).
+    Left open on purpose, for the next change of these files: the CUT/BUBBLE footnote on Roster Rank of a finished redraft league (`js/views/rosterrank.js:184`); the dynasty case of the test
+    "all winter" does not assert the cut marks. Not run again after the last corrections: the comparison of old and new advice.
   - Not run for either phase: a real iPhone, Safari, VoiceOver.
   - Prototype: the four refinements are done and committed in the private workspace (`design-round7/`), with before and after pictures. Photography in three tiers graded and counted.
-  - Open in this sprint: findings paper, release recommendations with before and after pictures, roadmap, iPhone walkthrough, report.
+  - **Delivered 2027-01-02:** findings, one release recommendation per phase with before and after pictures, roadmap, ten scenarios for the iPhone, milestone report, private gallery built with a trial copy
+    of both phases on invented leagues. Nothing released, `main` unchanged at `78b50c6`. The sprint waits for the owner only.
 - **N. Sprint 8: final design refinement and product cohesion** (owner, 2027-01-01). The **combined** concept is chosen as the design foundation. Approved: another prototype sprint to its end: photography
   standard with measured usable coverage, typography and polish, Home for eleven situations, lineup, trade and dynasty pages, a classification of every analytical statement, a navigation map that keeps every
   function of the present app, motion, performance and accessibility tests, six independent reviews, and the documents (visual PDF with before and after, films, design system, maps, phased production plan
@@ -398,7 +402,8 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - Up to 2026-12-12, before the import: everything listed in `docs/PROJECT.md` under "What it does today".
 
 ## Next
-1. O: sprint 9 (see Approved scope). Then the owner decides about releasing phase 0, then phase 1.
+1. The owner tries sprint 9 on the iPhone, then decides about releasing phase 0 (recommended from January 5) and, about a week later, phase 1. Before each release: bring the branch up to date with `main`,
+   run all checks on that commit again. Later phases: proposals only.
 2. Sprint 5's 37 decisions.
 
 ## Roadmap detail
@@ -407,6 +412,8 @@ Approved by the owner on 2026-12-17: roadmap phases A, B and C as listed below.
 - **C. Offseason (January on):** season rollover to 2027 (renewed leagues get new IDs; the calendar guess in `js/api/sleeper.js` decides the season), then dynasty/rookie-draft work. Needs the owner's input on what they use in the offseason.
 
 ## Waiting for the owner
+- **Sprint 9:** say "ready" for the sign-in link of the private gallery, then the ten scenarios on the iPhone; release of phase 0; release of phase 1; small portraits yes or no;
+  the next phase and the dates of the rookie drafts.
 - **Sprint 8 on the iPhone:** a look at the prototype after the Tailscale sign-in below.
 - **Private gallery, 2027-01-01:** Tailscale sign-in on the PC (`preview.sh login`, then `serve`), so that the prototypes open on the phone.
 - **J, 2026-12-31:** enter the PC's address in Setup on the phone and try "Refresh Dynasty Rankings". The other projects' unconfined Tailscale

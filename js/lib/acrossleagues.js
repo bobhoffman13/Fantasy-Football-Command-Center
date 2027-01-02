@@ -29,7 +29,6 @@ export function acrossLeagues(leagues, { hidden = () => false } = {}) {
   };
   for (const { id, name, view, advice } of leagues) {
     const base = { id, name, fill: null }, show = (key) => !hidden(id, key);
-    const spare = advice.pickups.filter((u) => !u.out && show(u.key)); // who could fill a hole, best first
     const minor = [], plans = advice.ifOut.filter((j) => !j.newsRead && show(j.key)).flatMap((j) => [...j.steps, ...j.bothSteps]).map((x) => x.player.playerId);
     for (const job of advice.changes) {
       if (!show(job.key)) continue;
@@ -43,8 +42,7 @@ export function acrossLeagues(leagues, { hidden = () => false } = {}) {
     if (minor.length) small.push({ id, name, count: minor.length });
     for (const job of advice.holes) {
       if (!show(job.key)) continue;
-      const fill = spare.find((u) => u.slot === job.slot) || null;
-      if (fill) spare.splice(spare.indexOf(fill), 1);
+      const fill = advice.adds.find((u) => u.hole === job.key && show(u.key)) || null;
       const row = { ...base, type: 'hole', job, fill, now: true, must: job.reason === 'empty' || job.reason === 'idle', deadline: ms(fill?.clock.deadline), gain: fill?.gain ?? 0 };
       if (job.player) add(`who:${job.player.playerId}`, job.reason === 'unknown' ? 'unknown' : 'out', job.player, row);
       else add('empty', 'empty', null, row);
@@ -56,14 +54,10 @@ export function acrossLeagues(leagues, { hidden = () => false } = {}) {
         deadline: first(ms(job.acquire?.clock.deadline), job.prepare?.by), gain: job.player.weekly?.proj ?? 0 });
     }
   }
-  // A free player worth a claim somewhere: then in every league where he is.
-  const used = new Set([...groups.values()].flatMap((g) => g.rows.map((r) => r.fill && `${r.id}:${r.fill.key}`)).filter(Boolean));
-  // Two free players for the same slot are a choice, not two things to do: the better one.
-  const worth = ({ id, advice }) => advice.pickups.filter((u) => u.insist && u.out && !hidden(id, u.key) && !used.has(`${id}:${u.key}`))
-    .filter((u, i, all) => all.findIndex((x) => x.out.playerId === u.out.playerId) === i);
-  const wanted = new Set(leagues.map((l) => worth(l)[0]?.player.playerId).filter(Boolean));
-  for (const l of leagues) for (const u of worth(l)) {
-    if (wanted.has(u.player.playerId)) add(`add:${u.player.playerId}`, 'add', u.player, { id: l.id, name: l.name, fill: null, type: 'add', job: u, now: true, must: true, deadline: ms(u.clock.deadline), gain: u.gain });
+  // A free player worth a claim: one in a league, beside those who fill an empty slot.
+  for (const { id, name, advice } of leagues) {
+    const u = advice.adds.find((x) => x.insist && x.out && !hidden(id, x.key));
+    if (u) add(`add:${u.player.playerId}`, 'add', u.player, { id, name, fill: null, type: 'add', job: u, now: true, must: true, deadline: ms(u.clock.deadline), gain: u.gain });
   }
 
   const list = [...groups.values()].map((g) => ({ ...g, fine: g.key.startsWith('who:') ? elsewhere(leagues, g) : [],

@@ -5,7 +5,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { leagueAdvice } from '../js/lib/advice.js';
+import { leagueAdvice, adviceContext } from '../js/lib/advice.js';
+import { acrossLeagues } from '../js/lib/acrossleagues.js';
 import { recommendActions } from '../js/lib/actionplan.js';
 import { world, fits } from './helpers/worlds.mjs';
 import { HOUR } from './helpers/games.mjs';
@@ -73,13 +74,20 @@ test('pickups: free, fit, still to play and worth a point; who goes does not sta
   each({}, (w, a, note) => {
     const active = w.myPlayers.filter((p) => !parked(w).has(p.playerId)), starts = new Set(a.lineup.filter((x) => x.player?.startable).map((x) => x.player.playerId));
     const acquires = a.ifOut.map((j) => j.acquire && { ...j.acquire, out: null }).filter(Boolean);
-    let places = w.league.roster_positions.length - active.length - (a.pickups[0]?.room === 'open' ? 1 : 0);
-    const goes = [a.pickups[0], ...acquires].map((u) => u?.drop?.playerId).filter(Boolean);
+    // Asked for together: as many as there are places, and nobody goes twice, not even counted over positions.
+    const together = [...a.adds, ...acquires], goes = together.map((u) => u.drop?.playerId).filter(Boolean);
+    if (a.pickups.length) assert.equal(a.adds[0], a.pickups[0], note);
     assert.equal(new Set(goes).size, goes.length, `${note}: nobody is dropped twice`);
+    assert.equal(new Set(together.map((u) => u.player.playerId)).size, together.length, `${note}: nobody is added twice`);
+    assert.ok(together.filter((u) => u.room === 'open').length <= Math.max(0, w.league.roster_positions.length - active.length), `${note}: a free place is promised once`);
+    for (const pos of ['QB', 'RB', 'WR', 'TE']) {
+      const need = starting(w).filter((s) => s === pos).length, had = active.filter((p) => p.positions[0] === pos).length;
+      assert.ok([...active.filter((p) => !goes.includes(p.playerId)), ...together.map((u) => u.player)].filter((p) => p.positions[0] === pos).length >= Math.min(need, had), `${note}: enough at ${pos} after all of it`);
+    }
     for (const u of [...a.pickups, ...acquires]) {
       assert.ok(w.freeAgents.some((p) => p.playerId === u.player.playerId) && u.player.startable && !locked(w, u.player), `${note}: ${u.player.name} can be had and still plays`);
       if (u.compare === 'points') assert.ok(u.gain >= 1, `${note}: worth a point`);
-      if (acquires.includes(u)) { if (u.room === 'open') assert.ok(places-- > 0, `${note}: a free place is promised once`); } else assert.equal(u.room === 'open', active.length < w.league.roster_positions.length, `${note}: room`);
+      if (!together.slice(1).some((x) => x.player === u.player)) assert.equal(u.room === 'open', active.length < w.league.roster_positions.length, `${note}: room`); // alone; together with others the free place may be somebody else's
       if (!u.drop) continue;
       assert.ok(!parked(w).has(u.drop.playerId) && !locked(w, u.drop), `${note}: ${u.drop.name} can be dropped`);
       assert.ok(u.drop === u.out || u.drop.playerId === u.out?.playerId || !starts.has(u.drop.playerId), `${note}: ${u.drop.name} does not start`);
@@ -144,5 +152,33 @@ test('Home says the same: every lineup, pickup and if-out line of the plan is on
       assert.doesNotMatch(`${x.title} ${x.detail} ${(x.why || []).join(' ')}`, /undefined|null|NaN|Infinity|\[object/, `${note}: ${x.title} ${x.detail}`);
       if (a.byPoints && x.category === 'lineup' && /^lineup:/.test(x.key)) { const c = a.changes.find((y) => y.key === x.key); if (c.steps.length > 1) assert.match(x.detail, new RegExp(`${c.steps.length} moves in Sleeper`), note); }
     }
+  });
+});
+
+test('Home names a free player once, nobody has to go for two of them, and a free place is promised once', () => {
+  each({}, (w, a, note) => {
+    for (const planSize of [5, 100]) {
+      const { actions } = recommendActions({ ...w, planSize });
+      const adds = actions.filter((x) => x.adds).map((x) => ({ who: x.adds, drop: (x.detail.match(/Drop: ([^\s.,]+)/) || [])[1], open: /You have a free spot/.test(x.detail) }));
+      assert.equal(new Set(adds.map((x) => x.who)).size, adds.length, `${note}: one line for each free player`);
+      const go = adds.map((x) => x.drop).filter(Boolean);
+      assert.equal(new Set(go).size, go.length, `${note}: ${go.join(', ')} go once each`);
+      const held = w.myPlayers.filter((p) => !parked(w).has(p.playerId)).length;
+      assert.ok(adds.filter((x) => x.open).length <= Math.max(0, w.league.roster_positions.length - held), `${note}: free places`);
+    }
+    for (const j of a.ifOut) { // as a pickup and as cover: the same man goes
+      const u = j.acquire && a.pickups.find((x) => x.player.playerId === j.acquire.player.playerId);
+      if (u) assert.deepEqual([u.room, u.drop?.playerId], [j.acquire.room, j.acquire.drop?.playerId], note);
+    }
+  });
+});
+
+test('the card "This week, all leagues": in a league nobody is added twice, nobody goes twice, and nobody it starts goes for somebody else', () => {
+  each({}, (w, a, note) => {
+    const rows = acrossLeagues([{ id: 'a', name: 'A', view: adviceContext(w), advice: a }]).groups.flatMap((g) => g.rows);
+    const adds = rows.map((r) => ({ add: r.job, hole: r.fill, ifOut: r.job.acquire }[r.type])).filter(Boolean);
+    for (const list of [adds.map((x) => x.player.playerId), adds.map((x) => x.drop?.playerId).filter(Boolean)]) assert.equal(new Set(list).size, list.length, note);
+    const starts = new Set(rows.filter((r) => r.type === 'change').map((r) => r.job.in.playerId));
+    for (const x of adds) assert.ok(!x.drop || !starts.has(x.drop.playerId) || x.drop.playerId === x.out?.playerId, `${note}: ${x.drop?.name}`);
   });
 });

@@ -142,23 +142,29 @@ export function recommendActions(input) {
   live.sort((a, b) => b.score - a.score);
 
   // Cap per category so the plan stays varied.
-  const perCategory = new Map();
-  const picked = [];
-  const named = new Set(); // one line per player
-  for (const c of live) {
-    if (c.playerId && named.has(c.playerId)) continue;
-    const n = perCategory.get(c.category) || 0;
-    if (n >= MAX_PER_CATEGORY && !c.must && !c.rankAsMust) continue;
-    if (c.playerId) named.add(c.playerId);
-    perCategory.set(c.category, n + 1);
-    picked.push(c);
-    if (picked.length >= planSize) break;
-  }
+  const pick = (from) => {
+    const perCategory = new Map(), out = [];
+    const named = new Set(); // one line per player
+    for (const c of from) {
+      if (c.playerId && named.has(c.playerId)) continue;
+      const n = perCategory.get(c.category) || 0;
+      if (n >= MAX_PER_CATEGORY && !c.must && !c.rankAsMust) continue;
+      if (c.playerId) named.add(c.playerId);
+      perCategory.set(c.category, n + 1);
+      out.push(c);
+      if (out.length >= planSize) break;
+    }
+    return out;
+  };
+  let pool = live, picked = pick(pool);
+  // A free player who is cover for a questionable starter as well: that line says everything, a second one would only repeat it.
+  const isTwice = (c) => c.category === 'freeagent' && picked.some((x) => x.category === 'ifout' && x.adds && x.adds === c.adds);
+  while (picked.some(isTwice)) { const twice = picked.filter(isTwice); pool = pool.filter((c) => !twice.includes(c)); picked = pick(pool); }
 
   // In a dynasty league the whole point is that the long term isn't ignored, so if the
   // top 5 came out entirely win-now, swap the weakest one for the best future action.
   if (isDynasty && picked.length === planSize && !picked.some((c) => c.horizon !== 'now')) {
-    const bestFuture = live.find((c) => c.horizon !== 'now' && !picked.includes(c));
+    const bestFuture = pool.find((c) => c.horizon !== 'now' && !picked.includes(c) && !isTwice(c));
     if (bestFuture) picked.splice(planSize - 1, 1, bestFuture);
   }
 
@@ -352,7 +358,7 @@ function genIfOut(ctx) {
     const covered = !!a && !(job.alsoFor && !job.both && !job.helped);
     const size = ctx.advice.byPoints ? (q.weekly?.proj ?? 0) : 8;
     return {
-      key: job.key, category: 'ifout', horizon: 'now', must: false, playerId: `ifout:${q.playerId}`, ask: { playerId: q.playerId, name: q.name }, // the owner may know before Sleeper does
+      key: job.key, category: 'ifout', horizon: 'now', must: false, playerId: `ifout:${q.playerId}`, adds: acquire?.player.playerId, ask: { playerId: q.playerId, name: q.name }, // the owner may know before Sleeper does
       title: ifOutTitle(job),
       detail: [t.news, t.now && `Now: ${t.now}`, `If ${q.name} plays: ${t.active}`, `If not: ${t.out}`, clock.unknown.length || clock.postponed.length ? clockWarning(clock) : null].filter(Boolean).join(' '),
       why: [t.wait, acquire ? 'Free in this league. Sleeper may ask for a waiver claim instead of an instant add, and a claim is not decided at once.' : null].filter(Boolean),
@@ -378,7 +384,7 @@ function genWeeklyPickup(ctx) {
   const keeps = ctx.isDynasty && best.drop && player.rank != null && best.drop.rank - player.rank >= MIN_GAP; // worth more than this week
   if (keeps) why.push(`Your season list has ${player.name} ${best.drop.rank - player.rank} spots above ${best.drop.name} as well.`);
   return [applyClock({
-    key: best.key, category: 'freeagent', horizon: keeps ? 'both' : 'now',
+    key: best.key, adds: player.playerId, category: 'freeagent', horizon: keeps ? 'both' : 'now',
     title: `Add ${player.name} (${primaryPos(player)})`,
     detail: `${pickupText(best)}${cost && ctx.isDynasty ? ` ${cost}` : ''}`,
     why, must: best.insist, nowImpact: clamp(0.55 + gain / 12), futureImpact: !keeps ? 0 : player.age != null && player.age <= 25 ? 0.55 : 0.1,
@@ -408,6 +414,11 @@ function genFreeAgents(ctx) {
 
   const out = [...weeklyPick];
   const seenPos = new Set();
+  // Who goes for somebody else goes only once, and one free place is promised once: what the shared advice asks for comes first.
+  const promised = new Map([...ctx.advice.adds, ...ctx.advice.ifOut.map((j) => j.acquire).filter(Boolean)].map((x) => [x.player.playerId, x]));
+  const gone = new Set([...promised.values()].map((x) => x.drop?.playerId).filter(Boolean));
+  let adds = [...promised.values()].filter((x) => x.room === 'open').length;
+  const standBy = new Map(ctx.advice.ifOut.filter((j) => j.in).map((j) => [j.in.playerId, j.player]));
   for (const fa of ctx.freeAgents) {
     const pos = primaryPos(fa);
     if (!CORE_POSITIONS.includes(pos) || seenPos.has(pos)) continue;
@@ -422,8 +433,13 @@ function genFreeAgents(ctx) {
     const soon = !ctx.weekly || (proj != null && proj > (incumbent.weekly?.proj ?? 0));
     if (!soon && !ctx.isDynasty) continue;
     // Somebody has to go for him: when nobody who can go is ranked below him, he is no gain.
-    const room = rosterRoom(ctx, fa, { starts: ctx.advice.startIds, out: incumbent, minGap: MIN_GAP, standBy: new Map(ctx.advice.ifOut.filter((j) => j.in).map((j) => [j.in.playerId, j.player])) });
+    const asked = promised.get(fa.playerId);
+    const room = asked || rosterRoom(ctx, fa, { starts: ctx.advice.startIds, out: incumbent, minGap: MIN_GAP, standBy, adds, gone });
     if (room.room === 'nobody' || weeklyPick.some((a) => a.key === `fa:${fa.playerId}`)) continue;
+    // Worth it beyond this week only when the one who goes is ranked below him.
+    if (asked?.drop?.rank != null && asked.drop.rank - fa.rank < MIN_GAP) continue;
+    if (!asked && room.room === 'open') adds++;
+    if (room.drop) gone.add(room.drop.playerId);
     seenPos.add(pos);
 
     const why = [`Free agent at #${fa.rank} in your rankings vs ${incumbent.name} at #${incumbent.rank ?? '—'}.`];
@@ -436,7 +452,7 @@ function genFreeAgents(ctx) {
     const warn = clockWarning(chk);
     if (warn) why.push(warn);
     out.push({
-      key: `fa:${fa.playerId}`,
+      key: `fa:${fa.playerId}`, adds: fa.playerId,
       category: 'freeagent',
       horizon: !soon ? 'future' : ctx.isDynasty && young ? 'both' : 'now',
       title: `Add ${fa.name} (${pos})`,

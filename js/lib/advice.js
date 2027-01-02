@@ -225,7 +225,7 @@ export const lateKey = (week, late) => `locked:${week ?? ''}:${[...late.keys()].
 export function leagueAdvice(input) {
   const ctx = input.inSeason === undefined ? adviceContext(input) : input;
   const judge = judgeOf(ctx), lockedIds = lockedIdsOf(ctx), opt = lineupOf(ctx), late = new Map();
-  const base = { opt, lockedIds, late, stale: judge.stale, byPoints: judge.byPoints, changes: [], holes: [], pickups: [], ifOut: [], gaps: [],
+  const base = { opt, lockedIds, late, stale: judge.stale, byPoints: judge.byPoints, changes: [], holes: [], pickups: [], adds: [], ifOut: [], gaps: [],
     held: { oldWeek: 0, oldList: 0, noComparison: 0 }, lineup: opt?.starters || [],
     startIds: idsOf(filled(opt?.starters || [])) };
   if (!opt || !ctx.myRoster) return base;
@@ -238,10 +238,16 @@ export function leagueAdvice(input) {
   const ifOut = ifOutOf(ctx, judge, line, lockedIds);
   const byId = new Map(ctx.myPlayers.map((p) => [p.playerId, p]));
   const startIds = new Set(line.filter((id) => byId.has(id) && (!judge.idle(byId.get(id)) || judge.unknown(byId.get(id))))); // an idle one holds a slot, but starts for nobody
-  const pickups = pickupsOf(ctx, judge, line, startIds, lockedIds, new Map(ifOut.filter((j) => j.in).map((j) => [j.in.playerId, j.player])));
-  acquireFor(ctx, judge, line, startIds, ifOut, pickups);
+  const standBy = new Map(ifOut.filter((j) => j.in).map((j) => [j.in.playerId, j.player]));
+  const pickups = pickupsOf(ctx, judge, line, startIds, lockedIds, standBy);
+  const adds = addsOf(ctx, holes, pickups, startIds, standBy, lockedIds);
+  acquireFor(ctx, judge, line, startIds, ifOut, adds);
+  for (const u of pickups) { // the same free player as cover and as a pickup: one answer to who goes for him
+    const cover = ifOut.find((j) => j.acquire?.player === u.player)?.acquire;
+    if (cover) Object.assign(u, placed(ctx, u, cover));
+  }
   const lineup = (ctx.myRoster.starters || []).length ? startingSlotsOf(ctx).map((slot, i) => ({ slot, player: byId.get(line[i]) || null })) : opt.starters;
-  return { ...base, lineup, startIds, changes, held, gaps, holes, ifOut, pickups };
+  return { ...base, lineup, startIds, changes, held, gaps, holes, ifOut, pickups, adds };
 }
 
 // Better players on the bench than the ones who start.
@@ -326,14 +332,16 @@ function candidates(ctx, rankOf, fits = () => true) {
   });
 }
 
-// Is there a place for him, and if not, who goes? One order everywhere (lib/rosterrank.js). adds: free places already promised to others
+// Is there a place for him, and if not, who goes? One order everywhere (lib/rosterrank.js).
+//   adds: free places already promised to others, gone: who already goes for somebody else
 //   room: 'open' | 'drop' | 'locked' everybody who could go is locked until the week is over | 'oldList' nobody is named from an old list | 'nobody'
-export function rosterRoom(ctx, add, { starts = [], out = null, standBy = new Map(), lockedIds = lockedIdsOf(ctx), minGap = undefined, adds = 0 } = {}) {
+export function rosterRoom(ctx, add, { starts = [], out = null, standBy = new Map(), lockedIds = lockedIdsOf(ctx), minGap = undefined, adds = 0, gone = new Set() } = {}) {
   const slots = ctx.league?.roster_positions || [], parked = parkedIds(ctx.myRoster);
-  const active = ctx.myPlayers.filter((p) => !parked.has(p.playerId));
-  if (active.length + adds < slots.length) return { room: 'open', drop: null, dropCost: null };
+  const active = ctx.myPlayers.filter((p) => !parked.has(p.playerId) && !gone.has(p.playerId));
+  if (active.length + gone.size + adds < slots.length) return { room: 'open', drop: null, dropCost: null };
   const startIds = new Set(starts);
   if (out) startIds.delete(out.playerId);
+  if (out && gone.has(out.playerId)) out = null;
   const free = active.filter((p) => !startIds.has(p.playerId));
   if (free.length && free.every((p) => lockedIds.has(p.playerId))) return { room: 'locked', drop: null, dropCost: null };
   // A kicker or defense that no list ranks goes for the one that replaces it, not a running back from the bench.
@@ -363,15 +371,39 @@ function pickupsOf(ctx, judge, line, startIds, lockedIds, standBy) {
       const at = displaced ? line.indexOf(displaced.playerId) : -1;
       const steps = movesInto(starting, line, at >= 0 ? [at] : openSlots(line), player, byId, lockedIds) || [];
       const moved = steps.map((s) => s.player).filter((p) => p !== player);
-      const room = rosterRoom(ctx, player, { starts: [...startIds, ...filled(lineup.starters).map((p) => p.playerId)], out: displaced, standBy, lockedIds });
+      const starts = [...new Set([...startIds, ...filled(lineup.starters).map((p) => p.playerId)])]; // who starts once he is there
+      const room = rosterRoom(ctx, player, { starts, out: displaced, standBy, lockedIds });
       // A healthy starter without a projection most likely plays (a name the file did not match, a short file): the gain is unknown,
       // not the free player's whole projection. Only Sleeper's bye week or a full current file proves he scores nothing.
       const gainKnown = !points || !displaced || !displaced.startable || projOf(displaced) != null || byeEvidence(ctx, displaced);
       return { key: `fa:${player.playerId}`, player, slot, out: displaced, gain, gainKnown, compare: points ? 'points' : 'rank',
-        insist: points && gainKnown && gain >= CLAIM_GAIN && !(ctx.isDynasty && room.dropCost > 0), ...room, steps, moved,
-        // The deadline is the first kick-off among everybody the transaction touches: Sleeper neither moves nor drops a locked player.
-        clock: clockCheck(ctx, [player, displaced, ...moved, room.drop].filter(Boolean)) };
+        ...placed(ctx, { player, out: displaced, moved, insist: points && gainKnown && gain >= CLAIM_GAIN }, room), steps, moved, starts };
     });
+}
+// The deadline is the first kick-off among everybody the transaction touches: Sleeper neither moves nor drops a locked player.
+function placed(ctx, { player, out, moved, insist }, { room, drop, dropCost, standsFor = null }) {
+  return { room, drop, dropCost, standsFor, insist: insist && !(ctx.isDynasty && dropCost > 0), clock: clockCheck(ctx, [player, out, ...moved, drop].filter(Boolean)) };
+}
+
+// The pickups asked for together: the best one, one for every other slot nobody can fill, and the best one worth a claim. Each of them
+// gets a place, or somebody who goes, of its own. (The rest of `pickups` are choices: each of those counts alone.)
+function addsOf(ctx, holes, pickups, startIds, standBy, lockedIds) {
+  const adds = [], gone = new Set();
+  let open = 0;
+  const ask = (u, hole) => {
+    if (!u) return;
+    if (adds.length) Object.assign(u, placed(ctx, u, rosterRoom(ctx, u.player, { starts: [...startIds, ...u.starts], out: u.out, standBy, lockedIds, adds: open, gone })));
+    if (u.drop) gone.add(u.drop.playerId); else if (u.room === 'open') open++;
+    adds.push(Object.assign(u, { hole }));
+  };
+  const spare = (slot) => pickups.find((u) => !u.out && u.slot === slot && !adds.includes(u));
+  const left = holes.slice(), best = pickups[0];
+  const own = best && !best.out ? left.find((h) => h.slot === best.slot) : null;
+  if (own) left.splice(left.indexOf(own), 1);
+  ask(best, own?.key ?? null);
+  for (const h of left) ask(spare(h.slot), h.key);
+  if (!best?.insist || !best.out) ask(pickups.find((u) => u.insist && u.out && !adds.includes(u)), null);
+  return adds;
 }
 
 // --- if a questionable starter is ruled out ---------------------------------------------------------
@@ -433,16 +465,16 @@ function ifOutOf(ctx, judge, line, lockedIds) {
 }
 
 // Is a free player needed before the news? Yes when nobody on the bench can wait for it, or when a free one is worth a claim over him.
-function acquireFor(ctx, judge, line, startIds, ifOut, pickups) {
+function acquireFor(ctx, judge, line, startIds, ifOut, asked) {
   if (!ifOut.length || judge.stale || (!judge.byPoints && ctx.oldRankings)) return;
   const starting = startingSlotsOf(ctx), byId = new Map(ctx.myPlayers.map((p) => [p.playerId, p]));
   const { rankOf = (p) => p.rank ?? 1e5 } = orderOf(ctx, ctx.freeAgents);
-  const named = new Set(pickups.slice(0, 1).map((u) => u.player.playerId)), gone = new Set(pickups.slice(0, 1).map((u) => u.drop?.playerId).filter(Boolean));
+  const named = new Set(asked.map((u) => u.player.playerId)), gone = new Set(asked.map((u) => u.drop?.playerId).filter(Boolean));
   const standBy = new Map(ifOut.flatMap((j) => [j.in, j.both, j.prepare?.in, j.better?.player].filter(Boolean).map((p) => [p.playerId, j.player])));
   // Slots that stay empty anyway are somebody else's problem (holes, pickups): only his own slot counts here.
   const at = starting.map((_, i) => i).filter((i) => startIds.has(line[i]));
   const slots = at.map((i) => starting[i]), current = at.map((i) => line[i]), idle = new Set(line.filter((id) => !current.includes(id)));
-  let adds = pickups[0]?.room === 'open' ? 1 : 0; // one free place is not promised twice
+  let adds = asked.filter((u) => u.room === 'open').length; // one free place is not promised twice
   for (const job of ifOut) {
     const helper = ifOut.find((j) => j.acquire && j.player === job.alsoFor);
     // Somebody is added for the other one already: then the man on the bench is free for this one.
@@ -457,7 +489,7 @@ function acquireFor(ctx, judge, line, startIds, ifOut, pickups) {
       .find((u) => (needed ? !u.displaced : judge.byPoints && u.displaced?.playerId === job.in.playerId && u.gain >= CLAIM_GAIN));
     if (!best) continue;
     const steps = movesInto(starting, line, [line.indexOf(job.player.playerId)], best.player, byId, job.then);
-    const room = rosterRoom(ctx, best.player, { starts: [...startIds, ...gone], standBy, adds });
+    const room = rosterRoom(ctx, best.player, { starts: startIds, standBy, adds, gone });
     // Nobody can go for him in time: no advice. And for a mere "better than your own man" nobody of value goes.
     if (!steps || room.room === 'locked' || (!needed && !(room.room === 'open' || (room.room === 'drop' && !(room.dropCost >= MIN_GAP) && !room.standsFor)))) continue;
     if (room.drop) gone.add(room.drop.playerId); else if (room.room === 'open') adds++;

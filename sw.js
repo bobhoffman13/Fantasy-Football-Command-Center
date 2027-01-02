@@ -11,7 +11,7 @@
 //
 // The list is written by tools/release-files.mjs. Do not edit it by hand.
 // <release>
-const RELEASE = '8d65015a07';
+const RELEASE = '9aefc1c03d';
 const FILES = {
   './app.webmanifest': 'sha256-ct55+/eNXEr0fr/xK8gokAxNxsqoC9g4RVkQxUPjTkk=',
   './css/styles.css': 'sha256-SFtEEV/ga0l+Tq+t4oI9roayNxHHcXMN9QKT/mw2wbQ=',
@@ -22,7 +22,7 @@ const FILES = {
   './js/activity.js': 'sha256-6DbTAZURVbtr07m0PlayA0vDhDt9ocyAR9kq40arECA=',
   './js/api/fantasycalc.js': 'sha256-5S2iYIfckFTAycPu95a6cuRuwaGcaoacqvT4k3lTsW4=',
   './js/api/kept.js': 'sha256-fMyZZPjMqoP5fyzSznNVbX2JBX/i/HfUHu2K13MQwK8=',
-  './js/api/sleeper.js': 'sha256-WYlqj7XmeWVk1asPah0i6WdMhnxDzTh8Z4GUZ+oIHOM=',
+  './js/api/sleeper.js': 'sha256-Z4o+QHnD3IZ9s4n5cKHziU6mtJSxJWodOh6Qdv01K9s=',
   './js/data/constants.js': 'sha256-c/U7NylHTp2G7ARkhoWTE+uk+Hhlf9/knpQEDkemeLg=',
   './js/data/templates.js': 'sha256-PXfFL8T/nGFDCiXuhRbozj/rEuao1btrR33irmn8nmM=',
   './js/lib/actionplan.js': 'sha256-eQv51j/hlw59ADPbNtMDtTup/dmwykAXj+1cxVOHtfo=',
@@ -56,7 +56,7 @@ const FILES = {
   './js/main.js': 'sha256-vnsJy1bupVZ7kM/PtbZ1XRioZLx218AljbVY5xe9MFw=',
   './js/rankingsync.js': 'sha256-ZtdE1vgsddB/xKEJRA2K/tFZZhIg/XBClvZHbqDzVdY=',
   './js/refresh.js': 'sha256-fbFHzT00USscBruFJmNZzCZags8TlNuynotRJN0j/KI=',
-  './js/release.js': 'sha256-U8PaLxLlzr28g4fqokKrEW6kQ1LXMOVKQ/5y+iDjLOU=',
+  './js/release.js': 'sha256-TIDjJ+lCUJkanEjYIKQt8wEjchJ3vlT/zpIOPDRa0mU=',
   './js/rescue.js': 'sha256-/ficjbNoMim7XKD8KkPucp9EJMoASsPpPRRugXe5+vs=',
   './js/router.js': 'sha256-a1E/H3fhojzpGBwsU/Vqx1BveTd6ljfHT1TsOxpGdbg=',
   './js/store.js': 'sha256-XRMi22NhTvF80ulzc36OH2WAyaNoDFBnlP53qy+GsOo=',

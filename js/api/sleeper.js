@@ -362,8 +362,12 @@ function downloadPlayers(old) {
   return list;
 }
 
+// Read from the phone once, however many leagues ask at the same moment: each reading of this list keeps the screen busy for a third of a second.
+let readingKept = null;
+const keptPlayers = () => (readingKept ||= idbGet('playerCache').finally(() => { readingKept = null; }));
+
 export async function getPlayers({ force = false, onProgress } = {}) {
-  const old = playersMem || await idbGet('playerCache');
+  const old = playersMem || await keptPlayers();
   if (!playersMem && count(old?.data)) { playersMem = old; stamped(old.data, old.fetchedAt); }
   if (!force && count(old?.data)) {
     const age = Date.now() - playersMem.fetchedAt;

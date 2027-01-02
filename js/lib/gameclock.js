@@ -107,6 +107,9 @@ export function gameLabel(status) {
   }
 }
 
+// Is there a list of games, and is it recent enough to say who plays when?
+export const kickoffsKnown = (scores, now = Date.now(), fetchedAt = null) => Array.isArray(scores) && scores.length > 0 && !(fetchedAt != null && now - fetchedAt > STALE_AFTER_MS);
+
 // Earliest upcoming kick-off among these players, or null: { at: Date, players: [names at that time], tentative }.
 export function nextLock(players, scores, now = Date.now(), fetchedAt = null) {
   let best = null;

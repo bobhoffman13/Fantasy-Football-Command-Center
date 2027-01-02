@@ -53,6 +53,14 @@ test('the new answer waits while a finger is on the screen', async () => {
   await wait(900); assert.equal(shown(), 'New name');
 });
 
+test('Sleeper\'s answer says the same as the copy: the line goes away and the screen is not built again', async () => {
+  await usedBefore(); line = 'silent';
+  await open(); await wait(900);
+  const card = document.getElementById('app').querySelector('.lc-name'); assert.ok(card); assert.match(strip(), /Asking Sleeper/);
+  answer(); await wait(260);
+  assert.equal(strip(), ''); assert.equal(document.getElementById('app').querySelector('.lc-name'), card, 'the same card as before');
+});
+
 test('a dead line: the copy at once, "does not answer", and it asks again after 15 seconds, then 30, until it gets one', async () => {
   await usedBefore(); line = 'dead'; seasons[2026] = [league('New name')];
   await open(); await wait(60);

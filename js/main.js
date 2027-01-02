@@ -42,7 +42,7 @@ async function boot() {
   window.addEventListener('offline', () => { setSession({ online: false }); paintStrip(); });
   paintStrip();
   // Copies from the phone stood in for Sleeper: say so until it has answered, and then show its answer.
-  onSleeper(({ type }) => { paintStrip(); if (type === 'fresh') freshSoon(); else retryLater(); });
+  onSleeper(({ type }) => { paintStrip(); if (type === 'status') retryLater(); else freshSoon(type === 'fresh'); });
 
   // Whatever goes wrong while loading, the app must leave the loading screen: the error screen offers Try again.
   try { await loadAccount(); } catch (e) { loadError = e?.message || 'Your leagues could not be loaded.'; }
@@ -104,15 +104,21 @@ async function loadAccount() {
 const inUse = () => parseHash().area === 'setup' || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
 
 // Sleeper's newer answer has replaced a copy: show it. Several answers come close together, and a finger that is on its way to a
-// button must not meet another button there, so it waits for a moment without a touch.
-let freshTimer = null, touchedAt = 0;
+// button must not meet another button there, so it waits for a moment without a touch. When the answer says the same as the copy,
+// the screen stays as it is, unless it says somewhere how old things are.
+let freshTimer = null, touchedAt = 0, isDifferent = false;
+const AGES = ['.age-notes', '.not-confirmed', '.as-of'];
 let screenIsOlder = false; // Sleeper has answered, but the screen was left as it is
-function freshSoon() {
+function freshSoon(different) {
+  isDifferent = isDifferent || different;
   clearTimeout(freshTimer);
   freshTimer = setTimeout(async () => {
-    if (Date.now() - touchedAt < 700) { freshSoon(); return; }
+    if (Date.now() - touchedAt < 700) { freshSoon(false); return; }
     try { await loadAccount(); } catch { /* the screen keeps what it shows, the strip says how old it is */ }
     if (getState().settings.userId) checkNewSeason();
+    const paint = isDifferent || AGES.some((x) => contentEl.querySelector(x));
+    isDifferent = false;
+    if (!paint) return;
     if (!inUse()) renderRoute(KEEP_SCROLL);
     else if (parseHash().area !== 'setup') { screenIsOlder = true; paintStrip(); } // typing: offer it instead
   }, 150);
@@ -121,14 +127,14 @@ for (const type of ['pointerdown', 'pointerup', 'pointercancel']) document.addEv
 
 // While old copies are on the screen and Sleeper does not answer: ask again after 15 seconds, then twice as long each time up to 2 minutes.
 let retryTimer = null, retries = 0;
-const oldOnScreen = () => { const s = sleeperStatus(); return s.since != null || s.injuriesSince != null; };
+const oldOnScreen = () => { const s = sleeperStatus(); return s.since != null || s.injuriesSince != null || s.gamesSince != null; };
 function retryLater() {
   const s = sleeperStatus();
   if (!oldOnScreen()) { clearTimeout(retryTimer); retryTimer = null; retries = 0; return; }
-  if (retryTimer || s.asking || s.injuriesAsking) return;
+  if (retryTimer || s.asking || s.injuriesAsking || s.gamesAsking) return;
   retryTimer = setTimeout(() => { retryTimer = null; retries++; if (document.visibilityState === 'visible') askAgain(); }, Math.min(120, 15 * 2 ** retries) * 1000);
 }
-function askAgain() { if (oldOnScreen() && getState().session.online) renewOldAnswers().catch(() => {}); }
+function askAgain(tapped = false) { if (oldOnScreen() && getState().session.online) renewOldAnswers({ tapped }).catch(() => {}).finally(retryLater); }
 
 const loadingScreen = () => div({ class: 'loading' }, div({ class: 'spinner' }), span({}, 'Loading your leagues…'));
 
@@ -174,7 +180,7 @@ function paintStrip() {
   mount(stripEl, span({ class: 'strip-text' }, older ? 'Sleeper has answered. This screen still shows what was there before.' : update ? 'A new version of the app is ready.' : line.text),
     older ? btn({ class: 'btn btn-sm', onclick: () => renderRoute(KEEP_SCROLL) }, 'Show')
       : update ? btn({ class: 'btn btn-sm', onclick: () => takeUpdate() }, 'Update')
-      : line.retry ? btn({ class: 'btn btn-sm', onclick: () => { retries = 0; askAgain(); } }, 'Try again') : null);
+      : line.retry ? btn({ class: 'btn btn-sm', onclick: () => { retries = 0; askAgain(true); } }, 'Try again') : null);
 }
 
 function paintHeaderStatus() {

@@ -7,6 +7,7 @@ import { launch, phone, json, networkError, settle, MIN, HOUR, DAY } from './aud
 const START = Date.UTC(2026, 10, 15, 15, 0); // a Sunday morning in season
 const L = 'L1', rosters = (n) => [{ roster_id: 1, starters: [String(n)] }];
 const never = () => new Promise(() => {});
+const NOTHING_OLD = { since: null, asking: false, injuriesSince: null, injuriesAsking: false, gamesSince: null, gamesAsking: false };
 const route = (re, answer) => [re, answer];
 beforeEach(() => { phone.wipe(); mock.timers.enable({ apis: ['Date', 'setInterval', 'setTimeout'], now: START }); });
 afterEach(() => mock.timers.reset());
@@ -30,7 +31,7 @@ test('a quick answer: the copy is never shown and nothing is called old', async 
   phone.routes = [route(/rosters/, () => json(rosters(2)))];
   const { api, told } = await open();
   assert.deepEqual(await api.getRosters(L), rosters(2));
-  assert.deepEqual(api.sleeperStatus(), { since: null, asking: false, injuriesSince: null, injuriesAsking: false });
+  assert.deepEqual(api.sleeperStatus(), { ...NOTHING_OLD, since: null, asking: false, injuriesSince: null, injuriesAsking: false });
   assert.ok(!told.includes('fresh'), 'nothing to paint again');
 });
 
@@ -44,7 +45,7 @@ test('a silent line: after 0.8 seconds the copy stands in, with the time of Slee
   assert.deepEqual(got, rosters(1));
   assert.equal(api.whenRead(got), START, 'these rosters are an hour old');
   assert.equal(api.rostersFetchedAt(L), START);
-  assert.deepEqual(api.sleeperStatus(), { since: START, asking: true, injuriesSince: null, injuriesAsking: false });
+  assert.deepEqual(api.sleeperStatus(), { ...NOTHING_OLD, since: START, asking: true, injuriesSince: null, injuriesAsking: false });
   const users = await api.getLeagueUsers(L); // the line is known to be slow: no second wait
   assert.equal(users[0].user_id, 'u');
   answer(); await settle();
@@ -137,7 +138,7 @@ test('the list of players is a day old: it is shown at once with its age, and th
   const old = await api.getPlayers();
   assert.equal(old[1].injury_status, null);
   assert.equal(api.whenRead(old), START);
-  assert.deepEqual(api.sleeperStatus(), { since: null, asking: false, injuriesSince: START, injuriesAsking: true });
+  assert.deepEqual(api.sleeperStatus(), { ...NOTHING_OLD, since: null, asking: false, injuriesSince: START, injuriesAsking: true });
   answer(); await settle();
   assert.ok(told.includes('fresh'));
   assert.equal((await api.getPlayers())[1].injury_status, 'Out');
@@ -153,7 +154,70 @@ test('the list of players fails to come: the old one stays marked, and not every
   const { api } = await open();
   for (let i = 0; i < 4; i++) { await api.getPlayers(); await settle(); }
   assert.equal(phone.calls.length, 1);
-  assert.deepEqual(api.sleeperStatus(), { since: null, asking: false, injuriesSince: START, injuriesAsking: false });
+  assert.deepEqual(api.sleeperStatus(), { ...NOTHING_OLD, since: null, asking: false, injuriesSince: START, injuriesAsking: false });
+});
+
+test('by itself the app asks for the list of players again after ten minutes at the earliest; a tap asks at once', async () => {
+  const list = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [i, { full_name: `P ${i}` }]));
+  phone.routes = [route(/players\/nfl/, () => json(list(10)))];
+  await (await open()).api.getPlayers(); await settle();
+  mock.timers.tick(25 * HOUR);
+  phone.routes = [route(/players\/nfl/, () => json(list(3)))]; phone.calls = []; // half an answer: refused after all of it was fetched
+  const { api } = await open();
+  await api.getPlayers(); await settle();
+  for (let i = 0; i < 9; i++) { mock.timers.tick(MIN); await api.renewOldAnswers(); await settle(); }
+  assert.equal(phone.calls.length, 1, 'nine minutes of asking by itself');
+  await api.renewOldAnswers({ tapped: true }); await settle();
+  assert.equal(phone.calls.length, 2, '"Try again"');
+  mock.timers.tick(11 * MIN); await api.renewOldAnswers(); await settle();
+  assert.equal(phone.calls.length, 3);
+});
+
+test('the list of players was refused at once: that cost nothing, so it is asked for again with the rest', async () => {
+  phone.routes = [route(/players\/nfl/, () => json({ 1: { full_name: 'A One' } }))];
+  await (await open()).api.getPlayers(); await settle();
+  mock.timers.tick(25 * HOUR);
+  phone.routes = [route(/./, networkError)];
+  const { api } = await open();
+  await api.getPlayers(); await settle();
+  phone.calls = []; phone.routes = [route(/players\/nfl/, () => json({ 1: { full_name: 'A One' } }))];
+  mock.timers.tick(15e3); await api.renewOldAnswers(); await settle();
+  assert.equal(phone.calls.length, 1); assert.deepEqual(api.sleeperStatus(), NOTHING_OLD);
+});
+
+test('only the kick-off list fails: the rosters are not called old, the kick-offs are', async () => {
+  const games = [{ week: 10, season: '2026', season_type: 'regular', status: 'pre_game', metadata: {} }], req = { type: 'regular', season: '2026', week: 10 };
+  await usedBefore(0);
+  phone.routes = [route(/scores/, () => json(games))];
+  await (await open()).api.getWeekGames(req); await settle();
+  mock.timers.tick(HOUR);
+  phone.routes = [route(/scores/, networkError), route(/rosters/, () => json(rosters(2)))];
+  const { api } = await open();
+  await api.getRosters(L); await api.getWeekGames(req); await settle();
+  assert.deepEqual(api.sleeperStatus(), { ...NOTHING_OLD, gamesSince: START });
+});
+
+test('an answer that says the same as the copy is told apart from one with news', async () => {
+  for (const [n, type] of [[1, 'same'], [2, 'fresh']]) {
+    phone.wipe(); await usedBefore();
+    let answer; phone.routes = [route(/rosters/, () => new Promise((r) => { answer = () => r(json(rosters(n))); }))];
+    const { api, told } = await open();
+    const asked = api.getRosters(L); await settle(); mock.timers.tick(800); await asked;
+    answer(); await settle();
+    assert.equal(told.at(-1), type);
+    assert.equal(api.rostersFetchedAt(L), Date.now(), 'the time is new either way');
+  }
+});
+
+test('an open screen asks without a copy standing in', async () => {
+  await usedBefore();
+  let answer; phone.routes = [route(/rosters/, () => new Promise((r) => { answer = () => r(json(rosters(2))); })), route(/users/, () => json([{ user_id: 'u' }]))];
+  const { api } = await open();
+  let done = false; api.askLeagueNow(L).then(() => { done = true; });
+  await settle(); mock.timers.tick(3000); await settle();
+  assert.equal(done, false); assert.deepEqual(api.sleeperStatus(), NOTHING_OLD);
+  answer(); await settle();
+  assert.equal(done, true); assert.deepEqual(await api.getRosters(L), rosters(2));
 });
 
 test('kick-offs are known without a connection, with the time they were read', async () => {

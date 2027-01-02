@@ -9,16 +9,20 @@ Branch `lead/phase0-startup`, built on release `78b50c6`. Not released: a push t
    (`js/api/kept.js`). Sleeper gets 0.8 seconds. Then the copy stands in, and Sleeper's answer replaces it when it comes.
 3. **A line above the tab bar**, on every screen, says so for as long as an old copy is in use: "Asking Sleeper… Leagues and rosters are from 8:10 AM",
    "Sleeper does not answer", "No connection". It asks again by itself after 15, 30, 60 and then every 120 seconds, and at once when the connection is back.
+   Old kick-off times and scores have their own words: one missing list does not make the rosters look old. When Sleeper's answer says the same as the copy, the line
+   goes away and the screen stays as it is.
 4. **Plan and lineup** say what their advice rests on (`js/lib/asof.js`): rosters older than 20 minutes, injuries read before the inactive players of the next
-   kick-off were due (90 minutes before), or on game day injuries older than 6 hours. Each such move carries "Not confirmed: …". The app never says that the
+   kick-off were due (90 minutes before), or on game day (or when the kick-offs are not known) injuries older than 6 hours. This is said too when there is nothing to change. Each such move carries "Not confirmed: …". The app never says that the
    inactive lists are out: it knows when they are due, and when it last read the injuries. Nothing else.
-5. **A screen left open** asks for the rosters again after 20 minutes and looks again at every kick-off and 90 minutes before it. It is painted again only when the
+5. **A screen left open** asks for the rosters again after 20 minutes, without a copy standing in meanwhile, and looks again at every kick-off and 90 minutes before it. It is painted again only when the
    advice has changed.
 6. **New versions** load in the background. "A new version of the app is ready. Update" appears; without a tap it takes over when the app goes to the
    background and nothing is being typed or refreshed. Setup shows the version and has "Check for a new version".
 
 Limits. Sleeper asks for the player list (injuries) at most once a day, so the app does not load it more often by itself; Refresh loads it when it is older than 10
-minutes. Trade values (FantasyCalc) keep their own 6 hours and are dated in the plan. Advice screens other than plan and lineup have the line above the tab bar only.
+minutes, or when the screen has just said that it misses the inactive players. After a failed download the app waits ten minutes before it fetches the list again by itself.
+Trade values (FantasyCalc) are asked for again after 6 hours; prices up to three days old are shown at once meanwhile, with the time they were read (plan, Trade Finder,
+Targets). Injury badges and "add / drop" on the roster, free agent and trade screens have no note of their own: there the line above the tab bar is all.
 
 ## Rules for changes
 - After any change to a file of the app: `node tools/release-files.mjs` (writes the list in `sw.js` and `js/release.js`). `test/release.test.mjs` fails otherwise, and a phone would

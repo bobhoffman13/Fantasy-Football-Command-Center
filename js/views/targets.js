@@ -15,7 +15,8 @@ import { navigate } from '../router.js';
 import { loadLeagueContext, ownerDisplayName, rosteredPlayerIds } from '../lib/league.js';
 import { playerName, playerPositions } from '../lib/players.js';
 import { getState, getActiveLeagueId, getTargets, addTarget, removeTarget, isForSale, leagueTypeOf } from '../store.js';
-import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+import { getConsensusValues, pricesReadAt, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+import { readAt } from '../lib/asof.js';
 import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
 import { asyncRegion, matchDiagnostic, isTooOld, withheld, rankBadge, emptyBlock, sectionTitle } from './components.js';
 
@@ -149,7 +150,7 @@ async function load(leagueId) {
           : 'Add a "Lifetime Value" column to your rankings (Setup) to get recommendations.');
 
     mount(recHost, div({ class: 'card' },
-      sectionTitle('Recommended targets', `Biggest value edges among your top ${RANK_CAP} — players you rate above the market`),
+      sectionTitle('Recommended targets', `Biggest value edges among your top ${RANK_CAP} — players you rate above the market${consensus ? ` (FantasyCalc, read ${readAt(pricesReadAt(consensus))})` : ''}`),
       filterBar,
       list,
     ));

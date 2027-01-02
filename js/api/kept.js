@@ -27,15 +27,17 @@ export async function pruneKept(now = Date.now()) {
 }
 
 // { type: 'status' }: the account below changed. { type: 'fresh' }: a newer answer has replaced a copy that is on the screen.
+// { type: 'same' }: it did, and it says the same as the copy: only the time is new.
 export function onSleeper(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 const tell = (type) => { for (const fn of [...listeners]) { try { fn({ type }); } catch (e) { console.error(e); } } };
 
 export function askStarted(url) { asking.add(url); if (standIns.has(url)) tell('status'); }
-export function askEnded(url, answered) {
+export function askEnded(url, answered, same = false) {
   asking.delete(url);
   const replaced = answered && standIns.delete(url);
-  tell(replaced ? 'fresh' : 'status');
+  tell(replaced ? (same ? 'same' : 'fresh') : 'status');
 }
+export const isStandIn = (url) => standIns.has(url);
 export function useStandIn(url, ts) { if (standIns.get(url) !== ts) { standIns.set(url, ts); tell('status'); } }
 export const standInUrls = () => [...standIns.keys()];
 export function forgetStandIns() { standIns.clear(); tell('status'); }

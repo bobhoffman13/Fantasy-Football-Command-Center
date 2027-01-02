@@ -11,10 +11,10 @@ import { getState, getActiveLeagueId, getWeeklySets, addWeeklyFile, leagueTypeOf
 import { inferDefense } from '../lib/csv.js';
 import { RISK_MODES } from '../data/constants.js';
 import { daysSince } from '../lib/format.js';
-import { getWeekGames, refreshFacts } from '../api/sleeper.js';
-import { gamesRequest, gamesExpected, gameStatus, gameLabel, formatKickoff, nextCheck, nextLock, noteFetch, requestKey } from '../lib/gameclock.js';
+import { getWeekGames, refreshFacts, askLeagueNow } from '../api/sleeper.js';
+import { gamesRequest, gamesExpected, gameStatus, gameLabel, formatKickoff, nextCheck, nextLock, kickoffsKnown, noteFetch, requestKey } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
-import { adviceNotes, asksAgainAt } from '../lib/asof.js';
+import { adviceNotes, asksAgainAt, injuriesMissInactives } from '../lib/asof.js';
 import { hasByeEvidence } from '../lib/actionplan.js';
 import { weeklyHealth } from '../lib/freshness.js';
 import {
@@ -34,7 +34,7 @@ function watchKickoffs(req, first, build, host, leagueId, rostersAt) {
   local.stopWatch = null;
   if (!req || !host) return;
   let current = first;
-  const builtAt = Date.now(), again = asksAgainAt(rostersAt, builtAt);
+  const mine = local.loadSeq, builtAt = Date.now(), again = asksAgainAt(rostersAt, builtAt);
   const show = (page) => { if (page.textContent !== host.textContent) mount(host, page); };
   local.stopWatch = watchClock({
     host,
@@ -42,6 +42,8 @@ function watchKickoffs(req, first, build, host, leagueId, rostersAt) {
     onDue: async () => {
       if (Date.now() >= again) { // a complete new load, which starts its own watcher; without an answer this page stays
         try {
+          await askLeagueNow(leagueId); // nobody is waiting: no old copy in between, and the page only changes once
+          if (mine !== local.loadSeq || leagueId !== local.leagueId) return; // the screen was left, or shows another league by now
           const page = await load(leagueId);
           if (host === local.body && leagueId === local.leagueId) show(page);
         } catch { watchKickoffs(req, current, build, host, leagueId, rostersAt); }
@@ -148,8 +150,9 @@ async function load(leagueId) {
 
     // How old the facts are. Only players who can still be moved count for "the next kick-off".
     const lock = clock ? nextLock(players.filter((p) => !reserve.has(p.playerId) && !taxi.has(p.playerId)), clock.scores, clock.now, clock.at) : null;
-    const age = clock ? adviceNotes({ rostersAt: ctx.rostersAt, injuriesAt: ctx.injuriesAt, nextKickoff: lock?.at.getTime() ?? null, now: clock.now }) : { notes: [], unsure: null };
-    const note = ageNotes(age.notes, async () => { await refreshFacts(); if (leagueId === local.leagueId) local.reload(); });
+    const facts = clock && { rostersAt: ctx.rostersAt, injuriesAt: ctx.injuriesAt, nextKickoff: lock?.at.getTime() ?? null, kickoffsKnown: kickoffsKnown(clock.scores, clock.now, clock.at), now: clock.now };
+    const age = clock ? adviceNotes(facts) : { notes: [], unsure: null };
+    const note = ageNotes(age.notes, async () => { await refreshFacts({ injuries: injuriesMissInactives({ ...facts, now: Date.now() }) }); if (leagueId === local.leagueId) local.reload(); });
     if (note) out.appendChild(note);
 
     const tooOld = isTooOld(ctx.ranking), onHold = !weekly && tooOld; // no weekly file: this whole page would rest on the old list

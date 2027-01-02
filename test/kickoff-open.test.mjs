@@ -342,6 +342,21 @@ test('Lineup: leaving the screen while a load is still running installs no watch
   assert.ok(w.leagueId);
 });
 
+test('Lineup: leaving the screen while it asks again after 20 minutes loads nothing and installs no watcher', async () => {
+  const view = await import('../js/views/lineupview.js');
+  await openLineup({ starters: ['q1', 'rLate', '0'], early: ['BUF', 'DEN'] });
+  const h = document.createElement('main'); document.body.childNodes = []; document.body.appendChild(h);
+  for (const t of pending()) t.cleared = true;
+  const cleanup = view.render(h); await settle(h);
+  const net = globalThis.fetch, held = [];
+  globalThis.fetch = (u, init) => (/rosters|users/.test(u) ? new Promise((ok) => held.push(() => ok(net(u, init)))) : net(u, init));
+  try {
+    advance(20 * MIN + 1000); const x = pending()[0]; x.done = true; const going = x.fn(); await settle(h, 3);
+    assert.equal(held.length, 2); cleanup(); held.forEach((f) => f()); await going; await settle(h, 3);
+    assert.equal(pending().length, 0);
+  } finally { globalThis.fetch = net; }
+});
+
 // Redraft, with this week's file: the free-player pickup on Home. The drop kicks off first (SEA), the starter who goes out and
 // the free player a day later. Sleeper neither moves nor drops a locked player, so the drop's kick-off is the deadline; once he
 // is locked the next drop is named and the deadline moves on.
@@ -429,3 +444,32 @@ test('Lineup left open with Sleeper silent: the page stays, says how old the ros
     assert.ok(pending().every((x) => x.ms > 30e3), `no quick loop: ${pending().map((x) => x.ms)}`);
   } finally { globalThis.fetch = net; }
 });
+
+test('Home with nothing to change: when the injuries are from before the inactive players were due, it says so and does not call the lineup optimal', async () => {
+  const { v, plan } = await openHome({ early: ['MIA', 'SEA'], starters: ['q1', 'rBench', 'rEarly'] });
+  assert.deepEqual(plan().titles, []); assert.match(v.host.textContent, /No clear moves right now/);
+  assert.equal(v.host.querySelectorAll('.age-notes').length, 0);
+  advance(3.5 * HOUR + MIN); await fireTimer();
+  assert.match(v.host.textContent, /Inactive players for the .* kick-off were due at/);
+  assert.match(v.host.textContent, /No moves on what is known here\. Not confirmed: injuries read at/);
+  assert.doesNotMatch(v.host.textContent, /optimal/);
+});
+
+for (const [name, open, row] of [['Home', async () => (await openHome({ early: ['MIA', 'SEA'] })).v, '.plan-action'],
+  ['Lineup', () => openLineup({ starters: ['q1', 'rLate', '0'], early: ['BUF', 'DEN'] }), '.slot-row']]) {
+  test(`${name} left open on a line that does not answer: after 20 minutes the page stays as it is until Sleeper answers, and then changes once`, async () => {
+    const v = await open(), first = v.host.querySelector(row), text = v.host.textContent;
+    const net = globalThis.fetch, held = [];
+    globalThis.fetch = (u, init) => (/rosters|users/.test(u) ? new Promise((ok) => held.push(() => ok(net(u, init)))) : net(u, init));
+    try {
+      advance(20 * MIN + 1000);
+      const x = pending()[0]; x.done = true; const going = x.fn(); await settle(document.body, 3);
+      for (const t of pending().filter((y) => y.ms < 1000)) { t.done = true; t.fn(); } // nobody waits for it, so no patience runs out and no copy comes in between
+      await settle(document.body, 3);
+      assert.equal(v.host.querySelector(row), first, 'nothing moves'); assert.equal(v.host.textContent, text);
+      assert.equal(held.length, 2, 'rosters and managers were asked for');
+      held.splice(0).forEach((f) => f()); await going; await settle(document.body, 3);
+      assert.equal(v.host.querySelectorAll('.age-notes').length, 0); assert.doesNotMatch(v.host.textContent, /Loading/);
+    } finally { globalThis.fetch = net; }
+  });
+}

@@ -4,14 +4,14 @@ import { getState, getProfiles, setGlobalLeague, setSettings, setSession, subscr
 import { navigate } from '../router.js';
 import { seasonTypeLabel } from '../lib/format.js';
 import { SNOOZE_LIMIT } from '../data/constants.js';
-import { getRosters, getLeagueUsers, playersFetchedAt, rostersFetchedAt, gamesFetchedAt, refreshFacts, getWeekGames } from '../api/sleeper.js';
-import { gamesRequest, gamesExpected, nextLock, nextCheck, noteFetch, requestKey, formatKickoff } from '../lib/gameclock.js';
+import { getRosters, getLeagueUsers, playersFetchedAt, rostersFetchedAt, gamesFetchedAt, refreshFacts, askLeagueNow, getWeekGames } from '../api/sleeper.js';
+import { gamesRequest, gamesExpected, nextLock, kickoffsKnown, nextCheck, noteFetch, requestKey, formatKickoff } from '../lib/gameclock.js';
 import { watchClock } from '../lib/clockwatch.js';
-import { adviceNotes, asksAgainAt, readAt } from '../lib/asof.js';
+import { adviceNotes, asksAgainAt, readAt, injuriesMissInactives } from '../lib/asof.js';
 import { computeStandings, loadLeagueContext, ownerDisplayName, rosteredPlayerIds, rookiesLocked } from '../lib/league.js';
 import { enrichPlayer } from '../lib/players.js';
 import { describeWithValue } from '../lib/tradevalue.js';
-import { getConsensusValues, consensusFetchedAt, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+import { getConsensusValues, pricesReadAt, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
 import { recommendActions } from '../lib/actionplan.js';
 import { inheritPatch } from '../lib/rollover.js';
 import { sectionTitle, loadingBlock, emptyBlock, errorBlock, healthLine, healthOf, isTooOld, ageNotes, unsureLine } from './components.js';
@@ -295,7 +295,7 @@ async function buildPlanInput(league, isDynasty) {
     freeAgents: freeAgents.filter((p, i) => i < FA_POOL_MAX || thisWeek(p.playerId)),
     nflState: ctx.nflState,
     consensus,
-    consensusAt: consensus ? consensusFetchedAt(params) : 0,
+    consensusAt: pricesReadAt(consensus),
     hasRankings: !!ctx.ranking,
     rankingName: ctx.ranking?.name || null,
     ranking: ctx.ranking ? { id: ctx.ranking.id, name: ctx.ranking.name, uploadedAt: ctx.ranking.uploadedAt } : null,
@@ -310,7 +310,8 @@ async function buildPlanInput(league, isDynasty) {
 // Force a rebuild of one league's plan, bypassing the cache — powers the manual Refresh control.
 async function forceRefresh(host, league) {
   const asked = Date.now();
-  await refreshFacts();
+  const old = planInputs.get(league.league_id);
+  await refreshFacts({ injuries: !!old && injuriesMissInactives(lockFacts(old)) });
   await openPlan(host, league, { again: true });
   if ((planInputs.get(league.league_id)?.rostersAt || 0) < asked) toast('Sleeper cannot be reached. This is still the old plan.', 'error');
 }
@@ -345,7 +346,7 @@ async function recheckClock(host, league) {
   const id = league.league_id;
   const input = planInputs.get(id);
   if (!input || !expanded.has(id)) return;
-  if (Date.now() >= asksAgainAt(input.rostersAt, input.builtAt)) { await openPlan(host, league, { again: true, quiet: true }); return; }
+  if (Date.now() >= asksAgainAt(input.rostersAt, input.builtAt)) { await askLeagueNow(id); await openPlan(host, league, { again: true, quiet: true }); return; }
   const req = gamesRequest(getState().session.nflState);
   const games = req ? await getWeekGames(req).catch(() => null) : null;
   noteFetch(requestKey(req), games);
@@ -360,9 +361,12 @@ function planSignature(id, input) {
 // How old the facts are that the lineup and pickup advice rests on. Between the seasons there is no lineup to set: nothing to say.
 function ageOf(input) {
   if (!input.myRoster || !gamesExpected(getState().session.nflState)) return { notes: [], unsure: null };
-  const parked = new Set([...(input.myRoster.taxi || []), ...(input.myRoster.reserve || [])]);
+  return adviceNotes(lockFacts(input));
+}
+function lockFacts(input) {
+  const parked = new Set([...(input.myRoster?.taxi || []), ...(input.myRoster?.reserve || [])]);
   const lock = nextLock(input.myPlayers.filter((p) => !parked.has(p.playerId)), input.scores, Date.now(), input.scoresAt);
-  return adviceNotes({ rostersAt: input.rostersAt, injuriesAt: input.injuriesAt, nextKickoff: lock?.at.getTime() ?? null });
+  return { rostersAt: input.rostersAt, injuriesAt: input.injuriesAt, nextKickoff: lock?.at.getTime() ?? null, kickoffsKnown: kickoffsKnown(input.scores, Date.now(), input.scoresAt) };
 }
 
 function paintPlan(host, league) {
@@ -390,7 +394,7 @@ function paintPlan(host, league) {
   const lock = lockLine(input);
   if (lock) nodes.push(lock);
   const age = ageOf(input);
-  if (actions.length) nodes.push(ageNotes(age.notes, () => forceRefresh(host, league)));
+  if (input.myPlayers.length) nodes.push(ageNotes(age.notes, () => forceRefresh(host, league)));
   // Which list is old, before the advice that rests on it.
   for (const { name, h } of planHealth(input)) {
     if (h.level === 'ok') continue;
@@ -405,6 +409,7 @@ function paintPlan(host, league) {
   } else if (!actions.length) {
     nodes.push(emptyBlock(snoozedCount(id)
       ? 'Nothing left to suggest — everything current is snoozed.'
+      : age.unsure ? `No moves on what is known here. Not confirmed: ${age.unsure}.`
       : 'No clear moves right now. That usually means your lineup is optimal and no obvious value gaps exist.'));
   } else {
     nodes.push(div({ class: 'plan-list' }, ...actions.map((a) => actionRow(a, id, repaint, age.unsure))));

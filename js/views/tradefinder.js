@@ -12,7 +12,8 @@
 import { div, span, el, btn, mount } from '../lib/dom.js';
 import { loadLeagueContext, ownerDisplayName } from '../lib/league.js';
 import { getState, getActiveLeagueId, isForSale, toggleForSale, leagueTypeOf } from '../store.js';
-import { getConsensusValues, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+import { getConsensusValues, pricesReadAt, leagueToConsensusParams, getTePremium } from '../api/fantasycalc.js';
+import { readAt } from '../lib/asof.js';
 import { describeWithValue, computeArbitrage } from '../lib/tradevalue.js';
 import { asyncRegion, matchDiagnostic, isTooOld, withheld, rankBadge, emptyBlock, sectionTitle } from './components.js';
 
@@ -193,7 +194,7 @@ function consensusBanner(consensus, params, tePremium, teFactor) {
     const teNote = tePremium > 0
       ? ` TE premium isn't in the public data, so TE values are bumped ~${Math.round((teFactor - 1) * 100)}% (estimate).`
       : '';
-    return div({ class: 'diag diag-ok' }, 'Public consensus loaded (', el('a', { href: 'https://www.fantasycalc.com', target: '_blank', rel: 'noopener' }, 'FantasyCalc'), ` · ${fmt}). Arbitrage tags compare your rank vs the public's.${teNote}`);
+    return div({ class: 'diag diag-ok' }, 'Public consensus loaded (', el('a', { href: 'https://www.fantasycalc.com', target: '_blank', rel: 'noopener' }, 'FantasyCalc'), ` · ${fmt} · prices read ${readAt(pricesReadAt(consensus))}). Arbitrage tags compare your rank vs the public's.${teNote}`);
   }
   return div({ class: 'diag diag-warn' }, '⚠ Public consensus unavailable, or its prices look wrong — showing Lifetime Value only. Buy-low / market tags are hidden.');
 }

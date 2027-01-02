@@ -19,6 +19,8 @@ const TIMEOUT_MS = 8000; // a silent connection must not hold back a plan that n
 
 const memCache = new Map(); // paramKey -> { ts, map }
 const inFlight = new Map(); // paramKey -> Promise
+const readTimes = new WeakMap(); // map -> when it was fetched
+function remember(key, ts, map) { readTimes.set(map, ts); memCache.set(key, { ts, map }); }
 
 // Map a Sleeper league object + the app's dynasty/redraft flag to FantasyCalc's
 // value query. FantasyCalc only accepts ppr of 0 / 0.5 / 1 and numQbs of 1 / 2.
@@ -66,7 +68,7 @@ export async function getConsensusValues(params) {
   if (inFlight.has(key)) return useful() || inFlight.get(key);
   if (!memCache.has(key)) { // the last answer stays on the phone, so opening the app again asks nobody
     const kept = await idbGet(`consensus:${key}`);
-    if (kept?.ts <= Date.now() && kept.entries?.length && !memCache.has(key)) memCache.set(key, { ts: kept.ts, map: new Map(kept.entries) });
+    if (kept?.ts <= Date.now() && kept.entries?.length && !memCache.has(key)) remember(key, kept.ts, new Map(kept.entries));
     if (inFlight.has(key)) return useful() || inFlight.get(key);
   }
   const cached = memCache.get(key);
@@ -97,7 +99,7 @@ export async function getConsensusValues(params) {
         });
       }
       if (!map.size || !pricesLookRight(map)) return cached ? cached.map : null;
-      memCache.set(key, { ts: Date.now(), map });
+      remember(key, Date.now(), map);
       idbSet(`consensus:${key}`, { ts: Date.now(), entries: [...map] }); // fire and forget
       return map;
     } catch {
@@ -111,5 +113,5 @@ export async function getConsensusValues(params) {
   return useful() || promise;
 }
 
-// When the prices in use were fetched (0 = none).
-export const consensusFetchedAt = (params) => memCache.get(paramKey(params))?.ts || 0;
+// When exactly these prices were fetched (0 = none). Newer ones may have come in since: a screen must not claim their time.
+export const pricesReadAt = (map) => readTimes.get(map) || 0;

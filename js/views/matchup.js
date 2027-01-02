@@ -1,7 +1,8 @@
 // LEAGUES > Matchup
 import { div, span, el, btn, mount } from '../lib/dom.js';
-import { getMatchups } from '../api/sleeper.js';
+import { getMatchups, whenRead } from '../api/sleeper.js';
 import { loadLeagueContext, ownerDisplayName } from '../lib/league.js';
+import { readAt } from '../lib/asof.js';
 import { isActiveSeason, fmtPoints } from '../lib/format.js';
 import { playerName, playerPositions } from '../lib/players.js';
 import { asyncRegion, emptyBlock, sectionTitle } from './components.js';
@@ -69,6 +70,7 @@ async function load(leagueId, week) {
     teamScore(oppName, oppPts, opp ? !iWin : false),
   ));
 
+  out.appendChild(div({ class: 'note muted small as-of' }, `Points as Sleeper gave them, read ${readAt(whenRead(matchups))}.`));
   out.appendChild(div({ class: 'note muted small' }, 'Note: Sleeper\'s API provides team totals only — no per-player point breakdowns.'));
 
   out.appendChild(div({ class: 'lineup-cols' },

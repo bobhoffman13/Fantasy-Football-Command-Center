@@ -7,7 +7,7 @@
 
 import { idbGet, idbSet } from '../lib/idb.js';
 import { GET_CACHE_MS, PLAYERS_CACHE_MS, SEASON_FALLBACK } from '../data/constants.js';
-import { readKept, writeKept, askStarted, askEnded, useStandIn, standInUrls, standInStatus, forgetStandIns } from './kept.js';
+import { readKept, writeKept, askStarted, askEnded, useStandIn, isStandIn, standInUrls, standInStatus, forgetStandIns } from './kept.js';
 
 const BASE = 'https://api.sleeper.app/v1';
 
@@ -52,10 +52,15 @@ function soon(answer) {
 // A list with nothing in it, or with holes, may be shown but must not replace the good copy on the phone.
 const worthKeeping = (x) => (Array.isArray(x) ? x.length > 0 && x.every((e) => e && typeof e === 'object') : !!x && typeof x === 'object');
 
+// Does Sleeper's answer say the same as the copy that stands in for it? Then the screen can stay as it is. Not asked for the list of
+// players: 5 MB to compare, and after a day it is never the same.
+const saysTheSame = (url, copy, data) => url !== PLAYERS_URL && isStandIn(url) && !!copy && JSON.stringify(copy) === JSON.stringify(data);
+
 // Sleeper's own answer, or an ApiError. One request at a time per address, also when several screens wait for it.
 const isList = (x) => Array.isArray(x);
 function ask(url, { cacheMs, allow404Null, timeoutMs, usable, keep, store = null }) {
   if (asks.has(url)) return asks.get(url);
+  let same = false;
   const promise = (async () => {
     if (offlineNow()) throw new ApiError('You appear to be offline.', { offline: true });
     let res;
@@ -79,6 +84,7 @@ function ask(url, { cacheMs, allow404Null, timeoutMs, usable, keep, store = null
     if (!usable(data)) throw new ApiError('Sleeper sent an empty answer. Try again shortly.');
     const ts = Date.now();
     stamped(data, ts);
+    same = saysTheSame(url, memCache.get(url)?.data, data);
     if (cacheMs > 0) memCache.set(url, { ts, data });
     if (keep && worthKeeping(data)) writeKept(url, ts, data); // fire and forget
     store?.(data, ts);
@@ -87,7 +93,7 @@ function ask(url, { cacheMs, allow404Null, timeoutMs, usable, keep, store = null
   })();
   asks.set(url, promise);
   askStarted(url);
-  const done = (answered) => { asks.delete(url); askEnded(url, answered); };
+  const done = (answered) => { asks.delete(url); askEnded(url, answered, same); };
   promise.then(() => done(true), () => done(false));
   return promise;
 }
@@ -125,18 +131,26 @@ async function get(path, { cacheMs = GET_CACHE_MS, allow404Null = false, timeout
   }
 }
 
-// Ask again for everything on the screen that is an old copy (the connection is back, or "Try again").
-export async function renewOldAnswers() {
+// Ask again for everything on the screen that is an old copy (the connection is back, or "Try again": tapped). By itself the app
+// fetches the list of players, 2.6 MB, at most every ten minutes.
+export async function renewOldAnswers({ tapped = false } = {}) {
   lineIsSlow = false;
-  await Promise.allSettled(standInUrls().map((url) => (url === PLAYERS_URL ? downloadPlayers(playersMem) : url.startsWith(SCORES_BASE) ? askScores(url)
+  await Promise.allSettled(standInUrls().filter((url) => url !== PLAYERS_URL || tapped || playersMayBeTried()).map((url) => (url === PLAYERS_URL ? downloadPlayers(playersMem) : url.startsWith(SCORES_BASE) ? askScores(url)
     : ask(url, { cacheMs: GET_CACHE_MS, timeoutMs: 10000, usable: usableFor(url), keep: true }))));
 }
 
-// What the strip above the tab bar says: how old the oldest copy on the screen is, and the list of players (injuries) on its own, because
-// that one is a day old by design. null: nothing old is in use.
+// For a screen that is open and asks by itself: the league's rosters from Sleeper, without a copy standing in meanwhile. Whether it
+// worked shows in the time of the rosters that the next getRosters() gives.
+export const askLeagueNow = (leagueId) => Promise.allSettled([['rosters', notEmpty], ['users', isList]].map(([what, usable]) =>
+  ask(`${BASE}/league/${leagueId}/${what}`, { cacheMs: GET_CACHE_MS, timeoutMs: 10000, usable, keep: true })));
+
+// What the strip above the tab bar says: how old the oldest copy on the screen is. On their own: the list of players (injuries),
+// because that one is a day old by design, and kick-offs and scores, so that one missing list does not make the rosters look old.
+// null: nothing old is in use.
+const isGames = (url) => url.startsWith(SCORES_BASE) || /\/matchups\/\d+$/.test(url);
 export function sleeperStatus() {
-  const answers = standInStatus((url) => url !== PLAYERS_URL), players = standInStatus((url) => url === PLAYERS_URL);
-  return { since: answers.since, asking: answers.asking, injuriesSince: players.since, injuriesAsking: players.asking };
+  const answers = standInStatus((url) => url !== PLAYERS_URL && !isGames(url)), players = standInStatus((url) => url === PLAYERS_URL), games = standInStatus(isGames);
+  return { since: answers.since, asking: answers.asking, injuriesSince: players.since, injuriesAsking: players.asking, gamesSince: games.since, gamesAsking: games.asking };
 }
 
 export function clearMemCache() {
@@ -152,10 +166,11 @@ export function askSleeperAgain() {
   askAgainAfter = Date.now();
 }
 
-// What a Refresh button does: everything again, and the list of players (5 MB, injuries) when it is older than 10 minutes.
-export async function refreshFacts() {
+// What a Refresh button does: everything again, and the list of players (5 MB, injuries) when it is older than 10 minutes, or when
+// the screen has just said that it is too old (injuries: true).
+export async function refreshFacts({ injuries = false } = {}) {
   askSleeperAgain();
-  if (Date.now() - playersFetchedAt() > 10 * 60 * 1000) await getPlayers({ force: true }).catch(() => {});
+  if (injuries || Date.now() - playersFetchedAt() > 10 * 60 * 1000) await getPlayers({ force: true }).catch(() => {});
 }
 
 // When Sleeper last answered for this league's rosters (0 = never).
@@ -185,6 +200,7 @@ export const gamesFetchedAt = (req) => (req && scoresCache.get(`${SCORES_BASE}/$
 function askScores(url) {
   if (asks.has(url)) return asks.get(url);
   const [type, season, week] = url.slice(SCORES_BASE.length + 1).split('/');
+  let same = false;
   const promise = (async () => {
     if (offlineNow()) return null;
     try {
@@ -193,6 +209,7 @@ function askScores(url) {
       const data = await res.json();
       if (!Array.isArray(data) || !data.length || !isThisWeek(data, { type, season, week })) return null;
       const ts = Date.now();
+      same = saysTheSame(url, scoresCache.get(url)?.data, data);
       scoresCache.set(url, { ts, data });
       writeKept(url, ts, data); // fire and forget
       return data;
@@ -202,7 +219,7 @@ function askScores(url) {
   })();
   asks.set(url, promise);
   askStarted(url);
-  promise.then((data) => { asks.delete(url); askEnded(url, !!data); });
+  promise.then((data) => { asks.delete(url); askEnded(url, !!data, same); });
   return promise;
 }
 
@@ -332,13 +349,17 @@ const count = (data) => (data && typeof data === 'object' && !Array.isArray(data
 // connection. After a failed download the old list stays, and the next try waits: every screen asks, and each try can take a minute.
 const PLAYERS_RETRY_MS = 10 * 60 * 1000;
 const PLAYERS_URL = `${BASE}/players/nfl`;
-let playersTriedAt = 0;
+let playersTriedAt = 0, triedInVain = false; // in vain: refused at once, which cost no data
+const playersMayBeTried = () => triedInVain || Date.now() - playersTriedAt >= PLAYERS_RETRY_MS;
 
 function downloadPlayers(old) {
   const shrunk = Date.now() - old?.fetchedAt < DOUBT_MS ? SHRUNK * count(old.data) : 0;
-  playersTriedAt = Date.now();
-  return ask(PLAYERS_URL, { cacheMs: 0, timeoutMs: 60000, usable: (x) => count(x) > shrunk,
+  const tried = playersTriedAt = Date.now();
+  triedInVain = false;
+  const list = ask(PLAYERS_URL, { cacheMs: 0, timeoutMs: 60000, usable: (x) => count(x) > shrunk,
     store: (data, ts) => { playersMem = { data, fetchedAt: ts }; idbSet('playerCache', playersMem); } }); // fire and forget
+  list.catch((e) => { triedInVain = !!(e?.offline || e?.status) && Date.now() - tried < 3000; });
+  return list;
 }
 
 export async function getPlayers({ force = false, onProgress } = {}) {

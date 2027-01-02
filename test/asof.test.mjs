@@ -1,7 +1,7 @@
 // How old is what the screen shows, in words: js/lib/asof.js. What is due, what was read and what is known are never mixed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clockTime, readAt, stripFor, adviceNotes, asksAgainAt, ROSTERS_OLD_MS } from '../js/lib/asof.js';
+import { clockTime, readAt, stripFor, adviceNotes, asksAgainAt, injuriesMissInactives, ROSTERS_OLD_MS } from '../js/lib/asof.js';
 
 const MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
 const at = (h, m = 0, day = 15) => new Date(2026, 10, day, h, m).getTime(); // November 15, 2026 is a Sunday
@@ -34,6 +34,30 @@ test('the strip: silent when everything is current; otherwise what is old, since
   const both = stripFor({ since, notSaved: 'Could not save.' }, now);
   assert.match(both.text, /8:10.*Could not save/); assert.equal(both.retry, true);
   assert.equal(stripFor({ notSaved: 'Could not save.' }, now).text, '⚠ Could not save.');
+});
+
+test('the strip: old kick-offs and scores have their own words, and never make the rosters look old', () => {
+  const now = at(11, 32), gamesSince = at(8, 10);
+  const down = stripFor({ gamesSince }, now);
+  assert.match(down.text, /Kick-off times and scores could not be loaded.*8:10/); assert.doesNotMatch(down.text, /rosters/); assert.equal(down.retry, true);
+  assert.equal(stripFor({ gamesSince, gamesAsking: true }, now).tone, 'busy');
+  assert.match(stripFor({ gamesSince, since: gamesSince }, now).text, /Leagues and rosters/);
+});
+
+test('kick-offs unknown in season: today can be a game day, so injuries from yesterday are said', () => {
+  const now = at(11, 32);
+  const r = adviceNotes({ rostersAt: now, injuriesAt: now - 22 * HOUR, kickoffsKnown: false, now });
+  assert.match(r.notes[0], /Injuries were last read yesterday/); assert.ok(r.unsure);
+  assert.deepEqual(adviceNotes({ rostersAt: now, injuriesAt: now - 5 * HOUR, kickoffsKnown: false, now }).notes, []);
+  assert.deepEqual(adviceNotes({ rostersAt: now, injuriesAt: now - 22 * HOUR, kickoffsKnown: true, now }).notes, [], 'known, and nobody of yours plays within a day');
+});
+
+test('Refresh fetches the injuries anew when they miss the inactive players, however recently they were read', () => {
+  const f = { injuriesAt: at(11, 27), nextKickoff: at(13) };
+  assert.equal(injuriesMissInactives({ ...f, now: at(11, 29) }), false);
+  assert.equal(injuriesMissInactives({ ...f, now: at(11, 31) }), true);
+  assert.equal(injuriesMissInactives({ ...f, injuriesAt: at(11, 31), now: at(11, 35) }), false);
+  assert.equal(injuriesMissInactives({ ...f, nextKickoff: null, now: at(11, 35) }), false);
 });
 
 test('advice on current facts has no note', () => {

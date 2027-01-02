@@ -1,12 +1,15 @@
 // The real js/main.js on a weak connection: leagues from the phone, marked as old; Sleeper's answer replaces them without getting in
 // the way of a finger or of something being typed; and the app asks again by itself. Invented leagues only.
-import { test } from 'node:test';
+import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { setInterval as every, clearInterval } from 'node:timers';
 import { phone } from './audit/platform/harness.mjs'; // first: a pretend database and connection
 import { app, launchApp, advance, ME } from './audit/core/harness.mjs';
 
 const real = { fetch: globalThis.fetch, setTimeout: globalThis.setTimeout };
 const wait = (ms) => new Promise((ok) => real.setTimeout(ok, ms));
+const alive = every(() => {}, 1000); // a question that is never answered does not keep Node 22 running, and its tests would end early
+after(() => clearInterval(alive));
 const heard = [];
 document.addEventListener = (type, fn) => heard.push([type, fn]);
 globalThis.addEventListener = (type, fn) => heard.push([type, fn]);

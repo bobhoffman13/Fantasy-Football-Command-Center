@@ -13,7 +13,7 @@ node --test "test/**/*.test.mjs"       # all checks; must pass before pushing
 node --test test/rosterrank.test.mjs   # one file
 node tools/release-files.mjs           # after ANY change to a file of the app (index.html, css, icons, js): phones refuse a release whose list in sw.js is wrong
 ```
-Service worker, offline copies, how old advice may be, way back: `docs/STARTUP.md`.
+Service worker, offline copies, how old advice may be, way back: `docs/STARTUP.md`. Who starts, who is added, who goes: `docs/ADVICE.md`.
 
 ## Branches and release
 Work on branches; **a push to `main` publishes the site** (GitHub Pages). Merging to main is a release and needs the owner's yes.

@@ -11,7 +11,7 @@
 //
 // The list is written by tools/release-files.mjs. Do not edit it by hand.
 // <release>
-const RELEASE = '47fce50fb0';
+const RELEASE = 'a2f14260e2';
 const FILES = {
   './app.webmanifest': 'sha256-ct55+/eNXEr0fr/xK8gokAxNxsqoC9g4RVkQxUPjTkk=',
   './css/styles.css': 'sha256-95jh8vRazI2xqnx7dSD13r2UKbuXZyu6Xq32bKg/mQ4=',
@@ -52,10 +52,10 @@ const FILES = {
   './js/lib/teams.js': 'sha256-uM4W+bn6U0dIa7s48KdN1xC9U4jidy57sUQyDUUIZSU=',
   './js/lib/tradevalue.js': 'sha256-mRPRc4XC/PiShlbHFUqsk10mOvDKuYac7LJYHEFjTCw=',
   './js/lib/weekly.js': 'sha256-4SYTuFYOkJBrrOjqO/9W/EsQVebw9MVHpHgmaq3k/cg=',
-  './js/main.js': 'sha256-Ymewv4ceP1DraRgybRmWJoL+xmNLJREdMBkTlV/S9Lo=',
+  './js/main.js': 'sha256-tbnIJgCHyx3d8fQzJpNFTgOVgJJTPguMQht+Ehc/GRo=',
   './js/rankingsync.js': 'sha256-0AlAIFjt9Wh01BzLEAjAH0T1u5yTtryng0/5/h1+pMU=',
   './js/refresh.js': 'sha256-fbFHzT00USscBruFJmNZzCZags8TlNuynotRJN0j/KI=',
-  './js/release.js': 'sha256-JpwxT1mkb+O7JudI/0z2Ep/2Pjxp3t7XX2zhGQCTcSo=',
+  './js/release.js': 'sha256-ivnSmkYE4w+ia1TDnm5dEx4B7PlkirbXpC7ljeziHFQ=',
   './js/rescue.js': 'sha256-E6lclyIB3cF3yVdnRwaEe5KJmpH4Wpzx1moznE41snM=',
   './js/router.js': 'sha256-a1E/H3fhojzpGBwsU/Vqx1BveTd6ljfHT1TsOxpGdbg=',
   './js/store.js': 'sha256-AG3PBTJclLvuOrj74sy4mSXe5kolclcAri1RrwN4eY8=',

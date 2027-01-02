@@ -374,3 +374,58 @@ test('Home left open, redraft pickup: the drop kicks off first, so his kick-off 
   assert.match(after, new RegExp(`Drop: ${n('rLate')}\\.`), after);
   assert.ok(deadline(after) && deadline(after) !== soon, `the deadline moved on: ${deadline(after)}`);
 });
+
+// The owner sets the lineup in Sleeper, with this app still open behind it.
+const sleeperNow = (players, starters) => extraRoutes.unshift([/\/league\/\d+\/rosters$/, [{ roster_id: 1, owner_id: 'me', players, starters, settings: {} }, { roster_id: 2, owner_id: 'u2', players: opp.players, starters: [], settings: {} }]]);
+
+test('Home left open: after 20 minutes it asks Sleeper for the rosters, and a move already made there is no longer asked for', async () => {
+  const { v, plan } = await openHome({ early: ['MIA', 'SEA'] });
+  assert.ok(swapTitle(plan().titles));
+  sleeperNow(['q1', 'rEarly', 'rLate', 'rBench'], ['q1', 'rEarly', 'rBench']);
+  advance(20 * MIN + 1000); await fireTimer();
+  assert.equal(swapTitle(plan().titles), undefined, plan().titles.join(' | '));
+  assert.equal(v.host.querySelectorAll('.age-notes').length, 0, 'the facts are current again');
+  assert.equal(pending().length, 1, 'and it goes on watching');
+});
+
+test('Home left open, same advice after 20 minutes: nothing moves, only the time at the bottom', async () => {
+  const { v, plan } = await openHome({ early: ['MIA', 'SEA'] });
+  const row = v.host.querySelector('.plan-action'), before = plan().text;
+  advance(20 * MIN + 1000); await fireTimer();
+  assert.equal(v.host.querySelector('.plan-action'), row); assert.equal(plan().text, before);
+  const now = new Date(Date.now()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  assert.ok(v.host.querySelector('.plan-read').textContent.includes(now), v.host.querySelector('.plan-read').textContent);
+});
+
+for (const [name, open] of [['Home', async () => (await openHome({ early: ['MIA', 'SEA'] })).v], ['Lineup', () => openLineup({ starters: ['q1', 'rLate', '0'], early: ['BUF', 'DEN', 'MIA'] })]]) {
+  test(`${name} left open until the inactive players are due: it says that the injuries here are from before, on the advice itself, and never that the lists are out`, async () => {
+    const v = await open();
+    assert.doesNotMatch(v.host.textContent, /Inactive|Not confirmed/);
+    advance(3.5 * HOUR + MIN); await fireTimer();
+    assert.match(v.host.textContent, /Inactive players for the .* kick-off were due at .*The injuries here were read before that, at .*: refresh, or check Sleeper/);
+    assert.match(v.host.textContent, /Not confirmed: injuries read at .*, before the inactive players were due/);
+    assert.doesNotMatch(v.host.textContent, /(list|lists|inactives) (is|are) out/i);
+  });
+}
+
+test('Lineup left open: after 20 minutes a change already made in Sleeper is gone from "Changes to make"', async () => {
+  const v = await openLineup({ starters: ['q1', 'rLate', '0'], early: ['BUF', 'DEN'] });
+  assert.match(changes(v), new RegExp(n('rEarly')));
+  sleeperNow(['q1', 'rEarly', 'rLate', 'w1'], ['q1', 'rEarly', 'rLate']);
+  advance(20 * MIN + 1000); await fireTimer();
+  assert.doesNotMatch(changes(v), new RegExp(n('rEarly')));
+  assert.ok(pending().length >= 1);
+});
+
+test('Lineup left open with Sleeper silent: the page stays, says how old the rosters are, and does not ask in a loop', async () => {
+  const v = await openLineup({ starters: ['q1', 'rLate', '0'], early: ['BUF', 'DEN'] });
+  const net = globalThis.fetch; let asked = 0;
+  globalThis.fetch = async (u) => { if (/rosters/.test(u)) asked++; throw new TypeError('Load failed'); };
+  try {
+    advance(20 * MIN + 1000); await fireTimer();
+    assert.match(changes(v), new RegExp(n('rEarly')), 'still there');
+    assert.match(v.host.textContent, /Rosters and your lineup were last read .*Anything changed in Sleeper since then is not in here/);
+    assert.ok(asked <= 2, `${asked} questions`);
+    assert.ok(pending().every((x) => x.ms > 30e3), `no quick loop: ${pending().map((x) => x.ms)}`);
+  } finally { globalThis.fetch = net; }
+});

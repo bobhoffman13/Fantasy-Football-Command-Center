@@ -106,6 +106,7 @@ const inUse = () => parseHash().area === 'setup' || /^(INPUT|TEXTAREA|SELECT)$/.
 // Sleeper's newer answer has replaced a copy: show it. Several answers come close together, and a finger that is on its way to a
 // button must not meet another button there, so it waits for a moment without a touch.
 let freshTimer = null, touchedAt = 0;
+let screenIsOlder = false; // Sleeper has answered, but the screen was left as it is
 function freshSoon() {
   clearTimeout(freshTimer);
   freshTimer = setTimeout(async () => {
@@ -113,6 +114,7 @@ function freshSoon() {
     try { await loadAccount(); } catch { /* the screen keeps what it shows, the strip says how old it is */ }
     if (getState().settings.userId) checkNewSeason();
     if (!inUse()) renderRoute(KEEP_SCROLL);
+    else if (parseHash().area !== 'setup') { screenIsOlder = true; paintStrip(); } // typing: offer it instead
   }, 150);
 }
 for (const type of ['pointerdown', 'pointerup', 'pointercancel']) document.addEventListener(type, () => { touchedAt = Date.now(); }, { capture: true, passive: true });
@@ -164,13 +166,14 @@ function buildShell() {
 function paintStrip() {
   const { online, notSaved } = getState().session;
   const line = stripFor({ online, notSaved: notSaved ? NOT_SAVED : '', ...sleeperStatus() });
-  const update = !line && updateReady();
-  stripEl.hidden = !line && !update;
+  const older = !line && screenIsOlder, update = !line && !older && updateReady();
+  stripEl.hidden = !line && !older && !update;
   document.body.classList.toggle('has-strip', !stripEl.hidden);
   if (stripEl.hidden) { mount(stripEl); return; }
   stripEl.className = `strip strip-${line?.tone || 'info'}`;
-  mount(stripEl, span({ class: 'strip-text' }, update ? 'A new version of the app is ready.' : line.text),
-    update ? btn({ class: 'btn btn-sm', onclick: () => takeUpdate() }, 'Update')
+  mount(stripEl, span({ class: 'strip-text' }, older ? 'Sleeper has answered. This screen still shows what was there before.' : update ? 'A new version of the app is ready.' : line.text),
+    older ? btn({ class: 'btn btn-sm', onclick: () => renderRoute(KEEP_SCROLL) }, 'Show')
+      : update ? btn({ class: 'btn btn-sm', onclick: () => takeUpdate() }, 'Update')
       : line.retry ? btn({ class: 'btn btn-sm', onclick: () => { retries = 0; askAgain(); } }, 'Try again') : null);
 }
 
@@ -201,6 +204,7 @@ function paintNav() {
 function renderRoute(how) {
   const { area, sub } = parseHash();
   paintNav();
+  if (screenIsOlder) { screenIsOlder = false; paintStrip(); }
   if (currentCleanup) { try { currentCleanup(); } catch {} currentCleanup = null; }
   const view = AREA_VIEWS[area] || home;
   try {

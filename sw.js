@@ -11,7 +11,7 @@
 //
 // The list is written by tools/release-files.mjs. Do not edit it by hand.
 // <release>
-const RELEASE = '9989a005fe';
+const RELEASE = 'b73f6b2d59';
 const FILES = {
   './app.webmanifest': 'sha256-ct55+/eNXEr0fr/xK8gokAxNxsqoC9g4RVkQxUPjTkk=',
   './css/styles.css': 'sha256-aGdoNeqE2cAuIWJXIrcPZs5QD+SPIqYk0fC6m3k1CFI=',
@@ -27,7 +27,7 @@ const FILES = {
   './js/data/templates.js': 'sha256-PXfFL8T/nGFDCiXuhRbozj/rEuao1btrR33irmn8nmM=',
   './js/lib/acrossleagues.js': 'sha256-5D10FgXYpAnFq+0O+WydeDQg8YK/7UAvPHQMfmteZrg=',
   './js/lib/actionplan.js': 'sha256-XeWGDpIcIJuw8vk6ExgeLdEEd1c/ZEBY6iVvonA6ndE=',
-  './js/lib/advice.js': 'sha256-Xkzn7ysYAcCclhy75t9JfGn6YfxbbmAND+vEid0YKS8=',
+  './js/lib/advice.js': 'sha256-BN0ROtgJGvQoHOr9RqQ/rqtJNqFJnNvt7VPaGDalDNE=',
   './js/lib/advicefacts.js': 'sha256-Oi5JKJdgkF3MlvmMEg05fcUoopXQh73w7EbBhY8Laqk=',
   './js/lib/advicetext.js': 'sha256-zpanCIqhg9+9sOusdqUAnHlWVTBnoyk0SJQHPeLyYoU=',
   './js/lib/alertconfig.js': 'sha256-Bm1zBNgQ7vMMTiCFQu+j14F6xk5yaqvXf/h3VsNqH5g=',
@@ -52,7 +52,7 @@ const FILES = {
   './js/lib/playoffsim.js': 'sha256-alIz2tRLfiZMlx+j+EjvLSr/GpBWTpsf02pZ8cBUw5E=',
   './js/lib/refreshflow.js': 'sha256-sNuCuNOnSeYnwTI7ygcpqYKCgPc82+QIRvPGwQlvmHU=',
   './js/lib/rollover.js': 'sha256-TOgugNSdCaX1XdIsLtBjKItUQw/vT8EY2DiXhiIH7Uc=',
-  './js/lib/rosterrank.js': 'sha256-CXrYL745luFuyue9UZOLU0Ryz8HMmhx0ZjdW3IFISac=',
+  './js/lib/rosterrank.js': 'sha256-vvPcImnDbEMm76PBQ8SBeIVZTs4xQzcdxzef8jiKJHw=',
   './js/lib/session.js': 'sha256-WWzc9l4JUl3F1n1RKIjvN17n0tG4XoMNZ1Gvr6q7YWI=',
   './js/lib/teams.js': 'sha256-uM4W+bn6U0dIa7s48KdN1xC9U4jidy57sUQyDUUIZSU=',
   './js/lib/tradevalue.js': 'sha256-mRPRc4XC/PiShlbHFUqsk10mOvDKuYac7LJYHEFjTCw=',
@@ -60,7 +60,7 @@ const FILES = {
   './js/main.js': 'sha256-W1Qn9Hp2eEI2cSKF/JfO0gpDjIBiRYrCIxQks+j888Y=',
   './js/rankingsync.js': 'sha256-ZtdE1vgsddB/xKEJRA2K/tFZZhIg/XBClvZHbqDzVdY=',
   './js/refresh.js': 'sha256-fbFHzT00USscBruFJmNZzCZags8TlNuynotRJN0j/KI=',
-  './js/release.js': 'sha256-WgZUvx37I96WCCMDDaKlQNCREgyuF1kljXRpWvg886E=',
+  './js/release.js': 'sha256-pQkvrBk9uBTdKt+yxxD7sp1R2VTcK/jqOl+jdnUR0NM=',
   './js/rescue.js': 'sha256-h7o3Gzle6Xxl5K8jmRB5II+kvE2Tcz6pILLwMvUo2hU=',
   './js/router.js': 'sha256-a1E/H3fhojzpGBwsU/Vqx1BveTd6ljfHT1TsOxpGdbg=',
   './js/store.js': 'sha256-Kud1iFJ1eevu3rLu+6/55t9zR37PeOs1uDfE3/saGbU=',

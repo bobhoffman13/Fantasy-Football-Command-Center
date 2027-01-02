@@ -257,7 +257,10 @@ export function leagueAdvice(input) {
   acquireFor(ctx, judge, line, startIds, ifOut, adds);
   for (const u of pickups) { // the same free player as cover and as a pickup: one answer to who goes for him
     const cover = ifOut.find((j) => j.acquire?.player === u.player)?.acquire;
-    if (cover) Object.assign(u, placed(ctx, u, cover));
+    if (!cover) continue;
+    const asked = u.insist; // as a cover he may cost less: that is asked for there, and does not make this a second request
+    Object.assign(u, placed(ctx, u, cover));
+    u.insist &&= asked;
   }
   const lineup = isSet ? startingSlotsOf(ctx).map((slot, i) => ({ slot, player: byId.get(line[i]) || null })) : opt.starters;
   return { ...base, lineup, startIds, standBy, changes, held, gaps, holes, ifOut, pickups, adds };
@@ -327,7 +330,8 @@ function holesOf(ctx, judge, opt, late, line, lockedIds) {
       if (at !== undefined) { h.at = at; open.delete(at); }
     }
   }
-  return mine.map(({ i, at = i, p = null }) => {
+  // More of them than slots that are free: somebody stands in every other one, and nobody says that he cannot play.
+  return mine.filter((h) => h.at !== undefined).map(({ at, p = null }) => {
     const slot = starting[at], holder = byId.get(line[at]);
     if (p !== holder && holder && holdsIdly(judge, holder)) p = holder;
     if (p && lockedIds.has(p.playerId)) { late.set(p.playerId, p.name); return null; } // he cannot be taken out of the slot

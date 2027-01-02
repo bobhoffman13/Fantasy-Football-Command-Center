@@ -68,6 +68,8 @@ test('whoever stands by for a questionable starter is cut last, never on the bub
   assert.ok(!some.bubbleIds.has('rb3'));
   const all = buildCutBoard({ roster, freeAgents: [P('fa1', 'WR', 100), P('fa2', 'WR', 101), P('fa3', 'WR', 102)], rosterPositions: SLOTS, standBy });
   assert.deepEqual(all.swaps.map((s) => [s.drop.playerId, s.standsFor?.playerId ?? null]), [['wr3', null], ['wr4', null], ['rb3', 'rb2']]);
+  assert.equal(sideBySide(some, 1)[0].mine.playerId, 'te1');
+  assert.ok(sideBySide(some, 5).every((x) => x.mine.playerId !== 'rb3' && x.mine.playerId !== 'qb1'), 'the comparison names the same ones');
 });
 
 test('requiredByPosition counts Superflex as a quarterback and ignores flex and bench slots', () => {

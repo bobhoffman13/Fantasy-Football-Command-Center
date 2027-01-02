@@ -130,7 +130,7 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
   // upgrades available these are still the first names to drop for a waiver claim.
   const bubbleIds = new Set(pool.filter((p) => !cutIds.has(p.playerId) && !standBy.has(p.playerId)).slice(0, bubbleSize).map((p) => p.playerId));
 
-  return { ranked, swaps, cutIds, bubbleIds, openSpots, freeAgents: fas };
+  return { ranked, swaps, cutIds, bubbleIds, openSpots, freeAgents: fas, standBy };
 }
 
 // Side-by-side comparison: your N weakest cuttable players (worst first) next to the
@@ -138,7 +138,8 @@ export function buildCutBoard({ roster, freeAgents, rosterPositions, keepIds = n
 // available, which is exactly the order the swaps above are planned in, so a row where
 // the free agent outranks your player is an upgrade at a glance.
 export function sideBySide(board, n = 10) {
-  const weakest = board.ranked.filter((p) => !p.protected).reverse().slice(0, n);
+  const worstFirst = board.ranked.filter((p) => !p.protected).reverse(), waits = (p) => board.standBy.has(p.playerId);
+  const weakest = [...worstFirst.filter((p) => !waits(p)), ...worstFirst.filter(waits)].slice(0, n);
   const best = board.freeAgents.slice(0, n);
   const rows = [];
   for (let i = 0; i < Math.max(weakest.length, best.length); i++) {
